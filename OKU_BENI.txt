@@ -1,0 +1,8 @@
+KAPSAROTA WEB PİLOTU
+
+1. ZIP dosyasını açın. index.html dosyasını tarayıcıda açarak tanıtım sayfasını inceleyin.
+2. Çalışma paneli bağlantısı, mevcut 4.9.5 HTML sürümünün kopyasını açar. Bu kopyaya web pilotu uyarısı eklenmiştir; mobil AAB değişmemiştir.
+3. Yayın için index.html, uygulama.html, logo.png ve kullanim-kilavuzu.pdf dosyalarını aynı klasörde statik bir barındırma hizmetine yükleyin. Örneğin GitHub Pages ile bir depo oluşturup Settings > Pages üzerinden ana dalın kök klasörünü yayın kaynağı yapabilirsiniz. Sağlayıcının güncel talimatlarını kontrol edin.
+4. Web sürümünde sadece kurgusal veri kullanın. Android/iOS'a özgü güvenli arşiv, dosya dışa aktarma ve biyometrik erişim tarayıcıda aynı şekilde çalışmayabilir. Hesap/sunucu/eşitleme bu pakette yoktur.
+5. Mevcut kaynak HTML'deki içerik ve bağlantılar korunmuştur; bütün resmi kaynakların güncelliği ve uygulamanın bütün modülleri yayımdan önce ayrıca doğrulanmalıdır. 4.9.4 PDF kılavuz mevcut dosyadır.
+6. Google Play test kanalı ve inceleme durumunu değiştirmez. Alan adı ve barındırma henüz oluşturulmadı.
