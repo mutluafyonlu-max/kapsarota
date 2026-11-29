@@ -1,0 +1,44 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>KapsaRota | Desimal Dosyalama</title><style>*{box-sizing:border-box}body{margin:0;background:#faf7fa;color:#2b2030;font:15px system-ui,sans-serif}header{padding:12px 4%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border-bottom:1px solid #eadfe7}header strong{color:#781c50;font-size:20px}header a,button{font:inherit;text-decoration:none;color:#781c50;background:#fff;border:1px solid #eadfe7;border-radius:9px;padding:8px 12px;cursor:pointer}header img{width:36px;height:36px;border-radius:8px}.push{flex:1}#status{max-width:580px;margin:30px auto;padding:22px;background:white;border:1px solid #eadfe7;border-radius:16px}iframe{display:block;width:100%;height:calc(100dvh - 80px);border:0;background:#fff}[hidden]{display:none!important}</style></head><body><header><img src="logo.png" alt=""><strong>KapsaRota · Desimal Dosyalama 1.0</strong><span class="push"></span><a href="panel.html">Çalışma panelim</a><a href="index.html">Ana sayfa</a><a href="tedbir-v13.html">Danışmanlık</a><a href="egitim-tedbiri.html">Eğitim tedbiri</a><a href="desimal.html">Desimal</a><button id="logout" hidden>Çıkış yap</button></header><section id="status" role="status">Üye oturumu doğrulanıyor…</section><iframe id="workspace" sandbox="allow-scripts allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox" title="Desimal Dosyalama çalışma araçları" hidden></iframe><script>// KapsaRota — public browser configuration only.
+// Never insert a secret/service_role key or a database password here.
+window.KAPSA_AUTH = {
+  url: 'https://oaslfkjyhtbxnewcdacv.supabase.co',
+  publishableKey: 'sb_publishable_uWoOm2DtQdMqjA1efjg8fA_iHWbSFqR'
+};
+</script><script>
+ 'use strict';
+const $=id=>document.getElementById(id);
+let client=null, closed=false;
+function clearFrame(){const f=$('workspace');f.hidden=true;f.onload=null;f.removeAttribute('srcdoc');}
+function status(msg, login=false){clearFrame();const s=$('status');s.hidden=false;s.replaceChildren();const p=document.createElement('p');p.textContent=msg;s.append(p);const a=document.createElement('a');a.href=login?'panel.html?v=60':'panel.html?v=60';a.textContent=login?'Üye girişi yap':'Çalışma paneline dön';a.style.cssText='display:inline-block;margin:8px;color:#781c50;font-weight:700';s.append(a);const b=document.createElement('button');b.textContent='Tekrar dene';b.onclick=()=>location.reload();s.append(b);}
+function signedOut(){closed=true;$('logout').hidden=true;status('Üye oturumunuz kapalı. Desimal Dosyalama için giriş yapın.',true);}
+const expectedHash = '45199fe09f9630a350ceb082d33dc2861aafb70fff46b75029122832a2e59f85';
+async function loadModule(session){
+ const url=new URL('/storage/v1/object/authenticated/kapsarota-uyeler/desimal-v1.html',window.KAPSA_AUTH.url);
+ url.searchParams.set('v',Date.now().toString());
+ const response=await fetch(url,{method:'GET',cache:'no-store',credentials:'omit',redirect:'error',headers:{apikey:window.KAPSA_AUTH.publishableKey,Authorization:'Bearer '+session.access_token}});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ const bytes=await response.arrayBuffer();
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(hash!==expectedHash)throw new Error('Dosya özeti uyuşmuyor. Gelen: '+hash.slice(0,12)+' / Beklenen: '+expectedHash.slice(0,12)+' / '+bytes.byteLength+' bayt');
+ return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+}
+async function start(){let phase='Üyelik kitaplığı';try{
+ const lib=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+ phase='Oturum kontrolü';client=lib.createClient(window.KAPSA_AUTH.url,window.KAPSA_AUTH.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+ const {data:sessionData,error:sessionError}=await client.auth.getSession();
+ if(sessionError){status('Oturum kontrol edilemedi. Tekrar deneyin veya çalışma panelinden yeniden giriş yapın.');return;}
+ if(!sessionData?.session){signedOut();return;}
+ phase='Hesap doğrulaması';const {data,error}=await client.auth.getUser();
+ if(error||!data?.user){status('Üye hesabı doğrulanamadı. Çalışma panelinden oturumunuzu kontrol edin veya tekrar deneyin.');return;}
+ if(!data.user.email_confirmed_at||data.user.is_anonymous){status('Bu modül için doğrulanmış e-posta ile üye girişi gerekir.',true);return;}
+ client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT')signedOut()});
+ $('logout').hidden=false;$('status').textContent='Desimal Dosyalama yükleniyor…';
+ phase='Özel dosya erişimi';
+ const {data:current,error:currentError}=await client.auth.getSession();
+ if(currentError||!current?.session){signedOut();return;}
+ let html;try{html=await loadModule(current.session);}catch(e){if(!closed)status('Dosya alınamadı: '+e.message);return;}if(closed)return;
+ const frame=$('workspace');frame.onload=()=>{if(closed)return;$('status').hidden=true;frame.hidden=false;};frame.srcdoc=html;
+
+ }catch(e){status(phase+' aşaması tamamlanamadı. İnternet bağlantısını kontrol edip tekrar deneyin.');}}
+$('logout').onclick=async()=>{try{const {error}=await client.auth.signOut();if(error)throw error;signedOut();}catch{status('Oturum kapatılamadı. Tekrar deneyin.');}};start();
+</script></body></html>
