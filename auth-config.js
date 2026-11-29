@@ -1,3 +1,6 @@
-// Yalnızca Supabase Project URL ve tarayıcıya açık publishable key girilir.
-// Secret key veya service_role anahtarı asla buraya eklenmez.
-window.KAPSA_AUTH = {url: '', publishableKey: ''};
+// KapsaRota — public browser configuration only.
+// Never insert a secret/service_role key or a database password here.
+window.KAPSA_AUTH = {
+  url: 'https://oaslfkjyhtbxnewcdacv.supabase.co',
+  publishableKey: 'sb_publishable_uWoOm2DtQdMqjA1efjg8fA_iHWbSFqR'
+};
