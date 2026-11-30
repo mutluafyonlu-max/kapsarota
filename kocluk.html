@@ -7,6 +7,10 @@ window.KAPSA_AUTH = {
 </script><script>
  'use strict';
 const $=id=>document.getElementById(id);
+// Bound only initialization/read operations, not archive writes.
+function bounded(promise, ms=15000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Bağlantı zaman aşımı')),ms);})]).finally(()=>clearTimeout(timer));}
+function progress(msg){$('status').textContent=msg;}
+let frameTimer;
 let client=null, closed=false, owner=null, busy=false;
 window.addEventListener('message',async e=>{
  const f=$('workspace'), m=e.data;
@@ -30,7 +34,7 @@ window.addEventListener('message',async e=>{
   }
  }catch(err){reply({ok:false,error:'Arşiv işlemi tamamlanamadı. Bağlantıyı ve kurulum adımlarını kontrol edin.'});}finally{busy=false;}
 });
-function clearFrame(){const f=$('workspace');f.hidden=true;f.onload=null;f.removeAttribute('srcdoc');}
+function clearFrame(){clearTimeout(frameTimer);const f=$('workspace');f.hidden=true;f.onload=null;f.removeAttribute('srcdoc');}
 function status(msg, login=false){clearFrame();const s=$('status');s.hidden=false;s.replaceChildren();const p=document.createElement('p');p.textContent=msg;s.append(p);const a=document.createElement('a');a.href=login?'panel.html?v=60':'panel.html?v=60';a.textContent=login?'Üye girişi yap':'Çalışma paneline dön';a.style.cssText='display:inline-block;margin:8px;color:#781c50;font-weight:700';s.append(a);const b=document.createElement('button');b.textContent='Tekrar dene';b.onclick=()=>location.reload();s.append(b);}
 function signedOut(){closed=true;owner=null;$('logout').hidden=true;status('Üye oturumunuz kapalı. Eğitim Koçluğu için giriş yapın.',true);}
 const expectedHash = '620b5482ec14e2c44a93b4237e1af50df005f31ec7bcccaa54bce72e62329821';
@@ -45,21 +49,21 @@ async function loadModule(session){
  return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
 }
 async function start(){let phase='Üyelik kitaplığı';try{
- const lib=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
- phase='Oturum kontrolü';client=lib.createClient(window.KAPSA_AUTH.url,window.KAPSA_AUTH.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
- const {data:sessionData,error:sessionError}=await client.auth.getSession();
+ progress('Üyelik kitaplığı yükleniyor…');const lib=await bounded(import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'));
+ phase='Oturum kontrolü';progress('Üye oturumu doğrulanıyor…');client=lib.createClient(window.KAPSA_AUTH.url,window.KAPSA_AUTH.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+ const {data:sessionData,error:sessionError}=await bounded(client.auth.getSession());
  if(sessionError){status('Oturum kontrol edilemedi. Tekrar deneyin veya çalışma panelinden yeniden giriş yapın.');return;}
  if(!sessionData?.session){signedOut();return;}
- phase='Hesap doğrulaması';const {data,error}=await client.auth.getUser();
+ phase='Hesap doğrulaması';progress('Üye hesabı doğrulanıyor…');const {data,error}=await bounded(client.auth.getUser());
  if(error||!data?.user){status('Üye hesabı doğrulanamadı. Çalışma panelinden oturumunuzu kontrol edin veya tekrar deneyin.');return;}
  if(!data.user.email_confirmed_at||data.user.is_anonymous){status('Bu modül için doğrulanmış e-posta ile üye girişi gerekir.',true);return;}
  owner=data.user.id;client.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||(session?.user?.id&&session.user.id!==owner))signedOut()});
  $('logout').hidden=false;$('status').textContent='Eğitim Koçluğu yükleniyor…';
  phase='Özel dosya erişimi';
- const {data:current,error:currentError}=await client.auth.getSession();
+ const {data:current,error:currentError}=await bounded(client.auth.getSession());
  if(currentError||!current?.session){signedOut();return;}
- let html;try{html=await loadModule(current.session);}catch(e){if(!closed)status('Dosya alınamadı: '+e.message);return;}if(closed)return;
- const frame=$('workspace');frame.onload=()=>{if(closed)return;$('status').hidden=true;frame.hidden=false;};frame.srcdoc=html;
+ let html;try{html=await bounded(loadModule(current.session),20000);}catch(e){if(!closed)status('Dosya alınamadı: '+e.message);return;}if(closed)return;
+ const frame=$('workspace');frame.onload=()=>{clearTimeout(frameTimer);if(closed)return;$('status').hidden=true;frame.hidden=false;};frameTimer=setTimeout(()=>{if(!closed)status('Çalışma ekranı zamanında yüklenemedi. Tekrar deneyin.');},12000);frame.srcdoc=html;
 
  }catch(e){status(phase+' aşaması tamamlanamadı. İnternet bağlantısını kontrol edip tekrar deneyin.');}}
 $('logout').onclick=async()=>{try{const {error}=await client.auth.signOut();if(error)throw error;signedOut();}catch{status('Oturum kapatılamadı. Tekrar deneyin.');}};start();
