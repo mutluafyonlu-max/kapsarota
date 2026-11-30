@@ -45,4 +45,4 @@ async function start(){let phase='Üyelik kitaplığı';try{
 
  }catch(e){status(phase+' aşaması tamamlanamadı. İnternet bağlantısını kontrol edip tekrar deneyin.');}}
 $('logout').onclick=async()=>{try{const {error}=await client.auth.signOut();if(error)throw error;signedOut();}catch{status('Oturum kapatılamadı. Tekrar deneyin.');}};start();
-</script></body></html>
+</script><script src="rotaai.js" defer></script></body></html>
