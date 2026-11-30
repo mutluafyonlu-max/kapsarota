@@ -11,9 +11,9 @@ let client=null, closed=false;
 function clearFrame(){const f=$('workspace');f.hidden=true;f.onload=null;f.removeAttribute('srcdoc');}
 function status(msg, login=false){clearFrame();const s=$('status');s.hidden=false;s.replaceChildren();const p=document.createElement('p');p.textContent=msg;s.append(p);const a=document.createElement('a');a.href=login?'panel.html?v=60&modul=tedbir':'panel.html?v=60';a.textContent=login?'Üye girişi yap':'Çalışma paneline dön';a.style.cssText='display:inline-block;margin:8px;color:#781c50;font-weight:700';s.append(a);const b=document.createElement('button');b.textContent='Tekrar dene';b.onclick=()=>location.reload();s.append(b);}
 function signedOut(){closed=true;$('logout').hidden=true;status('Üye oturumunuz kapalı. Danışmanlık Tedbiri için giriş yapın.',true);}
-const expectedHash = 'c8996b13f20258f1898a8bb5a2a8491cfd75c30b6e976bc0405e32e7b59a17b9';
+const expectedHash = '85d59d9d4978f4bbc5a247232b69b9dd56be4e4aba16b417bcdfacc473291e5d';
 async function loadModule(session){
- const url=new URL('/storage/v1/object/authenticated/kapsarota-uyeler/danismanlik-tedbiri-v17-ux1.html',window.KAPSA_AUTH.url);
+ const url=new URL('/storage/v1/object/authenticated/kapsarota-uyeler/danismanlik-tedbiri-v17-ux2.html',window.KAPSA_AUTH.url);
  url.searchParams.set('v',Date.now().toString());
  const response=await fetch(url,{method:'GET',cache:'no-store',credentials:'omit',redirect:'error',headers:{apikey:window.KAPSA_AUTH.publishableKey,Authorization:'Bearer '+session.access_token}});
  if(!response.ok)throw new Error('HTTP '+response.status);
