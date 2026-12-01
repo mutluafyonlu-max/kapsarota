@@ -1,6 +1,36 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.kapsarota.com/</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-bep.html</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-danismanlik-tedbiri.html</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-egitim-tedbiri.html</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-pdr-dokumanlari.html</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-egitim-koclugu.html</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-ozel-egitim.html</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-rotaai.html</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-hakkimizda.html</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-materyaller.html</loc>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehberler.html</loc>
   </url>
 </urlset>
