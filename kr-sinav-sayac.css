@@ -1,0 +1,32 @@
+/* KapsaRota — isolated countdown styles */
+#kr-sinav-sayac{max-width:1160px;margin:24px auto 12px;padding:0 24px;font:inherit;color:#fff;box-sizing:border-box}
+#kr-sinav-sayac *{box-sizing:border-box}
+#kr-sinav-sayac .krs-shell{--krs-a:#332084;--krs-b:#514bd1;--krs-c:#c9c2ff;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;padding:26px 30px;background:linear-gradient(120deg,var(--krs-a),var(--krs-b));box-shadow:0 12px 30px #3b21451f;color:white}
+#kr-sinav-sayac .krs-shell[data-theme=lgs]{--krs-a:#9d351c;--krs-b:#c75a1d;--krs-c:#ffe3aa}
+#kr-sinav-sayac .krs-shell[data-theme=kpss]{--krs-a:#07574d;--krs-b:#087c63;--krs-c:#adf6d6}
+#kr-sinav-sayac .krs-shell[data-theme=ales]{--krs-a:#173a72;--krs-b:#12678a;--krs-c:#b6e9ff}
+#kr-sinav-sayac .krs-shell[data-theme=dgs]{--krs-a:#772253;--krs-b:#9e346d;--krs-c:#ffd0ec}
+#kr-sinav-sayac .krs-shell:before{content:'';position:absolute;z-index:-1;inset:-45% -5% auto auto;width:370px;height:370px;border-radius:50%;border:45px solid #ffffff12;box-shadow:0 0 0 35px #ffffff08;pointer-events:none}
+#kr-sinav-sayac .krs-top,#kr-sinav-sayac .krs-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#kr-sinav-sayac .krs-kicker{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--krs-c)}
+#kr-sinav-sayac .krs-kicker svg{width:18px;height:18px;flex:none}
+#kr-sinav-sayac .krs-controls{display:flex;gap:6px;align-items:center}
+#kr-sinav-sayac button{font:inherit;cursor:pointer;border:1px solid #ffffff55;color:white;background:#ffffff16;border-radius:10px;padding:8px 12px;min-height:40px;line-height:1.15;touch-action:manipulation}
+#kr-sinav-sayac button:hover{background:#ffffff30}#kr-sinav-sayac button:focus-visible,#kr-sinav-sayac a:focus-visible{outline:3px solid white;outline-offset:3px}
+#kr-sinav-sayac .krs-main{display:grid;grid-template-columns:1fr minmax(300px,1fr);gap:24px;align-items:center;margin:20px 0}
+#kr-sinav-sayac h2{color:white;font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-.04em;margin:0 0 10px}
+#kr-sinav-sayac .krs-date{font-size:15px;color:#fff;margin:0;line-height:1.5}
+#kr-sinav-sayac .krs-detail{font-size:13px;color:#fff;margin:5px 0 0;line-height:1.5}
+#kr-sinav-sayac .krs-units{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#kr-sinav-sayac .krs-unit{border:1px solid #ffffff30;background:#0e0a3026;border-radius:15px;padding:13px 4px;text-align:center;min-width:0}
+#kr-sinav-sayac .krs-unit strong{font-size:clamp(24px,4vw,44px);line-height:1.1;display:block;font-variant-numeric:tabular-nums;letter-spacing:-.05em;color:white}
+#kr-sinav-sayac .krs-unit span{font-size:11px;letter-spacing:.06em;font-weight:650;color:#fff;display:block;margin-top:5px}
+#kr-sinav-sayac .krs-status{font-size:20px;font-weight:750;min-height:90px;display:flex;align-items:center;color:white}
+#kr-sinav-sayac [hidden]{display:none!important}
+#kr-sinav-sayac .krs-tabs{display:flex;gap:6px;flex-wrap:wrap}#kr-sinav-sayac .krs-tabs button{font-size:12px;font-weight:750;min-height:36px;padding:7px 11px}#kr-sinav-sayac .krs-tabs button[aria-pressed=true]{background:white;color:var(--krs-a);border-color:white}
+#kr-sinav-sayac .krs-cta{background:white;color:var(--krs-a);font-size:13px;font-weight:750;padding:10px 15px;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+#kr-sinav-sayac .krs-track{height:3px;background:#ffffff30;margin:16px 0 10px;border-radius:4px;overflow:hidden}#kr-sinav-sayac .krs-track div{height:100%;background:var(--krs-c);width:0;transition:width .2s linear}
+#kr-sinav-sayac .krs-note{font-size:11px;line-height:1.5;color:#fff;margin:0}#kr-sinav-sayac .krs-note a{color:white;text-decoration:underline}
+#kr-sinav-sayac .krs-flash{animation:krs-in .32s ease-out}@keyframes krs-in{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){#kr-sinav-sayac{padding:0 17px;margin-top:16px}#kr-sinav-sayac .krs-shell{padding:20px 17px;border-radius:20px}#kr-sinav-sayac .krs-main{grid-template-columns:1fr;gap:15px;margin:18px 0}#kr-sinav-sayac .krs-unit{padding:12px 3px}#kr-sinav-sayac .krs-unit strong{font-size:clamp(23px,7vw,36px)}#kr-sinav-sayac .krs-cta{min-height:40px}}
+@media(prefers-reduced-motion:reduce){#kr-sinav-sayac .krs-flash{animation:none}#kr-sinav-sayac .krs-track div{transition:none}}
