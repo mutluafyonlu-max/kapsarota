@@ -37,9 +37,9 @@ window.addEventListener('message',async e=>{
 function clearFrame(){clearTimeout(frameTimer);const f=$('workspace');f.hidden=true;f.onload=null;f.removeAttribute('srcdoc');}
 function status(msg, login=false){clearFrame();const s=$('status');s.hidden=false;s.replaceChildren();const p=document.createElement('p');p.textContent=msg;s.append(p);const a=document.createElement('a');a.href=login?'panel.html?v=60':'panel.html?v=60';a.textContent=login?'Üye girişi yap':'Çalışma paneline dön';a.style.cssText='display:inline-block;margin:8px;color:#781c50;font-weight:700';s.append(a);const b=document.createElement('button');b.textContent='Tekrar dene';b.onclick=()=>location.reload();s.append(b);}
 function signedOut(){closed=true;owner=null;$('logout').hidden=true;status('Üye oturumunuz kapalı. Eğitim Koçluğu için giriş yapın.',true);}
-const expectedHash = '88f1291032b2f856c7aa60e7a2aaa013e01ed9ac75b9fb9c07bc9f7c9eb9ff57';
+const expectedHash = '8f7568adb15b51019bd053b8a1c18124cd332033110b005613019e989589ccc3';
 async function loadModule(session){
- const url=new URL('/storage/v1/object/authenticated/kapsarota-uyeler/kocluk-v2-ux1.html',window.KAPSA_AUTH.url);
+ const url=new URL('/storage/v1/object/authenticated/kapsarota-uyeler/kocluk-v3-gelisim.html',window.KAPSA_AUTH.url);
  url.searchParams.set('v',Date.now().toString());
  const response=await fetch(url,{method:'GET',cache:'no-store',credentials:'omit',redirect:'error',headers:{apikey:window.KAPSA_AUTH.publishableKey,Authorization:'Bearer '+session.access_token}});
  if(!response.ok)throw new Error('HTTP '+response.status);
