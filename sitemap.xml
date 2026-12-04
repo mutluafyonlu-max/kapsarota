@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.kapsarota.com/</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://www.kapsarota.com/rehber-bep.html</loc>
@@ -112,9 +113,7 @@
     <loc>https://www.kapsarota.com/bep-sinavi-hazirlama.html</loc>
   </url>
   <url>
-    <loc>https://www.kapsarota.com/destek.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/veri-guvenligi.html</loc>
+    <loc>https://www.kapsarota.com/yeni-calismalarimiz.html</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
