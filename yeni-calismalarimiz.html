@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yeni Çalışmalarımız: Kütüphane, Sade Dosyalama, Arşiv ve Veri Güvenliği | KapsaRota</title>
+<meta name="description" content="KapsaRota yeni çalışmaları: kurgusal vaka örnekleri, uygulama teknikleri, sade dosya kodu rehberi, yeni belge şablonları, sürüm takipli arşiv ve KVKK uyumlu veri güvenliği.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.kapsarota.com/yeni-calismalarimiz.html">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 system-ui,-apple-system,sans-serif;color:#2b2030;background:#faf7fa}
+a{color:#781c50;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #a13d72;outline-offset:3px}
+header{background:#fff;border-bottom:1px solid #e9dce6}
+nav{max-width:1080px;margin:auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 20px}
+nav a{font-weight:650;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav .brand{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:20px;color:#2b2030}
+main{max-width:1000px;margin:auto;padding:24px 20px 44px}
+.hero{background:linear-gradient(125deg,#481332,#781c50);color:#fff;padding:clamp(22px,5vw,42px);border-radius:22px}
+.hero p{max-width:66ch;color:#f5dfeb}
+.hero h1{font-size:clamp(26px,4.5vw,40px);line-height:1.18;margin:.3em 0}
+.eyebrow{font-size:12.5px;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.button{display:inline-block;background:#fff;color:#781c50;padding:9px 15px;border-radius:10px;text-decoration:none;font-weight:650;font-size:14.5px}
+.button:hover{background:#faeef4}
+section{background:#fff;border:1px solid #e9dce6;border-radius:16px;padding:24px;margin-top:20px;scroll-margin-top:16px}
+h2{font-size:24px;line-height:1.3;margin:0 0 10px;color:#2b2030}
+h3{font-size:18px;line-height:1.35;margin:22px 0 8px;color:#481332}
+p{max-width:74ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.tile{border:1px solid #e9dce6;border-radius:13px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.tile h4{margin:0;font-size:16px;color:#2b2030}
+.tile p{margin:0;font-size:14.5px;color:#55485a}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#f6edf3;color:#781c50}
+.note{border-left:4px solid #a13d72;padding:12px 16px;background:#f6edf3;border-radius:0 10px 10px 0;font-size:14.5px;margin:14px 0}
+.filter-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip,.copy-btn{padding:7px 13px;border-radius:9px;border:1px solid #d9c5d3;background:#fff;color:#781c50;font:650 13.5px inherit;cursor:pointer}
+.chip[aria-pressed="true"]{background:#781c50;color:#fff;border-color:#781c50}
+.copy-btn{margin-top:auto;align-self:flex-start}
+.copy-btn:hover{background:#faeef4}
+.search-box{width:100%;max-width:440px;padding:9px 13px;border:1px solid #d9c5d3;border-radius:10px;font:14.5px inherit}
+.table-scroll{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+th,td{text-align:left;border:1px solid #dfd2dc;padding:9px 10px;vertical-align:top}
+th{background:#f6edf3;color:#481332}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:#781c50;white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.step{border:1px solid #e9dce6;border-top:3px solid #781c50;border-radius:11px;padding:12px;background:#fcf8fb}
+.step strong{display:block;font-size:14px;margin-bottom:4px}
+.step span{font-size:13px;color:#5d4f62}
+.toast{position:fixed;right:18px;bottom:18px;background:#481332;color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 8px 24px #0003}
+.toast[hidden]{display:none}
+footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#fff;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Ana menü">
+    <a class="brand" href="/"><img src="logo.png" width="40" height="40" alt="">KapsaRota</a>
+    <a href="rehberler.html">Mesleki rehberler</a>
+    <a href="rehber-materyaller.html">Ücretsiz formlar</a>
+    <a href="panel.html">Üye girişi</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="eyebrow">KapsaRota · Yeni Çalışmalarımız</div>
+    <h1>Mesleki kütüphane, sade dosyalama, arşiv ve veri güvenliği</h1>
+    <p>Öğretmenler ve okul psikolojik danışmanları için kurgusal vaka örnekleri, sadeleştirilmiş resmî dosya kodu rehberi, kopyalanabilir yeni belge şablonları ve güvenli veri çerçevesi.</p>
+    <div class="hero-links">
+      <a class="button" href="#kutuphane">01 · Mesleki Kütüphane</a>
+      <a class="button" href="#dosyalama">02 · Sade Dosyalama</a>
+      <a class="button" href="#arsiv">03 · Mesleki Arşiv</a>
+      <a class="button" href="#guvenlik">04 · Veri Güvenliği</a>
+    </div>
+  </div>
+
+  <!-- 01 -->
+  <section id="kutuphane">
+    <div class="eyebrow" style="color:#781c50">01 · Yeni Çalışma</div>
+    <h2>Mesleki Gelişim Kütüphanesi</h2>
+    <p>Aşağıdaki üç kurgusal vaka ilkokul, ortaokul ve lise kademelerini kapsar. Tüm veriler eğitim amaçlı kurgudur; gerçek öğrenci kaydı yerine geçmez.</p>
+    <div class="filter-row" aria-label="Kademe filtresi">
+      <button type="button" class="chip" data-filter="all" aria-pressed="true">Tümü (3)</button>
+      <button type="button" class="chip" data-filter="ilkokul" aria-pressed="false">İlkokul</button>
+      <button type="button" class="chip" data-filter="ortaokul" aria-pressed="false">Ortaokul</button>
+      <button type="button" class="chip" data-filter="lise" aria-pressed="false">Lise</button>
+    </div>
+    <div class="grid" id="vakaGrid">
+      <article class="tile" data-level="ilkokul">
+        <span class="pill">İlkokul · 3. Sınıf · BEP</span>
+        <h4>Kısa metinde okuduğunu anlama ve dikkat sürdürme</h4>
+        <p><strong>Başlangıç:</strong> 50–65 kelimelik metinde 2/5 bağımsız doğru, 3. dakikada satır atlama.</p>
+        <p><strong>Uygulama:</strong> Metni iki paragrafa bölme, satır kılavuzu, 90 sn mola ve 3. haftada ipucu azaltma.</p>
+        <p><strong>4. hafta kararı:</strong> İki ardışık hafta 4/5 (%80) sağlandı; bilgilendirici metinlere geçilir.</p>
+      </article>
+      <article class="tile" data-level="ortaokul">
+        <span class="pill">Ortaokul · 7. Sınıf · PDR</span>
+        <h4>Akran çatışması ve devamsızlık riski</h4>
+        <p><strong>Başlangıç:</strong> Ayda 6 gün devamsızlık, okulda kendini güvende hissetme puanı 4/10.</p>
+        <p><strong>Uygulama:</strong> Sabah 5 dk karşılama rutini, çözüm odaklı ölçekleme görüşmesi, sınıf içi iş birliği ve aile müşavirliği.</p>
+        <p><strong>4. hafta kararı:</strong> Güvenlik puanı 8/10, son iki haftada sıfır devamsızlık; iki haftada bir izleme.</p>
+      </article>
+      <article class="tile" data-level="lise">
+        <span class="pill">Lise · 10. Sınıf · Koçluk</span>
+        <h4>Sınav kaygısı ve akademik erteleme</h4>
+        <p><strong>Başlangıç:</strong> Düzensiz gece çalışması, zor soruda takılma ve ödev erteleme.</p>
+        <p><strong>Uygulama:</strong> Günde 2×25 dk odak bloku, 90 sn turlama tekniği provası ve tek satırlık hata günlüğü.</p>
+        <p><strong>4. hafta kararı:</strong> Haftalık 10 blokun 8’i tamamlandı; süre kaynaklı boş sayısı yarıya indi.</p>
+      </article>
+    </div>
+
+    <h3>Pratik Uygulama Teknikleri</h3>
+    <div class="grid">
+      <div class="tile"><h4>İpucu azaltma (silikleştirme)</h4><p>Model olma → sözel/işaret ipucu → bağımsız tepki sırasıyla desteğin planlı azaltılması.</p></div>
+      <div class="tile"><h4>ABC davranış gözlemi</h4><p>Öncül (A), davranış (B) ve sonucu (C) yorumsuz kaydederek davranışın işlevini anlama.</p></div>
+      <div class="tile"><h4>Çözüm odaklı ölçekleme</h4><p>1–10 puanlama ile öğrencinin güçlü yönlerini ve bir sonraki küçük adımını somutlaştırma.</p></div>
+    </div>
+
+    <div class="note"><strong>Üç Kademeli Okul Temelli Destek:</strong> 1. kademede tüm sınıfa önleyici etkinlikler; 2. kademede ihtiyaç duyanlara küçük grup desteği ve sınıf içi uyarlama; 3. kademede BEP, destek eğitim odası ve RAM iş birliği yürütülür.</div>
+  </section>
+
+  <!-- 02 -->
+  <section id="dosyalama">
+    <div class="eyebrow" style="color:#781c50">02 · Yeni Çalışma</div>
+    <h2>Sade Dosyalama ve Mevzuat Rehberi</h2>
+    <div class="note"><strong>Kısaca: Standart Dosya Planı nedir?</strong> Okullarda ve MEB’de yazılan her resmî evrakın hangi klasöre konacağını ve kaç yıl saklanacağını belirleyen ortak numara sistemidir. Güncel plan tüm kamu kurumları için <a href="https://www.devletarsivleri.gov.tr/Sayfalar/Sayfa.aspx?icerik=20&amp;h=EC4EE38996FE1DD2D040D483800B793116ED6F1FD94ED1E517B581F5E16F395B" target="_blank" rel="noopener noreferrer">Devlet Arşivleri Başkanlığı</a> tarafından yayımlanır (2 Ocak 2024 sürümü yürürlüktedir). Rehberlik ve özel eğitim yazışmalarında ana grup <strong>160</strong> kodudur.</div>
+
+    <p><input type="search" class="search-box" id="kodAra" placeholder="Dosya kodu veya konu ara (ör. 160.02, evde eğitim, tanılama)..." aria-label="Dosya kodu ara"></p>
+    <div class="table-scroll">
+      <table id="kodTablo">
+        <thead><tr><th>Dosya Kodu</th><th>Konu Alanı</th><th>Ne Zaman Kullanılır?</th><th>Kısa Kontrol Notu</th></tr></thead>
+        <tbody>
+          <tr><td class="code">160.01.04</td><td><strong>Özel Eğitimde Aile Eğitimi</strong></td><td>Özel eğitim velilerine yapılan eğitim ve seminerlerde</td><td>Katılım tutanakları yıllık klasörde, kişisel bilgiler kilitli dolapta saklanır.</td></tr>
+          <tr><td class="code">160.01.05</td><td><strong>Evde Eğitim Hizmetleri</strong></td><td>Sağlık nedeniyle evde eğitim alan öğrenci işlemlerinde</td><td>Sağlık Kurulu Raporu, veli dilekçesi ve kurul kararı eklenir (<a href="http://mevzuat.meb.gov.tr/dosyalar/2273.pdf" target="_blank" rel="noopener noreferrer">MEB Mayıs 2025 Kılavuzu</a>).</td></tr>
+          <tr><td class="code">160.02.01</td><td><strong>Psikolojik Ölçme Araçları</strong></td><td>Okulda uygulanan test ve envanter yazışmalarında</td><td>Yalnızca yetkili uzman uygular; ham yanıt formları gizlilikle korunur.</td></tr>
+          <tr><td class="code">160.02.08</td><td><strong>Psikososyal Koruma ve Önleme</strong></td><td>Kriz müdahale, ekip kararları ve önleyici çalışmalarda</td><td>Yıllık eylem planı ve ekip tutanakları tarih sırasıyla dosyalanır.</td></tr>
+          <tr><td class="code">160.02.09</td><td><strong>Öğrenci Tanıma ve Tanılama</strong></td><td>RAM yönlendirme, eğitsel değerlendirme ve BEP süreçlerinde</td><td>BEP Geliştirme Birimi tutanaklarıyla uyumlu arşivlenir (<a href="https://mevzuat.meb.gov.tr/dosyalar/1963.pdf" target="_blank" rel="noopener noreferrer">Özel Eğitim Yön.</a>).</td></tr>
+          <tr><td class="code">160.02.10–11</td><td><strong>Aile Rehberliği ve PDR Hizmetleri</strong></td><td>Veli müşavirliği, tedbir yazışmaları ve e-Rehberlik planlarında</td><td>Yazışma öncesi okul EBYS ekranındaki güncel kod listesiyle kontrol edilir (<a href="https://www.lexpera.com.tr/mevzuat/yonetmelikler/milli-egitim-bakanligi-rehberlik-ve-psikolojik-danisma-hizmetleri-yonetmeligi" target="_blank" rel="noopener noreferrer">MEB RPD Yön.</a>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>4 Yeni Boş Belge Şablonu</h3>
+    <div class="grid">
+      <div class="tile"><span class="pill">Şablon 01 · BEP</span><h4>Destek Eğitim Odası Planlama Çizelgesi</h4><p>Haftalık ders saati sınırı (maks. %40), bire bir / en fazla 3 kişilik grup ve haftalık izleme alanı.</p><button type="button" class="copy-btn" data-copy="DESTEK EĞİTİM ODASI PLANLAMA VE İZLEME ÇİZELGESİ (TASLAK)&#10;Öğretim Yılı / Dönem: [____] | Öğrenci Kodu (Anonim): [____]&#10;Haftalık Toplam Ders Saati: [__] | Destek Odası Saati (Maks. %40): [__]&#10;Eğitim Biçimi: [ ] Bire Bir  [ ] Küçük Grup (Maks. 3 Öğrenci)&#10;Hafta | Çalışılan BEP Hedefi | Uygulanan Destek | Bağımsız/İpuçlu Sonuç | Öğretmen Notu">Şablonu kopyala</button></div>
+      <div class="tile"><span class="pill">Şablon 02 · PDR</span><h4>Okul-Aile Görüşme ve Müşavirlik Özeti</h4><p>Güçlü yönlerle başlayan, okul ve ev için somut iki ortak adım belirleyen kısa görüşme özeti.</p><button type="button" class="copy-btn" data-copy="OKUL-AİLE GÖRÜŞME VE MÜŞAVİRLİK ÖZET FORMU (TASLAK)&#10;Tarih: [__.__.____] | Kademe / Sınıf: [____] | Gündem: [____]&#10;1. Öğrencinin Güçlü Yönleri:&#10;2. Gözlenen Öncelikli İhtiyaç:&#10;3. Okulda Uygulanacak Adım:&#10;4. Evde Destekleyici Adım:&#10;5. Sonraki Değerlendirme Tarihi: [__.__.____]">Şablonu kopyala</button></div>
+      <div class="tile"><span class="pill">Şablon 03 · Geçiş</span><h4>Kademe Geçişi Devir-Teslim Listesi</h4><p>Üst kademeye geçişte yalnızca gerekli eğitsel uyarlamaları aktarmaya yönelik kontrol listesi.</p><button type="button" class="copy-btn" data-copy="KADEME GEÇİŞİ EĞİTSEL BİLGİ PAYLAŞIM KONTROL LİSTESİ (TASLAK)&#10;[ ] Tamamlanan BEP hedefleri özetlendi&#10;[ ] Sınıf içi işe yarayan uyarlamalar yazıldı&#10;[ ] Ailenin iletişim tercihi ve onayı kaydedildi&#10;[ ] Gereksiz hassas/tıbbi detaylar çıkarıldı, yalnızca eğitsel bilgi eklendi">Şablonu kopyala</button></div>
+      <div class="tile"><span class="pill">Şablon 04 · Arşiv</span><h4>Yıl Sonu Arşiv Teslim Tutanağı</h4><p>Ders yılı kapanışında dosya kodu, klasör adedi ve saklama durumunu kayıt altına alan tutanak.</p><button type="button" class="copy-btn" data-copy="YIL SONU REHBERLİK SERVİSİ ARŞİV TESLİM TUTANAĞI (TASLAK)&#10;Öğretim Yılı: [____-____] | Teslim Tarihi: [__.__.____]&#10;Dosya Kodu | Klasör Adı | Belge Adedi | Durum (Kurumda Saklanır / Komisyon Değerlendirmesi)&#10;Teslim Eden (Rehber Öğretmen): ____________ | Teslim Alan (Okul İdaresi): ____________">Şablonu kopyala</button></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section id="arsiv">
+    <div class="eyebrow" style="color:#781c50">03 · Yeni Çalışma</div>
+    <h2>Gelişmiş Mesleki Arşiv</h2>
+    <p>BEP ve rehberlik taslakları için sürüm takibi, kayıpsız geri yükleme ve denetlenebilir erişim yapısı. Bulut arşivi yalnızca anonim veya kurgusal çalışma taslaklarını tutar.</p>
+    <div class="steps">
+      <div class="step"><strong>1. Taslak</strong><span>İlk sürüm (v1.0) oluşur</span></div>
+      <div class="step"><strong>2. İnceleme</strong><span>Değişiklikler v1.x olarak izlenir</span></div>
+      <div class="step"><strong>3. Planlandı</strong><span>Dönem planı kilitlenir (v2.0)</span></div>
+      <div class="step"><strong>4. Tamamlandı</strong><span>Salt okunur kapanış kopyası</span></div>
+      <div class="step"><strong>5. Arşiv</strong><span>Süreli saklama + geri yükleme</span></div>
+    </div>
+    <div class="grid">
+      <div class="tile"><h4>Kayıpsız geri yükleme</h4><p>Eski bir sürüme döndüğünüzde son çalışmanız silinmez; seçilen kopya yeni sürüm olarak açılır. Çöp kutusu 30 gün koruma sunar.</p></div>
+      <div class="tile"><h4>Denetlenebilir erişim kaydı</h4><p>Oluşturma, düzenleme, dışa aktarma ve geri yükleme işlemleri tarih-saat özetiyle izlenir; tüm oturumlar tek adımda kapatılabilir.</p></div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section id="guvenlik">
+    <div class="eyebrow" style="color:#781c50">04 · Yeni Çalışma</div>
+    <h2>Güvenli Veri Altyapısı</h2>
+    <p><a href="https://www.kvkk.gov.tr/Icerik/8833/kamu-kurumlari-icin-kisisel-verilerin-korunmasi-kanununa-uyum-rehberi" target="_blank" rel="noopener noreferrer">6698 sayılı KVKK</a> ilkeleri ve satır düzeyi güvenlik (RLS) yaklaşımıyla şeffaf yetkilendirme, saklama-silme süreleri ve düzenli güvenlik testleri.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Veri Türü</th><th>Kim Erişebilir?</th><th>Saklama Süresi</th><th>Silme ve İmha</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Üyelik ve giriş bilgisi</strong></td><td>Yalnızca hesap sahibi</td><td>Hesap aktif oldukça</td><td>Hesap silme talebinde en geç 30 gün içinde kalıcı silme.</td></tr>
+          <tr><td><strong>Anonim taslaklar ve sürümler</strong></td><td>Yalnızca kayıt sahibi (RLS)</td><td>Eğitim yılı + 2 yıl veya silene dek</td><td>Çöp kutusunda 30 gün sonra geri döndürülemez silme.</td></tr>
+          <tr><td><strong>Erişim ve işlem kayıtları</strong></td><td>Hesap sahibi (özet) / güvenlik</td><td>12 ay</td><td>Süre sonunda otomatik anonimleştirme veya imha.</td></tr>
+          <tr><td><strong>Çevrim dışı yerel yedekler</strong></td><td>Yalnızca kendi cihazınız</td><td>Kullanıcı kontrolünde</td><td>Sunucuya yüklenmez; cihazdan silindiğinde tamamen kalkar.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Kurumsal paylaşım özellikleri kapsam onayı, KVKK uyumu ve en az 4 haftalık kurgusal veri pilotu tamamlanmadan açılmaz. Gerçek öğrenci bilgilerini siteye girmeyin. <a href="veri-guvenligi.html">Veri güvenliği ve kullanım sınırları →</a></div>
+  </section>
+</main>
+
+<footer>KapsaRota · By MYS · <a href="rehber-hakkimizda.html">Hakkımızda</a> · <a href="/">Ana sayfa</a></footer>
+<div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){'use strict';
+const chips=Array.from(document.querySelectorAll('[data-filter]')),cards=Array.from(document.querySelectorAll('#vakaGrid [data-level]'));
+chips.forEach(c=>c.addEventListener('click',()=>{const f=c.dataset.filter;chips.forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));cards.forEach(k=>{k.hidden=f!=='all'&&k.dataset.level!==f;});}));
+const ara=document.getElementById('kodAra'),rows=Array.from(document.querySelectorAll('#kodTablo tbody tr'));
+ara.addEventListener('input',()=>{const q=ara.value.trim().toLocaleLowerCase('tr');rows.forEach(r=>{r.hidden=q.length>0&&!r.textContent.toLocaleLowerCase('tr').includes(q);});});
+const toast=document.getElementById('krToast');let tt;
+function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2600);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.copy;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>notify('Şablon panoya kopyalandı.')).catch(()=>fb(t));}else fb(t);}));
+function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Şablon panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
+})();
+</script>
+</body>
+</html>
