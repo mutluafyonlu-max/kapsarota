@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Otomatik BEP ve ZEP Oluşturucu (1–5 Puanlamalı, Ücretsiz Word) | KapsaRota</title>
+<meta name="description" content="Öğrencinin becerilerini 1'den 5'e puanlayın; başlangıç performansı, uzun-kısa dönemli amaçlar, tanıya göre sınav uyarlaması ve 4 haftalık izleme çizelgesiyle BEP veya ZEP taslağınız otomatik oluşsun.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.kapsarota.com/otomatik-bep-olusturucu.html">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf7fa;color:#2b2030;font:15.5px/1.68 system-ui,-apple-system,Segoe UI,sans-serif}a{color:#781c50;text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bf75a0;outline-offset:2px}header{background:#fff;border-bottom:1px solid #e9dce6;position:sticky;top:0;z-index:20}nav{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 20px}nav a{font-weight:650;text-decoration:none;font-size:14.5px}nav a:hover{text-decoration:underline}nav .brand{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:20px;font-weight:800;color:#2b2030}main{max-width:1060px;margin:auto;padding:24px 20px 52px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}section{background:#fff;border:1px solid #e9dce6;border-radius:18px;padding:24px;margin-top:20px}h2{font-size:clamp(20px,3vw,26px);margin:4px 0 10px;color:#2b2030}h3{font-size:17.5px;margin:16px 0 8px;color:#481332}p{max-width:76ch;margin:0 0 10px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 15px;border-radius:10px;border:1px solid #d9c5d3;background:#fff;color:#781c50;font:700 14px inherit;cursor:pointer}.btn:hover{background:#faeef4}.btn.primary{background:#781c50;color:#fff;border-color:#781c50}.btn.primary:hover{background:#481332}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.note{border-left:4px solid #a13d72;padding:12px 16px;background:#f6edf3;border-radius:0 10px 10px 0;font-size:14px;margin:14px 0}.table-scroll{overflow-x:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14px;min-width:500px}th,td{border:1px solid #dfd2dc;padding:8px 10px;text-align:left;vertical-align:top}th{background:#f6edf3;color:#481332}.toast{position:fixed;right:18px;bottom:18px;z-index:60;background:#481332;color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 8px 24px #0003}.toast[hidden]{display:none}footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#fff;font-size:14px}@media(max-width:640px){section{padding:16px}}
+.hero{background:linear-gradient(125deg,#481332,#8c1d59);color:#fff;padding:clamp(22px,5vw,40px);border-radius:22px}
+.hero h1{font-size:clamp(25px,4.2vw,38px);line-height:1.18;margin:.25em 0}
+.hero p{color:#f6dfec;margin:8px 0 0}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:12px}
+label.field{display:grid;gap:5px;font-size:13.5px;font-weight:700;color:#481332}
+label.field select,label.field input{padding:9px 11px;border:1px solid #d8c5d2;border-radius:9px;font:14.5px inherit;color:#2b2030;background:#fff}
+.skill-list{display:grid;gap:10px;margin-top:14px}
+.skill-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid #e9dce6;border-radius:12px;background:#fffcfd}
+.skill-text{flex:1;min-width:230px;font-size:14.5px}
+.skill-text strong{display:block;color:#2b2030}
+.skill-text span{font-size:13px;color:#625468}
+.score-btns{display:flex;gap:5px}
+.sc-btn{width:36px;height:36px;border-radius:9px;border:1px solid #d9c5d3;background:#fff;color:#481332;font:700 14px inherit;cursor:pointer}
+.sc-btn[aria-pressed="true"]{background:#781c50;color:#fff;border-color:#781c50}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12.5px;color:#5d4e63;margin:8px 0 12px}
+.output-box{border:1.5px solid #c99fb8;border-radius:14px;padding:20px;background:#fff;margin-top:14px}
+.output-box[hidden]{display:none}
+@media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}section{border:0;padding:0;margin:0}.output-box{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Ana menü">
+    <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px">KapsaRota</a>
+    <a href="yeni-calismalarimiz.html">Vaka Bankası</a>
+    <a href="zep-ozel-yetenekliler.html">ZEP &amp; BİLSEM</a>
+    <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
+    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
+  </nav>
+</header>
+
+<main>
+  <div class="hero no-print">
+    <div class="eyebrow">KapsaRota · Üyeliksiz Akıllı Taslak</div>
+    <h1>1–5 Puanlamalı Otomatik BEP ve ZEP Oluşturucu</h1>
+    <p>Öğrencinin becerilerini 1’den 5’e puanlayın; sistem düşük puanlı alanları seçip başlangıç performansı, uzun-kısa hedefler, tanıya göre sınav uyarlaması ve 4 haftalık izleme çizelgesiyle Word (.doc) taslağını otomatik hazırlasın.</p>
+  </div>
+
+  <section class="no-print">
+    <div class="eyebrow" style="color:#781c50">1. Adım · Profil ve Ders Seçimi</div>
+    <h2>Program, Kademe, Tanı ve Alanı Belirleyin</h2>
+    <div class="form-grid">
+      <label class="field">Program Türü
+        <select id="bepType"><option value="BEP">BEP (Bireyselleştirilmiş Eğitim Programı)</option><option value="ZEP">ZEP (Zenginleştirilmiş Eğitim Planı)</option></select>
+      </label>
+      <label class="field">Kademe
+        <select id="bepGrade"><option>İlkokul</option><option selected>Ortaokul</option><option>Lise</option></select>
+      </label>
+      <label class="field">Tanı / İhtiyaç Profili
+        <select id="bepDiag">
+          <option value="oog">Özel Öğrenme Güçlüğü (Disleksi / Diskalkuli)</option>
+          <option value="dehb">Dikkat Eksikliği ve Hiperaktivite (DEHB)</option>
+          <option value="osb">Otizm Spektrum Bozukluğu (OSB)</option>
+          <option value="zihin">Hafif Düzeyde Zihinsel Yetersizlik</option>
+          <option value="isitme">İşitme Yetersizliği</option>
+          <option value="zep">Özel Yetenekli Öğrenci (ZEP / BİLSEM)</option>
+        </select>
+      </label>
+      <label class="field">Ders / Gelişim Alanı
+        <select id="bepArea">
+          <option value="turkce">Türkçe / Okuduğunu Anlama</option>
+          <option value="mat">Matematik ve Problem Çözme</option>
+          <option value="sosyal">Sosyal Beceri, İletişim ve Uyum</option>
+          <option value="bagimsiz">Bağımsız Çalışma ve Görev Takibi</option>
+          <option value="zepproje">ZEP Araştırma, Proje ve Üst Düzey Düşünme</option>
+        </select>
+      </label>
+      <label class="field">Öğrenci Kodu (Anonim)
+        <input type="text" id="bepCode" value="ÖĞR-01" maxlength="20" placeholder="Gerçek ad girmeyin">
+      </label>
+      <label class="field">Eğitim-Öğretim Yılı
+        <input type="text" id="bepYear" value="2026-2027" maxlength="15">
+      </label>
+    </div>
+
+    <h3 style="margin-top:22px">2. Adım · Becerileri 1–5 Arası Puanlayın</h3>
+    <div class="legend">
+      <span><strong>1:</strong> Tam destek gerekir</span>
+      <span><strong>2:</strong> Model / yoğun ipucu</span>
+      <span><strong>3:</strong> Sözel / görsel ipucuyla yapar</span>
+      <span><strong>4:</strong> Kısmen bağımsız</span>
+      <span><strong>5:</strong> Bağımsız yapar (hedefe eklenmez)</span>
+    </div>
+    <div class="actions" style="margin-top:4px;margin-bottom:10px">
+      <button type="button" class="btn" id="allTwo">Tümünü 2 Puanla</button>
+      <button type="button" class="btn" id="allThree">Tümünü 3 Puanla</button>
+      <button type="button" class="btn" id="allReset">Varsayılan</button>
+    </div>
+    <div class="skill-list" id="skillList"></div>
+    <div class="actions">
+      <button type="button" class="btn primary" id="buildBepBtn">Otomatik BEP / ZEP Taslağını Oluştur →</button>
+    </div>
+    <p class="note">Gerçek öğrenci adı, T.C. kimlik numarası veya sağlık raporu girmeyin. Oluşan taslağı Word olarak indirip kendi kurumunuzun resmî belgelerine uyarlayabilirsiniz.</p>
+  </section>
+
+  <section id="resultSec" hidden>
+    <div class="actions no-print" style="margin-top:0;margin-bottom:14px">
+      <button type="button" class="btn primary" id="dlBepDoc">Word (.doc) İndir</button>
+      <button type="button" class="btn" id="printBep">Yazdır / PDF</button>
+      <button type="button" class="btn" id="copyBep">Metni Kopyala</button>
+    </div>
+    <div class="output-box" id="bepOutput"></div>
+  </section>
+</main>
+
+<footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="yeni-calismalarimiz.html">Yeni Çalışmalarımız</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
+<div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){'use strict';
+const SKILLS={
+  turkce:[
+    ['Ses-harf ve akıcı okuma','Yaş düzeyine uygun kısa metni satır atlamadan akıcı okur.','Model okuma, satır kılavuzu ve tekrarlı okuma','Renkli satır kılavuzu, düzeye uygun kısa metinler'],
+    ['Açık bilgiyi bulma (5N1K)','Kısa metinde kişi, yer, zaman ve olay sorularını yanıtlar.','Anahtar kelime işaretleme ve sesli düşünme','Vurgulu soru kartları, 60–90 kelimelik metinler'],
+    ['Ana fikir çıkarma','Paragrafın ana düşüncesini tek cümleyle ifade eder.','İlk-son cümle analizi ve kavram bulma şeması','3 adımlı ana fikir kartı'],
+    ['Olayları sıraya koyma','Okuduğu metindeki olayları oluş sırasına göre sıralar.','Görsel sıralama kartları ve bağlaç vurgulama','Sıralama şeridi, kısa öykü kartları'],
+    ['Kısa yazılı ifade','Verilen konuda 3–4 anlamlı cümlelik kısa paragraf yazar.','Cümle başlatıcı desteği ve kontrol listesi','Yazma şablonu, sözcük bankası'],
+    ['Yönerge anlama ve uygulama','İki basamaklı yazılı ders yönergesini bağımsız uygular.','Yönergeyi maddelere bölme ve altını çizme','Maddeli yönerge kartları']
+  ],
+  mat:[
+    ['Basamak değeri ve sayı okuma','İki ve üç basamaklı sayıları basamak değerine göre okur ve yazar.','Onluk taban blokları ve renkli basamak tablosu','Taban blokları, basamak kartları'],
+    ['Eldeli toplama ve onluk bozarak çıkarma','İşlem adımlarını basamak kaydırmadan doğru uygular.','Somut-yarı somut-soyut geçiş ve elde kutusu','Renkli kareli çalışma kâğıdı, abaküs'],
+    ['Çarpma ve bölme temeli','Temel çarpma/bölme işlemlerini görsel gruplamayla çözer.','Ritmik sayma şeridi ve gruplama materyali','Çarpım tablosu referans kartı'],
+    ['Tek işlemli günlük problem çözme','Problemde verilen-istenen ilişkisini kurup doğru işlemi seçer.','3 soruluk problem şeması (Ne var / Ne değişti / Hangi işlem)','Günlük yaşam problem kartları'],
+    ['Zaman ve para hesabı','Saat okuma ve temel alışveriş hesaplarını yapar.','Gerçekçi saat modeli ve örnek para kartları','Eğitim saati, oyun parası'],
+    ['Tablo ve grafik okuma','Basit sütun grafiği veya tablodan istenen bilgiyi okur.','Renkli işaretleme ve adım adım soru yönlendirme','Görsel grafik çalışma yaprakları']
+  ],
+  sosyal:[
+    ['Ders ve etkinlik geçişlerine uyum','Etkinlik bitiminde yeni derse/göreve sakin biçimde geçer.','2 dk öncesi geçiş uyarısı ve görsel günlük akış','Görsel çizelge, zamanlayıcı'],
+    ['Uygun yardım isteme','Zorlandığı görevde kapanmak yerine yardım/mola kartı kullanır.','Modelleme, yardım kartı ve anında pekiştirme','Yardım istiyorum / kısa mola kartı'],
+    ['Akranla sırasını bekleme ve iş birliği','İkili veya küçük grup çalışmasında kurallara uyar.','Rol dağılımı kartı ve yapılandırılmış grup görevi','Grup görev kartları'],
+    ['Duygu tanıma ve sakinleşme','Öfke/kaygı yükseldiğinde 1 sakinleşme tekniğini seçer.','Duygu termometresi ve 4-4-4 nefes provası','Duygu kartları, sakinleşme listesi'],
+    ['Saygılı sınır koyma (Ben dili)','Hoşlanmadığı akran davranışına kırıcı olmadan sınır koyar.','Kısa rol oynama ve senaryo kartları','İletişim cümle kartları'],
+    ['Okul içi güvenli yetişkin ağı','Sorun yaşadığında başvuracağı yetkili/öğretmeni belirler.','Destek haritası çalışması','Okul destek haritası şablonu']
+  ],
+  bagimsiz:[
+    ['10–15 dakika görevde kalma','Belirlenen çalışma blokunda dikkatini sürdürerek görevi bitirir.','Görevi 2 parçaya bölme ve 90 sn yapılandırılmış mola','Görsel zamanlayıcı, mola kartı'],
+    ['Sıra ve materyal düzeni','Derste yalnızca gerekli araçları sırada tutar, çantasını hazırlar.','3 maddelik sıra kontrol listesi','Masa üstü görsel kontrol şeridi'],
+    ['Görev basamaklarını izleme','4 adımlı bir etkinliği görsel listeyle sırayla tamamlar.','Görev analizi ve ipucu azaltma','Adım kontrol çizelgesi'],
+    ['Hata kontrolü yapma','Çalışmasını teslim etmeden önce 2 temel ölçüte göre gözden geçirir.','Öz-kontrol listesi modellemesi','Kontrol listesi kartı'],
+    ['Ev-okul çalışma rutini','Haftalık kısa tekrar/ödev çizelgesini düzenli uygular.','Aileyle ortak öngörülebilir rutin planı','Haftalık çalışma çizelgesi'],
+    ['Sınav süresini yönetme','Zor soruda takılmadan turlama tekniğiyle süreyi kullanır.','90 sn kuralı mini test provası','Süre takip tablosu']
+  ],
+  zepproje:[
+    ['Araştırma sorusu ve hipotez kurma','İlgi alanına yönelik özgün bir araştırma sorusu geliştirir.','Sokratik sorgulama ve problem tanımlama rehberi','Araştırma planı formu'],
+    ['Disiplinler arası bağlantı kurma','İki farklı dersin kazanımını tek projede birleştirir.','Proje tabanlı öğrenme ve zihin haritası','Proje tasarım kanvası'],
+    ['Güvenilir kaynak analizi','En az 3 bilimsel/resmî kaynağı karşılaştırıp sentezler.','Eleştirel okuma ve kaynak doğrulama rubriği','Kaynak değerlendirme tablosu'],
+    ['Algoritmik / yaratıcı modelleme','Gerçek bir okul/çevre problemine özgün prototip geliştirir.','Tasarım odaklı düşünme (DT) basamakları','Prototip günlüğü'],
+    ['Ürün ve sunum becerisi','Çalışmasını akranlarına veya jüriye yapılandırılmış biçimde sunar.','Sunum provası ve öz-değerlendirme','4 ölçütlü proje rubriği'],
+    ['Mükemmeliyetçilik ve akran dengesi','Hata yapma kaygısını yönetip grup içinde iş birliği kurar.','Süreç odaklı geri bildirim ve rehberlik görüşmesi','Öz-yansıtma günlüğü']
+  ]
+};
+
+const ADAPTS={
+  oog:'Metinler kısa paragraflara bölünür, 12–14 punto okunaklı yazı tipi kullanılır, yazılı sınavlarda BEP kararıyla ek süre (%25–50) ve gerekirse sözlü destek sağlanır.',
+  dehb:'Öğrenci ön-orta sıraya oturtulur, görevler 10–15 dakikalık parçalara bölünür, soru kökündeki olumsuz ifadeler kalın vurgulanır ve kısa hareket molası tanınır.',
+  osb:'Görsel günlük çizelge ve 2 dk önceden geçiş uyarısı kullanılır; mecaz yerine açık soru kökleri, sakin ortam ve yardım/mola kartı desteklenir.',
+  zihin:'Her derste 1–2 işlevsel kazanıma odaklanılır, çoktan seçmeli şık sayısı 3’e indirilir, somut materyal ve ek süre sağlanır.',
+  isitme:'Öğrenci öğretmenin yüzünü net görebileceği ön sıraya oturtulur, yönergeler yazılı verilir, dinleme bölümleri görsel/yazılı uyarlanır.',
+  zep:'Tekrarlayıcı alıştırma yerine derinleştirme, açık uçlu problem çözme, portfolyo değerlendirmesi ve BİLSEM ile uyumlu destek eğitim odası planlanır.'
+};
+
+const skillList=document.getElementById('skillList');
+const areaEl=document.getElementById('bepArea');
+const typeEl=document.getElementById('bepType');
+const diagEl=document.getElementById('bepDiag');
+let scores=[2,2,3,3,4,3];
+
+function renderSkills(){
+  const items=SKILLS[areaEl.value];
+  skillList.innerHTML='';
+  items.forEach((item,i)=>{
+    const row=document.createElement('div');
+    row.className='skill-row';
+    const sc=scores[i]||3;
+    row.innerHTML='<div class="skill-text"><strong>'+(i+1)+'. '+item[0]+'</strong><span>'+item[1]+'</span></div><div class="score-btns" role="group" aria-label="'+item[0]+' puanı">'+[1,2,3,4,5].map(n=>'<button type="button" class="sc-btn" data-i="'+i+'" data-v="'+n+'" aria-pressed="'+(sc===n?'true':'false')+'">'+n+'</button>').join('')+'</div>';
+    skillList.appendChild(row);
+  });
+  skillList.querySelectorAll('.sc-btn').forEach(b=>b.addEventListener('click',()=>{
+    scores[Number(b.dataset.i)]=Number(b.dataset.v);
+    renderSkills();
+  }));
+}
+
+areaEl.addEventListener('change',()=>{scores=[2,2,3,3,4,3];renderSkills();});
+typeEl.addEventListener('change',()=>{if(typeEl.value==='ZEP'){diagEl.value='zep';areaEl.value='zepproje';scores=[3,3,2,2,3,3];renderSkills();}});
+document.getElementById('allTwo').addEventListener('click',()=>{scores=[2,2,2,2,2,2];renderSkills();});
+document.getElementById('allThree').addEventListener('click',()=>{scores=[3,3,3,3,3,3];renderSkills();});
+document.getElementById('allReset').addEventListener('click',()=>{scores=[2,2,3,3,4,3];renderSkills();});
+renderSkills();
+
+let lastTitle='',lastHtml='',lastPlain='';
+document.getElementById('buildBepBtn').addEventListener('click',()=>{
+  const items=SKILLS[areaEl.value];
+  const pType=typeEl.value, grade=document.getElementById('bepGrade').value, code=document.getElementById('bepCode').value.trim()||'ÖĞR-01', year=document.getElementById('bepYear').value.trim()||'2026-2027';
+  const areaLabel=areaEl.options[areaEl.selectedIndex].text, diagLabel=diagEl.options[diagEl.selectedIndex].text;
+  const strengths=[], targets=[];
+  items.forEach((it,i)=>{
+    const sc=scores[i];
+    if(sc>=4) strengths.push(it[0]+' (Puan: '+sc+'/5)');
+    else targets.push({name:it[0],desc:it[1],method:it[2],mat:it[3],score:sc,weeks:sc<=2?'6 Hafta':'4 Hafta',support:sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma'});
+  });
+  if(targets.length===0){
+    targets.push({name:items[0][0],desc:items[0][1],method:items[0][2],mat:items[0][3],score:4,weeks:'4 Hafta',support:'Genelleme ve bağımsız pekiştirme'});
+  }
+  lastTitle=year+' '+pType+' Taslağı — '+grade+' / '+areaLabel+' ('+code+')';
+  const perfText='Öğrenci ('+code+'), '+grade+' düzeyi '+areaLabel+' alanında yapılan kaba değerlendirmede '+(strengths.length?strengths.join(', ')+' becerilerinde bağımsız/kısmen bağımsız performans göstermektedir. ':'temel destek gereksinimi göstermektedir. ')+'Öncelikli olarak '+targets.map(t=>t.name.toLocaleLowerCase('tr')).join(', ')+' alanlarında yapılandırılmış eğitsel desteğe ihtiyaç duymaktadır.';
+
+  const rowsHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'</td><td><strong>'+t.name+'</strong><br><small>'+t.desc+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+t.support+' ile uygular.<br>2) İki ardışık haftalık yoklamada en az %80 bağımsız sergiler.</td><td>'+t.method+'<br><em>Materyal:</em> '+t.mat+'</td><td>'+t.weeks+'</td></tr>').join('');
+
+  const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. '+t.name+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
+
+  lastHtml='<h2>'+lastTitle+'</h2><p><strong>Profil / Uyarlama Odağı:</strong> '+diagLabel+' · <strong>Not:</strong> Kurgusal/anonim çalışma taslağıdır.</p><h3>1. Eğitsel Performans Düzeyi</h3><p>'+perfText+'</p><h3>2. Uzun ve Kısa Dönemli Amaçlar, Öğretim Yöntemi ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>Uzun Dönemli Amaç (UDA)</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>Öğretim Yöntemi ve Materyal</th><th>Planlanan Süre</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi ve Sınav Uyarlamaları</h3><p>'+ADAPTS[diagEl.value]+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div>';
+
+  lastPlain=lastTitle+'\nProfil: '+diagLabel+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. '+t.name+' ('+t.weeks+') — '+t.desc+' | Yöntem: '+t.method).join('\n')+'\n\n3. UYARLAMALAR:\n'+ADAPTS[diagEl.value];
+
+  const outEl=document.getElementById('bepOutput');
+  outEl.innerHTML=lastHtml;
+  outEl.hidden=false;
+  const sec=document.getElementById('resultSec');
+  sec.hidden=false;
+  sec.scrollIntoView({behavior:'smooth',block:'start'});
+  notify('Otomatik '+pType+' taslağı oluşturuldu ('+targets.length+' hedef).');
+});
+
+const toast=document.getElementById('krToast');let tt;
+function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2600);}
+document.getElementById('dlBepDoc').addEventListener('click',()=>{
+  if(!lastHtml)return;
+  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+lastTitle+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h2{font-size:14pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}h3{font-size:11.5pt;color:#481332;margin-top:12pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt;text-align:left;vertical-align:top}th{background:#f3e8ef}</style></head><body>'+lastHtml+'<\/body><\/html>';
+  const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='KapsaRota-Otomatik-BEP.doc';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  notify('Word (.doc) dosyası indirildi.');
+});
+document.getElementById('printBep').addEventListener('click',()=>{if(lastHtml)window.print();});
+document.getElementById('copyBep').addEventListener('click',()=>{
+  if(!lastPlain)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastPlain).then(()=>notify('Panoya kopyalandı.')).catch(()=>fb(lastPlain));}else fb(lastPlain);
+});
+function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
+})();
+</script>
+<script src="rotaai.js" defer></script>
+</body>
+</html>
