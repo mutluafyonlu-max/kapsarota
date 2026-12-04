@@ -62,6 +62,7 @@
     <div class="eyebrow">KapsaRota · Okul Rehberlik Servisi Yayınları</div>
     <h1>Kurum Antetli A4 Veli Broşürleri ve Sınıf Sunumları</h1>
     <p>Okul adınızı girin; A4 baskıya ve Word (.doc) çıktısına hazır resmî veli bilgilendirme bültenini ya da uygulayıcı notlu 6 slaytlık akıllı tahta sunumunu anında hazırlayın.</p>
+  <div style="display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 12px;border-radius:999px;background:#ffffff24;border:1px solid #ffffff45;font-size:12.5px;font-weight:700;color:#fff">🔒 %100 Tarayıcınızda Çalışır · Sunucuya Veri Gönderilmez</div>
   </div>
 
   <section>
@@ -82,6 +83,8 @@
         <button type="button" class="chip" data-t="mahremiyet" aria-pressed="false">Mahremiyet ve Beden Güvenliği</button>
         <button type="button" class="chip" data-t="teknoloji" aria-pressed="false">Bilinçli Teknoloji ve Ekran Dengesi</button>
         <button type="button" class="chip" data-t="sinav" aria-pressed="false">Sınav Kaygısı ve Aile Desteği</button>
+        <button type="button" class="chip" data-t="devamsizlik" aria-pressed="false">Devamsızlık ve Okul Bağlılığı</button>
+        <button type="button" class="chip" data-t="ofke" aria-pressed="false">Öfke ve Ev İçi Sınırlar</button>
       </div>
       <div class="mode-tabs" role="tablist">
         <button type="button" class="mode-btn" data-m="brosur" aria-selected="true">A4 Veli Bülteni (Yazdır / Word)</button>
@@ -190,6 +193,42 @@ const PACKS={
       ['Deneme Sonrası Hata Analizi',['Her yanlışı 3 gruptan birine ayır: Bilgi eksiği · Dikkat/okuma hatası · Süre yetmemesi.','Bir sonraki haftanın ilk 25 dakikasını sadece bilgi eksiklerine ayır.'],'Uygulayıcı notu: KapsaRota’daki deneme analizi aracını hatırlatabilirsiniz.'],
       ['Sınav Sadece Bir Aşamadır',['Senin değerin bir sınav puanıyla ölçülmez.','Planlı çalışma, düzenli uyku ve gerektiğinde okul rehberlik desteğiyle bu süreci sağlıkla yönetebilirsin.'],'Uygulayıcı notu: Bireysel görüşme almak isteyen öğrenciler için rehberlik servisi randevu yolunu paylaşın.']
     ]
+  },
+  devamsizlik:{
+    title:'Okula Düzenli Devam ve Okul Bağlılığını Güçlendirme',
+    lead:'Sık devamsızlık yalnızca ders eksiği yaratmaz; çocuğun sınıf arkadaşlarından ve okul güveninden kopmasına yol açar. Erken farkındalık ve öngörülebilir sabah rutiniyle devamsızlık hızla azaltılabilir.',
+    doList:['Çanta hazırlama ve uyku saatini (en geç 21.30–22.00) akşamdan netleştirerek sabah stresini azaltın.','Okula gitmek istemediğinde tehdit yerine “Bugün okulda seni en çok ne zorluyor?” sorusuyla nedeni dinleyin.','Sınıf rehber öğretmeni ve rehberlik servisiyle aynı hafta iletişim kurup ortak karşılama planı yapın.','Düzenli gidilen günleri fark edip somut olarak takdir edin.'],
+    dontList:['Mazeretsiz “bugün de gitmesin” esnekliğini alışkanlığa dönüştürmeyin.','Sabahları yoğun kavga veya suçlama ortamıyla çocuğu okula göndermeyin.','Devamsızlık sınırına gelene kadar okul bilgilendirmesini ertelemeyin.'],
+    dialogTitle:'Örnek Ev İçi Görüşme Dili',
+    dialogAvoid:'Kaçınılması gereken: “Yine bahane uyduruyorsun, sınıfta kalınca görürsün!”',
+    dialogUse:'Yapıcı yaklaşım: “Sabahları hazırlanmak seni zorluyor, farkındayım. Okulda seni rahatsız eden bir şey varsa birlikte konuşalım; akşamdan çantanı hazırlayıp yarın sabahı kolaylaştıralım.”',
+    checks:['☐ Çanta ve kıyafet akşamdan hazır ediliyor.','☐ Hafta içi uyku saati düzenli takip ediliyor.','☐ Devamsızlık nedeni sınıf öğretmeniyle paylaşılıyor.','☐ Çocuğun okulda sevdiği en az bir etkinlik/kulüp var.'],
+    slides:[
+      ['Okula Düzenli Devam Neden Önemli?',['Her ders günü bir önceki öğrenmenin üzerine kurulur; sık kopuşlar “yapamıyorum” hissini büyütür.','Düzenli devam, arkadaşlık bağını ve okula aidiyeti güçlendirir.'],'Uygulayıcı notu: Öğrencilerden okulda en çok keyif aldıkları 1 anı veya dersi paylaşmalarını isteyin.'],
+      ['Okula Gelmeyi Zorlaştıran Nedenler',['Geç yatma, ders eksiği kaygısı veya akran anlaşmazlığı okula gelme isteğini azaltabilir.','Sorunu saklamak yerine paylaşmak çözümün ilk adımıdır.'],'Uygulayıcı notu: Devamsızlığın arkasında bazen akademik ya da sosyal kaygı olabileceğini hatırlatın.'],
+      ['Sabahı Kolaylaştıran 3 Rutin',['1. Akşamdan çanta ve kıyafet hazırlığı.','2. Yatmadan 45 dk önce ekranı bırakma.','3. Sabah 10 dakika erken uyanıp telaşsız kahvaltı.'],'Uygulayıcı notu: Basit bir sabah rutini kontrol listesi oluşturmalarını önerebilirsiniz.'],
+      ['Eksik Konu Biriktiğinde Ne Yapmalı?',['“Zaten yetişemem” deyip vazgeçmek yerine en temel 2 konudan başla.','Öğretmeninden ve DYK/etüt desteğinden yararlan.'],'Uygulayıcı notu: Küçük adımlarla telafinin mümkün olduğunu vurgulayın.'],
+      ['Okulda Destek Ekibin',['Sınıf rehber öğretmenin, branş öğretmenlerin ve Rehberlik Servisi zorlandığın her konuda yanında.'],'Uygulayıcı notu: Okul içi destek kanallarını hatırlatın.'],
+      ['Haftalık Hedefim',['Bu hafta 5 gün zamanında ve dinlenmiş olarak okulda olmak için bugün neyi değiştireceğim?'],'Uygulayıcı notu: Öğrencilerin tek bir somut adım seçmesiyle oturumu tamamlayın.']
+    ]
+  },
+  ofke:{
+    title:'Çocuklarda Öfke Yönetimi ve Sağlıklı Sınırlar',
+    lead:'Öfke doğal bir duygudur; sorun öfkeyi hissetmek değil, öfke anında kendine veya başkalarına zarar veren davranışlara yönelmektir. Sakin ve tutarlı yetişkin sınırları çocuğa öz-denetim öğretir.',
+    doList:['Öfke krizi anında uzun nasihat vermek yerine önce sakinleşme alanı ve 10 dakikalık mola tanıyın.','Duyguyu kabul edip davranışı sınırlandırın: “Öfkelenmeni anlıyorum ama eşyalara zarar veremezsin.”','Sakinleştikten sonra “Bir dahaki sefere sinirlendiğinde ne yapabilirsin?” sorusuyla alternatif üretin.','Kuralları az, net ve her gün tutarlı uygulayın.'],
+    dontList:['Çocuğun öfkesine bağırarak veya fiziksel ceza ile karşılık vermeyin.','Bir gün izin verip ertesi gün yasaklayan tutarsız sınırlar koymayın.','Çocuğu “huysuz / agresif” diye etiketlemeyin.'],
+    dialogTitle:'Örnek Ev İçi Görüşme Dili',
+    dialogAvoid:'Kaçınılması gereken: “Yeter artık! Senin yüzünden evde huzur kalmadı, odana git!”',
+    dialogUse:'Yapıcı yaklaşım: “Şu an çok sinirli olduğunu görüyorum. İkimiz de 10 dakika sakinleşelim, sonra bu konuyu bağırıp kırılmadan birlikte çözelim.”',
+    checks:['☐ Öfke anında ses tonumu yükseltmeden mola verebiliyorum.','☐ Duyguyu kabul edip zararlı davranışı net sınırlandırıyorum.','☐ Ev kuralları ebeveynler arasında tutarlı uygulanıyor.','☐ Sakinleşme sonrası çocuğun çabasını takdir ediyorum.'],
+    slides:[
+      ['Öfke Normal Bir Duygudur',['Herkes zaman zaman öfkelenir; öfke bize bir sınırımızın aşıldığını veya hayal kırıklığı yaşadığımızı söyler.','Önemli olan öfkeyi kırmadan ve zarar vermeden ifade edebilmektir.'],'Uygulayıcı notu: Duygu ile davranış arasındaki ayrımı netleştirin.'],
+      ['Öfkenin Bedensel Sinyalleri',['Kalbin hızlı atması, yüzün kızarması, yumrukların sıkılması ve sesin yükselmesi erken uyarılardır.','Bu sinyalleri erken fark edersek kontrolü kaybetmeden durabiliriz.'],'Uygulayıcı notu: Öğrencilere öfkelendiklerinde bedenlerinde ilk neyi hissettiklerini sorun.'],
+      ['Dur – Nefes Al – Seç',['1. DUR: İlk tepkiyi vermeden 5 saniye bekle.','2. NEFES AL: 4-4-4 nefesle bedeni sakinleştir.','3. SEÇ: Kavga etmek yerine konuşmayı veya ortamdan uzaklaşmayı seç.'],'Uygulayıcı notu: 3 adımı tahtaya yazıp kısa prova yaptırın.'],
+      ['Ben Diliyle İfade Etmek',['“Sen hep böylesin!” demek yerine “Sözüm kesildiğinde öfkeleniyorum, sıramı beklememi istiyorum” demek çatışmayı azaltır.'],'Uygulayıcı notu: İki örneği “Sen dili”nden “Ben dili”ne çevirtin.'],
+      ['Örnek Olay',['Oyun sırasında arkadaşın haksızlık yaptığını düşündüğün bir hamle yaptı ve çok sinirlendin. İlk 10 saniyede ne yaparsın?'],'Uygulayıcı notu: Fiziksel tepkinin sonuçlarını ve güvenli seçenekleri karşılaştırın.'],
+      ['Kendi Sakinleşme Kartım',['Beni en hızlı sakinleştiren 2 sağlıklı yöntem hangisi? (Su içmek, yürümek, nefes, güvendiğim biriyle konuşmak).'],'Uygulayıcı notu: Oturumu pozitif pekiştirmeyle kapatın.']
+    ]
   }
 };
 
@@ -202,7 +241,7 @@ function renderBrosur(){
   const sc=bSchool.value.trim()||'[OKUL / KURUM ADI] REHBERLİK SERVİSİ';
   const iss=bIssue.value.trim()||'Veli Bilgilendirme Bülteni';
   const au=bAuthor.value.trim()||'Okul PDR Servisi';
-  bSheet.innerHTML='<div class="b-antet"><div class="b-antet-left"><small>'+sc+'</small><h2>'+d.title+'</h2></div><div class="b-antet-right"><strong>'+iss+'</strong><br>'+au+'</div></div><p class="b-lead">'+d.lead+'</p><div class="b-cols"><div class="b-col"><h4>Aile İçin Önerilen Yaklaşımlar</h4><ul>'+d.doList.map(x=>'<li><span class="chk-sq" aria-hidden="true"></span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div><div class="b-col"><h4>Kaçınılması Gereken Tutumlar</h4><ul>'+d.dontList.map(x=>'<li><span class="chk-sq" aria-hidden="true"></span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div></div><div class="b-dialog"><h4>'+d.dialogTitle+'</h4><p><span class="ico-no" aria-hidden="true">!</span>'+d.dialogAvoid+'</p><p style="margin-bottom:0"><span class="ico-ok" aria-hidden="true">✓</span>'+d.dialogUse+'</p></div><div class="b-check"><strong>Haftalık Aile Öz-Değerlendirme Kontrol Listesi</strong><ul>'+d.checks.map(x=>'<li><span class="chk-sq" aria-hidden="true"></span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div><div class="b-foot"><span>Bilgilendirme amaçlıdır; bireysel destek için okul rehberlik servisine başvurabilirsiniz.</span><span>KapsaRota · Okul PDR Kaynağı</span></div>';
+  bSheet.innerHTML='<div class="b-antet"><div class="b-antet-left"><small>'+sc+'</small><h2>'+d.title+'</h2></div><div class="b-antet-right"><strong>'+iss+'</strong><br>'+au+'</div></div><p class="b-lead">'+d.lead+'</p><div class="b-cols"><div class="b-col"><h4>Aile İçin Önerilen Yaklaşımlar</h4><ul>'+d.doList.map(x=>'<li><span class="chk-sq" aria-hidden="true"></span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div><div class="b-col"><h4>Kaçınılması Gereken Tutumlar</h4><ul>'+d.dontList.map(x=>'<li><span class="chk-sq" aria-hidden="true"></span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div></div><div class="b-dialog"><h4>'+d.dialogTitle+'</h4><p><span class="ico-no" aria-hidden="true">!</span>'+d.dialogAvoid+'</p><p style="margin-bottom:0"><span class="ico-ok" aria-hidden="true">✓</span>'+d.dialogUse+'</p></div><div class="b-check"><strong>Haftalık Aile Öz-Değerlendirme Kontrol Listesi</strong><ul>'+d.checks.map(x=>'<li><span class="chk-sq" aria-hidden="true"></span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div><div class="b-foot"><span>Bilgilendirme amaçlıdır; bireysel destek için okul rehberlik servisine başvurabilirsiniz.</span><span>MEB RPD Yönetmeliği çerçevesinde · KapsaRota</span></div>';
 }
 
 function renderSlide(){

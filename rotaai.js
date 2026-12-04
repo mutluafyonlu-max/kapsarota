@@ -178,7 +178,7 @@ a{color:var(--wine)}
 .greet strong{color:var(--wine);display:block;font-size:13.5px;margin-bottom:2px}
 .greet-close{position:absolute;top:5px;right:6px;border:0;background:transparent;color:#7a687c;padding:2px 6px;font-size:16px;line-height:1;border-radius:6px}
 .greet-close:hover{background:#f6edf3;color:var(--wine)}
-.launcher{display:flex;align-items:center;gap:9px;box-shadow:0 6px 24px #4813324d;background:linear-gradient(135deg,#5a133b,#8c1d59);color:#fff;border-radius:999px;padding:8px 16px 8px 9px;border:2px solid #fff;font-weight:750;font-size:14.5px}
+.launcher{display:inline-flex;align-items:center;justify-content:center;gap:0;width:52px;height:52px;box-shadow:0 6px 20px #4813324d;background:linear-gradient(135deg,#5a133b,#8c1d59);color:#fff;border-radius:50%;padding:0;border:2px solid #fff;font-weight:750;font-size:13.5px;transition:width .2s,border-radius .2s,padding .2s}.launcher .fab-label{display:none;white-space:nowrap;margin-left:7px}@media(hover:hover){.launcher:hover{width:auto;border-radius:999px;padding:6px 14px 6px 7px}.launcher:hover .fab-label{display:inline}}
 .launcher:hover{filter:brightness(1.06)}
 .robot{display:inline-grid;place-items:center;width:38px;height:38px;background:#fff0f7;border-radius:14px;flex:none}
 .robot svg{width:32px;height:32px}
@@ -271,7 +271,7 @@ function mount() {
       </div>
       <button class="launcher" type="button" aria-expanded="false" aria-controls="rota-panel" aria-label="Rota Vişne Adam asistanını aç">
         <span class="robot">${robot}</span>
-        <span>Rota Vişne Adam</span>
+        <span class="fab-label">Rota Vişne Adam</span>
       </button>
     </div>
     <section class="panel" id="rota-panel" aria-label="Rota Vişne Adam örnek asistanı" hidden>
