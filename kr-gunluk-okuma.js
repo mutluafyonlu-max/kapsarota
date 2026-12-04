@@ -66,7 +66,7 @@ function render() {
   const bookCard = document.querySelector('[data-reading="today"]');
   if (bookCard) {
     const [kind, type, title, url, desc] = readings[((count % readings.length) + readings.length) % readings.length];
-    bookCard.querySelector("[data-read-type]").textContent = (kindLabels[kind] || kind) + " · " + type;
+    const prefix = kindLabels[kind] || kind; bookCard.querySelector("[data-read-type]").textContent = type.toLocaleLowerCase("tr").startsWith(prefix.split(" ")[0].toLocaleLowerCase("tr")) ? "Günün Kitabı · " + type : "Günün Kitabı · " + prefix + " · " + type;
     bookCard.querySelector("[data-read-title]").textContent = title;
     bookCard.querySelector("[data-read-summary]").textContent = desc;
     bookCard.querySelector("[data-read-url]").href = url;
