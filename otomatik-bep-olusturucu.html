@@ -94,11 +94,21 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       </label>
       <label class="field">Tanı / İhtiyaç Profili
         <select id="bepDiag">
-          <option value="oog">Özel Öğrenme Güçlüğü (Disleksi / Diskalkuli)</option>
-          <option value="dehb">Dikkat Eksikliği ve Hiperaktivite (DEHB)</option>
+          <option value="disleksi">Özel Öğrenme Güçlüğü — Disleksi (Okuma)</option>
+          <option value="disgrafi">Özel Öğrenme Güçlüğü — Disgrafi (Yazma)</option>
+          <option value="diskalkuli">Özel Öğrenme Güçlüğü — Diskalkuli (Matematik)</option>
+          <option value="dehb">Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB)</option>
           <option value="osb">Otizm Spektrum Bozukluğu (OSB)</option>
-          <option value="zihin">Hafif Düzeyde Zihinsel Yetersizlik</option>
+          <option value="zihin_hafif">Hafif Düzeyde Zihinsel Yetersizlik</option>
+          <option value="zihin_orta">Orta Düzeyde Zihinsel Yetersizlik</option>
+          <option value="zihin_agir">Ağır Düzeyde Zihinsel Yetersizlik</option>
+          <option value="gorme_az">Görme Yetersizliği (Az Gören)</option>
+          <option value="gorme_total">Görme Yetersizliği (Total / Braille)</option>
           <option value="isitme">İşitme Yetersizliği</option>
+          <option value="dil_konusma">Dil ve Konuşma Güçlüğü</option>
+          <option value="bedensel">Bedensel / Ortopedik Yetersizlik</option>
+          <option value="suregen">Süreğen Hastalık / Evde Eğitim</option>
+          <option value="duygusal">Duygusal ve Davranışsal Uyum Güçlüğü</option>
           <option value="zep">Özel Yetenekli Öğrenci (ZEP / BİLSEM)</option>
         </select>
       </label>
@@ -117,6 +127,23 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       </label>
       <label class="field">Eğitim-Öğretim Yılı
         <input type="text" id="bepYear" value="2026-2027" maxlength="15">
+      </label>
+      <label class="field">Başlangıç Tarihi (MEB BEP)
+        <input type="date" id="bepStart" value="2026-09-14">
+      </label>
+      <label class="field">Bitiş / Değerlendirme Tarihi
+        <input type="date" id="bepEnd" value="2027-01-15">
+      </label>
+      <label class="field">Eğitim Ortamı
+        <select id="bepEnv">
+          <option value="Genel Eğitim Sınıfı (Kaynaştırma / Bütünleştirme)">Genel Eğitim Sınıfı (Kaynaştırma / Bütünleştirme)</option>
+          <option value="Genel Eğitim Sınıfı + Destek Eğitim Odası">Genel Eğitim Sınıfı + Destek Eğitim Odası</option>
+          <option value="Özel Eğitim Sınıfı">Özel Eğitim Sınıfı</option>
+          <option value="Evde / Hastanede Eğitim Ortamı">Evde / Hastanede Eğitim Ortamı</option>
+        </select>
+      </label>
+      <label class="field">Sorumlu Kişi / Birim
+        <input type="text" id="bepResp" value="Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli" maxlength="90">
       </label>
     </div>
 
@@ -330,12 +357,22 @@ const SKILLS_BY_BAND={
 };
 
 const ADAPTS={
-  oog:'Metinler kısa paragraflara bölünür, 12–14 punto okunaklı yazı tipi kullanılır, yazılı sınavlarda BEP kararıyla ek süre (%25–50) ve gerekirse sözlü destek sağlanır. TYMM ölçme yaklaşımı doğrultusunda süreç odaklı gözlem formu ve performans göreviyle desteklenir.',
-  dehb:'Öğrenci ön-orta sıraya oturtulur, görevler 10–15 dakikalık parçalara bölünür, soru kökündeki olumsuz ifadeler kalın vurgulanır ve kısa hareket molası tanınır. Görev geçişlerinde görsel zamanlayıcı kullanılır.',
-  osb:'Görsel günlük çizelge ve 2 dk önceden geçiş uyarısı kullanılır; mecaz yerine açık ve doğrudan soru kökleri, sakin ortam ve yardım/mola kartı desteklenir.',
-  zihin:'Her derste 1–2 işlevsel öğrenme çıktısına odaklanılır, çoktan seçmeli şık sayısı 3’e indirilir, somut materyal, model olma ve ek süre sağlanır.',
-  isitme:'Öğrenci öğretmenin yüzünü net görebileceği ön sıraya oturtulur, yönergeler yazılı verilir, dinleme bölümleri görsel/yazılı uyarlanır.',
-  zep:'Tekrarlayıcı alıştırma yerine TYMM Zenginleştirme yaklaşımıyla derinleştirme, açık uçlu problem çözme, portfolyo/performans değerlendirmesi ve BİLSEM ile uyumlu destek eğitim odası planlanır.'
+  disleksi:'Metinler kısa paragraflara bölünür, 12–14 punto okunaklı yazı tipi ve renkli satır kılavuzu kullanılır; yazılı sınavlarda BEP kararıyla ek süre (%25–50) ve gerekirse sesli okuma/okuyucu desteği sağlanır.',
+  disgrafi:'Yazılı yanıt yükü azaltılır; boşluk doldurma, eşleştirme veya sözlü değerlendirme seçenekleri sunulur. Geniş satır aralıklı kâğıt, yazma şablonu ve yazım hızından bağımsız değerlendirme uygulanır.',
+  diskalkuli:'İşlemler somut-yarı somut-soyut sırasıyla öğretilir; basamak değeri tablosu, renkli kareli kâğıt, adım kartları ve BEP kararıyla temel işlem referans şeması sağlanır.',
+  dehb:'Öğrenci ön-orta sıraya oturtulur, görevler 10–15 dakikalık parçalara bölünür, soru kökündeki olumsuz ifadeler kalın vurgulanır, görsel zamanlayıcı ve kısa hareket molası tanınır.',
+  osb:'Görsel günlük çizelge ve 2 dk önceden geçiş uyarısı kullanılır; mecaz yerine açık ve doğrudan soru kökleri, sakin ortam, yapılandırılmış görev sırası ve yardım/mola kartı desteklenir.',
+  zihin_hafif:'Her derste 1–2 işlevsel öğrenme çıktısına odaklanılır, çoktan seçmeli şık sayısı 3’e indirilir, somut materyal, model olma ve ek süre sağlanır.',
+  zihin_orta:'Günlük yaşam ve öz-bakım işlevselliği ön planda tutulur; görev analiziyle küçük basamaklar, fiziksel/model ipucu, görsel iletişim kartları ve birebir uygulama esas alınır.',
+  zihin_agir:'Temel iletişim, duyusal uyarım, güvenli hareket ve temel öz-bakım becerileri önceliklendirilir; fiziksel yardım, taktil/işitsel uyaran ve fizyoterapist/aile iş birliğiyle bireysel rutin kurulur.',
+  gorme_az:'En az 16–18 punto yüksek kontrastlı (mat kâğıt) materyaller hazırlanır; öğrenci tahtayı net görebileceği ve parlamayan ön sıraya oturtulur, büyüteç/optik araç ve ek süre sağlanır.',
+  gorme_total:'Materyaller Braille alfabesi, kabartma şekiller veya ekran okuyucu uyumlu dijital metin olarak sunulur; sözlü betimleme, dokunsal model ve okuyucu/kodlayıcı desteği sağlanır.',
+  isitme:'Öğrenci öğretmenin yüzünü ve dudak hareketlerini net görebileceği ön sıraya oturtulur, yönergeler yazılı ve görsel destekle verilir, dinleme bölümleri yazılı uyarlanır.',
+  dil_konusma:'Sözlü yanıtlarda acele edilmez ve cümle tamamlanmaz; görsel destek kartları, alternatif yazılı/işaretli yanıt seçenekleri ve dil-konuşma terapistiyle eş güdümlü pekiştirme kullanılır.',
+  bedensel:'Sınıf ve sıra ergonomisi fiziksel erişime uygun düzenlenir; ince motor/yazma güçlüğü varsa geniş tutma araçları, tablet/klavye desteği, sözlü sınav veya kodlayıcı ve ek süre sağlanır.',
+  suregen:'Tedavi/hastane takvimine göre esnek devamsızlık ve telafi planı yapılır; yorgunluk durumunda sınavlar bölünmüş oturumlarla veya MEB Evde Eğitim Kılavuzu kapsamında yürütülür.',
+  duygusal:'Öngörülebilir sınıf kuralları, sakinleşme/mola kartı, olumlu davranış pekiştirmesi ve kriz öncesi erken uyarı sinyallerine yönelik rehberlik servisiyle haftalık izleme uygulanır.',
+  zep:'Tekrarlayıcı alıştırma yerine TYMM Zenginleştirme yaklaşımıyla derinleştirme, açık uçlu problem çözme, portfolyo değerlendirmesi ve BİLSEM ile uyumlu destek eğitim odası planlanır.'
 };
 
 const skillList=document.getElementById('skillList');
@@ -406,6 +443,12 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const diffLabel=pType==='ZEP'?'Farklılaştırma: Zenginleştirme':'Farklılaştırma: Destekleme';
   const code=document.getElementById('bepCode').value.trim()||'ÖĞR-01';
   const year=document.getElementById('bepYear').value.trim()||'2026-2027';
+  const startRaw=document.getElementById('bepStart').value;
+  const endRaw=document.getElementById('bepEnd').value;
+  const fmtDate=d=>d?d.split('-').reverse().join('.'):'—';
+  const dateRange=fmtDate(startRaw)+' – '+fmtDate(endRaw);
+  const envVal=document.getElementById('bepEnv').value;
+  const respVal=document.getElementById('bepResp').value.trim()||'Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli';
   const areaLabel=areaEl.options[areaEl.selectedIndex].text;
   const diagLabel=diagEl.options[diagEl.selectedIndex].text;
   const strengths=[], targets=[];
@@ -424,11 +467,11 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const col2Title=isTymm?'TYMM Öğrenme Çıktısı / UDA':'Uzun Dönemli Amaç (UDA)';
   const col4Title=isTymm?'Farklılaştırma ('+(pType==='ZEP'?'Zenginleştirme':'Destekleme')+') &amp; Ölçme Aracı':'Öğretim Yöntemi, Ölçme ve Materyal';
 
-  const rowsHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'</td><td><small style="color:#781c50;font-weight:700">'+t.tag+'</small><br><strong>'+t.name+'</strong><br><small>'+t.desc+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+t.support+' ile uygular.<br>2) İki ardışık haftalık yoklamada en az %80 bağımsız sergiler.</td><td>'+t.method+'<br><em>Ölçme &amp; Materyal:</em> '+t.mat+'</td><td>'+t.weeks+'</td></tr>').join('');
+  const rowsHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'</td><td><small style="color:#781c50;font-weight:700">'+t.tag+'</small><br><strong>'+t.name+'</strong><br><small>'+t.desc+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+t.support+' ile uygular.<br>2) İki ardışık haftalık yoklamada en az %80 bağımsız sergiler.</td><td>'+t.method+'<br><em>Ölçme &amp; Materyal:</em> '+t.mat+'</td><td>'+t.weeks+'<br><small>'+dateRange+'</small></td><td>'+envVal+'<br><small>'+respVal+'</small></td></tr>').join('');
 
   const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. '+t.name+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
 
-  lastHtml='<h2>'+lastTitle+'</h2><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+pType+' · '+diffLabel+'</div><div><strong>Müfredat Çerçevesi:</strong> '+curLabel+'</div><div><strong>Profil / Uyarlama:</strong> '+diagLabel+'</div><div><strong>Gizlilik Notu:</strong> Anonim / kurgusal çalışma taslağıdır.</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+perfText+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+col2Title+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+col4Title+'</th><th>Planlanan Süre</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav ve Programlar Arası (SDB) Uyarlamalar</h3><p>'+ADAPTS[diagEl.value]+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p>';
+  lastHtml='<h2>'+lastTitle+'</h2><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+pType+' · '+diffLabel+'</div><div><strong>Müfredat Çerçevesi:</strong> '+curLabel+'</div><div><strong>Profil / Uyarlama:</strong> '+diagLabel+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+dateRange+'</div><div><strong>Eğitim Ortamı:</strong> '+envVal+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+respVal+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+perfText+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+col2Title+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+col4Title+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav ve Programlar Arası (SDB) Uyarlamalar</h3><p>'+ADAPTS[diagEl.value]+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p>';
 
   lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.tag+'] '+t.name+' ('+t.weeks+') — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR:\n'+ADAPTS[diagEl.value];
 

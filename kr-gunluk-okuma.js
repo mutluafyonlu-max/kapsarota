@@ -19,13 +19,13 @@ const readings = [
 ];
 
 const films = [
-  ["Özel Eğitim · Disleksi (2007)", "Yerdeki Yıldızlar / Her Çocuk Özeldir (Taare Zameen Par)", "https://www.kadrandergi.com.tr/?p=7968", "Disleksi yaşayan 8 yaşındaki Ishaan’ın, onu anlayan bir öğretmenle değişen okul ve yaşam öyküsü."],
+  ["Özel Eğitim · Disleksi (2007)", "Yerdeki Yıldızlar / Her Çocuk Özeldir (Taare Zameen Par)", "https://tr.wikipedia.org/wiki/Taare_Zameen_Par", "Disleksi yaşayan 8 yaşındaki Ishaan’ın, onu anlayan bir öğretmenle değişen okul ve yaşam öyküsü."],
   ["Kapsayıcılık · Empati (2017)", "Mucize (Wonder)", "https://tr.wikipedia.org/wiki/Mucize_(film,_2017)", "Farklılıklarla birlikte yaşama, akran zorbalığını aşma ve okul-aile dayanışması üzerine sıcak bir film."],
-  ["Çocuk Psikolojisi · Animasyon (2015)", "Ters Yüz (Inside Out)", "https://www.beinconnect.com.tr/film/ters-yuz", "Neşe, Üzüntü, Öfke, Korku ve Tiksinti duygularının çocukların uyum ve büyüme sürecindeki rolünü anlatır."],
+  ["Çocuk Psikolojisi · Animasyon (2015)", "Ters Yüz (Inside Out)", "https://tr.wikipedia.org/wiki/Ters_Y%C3%BCz", "Neşe, Üzüntü, Öfke, Korku ve Tiksinti duygularının çocukların uyum ve büyüme sürecindeki rolünü anlatır."],
   ["Özel Eğitim · Otizm (2010)", "Temple Grandin", "https://en.wikipedia.org/wiki/Temple_Grandin_(film)", "Otizmli bilim insanı Temple Grandin’in görsel düşünme gücünü ve destekleyici eğitimin etkisini anlatan biyografi."],
-  ["Psikolojik Danışma · Travma (1997)", "Can Dostum (Good Will Hunting)", "https://www.buseterim.com.tr/tr/eglence/kultur-sanat/hafizalara-kazinan-5-ogretmen-filmi", "Üstün yetenekli bir gencin psikolojik danışma sürecinde güven bağı kurarak potansiyeliyle yüzleşmesi."],
-  ["Rehberlik · Öğretmenlik (1989)", "Ölü Ozanlar Derneği (Dead Poets Society)", "https://www.speakeragency.com.tr/blog/kisisel-gelisim-ve-motivasyon-icin-izlemeniz-gereken-20-film-onerisi", "Bireyin kendi sesini bulması, eleştirel düşünme ve ilham veren öğretmen rehberliği üzerine klasik yapım."],
-  ["Özel Eğitim · Serebral Palsi (1989)", "Sol Ayağım (My Left Foot)", "https://kureansiklopedi.com/tr/detay/sol-ayagim-film-98834", "Serebral palsili Christy Brown’un ailesinin desteği ve kararlılığıyla sanata uzanan gerçek yaşam öyküsü."],
+  ["Psikolojik Danışma · Travma (1997)", "Can Dostum (Good Will Hunting)", "https://tr.wikipedia.org/wiki/Can_Dostum_(film,_1997)", "Üstün yetenekli bir gencin psikolojik danışma sürecinde güven bağı kurarak potansiyeliyle yüzleşmesi."],
+  ["Rehberlik · Öğretmenlik (1989)", "Ölü Ozanlar Derneği (Dead Poets Society)", "https://tr.wikipedia.org/wiki/%C3%96l%C3%BC_Ozanlar_Derne%C4%9Fi", "Bireyin kendi sesini bulması, eleştirel düşünme ve ilham veren öğretmen rehberliği üzerine klasik yapım."],
+  ["Özel Eğitim · Serebral Palsi (1989)", "Sol Ayağım (My Left Foot)", "https://tr.wikipedia.org/wiki/Sol_Aya%C4%9F%C4%B1m_(film)", "Serebral palsili Christy Brown’un ailesinin desteği ve kararlılığıyla sanata uzanan gerçek yaşam öyküsü."],
   ["Okul İklimi · Rehberlik (2004)", "Koro (Les Choristes)", "https://tr.wikipedia.org/wiki/Koro_(film)", "Zorlayıcı davranışlar sergileyen öğrencilerin katı disiplin yerine müzik ve güven bağıyla dönüşümü."],
   ["Özel Eğitim · Otizm (1988)", "Yağmur Adam (Rain Man)", "https://tr.wikipedia.org/wiki/Ya%C4%9Fmur_Adam", "Otizm, rutinlere bağlılık ve iki kardeşin birbirini anlama yolculuğu üzerine Oscar ödüllü klasik."]
 ];
