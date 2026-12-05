@@ -62,6 +62,12 @@
   <section class="no-print">
     <h2>Program Ayarlarını Seçin</h2>
     <div class="form-grid">
+      <label class="field">Öğrenci Kodu / Adı (İsteğe Bağlı)
+        <input type="text" id="pStudent" value="ÖĞR-01" maxlength="40">
+      </label>
+      <label class="field">Sınıf / Hafta Aralığı
+        <input type="text" id="pWeek" value="8. Sınıf · 1. Hafta" maxlength="40">
+      </label>
       <label class="field">Hedef Sınav
         <select id="pExam"><option value="LGS">LGS (8. Sınıf)</option><option value="TYT">YKS · TYT Hazırlık</option><option value="SAY">YKS · Sayısal (TYT + AYT)</option><option value="EA">YKS · Eşit Ağırlık (TYT + AYT)</option></select>
       </label>
@@ -105,6 +111,10 @@ function build(){
   const ex=document.getElementById('pExam').value, hrs=Number(document.getElementById('pHours').value);
   const w1=document.getElementById('pWeak1').value, w2=document.getElementById('pWeak2').value;
   const blocks=hrs*2;
+  const stName=(document.getElementById('pStudent')&&document.getElementById('pStudent').value.trim())||'ÖĞR-01';
+  const wkTxt=(document.getElementById('pWeek')&&document.getElementById('pWeek').value.trim())||'Haftalık Plan';
+  const minsPerSession=Math.round((hrs*60)/3);
+  const blksPerSession=Math.max(1,Math.round(blocks/3));
   const secDers=ex==='LGS'?'İnkılap / Din / İngilizce':ex==='SAY'?'Fizik / Kimya / Biyoloji':ex==='EA'?'Edebiyat / Tarih / Coğrafya':'Sosyal / Fen Temel';
   const days=[
     ['Pazartesi', w1+' — Konu Tekrarı + 20 Soru', w2+' — Paragraf / Uygulama', 'Yanlış Defteri Kontrolü (15 dk)'],
@@ -116,7 +126,7 @@ function build(){
     ['Pazar', 'Dinlenme ve Sosyal Etkinlik', 'Haftalık Değerlendirme (20 dk)', 'Gelecek Hafta 2 Ana Hedef Belirleme']
   ];
   const rows=days.map(d=>'<tr><th>'+d[0]+'</th><td>'+d[1]+'</td><td>'+d[2]+'</td><td>'+d[3]+'</td><td>[ ]</td></tr>').join('');
-  lastHtml='<h2>2026–2027 '+ex+' Haftalık Çalışma Programı ('+hrs+' Saat / '+blocks+' Odak Bloku)</h2><p><strong>Öncelikli Dersler:</strong> '+w1+' ve '+w2+' · <strong>Yöntem:</strong> 25 dk odak + 5 dk mola (Pomodoro) ve haftalık yanlış defteri tekrarı.</p><div class="table-scroll"><table><thead><tr><th>Gün</th><th>1. Blok (Öncelik)</th><th>2. Blok (Pekiştirme)</th><th>3. Blok (Tekrar / Analiz)</th><th>Tamamlandı</th></tr></thead><tbody>'+rows+'</tbody></table></div><p style="font-size:13.5px;color:#55485a;margin-top:10px"><strong>Koçluk Notu:</strong> Tüm blokların %80’ini tamamlamak mükemmeliyetçi olup hiç başlamamaktan çok daha verimlidir. Uyku düzenini (en az 7–8 saat) koruyun.</p>';
+  lastHtml='<h2>2026–2027 '+ex+' Haftalık Çalışma Programı ('+hrs+' Saat / '+blocks+' Odak Bloku)</h2><p><strong>Öğrenci / Dönem:</strong> '+stName+' · '+wkTxt+' · <strong>Toplam Süre:</strong> Günlük '+hrs+' saat ('+(hrs*60)+' dk · '+blocks+' odak bloku)<br><strong>Öncelikli Dersler:</strong> '+w1+' ve '+w2+' · <strong>Yöntem:</strong> 25 dk odak + 5 dk mola (Pomodoro) ve haftalık yanlış defteri tekrarı.</p><div class="table-scroll"><table><thead><tr><th>Gün</th><th>1. Oturum ('+minsPerSession+' dk · '+blksPerSession+' blok)</th><th>2. Oturum ('+minsPerSession+' dk · '+blksPerSession+' blok)</th><th>3. Oturum ('+minsPerSession+' dk · '+blksPerSession+' blok)</th><th>Tamamlandı</th></tr></thead><tbody>'+rows+'</tbody></table></div><p style="font-size:13.5px;color:#55485a;margin-top:10px"><strong>Koçluk Notu:</strong> Tüm blokların %80’ini tamamlamak mükemmeliyetçi olup hiç başlamamaktan çok daha verimlidir. Uyku düzenini (en az 7–8 saat) koruyun.</p>';
   document.getElementById('planSheet').innerHTML=lastHtml;
 }
 document.getElementById('buildPlanBtn').addEventListener('click',()=>{build();notify('Haftalık çalışma programı güncellendi.');});

@@ -104,6 +104,9 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       </label>
       <label class="field">Sınıf Düzeyi (2026–2027)
         <select id="bepGrade">
+          <optgroup label="Okul Öncesi">
+            <option value="0">Okul Öncesi (TYMM · 36–72 Ay)</option>
+          </optgroup>
           <optgroup label="İlkokul">
             <option value="1">1. Sınıf (TYMM)</option>
             <option value="2">2. Sınıf (TYMM)</option>
@@ -182,6 +185,9 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       <label class="field">Sorumlu Kişi / Birim
         <input type="text" id="bepResp" value="Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli" maxlength="90">
       </label>
+      <label class="field">Özel Materyal (İsteğe Bağlı)
+        <input type="text" id="bepMat" value="" maxlength="100" placeholder="Boş bırakılırsa hedefe göre önerilir">
+      </label>
     </div>
 
     <div class="tymm-strip" id="tymmStatus" aria-live="polite"></div>
@@ -221,7 +227,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 
 <script>
 (function(){'use strict';
-const TYMM_GRADES=new Set(['1','2','3','5','6','7','9','10','11']);
+const TYMM_GRADES=new Set(['0','1','2','3','5','6','7','9','10','11']);
 function getBand(g){
   const n=Number(g);
   if(n<=4) return 'ilkokul';
@@ -229,8 +235,20 @@ function getBand(g){
   return 'lise';
 }
 function getLevelLabel(g){
+  if(g==='0') return 'Okul Öncesi';
   const b=getBand(g);
   return b==='ilkokul'?'İlkokul':(b==='ortaokul'?'Ortaokul':'Lise');
+}
+function getAreaLabel(area,g){
+  const n=Number(g);
+  if(area==='turkce') return n===0?'Dil ve Erken Okuryazarlık':(n<=8?'Türkçe':'Türk Dili ve Edebiyatı');
+  if(area==='mat') return n===0?'Erken Matematik ve Kavramlar':'Matematik ve Problem Çözme';
+  if(area==='fen') return n===0?'Doğa, Keşif ve Günlük Yaşam':(n<=3?'Hayat Bilgisi':(n<=8?'Fen Bilimleri':'Fizik / Kimya / Biyoloji'));
+  if(area==='ingilizce') return n===0?'Erken Yabancı Dil Farkındalığı':'İngilizce / Yabancı Dil';
+  if(area==='ozbakim') return 'Öz Bakım, İletişim ve Günlük Yaşam';
+  if(area==='sosyal') return 'Sosyal-Duygusal Öğrenme (SDB) ve Uyum';
+  if(area==='bagimsiz') return 'Bağımsız Çalışma ve Görev Takibi';
+  return 'ZEP Araştırma, Proje ve Zenginleştirme';
 }
 
 // [Alan/Beceri Etiketi, Öğrenme Çıktısı / Beceri, Süreç Bileşeni / Ölçüt, Destekleme/Öğretim Yöntemi, Ölçme Aracı & Materyal]
@@ -484,8 +502,8 @@ function updateTymmStrip(){
   const diffMode=typeEl.value==='ZEP'?'Zenginleştirme (ZEP)':'Destekleme (BEP)';
   const planUrl=Number(g)<=8?'https://tymm.meb.gov.tr/taslak-cerceve-planlari/temel-egitim':'https://tymm.meb.gov.tr/taslak-cerceve-planlari/ortaogretim';
   if(isTymm){
-    tymmStatusEl.innerHTML='<span class="tymm-pill">TYMM Aktif · '+g+'. Sınıf</span><span>2026–2027 eğitim-öğretim yılında <strong>'+g+'. sınıf</strong> Türkiye Yüzyılı Maarif Modeli kapsamındadır. Taslak <strong>'+diffMode+'</strong> farklılaştırması ve öğrenme çıktısı diliyle hazırlanır. (<a href="'+planUrl+'" target="_blank" rel="noopener noreferrer">MEB Çerçeve Planı</a>)</span>';
-    step2TitleEl.textContent='2. Adım · '+g+'. Sınıf TYMM Öğrenme Çıktılarını 1–5 Arası Puanlayın';
+    tymmStatusEl.innerHTML='<span class="tymm-pill">TYMM Aktif · '+g+'. Sınıf</span><span>2026–2027 eğitim-öğretim yılında <strong>'+(g==='0'?'Okul Öncesi (36–72 Ay)':g+'. sınıf')+'</strong> Türkiye Yüzyılı Maarif Modeli kapsamındadır. Taslak <strong>'+diffMode+'</strong> farklılaştırması ve öğrenme çıktısı diliyle hazırlanır. (<a href="'+planUrl+'" target="_blank" rel="noopener noreferrer">MEB Çerçeve Planı</a>)</span>';
+    step2TitleEl.textContent=(g==='0'?'2. Adım · Okul Öncesi TYMM':'2. Adım · '+g+'. Sınıf TYMM')+' Öğrenme Çıktılarını 1–5 Arası Puanlayın';
   }else{
     tymmStatusEl.innerHTML='<span class="tymm-pill alt">Mevcut Program · '+g+'. Sınıf</span><span>2026–2027 yılında <strong>'+g+'. sınıfta</strong> mevcut öğretim programı uygulanmaya devam eder; taslak <strong>'+diffMode+'</strong> uyarlamaları ve süreç odaklı ölçme araçlarıyla hazırlanır.</span>';
     step2TitleEl.textContent='2. Adım · '+g+'. Sınıf Kazanım / Becerilerini 1–5 Arası Puanlayın';
@@ -527,7 +545,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const g=gradeEl.value;
   const isTymm=TYMM_GRADES.has(g);
   const levelLabel=getLevelLabel(g);
-  const gradeText=g+'. Sınıf ('+levelLabel+')';
+  const gradeText=g==='0'?'Okul Öncesi (36–72 Ay)':(g+'. Sınıf ('+levelLabel+')');
   const curLabel=isTymm?'Türkiye Yüzyılı Maarif Modeli (TYMM) — Öğrenme Çıktısı':'Mevcut MEB Öğretim Programı — Kazanım';
   const diffLabel=pType==='ZEP'?'Farklılaştırma: Zenginleştirme':'Farklılaştırma: Destekleme';
   const code=document.getElementById('bepCode').value.trim()||'ÖĞR-01';
@@ -539,7 +557,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const envVal=document.getElementById('bepEnv').value;
   const respVal=document.getElementById('bepResp').value.trim()||'Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli';
   const schoolVal=document.getElementById('bepSchool').value.trim()||'T.C. [İL/İLÇE] [OKUL ADI] MÜDÜRLÜĞÜ';
-  const areaLabel=areaEl.options[areaEl.selectedIndex].text;
+  const areaLabel=getAreaLabel(areaEl.value,g);
   const diagLabel=diagEl.options[diagEl.selectedIndex].text;
   const strengths=[], targets=[];
   items.forEach((it,i)=>{
@@ -557,7 +575,20 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const col2Title=isTymm?'TYMM Öğrenme Çıktısı / UDA':'Uzun Dönemli Amaç (UDA)';
   const col4Title=isTymm?'Farklılaştırma ('+(pType==='ZEP'?'Zenginleştirme':'Destekleme')+') &amp; Ölçme Aracı':'Öğretim Yöntemi, Ölçme ve Materyal';
 
-  const rowsHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'</td><td><small style="color:#781c50;font-weight:700">'+t.tag+'</small><br><strong>'+t.name+'</strong><br><small>'+t.desc+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+t.support+' ile uygular.<br>2) İki ardışık haftalık yoklamada en az %80 bağımsız sergiler.</td><td>'+t.method+'<br><em>Ölçme &amp; Materyal:</em> '+t.mat+'</td><td>'+t.weeks+'<br><small>'+dateRange+'</small></td><td>'+envVal+'<br><small>'+respVal+'</small></td></tr>').join('');
+  const customMat=document.getElementById('bepMat').value.trim();
+  const sDt=startRaw?new Date(startRaw+'T00:00:00'):new Date(2026,8,14);
+  const eDt=endRaw?new Date(endRaw+'T00:00:00'):new Date(2027,0,15);
+  const totalDays=Math.max(14,Math.round((eDt-sDt)/86400000));
+  const stepDays=Math.max(7,Math.floor(totalDays/Math.max(1,targets.length)));
+  const fmtD=dt=>String(dt.getDate()).padStart(2,'0')+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+dt.getFullYear();
+  const rowsHtml=targets.map((t,idx)=>{
+    const tStart=new Date(sDt.getTime()+idx*stepDays*86400000);
+    const tEndRaw=idx===targets.length-1?eDt:new Date(Math.min(eDt.getTime(),tStart.getTime()+(stepDays-1)*86400000));
+    const subRange=fmtD(tStart)+' – '+fmtD(tEndRaw);
+    const wks=Math.max(1,Math.round((tEndRaw-tStart)/604800000));
+    const matTxt=customMat?customMat+' · '+t.mat:t.mat;
+    return '<tr><td>'+(idx+1)+'</td><td><small style="color:#781c50;font-weight:700">'+t.tag+'</small><br><strong>'+t.name+'</strong><br><small>'+t.desc+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+t.support+' ile uygular.<br>2) İki ardışık haftalık yoklamada en az %80 bağımsız sergiler.</td><td>'+t.method+'<br><em>Ölçme &amp; Materyal:</em> '+matTxt+'</td><td>'+wks+' Hafta<br><small>'+subRange+'</small></td><td>'+envVal+'<br><small>'+respVal+'</small></td></tr>';
+  }).join('');
 
   const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. '+t.name+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
 

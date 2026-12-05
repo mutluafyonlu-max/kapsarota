@@ -1,4 +1,4 @@
-<!doctype html>
+<h3>2. Destek Eğitim Odası Haftalık Çizelgesi (Azami '+maxD+' Saat · Bire Bir / En Fazla 3 Öğrenci)</h3><div class="table-scroll"><table><thead><tr><th>Gün</th><th>Planlanan Süre</th><th>Ders / Uygulama Düzeni</th><th>Sorumlu Öğretmen</th></tr></thead><tbody>'+schedRows+'</tbody></table></div><!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -107,28 +107,43 @@ const BANK={
   okuma:[
     'Harf ve sesleri doğru eşleştirerek açık/kapalı heceleri okur.',
     '50–80 kelimelik metni satır atlamadan kendi hızında okur.',
+    'Noktalama işaretlerine dikkat ederek sesli okuma yapar.',
     'Okuduğu metindeki kişi, yer ve olay (5N1K) sorularını yanıtlar.',
+    'Metindeki olayları oluş sırasına göre sıralar.',
     'Kısa paragrafın ana fikrini kendi sözcükleriyle ifade eder.',
-    'İki basamaklı yazılı yönergeyi sırasıyla uygular.'
+    'Bağlamdan bilmediği sözcüğün anlamını tahmin eder.',
+    'İki basamaklı yazılı ders yönergesini sırasıyla uygular.',
+    'Verilen konuda 3–4 anlamlı cümlelik kısa paragraf yazar.',
+    'Yazısını teslim öncesi temel yazım ölçütlerine göre kontrol eder.'
   ],
   mat:[
-    'İki ve üç basamaklı sayıları basamak değerine göre okur.',
-    'Eldeli toplama işlemlerini basamak kaydırmadan yapar.',
+    'İki ve üç basamaklı sayıları basamak değerine göre okur ve yazar.',
+    'Doğal sayıları büyükten küçüğe sıralar ve karşılaştırır.',
+    'Eldeli toplama işlemlerini basamak kaydırmadan doğru yapar.',
     'Onluk bozarak çıkarma işlemlerini doğru tamamlar.',
+    'Ritmik sayma ve temel çarpma işlemlerini görselle çözer.',
+    'Eşit paylaştırma ve temel bölme işlemini uygular.',
     'Tek işlemli günlük yaşam problemlerinde doğru işlemi seçer.',
-    'Saat okuma ve temel para hesabı uygulamalarını yapar.'
+    'İki adımlı günlük problemlerde verilen-istenen ilişkisini kurar.',
+    'Saat okuma ve temel para hesabı uygulamalarını yapar.',
+    'Basit tablo ve sütun grafiğinden istenen bilgiyi okur.'
   ],
   ozbakim:[
     'Ders araç gereçlerini görsel listeye bakarak sıraya hazırlar.',
     'Ders ve teneffüs geçişlerini 2 dk uyarısıyla sakin tamamlar.',
-    'Zorlandığı görevde uygun biçimde yardım veya mola ister.',
+    'Zorlandığı görevde uygun biçimde yardım veya mola kartı kullanır.',
     '10–15 dakikalık bireysel çalışmada dikkatini sürdürür.',
-    'Sınıf içi temel kural ve nezaket davranışlarını sergiler.'
+    '3–4 adımlı sınıf etkinliğini sırasıyla tamamlar.',
+    'Akranla ikili/küçük grup çalışmasında sırasını bekler.',
+    'Öfke veya kaygı anında seçtiği 1 sakinleşme tekniğini uygular.',
+    'Kişisel temizlik ve temel öz bakım adımlarını düzenli uygular.',
+    'Sınıf içi temel kural ve nezaket davranışlarını sergiler.',
+    'Ev-okul çalışma ve çanta hazırlama rutinini takip eder.'
   ]
 };
 
 const areaEl=document.getElementById('kArea'), listEl=document.getElementById('kdfList'), hEl=document.getElementById('kHours'), calcEl=document.getElementById('hourCalc');
-let states=['evet','kismen','hayir','hayir','kismen'];
+let states=['evet','kismen','hayir','hayir','kismen','evet','kismen','hayir','kismen','hayir'];
 
 function updateCalc(){
   const h=Math.max(10,Math.min(45,Number(hEl.value)||30));
@@ -151,7 +166,7 @@ function renderKdf(){
   });
   listEl.querySelectorAll('.kbtn').forEach(b=>b.addEventListener('click',()=>{states[Number(b.dataset.i)]=b.dataset.st;renderKdf();}));
 }
-areaEl.addEventListener('change',()=>{states=['evet','kismen','hayir','hayir','kismen'];renderKdf();});
+areaEl.addEventListener('change',()=>{states=['evet','kismen','hayir','hayir','kismen','evet','kismen','hayir','kismen','hayir'];renderKdf();});
 renderKdf();
 
 let lastHtml='';
@@ -160,8 +175,15 @@ document.getElementById('genKdfBtn').addEventListener('click',()=>{
   const {h,maxD}=updateCalc();
   const can=[], need=[];
   items.forEach((t,i)=>{ if(states[i]==='evet')can.push(t); else need.push({t,st:states[i]}); });
-  const bopRows=(need.length?need:[{t:items[0],st:'kismen'}]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+x.t+'</strong></td><td>'+(x.st==='hayir'?'Model olma + görsel/fiziksel ipucu':'Sözel ipucu + ipucunu silikleştirme')+'</td><td>İki ardışık haftada %80 bağımsız</td><td>[ ] Başladı · [ ] Gelişiyor · [ ] Kazandı</td></tr>').join('');
+  const bopRows=(need.length?need:[{t:items[0],st:'kismen'}]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+x.t+'</strong></td><td>'+(x.st==='hayir'?'Model olma + görsel/fiziksel ipucu':'Sözel ipucu + ipucunu silikleştirme')+'</td><td>'+(t.st==='hayir'?'Model olma ile 3/4 denemede (%75)':'İki ardışık haftada bağımsız 4/5 (%80)')+'</td><td>[ ] Başladı · [ ] Gelişiyor · [ ] Kazandı</td></tr>').join('');
 
+  const days5=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
+  const baseH=Math.floor(maxD/5), remH=maxD%5;
+  const schedRows=days5.map((dy,i)=>{
+    const dh=baseH+(i<remH?1:0);
+    const ders=dh>0?(targets[i%targets.length]?areaLabel+' (Bire Bir / En Fazla 3 Öğrenci)':'Pekiştirme / Destek'):'Planlanmadı';
+    return '<tr><th>'+dy+'</th><td><strong>'+dh+' Saat</strong></td><td>'+ders+'</td><td></td></tr>';
+  }).join('')+'<tr><th>Toplam (Üst Sınır)</th><td><strong>'+maxD+' Saat / '+h+' Saat (%'+Math.round((maxD/h)*100)+')</strong></td><td colspan="2">BEP Geliştirme Birimi kararıyla ders dağılımı kesinleştirilir.</td></tr>';
   lastHtml='<h2>Kaba Değerlendirme (KDF), BÖP ve Destek Eğitim Odası Planı</h2><p><strong>Öğrenci Kodu:</strong> '+code+' · <strong>Kademe:</strong> '+grade+' · <strong>Alan:</strong> '+areaName+' · <strong>Haftalık Ders / Maks. Destek Odası:</strong> '+h+' / '+maxD+' saat</p><h3>1. Kaba Değerlendirme Özeti</h3><p><strong>Yapabildikleri:</strong> '+(can.length?can.join(' '):'Temel becerilerde destekle başlanacaktır.')+'</p><p><strong>Öncelikli Destek Gerektiren Beceriler:</strong> '+(need.length?need.map(x=>x.t).join(' '):'Genelleme çalışması planlanır.')+'</p><h3>2. Bireyselleştirilmiş Öğretim Planı (BÖP)</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>Öğretim Hedefi</th><th>Öğretim Yöntemi ve İpucu Düzeyi</th><th>Başarı Ölçütü</th><th>İzleme Durumu</th></tr></thead><tbody>'+bopRows+'</tbody></table></div><h3>3. Destek Eğitim Odası Haftalık Çizelgesi (Maks. '+maxD+' Saat · Bire Bir / En Fazla 3 Öğrenci)</h3><div class="table-scroll"><table><thead><tr><th>Gün</th><th>Ders Saati</th><th>Çalışılacak BÖP Hedefi</th><th>Görevli Öğretmen</th><th>Oturum Katılım / İmza</th></tr></thead><tbody><tr><td>Pazartesi</td><td>[__. Ders]</td><td>Hedef 1</td><td>[Öğretmen]</td><td>[ ]</td></tr><tr><td>Çarşamba</td><td>[__. Ders]</td><td>Hedef 2</td><td>[Öğretmen]</td><td>[ ]</td></tr><tr><td>Cuma</td><td>[__. Ders]</td><td>Haftalık Yoklama ve Genelleme</td><td>[Öğretmen]</td><td>[ ]</td></tr></tbody></table></div>';
 
   document.getElementById('kdfOut').innerHTML=lastHtml;

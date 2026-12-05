@@ -394,7 +394,7 @@ function mount() {
   const cookieEl = document.getElementById('kr-cookie');
   try { if (sessionStorage.getItem(GREET_KEY) === '1') greet.hidden = true; } catch (_) {}
   if (cookieEl && !cookieEl.hidden) greet.hidden = true;
-  if (!greet.hidden) {
+  greet.hidden = true; if (false) {
     setTimeout(() => { if (panel.hidden) greet.hidden = true; }, 6500);
   }
 
