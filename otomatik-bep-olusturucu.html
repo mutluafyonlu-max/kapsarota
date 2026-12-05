@@ -189,10 +189,10 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
         <input type="text" id="bepYear" value="2026-2027" maxlength="15">
       </label>
       <label class="field">Başlangıç Tarihi (MEB BEP)
-        <input type="date" id="bepStart" value="2026-09-14">
+        <input type="date" id="bepStart" value="2026-09-14" required>
       </label>
       <label class="field">Bitiş / Değerlendirme Tarihi
-        <input type="date" id="bepEnd" value="2027-01-15">
+        <input type="date" id="bepEnd" value="2027-01-15" required>
       </label>
       <label class="field">Eğitim Ortamı
         <select id="bepEnv">
@@ -203,7 +203,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
         </select>
       </label>
       <label class="field">Sorumlu Kişi / Birim
-        <input type="text" id="bepResp" value="Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli" maxlength="90">
+        <input type="text" id="bepResp" value="Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli" maxlength="90" required>
       </label>
       <label class="field">Özel Materyal (İsteğe Bağlı)
         <input type="text" id="bepMat" value="" maxlength="100" placeholder="Boş bırakılırsa hedefe göre önerilir">
@@ -503,6 +503,36 @@ document.getElementById('copyBep').addEventListener('click',()=>{
   if(!lastPlain)return;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastPlain).then(()=>notify('Panoya kopyalandı.')).catch(()=>fb(lastPlain));}else fb(lastPlain);
 });
+
+
+(function initMebFormValidation(){
+  const btn=document.getElementById('buildBepBtn');
+  if(!btn) return;
+  btn.addEventListener('click', function(ev){
+    const s=document.getElementById('bepStart');
+    const e=document.getElementById('bepEnd');
+    const r=document.getElementById('bepResp');
+    if(!s || !e || !r) return;
+    if(!s.value || !e.value){
+      ev.stopImmediatePropagation();
+      if(typeof notify==='function') notify('MEB 2018 formu için başlangıç ve bitiş tarihlerini eksiksiz girin.');
+      (!s.value ? s : e).focus();
+      return;
+    }
+    if(e.value < s.value){
+      ev.stopImmediatePropagation();
+      if(typeof notify==='function') notify('Bitiş/değerlendirme tarihi başlangıç tarihinden önce olamaz.');
+      e.focus();
+      return;
+    }
+    if(!r.value.trim()){
+      ev.stopImmediatePropagation();
+      if(typeof notify==='function') notify('MEB 2018 formu için sorumlu kişi/birim alanını doldurun.');
+      r.focus();
+      return;
+    }
+  }, true);
+})();
 
 (function initKdfAndLocalDraft(){
   const DRAFT_KEY='kapsarota_bep_draft_v1';
