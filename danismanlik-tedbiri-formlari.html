@@ -20,12 +20,36 @@
 textarea.doc-edit{width:100%;min-height:360px;padding:15px;border:1.5px solid #c5bede;border-radius:12px;font:14px/1.6 system-ui,sans-serif;color:#231b26;margin-top:10px}
 @media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}textarea.doc-edit{border:0;height:auto}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "5395 sayılı Kanun danışmanlık tedbiri kararını kim verir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Danışmanlık tedbiri kararı, 5395 sayılı Çocuk Koruma Kanunu kapsamında Çocuk Mahkemesi (veya görevli Aile/Asliye Hukuk Mahkemesi) tarafından verilir; il/ilçe koordinasyonuyla okul rehber öğretmenine veya RAM uzmanına görevlendirilir. Okul disiplin sürecinden tamamen ayrıdır."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Danışmanlık tedbiri EK-1 ile EK-5 formları hangi sırayla düzenlenir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Uygulama başlangıcında ön değerlendirme ve uygulama planı (EK-1/EK-2), süreç içinde oturum ve 3 aylık dönem izleme raporları (EK-3/EK-4), tedbirin sonlandırılması veya uzatılması aşamasında ise sonuç değerlendirme raporu (EK-5) hazırlanır."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header>
   <nav aria-label="Ana menü">
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px">KapsaRota</a>
-    <a href="yeni-calismalarimiz.html#kutuphane">12 Vaka Bankası</a>
+    <a href="yeni-calismalarimiz.html#kutuphane">15 Vaka Bankası</a>
     <a href="standart-dosya-kodlari-160.html">160 Dosya Kodları</a>
     <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
   </nav>
@@ -92,7 +116,7 @@ function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=se
 document.getElementById('dlWord').addEventListener('click',()=>{
   const val=box.value;
   const body=val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').split(/\n\n+/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
-  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>5395 Tedbir Formu</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5}p{margin:0 0 8pt}</style></head><body>'+body+'<\/body><\/html>';
+  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>5395 Tedbir Formu</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5}p{margin:0 0 8pt}</style></head><body>'+body+'<hr style="margin-top:12pt;border:0;border-top:1pt solid #666"><table style="width:100%;border-collapse:collapse;margin-top:8pt"><thead><tr><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Okul Müdürü / Birim Başkanı</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Rehber Öğretmen / PDR</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Sınıf / Branş Öğretmeni</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Veli / Yasal Temsilci</th></tr></thead><tbody><tr><td style="border:1pt solid #666;height:40pt;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td></tr></tbody></table><p style="font-size:8.5pt;color:#555;margin-top:6pt"><strong>Resmî Uyarı:</strong> Bu doküman KapsaRota üzerinden üretilen <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurum onayı ile resmîleştirilir.</p><\/body><\/html>';
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='KapsaRota-5395-'+active+'.doc';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);

@@ -24,6 +24,30 @@
 .out-box{border:1.5px solid #c99fb8;border-radius:14px;padding:20px;background:#fff;margin-top:14px}
 @media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}section{border:0;padding:0;margin:0}.out-box{border:0;padding:0}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Destek Eğitim Odası haftalık ders saati %40 sınırı nasıl hesaplanır?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "MEB Özel Eğitim Hizmetleri Yönetmeliği Madde 25/1 uyarınca bir öğrenciye destek eğitim odasında verilebilecek haftalık ders saati, öğrencinin haftalık toplam ders saatinin en fazla %40'ı kadardır (örneğin 30 saatte en fazla 12 saat, 35 saatte en fazla 14 saat)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kaba Değerlendirme Formu (KDF) ile BÖP arasındaki fark nedir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KDF, öğrencinin bir dersteki başlangıç performansını belirler; BÖP (Bireyselleştirilmiş Öğretim Planı) ise KDF sonuçlarına göre seçilen kısa dönemli hedeflerin hangi yöntem, materyal ve ölçütlerle işleneceğini ayrıntılandırır."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header>
@@ -31,7 +55,7 @@
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px">KapsaRota</a>
     <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
     <a href="zep-ozel-yetenekliler.html">ZEP &amp; BİLSEM</a>
-    <a href="yeni-calismalarimiz.html">12 Vaka Bankası</a>
+    <a href="yeni-calismalarimiz.html">15 Vaka Bankası</a>
   </nav>
 </header>
 <main>
@@ -50,7 +74,7 @@
       <label class="field">Değerlendirme Alanı<select id="kArea"><option value="okuma">Okuma-Yazma ve Anlama</option><option value="mat">Matematik ve İşlem</option><option value="ozbakim">Öz-Bakım ve Günlük Yaşam</option></select></label>
       <label class="field">Haftalık Toplam Ders Saati<input type="number" id="kHours" value="35" min="10" max="45"></label>
     </div>
-    <div class="calc-pill" id="hourCalc">MEB Md. 25/1 sınırı (%40): En fazla 14 ders saati destek eğitim odası planlanabilir.</div>
+    <div class="calc-pill" id="hourCalc">MEB Md. 25/1 sınırı (%40): Öğrencinin haftalık ders saatine göre dinamik hesaplanır.</div>
 
     <h3 style="margin-top:20px">2. Adım · Kaba Değerlendirme Formu (KDF) İşaretlemesi</h3>
     <div id="kdfList"></div>
@@ -141,7 +165,7 @@ const toast=document.getElementById('krToast');let tt;
 function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2600);}
 document.getElementById('dlKdfDoc').addEventListener('click',()=>{
   if(!lastHtml)return;
-  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>KDF ve BOP Plani</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h2{font-size:14pt;color:#481332;border-bottom:1.5pt solid #761c4c}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt;text-align:left}th{background:#f3e8ef}</style></head><body>'+lastHtml+'<\/body><\/html>';
+  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>KDF ve BOP Plani</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h2{font-size:14pt;color:#481332;border-bottom:1.5pt solid #761c4c}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt;text-align:left}th{background:#f3e8ef}</style></head><body>'+lastHtml+'<hr style="margin-top:12pt;border:0;border-top:1pt solid #666"><table style="width:100%;border-collapse:collapse;margin-top:8pt"><thead><tr><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Okul Müdürü / Birim Başkanı</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Rehber Öğretmen / PDR</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Sınıf / Branş Öğretmeni</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Veli / Yasal Temsilci</th></tr></thead><tbody><tr><td style="border:1pt solid #666;height:40pt;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td></tr></tbody></table><p style="font-size:8.5pt;color:#555;margin-top:6pt"><strong>Resmî Uyarı:</strong> Bu doküman KapsaRota üzerinden üretilen <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurum onayı ile resmîleştirilir.</p><\/body><\/html>';
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='KapsaRota-KDF-BOP-DestekOdasi.doc';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);

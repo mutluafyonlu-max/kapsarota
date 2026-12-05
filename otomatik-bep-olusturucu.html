@@ -36,6 +36,38 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0 14px;padding:12px;background:#faf5f8;border:1px solid #e8d8e3;border-radius:10px;font-size:13.5px}
 @media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}section{border:0;padding:0;margin:0}.output-box{border:0;padding:0}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2026–2027 TYMM uyumlu BEP hangi sınıflarda uygulanır?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "2026–2027 eğitim-öğretim yılında Türkiye Yüzyılı Maarif Modeli (TYMM) ilkokul 1, 2, 3; ortaokul 5, 6, 7 ve ortaöğretim hazırlık, 9, 10, 11. sınıflarda uygulanır. 4, 8 ve 12. sınıflarda mevcut öğretim programı devam eder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "KapsaRota BEP Oluşturucu hangi tanı gruplarını ve MEB form alanlarını içerir?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Araç; disleksi, disgrafi, diskalkuli, DEHB, OSB, hafif-orta-ağır zihinsel yetersizlik, az gören ve Braille görme yetersizliği, işitme, dil-konuşma, bedensel yetersizlik, süreğen hastalık, duygusal uyum ve özel yetenek (ZEP) dâhil 16 tanı profili ile MEB 2018 BEP kapak, başlangıç-bitiş tarihi, ortam, sorumlu kişi, revizyon geçmişi ve imza bloğunu Word (.doc) olarak üretir."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Oluşturulan BEP taslağı sunucuya kaydedilir mi?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hayır. Araç %100 kullanıcının tarayıcısında yerel olarak çalışır; sunucuya hiçbir öğrenci verisi gönderilmez. Çıktı çalışma taslağıdır ve kurumun BEP Geliştirme Birimi onayıyla resmîleştirilir."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header>
@@ -119,8 +151,13 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
           <option value="fen">Hayat Bilgisi / Fen Bilimleri</option>
           <option value="sosyal">Sosyal-Duygusal Öğrenme (SDB) ve Uyum</option>
           <option value="bagimsiz">Bağımsız Çalışma ve Görev Takibi</option>
+          <option value="ingilizce">İngilizce / Temel Yabancı Dil</option>
+          <option value="ozbakim">Öz Bakım, İletişim ve Günlük Yaşam</option>
           <option value="zepproje">ZEP Araştırma, Proje ve Zenginleştirme</option>
         </select>
+      </label>
+      <label class="field">Okul / Kurum Adı (BEP Kapak Anteti)
+        <input type="text" id="bepSchool" value="T.C. [İL/İLÇE] [OKUL ADI] MÜDÜRLÜĞÜ" maxlength="90">
       </label>
       <label class="field">Öğrenci Kodu (Anonim)
         <input type="text" id="bepCode" value="ÖĞR-01" maxlength="20" placeholder="Gerçek ad girmeyin">
@@ -353,6 +390,58 @@ const SKILLS_BY_BAND={
       ['Akademik Sunum & Rapor','Özet, bulgu ve kaynakçalı rapor + sunum','Çalışmasını akademik rapor formatında yazar ve 5 dakikalık savunma yapar.','Akademik yazım şablonu ve jüri provası','Rapor ve sunum analitik rubriği'],
       ['SDB · Kariyer & Denge','Uzun soluklu proje motivasyonu ve stres yönetimi','Akademik sınav temposu ile proje/BİLSEM üretimini dengeli planlar.','Zaman-enerji denge planı ve rehberlik görüşmesi','Öz-yansıtma ve hedef günlüğü']
     ]
+  },
+  ingilizce:{
+    ilkokul:[
+      ['Dinleme · Selamlaşma','Temel selamlaşma ve sınıf yönergelerini anlama','Günlük İngilizce selamlaşma ve tek adımlı sınıf yönergelerini görselle eşleştirir.','Görsel kartlar, şarkı/ritim ve model tekrar','Resimli sözcük kartları, gözlem formu'],
+      ['Söz Varlığı · Sayı/Renk','Temel renk, sayı ve nesne adlarını tanıma','Günlük 10 temel sözcüğü görsel karttan seçer ve söyler.','Eşleştirme oyunu ve renkli kartlarla tekrar','Eşleştirme çalışma kâğıdı, kontrol listesi'],
+      ['Konuşma · Kendini Tanıtma','Adını ve yaşını kısa kalıpla söyleme','“My name is...” gibi iki temel iletişim kalıbını ipucuyla kullanır.','Kukla/rol oynama ve cümle şeridi desteği','Konuşma kontrol listesi'],
+      ['Okuma · Görsel Eşleme','Kısa sözcükleri resimle eşleştirme','Büyük puntolu basit İngilizce sözcükleri ilgili görselle eşleştirir.','Kelime-resim kartları ve renk kodlama','Çalışma yaprağı'],
+      ['Yazma · Kopyalama','Temel sözcükleri bakarak doğru yazma','Model sözcükleri geniş satırlı kâğıda harf atlamadan yazar.','Noktalı izleme ve kelime bankası desteği','Yazma şablonu'],
+      ['Kültürel Farkındalık','Kısa görselli hikâyeyi takip etme','Resimli kısa İngilizce öyküdeki ana karakteri ve olayı gösterir.','Sesli-görselli okuma ve jest desteği','Gözlem formu']
+    ],
+    ortaokul:[
+      ['Dinleme · Anahtar Bilgi','Kısa diyalogda zaman/yer bilgisini yakalama','Yavaş ve anlaşılır kısa diyalogda saat, gün veya mekan bilgisini işaretler.','Metin destekli dinleme ve anahtar sözcük vurgulama','Dinleme çalışma kâğıdı, kontrol listesi'],
+      ['Okuma · Kısa Metin','Günlük rutin metninde 3 açık soruyu yanıtlama','50–70 kelimelik basit İngilizce metinde Who/Where/When sorularını çözer.','Sözlük/ipucu kutusu ve renkli işaretleme','Uyarlanmış okuma kartları'],
+      ['Söz Varlığı · Tematik','Ünite temel kelimelerini bağlamda kullanma','Ünitedeki 12 temel sözcüğü görsel/cümle eşleştirmesiyle kullanır.','Görsel kelime duvarı ve dijital/kâğıt flashcard','Kelime kontrol listesi'],
+      ['Dil Bilgisi · Basit Yapı','Geniş/şimdiki zamanda basit olumlu cümle','Özne-fiil sırasına dikkat ederek 3 basit cümle kurar.','Renk kodlu cümle kurma şeridi','Yapı şablonu, çalışma kâğıdı'],
+      ['Yazma · Kısa Kartpostal','3–4 cümlelik kısa tanıtım/not yazma','Cümle başlatıcılarla kendini veya hobisini tanıtan kısa not yazar.','Model paragraf ve sözcük bankası','Performans görevi rubriği'],
+      ['Konuşma · Günlük İfade','İhtiyaç veya tercihini kısa kalıpla belirtme','Sınıf içi ikili diyalogda 2–3 kısa soru-cevap yürütür.','Diyalog kartları ve eşli prova','Gözlem formu']
+    ],
+    lise:[
+      ['Okuma · Bilgi Çıkarma','Kısa bilgilendirici metinde ana fikri bulma','100–120 kelimelik sadeleştirilmiş metnin konusunu ve 2 detayını belirler.','Anahtar kelime kutusu ve paragraf bölme','Okuma değerlendirme formu'],
+      ['Söz Varlığı · Akademik','Günlük ve mesleki temel ifadeleri tanıma','Sık kullanılan 15 bağlam ifadesini eşleştirme/boşluk doldurmada kullanır.','Tematik kavram kartları ve örnek cümleler','Kelime kontrol listesi'],
+      ['Dinleme · Görsel Destekli','Alt yazılı/metinli kısa kaydı anlama','Görsel veya kısa metin desteğiyle temel bilgi sorularını yanıtlar.','Bölünmüş dinleme ve tekrar hakkı','Dinleme çalışma yaprağı'],
+      ['Yazma · Kısa E-posta','4–5 cümlelik kısa bilgilendirme mesajı','Giriş, amaç ve kapanış kalıplarıyla kısa mesaj/özet yazar.','Yapılandırılmış yazma şablonu','Analitik yazma rubriği'],
+      ['Konuşma · Hazırlıklı','Kısa bir konuyu ipucu kartıyla aktarma','İlgi alanı veya günlük yaşam konusunda 1 dakikalık hazırlıklı konuşma yapar.','Anahtar sözcük kartı ve bireysel prova','Sunum kontrol listesi'],
+      ['Sınav Uyarlaması','Çoktan seçmeli sorularda kök analizi','Soru kökündeki ipucu sözcükleri bulup şık eleme stratejisi uygular.','Örnek soru çözüm şeması ve ek süre','Süre/strateji takip formu']
+    ]
+  },
+  ozbakim:{
+    ilkokul:[
+      ['Öz Bakım · Hijyen','El yıkama ve temel kişisel temizlik adımları','Görsel adım kartıyla yemek öncesi/sonrası el yıkamayı bağımsız uygular.','Görev analizi, model olma ve görsel adım şeridi','Öz bakım kontrol listesi, gözlem formu'],
+      ['Giyinme & Düzen','Mont/ayakkabı ve kişisel eşya toplama','Okula geliş-gidişte montunu asar ve çantasını toplar.','İleri/geri zincirleme ve fiziksel ipucu azaltma','Günlük rutin çizelgesi'],
+      ['Beslenme Becerisi','Beslenme saatinde araç-gereç kullanımı','Kaşık-çatal kullanarak ve peçete desteğiyle beslenme rutinini tamamlar.','Modelleme ve uyarlanmış kavrama araçları','Gözlem formu'],
+      ['Temel İletişim','İhtiyacını sözlü veya görsel kartla bildirme','Su, tuvalet veya mola ihtiyacını anlaşılır biçimde ifade eder.','PECS/görsel iletişim kartları ve anında pekiştirme','İletişim takip çizelgesi'],
+      ['Güvenlik Becerisi','Sınıf/okul içi temel güvenlik kuralları','Tehlikeli nesnelerden uzak durur ve sırada/koridorda güvenle hareket eder.','Görsel uyarı sembolleri ve uygulamalı prova','Güvenlik kontrol listesi'],
+      ['Motor & Günlük Yaşam','Makas, tutkal ve temel ince motor görevleri','Uyarlanmış araçlarla basit kesme, yapıştırma ve taşıma yapar.','Ergonomik materyal ve kademeli el desteği','Performans gözlem formu']
+    ],
+    ortaokul:[
+      ['Öz Bakım · Ergenlik','Kişisel bakım ve hijyen rutinini sürdürme','Günlük temizlik ve düzenli görünüm adımlarını hatırlatıcı listeyle uygular.','Görsel günlük kontrol listesi ve aile iş birliği','Öz bakım takip çizelgesi'],
+      ['Günlük Yaşam · Para','Okul kantini/market temel alışveriş becerisi','Basit tutarları tanır, ödeme yapar ve para üstünü kontrol eder.','Gerçekçi rol oynama ve örnek para kartları','Performans görevi, gözlem formu'],
+      ['Zaman & Ulaşım','Ders zili, saat ve okul içi yön bulma','Ders programına bakarak doğru sınıfa/atölyeye zamanında geçer.','Renk kodlu ders programı ve okul haritası','Gözlem formu'],
+      ['İşlevsel Okuma','Uyarı levhaları ve günlük bilgi okuma','Çıkış, acil durum, kantin listesi ve temel tabela bilgilerini okur.','Gerçek yaşam fotoğraf kartları','Kontrol listesi'],
+      ['Ev & Sınıf Sorumluluğu','Basit düzenleme ve temizlik görevi tamamlama','Verilen 3 adımlı sınıf/atölye düzen görevini sırasıyla bitirir.','Görev analizi kartı ve olumlu pekiştirme','Sorumluluk çizelgesi'],
+      ['Güvenli İletişim','Yabancı/acil durumda yardım isteme','Acil iletişim kartındaki bilgileri kullanarak güvenli yetişkinden yardım ister.','Acil durum kartı ve senaryo provası','Gözlem formu']
+    ],
+    lise:[
+      ['Bağımsız Yaşam','Günlük bütçe ve temel alışveriş planlama','Haftalık harçlık veya basit liste alışverişini planlayıp hesaplar.','Bütçe şablonu ve uygulamalı market provası','Performans değerlendirme formu'],
+      ['Mesleki Hazırlık','Atölye/iş ortamı temel kurallarına uyum','İş güvenliği, zamanında başlama ve yönerge izleme adımlarını uygular.','Görsel atölye kontrol listesi ve iş koçluğu','Atölye gözlem rubriği'],
+      ['Toplumsal Uyum','Toplu taşıma ve kamu alanı kuralları','Sıra bekleme, kart basma ve uygun ses tonu kurallarını uygular.','Sosyal öykü ve uygulamalı alan provası','Kontrol listesi'],
+      ['Dijital Güvenlik','Telefon ve temel dijital işlemlerde güvenlik','Şifre paylaşmama, bilinmeyen aramaları reddetme kurallarını uygular.','Senaryo kartları ve aile bilgilendirmesi','Güvenlik kontrol listesi'],
+      ['Sağlık & Randevu','İlaç/sağlık rutini ve temel acil bilgi','Kendi acil iletişim bilgilerini bilir, rahatsızlık durumunda yardım ister.','Kişisel bilgi kartı ve rol oynama','Öz değerlendirme formu'],
+      ['Öz Savunuculuk','Kendi güçlü yönlerini ve desteğini ifade etme','İhtiyaç duyduğu uyarlamayı öğretmenine veya yöneticisine saygıyla iletir.','İfade şablonları ve bireysel prova','Gözlem formu']
+    ]
   }
 };
 
@@ -449,6 +538,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const dateRange=fmtDate(startRaw)+' – '+fmtDate(endRaw);
   const envVal=document.getElementById('bepEnv').value;
   const respVal=document.getElementById('bepResp').value.trim()||'Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli';
+  const schoolVal=document.getElementById('bepSchool').value.trim()||'T.C. [İL/İLÇE] [OKUL ADI] MÜDÜRLÜĞÜ';
   const areaLabel=areaEl.options[areaEl.selectedIndex].text;
   const diagLabel=diagEl.options[diagEl.selectedIndex].text;
   const strengths=[], targets=[];
@@ -471,7 +561,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
 
   const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. '+t.name+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
 
-  lastHtml='<h2>'+lastTitle+'</h2><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+pType+' · '+diffLabel+'</div><div><strong>Müfredat Çerçevesi:</strong> '+curLabel+'</div><div><strong>Profil / Uyarlama:</strong> '+diagLabel+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+dateRange+'</div><div><strong>Eğitim Ortamı:</strong> '+envVal+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+respVal+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+perfText+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+col2Title+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+col4Title+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav ve Programlar Arası (SDB) Uyarlamalar</h3><p>'+ADAPTS[diagEl.value]+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p>';
+  lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+schoolVal+'</div><h2 style="margin:4px 0 2px">'+lastTitle+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+pType+' · '+diffLabel+'</div><div><strong>Müfredat Çerçevesi:</strong> '+curLabel+'</div><div><strong>Profil / Uyarlama:</strong> '+diagLabel+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+dateRange+'</div><div><strong>Eğitim Ortamı:</strong> '+envVal+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+respVal+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+perfText+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+col2Title+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+col4Title+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav ve Programlar Arası (SDB) Uyarlamalar</h3><p>'+ADAPTS[diagEl.value]+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+fmtDate(startRaw)+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge bir <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurumunuzun BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
 
   lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.tag+'] '+t.name+' ('+t.weeks+') — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR:\n'+ADAPTS[diagEl.value];
 
