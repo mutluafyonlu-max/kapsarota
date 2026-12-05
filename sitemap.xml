@@ -1,155 +1,249 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.kapsarota.com/</loc>
     <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehber-bep.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehber-danismanlik-tedbiri.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehber-egitim-tedbiri.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehber-pdr-dokumanlari.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehber-egitim-koclugu.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehber-ozel-egitim.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehber-rotaai.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehber-hakkimizda.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehber-materyaller.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/rehberler.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/bep-hazirlama-programi.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/bep-dosyasi-ornekleri.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/danismanlik-tedbiri-oturum-planlari.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/lgs-haftalik-calisma-programi.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/yks-sayisal-calisma-programi.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/yks-esit-agirlik-calisma-programi.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/egitim-tedbiri-karari-nedir.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/deneme-analizi-nasil-yapilir.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/sinif-rehberlik-dosyasi-evraklari.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/ucretsiz-ogrenci-koclugu.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/lgs-net-hesaplama.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/calisma-programi-olustur.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/deneme-analizi-araci.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/ucretsiz-egitim-materyalleri.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.kapsarota.com/bep-ve-ozel-egitim.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.kapsarota.com/rehberlik-ve-tedbir.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.kapsarota.com/sinav-ve-kocluk.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.kapsarota.com/bep-toplanti-tutanaklari.html</loc>
+    <loc>https://www.kapsarota.com/rehberler.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.kapsarota.com/bep-donem-sonu-paketi.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/pdr-toplanti-ve-mevzuat.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/bugun-ne-okusam.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/uygulama-kutuphanesi.html</loc>
+    <loc>https://www.kapsarota.com/rehber-hakkimizda.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.kapsarota.com/tercih-sihirbazi.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/lgs-tercih-robotu.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/yks-tercih-sihirbazi.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/bep-sinavi-hazirlama.html</loc>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/yeni-calismalarimiz.html</loc>
     <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/zep-ozel-yetenekliler.html</loc>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/veri-guvenligi.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.kapsarota.com/otomatik-bep-olusturucu.html</loc>
     <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/veli-brosurleri-ve-sunumlar.html</loc>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/zumre-ve-sok-tutanaklari.html</loc>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/standart-dosya-kodlari-160.html</loc>
-    <lastmod>2026-12-05</lastmod>
-  </url>
-  <url>
-    <loc>https://www.kapsarota.com/danismanlik-tedbiri-formlari.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.kapsarota.com/kaba-degerlendirme-ve-bop.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/yeni-calismalarimiz.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/zep-ozel-yetenekliler.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-bep.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/bep-dosyasi-ornekleri.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/bep-sinavi-hazirlama.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/bep-toplanti-tutanaklari.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/bep-donem-sonu-paketi.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-ozel-egitim.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/veli-brosurleri-ve-sunumlar.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/zumre-ve-sok-tutanaklari.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/standart-dosya-kodlari-160.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-pdr-dokumanlari.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/pdr-toplanti-ve-mevzuat.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/sinif-rehberlik-dosyasi-evraklari.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/uygulama-kutuphanesi.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/danismanlik-tedbiri-formlari.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-danismanlik-tedbiri.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/danismanlik-tedbiri-oturum-planlari.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-egitim-tedbiri.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-egitim-koclugu.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.kapsarota.com/lgs-yks-calisma-programi-pdf.html</loc>
     <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/calisma-programi-olustur.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/deneme-analizi-araci.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/deneme-analizi-nasil-yapilir.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/lgs-haftalik-calisma-programi.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/lgs-net-hesaplama.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rotaai.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/veri-guvenligi.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/desimal.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/rehber-rotaai.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/bugun-ne-okusam.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/destek.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

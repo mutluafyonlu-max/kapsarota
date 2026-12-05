@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+Disallow: /03_ESKI_PRIVATE_SURUMLER/
+
 Sitemap: https://www.kapsarota.com/sitemap.xml
