@@ -1,0 +1,36 @@
+name: MEB ve ORGM Duyurularini Guncelle
+
+on:
+  schedule:
+    - cron: '0 6,15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-meb:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Python kurulumu
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: MEB ve ORGM duyurularini tara
+        run: python3 fetch_meb.py
+
+      - name: Yeni duyuru varsa kaydet
+        run: |
+          if git diff --quiet meb-duyurular.json; then
+            echo "Yeni duyuru degisikligi yok."
+          else
+            git config user.name "KapsaRota Bot"
+            git config user.email "actions@github.com"
+            git add meb-duyurular.json
+            git commit -m "Otomatik: MEB ve ORGM guncel duyurulari"
+            git push
+          fi
