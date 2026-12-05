@@ -90,7 +90,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     <p>Sınıf düzeyini, dersi ve öğrencinin beceri puanlarını (1–5) seçin; sistem 2026–2027 Türkiye Yüzyılı Maarif Modeli (TYMM) öğrenme çıktıları, destekleme/zenginleştirme farklılaştırması, ölçme araçları ve 4 haftalık izleme çizelgesiyle Word (.doc) taslağınızı otomatik hazırlasın.</p>
     <div class="hero-badges">
       <span class="hero-badge">🔒 Üyeliksiz Araç · Form Verileri Tarayıcınızda İşlenir</span>
-      <span class="hero-badge">📘 2026–2027 TYMM · 13 Kademe · 166 Ders Seti · 1166 Amaç</span>
+      <span class="hero-badge">📘 2026–2027 TYMM & Özel Eğitim · 17 Kademe · 206 Ders Seti · 1410 Amaç</span>
     </div>
   </div>
 
@@ -126,6 +126,12 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
             <option value="10">10. Sınıf (TYMM)</option>
             <option value="11">11. Sınıf (TYMM)</option>
             <option value="12">12. Sınıf (Mevcut Program)</option>
+          </optgroup>
+          <optgroup label="Özel Eğitim Uygulama / Meslek Okulu">
+            <option value="oe1">Özel Eğitim Uygulama · I. Kademe</option>
+            <option value="oe2">Özel Eğitim Uygulama · II. Kademe</option>
+            <option value="oe3">Özel Eğitim Uygulama · III. Kademe</option>
+            <option value="oem">Özel Eğitim Meslek Okulu</option>
           </optgroup>
         </select>
       </label>
@@ -240,6 +246,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 (function(){'use strict';
 const TYMM_GRADES=new Set(['0','1','2','3','5','6','7','9','10','11']);
 function getBand(g){
+  if(String(g).startsWith('oe')) return 'ozelegitim';
   const n=Number(g);
   if(n===0) return 'okuloncesi';
   if(n<=4) return 'ilkokul';
@@ -247,6 +254,10 @@ function getBand(g){
   return 'lise';
 }
 function getLevelLabel(g){
+  if(g==='oe1') return 'Özel Eğitim Uygulama I. Kademe';
+  if(g==='oe2') return 'Özel Eğitim Uygulama II. Kademe';
+  if(g==='oe3') return 'Özel Eğitim Uygulama III. Kademe';
+  if(g==='oem') return 'Özel Eğitim Meslek Okulu';
   if(g==='0') return 'Okul Öncesi';
   const b=getBand(g);
   return b==='ilkokul'?'İlkokul':(b==='ortaokul'?'Ortaokul':'Lise');
@@ -280,7 +291,7 @@ const dbCache={};
 async function loadBand(band){
   if(dbCache[band]) return dbCache[band];
   try{
-    const res=await fetch('bep-data-'+band+'.json?v=4');
+    const res=await fetch('bep-data-'+band+'.json?v=5');
     if(!res.ok) throw new Error('HTTP '+res.status);
     const data=await res.json();
     dbCache[band]=data;
@@ -304,17 +315,18 @@ let scores=[2,2,3,3,4,3];
 
 function updateTymmStrip(subjCount){
   const g=gradeEl.value;
+  const levelLabel=getLevelLabel(g);
   const isTymm=TYMM_GRADES.has(g);
   const diffMode=typeEl.value==='ZEP'?'Zenginleştirme (ZEP)':'Destekleme (BEP)';
   const planUrl=Number(g)<=8?'https://tymm.meb.gov.tr/taslak-cerceve-planlari/temel-egitim':'https://tymm.meb.gov.tr/taslak-cerceve-planlari/ortaogretim';
-  const gText=g==='0'?'Okul Öncesi (36–72 Ay)':g+'. sınıf';
+  const gText=String(g).startsWith('oe')?getLevelLabel(g):(g==='0'?'Okul Öncesi (36–72 Ay)':g+'. sınıf');
   const dbInfo=subjCount?' · Bu sınıfta <strong>'+subjCount+' ders/alan</strong> yüklendi.':'';
   if(isTymm){
     tymmStatusEl.innerHTML='<span class="tymm-pill">'+(g==='0'?'TYMM Aktif · Okul Öncesi':'TYMM Aktif · '+g+'. Sınıf')+'</span><span>2026–2027 eğitim-öğretim yılında <strong>'+gText+'</strong> Türkiye Yüzyılı Maarif Modeli kapsamındadır. Taslak <strong>'+diffMode+'</strong> farklılaştırmasıyla hazırlanır'+dbInfo+' (<a href="'+planUrl+'" target="_blank" rel="noopener noreferrer">MEB Çerçeve Planı</a>)</span>';
     step2TitleEl.textContent=(g==='0'?'2. Adım · Okul Öncesi TYMM':'2. Adım · '+g+'. Sınıf TYMM')+' Öğrenme Çıktılarını 1–5 Arası Puanlayın';
   }else{
-    tymmStatusEl.innerHTML='<span class="tymm-pill alt">Mevcut Program · '+g+'. Sınıf</span><span>2026–2027 yılında <strong>'+gText+'</strong> mevcut öğretim programı kapsamındadır; taslak <strong>'+diffMode+'</strong> uyarlamalarıyla hazırlanır'+dbInfo+'</span>';
-    step2TitleEl.textContent='2. Adım · '+g+'. Sınıf Kazanım / Becerilerini 1–5 Arası Puanlayın';
+    tymmStatusEl.innerHTML='<span class="tymm-pill alt">'+(String(g).startsWith('oe')?'Özel Eğitim Programı · '+levelLabel:'Mevcut Program · '+g+'. Sınıf')+'</span><span>2026–2027 yılında <strong>'+gText+'</strong> mevcut öğretim programı kapsamındadır; taslak <strong>'+diffMode+'</strong> uyarlamalarıyla hazırlanır'+dbInfo+'</span>';
+    step2TitleEl.textContent='2. Adım · '+(String(g).startsWith('oe')?levelLabel:g+'. Sınıf')+' Kazanım / Becerilerini 1–5 Arası Puanlayın';
   }
 }
 
@@ -404,7 +416,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const g=gradeEl.value;
   const isTymm=TYMM_GRADES.has(g);
   const levelLabel=getLevelLabel(g);
-  const gradeText=g==='0'?'Okul Öncesi (36–72 Ay)':(g+'. Sınıf ('+levelLabel+')');
+  const gradeText=String(g).startsWith('oe')?levelLabel:(g==='0'?'Okul Öncesi (36–72 Ay)':(g+'. Sınıf ('+levelLabel+')'));
   const curLabel=isTymm?'Türkiye Yüzyılı Maarif Modeli (TYMM) — Öğrenme Çıktısı':'Mevcut MEB Öğretim Programı — Kazanım';
   const diffLabel=pType==='ZEP'?'Farklılaştırma: Zenginleştirme':'Farklılaştırma: Destekleme';
   const code=document.getElementById('bepCode').value.trim()||'ÖĞR-01';
@@ -472,7 +484,7 @@ document.getElementById('dlBepDoc').addEventListener('click',()=>{
   if(!lastHtml)return;
   const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+lastTitle+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h2{font-size:14pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}h3{font-size:11.5pt;color:#481332;margin-top:12pt}.meta-grid{border:1pt solid #999;background:#faf5f8;padding:6pt;margin:6pt 0;font-size:9.5pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt;text-align:left;vertical-align:top}th{background:#f3e8ef}</style></head><body>'+lastHtml+'<\/body><\/html>';
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download='KapsaRota-TYMM-BEP-'+(gradeEl.value==='0'?'OkulOncesi':gradeEl.value+'-Sinif')+'.doc';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=url;a.download='KapsaRota-TYMM-BEP-'+(String(gradeEl.value).startsWith('oe')?gradeEl.value.toUpperCase():(gradeEl.value==='0'?'OkulOncesi':gradeEl.value+'-Sinif'))+'.doc';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
   notify('Word (.doc) dosyası indirildi.');
 });
