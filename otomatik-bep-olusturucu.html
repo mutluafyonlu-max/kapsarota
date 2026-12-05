@@ -90,7 +90,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     <p>Sınıf düzeyini, dersi ve öğrencinin beceri puanlarını (1–5) seçin; sistem 2026–2027 Türkiye Yüzyılı Maarif Modeli (TYMM) öğrenme çıktıları, destekleme/zenginleştirme farklılaştırması, ölçme araçları ve 4 haftalık izleme çizelgesiyle Word (.doc) taslağınızı otomatik hazırlasın.</p>
     <div class="hero-badges">
       <span class="hero-badge">🔒 Üyeliksiz Araç · Form Verileri Tarayıcınızda İşlenir</span>
-      <span class="hero-badge">📘 2026–2027 TYMM (1–3 · 5–7 · 9–11. Sınıf) Uyumlu</span>
+      <span class="hero-badge">📘 2026–2027 TYMM · 13 Kademe · 166 Zorunlu Ders Seti · 996 Amaç</span>
     </div>
   </div>
 
@@ -215,6 +215,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       <button type="button" class="btn" id="allThree">Tümünü 3 Puanla</button>
       <button type="button" class="btn" id="allReset">Varsayılan</button>
     </div>
+    <div style="margin:8px 0 10px"><input type="search" id="skillSearch" placeholder="Bu derste öğrenme çıktısı ara (örn: kesir, paragraf, denklem, hücre)..." style="width:100%;padding:9px 12px;border:1px solid #d8c5d2;border-radius:9px;font:14px inherit;color:#2b2030;background:#fff"></div>
     <div class="skill-list" id="skillList"></div>
     <div class="actions">
       <button type="button" class="btn primary" id="buildBepBtn">Otomatik BEP / ZEP Taslağını Oluştur →</button>
@@ -240,6 +241,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 const TYMM_GRADES=new Set(['0','1','2','3','5','6','7','9','10','11']);
 function getBand(g){
   const n=Number(g);
+  if(n===0) return 'okuloncesi';
   if(n<=4) return 'ilkokul';
   if(n<=8) return 'ortaokul';
   return 'lise';
@@ -249,256 +251,6 @@ function getLevelLabel(g){
   const b=getBand(g);
   return b==='ilkokul'?'İlkokul':(b==='ortaokul'?'Ortaokul':'Lise');
 }
-function getAreaLabel(area,g){
-  const n=Number(g);
-  if(area==='turkce') return n===0?'Dil ve Erken Okuryazarlık':(n<=8?'Türkçe':'Türk Dili ve Edebiyatı');
-  if(area==='mat') return n===0?'Erken Matematik ve Kavramlar':'Matematik ve Problem Çözme';
-  if(area==='fen') return n===0?'Doğa, Keşif ve Günlük Yaşam':(n<=3?'Hayat Bilgisi':(n<=8?'Fen Bilimleri':'Fizik / Kimya / Biyoloji'));
-  if(area==='sosyalbilgiler') return n===0?'Toplumsal Yaşam ve Çevre':(n<=8?'Sosyal Bilgiler':'Tarih / Coğrafya');
-  if(area==='ingilizce') return n===0?'Erken Yabancı Dil Farkındalığı':'İngilizce / Yabancı Dil';
-  if(area==='ozbakim') return 'Öz Bakım, İletişim ve Günlük Yaşam';
-  if(area==='sosyal') return 'Sosyal-Duygusal Öğrenme (SDB) ve Uyum';
-  if(area==='bagimsiz') return 'Bağımsız Çalışma ve Görev Takibi';
-  return 'ZEP Araştırma, Proje ve Zenginleştirme';
-}
-
-// [Alan/Beceri Etiketi, Öğrenme Çıktısı / Beceri, Süreç Bileşeni / Ölçüt, Destekleme/Öğretim Yöntemi, Ölçme Aracı & Materyal]
-const SKILLS_BY_BAND={
-  turkce:{
-    ilkokul:[
-      ['Okuma · Akıcılık','Ses-harf ilişkisi ve akıcı okuma','Yaş düzeyine uygun kısa metni satır atlamadan, noktalama işaretlerine dikkat ederek okur.','Model okuma, renkli satır kılavuzu ve eşli tekrarlı okuma','Okuma akıcılığı kontrol listesi, kısa hece-metin kartları'],
-      ['Dinleme / Okuma · 5N1K','Metindeki açık bilgiyi belirleme (5N1K)','Dinlediği veya okuduğu kısa metindeki kişi, yer, zaman ve olay sorularını yanıtlar.','Anahtar kelime işaretleme ve görsel soru kartlarıyla destekleme','Gözlem formu, 60–90 kelimelik görselli metinler'],
-      ['Okuduğunu Anlama','Olayları oluş sırasına göre sıralama','Metindeki giriş, gelişme ve sonuç olaylarını kronolojik sıraya dizer.','Görsel sıralama şeridi ve zaman bağlaçlarını vurgulama','Sıralama çalışma kâğıdı, öykü kartları'],
-      ['Okuduğunu Anlama','Metnin konusunu ve ana fikrini belirleme','Kısa öyküde anlatılan temel düşünceyi kendi cümlesiyle ifade eder.','Başlık-görsel ipucu analizi ve 3 adımlı özet şeması','3 adımlı ana fikir kartı, kontrol listesi'],
-      ['Yazma Becerisi','Anlamlı ve kurallı cümle / kısa paragraf yazma','Verilen görsel veya konu hakkında 3–4 anlamlı cümle yazar.','Cümle başlatıcı desteği, sözcük bankası ve satır aralıklı kâğıt','Yazma şablonu, öz değerlendirme formu'],
-      ['Konuşma & Yönerge','İki basamaklı yönergeyi anlama ve uygulama','Sınıf içi yazılı veya sözlü iki basamaklı yönergeyi sırasıyla uygular.','Yönergeyi maddelere bölme, görselleştirme ve sesli tekrar','Maddeli yönerge kartı, gözlem formu']
-    ],
-    ortaokul:[
-      ['Okuma · Anlam Kurma','Metinde açık ve örtük bilgiyi ayırt etme','Bilgilendirici veya öyküleyici metindeki doğrudan bilgi ile çıkarımı ayırt eder.','Paragraf bölme, kanıt cümlesi altını çizme ve sesli düşünme','Çalışma kâğıdı, renkli işaretleme metinleri'],
-      ['Okuma · Metin Yapısı','Ana fikir ve yardımcı düşünceleri belirleme','Çok paragraflı metnin ana düşüncesini ve destekleyici yargılarını özetler.','İlk-son cümle analizi ve grafik düzenleyici ile destekleme','Kavram haritası, analitik dereceli puanlama anahtarı'],
-      ['Söz Varlığı & Bağlam','Bağlamdan sözcük ve deyim anlamı çıkarma','Bilmediği sözcük veya deyimin anlamını cümle içi ipuçlarından tahmin eder.','Bağlam ipucu kartları ve kişisel sözlük oluşturma','Sözcük kartları, kontrol listesi'],
-      ['Görsel Okuryazarlık','Tablo, grafik ve infografik yorumlama','Ders metnine eşlik eden basit tablo veya grafikten istenen bilgiyi çıkarır.','Görseli bölümlere ayırma ve adım adım yönlendirici sorular','İnfografik çalışma yaprakları, gözlem formu'],
-      ['Yazma · Planlama','Giriş-gelişme-sonuç bütünlüğünde paragraf yazma','Belirlenen konuda planlı, tutarlı ve yazım kurallarına uygun kısa metin yazar.','Taslak iskeleti (hamburger paragraf) ve eşli geri bildirim','Yazma planı şablonu, performans görevi rubriği'],
-      ['Dinleme / Konuşma','Hazırlıklı kısa sunum ve etkin dinleme','Dinlediği konuşmadan 3 ana not çıkarır ve 2 dakikalık kısa sunum yapar.','Not alma şablonu ve ipucu kartlarıyla yapılandırılmış prova','Konuşma kontrol listesi, öz değerlendirme formu']
-    ],
-    lise:[
-      ['Metin Tahlili','Edebî ve öğretici metinde ana izlek belirleme','Verilen metnin konusunu, temasını ve yazarın bakış açısını kanıtlarla açıklar.','Metni kısa kesitlere ayırma ve yapılandırılmış tahlil soruları','Metin tahlil formu, dereceli puanlama anahtarı'],
-      ['Eleştirel Okuma','Metindeki argüman ve kanıtları çözümleme','Metinde öne sürülen temel iddiayı ve destekleyici gerekçeleri listeler.','İddia-kanıt eşleştirme tablosu ve model çözümleme','Argüman haritası, çalışma kâğıdı'],
-      ['Dil ve Anlatım','Anlatım biçimleri ve düşünceyi geliştirme yolları','Paragrafta kullanılan tanımlama, örnekleme veya karşılaştırmayı ayırt eder.','Renk kodlu örnek kartları ve karşılaştırmalı kısa alıştırmalar','Örnek metin seçkisi, kontrol listesi'],
-      ['Yazma · Argümantasyon','Gerekçeli görüş yazısı / özet oluşturma','Bir konu hakkında giriş, iki gerekçe ve sonuçtan oluşan tutarlı yazı yazar.','Yazma iskeleti, bağlaç bankası ve aşamalı taslak kontrolü','Performans görevi, analitik rubrik'],
-      ['Bilgi Okuryazarlığı','Birden fazla kaynaktan bilgi sentezleme','İki farklı kısa metindeki ortak ve farklı noktaları tabloda karşılaştırır.','Venn şeması / karşılaştırma matrisi ile görsel destekleme','Karşılaştırma tablosu, öğrenci öğrenme dosyası'],
-      ['Sözlü İletişim','Akademik tartışma ve sunumda kendini ifade etme','Hazırladığı kısa metni anlaşılır tonlama ve süreye uyarak sunar.','Anahtar kelime kartı kullanımı ve bireysel prova desteği','Sunum değerlendirme rubriği, öz değerlendirme']
-    ]
-  },
-  mat:{
-    ilkokul:[
-      ['Sayılar ve Nicelikler','Basamak değeri, doğal sayı okuma ve yazma','Sınıf düzeyine uygun doğal sayıları basamak değerine göre okur ve modeller.','Onluk taban blokları ve renkli basamak değeri tablosu','Taban blokları, gözlem formu'],
-      ['İşlemlerle Cebirsel Düşünme','Eldeli toplama ve onluk bozarak çıkarma','Toplama ve çıkarma adımlarını basamak kaydırmadan doğru uygular.','Somut-yarı somut-soyut geçiş ve elde/onluk kutusu','Renkli kareli çalışma kâğıdı, abaküs'],
-      ['İşlemler · Gruplama','Çarpma ve bölme temeli','Temel çarpma ve bölme işlemlerini eşit gruplama ve ritmik saymayla çözer.','Ritmik sayma şeridi ve somut nesneyle gruplama','Çarpım referans kartı, kontrol listesi'],
-      ['Problem Çözme','Tek ve iki adımlı günlük problem çözme','Problemde verilen-istenen ilişkisini kurup uygun işlemi seçer.','3 soruluk şema (Ne var / Ne değişti / Hangi işlem)','Günlük yaşam problem kartları, çalışma kâğıdı'],
-      ['Ölçme','Zaman (saat) ve para hesabı yapma','Tam/yarım/çeyrek saat okur ve basit alışveriş hesabı yapar.','Gerçekçi saat modeli ve örnek para kartlarıyla uygulama','Eğitim saati, oyun parası, performans görevi'],
-      ['Veri ile Çalışma','Basit çetele ve sütun grafiği okuma','Verilen tablo veya sütun grafiğinden en çok/en az değerleri okur.','Renkli işaretleme ve adım adım soru yönlendirme','Görsel grafik çalışma yaprakları']
-    ],
-    ortaokul:[
-      ['Sayılar ve Nicelikler','Çok basamaklı doğal sayılar ve dört işlem','Çok basamaklı sayıları okur, yuvarlar ve günlük dört işlem problemlerini çözer.','Bölük ayracı şablonu ve adım adım işlem kontrol listesi','Bölük tablosu, çalışma kâğıdı'],
-      ['Sayılar · Kesirler','Kesir, ondalık gösterim ve yüzde ilişkisi','Basit kesirleri modeller, denk kesirleri bulur ve temel yüzde hesabı yapar.','Kesir çubukları, 100’lük ızgara ve görsel modelleme','Kesir takımı, performans görevi'],
-      ['Cebirsel Muhakeme','Sayı örüntüleri ve basit cebirsel ifadeler','Verilen sayı/şekil örüntüsünün kuralını sözel ve sembolik ifade eder.','Tablo üzerinden artış farkı bulma ve renk kodlu değişken kartı','Örüntü çalışma yaprağı, kontrol listesi'],
-      ['Geometrik Şekiller','Açı, çevre ve alan hesaplamaları','Üçgen ve dörtgenlerin temel özelliklerini tanır, çevre/alan hesaplar.','Kareli zemin üzerinde birim kare sayma ve formül kartı','Geometri tahtası, formül referans kartı'],
-      ['Problem Çözme','Çok adımlı oran-orantı ve günlük problem','Verilen problemi alt basamaklara bölerek strateji seçer ve sonucu kontrol eder.','Yapılandırılmış 4 adım problem şeması (Anla-Planla-Çöz-Kontrol)','Problem çözüm günlüğü, dereceli puanlama anahtarı'],
-      ['Veri ile Çalışma','Tablo, sütun/daire grafiği ve aritmetik ortalama','Veri setinin açıklık ve ortalamasını hesaplar, grafikten çıkarım yapar.','Hesap adımlarını numaralandırma ve görsel veri kartları','Veri analizi çalışma kâğıdı, gözlem formu']
-    ],
-    lise:[
-      ['Sayılar ve İşlemler','Gerçek sayılar, üslü ve köklü ifadeler','Temel üslü/köklü özelliklerini kurallı örnekler üzerinden uygular.','Kural özet kartı ve benzer çözümlü örnek eşleştirmesi','İşlem rehber kartı, çalışma kâğıdı'],
-      ['Nicelikler ve Değişimler','Birinci dereceden denklem ve eşitsizlik çözme','Tek bilinmeyenli denklem ve eşitsizlikleri adım adım çözer.','Terazi modeli ve ters işlem adımları kontrol listesi','Denklem çözüm şablonu, kontrol listesi'],
-      ['Fonksiyon ve Modelleme','Doğrusal ilişki ve grafik yorumlama','Verilen tablo veya grafikteki değişim hızını ve eksen kesimlerini okur.','Koordinat düzlemi şablonu ve renkli nokta işaretleme','Grafik çalışma yaprakları, gözlem formu'],
-      ['Geometri ve Ölçme','Üçgenlerde temel özellikler ve Pisagor bağıntısı','Dik üçgende kenar ilişkilerini görsel model üzerinde hesaplar.','Renk kodlu kenar işaretleme ve kademeli soru seti','Geometri formül kartı, performans görevi'],
-      ['İstatistiksel Muhakeme','Merkezî eğilim ölçütleri ve veri yorumlama','Bir veri grubunun ortalama, ortanca ve tepe değerini hesaplayıp yorumlar.','Gerçek yaşam veri setleriyle rehberli adım tablosu','Veri inceleme formu, dereceli puanlama anahtarı'],
-      ['Problem Çözme & Sınav','Sınav süresini yöneterek seçici soru çözme','Bilinen temel soru tiplerini turlama tekniğiyle hatasız çözer.','Soru kökündeki kritik ifadeleri vurgulama ve mini süre provası','Süre takip tablosu, öz değerlendirme formu']
-    ]
-  },
-  fen:{
-    ilkokul:[
-      ['Günlük Yaşam · Güvenlik','Okulda ve çevrede temel güvenlik kuralları','Acil durumlarda yardım isteyeceği kişileri ve güvenli davranışları açıklar.','Görsel senaryo kartları ve rol oynama ile destekleme','Senaryo kartları, gözlem formu'],
-      ['Sağlıklı Yaşam','Kişisel bakım ve dengeli beslenme alışkanlığı','Günlük temizlik ve sağlıklı beslenme adımlarını sırasıyla uygular.','Görsel rutin çizelgesi ve eşleştirme etkinlikleri','Rutin kontrol listesi, afiş kartları'],
-      ['Doğa ve Çevre','Canlı-cansız varlıklar ve mevsim özellikleri','Çevresindeki canlıların temel ihtiyaçlarını ve mevsim değişimlerini sınıflandırır.','Somut nesne/resim kartlarıyla gruplama ve doğa gözlemi','Sınıflandırma tablosu, çalışma kâğıdı'],
-      ['Bilimsel Gözlem','Duyu organlarıyla basit gözlem yapma','Bir nesnenin renk, şekil, doku gibi gözlenebilir özelliklerini betimler.','Rehberli gözlem istasyonu ve soru kartları','Gözlem günlüğü, kontrol listesi'],
-      ['Tasarruf ve Sorumluluk','Su, elektrik ve okul kaynaklarını tasarruflu kullanma','Günlük yaşamda kaynak tasarrufu için 2 somut davranış örneği verir.','Somut örnek karşılaştırma ve sınıf sorumluluk kartı','Değer-eylem kontrol listesi'],
-      ['Üretim ve Paylaşım','Basit deney / etkinlik basamaklarını izleme','3 adımlı görsel etkinlik yönergesini güvenle tamamlar.','Adım kartları, model olma ve eşli çalışma','Performans görevi, gözlem formu']
-    ],
-    ortaokul:[
-      ['Bilimsel Süreç','Gözlem, tahmin ve basit hipotez kurma','Verilen günlük fen olayında değişkenleri fark edip basit tahmin yürütür.','Yapılandırılmış deney kartı ve görsel akış şeması','Deney gözlem formu, kontrol listesi'],
-      ['Canlılar ve Yaşam','Hücre, sistemler ve ekosistem temel ilişkileri','Canlı sistemlerin temel görevlerini görsel şema üzerinde eşleştirir.','Model/maket inceleme ve renk kodlu kavram kartları','Kavram haritası, çalışma kâğıdı'],
-      ['Madde ve Değişim','Maddenin hâlleri, ısı ve fiziksel-kimyasal değişim','Günlük örnekleri fiziksel veya kimyasal değişim olarak sınıflandırır.','Somut karşılaştırma tablosu ve kısa video/deney desteği','Sınıflandırma kartları, dereceli puanlama anahtarı'],
-      ['Kuvvet ve Enerji','Kuvvet, hareket ve basit elektrik devresi','Basit elektrik devresinin elemanlarını tanır, devre şemasını eşleştirir.','Gerçek devre elemanlarıyla uygulamalı modelleme','Devre kurulum kontrol listesi, performans görevi'],
-      ['Dünya ve Evren','Güneş sistemi, ayın evreleri ve çevre koruma','Gök cisimlerinin temel özelliklerini ve geri dönüşüm adımlarını açıklar.','Görsel sıralama posterleri ve 3D modelleme','Poster/model çalışma yaprağı'],
-      ['Veri ve Sonuç','Deney tablosundan basit sonuç çıkarma','Ölçüm tablosundaki artma/azalma örüntüsünü tek cümleyle yorumlar.','Cümle başlatıcı desteği ("... arttıkça ... değişti")','Deney sonuç formu, öz değerlendirme']
-    ],
-    lise:[
-      ['Bilimsel Okuryazarlık','Bilimsel bilgiyi temel kavramlarla ilişkilendirme','Fizik, kimya veya biyoloji ünitesindeki ana kavramları örnekle açıklar.','Kavram özet kartları ve günlük yaşam bağlantısı kurma','Kavram kontrol listesi, çalışma kâğıdı'],
-      ['Grafik ve Veri Analizi','Deneysel tablo ve grafikleri yorumlama','Verilen hız-zaman, sıcaklık veya popülasyon grafiğinden temel bilgiyi okur.','Eksen okuma rehberi ve adım adım soru yönlendirme','Grafik yorumlama yaprağı, gözlem formu'],
-      ['Laboratuvar & Güvenlik','Temel laboratuvar kuralları ve ölçüm alma','Güvenlik sembollerini tanır, temel ölçüm araçlarını yönergeyle kullanır.','Görsel sembol kartları ve eşli laboratuvar uygulaması','Güvenlik kontrol listesi, performans görevi'],
-      ['Problem ve Formül','Temel nicel bağıntılarda verilen-istenen yerleştirme','Tek adımlı fen problemlerinde birimleri tanıyıp formüle yerleştirir.','Birim-sembol referans kartı ve çözümlü model örnek','Formül destek kartı, çalışma kâğıdı'],
-      ['Sürdürülebilirlik','Çevre sorunları ve sürdürülebilir çözüm önerisi','İklim, enerji veya atık yönetimi konusunda somut bir çözüm önerisi sunar.','Vaka inceleme kartı ve yapılandırılmış kısa rapor şablonu','Proje rubriği, öğrenci öğrenme dosyası'],
-      ['Disiplinler Arası Sunum','Kısa bilimsel poster veya sunum hazırlama','Seçilen bir fen konusunu 4 görsel kartla akranlarına aktarır.','Poster iskeleti ve aşamalı geri bildirim desteği','Sunum dereceli puanlama anahtarı']
-    ]
-  },
-  sosyal:{
-    ilkokul:[
-      ['SDB · Öz Düzenleme','Ders ve etkinlik geçişlerine sakin uyum','Etkinlik bitiminde yeni derse/göreve 2 dakikalık uyarı ile sakin geçer.','2 dk öncesi geçiş uyarısı ve görsel günlük akış çizelgesi','Görsel çizelge, zamanlayıcı, gözlem formu'],
-      ['SDB · İletişim','Uygun biçimde yardım ve mola isteme','Zorlandığı görevde kapanmak yerine yardım/mola kartını kullanır.','Modelleme, yardım kartı ve anında sözel pekiştirme','Yardım istiyorum / kısa mola kartı'],
-      ['SDB · İş Birliği','Akranla sırasını bekleme ve oyun kurallarına uyma','İkili veya küçük grup etkinliğinde sırasını bekler, araç paylaşır.','Rol dağılımı kartı ve yapılandırılmış kısa grup oyunu','Grup görev kartları, kontrol listesi'],
-      ['SDB · Duygu Yönetimi','Temel duyguları tanıma ve sakinleşme','Öfke/kaygı yükseldiğinde önceden seçtiği 1 sakinleşme tekniğini uygular.','Duygu termometresi ve 4-4-4 nefes provası','Duygu kartları, sakinleşme listesi'],
-      ['Erdem-Değer-Eylem','Saygılı sınır koyma ve "Ben" dili kullanımı','Hoşlanmadığı akran davranışına kırıcı olmadan sınır koyar.','Kısa rol oynama ve görsel senaryo kartları','İletişim cümle kartları, gözlem formu'],
-      ['Okul Güvenliği','Okul içi güvenli yetişkin ağını tanıma','Sorun yaşadığında başvuracağı öğretmen/rehberlik birimini belirler.','Destek haritası etkinliği','Okul destek haritası şablonu']
-    ],
-    ortaokul:[
-      ['SDB · Öz Farkındalık','Güçlü yönlerini ve destek ihtiyacını ifade etme','Zorlandığı ders/durumda uygun dille öğretmeninden destek talep eder.','Bireysel görüşme provası ve yazılı/sözel yardım ipucu','Öz farkındalık formu, gözlem formu'],
-      ['SDB · Duygu Düzenleme','Stres ve öfke anında dürtü kontrolü','Gerginlik anında tepki vermeden önce dur-nefes al-seç basamağını uygular.','Duygu günlüğü ve yapılandırılmış sakinleşme planı','Sakinleşme kartı, öz değerlendirme formu'],
-      ['SDB · Akran İlişkileri','Grup çalışmasında sorumluluk paylaşımı','Küçük grup görevinde kendi rolünü zamanında ve iş birliğiyle tamamlar.','Açık görev dağılımı tablosu ve akran eşleştirme','Grup çalışma rubriği, kontrol listesi'],
-      ['SDB · Çatışma Çözme','Akran anlaşmazlığında yapıcı çözüm üretme','Çatışma durumunda suçlama yerine iki tarafı gözeten çözüm önerir.','Senaryo analizi ve "Ben dili" cümle kalıpları','Senaryo çalışma kâğıdı, gözlem formu'],
-      ['Erdem-Değer-Eylem','Dijital ortamda saygı ve mahremiyet bilinci','Çevrim içi iletişimde nezaket, kişisel veri ve sınır kurallarına uyar.','Dijital vatandaşlık vaka kartları ve tartışma','Vaka kartları, kontrol listesi'],
-      ['Okula Aidiyet','Sosyal/kulüp etkinliğine düzenli katılım','İlgi alanına uygun en az bir okul içi etkinliğe katılım gösterir.','İlgi envanteri ve kademeli katılım planı','Katılım takip çizelgesi']
-    ],
-    lise:[
-      ['SDB · Öz Yönetim','Akademik stres ve sınav kaygısını yönetme','Sınav öncesi ve sırasında bedensel gevşeme ve gerçekçi iç konuşma uygular.','Bilişsel yeniden çerçeveleme ve nefes egzersizi provası','Kaygı takip ölçeği, öz değerlendirme'],
-      ['SDB · Sorumlu Karar','Akran baskısına karşı kendi sınırını koruma','Riskli veya istemediği tekliflerde net ve saygılı biçimde hayır der.','Gerçekçi lise senaryolarıyla rol oynama ve strateji kartı','Karar verme matrisi, gözlem formu'],
-      ['SDB · İletişim & Empati','Farklı görüşlere saygılı tartışma yürütme','Sınıf içi tartışmada söz kesmeden dinler ve kendi görüşünü gerekçelendirir.','Yapılandırılmış münazara kuralları ve aktif dinleme kontrolü','Tartışma değerlendirme rubriği'],
-      ['SDB · İş Birliği','Proje ekibinde görev takibi ve geri bildirim','Grup projesinde takvime uyar, yapıcı geri bildirim alır ve verir.','Görev panosu ve haftalık kısa ekip değerlendirmesi','Proje takip formu, akran değerlendirme'],
-      ['Kariyer & Hedef','İlgi-yetenek farkındalığı ve hedef belirleme','Kısa ve orta vadeli eğitsel/mesleki hedeflerini somut adımlara böler.','Bireysel kariyer haritası ve rehberlik görüşmesi','Hedef planlama formu'],
-      ['Erdem-Değer-Eylem','Dijital etik ve toplumsal sorumluluk','Okul veya çevre yararına bir sorumluluk görevini gönüllü üstlenir.','Toplumsal hizmet / okul temelli planlama etkinliği','Etkinlik yansıtma günlüğü']
-    ]
-  },
-  bagimsiz:{
-    ilkokul:[
-      ['Dikkat Sürdürme','10–12 dakika görevde kalma','Belirlenen kısa çalışma blokunda dikkatini sürdürerek etkinliği bitirir.','Görevi 2 parçaya bölme ve 90 sn yapılandırılmış mola','Görsel zamanlayıcı, mola kartı'],
-      ['Öz Düzenleme','Sıra ve çanta materyal düzeni','Derste yalnızca gerekli araçları sırada tutar, çantasını kontrol listesiyle hazırlar.','3 maddelik görsel sıra kontrol şeridi','Masa üstü kontrol kartı, gözlem formu'],
-      ['Görev Takibi','3–4 adımlı etkinlik basamaklarını izleme','Görsel adım listesiyle bir sınıf etkinliğini sırasıyla tamamlar.','Görev analizi ve ipucu azaltma','Adım kontrol çizelgesi'],
-      ['Öz Kontrol','Çalışmasını teslim öncesi gözden geçirme','Yazısını veya işlemini 2 temel ölçüte göre kontrol eder.','Öz-kontrol listesi modellemesi','Kontrol listesi kartı'],
-      ['Ev-Okul Rutini','Günlük kısa ödev ve okuma rutini','Aileyle belirlenen 20 dakikalık akşam tekrar rutinini sürdürür.','Öngörülebilir görsel rutin planı ve aile iş birliği','Haftalık ev-okul çizelgesi'],
-      ['Zaman Farkındalığı','Etkinlik süresini görsel sayaçla takip etme','Kalan süreyi fark ederek çalışmasını zamanında toparlar.','Kum saati / görsel zamanlayıcı ile süre farkındalığı','Zaman takip kartı']
-    ],
-    ortaokul:[
-      ['Dikkat & Odak','15–20 dakika kesintisiz görev sürdürme','Belirlenen çalışma blokunda dikkat dağıtıcıları sınırlayıp görevi tamamlar.','Pomodoro uyarlaması (15+3 dk) ve görev bölme','Zamanlayıcı, görev takip çizelgesi'],
-      ['Planlama','Haftalık ders ve ödev planı oluşturma','Ödev ve yazılı tarihlerini haftalık ajandaya işleyip önceliklendirir.','Renk kodlu haftalık planlayıcı modellemesi','Haftalık plan şablonu, kontrol listesi'],
-      ['Not Alma Becerisi','Derste anahtar kelime ve özet not çıkarma','Ders anlatımından en az 3 temel kavramı yapılandırılmış şablona yazar.','Cornell / iki sütunlu sadeleştirilmiş not şablonu','Not alma yaprağı, öğrenci dosyası'],
-      ['Hata Analizi','Yanlış yaptığı sorunun nedenini belirleme','Hatasını "dikkat, bilgi eksikliği veya süre" olarak sınıflandırır.','3 sütunlu hata analizi tablosu','Hata takip formu, öz değerlendirme'],
-      ['Sınav Stratejisi','Turlama tekniğiyle sınav süresini yönetme','Zor soruda 90 saniyeden fazla takılmadan sonraki soruya geçer.','Mini denemede turlama provası ve soru işaretleme','Süre takip tablosu'],
-      ['Bağımsız Hazırlık','Yazılı öncesi 3 günlük tekrar planı','Sınav haftasında konuları 3 güne bölerek tekrar eder.','Konu kontrol listesi ve kısa özet kartları','Tekrar planı formu']
-    ],
-    lise:[
-      ['Öz Düzenleme','25–30 dakikalık derin çalışma bloku','Dijital dikkat dağıtıcıları uzaklaştırıp hedeflenen çalışma blokunu tamamlar.','Blok çalışma çizelgesi ve hedef-gerçekleşme karşılaştırması','Haftalık çalışma takip tablosu'],
-      ['Akademik Planlama','Dönemlik yazılı ve sınav takvimi yönetimi','Ders yükünü, proje teslimlerini ve deneme tarihlerini haftalık planlar.','Öncelik matrisi ve haftalık 10 dakikalık gözden geçirme','Akademik planlayıcı, öz değerlendirme'],
-      ['Bilgi İşleme','Uzun metin ve üniteleri özet şemaya dönüştürme','Bir ünitenin ana kavramlarını tek sayfalık zihin haritasında özetler.','Kavram haritası ve soru-cevap kartı tekniği','Özet şema, öğrenci öğrenme dosyası'],
-      ['Deneme & Hata Analizi','Deneme sonrası konu bazlı eksik giderme','Yanlış ve boş soruları ders/konu bazında kaydedip tekrar planına ekler.','Konu eksik matrisi ve haftalık telafi bloku','Deneme analiz çizelgesi'],
-      ['Sınav Yönetimi','Bölüm bazlı süre dağılımı ve kontrol','Sınavda her bölüm için hedef süreye uyar, son 5 dakikayı kodlama kontrolüne ayırır.','Süre bölümlendirme provası','Sınav süre değerlendirme formu'],
-      ['Proje & Teslim','Uzun vadeli ödevi ara hedeflere bölme','Performans görevini 3 ara teslim tarihine bölerek zamanında bitirir.','Geriye doğru takvimleme şablonu','Ara kontrol listesi']
-    ]
-  },
-  zepproje:{
-    ilkokul:[
-      ['Zenginleştirme · Sorgulama','Merak odaklı araştırma sorusu oluşturma','İlgi alanına yönelik gözlemlenebilir, özgün bir araştırma sorusu yazar.','Sokratik sorgulama ve merak duvarı etkinliği','Araştırma soru kartı, gözlem formu'],
-      ['Zenginleştirme · Bağlantı','İki farklı ders temasını tek üründe birleştirme','Türkçe, matematik veya fen kazanımlarını yaratıcı bir mini projede birleştirir.','Disiplinler arası proje kanvası ve zihin haritası','Proje tasarım kanvası, performans görevi'],
-      ['Yaratıcı Problem Çözme','Günlük bir okul sorununa özgün model geliştirme','Fark ettiği bir soruna en az 2 alternatif çözüm tasarlayıp birini modeller.','Tasarım odaklı düşünme (DT) basamakları','Prototip günlüğü, rubrik'],
-      ['Eleştirel Düşünme','Bilgi kaynağını karşılaştırma ve doğrulama','En az 2 farklı güvenilir kaynaktan topladığı bilgileri karşılaştırır.','Kaynak inceleme kontrol listesi','Kaynak değerlendirme tablosu'],
-      ['Ürün ve Sunum','Çalışmasını görsel destekle akranlarına sunma','Projesinin amacını, sürecini ve sonucunu 3 dakikalık sunumla aktarır.','Sunum provası ve yapılandırılmış öz-yansıtma','4 ölçütlü proje rubriği'],
-      ['SDB · Denge','Mükemmeliyetçilik ve akran iş birliği dengesi','Hata yapma kaygısını yöneterek grup içinde paylaşımcı rol üstlenir.','Süreç odaklı geri bildirim ve rehberlik görüşmesi','Öz-yansıtma günlüğü']
-    ],
-    ortaokul:[
-      ['Zenginleştirme · Araştırma','Bilimsel araştırma sorusu ve hipotez kurma','Test edilebilir bir araştırma sorusu ve değişkenlere dayalı hipotez geliştirir.','Bilimsel araştırma basamakları rehberi ve mentorluk','Araştırma öneri formu, rubrik'],
-      ['Disiplinler Arası Proje','STEM / sosyal bilimler temelli ürün tasarlama','En az iki disiplinin öğrenme çıktısını tek bir özgün projede sentezler.','Proje tabanlı öğrenme ve tasarım kanvası','Proje tasarım kanvası, öğrenme dosyası'],
-      ['Kaynak & Veri Analizi','Güvenilir 3 kaynağı karşılaştırıp veri yorumlama','Resmî/bilimsel 3 kaynaktan elde ettiği verileri tablo/grafikle sentezler.','Eleştirel okuma ve veri görselleştirme rehberi','Kaynak ve veri doğrulama rubriği'],
-      ['Algoritmik Modelleme','Gerçek yaşam problemine prototip / algoritma','Okul veya çevre sorununa yönelik çalışan bir prototip veya akış tasarlar.','Tasarım odaklı düşünme ve yinelemeli geliştirme','Prototip günlüğü, performans görevi'],
-      ['Jüri / Akran Sunumu','Veriye dayalı yapılandırılmış proje sunumu','Projesini savunma soruları eşliğinde akranlarına veya jüriye sunar.','Sunum provası ve soru-cevap hazırlığı','Analitik sunum rubriği'],
-      ['SDB · Öz Yansıtma','Mükemmeliyetçilik yönetimi ve liderlik dengesi','Yüksek beklenti baskısını dengeleyip grup üyelerinin fikirlerine alan açar.','Süreç odaklı geri bildirim ve bireysel rehberlik','Öz-yansıtma günlüğü']
-    ],
-    lise:[
-      ['Zenginleştirme · Özgün Problem','Literatür temelli özgün araştırma tasarımı','Seçilen alanda mevcut çalışmaları tarayıp özgün araştırma problemi tanımlar.','Akademik tarama rehberi ve Sokratik danışmanlık','Araştırma tasarım raporu, rubrik'],
-      ['Disiplinler Arası Sentez','Farklı bilim/sanat alanlarını birleştiren çözüm','Sosyal, fen veya matematik yaklaşımlarını bütünleştiren bir model üretir.','Sistem düşüncesi haritası ve uzman/mentor geri bildirimi','Sistem modeli, öğrenci öğrenme dosyası'],
-      ['Kanıt & Metodoloji','Nicel/nitel veri toplama ve etik değerlendirme','Ölçme aracı geliştirir, veriyi analiz eder ve sınırlılıkları raporlar.','Araştırma yöntemleri ve akademik etik kontrol listesi','Metodoloji rubriği'],
-      ['İnovasyon & Prototip','Ölçeklenebilir ürün, yazılım veya politika önerisi','Belirlenen toplumsal/teknik soruna test edilebilir bir prototip geliştirir.','Yinelemeli tasarım ve kullanıcı/akran testi','Prototip değerlendirme formu'],
-      ['Akademik Sunum & Rapor','Özet, bulgu ve kaynakçalı rapor + sunum','Çalışmasını akademik rapor formatında yazar ve 5 dakikalık savunma yapar.','Akademik yazım şablonu ve jüri provası','Rapor ve sunum analitik rubriği'],
-      ['SDB · Kariyer & Denge','Uzun soluklu proje motivasyonu ve stres yönetimi','Akademik sınav temposu ile proje/BİLSEM üretimini dengeli planlar.','Zaman-enerji denge planı ve rehberlik görüşmesi','Öz-yansıtma ve hedef günlüğü']
-    ]
-  },
-  sosyalbilgiler:{
-    ilkokul:[
-      ['Birey ve Toplum','Yakın çevresini, okul kurallarını ve hak-sorumluluklarını tanıma','Okulda ve ailede temel haklarını ve 3 temel sorumluluğunu örnekle açıklar.','Görsel rol kartları ve sınıf içi uygulama','Hak-sorumluluk kartları, gözlem formu'],
-      ['Kültür ve Miras','Millî bayramlar ve yakın çevre kültürel öğeleri','Temel millî/kültürel günlerin anlamını kısa cümleyle ifade eder.','Görsel zaman şeridi ve hikâyeleştirme','Zaman şeridi çalışma kâğıdı'],
-      ['İnsanlar ve Yerler','Yönler, kroki ve yakın çevre haritası okuma','Okul/mahalle krokisinde ana yönleri ve 2 temel noktayı gösterir.','Basit sınıf krokisi çizimi ve renk kodlama','Kroki çalışma yaprağı'],
-      ['Üretim ve Tüketim','İhtiyaç ve istek ayrımı ile bilinçli tüketim','Günlük örneklerde temel ihtiyaç ile isteği ayırt eder.','Sınıflandırma kartlarıyla eşleştirme','İhtiyaç-istek tablosu'],
-      ['Etkin Vatandaşlık','Sınıf içi ortak karar alma ve kurallara uyum','Grup oylamasına katılır, farklı fikirlere saygı gösterir.','Yapılandırılmış sınıf meclisi provası','Gözlem formu'],
-      ['Küresel Bağlantılar','Farklı kültürlere ve doğaya saygı','Çevreyi koruma ve farklılıklara saygı için 2 somut davranış önerir.','Görsel vaka kartları ve tartışma','Kontrol listesi']
-    ],
-    ortaokul:[
-      ['Kültür ve Miras','Tarihî olayları kronolojik sıraya koyma','Ünitedeki 4 temel tarihî olayı zaman şeridinde sıralayıp neden-sonuç ilişkisi kurar.','Renk kodlu kronoloji şeridi ve özet kartları','Zaman şeridi çalışma kâğıdı, rubrik'],
-      ['İnsanlar ve Yerler','Türkiye fiziki/beşerî haritasından temel bilgi okuma','Harita lejantını kullanarak bölge, iklim veya yeryüzü şeklini gösterir.','Büyük puntolu dilsiz harita ve renkli işaretleme','Dilsiz harita çalışma yaprağı'],
-      ['Bilim ve Teknoloji','Güvenilir bilgi kaynağı ve dijital vatandaşlık','Araştırma ödevinde güvenilir kaynağı ayırt edip kaynakça yazar.','3 soruluk kaynak doğrulama listesi','Kontrol listesi'],
-      ['Üretim ve Ekonomi','Temel ekonomik faaliyetler ve bütçe bilinci','Çevresindeki temel meslekleri ve basit aile bütçesi kalemlerini eşleştirir.','Gerçek yaşam senaryo kartları','Performans görevi'],
-      ['Etkin Vatandaşlık','Hak, özgürlük ve demokratik katılım kavramları','Günlük yaşam örneğinde anayasal hak ve sorumluluk ilişkisini açıklar.','Kısa vaka analizi ve kavram eşleştirme','Çalışma kâğıdı'],
-      ['Kaynak Yorumlama','Tarihî görsel, tablo veya kısa metinden çıkarım','Verilen kısa kaynak metinden 2 temel bilgi çıkarıp özetler.','Anahtar sözcük vurgulama ve cümle başlatıcı','Analitik rubrik']
-    ],
-    lise:[
-      ['Tarihsel Düşünme','Tarihî olaylarda neden-sonuç ve süreklilik analizi','Seçilen dönemin 2 temel nedenini ve sonucunu tablo üzerinde eşleştirir.','Neden-sonuç matrisi ve özet kronoloji kartı','Karşılaştırma tablosu, rubrik'],
-      ['Mekânsal Düşünme','Harita, nüfus grafiği ve iklim diyagramı yorumlama','Verilen coğrafya grafiğinden en yüksek/en düşük değer ve eğilimi okur.','Eksen okuma rehberi ve adım adım soru seti','Grafik yorumlama formu'],
-      ['Kaynak Tahlili','Birincil ve ikincil tarihî kaynakları ayırt etme','Verilen iki kısa metnin bakış açısını ve güvenilirliğini karşılaştırır.','Yapılandırılmış kaynak inceleme şablonu','Çalışma kâğıdı'],
-      ['Çevre ve Sürdürülebilirlik','Doğal afet riskleri ve sürdürülebilir kalkınma','Bölgesel bir çevre/afet riskine karşı 2 önleyici adım önerir.','Vaka haritası ve kısa sunum kartı','Performans görevi'],
-      ['Kavram ve Terim','Ünite temel tarih/coğrafya kavramlarını bağlamda kullanma','10 temel kavramı kısa tanımlarıyla doğru eşleştirir.','Kavram özet kartları ve tekrar testi','Kontrol listesi'],
-      ['Sınav ve Yazılı Hazırlığı','Açık uçlu ve yorum sorularında anahtar bilgi sunma','Soruda istenen 2 ana noktayı maddeler hâlinde düzenli yazar.','Maddeli yanıt iskeleti ve ek süre uyarlaması','Öz değerlendirme formu']
-    ]
-  },
-  ingilizce:{
-    ilkokul:[
-      ['Dinleme · Selamlaşma','Temel selamlaşma ve sınıf yönergelerini anlama','Günlük İngilizce selamlaşma ve tek adımlı sınıf yönergelerini görselle eşleştirir.','Görsel kartlar, şarkı/ritim ve model tekrar','Resimli sözcük kartları, gözlem formu'],
-      ['Söz Varlığı · Sayı/Renk','Temel renk, sayı ve nesne adlarını tanıma','Günlük 10 temel sözcüğü görsel karttan seçer ve söyler.','Eşleştirme oyunu ve renkli kartlarla tekrar','Eşleştirme çalışma kâğıdı, kontrol listesi'],
-      ['Konuşma · Kendini Tanıtma','Adını ve yaşını kısa kalıpla söyleme','“My name is...” gibi iki temel iletişim kalıbını ipucuyla kullanır.','Kukla/rol oynama ve cümle şeridi desteği','Konuşma kontrol listesi'],
-      ['Okuma · Görsel Eşleme','Kısa sözcükleri resimle eşleştirme','Büyük puntolu basit İngilizce sözcükleri ilgili görselle eşleştirir.','Kelime-resim kartları ve renk kodlama','Çalışma yaprağı'],
-      ['Yazma · Kopyalama','Temel sözcükleri bakarak doğru yazma','Model sözcükleri geniş satırlı kâğıda harf atlamadan yazar.','Noktalı izleme ve kelime bankası desteği','Yazma şablonu'],
-      ['Kültürel Farkındalık','Kısa görselli hikâyeyi takip etme','Resimli kısa İngilizce öyküdeki ana karakteri ve olayı gösterir.','Sesli-görselli okuma ve jest desteği','Gözlem formu']
-    ],
-    ortaokul:[
-      ['Dinleme · Anahtar Bilgi','Kısa diyalogda zaman/yer bilgisini yakalama','Yavaş ve anlaşılır kısa diyalogda saat, gün veya mekan bilgisini işaretler.','Metin destekli dinleme ve anahtar sözcük vurgulama','Dinleme çalışma kâğıdı, kontrol listesi'],
-      ['Okuma · Kısa Metin','Günlük rutin metninde 3 açık soruyu yanıtlama','50–70 kelimelik basit İngilizce metinde Who/Where/When sorularını çözer.','Sözlük/ipucu kutusu ve renkli işaretleme','Uyarlanmış okuma kartları'],
-      ['Söz Varlığı · Tematik','Ünite temel kelimelerini bağlamda kullanma','Ünitedeki 12 temel sözcüğü görsel/cümle eşleştirmesiyle kullanır.','Görsel kelime duvarı ve dijital/kâğıt flashcard','Kelime kontrol listesi'],
-      ['Dil Bilgisi · Basit Yapı','Geniş/şimdiki zamanda basit olumlu cümle','Özne-fiil sırasına dikkat ederek 3 basit cümle kurar.','Renk kodlu cümle kurma şeridi','Yapı şablonu, çalışma kâğıdı'],
-      ['Yazma · Kısa Kartpostal','3–4 cümlelik kısa tanıtım/not yazma','Cümle başlatıcılarla kendini veya hobisini tanıtan kısa not yazar.','Model paragraf ve sözcük bankası','Performans görevi rubriği'],
-      ['Konuşma · Günlük İfade','İhtiyaç veya tercihini kısa kalıpla belirtme','Sınıf içi ikili diyalogda 2–3 kısa soru-cevap yürütür.','Diyalog kartları ve eşli prova','Gözlem formu']
-    ],
-    lise:[
-      ['Okuma · Bilgi Çıkarma','Kısa bilgilendirici metinde ana fikri bulma','100–120 kelimelik sadeleştirilmiş metnin konusunu ve 2 detayını belirler.','Anahtar kelime kutusu ve paragraf bölme','Okuma değerlendirme formu'],
-      ['Söz Varlığı · Akademik','Günlük ve mesleki temel ifadeleri tanıma','Sık kullanılan 15 bağlam ifadesini eşleştirme/boşluk doldurmada kullanır.','Tematik kavram kartları ve örnek cümleler','Kelime kontrol listesi'],
-      ['Dinleme · Görsel Destekli','Alt yazılı/metinli kısa kaydı anlama','Görsel veya kısa metin desteğiyle temel bilgi sorularını yanıtlar.','Bölünmüş dinleme ve tekrar hakkı','Dinleme çalışma yaprağı'],
-      ['Yazma · Kısa E-posta','4–5 cümlelik kısa bilgilendirme mesajı','Giriş, amaç ve kapanış kalıplarıyla kısa mesaj/özet yazar.','Yapılandırılmış yazma şablonu','Analitik yazma rubriği'],
-      ['Konuşma · Hazırlıklı','Kısa bir konuyu ipucu kartıyla aktarma','İlgi alanı veya günlük yaşam konusunda 1 dakikalık hazırlıklı konuşma yapar.','Anahtar sözcük kartı ve bireysel prova','Sunum kontrol listesi'],
-      ['Sınav Uyarlaması','Çoktan seçmeli sorularda kök analizi','Soru kökündeki ipucu sözcükleri bulup şık eleme stratejisi uygular.','Örnek soru çözüm şeması ve ek süre','Süre/strateji takip formu']
-    ]
-  },
-  ozbakim:{
-    ilkokul:[
-      ['Öz Bakım · Hijyen','El yıkama ve temel kişisel temizlik adımları','Görsel adım kartıyla yemek öncesi/sonrası el yıkamayı bağımsız uygular.','Görev analizi, model olma ve görsel adım şeridi','Öz bakım kontrol listesi, gözlem formu'],
-      ['Giyinme & Düzen','Mont/ayakkabı ve kişisel eşya toplama','Okula geliş-gidişte montunu asar ve çantasını toplar.','İleri/geri zincirleme ve fiziksel ipucu azaltma','Günlük rutin çizelgesi'],
-      ['Beslenme Becerisi','Beslenme saatinde araç-gereç kullanımı','Kaşık-çatal kullanarak ve peçete desteğiyle beslenme rutinini tamamlar.','Modelleme ve uyarlanmış kavrama araçları','Gözlem formu'],
-      ['Temel İletişim','İhtiyacını sözlü veya görsel kartla bildirme','Su, tuvalet veya mola ihtiyacını anlaşılır biçimde ifade eder.','PECS/görsel iletişim kartları ve anında pekiştirme','İletişim takip çizelgesi'],
-      ['Güvenlik Becerisi','Sınıf/okul içi temel güvenlik kuralları','Tehlikeli nesnelerden uzak durur ve sırada/koridorda güvenle hareket eder.','Görsel uyarı sembolleri ve uygulamalı prova','Güvenlik kontrol listesi'],
-      ['Motor & Günlük Yaşam','Makas, tutkal ve temel ince motor görevleri','Uyarlanmış araçlarla basit kesme, yapıştırma ve taşıma yapar.','Ergonomik materyal ve kademeli el desteği','Performans gözlem formu']
-    ],
-    ortaokul:[
-      ['Öz Bakım · Ergenlik','Kişisel bakım ve hijyen rutinini sürdürme','Günlük temizlik ve düzenli görünüm adımlarını hatırlatıcı listeyle uygular.','Görsel günlük kontrol listesi ve aile iş birliği','Öz bakım takip çizelgesi'],
-      ['Günlük Yaşam · Para','Okul kantini/market temel alışveriş becerisi','Basit tutarları tanır, ödeme yapar ve para üstünü kontrol eder.','Gerçekçi rol oynama ve örnek para kartları','Performans görevi, gözlem formu'],
-      ['Zaman & Ulaşım','Ders zili, saat ve okul içi yön bulma','Ders programına bakarak doğru sınıfa/atölyeye zamanında geçer.','Renk kodlu ders programı ve okul haritası','Gözlem formu'],
-      ['İşlevsel Okuma','Uyarı levhaları ve günlük bilgi okuma','Çıkış, acil durum, kantin listesi ve temel tabela bilgilerini okur.','Gerçek yaşam fotoğraf kartları','Kontrol listesi'],
-      ['Ev & Sınıf Sorumluluğu','Basit düzenleme ve temizlik görevi tamamlama','Verilen 3 adımlı sınıf/atölye düzen görevini sırasıyla bitirir.','Görev analizi kartı ve olumlu pekiştirme','Sorumluluk çizelgesi'],
-      ['Güvenli İletişim','Yabancı/acil durumda yardım isteme','Acil iletişim kartındaki bilgileri kullanarak güvenli yetişkinden yardım ister.','Acil durum kartı ve senaryo provası','Gözlem formu']
-    ],
-    lise:[
-      ['Bağımsız Yaşam','Günlük bütçe ve temel alışveriş planlama','Haftalık harçlık veya basit liste alışverişini planlayıp hesaplar.','Bütçe şablonu ve uygulamalı market provası','Performans değerlendirme formu'],
-      ['Mesleki Hazırlık','Atölye/iş ortamı temel kurallarına uyum','İş güvenliği, zamanında başlama ve yönerge izleme adımlarını uygular.','Görsel atölye kontrol listesi ve iş koçluğu','Atölye gözlem rubriği'],
-      ['Toplumsal Uyum','Toplu taşıma ve kamu alanı kuralları','Sıra bekleme, kart basma ve uygun ses tonu kurallarını uygular.','Sosyal öykü ve uygulamalı alan provası','Kontrol listesi'],
-      ['Dijital Güvenlik','Telefon ve temel dijital işlemlerde güvenlik','Şifre paylaşmama, bilinmeyen aramaları reddetme kurallarını uygular.','Senaryo kartları ve aile bilgilendirmesi','Güvenlik kontrol listesi'],
-      ['Sağlık & Randevu','İlaç/sağlık rutini ve temel acil bilgi','Kendi acil iletişim bilgilerini bilir, rahatsızlık durumunda yardım ister.','Kişisel bilgi kartı ve rol oynama','Öz değerlendirme formu'],
-      ['Öz Savunuculuk','Kendi güçlü yönlerini ve desteğini ifade etme','İhtiyaç duyduğu uyarlamayı öğretmenine veya yöneticisine saygıyla iletir.','İfade şablonları ve bireysel prova','Gözlem formu']
-    ]
-  }
-};
 
 const ADAPTS={
   disleksi:'Metinler kısa paragraflara bölünür, 12–14 punto okunaklı yazı tipi ve renkli satır kılavuzu kullanılır; yazılı sınavlarda BEP kararıyla ek süre (%25–50) ve gerekirse sesli okuma/okuyucu desteği sağlanır.',
@@ -520,65 +272,134 @@ const ADAPTS={
   zep:'Tekrarlayıcı alıştırma yerine TYMM Zenginleştirme yaklaşımıyla derinleştirme, açık uçlu problem çözme, portfolyo değerlendirmesi ve BİLSEM ile uyumlu destek eğitim odası planlanır.'
 };
 
+const FALLBACK_ITEMS=[
+  ['Temel Beceri','Sınıf düzeyine uygun temel öğrenme çıktısı','Gözlem ve ölçütlere göre bağımsız uygulama düzeyine ulaşır.','Model olma, görsel ipucu ve kademeli azaltma','Çalışma kâğıdı, gözlem formu']
+];
+
+const dbCache={};
+async function loadBand(band){
+  if(dbCache[band]) return dbCache[band];
+  try{
+    const res=await fetch('bep-data-'+band+'.json?v=2');
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const data=await res.json();
+    dbCache[band]=data;
+    return data;
+  }catch(e){
+    return null;
+  }
+}
+
 const skillList=document.getElementById('skillList');
 const areaEl=document.getElementById('bepArea');
 const typeEl=document.getElementById('bepType');
 const diagEl=document.getElementById('bepDiag');
 const gradeEl=document.getElementById('bepGrade');
+const searchEl=document.getElementById('skillSearch');
 const tymmStatusEl=document.getElementById('tymmStatus');
 const step2TitleEl=document.getElementById('step2Title');
+
+let currentItems=[];
 let scores=[2,2,3,3,4,3];
 
-function getCurrentItems(){
-  const band=getBand(gradeEl.value);
-  return SKILLS_BY_BAND[areaEl.value][band];
-}
-
-function updateTymmStrip(){
+function updateTymmStrip(subjCount){
   const g=gradeEl.value;
   const isTymm=TYMM_GRADES.has(g);
   const diffMode=typeEl.value==='ZEP'?'Zenginleştirme (ZEP)':'Destekleme (BEP)';
   const planUrl=Number(g)<=8?'https://tymm.meb.gov.tr/taslak-cerceve-planlari/temel-egitim':'https://tymm.meb.gov.tr/taslak-cerceve-planlari/ortaogretim';
+  const gText=g==='0'?'Okul Öncesi (36–72 Ay)':g+'. sınıf';
+  const dbInfo=subjCount?' · Bu sınıfta <strong>'+subjCount+' ders/alan</strong> yüklendi.':'';
   if(isTymm){
-    tymmStatusEl.innerHTML='<span class="tymm-pill">TYMM Aktif · '+g+'. Sınıf</span><span>2026–2027 eğitim-öğretim yılında <strong>'+(g==='0'?'Okul Öncesi (36–72 Ay)':g+'. sınıf')+'</strong> Türkiye Yüzyılı Maarif Modeli kapsamındadır. Taslak <strong>'+diffMode+'</strong> farklılaştırması ve öğrenme çıktısı diliyle hazırlanır. (<a href="'+planUrl+'" target="_blank" rel="noopener noreferrer">MEB Çerçeve Planı</a>)</span>';
+    tymmStatusEl.innerHTML='<span class="tymm-pill">'+(g==='0'?'TYMM Aktif · Okul Öncesi':'TYMM Aktif · '+g+'. Sınıf')+'</span><span>2026–2027 eğitim-öğretim yılında <strong>'+gText+'</strong> Türkiye Yüzyılı Maarif Modeli kapsamındadır. Taslak <strong>'+diffMode+'</strong> farklılaştırmasıyla hazırlanır'+dbInfo+' (<a href="'+planUrl+'" target="_blank" rel="noopener noreferrer">MEB Çerçeve Planı</a>)</span>';
     step2TitleEl.textContent=(g==='0'?'2. Adım · Okul Öncesi TYMM':'2. Adım · '+g+'. Sınıf TYMM')+' Öğrenme Çıktılarını 1–5 Arası Puanlayın';
   }else{
-    tymmStatusEl.innerHTML='<span class="tymm-pill alt">Mevcut Program · '+g+'. Sınıf</span><span>2026–2027 yılında <strong>'+g+'. sınıfta</strong> mevcut öğretim programı uygulanmaya devam eder; taslak <strong>'+diffMode+'</strong> uyarlamaları ve süreç odaklı ölçme araçlarıyla hazırlanır.</span>';
+    tymmStatusEl.innerHTML='<span class="tymm-pill alt">Mevcut Program · '+g+'. Sınıf</span><span>2026–2027 yılında <strong>'+gText+'</strong> mevcut öğretim programı kapsamındadır; taslak <strong>'+diffMode+'</strong> uyarlamalarıyla hazırlanır'+dbInfo+'</span>';
     step2TitleEl.textContent='2. Adım · '+g+'. Sınıf Kazanım / Becerilerini 1–5 Arası Puanlayın';
   }
 }
 
+async function syncGradeSubjects(preferZep){
+  const g=gradeEl.value;
+  const band=getBand(g);
+  skillList.innerHTML='<p style="font-size:14px;color:#5d4e63">Sınıf düzeyine ait ders ve öğrenme çıktıları yükleniyor...</p>';
+  const bandData=await loadBand(band);
+  const prevArea=areaEl.value;
+  areaEl.innerHTML='';
+  if(bandData && bandData[g]){
+    const subjects=Object.keys(bandData[g]);
+    subjects.forEach(s=>{
+      const opt=document.createElement('option');
+      opt.value=s;opt.textContent=s;
+      areaEl.appendChild(opt);
+    });
+    if(preferZep){
+      const zSubj=subjects.find(s=>s.toUpperCase().includes('ZEP'));
+      if(zSubj) areaEl.value=zSubj;
+    }else if(subjects.includes(prevArea)){
+      areaEl.value=prevArea;
+    }
+    updateTymmStrip(subjects.length);
+    loadSubjectItems(bandData[g][areaEl.value]||FALLBACK_ITEMS);
+  }else{
+    const opt=document.createElement('option');
+    opt.value='Genel Alan';opt.textContent='Genel Gelişim Alanı (Çevrimdışı Yedek)';
+    areaEl.appendChild(opt);
+    updateTymmStrip(0);
+    loadSubjectItems(FALLBACK_ITEMS);
+  }
+}
+
+function loadSubjectItems(items){
+  currentItems=items;
+  scores=items.map((_,i)=>i<2?2:(i===4?4:3));
+  if(searchEl) searchEl.value='';
+  renderSkills();
+}
+
 function renderSkills(){
-  updateTymmStrip();
-  const items=getCurrentItems();
+  const q=(searchEl?searchEl.value.trim().toLocaleLowerCase('tr'):'');
   skillList.innerHTML='';
-  items.forEach((item,i)=>{
+  let shown=0;
+  currentItems.forEach((item,i)=>{
+    const hay=(item[0]+' '+item[1]+' '+item[2]).toLocaleLowerCase('tr');
+    if(q && !hay.includes(q)) return;
+    shown++;
     const row=document.createElement('div');
     row.className='skill-row';
     const sc=scores[i]||3;
     row.innerHTML='<div class="skill-text"><span class="skill-tag">'+item[0]+'</span><strong>'+(i+1)+'. '+item[1]+'</strong><span>'+item[2]+'</span></div><div class="score-btns" role="group" aria-label="'+item[1]+' puanı">'+[1,2,3,4,5].map(n=>'<button type="button" class="sc-btn" data-i="'+i+'" data-v="'+n+'" aria-pressed="'+(sc===n?'true':'false')+'">'+n+'</button>').join('')+'</div>';
     skillList.appendChild(row);
   });
+  if(shown===0){
+    skillList.innerHTML='<p style="font-size:14px;color:#625468">Aramanızla eşleşen öğrenme çıktısı bulunamadı. Farklı bir anahtar kelime deneyin.</p>';
+  }
   skillList.querySelectorAll('.sc-btn').forEach(b=>b.addEventListener('click',()=>{
     scores[Number(b.dataset.i)]=Number(b.dataset.v);
     renderSkills();
   }));
 }
 
-areaEl.addEventListener('change',()=>{scores=[2,2,3,3,4,3];renderSkills();});
-gradeEl.addEventListener('change',()=>{renderSkills();});
-typeEl.addEventListener('change',()=>{
-  if(typeEl.value==='ZEP'){diagEl.value='zep';areaEl.value='zepproje';scores=[3,3,2,2,3,3];}
-  renderSkills();
+gradeEl.addEventListener('change',()=>syncGradeSubjects(typeEl.value==='ZEP'));
+areaEl.addEventListener('change',async()=>{
+  const g=gradeEl.value, band=getBand(g);
+  const bandData=await loadBand(band);
+  if(bandData && bandData[g] && bandData[g][areaEl.value]){
+    loadSubjectItems(bandData[g][areaEl.value]);
+  }
 });
-document.getElementById('allTwo').addEventListener('click',()=>{scores=[2,2,2,2,2,2];renderSkills();});
-document.getElementById('allThree').addEventListener('click',()=>{scores=[3,3,3,3,3,3];renderSkills();});
-document.getElementById('allReset').addEventListener('click',()=>{scores=[2,2,3,3,4,3];renderSkills();});
-renderSkills();
+typeEl.addEventListener('change',()=>{
+  if(typeEl.value==='ZEP'){diagEl.value='zep';syncGradeSubjects(true);}
+  else updateTymmStrip(areaEl.options.length);
+});
+if(searchEl) searchEl.addEventListener('input',renderSkills);
+document.getElementById('allTwo').addEventListener('click',()=>{scores=currentItems.map(()=>2);renderSkills();});
+document.getElementById('allThree').addEventListener('click',()=>{scores=currentItems.map(()=>3);renderSkills();});
+document.getElementById('allReset').addEventListener('click',()=>{scores=currentItems.map((_,i)=>i<2?2:(i===4?4:3));renderSkills();});
+syncGradeSubjects(false);
 
 let lastTitle='',lastHtml='',lastPlain='';
 document.getElementById('buildBepBtn').addEventListener('click',()=>{
-  const items=getCurrentItems();
+  const items=currentItems.length?currentItems:FALLBACK_ITEMS;
   const pType=typeEl.value;
   const g=gradeEl.value;
   const isTymm=TYMM_GRADES.has(g);
@@ -595,25 +416,27 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const envVal=document.getElementById('bepEnv').value;
   const respVal=document.getElementById('bepResp').value.trim()||'Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli';
   const schoolVal=document.getElementById('bepSchool').value.trim()||'T.C. [İL/İLÇE] [OKUL ADI] MÜDÜRLÜĞÜ';
-  const areaLabel=getAreaLabel(areaEl.value,g);
+  const supportSvc=(document.getElementById('bepSupportSvc')&&document.getElementById('bepSupportSvc').value.trim())||'BEP Geliştirme Birimi kararıyla belirlenir';
+  const behavTxt=(document.getElementById('bepBehav')&&document.getElementById('bepBehav').value.trim())||'Olumlu davranış pekiştirme ve güvenli sınıf rutini';
+  const areaLabel=areaEl.value||'Genel Alan';
   const diagLabel=diagEl.options[diagEl.selectedIndex].text;
   const strengths=[], targets=[];
   items.forEach((it,i)=>{
-    const sc=scores[i];
+    const sc=scores[i]||3;
     if(sc>=4) strengths.push(it[1]+' (Puan: '+sc+'/5)');
-    else targets.push({tag:it[0],name:it[1],desc:it[2],method:it[3],mat:it[4],score:sc,weeks:sc<=2?'6 Hafta':'4 Hafta',support:pType==='ZEP'?(sc<=2?'Rehberli derinleştirme ve mentor desteği':'Yönlendirici soru ve bağımsız proje üretimi'):(sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma')});
+    else targets.push({tag:it[0],name:it[1],desc:it[2],method:it[3],mat:it[4],score:sc,support:pType==='ZEP'?(sc<=2?'Rehberli derinleştirme ve mentor desteği':'Yönlendirici soru ve bağımsız proje üretimi'):(sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma')});
   });
   if(targets.length===0){
-    targets.push({tag:items[0][0],name:items[0][1],desc:items[0][2],method:items[0][3],mat:items[0][4],score:4,weeks:'4 Hafta',support:'Genelleme ve bağımsız pekiştirme'});
+    targets.push({tag:items[0][0],name:items[0][1],desc:items[0][2],method:items[0][3],mat:items[0][4],score:4,support:'Genelleme ve bağımsız pekiştirme'});
   }
   lastTitle=year+' '+pType+' Taslağı — '+gradeText+' / '+areaLabel+' ('+code+')';
-  const lowerKeep=s=>s.toLocaleLowerCase('tr').replace(/5n1k/g,'5N1K').replace(/sdb/g,'SDB').replace(/stem/g,'STEM').replace(/tymm/g,'TYMM').replace(/bi̇lsem|bilsem/g,'BİLSEM');
+  const lowerKeep=s=>s.toLocaleLowerCase('tr').replace(/5n1k/g,'5N1K').replace(/sdb/g,'SDB').replace(/stem/g,'STEM').replace(/tymm/g,'TYMM').replace(/bi̇lsem|bilsem/g,'BİLSEM').replace(/tyt/g,'TYT').replace(/lgs/g,'LGS');
   const perfText='Öğrenci ('+code+'), '+gradeText+' düzeyi '+areaLabel+' alanında yapılan kaba değerlendirmede '+(strengths.length?strengths.map(s=>lowerKeep(s)).join(', ')+(strengths.length===1?' becerisinde ':' becerilerinde ')+'bağımsız/kısmen bağımsız performans göstermektedir. ':'temel destek gereksinimi göstermektedir. ')+'Öncelikli olarak '+targets.map(t=>lowerKeep(t.name)).join(', ')+' alanlarında '+(pType==='ZEP'?'zenginleştirilmiş ve derinleştirilmiş öğrenme yaşantılarına':'yapılandırılmış eğitsel desteklemeye')+' ihtiyaç duymaktadır.';
 
   const col2Title=isTymm?'TYMM Öğrenme Çıktısı / UDA':'Uzun Dönemli Amaç (UDA)';
   const col4Title=isTymm?'Farklılaştırma ('+(pType==='ZEP'?'Zenginleştirme':'Destekleme')+') &amp; Ölçme Aracı':'Öğretim Yöntemi, Ölçme ve Materyal';
 
-  const customMat=document.getElementById('bepMat').value.trim();
+  const customMat=(document.getElementById('bepMat')&&document.getElementById('bepMat').value.trim())||'';
   const sDt=startRaw?new Date(startRaw+'T00:00:00'):new Date(2026,8,14);
   const eDt=endRaw?new Date(endRaw+'T00:00:00'):new Date(2027,0,15);
   const totalDays=Math.max(14,Math.round((eDt-sDt)/86400000));
@@ -630,9 +453,9 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
 
   const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. '+t.name+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
 
-  lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+schoolVal+'</div><h2 style="margin:4px 0 2px">'+lastTitle+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+pType+' · '+diffLabel+'</div><div><strong>Müfredat Çerçevesi:</strong> '+curLabel+'</div><div><strong>Profil / Uyarlama:</strong> '+diagLabel+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+dateRange+'</div><div><strong>Eğitim Ortamı:</strong> '+envVal+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+respVal+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+perfText+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+col2Title+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+col4Title+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav, Destek Eğitim Hizmeti ve Davranış Düzenlemeleri (MEB Md. 20)</h3><p><strong>Sınıf İçi &amp; Sınav Uyarlaması:</strong> '+ADAPTS[diagEl.value]+'</p><p><strong>Destek Eğitim Hizmetinin Türü, Süresi ve Sağlayıcısı:</strong> '+(document.getElementById('bepSupportSvc').value.trim()||'BEP Geliştirme Birimi kararıyla belirlenir')+' — Sorumlu: '+respVal+'</p><p><strong>Davranış Problemlerini Önleyici / Olumlu Davranış Desteği:</strong> '+(document.getElementById('bepBehav').value.trim()||'Olumlu davranış pekiştirme ve güvenli sınıf rutini')+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+fmtDate(startRaw)+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge bir <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurumunuzun BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
+  lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+schoolVal+'</div><h2 style="margin:4px 0 2px">'+lastTitle+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+pType+' · '+diffLabel+'</div><div><strong>Müfredat Çerçevesi:</strong> '+curLabel+'</div><div><strong>Profil / Uyarlama:</strong> '+diagLabel+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+dateRange+'</div><div><strong>Eğitim Ortamı:</strong> '+envVal+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+respVal+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+perfText+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+col2Title+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+col4Title+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav, Destek Eğitim Hizmeti ve Davranış Düzenlemeleri (MEB Md. 20)</h3><p><strong>Sınıf İçi &amp; Sınav Uyarlaması:</strong> '+ADAPTS[diagEl.value]+'</p><p><strong>Destek Eğitim Hizmetinin Türü, Süresi ve Sağlayıcısı:</strong> '+supportSvc+' — Sorumlu: '+respVal+'</p><p><strong>Davranış Problemlerini Önleyici / Olumlu Davranış Desteği:</strong> '+behavTxt+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+fmtDate(startRaw)+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge bir <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurumunuzun BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
 
-  lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.tag+'] '+t.name+' ('+t.weeks+') — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR:\n'+ADAPTS[diagEl.value];
+  lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\nTarih: '+dateRange+'\nOrtam: '+envVal+'\nSorumlu: '+respVal+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.tag+'] '+t.name+' — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR & MEB MD. 20:\n'+ADAPTS[diagEl.value]+'\nDestek Hizmeti: '+supportSvc+'\nOlumlu Davranış Desteği: '+behavTxt;
 
   const outEl=document.getElementById('bepOutput');
   outEl.innerHTML=lastHtml;
@@ -640,7 +463,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const sec=document.getElementById('resultSec');
   sec.hidden=false;
   sec.scrollIntoView({behavior:'smooth',block:'start'});
-  notify('Otomatik '+pType+' taslağı oluşturuldu ('+g+'. sınıf · '+targets.length+' hedef).');
+  notify('Otomatik '+pType+' taslağı oluşturuldu ('+gradeText+' · '+targets.length+' hedef).');
 });
 
 const toast=document.getElementById('krToast');let tt;
@@ -649,7 +472,7 @@ document.getElementById('dlBepDoc').addEventListener('click',()=>{
   if(!lastHtml)return;
   const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+lastTitle+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h2{font-size:14pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}h3{font-size:11.5pt;color:#481332;margin-top:12pt}.meta-grid{border:1pt solid #999;background:#faf5f8;padding:6pt;margin:6pt 0;font-size:9.5pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt;text-align:left;vertical-align:top}th{background:#f3e8ef}</style></head><body>'+lastHtml+'<\/body><\/html>';
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download='KapsaRota-TYMM-BEP-'+gradeEl.value+'-Sinif.doc';document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=url;a.download='KapsaRota-TYMM-BEP-'+(gradeEl.value==='0'?'OkulOncesi':gradeEl.value+'-Sinif')+'.doc';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
   notify('Word (.doc) dosyası indirildi.');
 });
