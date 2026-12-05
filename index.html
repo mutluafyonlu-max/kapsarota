@@ -23,13 +23,15 @@
 
 @media(max-width:480px){.hero-actions .btn{width:100%;text-align:center}}
 
-/* KapsaRota Nav Fix: Desktop single-row alignment & no duplicate mobile menu button */
+/* KapsaRota Nav Fix: Zero horizontal overflow, single-row on wide desktop, clean wrap on medium */
 @media (min-width: 981px) {
-  header.nav { flex-wrap: nowrap !important; gap: 16px !important; }
+  header.nav { flex-wrap: wrap !important; gap: 8px 14px !important; max-width: 100% !important; }
   header.nav .drawer-toggle { display: none !important; }
-  header.nav .navlinks { flex: 1 1 auto !important; justify-content: flex-end !important; flex-wrap: nowrap !important; gap: 12px !important; }
-  header.nav .kr-nav-actions { width: auto !important; flex-wrap: nowrap !important; gap: 10px !important; }
-  header.nav .kr-quick-nav { flex: 0 1 auto !important; grid-template-columns: repeat(5, max-content) !important; }
+  header.nav .navlinks { flex: 1 1 auto !important; justify-content: flex-end !important; flex-wrap: wrap !important; gap: 6px 10px !important; min-width: 0 !important; }
+  header.nav .kr-nav-actions { width: auto !important; flex-wrap: wrap !important; justify-content: flex-end !important; gap: 6px 10px !important; min-width: 0 !important; }
+  header.nav .kr-nav-actions > a { white-space: nowrap !important; font-size: 13px !important; }
+  header.nav .kr-quick-nav { flex: 0 1 auto !important; display: flex !important; flex-wrap: wrap !important; gap: 6px !important; }
+  header.nav .kr-quick-nav .kr-preference summary { font-size: 12.5px !important; padding: 4px 8px !important; white-space: nowrap !important; }
 }
 @media (max-width: 980px) {
   header.nav .drawer-toggle { display: inline-flex !important; }
