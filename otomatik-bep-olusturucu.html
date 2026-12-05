@@ -84,6 +84,16 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 </header>
 
 <main>
+  <div id="krKdfBanner" hidden style="background:#f3e8ef;border:1.5px solid #781c50;border-radius:14px;padding:14px 18px;margin-bottom:16px;font-size:14px;color:#2b2030">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+      <strong>🔒 KDF &amp; BÖP Modülünden Aktarılan Yerel Öğrenci Özeti</strong>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="krClearKdf" style="padding:5px 10px;font-size:12.5px">Aktarımı Temizle</button>
+      </div>
+    </div>
+    <p id="krKdfSummary" style="margin:6px 0 0"></p>
+    <ul id="krKdfNeeds" style="margin:8px 0 0;padding-left:20px;font-size:13.5px"></ul>
+  </div>
   <div class="hero no-print">
     <div class="eyebrow">KapsaRota · 2026–2027 TYMM Uyumlu Akıllı Taslak</div>
     <h1>Sınıf Düzeyi Seçicili Otomatik BEP ve ZEP Oluşturucu</h1>
@@ -233,7 +243,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     <div class="actions no-print" style="margin-top:0;margin-bottom:14px">
       <button type="button" class="btn primary" id="dlBepDoc">Word (.doc) İndir</button>
       <button type="button" class="btn" id="printBep">Yazdır / PDF</button>
-      <button type="button" class="btn" id="copyBep">Metni Kopyala</button>
+      <button type="button" class="btn" id="saveBepLocal">Tarayıcıya Kaydet (Yerel)</button><button type="button" class="btn" id="exportBepJson">Yedek İndir (.json)</button><label class="btn" style="cursor:pointer;margin:0">Yedek Yükle (.json)<input type="file" id="importBepJson" accept=".json,application/json" hidden></label><button type="button" class="btn" id="copyBep">Metni Kopyala</button>
     </div>
     <div class="output-box" id="bepOutput"></div>
   </section>
@@ -493,6 +503,96 @@ document.getElementById('copyBep').addEventListener('click',()=>{
   if(!lastPlain)return;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastPlain).then(()=>notify('Panoya kopyalandı.')).catch(()=>fb(lastPlain));}else fb(lastPlain);
 });
+
+(function initKdfAndLocalDraft(){
+  const DRAFT_KEY='kapsarota_bep_draft_v1';
+  const KDF_KEY='kapsarota_kdf_transfer_v1';
+  const fields=['bepType','bepGrade','bepDiag','bepArea','bepSchool','bepCode','bepYear','bepStart','bepEnd','bepEnv','bepResp','bepMat','bepSupportSvc','bepBehav'];
+
+  try{
+    const raw=localStorage.getItem(KDF_KEY);
+    if(raw){
+      const d=JSON.parse(raw);
+      const banner=document.getElementById('krKdfBanner');
+      const sum=document.getElementById('krKdfSummary');
+      const list=document.getElementById('krKdfNeeds');
+      if(banner && sum && list){
+        banner.hidden=false;
+        sum.textContent=`Anonim Kod: ${d.code||'—'} · Kademe: ${d.grade||'—'} · Alan: ${d.area||'—'} · Haftalık %40 Destek Odası Üst Sınırı: En fazla ${d.maxSupport||14} saat (${d.hours||35} ders saati üzerinden).`;
+        list.innerHTML='';
+        (d.needs||[]).slice(0,10).forEach(n=>{
+          const li=document.createElement('li');
+          li.textContent=`[${n.status}] ${n.text}`;
+          list.appendChild(li);
+        });
+        const codeEl=document.getElementById('bepCode');
+        if(codeEl && d.code) codeEl.value=d.code;
+        const supEl=document.getElementById('bepSupportSvc');
+        if(supEl && d.maxSupport && !supEl.value.includes('saat')){
+          supEl.value=`Destek Eğitim Odası (Haftalık en fazla ${d.maxSupport} saat — %40 sınırı)`;
+        }
+      }
+    }
+  }catch(_){}
+
+  const clearBtn=document.getElementById('krClearKdf');
+  if(clearBtn){
+    clearBtn.addEventListener('click',()=>{
+      try{ localStorage.removeItem(KDF_KEY); }catch(_){}
+      const b=document.getElementById('krKdfBanner'); if(b) b.hidden=true;
+    });
+  }
+
+  function snapshotDraft(){
+    const obj={version:1, savedAt:new Date().toISOString(), fields:{}};
+    fields.forEach(id=>{ const el=document.getElementById(id); if(el) obj.fields[id]=el.value; });
+    return obj;
+  }
+  function applyDraft(obj){
+    if(!obj || !obj.fields) return;
+    Object.entries(obj.fields).forEach(([id,val])=>{
+      const el=document.getElementById(id);
+      if(el && typeof val==='string'){
+        el.value=val;
+        el.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+    });
+  }
+
+  const saveBtn=document.getElementById('saveBepLocal');
+  if(saveBtn){
+    saveBtn.addEventListener('click',()=>{
+      try{
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(snapshotDraft()));
+        if(typeof notify==='function') notify('Taslak yalnızca bu tarayıcıya kaydedildi (sunucuya gönderilmez).');
+      }catch(_){}
+    });
+  }
+  const expBtn=document.getElementById('exportBepJson');
+  if(expBtn){
+    expBtn.addEventListener('click',()=>{
+      const snap=snapshotDraft();
+      const url=URL.createObjectURL(new Blob([JSON.stringify(snap,null,2)],{type:'application/json'}));
+      const a=document.createElement('a');a.href=url;a.download='KapsaRota-BEP-'+(snap.fields.bepCode||'taslak')+'.json';
+      document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+    });
+  }
+  const impIn=document.getElementById('importBepJson');
+  if(impIn){
+    impIn.addEventListener('change',ev=>{
+      const f=ev.target.files && ev.target.files[0]; if(!f) return;
+      const r=new FileReader();
+      r.onload=()=>{
+        try{
+          applyDraft(JSON.parse(r.result));
+          if(typeof notify==='function') notify('Yerel JSON yedeği yüklendi.');
+        }catch(_){ alert('Geçersiz JSON yedek dosyası.'); }
+      };
+      r.readAsText(f,'utf-8');
+    });
+  }
+})();
+
 function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
 })();
 </script>

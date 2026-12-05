@@ -90,7 +90,7 @@
   <section id="kdfOutSec" hidden>
     <div class="actions no-print" style="margin-top:0">
       <button type="button" class="btn primary" id="dlKdfDoc">Word (.doc) İndir</button>
-      <button type="button" class="btn" id="printKdf">Yazdır / PDF</button>
+      <button type="button" class="btn primary" id="sendToBepBtn" title="İşaretlenen KDF verilerini tarayıcı içinde Otomatik BEP aracına aktarır">KDF Verilerini Otomatik BEP’e Aktar →</button><button type="button" class="btn" id="exportKdfJson">Yerel Yedek (.json)</button><button type="button" class="btn" id="printKdf">Yazdır / PDF</button>
     </div>
     <div class="out-box" id="kdfOut"></div>
   </section>
@@ -230,6 +230,44 @@ document.getElementById('dlKdfDoc').addEventListener('click',()=>{
   notify('Word (.doc) indirildi.');
 });
 document.getElementById('printKdf').addEventListener('click',()=>window.print());
+
+function collectKdfPayload(){
+  const code=(document.getElementById('kCode')?.value||'OGR-2026-01').trim();
+  const grade=(document.getElementById('kGrade')?.value||'İlkokul').trim();
+  const area=(document.getElementById('kArea')?.value||'okuma').trim();
+  const hours=parseInt(document.getElementById('kHours')?.value||'35',10)||35;
+  const maxSupport=Math.floor(hours*0.4);
+  const items=[];
+  document.querySelectorAll('input[type="radio"]:checked').forEach(r=>{
+    const row=r.closest('.kdf-row, .item, tr, div');
+    const lbl=row?(row.querySelector('.kdf-title, strong, .q-text, p, td')?.textContent||row.textContent||'').trim():'';
+    const val=r.value;
+    if(val && val!=='yapabiliyor' && val!=='2' && val!=='3'){
+      items.push({text:lbl.replace(/\s+/g,' ').slice(0,180), status:val});
+    }
+  });
+  return {version:1, savedAt:new Date().toISOString(), code, grade, area, hours, maxSupport, needs:items};
+}
+const sendBtn=document.getElementById('sendToBepBtn');
+if(sendBtn){
+  sendBtn.addEventListener('click',()=>{
+    try{
+      const payload=collectKdfPayload();
+      localStorage.setItem('kapsarota_kdf_transfer_v1', JSON.stringify(payload));
+      window.location.href='otomatik-bep-olusturucu.html?from=kdf';
+    }catch(e){ alert('Tarayıcı yerel depolama erişimi kapalı olabilir.'); }
+  });
+}
+const expBtn=document.getElementById('exportKdfJson');
+if(expBtn){
+  expBtn.addEventListener('click',()=>{
+    const payload=collectKdfPayload();
+    const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='KapsaRota-KDF-'+(payload.code||'taslak')+'.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
+  });
+}
+
 })();
 </script>
 <script src="rotaai.js" defer></script>

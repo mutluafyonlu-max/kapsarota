@@ -109,7 +109,7 @@ function generate(module, idx, grade, detail, count) {
   }
   const [topic, goal, action, materials, measure] = LIB[module][idx];
   const lines = [
-    `ROTA VİŞNE ADAM · ${module.toLocaleUpperCase('tr-TR')}`,
+    `KAPSAROTA ŞABLON BULUCU · ${module.toLocaleUpperCase('tr-TR')}`,
     `Konu: ${topic}`,
     `Düzey: ${grade}`,
     'Kurgusal örnek / düzenlenebilir taslak — gerçekleşmiş çalışma kaydı değildir.',
@@ -220,7 +220,7 @@ select{width:100%;min-width:0;color:#2b2030;background:#fff;border:1px solid #d9
 @media(prefers-reduced-motion:reduce){.launcher .robot,.greet{animation:none}}
 @media print{.full .top{background:#fff;color:#000}.full .fields,.full .intro,.full .info,.full .search-row,.full .quick-chips,.full .actions,.full .primary,.full .foot,.full .status,.full .edit-hint{display:none!important}.full .panel,.full .output{border:0;margin:0;padding:0}.fab-wrap,.panel:not(.full .panel){display:none!important}}`;
 
-/* Cute Cherry ("Vişne") Robot SVG */
+/* KapsaRota Assistant Icon SVG */
 const robot = `<svg viewBox="0 0 64 64" aria-hidden="true">
   <path d="M32 16 C32 9 38 6 43 7" fill="none" stroke="#2d7a47" stroke-width="3.2" stroke-linecap="round"/>
   <ellipse cx="44" cy="9" rx="6" ry="3.5" transform="rotate(-18 44 9)" fill="#3b9b59"/>
