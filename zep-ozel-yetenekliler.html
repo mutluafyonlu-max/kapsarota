@@ -116,7 +116,25 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
         </tbody>
       </table>
     </div>
-    <p class="note"><strong>Önemli:</strong> ZEP planlarında her hedefin <em>başlangıç–bitiş tarihi, sorumlu sınıf/branş öğretmeni, uygulama ortamı (sınıf içi zenginleştirme veya destek eğitim odası), somut ürün çıktısı ve dereceli puanlama anahtarı (rubrik)</em> açıkça belirtilmelidir.</p>
+    
+    <h3>2026–2027 BİLSEM Öğrenci Tanılama ve Yerleştirme Takvimi</h3>
+    <p>MEB Özel Eğitim ve Rehberlik Hizmetleri Genel Müdürlüğü 2026–2027 kılavuzuna göre süreç <strong>ilkokul 1, 2 ve 3. sınıf</strong> öğrencilerini kapsar; öğrenciler genel zihinsel, resim veya müzik alanlarından en fazla <strong>iki alandan</strong> ve her sınıf düzeyinde toplam öğrencinin en fazla <strong>%20’si</strong> oranında okul yönlendirme komisyonunca aday gösterilir (<a href="http://mevzuat.meb.gov.tr/dosyalar/2188.pdf" target="_blank" rel="noopener noreferrer">MEB BİLSEM Yönergesi</a>):</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Tarih Aralığı</th><th>İşlem Basamağı</th></tr></thead>
+        <tbody>
+          <tr><td><strong>30 Kasım – 4 Aralık 2026</strong></td><td>Sınıf öğretmenlerince gözlem formlarının doldurulması ve okul yönlendirme komisyonunca aday gösterme</td></tr>
+          <tr><td><strong>7 – 11 Aralık 2026</strong></td><td>Ön değerlendirme uygulama randevularının oluşturulması (15 Aralık: e-Okul giriş belgeleri)</td></tr>
+          <tr><td><strong>21 Aralık 2026 – 26 Şubat 2027</strong></td><td>Ön değerlendirme uygulamaları (tablet değerlendirmesi)</td></tr>
+          <tr><td><strong>5 Mart 2027</strong></td><td>Bireysel değerlendirmeye hak kazanan öğrencilerin ilanı (8–15 Mart 2027: itiraz başvuruları)</td></tr>
+          <tr><td><strong>22 Mart – 2 Nisan 2027</strong></td><td>Bireysel değerlendirme randevuları (6 Nisan 2027: e-Okul giriş belgeleri)</td></tr>
+          <tr><td><strong>12 Nisan – 25 Haziran 2027</strong></td><td>Bireysel değerlendirme uygulamaları (genel zihinsel, resim, müzik)</td></tr>
+          <tr><td><strong>9 Temmuz 2027</strong></td><td>BİLSEM’e kayıt hakkı kazanan öğrencilerin ilanı (12–16 Temmuz 2027: itiraz)</td></tr>
+          <tr><td><strong>9 – 27 Ağustos 2027</strong></td><td>BİLSEM kesin kayıt işlemleri</td></tr>
+        </tbody>
+      </table>
+    </div>
+<p class="note"><strong>Önemli:</strong> ZEP planlarında her hedefin <em>başlangıç–bitiş tarihi, sorumlu sınıf/branş öğretmeni, uygulama ortamı (sınıf içi zenginleştirme veya destek eğitim odası), somut ürün çıktısı ve dereceli puanlama anahtarı (rubrik)</em> açıkça belirtilmelidir.</p>
   </section>
 
 
@@ -194,7 +212,7 @@ function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.p
 function dlDoc(k){
   const d=ZEP_DOCS[k];if(!d)return;
   const body=d.text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').split(/\n\n+/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
-  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+d.title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5}h1{font-size:14pt;color:#251d5c;border-bottom:1.5pt solid #4e3ba8;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin-top:18pt}th,td{border:1pt solid #888;padding:6pt;text-align:left}th{background:#f4f3fc}</style></head><body><h1>'+d.title+'</h1>'+body+'<table><tr><th>Birim Başkanı / İdare</th><th>Rehber Öğretmen / Danışman</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr><tr><td style="height:44pt">İmza</td><td>İmza</td><td>İmza</td><td>İmza</td></tr></table><\/body><\/html>';
+  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+d.title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5}h1{font-size:14pt;color:#251d5c;border-bottom:1.5pt solid #4e3ba8;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin-top:18pt}th,td{border:1pt solid #888;padding:6pt;text-align:left}th{background:#f4f3fc}</style></head><body><h1>'+d.title+'</h1>'+body+'<table><tr><th>Birim Başkanı / İdare</th><th>Rehber Öğretmen / Danışman</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr><tr><td style="height:44pt">İmza</td><td>İmza</td><td>İmza</td><td>İmza</td></tr></table><p style="font-size:8.5pt;color:#555;margin-top:10pt;border-top:1pt solid #999;padding-top:5pt"><strong>Mesleki Onay ve Taslak Uyarısı:</strong> Bu ZEP belgesi çalışma taslağıdır; tek başına resmî belge veya kurul kararı yerine geçmez. BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p><\/body><\/html>';
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='KapsaRota-ZEP-'+k+'.doc';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
