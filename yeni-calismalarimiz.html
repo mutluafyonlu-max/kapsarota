@@ -843,7 +843,7 @@ Tarih / Saat: [GG.AA.YYYY · SS:DD]   Öğrenci Kodu: [ÖĞR-01]   Sınıf: [ ]
 - Teslim alan (Veli / Sağlık / Yetkili): Ad Soyad / İmza
 
 NOT: Bu metin çalışma taslağıdır; kurum onayı ve uzman değerlendirmesiyle resmîleştirilir.</textarea>
-    <div class="actions"><button type="button" class="btn primary" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('riskTplBox').value).then(()=>alert('Risk ve güvenlik planı taslağı kopyalandı.'))">Risk &amp; Güvenlik Planı Taslağını Kopyala</button></div>
+    <div class="actions"><button type="button" class="btn primary" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('riskTplBox').value).then(()=>alert('Risk ve güvenlik planı taslağı kopyalandı.'))">Risk &amp; Güvenlik Planı Taslağını Kopyala</button><button type="button" class="btn" id="dlRiskDocBtn" onclick="(function(){var t=document.getElementById('riskTplBox').value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');var h='<!doctype html><html xmlns:o=\'urn:schemas-microsoft-com:office:office\' xmlns:w=\'urn:schemas-microsoft-com:office:word\' lang=\'tr\'><head><meta charset=\'utf-8\'><title>Risk ve Sevk Taslagi</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.5}</style></head><body>'+t+'<\/body><\/html>';var u=URL.createObjectURL(new Blob(['\ufeff',h],{type:'application/msword;charset=utf-8'}));var a=document.createElement('a');a.href=u;a.download='KapsaRota-Risk-Guvenlik-Sevk-Taslagi.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);})()">Sevk &amp; Güvenlik Planı Word (.doc) İndir</button></div>
   </section>
 </main>
 
