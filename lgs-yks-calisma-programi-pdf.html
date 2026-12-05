@@ -46,9 +46,13 @@
 <header>
   <nav aria-label="Ana menü">
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px">KapsaRota</a>
-    <a href="sinav-ve-kocluk.html">Sınav ve Koçluk</a>
-    <a href="deneme-analizi-araci.html">Deneme Analizi</a>
-    <a href="lgs-net-hesaplama.html">LGS Net Hesaplama</a>
+    <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
+    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
+    <a href="yeni-calismalarimiz.html">15 Vaka</a>
+    <a href="danismanlik-tedbiri-formlari.html">5395 Tedbir</a>
+    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
+    <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
+    <a href="rehber-hakkimizda.html">Hakkımızda</a>
   </nav>
 </header>
 <main>
@@ -75,7 +79,7 @@
         <select id="pHours"><option value="2">2 Saat (4 Odak Bloku)</option><option value="3" selected>3 Saat (6 Odak Bloku)</option><option value="4">4 Saat (8 Odak Bloku)</option></select>
       </label>
       <label class="field">1. Öncelikli (Zayıf) Ders
-        <select id="pWeak1"><option>Matematik</option><option>Türkçe / Paragraf</option><option>Fen Bilimleri</option><option>Fizik / Kimya / Biyoloji</option><option>Tarih / İnkılap / Edebiyat</option></select>
+        <select id="pWeak1"><option>Matematik</option><option>Türkçe / Paragraf</option><option>Fen Bilimleri</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option><option>Yabancı Dil (İngilizce / YDT)</option><option>Tarih / İnkılap / Edebiyat</option></select>
       </label>
       <label class="field">2. Öncelikli Ders
         <select id="pWeak2"><option>Fen Bilimleri</option><option selected>Türkçe / Paragraf</option><option>Matematik</option><option>İngilizce / Sosyal</option><option>Geometri / Problem</option></select>
@@ -115,7 +119,7 @@ function build(){
   const wkTxt=(document.getElementById('pWeek')&&document.getElementById('pWeek').value.trim())||'Haftalık Plan';
   const minsPerSession=Math.round((hrs*60)/3);
   const blksPerSession=Math.max(1,Math.round(blocks/3));
-  const secDers=ex==='LGS'?'İnkılap / Din / İngilizce':ex==='SAY'?'Fizik / Kimya / Biyoloji':ex==='EA'?'Edebiyat / Tarih / Coğrafya':'Sosyal / Fen Temel';
+  const secDers=ex==='LGS'?'İnkılap / Din / İngilizce':ex==='SAY'?'Fizik / Kimya / Biyoloji':ex==='EA'?'Edebiyat / Tarih / Coğrafya':ex==='SOZ'?'Tarih / Coğrafya / Felsefe':ex==='YDT'?'YDT Kelime / Okuma / Dil Bilgisi':'Sosyal / Fen Temel';
   const days=[
     ['Pazartesi', w1+' — Konu Tekrarı + 20 Soru', w2+' — Paragraf / Uygulama', 'Yanlış Defteri Kontrolü (15 dk)'],
     ['Salı', w2+' — Konu Çalışması + Test', secDers+' — Kısa Tekrar + Soru', 'Günlük 20 Paragraf / Problem'],

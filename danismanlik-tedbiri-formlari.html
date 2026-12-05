@@ -49,9 +49,13 @@ textarea.doc-edit{width:100%;min-height:360px;padding:15px;border:1.5px solid #c
 <header>
   <nav aria-label="Ana menü">
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px">KapsaRota</a>
-    <a href="yeni-calismalarimiz.html#kutuphane">15 Vaka Bankası</a>
-    <a href="standart-dosya-kodlari-160.html">160 Dosya Kodları</a>
+    <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
+    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
+    <a href="yeni-calismalarimiz.html">15 Vaka</a>
+    <a href="danismanlik-tedbiri-formlari.html">5395 Tedbir</a>
+    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
     <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
+    <a href="rehber-hakkimizda.html">Hakkımızda</a>
   </nav>
 </header>
 <main>
@@ -71,7 +75,7 @@ textarea.doc-edit{width:100%;min-height:360px;padding:15px;border:1.5px solid #c
         <label class="field">Tarih<input type="text" id="fDate" value="[__.__.2026]"></label>
       </div>
       <div class="chips" aria-label="Form seçimi">
-        <button type="button" class="chip" data-doc="ek1" aria-pressed="true">Danışmanlık Uygulama Planı (10 Günlük · EK-1)</button>
+        <button type="button" class="chip" data-doc="ek1" aria-pressed="true">Danışmanlık Uygulama Planı (10 Günlük · EK-2)</button>
         <button type="button" class="chip" data-doc="ek3" aria-pressed="false">3 Aylık Değerlendirme Raporu Taslağı</button>
         <button type="button" class="chip" data-doc="zarf" aria-pressed="false">Gizli / Kapalı Zarf Teslim Tutanağı</button>
         <button type="button" class="chip" data-doc="egitim" aria-pressed="false">Eğitim Tedbiri Okul Müdürlüğü Üst Yazısı</button>
@@ -103,7 +107,7 @@ textarea.doc-edit{width:100%;min-height:360px;padding:15px;border:1.5px solid #c
     </div>
     <div class="no-print" style="margin-top:10px;font-size:12.5px;color:#5d4e63">📅 <strong>Son mevzuat kontrolü:</strong> 5 Aralık 2026 · <em>Üyeliksiz araçlarda form verileri yalnızca tarayıcınızda işlenir.</em></div>
   </section>
-</main>
+<div class="note" style="border-left-color:#b91c1c;background:#fff4f4;color:#450a0a"><strong>TCK Md. 279 Bildirim Yükümlülüğü:</strong> Tedbir oturumları sırasında çocuğa yönelik yeni bir fiziksel/duygusal/cinsel istismar veya ağır ihmal suçu öğrenildiğinde, kamu görevlisinin TCK Md. 279 gereği gecikmeksizin okul yönetimi aracılığıyla <strong>Cumhuriyet Başsavcılığı, kolluk veya ALO 183 / SHM</strong> birimlerine bildirim yükümlülüğü bulunur; şüpheli faille yüzleştirme yapılmaz.</div></main>
 <footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="rehber-danismanlik-tedbiri.html">Danışmanlık Tedbiri Rehberi</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 <script>
@@ -114,7 +118,7 @@ let active='ek1';
 function buildText(){
   const sc=fSchool.value.trim()||'[OKUL / KURUM ADI] MÜDÜRLÜĞÜ', cs=fCase.value.trim()||'[Mahkeme / Dosya No]', dt=fDate.value.trim()||'[Tarih]';
   const templates={
-    ek1:`T.C.\n${sc}\n\n5395 SAYILI KANUN — DANIŞMANLIK TEDBİRİ UYGULAMA PLANI (EK-1 TASLAK)\nKarar Veren Mahkeme / Dosya No: ${cs}\nPlan Hazırlama Tarihi (Tebliğden itibaren 10 gün içinde): ${dt}\nDanışan Kodu (Resmî evrakta kimlik bilgisi kapalı zarfta işlenir): [____]\n\n1. TEDBİRİN AMACI VE ÇALIŞMA ALANLARI:\n- Çocuğun gelişimsel, sosyal-duygusal ve eğitsel ihtiyaçlarının desteklenmesi\n- Bakım verenlerin çocuk yetiştirme ve iletişim becerilerinin güçlendirilmesi\n\n2. OTURUM TAKVİMİ VE SIKLIĞI:\n- Planlanan Oturum Sayısı: [8 / 12] oturum (Haftalık / İki haftada bir)\n- Bireysel Görüşme Hedefleri: Duygu düzenleme, problem çözme, güvenli destek ağı\n- Aile Görüşmesi Hedefleri: Olumlu iletişim, öngörülebilir ev rutini, okul iş birliği\n\n3. ÖLÇME VE İZLEME YÖNTEMİ:\n- Oturum başı/sonu öz-değerlendirme ölçeği, devam takibi ve 3 aylık değerlendirme raporu.\n\nUygulayıcı Danışman (Ad Soyad / İmza): ________________\nOkul Müdürü Onayı (Ad Soyad / İmza): ________________`,
+    ek1:`T.C.\n${sc}\n\n5395 SAYILI KANUN — DANIŞMANLIK TEDBİRİ UYGULAMA PLANI (EK-2 TASLAK)\nKarar Veren Mahkeme / Dosya No: ${cs}\nPlan Hazırlama Tarihi (Tebliğden itibaren 10 gün içinde): ${dt}\nDanışan Kodu (Resmî evrakta kimlik bilgisi kapalı zarfta işlenir): [____]\n\n1. TEDBİRİN AMACI VE ÇALIŞMA ALANLARI:\n- Çocuğun gelişimsel, sosyal-duygusal ve eğitsel ihtiyaçlarının desteklenmesi\n- Bakım verenlerin çocuk yetiştirme ve iletişim becerilerinin güçlendirilmesi\n\n2. OTURUM TAKVİMİ VE SIKLIĞI:\n- Planlanan Oturum Sayısı: [8 / 12] oturum (Haftalık / İki haftada bir)\n- Bireysel Görüşme Hedefleri: Duygu düzenleme, problem çözme, güvenli destek ağı\n- Aile Görüşmesi Hedefleri: Olumlu iletişim, öngörülebilir ev rutini, okul iş birliği\n\n3. ÖLÇME VE İZLEME YÖNTEMİ:\n- Oturum başı/sonu öz-değerlendirme ölçeği, devam takibi ve 3 aylık değerlendirme raporu.\n\nUygulayıcı Danışman (Ad Soyad / İmza): ________________\nOkul Müdürü Onayı (Ad Soyad / İmza): ________________`,
     ek3:`T.C.\n${sc}\n\nDANIŞMANLIK TEDBİRİ 3 AYLIK DEĞERLENDİRME RAPORU (TASLAK)\nMahkeme / Dosya No: ${cs} | Rapor Tarihi: ${dt} | Dönem: [1. / 2. Üç Aylık Dönem]\n\n1. GERÇEKLEŞTİRİLEN OTURUMLAR:\n- Çocukla yapılan görüşme sayısı: [__] | Aile ile yapılan görüşme sayısı: [__]\n- Katılım ve iş birliği düzeyi: [Gözleme dayalı nesnel özet yazınız]\n\n2. GÖZLENEN GELİŞİMLER VE RİSK DEĞERLENDİRMESİ:\n- Akademik devam, duygu düzenleme ve aile içi iletişimdeki somut değişimler: [____]\n- Devam eden ihtiyaç veya yönlendirme gereksinimi: [____]\n\n3. SONUÇ VE ÖNERİ:\n[ ] Tedbirin mevcut şekliyle devamı uygundur.\n[ ] Hedeflere ulaşıldığından tedbirin kaldırılması değerlendirilebilir.\n[ ] Ek sosyal/sağlık desteği önerilmektedir.\n\nDüzenleyen (Ad Soyad / Unvan / İmza): ________________`,
     zarf:`GİZLİ / KİŞİYE ÖZEL — KAPALI ZARF TESLİM TUTANAĞI (5395 SAYILI KANUN)\nKurum: ${sc} | Tarih: ${dt}\nİlgili Dosya / Karar No: ${cs}\n\n5395 sayılı Çocuk Koruma Kanunu kapsamında hazırlanan [Uygulama Planı / 3 Aylık Değerlendirme Raporu], gizlilik ilkesi gereği kapalı ve mühürlü zarf içerisinde ilgili makama/ilçe koordinasyon birimine iletilmek üzere elden/EBYS gizli evrak kanalıyla teslim edilmiştir.\n\nTeslim Eden (Ad Soyad / İmza): ________________\nTeslim Alan (Ad Soyad / İmza): ________________`,
     egitim:`T.C.\n${sc}\nSayı: E-________-160.02.11-________ | Tarih: ${dt}\nKonu: 5395 Sayılı Kanun Eğitim Tedbiri Uygulama ve Devam Raporu\n\nİLÇE MİLLÎ EĞİTİM MÜDÜRLÜĞÜNE / İLGİLİ MAHKEMEYE\nİlgi: ${cs} sayılı Eğitim Tedbiri Kararı.\n\nİlgi karar gereğince hakkında eğitim tedbiri uygulanan öğrencinin okulumuza kayıt/devam durumu takip edilmiş olup; ilgili dönemde [__] gün devam sağlandığı, akademik eksiklerini gidermek üzere [İYEP / DYK / sınıf içi destek] planlandığı ve veli bilgilendirmesinin yapıldığı hususunu bilgilerinize arz ederim.\n\n[Ad Soyad]\nOkul Müdürü`

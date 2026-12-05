@@ -54,7 +54,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       "name": "KapsaRota BEP Oluşturucu hangi tanı gruplarını ve MEB form alanlarını içerir?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Araç; disleksi, disgrafi, diskalkuli, DEHB, OSB, hafif-orta-ağır zihinsel yetersizlik, az gören ve Braille görme yetersizliği, işitme, dil-konuşma, bedensel yetersizlik, süreğen hastalık, duygusal uyum ve özel yetenek (ZEP) dâhil 16 tanı profili ile MEB 2018 BEP kapak, başlangıç-bitiş tarihi, ortam, sorumlu kişi, revizyon geçmişi ve imza bloğunu Word (.doc) olarak üretir."
+        "text": "Araç; disleksi, disgrafi, diskalkuli, DEHB, OSB, hafif-orta-ağır zihinsel yetersizlik, az gören ve Braille görme yetersizliği, işitme, dil-konuşma, bedensel yetersizlik, süreğen hastalık, duygusal uyum ve özel yetenek (ZEP) dâhil 17 tanı profili ile MEB 2018 BEP kapak, başlangıç-bitiş tarihi, ortam, sorumlu kişi, revizyon geçmişi ve imza bloğunu Word (.doc) olarak üretir."
       }
     },
     {
@@ -73,11 +73,13 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 <header>
   <nav aria-label="Ana menü">
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px">KapsaRota</a>
+    <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
     <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
-    <a href="yeni-calismalarimiz.html">Vaka Bankası</a>
-    <a href="zep-ozel-yetenekliler.html">ZEP &amp; BİLSEM</a>
-    <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
+    <a href="yeni-calismalarimiz.html">15 Vaka</a>
+    <a href="danismanlik-tedbiri-formlari.html">5395 Tedbir</a>
     <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
+    <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
+    <a href="rehber-hakkimizda.html">Hakkımızda</a>
   </nav>
 </header>
 
@@ -143,6 +145,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
           <option value="dil_konusma">Dil ve Konuşma Güçlüğü</option>
           <option value="bedensel">Bedensel / Ortopedik Yetersizlik</option>
           <option value="suregen">Süreğen Hastalık / Evde Eğitim</option>
+          <option value="coklu">Çoklu Yetersizlik</option>
           <option value="duygusal">Duygusal ve Davranışsal Uyum Güçlüğü</option>
           <option value="zep">Özel Yetenekli Öğrenci (ZEP / BİLSEM)</option>
         </select>
@@ -154,6 +157,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
           <option value="fen">Hayat Bilgisi / Fen Bilimleri</option>
           <option value="sosyal">Sosyal-Duygusal Öğrenme (SDB) ve Uyum</option>
           <option value="bagimsiz">Bağımsız Çalışma ve Görev Takibi</option>
+          <option value="sosyalbilgiler">Sosyal Bilgiler / Tarih-Coğrafya</option>
           <option value="ingilizce">İngilizce / Temel Yabancı Dil</option>
           <option value="ozbakim">Öz Bakım, İletişim ve Günlük Yaşam</option>
           <option value="zepproje">ZEP Araştırma, Proje ve Zenginleştirme</option>
@@ -187,6 +191,12 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       </label>
       <label class="field">Özel Materyal (İsteğe Bağlı)
         <input type="text" id="bepMat" value="" maxlength="100" placeholder="Boş bırakılırsa hedefe göre önerilir">
+      </label>
+      <label class="field">Destek Eğitim Hizmeti (MEB Md. 20)
+        <input type="text" id="bepSupportSvc" value="Destek Eğitim Odası (Haftada 4 Saat · Bire Bir / En Fazla 3 Öğrenci)" maxlength="100">
+      </label>
+      <label class="field">Olumlu Davranış Desteği / Önleyici Tedbir
+        <input type="text" id="bepBehav" value="Öngörülebilir sınıf kuralları, 2 dk geçiş uyarısı, görsel mola/yardım kartı ve olumlu pekiştirme" maxlength="120">
       </label>
     </div>
 
@@ -244,6 +254,7 @@ function getAreaLabel(area,g){
   if(area==='turkce') return n===0?'Dil ve Erken Okuryazarlık':(n<=8?'Türkçe':'Türk Dili ve Edebiyatı');
   if(area==='mat') return n===0?'Erken Matematik ve Kavramlar':'Matematik ve Problem Çözme';
   if(area==='fen') return n===0?'Doğa, Keşif ve Günlük Yaşam':(n<=3?'Hayat Bilgisi':(n<=8?'Fen Bilimleri':'Fizik / Kimya / Biyoloji'));
+  if(area==='sosyalbilgiler') return n===0?'Toplumsal Yaşam ve Çevre':(n<=8?'Sosyal Bilgiler':'Tarih / Coğrafya');
   if(area==='ingilizce') return n===0?'Erken Yabancı Dil Farkındalığı':'İngilizce / Yabancı Dil';
   if(area==='ozbakim') return 'Öz Bakım, İletişim ve Günlük Yaşam';
   if(area==='sosyal') return 'Sosyal-Duygusal Öğrenme (SDB) ve Uyum';
@@ -409,6 +420,32 @@ const SKILLS_BY_BAND={
       ['SDB · Kariyer & Denge','Uzun soluklu proje motivasyonu ve stres yönetimi','Akademik sınav temposu ile proje/BİLSEM üretimini dengeli planlar.','Zaman-enerji denge planı ve rehberlik görüşmesi','Öz-yansıtma ve hedef günlüğü']
     ]
   },
+  sosyalbilgiler:{
+    ilkokul:[
+      ['Birey ve Toplum','Yakın çevresini, okul kurallarını ve hak-sorumluluklarını tanıma','Okulda ve ailede temel haklarını ve 3 temel sorumluluğunu örnekle açıklar.','Görsel rol kartları ve sınıf içi uygulama','Hak-sorumluluk kartları, gözlem formu'],
+      ['Kültür ve Miras','Millî bayramlar ve yakın çevre kültürel öğeleri','Temel millî/kültürel günlerin anlamını kısa cümleyle ifade eder.','Görsel zaman şeridi ve hikâyeleştirme','Zaman şeridi çalışma kâğıdı'],
+      ['İnsanlar ve Yerler','Yönler, kroki ve yakın çevre haritası okuma','Okul/mahalle krokisinde ana yönleri ve 2 temel noktayı gösterir.','Basit sınıf krokisi çizimi ve renk kodlama','Kroki çalışma yaprağı'],
+      ['Üretim ve Tüketim','İhtiyaç ve istek ayrımı ile bilinçli tüketim','Günlük örneklerde temel ihtiyaç ile isteği ayırt eder.','Sınıflandırma kartlarıyla eşleştirme','İhtiyaç-istek tablosu'],
+      ['Etkin Vatandaşlık','Sınıf içi ortak karar alma ve kurallara uyum','Grup oylamasına katılır, farklı fikirlere saygı gösterir.','Yapılandırılmış sınıf meclisi provası','Gözlem formu'],
+      ['Küresel Bağlantılar','Farklı kültürlere ve doğaya saygı','Çevreyi koruma ve farklılıklara saygı için 2 somut davranış önerir.','Görsel vaka kartları ve tartışma','Kontrol listesi']
+    ],
+    ortaokul:[
+      ['Kültür ve Miras','Tarihî olayları kronolojik sıraya koyma','Ünitedeki 4 temel tarihî olayı zaman şeridinde sıralayıp neden-sonuç ilişkisi kurar.','Renk kodlu kronoloji şeridi ve özet kartları','Zaman şeridi çalışma kâğıdı, rubrik'],
+      ['İnsanlar ve Yerler','Türkiye fiziki/beşerî haritasından temel bilgi okuma','Harita lejantını kullanarak bölge, iklim veya yeryüzü şeklini gösterir.','Büyük puntolu dilsiz harita ve renkli işaretleme','Dilsiz harita çalışma yaprağı'],
+      ['Bilim ve Teknoloji','Güvenilir bilgi kaynağı ve dijital vatandaşlık','Araştırma ödevinde güvenilir kaynağı ayırt edip kaynakça yazar.','3 soruluk kaynak doğrulama listesi','Kontrol listesi'],
+      ['Üretim ve Ekonomi','Temel ekonomik faaliyetler ve bütçe bilinci','Çevresindeki temel meslekleri ve basit aile bütçesi kalemlerini eşleştirir.','Gerçek yaşam senaryo kartları','Performans görevi'],
+      ['Etkin Vatandaşlık','Hak, özgürlük ve demokratik katılım kavramları','Günlük yaşam örneğinde anayasal hak ve sorumluluk ilişkisini açıklar.','Kısa vaka analizi ve kavram eşleştirme','Çalışma kâğıdı'],
+      ['Kaynak Yorumlama','Tarihî görsel, tablo veya kısa metinden çıkarım','Verilen kısa kaynak metinden 2 temel bilgi çıkarıp özetler.','Anahtar sözcük vurgulama ve cümle başlatıcı','Analitik rubrik']
+    ],
+    lise:[
+      ['Tarihsel Düşünme','Tarihî olaylarda neden-sonuç ve süreklilik analizi','Seçilen dönemin 2 temel nedenini ve sonucunu tablo üzerinde eşleştirir.','Neden-sonuç matrisi ve özet kronoloji kartı','Karşılaştırma tablosu, rubrik'],
+      ['Mekânsal Düşünme','Harita, nüfus grafiği ve iklim diyagramı yorumlama','Verilen coğrafya grafiğinden en yüksek/en düşük değer ve eğilimi okur.','Eksen okuma rehberi ve adım adım soru seti','Grafik yorumlama formu'],
+      ['Kaynak Tahlili','Birincil ve ikincil tarihî kaynakları ayırt etme','Verilen iki kısa metnin bakış açısını ve güvenilirliğini karşılaştırır.','Yapılandırılmış kaynak inceleme şablonu','Çalışma kâğıdı'],
+      ['Çevre ve Sürdürülebilirlik','Doğal afet riskleri ve sürdürülebilir kalkınma','Bölgesel bir çevre/afet riskine karşı 2 önleyici adım önerir.','Vaka haritası ve kısa sunum kartı','Performans görevi'],
+      ['Kavram ve Terim','Ünite temel tarih/coğrafya kavramlarını bağlamda kullanma','10 temel kavramı kısa tanımlarıyla doğru eşleştirir.','Kavram özet kartları ve tekrar testi','Kontrol listesi'],
+      ['Sınav ve Yazılı Hazırlığı','Açık uçlu ve yorum sorularında anahtar bilgi sunma','Soruda istenen 2 ana noktayı maddeler hâlinde düzenli yazar.','Maddeli yanıt iskeleti ve ek süre uyarlaması','Öz değerlendirme formu']
+    ]
+  },
   ingilizce:{
     ilkokul:[
       ['Dinleme · Selamlaşma','Temel selamlaşma ve sınıf yönergelerini anlama','Günlük İngilizce selamlaşma ve tek adımlı sınıf yönergelerini görselle eşleştirir.','Görsel kartlar, şarkı/ritim ve model tekrar','Resimli sözcük kartları, gözlem formu'],
@@ -477,6 +514,7 @@ const ADAPTS={
   isitme:'Öğrenci öğretmenin yüzünü ve dudak hareketlerini net görebileceği ön sıraya oturtulur, yönergeler yazılı ve görsel destekle verilir, dinleme bölümleri yazılı uyarlanır.',
   dil_konusma:'Sözlü yanıtlarda acele edilmez ve cümle tamamlanmaz; görsel destek kartları, alternatif yazılı/işaretli yanıt seçenekleri ve dil-konuşma terapistiyle eş güdümlü pekiştirme kullanılır.',
   bedensel:'Sınıf ve sıra ergonomisi fiziksel erişime uygun düzenlenir; ince motor/yazma güçlüğü varsa geniş tutma araçları, tablet/klavye desteği, sözlü sınav veya kodlayıcı ve ek süre sağlanır.',
+  coklu:'Birden fazla gelişim alanına yönelik disiplinler arası (özel eğitim, fizyoterapi, dil-konuşma ve aile) eş güdüm sağlanır; temel iletişim, güvenli hareket ve işlevsel öz-bakım hedefleri önceliklendirilir.',
   suregen:'Tedavi/hastane takvimine göre esnek devamsızlık ve telafi planı yapılır; yorgunluk durumunda sınavlar bölünmüş oturumlarla veya MEB Evde Eğitim Kılavuzu kapsamında yürütülür.',
   duygusal:'Öngörülebilir sınıf kuralları, sakinleşme/mola kartı, olumlu davranış pekiştirmesi ve kriz öncesi erken uyarı sinyallerine yönelik rehberlik servisiyle haftalık izleme uygulanır.',
   zep:'Tekrarlayıcı alıştırma yerine TYMM Zenginleştirme yaklaşımıyla derinleştirme, açık uçlu problem çözme, portfolyo değerlendirmesi ve BİLSEM ile uyumlu destek eğitim odası planlanır.'
@@ -592,7 +630,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
 
   const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. '+t.name+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
 
-  lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+schoolVal+'</div><h2 style="margin:4px 0 2px">'+lastTitle+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+pType+' · '+diffLabel+'</div><div><strong>Müfredat Çerçevesi:</strong> '+curLabel+'</div><div><strong>Profil / Uyarlama:</strong> '+diagLabel+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+dateRange+'</div><div><strong>Eğitim Ortamı:</strong> '+envVal+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+respVal+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+perfText+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+col2Title+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+col4Title+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav ve Programlar Arası (SDB) Uyarlamalar</h3><p>'+ADAPTS[diagEl.value]+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+fmtDate(startRaw)+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge bir <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurumunuzun BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
+  lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+schoolVal+'</div><h2 style="margin:4px 0 2px">'+lastTitle+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+pType+' · '+diffLabel+'</div><div><strong>Müfredat Çerçevesi:</strong> '+curLabel+'</div><div><strong>Profil / Uyarlama:</strong> '+diagLabel+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+dateRange+'</div><div><strong>Eğitim Ortamı:</strong> '+envVal+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+respVal+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+perfText+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+col2Title+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+col4Title+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav, Destek Eğitim Hizmeti ve Davranış Düzenlemeleri (MEB Md. 20)</h3><p><strong>Sınıf İçi &amp; Sınav Uyarlaması:</strong> '+ADAPTS[diagEl.value]+'</p><p><strong>Destek Eğitim Hizmetinin Türü, Süresi ve Sağlayıcısı:</strong> '+(document.getElementById('bepSupportSvc').value.trim()||'BEP Geliştirme Birimi kararıyla belirlenir')+' — Sorumlu: '+respVal+'</p><p><strong>Davranış Problemlerini Önleyici / Olumlu Davranış Desteği:</strong> '+(document.getElementById('bepBehav').value.trim()||'Olumlu davranış pekiştirme ve güvenli sınıf rutini')+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+fmtDate(startRaw)+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge bir <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurumunuzun BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
 
   lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.tag+'] '+t.name+' ('+t.weeks+') — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR:\n'+ADAPTS[diagEl.value];
 

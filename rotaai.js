@@ -143,7 +143,7 @@ function generate(module, idx, grade, detail, count) {
   if (['Danışmanlık tedbiri', 'Eğitim tedbiri', 'Psikolojik danışma'].includes(module)) {
     lines.push('Mesleki sınır: Bu, kişiye özel klinik karar veya resmî tedbir raporu değildir. Gerçek riskte ilgili koruma ve bildirim prosedürleri uygulanır; güncel resmî program ve yetkili uzman değerlendirmesi esas alınır.');
   }
-  lines.push('KapsaRota · Rota Vişne Adam | By MYS');
+  lines.push('KapsaRota · Hızlı Taslak Kütüphanesi | By MYS');
   return lines.join('\n\n');
 }
 
@@ -264,20 +264,20 @@ function mount() {
 
   wrap.innerHTML = `
     <div class="fab-wrap">
-      <div class="greet" id="greetBubble" role="button" tabindex="0" aria-label="Rota Vişne Adam karşılama mesajı">
+      <div class="greet" id="greetBubble" role="button" tabindex="0" aria-label="Hızlı Taslak Kütüphanesi karşılama mesajı">
         <button type="button" class="greet-close" id="greetClose" aria-label="Mesajı kapat">×</button>
         <strong>Hoş geldiniz!</strong>
-        Ben <b>Rota Vişne Adam</b>, nasıl yardımcı olabilirim?
+        Ben <b>Hızlı Taslak Kütüphanesi</b>, nasıl yardımcı olabilirim?
       </div>
-      <button class="launcher" type="button" aria-expanded="false" aria-controls="rota-panel" aria-label="Rota Vişne Adam asistanını aç">
+      <button class="launcher" type="button" aria-expanded="false" aria-controls="rota-panel" aria-label="Hızlı Taslak Kütüphanesi asistanını aç">
         <span class="robot">${robot}</span>
-        <span class="fab-label">Rota Vişne Adam</span>
+        <span class="fab-label">Hızlı Taslak Kütüphanesi</span>
       </button>
     </div>
-    <section class="panel" id="rota-panel" aria-label="Rota Vişne Adam örnek asistanı" hidden>
+    <section class="panel" id="rota-panel" aria-label="Hızlı Taslak Kütüphanesi örnek asistanı" hidden>
       <header class="top">
         <span class="robot">${robot}</span>
-        <div><h1>Rota Vişne Adam</h1><small>KapsaRota Örnek Asistanı · By MYS</small></div>
+        <div><h1>Hızlı Taslak Kütüphanesi</h1><small>Hazır Şablon ve Taslak Seçici · KapsaRota</small></div>
         <button type="button" class="close" aria-label="Asistanı kapat">×</button>
       </header>
       <div class="body">

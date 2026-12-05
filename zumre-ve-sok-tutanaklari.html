@@ -25,8 +25,12 @@ textarea.doc-edit{width:100%;min-height:420px;padding:16px;border:1.5px solid #c
   <nav aria-label="Ana menü">
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px">KapsaRota</a>
     <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
+    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
+    <a href="yeni-calismalarimiz.html">15 Vaka</a>
+    <a href="danismanlik-tedbiri-formlari.html">5395 Tedbir</a>
     <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
-    <a href="pdr-toplanti-ve-mevzuat.html">RPD &amp; BEP Tutanakları</a>
+    <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
+    <a href="rehber-hakkimizda.html">Hakkımızda</a>
   </nav>
 </header>
 
@@ -73,7 +77,7 @@ textarea.doc-edit{width:100%;min-height:420px;padding:16px;border:1.5px solid #c
       <button type="button" class="btn primary" id="buildMinBtn">Resmî Tutanağı Oluştur →</button>
     </div>
     <div class="note"><strong>Mevzuat Ayrımı (<a href="https://mevzuat.meb.gov.tr/dosyalar/1865.pdf" target="_blank" rel="noopener noreferrer">MEB Eğitim Kurulları ve Zümreleri Yönergesi</a>):</strong><br>• <strong>Şube Öğretmenler Kurulu (ŞÖK — Md. 10/2):</strong> Ortaokul ve imam hatip ortaokullarında <em>Ekim, Şubat ve Haziran</em>; ortaöğretim (lise) kurumlarında <em>Kasım ve Nisan</em> ayları içinde ve ihtiyaç hâllerinde toplanır. Kesin toplantı tarihleri her yıl MEB ve İl Millî Eğitim Müdürlüğü yıllık çalışma takvimiyle belirlenir. <em>Not: İlkokullarda ŞÖK kurulmaz; aynı sınıf düzeyindeki öğretmenler Sınıf Öğretmenler Kurulu / Zümre olarak toplanır.</em><br>• <strong>Zümre Öğretmenler Kurulu (Zümre — Md. 11–12):</strong> ŞÖK takviminden ayrı olarak <em>eğitim-öğretim yılı başında, ikinci dönem başında ve ders yılı sonunda</em> (ve ihtiyaç hâllerinde) toplanır.</div>
-  </section>
+  <div class="note" style="margin-top:12px"><strong>Toplantı Öncesi Kontrol Listesi (<a href="https://mevzuat.meb.gov.tr/dosyalar/1865.pdf" target="_blank" rel="noopener noreferrer">MEB Yönergesi</a>):</strong> Zorunlu hâller dışında toplantı tarihi, yeri ve gündemi <strong>en az 5 gün önceden</strong> ilgililere duyurulur. <strong>Zümre</strong> (aynı alan/sınıf öğretmenleri — öğretim programı, ortak sınav, TYMM uyumu) ile <strong>ŞÖK</strong> (aynı şubede derse giren öğretmenler + rehber öğretmen — şube bazlı öğrenci başarısı ve rehberlik tedbirleri) gündem ve katılımcı listeleri birbirinden ayrı düzenlenir.</div></section>
 
   <section id="minResult" hidden>
     <div class="actions no-print" style="margin-top:0">
@@ -178,6 +182,24 @@ document.getElementById('copyMin').addEventListener('click',()=>{
 });
 document.getElementById('printMin').addEventListener('click',()=>window.print());
 function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
+
+const tTypeEl=document.getElementById('tType'), tGradeEl=document.getElementById('tGrade');
+function syncSokGrade(){
+  if(!tTypeEl||!tGradeEl)return;
+  const ilkOpt=Array.from(tGradeEl.options).find(o=>o.text.includes('İlkokul'));
+  if(tTypeEl.value==='sok'){
+    if(ilkOpt) ilkOpt.disabled=true;
+    if(tGradeEl.value==='İlkokul'||tGradeEl.options[tGradeEl.selectedIndex].text.includes('İlkokul')){
+      tGradeEl.value='Ortaokul';
+      if(typeof notify==='function') notify('İlkokullarda ŞÖK kurulmaz; Ortaokul seçildi.');
+    }
+  }else{
+    if(ilkOpt) ilkOpt.disabled=false;
+  }
+}
+if(tTypeEl) tTypeEl.addEventListener('change',syncSokGrade);
+syncSokGrade();
+
 })();
 </script>
 <script src="rotaai.js" defer></script>

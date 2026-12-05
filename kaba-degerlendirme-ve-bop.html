@@ -1,4 +1,4 @@
-<h3>2. Destek Eğitim Odası Haftalık Çizelgesi (Azami '+maxD+' Saat · Bire Bir / En Fazla 3 Öğrenci)</h3><div class="table-scroll"><table><thead><tr><th>Gün</th><th>Planlanan Süre</th><th>Ders / Uygulama Düzeni</th><th>Sorumlu Öğretmen</th></tr></thead><tbody>'+schedRows+'</tbody></table></div><!doctype html>
+<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
@@ -54,8 +54,12 @@
   <nav aria-label="Ana menü">
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px">KapsaRota</a>
     <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
-    <a href="zep-ozel-yetenekliler.html">ZEP &amp; BİLSEM</a>
-    <a href="yeni-calismalarimiz.html">15 Vaka Bankası</a>
+    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
+    <a href="yeni-calismalarimiz.html">15 Vaka</a>
+    <a href="danismanlik-tedbiri-formlari.html">5395 Tedbir</a>
+    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
+    <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
+    <a href="rehber-hakkimizda.html">Hakkımızda</a>
   </nav>
 </header>
 <main>
@@ -71,7 +75,7 @@
     <div class="form-grid">
       <label class="field">Öğrenci Kodu (Anonim)<input type="text" id="kCode" value="ÖĞR-01"></label>
       <label class="field">Kademe<select id="kGrade"><option>İlkokul</option><option selected>Ortaokul</option><option>Lise</option></select></label>
-      <label class="field">Değerlendirme Alanı<select id="kArea"><option value="okuma">Okuma-Yazma ve Anlama</option><option value="mat">Matematik ve İşlem</option><option value="ozbakim">Öz-Bakım ve Günlük Yaşam</option></select></label>
+      <label class="field">Değerlendirme Alanı<select id="kArea"><option value="okuma">Okuma-Yazma ve Anlama</option><option value="mat">Matematik ve İşlem</option><option value="fen">Fen Bilimleri / Hayat Bilgisi</option><option value="sosyal">Sosyal İletişim ve Ders Katılımı</option><option value="ozbakim">Öz-Bakım ve Günlük Yaşam</option></select></label>
       <label class="field">Haftalık Toplam Ders Saati<input type="number" id="kHours" value="35" min="10" max="45"></label>
     </div>
     <div class="calc-pill" id="hourCalc">MEB Md. 25/1 sınırı (%40): Öğrencinin haftalık ders saatine göre dinamik hesaplanır.</div>
@@ -139,6 +143,30 @@ const BANK={
     'Kişisel temizlik ve temel öz bakım adımlarını düzenli uygular.',
     'Sınıf içi temel kural ve nezaket davranışlarını sergiler.',
     'Ev-okul çalışma ve çanta hazırlama rutinini takip eder.'
+  ],
+  fen:[
+    'Canlı ve cansız varlıkların temel özelliklerini ayırt eder.',
+    'Günlük yaşamda temel güvenlik ve sağlık kurallarını açıklar.',
+    'Basit deney veya etkinlik basamaklarını yönergeyle izler.',
+    'Gözlemlediği doğa/fen olayını basit cümleyle betimler.',
+    'Maddenin hâllerini ve günlük değişim örneklerini sınıflandırır.',
+    'Basit tablo veya deney ölçümünden sonuç çıkarır.',
+    'Çevre ve kaynak tasarrufu için somut örnekler verir.',
+    'Görsel model veya şema üzerinde temel kavramları eşleştirir.',
+    'Verilen fen probleminde temel değişkeni fark eder.',
+    'Kısa fen metnindeki 3 ana kavramı özetler.'
+  ],
+  sosyal:[
+    'Sınıf içi temel iletişim ve söz alma kurallarına uyar.',
+    'Akranla ikili veya küçük grup çalışmasında rolünü sürdürür.',
+    'Anlaşmazlık durumunda suçlamadan "Ben dili" kullanır.',
+    'Sınav veya sunum öncesi kaygı yükseldiğinde sakinleşme tekniği seçer.',
+    'Ders içi yardım ihtiyacını uygun yolla öğretmenine bildirir.',
+    'Sınıf içi sorumluluk görevini zamanında tamamlar.',
+    'Dijital iletişimde temel saygı ve mahremiyet sınırlarına uyar.',
+    'Duygularını adlandırıp öfke anında 5 saniye durma provası yapar.',
+    'Geri bildirimi savunmaya geçmeden dinler.',
+    'Okul içi güvenli yetişkin ve destek ağını tanır.'
   ]
 };
 
