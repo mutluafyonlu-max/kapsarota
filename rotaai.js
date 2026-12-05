@@ -217,7 +217,24 @@ select{width:100%;min-width:0;color:#2b2030;background:#fff;border:1px solid #d9
 .full .body{padding:20px}
 .full .output{min-height:320px;font-size:14.5px}
 @media(max-width:440px){.fab-wrap{right:10px;bottom:12px}.greet{max-width:230px;font-size:12.5px}.panel{right:8px;width:calc(100vw - 16px);bottom:74px}.fields{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.launcher .robot,.greet{animation:none}}
+
+.kvkk-box{border:1px solid #e5cddd;background:#fff6fa;border-radius:10px;padding:7px 10px;font-size:12.5px;margin-bottom:8px}
+.kvkk-box summary{cursor:pointer;font-weight:700;color:#781c50;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.kvkk-box summary::-webkit-details-marker{display:none}
+.kvkk-box p{margin:6px 0 0;color:#4a3946;line-height:1.45}
+.limit-banner{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:8px;line-height:1.45}
+.limit-banner a{display:inline-block;margin-top:6px;background:#781c50;color:#fff;padding:5px 10px;border-radius:7px;text-decoration:none;font-weight:700;font-size:12.5px}
+.chat-wrap{border:1px solid #e5d8e2;border-radius:10px;background:#fffcfd;padding:8px;max-height:210px;overflow-y:auto;margin:8px 0;display:grid;gap:7px}
+.chat-msg{padding:8px 10px;border-radius:9px;font-size:13.2px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg.user{background:#f3e8ef;color:#2b2030;justify-self:end;max-width:92%}
+.chat-msg.model{background:#fff;border:1px solid #e9dce6;color:#231b26;justify-self:start;max-width:96%}
+.chat-tools{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#6b5c6e;margin-bottom:4px}
+.chat-tools button{background:none;border:0;color:#781c50;cursor:pointer;font:600 12px inherit;text-decoration:underline;padding:0}
+
+@keyframes visneWave{0%,100%{transform:rotate(0deg)}15%{transform:rotate(-26deg)}30%{transform:rotate(14deg)}45%{transform:rotate(-24deg)}60%{transform:rotate(12deg)}75%{transform:rotate(-16deg)}}
+.visne-wave{transform-origin:54px 35px;animation:visneWave 1.5s ease-in-out 0.3s 3}
+.launcher:hover .visne-wave{animation:visneWave 1.1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.launcher .robot,.greet,.visne-wave{animation:none}}
 @media print{.full .top{background:#fff;color:#000}.full .fields,.full .intro,.full .info,.full .search-row,.full .quick-chips,.full .actions,.full .primary,.full .foot,.full .status,.full .edit-hint{display:none!important}.full .panel,.full .output{border:0;margin:0;padding:0}.fab-wrap,.panel:not(.full .panel){display:none!important}}`;
 
 /* KapsaRota Assistant Icon SVG */
@@ -230,7 +247,7 @@ const robot = `<svg viewBox="0 0 64 64" aria-hidden="true">
   <circle cx="39" cy="33" r="3.2" fill="#fff"/>
   <path d="M27 38.5 Q32 42.5 37 38.5" fill="none" stroke="#ffd6ea" stroke-width="2.2" stroke-linecap="round"/>
   <circle cx="19" cy="21" r="2.2" fill="#ffffff66"/>
-  <path d="M5 29 V38 M59 29 V38" stroke="#a13d72" stroke-width="4" stroke-linecap="round"/>
+  <path d="M5 29 V38" stroke="#a13d72" stroke-width="4" stroke-linecap="round"/><g class="visne-wave"><path d="M54 35 Q59 28 60 20" fill="none" stroke="#a13d72" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="18" r="3.4" fill="#d94f8a"/></g>
 </svg>`;
 
 function downloadWordDoc(title, plainText) {
@@ -242,7 +259,7 @@ function downloadWordDoc(title, plainText) {
   const url = URL.createObjectURL(new Blob(['\ufeff', doc], { type: 'application/msword;charset=utf-8' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'KapsaRota-Rota-Visne-Adam.doc';
+  a.download = 'KapsaRota-Taslak.doc';
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -264,28 +281,42 @@ function mount() {
 
   wrap.innerHTML = `
     <div class="fab-wrap">
-      <div class="greet" id="greetBubble" role="button" tabindex="0" aria-label="Hızlı Taslak Kütüphanesi karşılama mesajı">
+      <div class="greet" id="greetBubble" role="button" tabindex="0" aria-label="Karşılama mesajı">
         <button type="button" class="greet-close" id="greetClose" aria-label="Mesajı kapat">×</button>
-        <strong>Hoş geldiniz!</strong>
-        Ben <b>Hızlı Taslak Kütüphanesi</b>, nasıl yardımcı olabilirim?
+        <strong>Hoş geldiniz! 👋</strong>
+        Nasıl yardımcı olabilirim?
       </div>
-      <button class="launcher" type="button" aria-expanded="false" aria-controls="rota-panel" aria-label="Hızlı Taslak Kütüphanesi asistanını aç">
+      <button class="launcher" type="button" aria-expanded="false" aria-controls="rota-panel" aria-label="KapsaRota Asistanı aç">
         <span class="robot">${robot}</span>
-        <span class="fab-label">Hızlı Taslak Kütüphanesi</span>
+        <span class="fab-label">Asistan</span>
       </button>
     </div>
-    <section class="panel" id="rota-panel" aria-label="Hızlı Taslak Kütüphanesi örnek asistanı" hidden>
+    <section class="panel" id="rota-panel" aria-label="KapsaRota Hızlı Taslak Seçici" hidden>
       <header class="top">
         <span class="robot">${robot}</span>
-        <div><h1>Hızlı Taslak Kütüphanesi</h1><small>Hazır Şablon ve Taslak Seçici · KapsaRota</small></div>
+        <div><h1>KapsaRota Asistan</h1><small>Hızlı Taslak ve Şablon Seçici</small></div>
         <button type="button" class="close" aria-label="Asistanı kapat">×</button>
       </header>
       <div class="body">
-        <p class="intro">Hoş geldiniz! İhtiyacınızı yazın ya da aşağıdan seçin; düzenlenebilir taslağı hemen hazırlayayım.</p>
-        <p class="info">Hazır örnek kütüphanesidir; dışarıya veri göndermez. Kurgusal veya anonim verilerle çalışın.</p>
+        <details class="kvkk-box" id="kvkkBox">
+          <summary><span>🔒 KVKK ve Gizlilik Uyarısı (Okumak için tıklayın)</span><span>▾</span></summary>
+          <p>Gerçek öğrenci adı-soyadı, T.C. kimlik numarası, telefon veya sağlık raporu girmeyin; yalnızca anonim kod (ör. OGR-01) kullanın. Hazır şablonlar tarayıcınızda çalışır; serbest yapay zekâ soruları anonim olarak sunucu üzerinden yapay zekâ servisine iletilir. <a href="veri-guvenligi.html" target="_blank" rel="noopener">Ayrıntılı KVKK ve Veri Güvenliği →</a></p>
+        </details>
+        <div class="limit-banner" id="limitBanner" hidden>
+          <strong>Ücretsiz 2 deneme hakkınız doldu.</strong> Sorduğunuz sohbet kayıtlı kalır; <b>ücretsiz üyelikle sormaya devam edebilirsiniz</b>.<br>
+          <a href="panel.html?v=53">Ücretsiz Üye Ol / Giriş Yap →</a>
+        </div>
+        <div id="chatArea" hidden>
+          <div class="chat-tools">
+            <span id="quotaInfo"></span>
+            <button type="button" id="clearChat">Sohbeti temizle</button>
+          </div>
+          <div class="chat-wrap" id="chatLog" aria-live="polite"></div>
+        </div>
+        <p class="intro">Hoş geldiniz! İhtiyacınızı veya sorunuzu yazın; hazır şablon ya da canlı asistanla hemen yardımcı olayım.</p>
         <div class="search-row">
-          <input type="search" id="smartSearch" placeholder="Ne arıyorsunuz? (ör. öfke, DEHB, ZEP, devamsızlık, veli...)" aria-label="Konu ara">
-          <button type="button" id="smartGo">Bul</button>
+          <input type="search" id="smartSearch" placeholder="Soru sorun veya konu yazın (ör. BEP, DEHB, okul fobisi...)" aria-label="Soru sor veya konu ara">
+          <button type="button" id="smartGo">Sor / Bul</button>
         </div>
         <div class="quick-chips" id="quickChips"></div>
         <div class="fields">
@@ -369,17 +400,178 @@ function mount() {
     quickWrap.append(b);
   });
 
-  function runSmartSearch() {
-    const hit = findBestMatch(searchIn.value);
-    if (!hit) {
-      status.textContent = 'Eşleşen konu bulunamadı; yukarıdaki hızlı etiketlerden seçebilirsiniz.';
+  const CHAT_KEY = 'kapsarota_ai_chat_v1';
+  const GUEST_KEY = 'kapsarota_ai_guest_used_v1';
+  const EDGE_URL = 'https://oaslfkjyhtbxnewcdacv.supabase.co/functions/v1/rota-chat';
+  const chatArea = q('#chatArea'), chatLog = q('#chatLog'), limitBanner = q('#limitBanner'), quotaInfo = q('#quotaInfo');
+  let chatHistory = [];
+
+  function getMemberToken() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        if (k.startsWith('sb-') && k.endsWith('-auth-token')) {
+          const parsed = JSON.parse(localStorage.getItem(k) || '{}');
+          const tok = parsed?.access_token || parsed?.currentSession?.access_token;
+          if (tok) return tok;
+        }
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  function getGuestUsed() {
+    try { return parseInt(localStorage.getItem(GUEST_KEY) || '0', 10) || 0; } catch (_) { return 0; }
+  }
+  function setGuestUsed(n) {
+    try { localStorage.setItem(GUEST_KEY, String(n)); } catch (_) {}
+  }
+
+  function saveChat() {
+    try { localStorage.setItem(CHAT_KEY, JSON.stringify(chatHistory.slice(-20))); } catch (_) {}
+  }
+
+  function renderChat() {
+    const isMember = !!getMemberToken();
+    const used = getGuestUsed();
+    limitBanner.hidden = isMember || used < 2;
+    if (chatHistory.length === 0) {
+      chatArea.hidden = true;
       return;
     }
-    moduleEl.value = hit.mod;
-    updateTopics();
-    topicEl.value = String(hit.idx);
-    runGenerate();
-    status.textContent = `“${hit.mod} → ${hit.topic}” taslağı açıldı.`;
+    chatArea.hidden = false;
+    quotaInfo.textContent = isMember
+      ? 'Üye oturumu aktif · Sohbetiniz tarayıcıda saklanır'
+      : `Üyeliksiz deneme hakkı: ${Math.max(0, 2 - used)} / 2 kalan`;
+    chatLog.replaceChildren();
+    chatHistory.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'chat-msg ' + (m.role === 'model' ? 'model' : 'user');
+      div.textContent = m.text;
+      chatLog.append(div);
+    });
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(CHAT_KEY) || '[]');
+    if (Array.isArray(saved)) chatHistory = saved;
+  } catch (_) {}
+  renderChat();
+
+  q('#clearChat').addEventListener('click', () => {
+    chatHistory = [];
+    saveChat();
+    renderChat();
+  });
+
+  function showFallbackDraft(rawQ, reasonText) {
+    const g = gradeEl.value || 'Ortaokul';
+    const customDraft = [
+      `KAPSAROTA · ÖZEL KONU ÇALIŞMA TASLAĞI (${g.toLocaleUpperCase('tr-TR')})`,
+      `Konu: ${rawQ}`,
+      '',
+      '1. MEVCUT DURUM VE GÖZLEM NOTU',
+      `- Öğrenci Kodu (Anonim): [OGR-2026-__] · Kademe: ${g}`,
+      `- "${rawQ}" konusuna ilişkin sınıf içi gözlem, sıklık ve tetikleyici durumlar kısaca kaydedilir.`,
+      '',
+      '2. HEDEF VE UYGULAMA ADIMLARI',
+      `- Kısa Vadeli Hedef: Öğrencinin "${rawQ}" alanındaki ihtiyacına yönelik 2–4 haftalık ölçülebilir beceri/uyum adımı belirlenir.`,
+      '- Okul-Aile İş Birliği: Veli ile ortak dil belirlenir; evde uygulanabilecek 2–3 basit adım yazılı olarak paylaşılır.',
+      '',
+      '3. İZLEME, SEVK VE MEVZUAT NOTU',
+      '- Gelişim gözlenmezse BEP Geliştirme Birimi / RAM / Sağlık Kuruluşu yönlendirmesi değerlendirilir.',
+      '- Risk, ihmal veya istismar şüphesi varsa gizlilik istisnası ve TCK Md. 279 / 5395 bildirim adımları önceliklendirilir.'
+    ].join('\n');
+    outBox.value = customDraft;
+    outWrap.hidden = false;
+    q('#copy').disabled = false;
+    q('#downloadDoc').disabled = false;
+    q('#downloadTxt').disabled = false;
+    if (full) q('#print').disabled = false;
+    status.textContent = reasonText;
+  }
+
+  async function runSmartSearch() {
+    const rawQ = (searchIn.value || '').trim();
+    if (!rawQ) {
+      status.textContent = 'Bir soru yazın veya yukarıdaki hızlı etiketlerden seçin.';
+      return;
+    }
+
+    // Temel KVKK kontrolü (11 haneli T.C. kimlik no)
+    if (/\b[1-9][0-9]{10}\b/.test(rawQ)) {
+      status.textContent = 'KVKK uyarısı: Lütfen T.C. kimlik numarası girmeden anonim kodla yazın.';
+      q('#kvkkBox').open = true;
+      return;
+    }
+
+    // 1. Önce yerel şablon kütüphanesinde kısa konu eşleşmesi varsa (soru işareti yoksa) anında aç
+    const isFreeQuestion = rawQ.includes('?') || rawQ.split(/\s+/).length >= 4;
+    const hit = !isFreeQuestion ? findBestMatch(rawQ) : null;
+    if (hit) {
+      moduleEl.value = hit.mod;
+      updateTopics();
+      topicEl.value = String(hit.idx);
+      runGenerate();
+      status.textContent = `“${hit.mod} → ${hit.topic}” hazır şablonu açıldı (kotanızdan düşülmedi).`;
+      return;
+    }
+
+    // 2. Serbest soru -> Canlı AI (üye değilse 2 ücretsiz hak kontrolü)
+    const token = getMemberToken();
+    const isMember = !!token;
+    const used = getGuestUsed();
+    if (!isMember && used >= 2) {
+      limitBanner.hidden = false;
+      renderChat();
+      status.textContent = 'Ücretsiz 2 deneme hakkınız doldu. Sohbetiniz saklandı; ücretsiz üyelikle devam edebilirsiniz.';
+      return;
+    }
+
+    // Sohbet geçmişine ekle ve sakla
+    chatHistory.push({ role: 'user', text: rawQ });
+    saveChat();
+    renderChat();
+    searchIn.value = '';
+    status.textContent = 'Yanıt hazırlanıyor…';
+    q('#smartGo').disabled = true;
+
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = 'Bearer ' + token;
+      const res = await fetch(EDGE_URL, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ message: rawQ, history: chatHistory.slice(-7, -1) })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.reply) {
+        if (!isMember) setGuestUsed(used + 1);
+        chatHistory.push({ role: 'model', text: data.reply });
+        saveChat();
+        renderChat();
+        outBox.value = data.reply;
+        outWrap.hidden = false;
+        q('#copy').disabled = false;
+        q('#downloadDoc').disabled = false;
+        q('#downloadTxt').disabled = false;
+        if (full) q('#print').disabled = false;
+        status.textContent = 'Yanıt hazır! Aşağıdaki kutudan kopyalayabilir veya Word olarak indirebilirsiniz.';
+      } else if (data.code === 'GUEST_LIMIT') {
+        setGuestUsed(2);
+        chatHistory.pop();
+        saveChat();
+        renderChat();
+        status.textContent = data.error || 'Ücretsiz 2 deneme hakkınız doldu; ücretsiz üyelikle devam edebilirsiniz.';
+      } else {
+        showFallbackDraft(rawQ, data.error || 'Canlı asistan şu an yanıt veremedi; başlangıç taslağı oluşturuldu.');
+      }
+    } catch (_) {
+      showFallbackDraft(rawQ, 'Canlı asistan bağlantısı henüz kurulmamış olabilir; düzenlenebilir başlangıç taslağı oluşturuldu.');
+    } finally {
+      q('#smartGo').disabled = false;
+    }
   }
 
   q('#smartGo').addEventListener('click', runSmartSearch);
@@ -394,8 +586,8 @@ function mount() {
   const cookieEl = document.getElementById('kr-cookie');
   try { if (sessionStorage.getItem(GREET_KEY) === '1') greet.hidden = true; } catch (_) {}
   if (cookieEl && !cookieEl.hidden) greet.hidden = true;
-  greet.hidden = true; if (false) {
-    setTimeout(() => { if (panel.hidden) greet.hidden = true; }, 6500);
+  if (!greet.hidden) {
+    setTimeout(() => { if (panel.hidden) greet.hidden = true; }, 8000);
   }
 
   function dismissGreet(e) {
