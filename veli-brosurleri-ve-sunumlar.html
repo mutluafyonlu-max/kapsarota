@@ -133,9 +133,12 @@
         <button type="button" class="chip" data-t="devamsizlik" aria-pressed="false">Devamsızlık ve Okul Bağlılığı</button>
         <button type="button" class="chip" data-t="ofke" aria-pressed="false">Öfke ve Ev İçi Sınırlar</button>
       </div>
-      <div class="mode-tabs" role="tablist">
-        <button type="button" class="mode-btn" data-m="brosur" aria-selected="true">A4 Veli Bülteni (Yazdır / Word)</button>
-        <button type="button" class="mode-btn" data-m="sunum" aria-selected="false">Akıllı Tahta Sınıf Sunumu (6 Slayt)</button>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0">
+        <div class="mode-tabs" role="tablist" style="margin:0">
+          <button type="button" class="mode-btn" data-m="brosur" aria-selected="true">A4 Veli Bülteni (Yazdır / Word)</button>
+          <button type="button" class="mode-btn" data-m="sunum" aria-selected="false">Akıllı Tahta Sınıf Sunumu (6 Slayt)</button>
+        </div>
+        <button type="button" class="btn" id="clearBrosurDraft">Taslağı Temizle</button>
       </div>
     </div>
 
@@ -351,16 +354,56 @@ const META={
   }
 };
 
+const DRAFT_KEY='kapsarota_brosur_draft_v1';
 let activeTopic='zorbalik', activeMode='brosur', slideIdx=0;
 const params=new URLSearchParams(window.location.search);
 const urlTopic=(params.get('konu')||window.location.hash.replace('#','')).toLowerCase();
-if(PACKS[urlTopic]) activeTopic=urlTopic;
+const hasUrlTopic=Boolean(PACKS[urlTopic]);
+if(hasUrlTopic) activeTopic=urlTopic;
 
 const bSheet=document.getElementById('brosurSheet'), sStage=document.getElementById('slideStage'), tNote=document.getElementById('teacherNote'), sCount=document.getElementById('sCount');
 const bSchool=document.getElementById('bSchool'), bIssue=document.getElementById('bIssue'), bAuthor=document.getElementById('bAuthor');
+const DEFAULT_FIELDS={bSchool:bSchool.value, bIssue:bIssue.value, bAuthor:bAuthor.value};
+let saveTimer=null;
+
+function saveDraftNow(){
+  try{
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      version:1,
+      savedAt:new Date().toISOString(),
+      fields:{bSchool:bSchool.value, bIssue:bIssue.value, bAuthor:bAuthor.value},
+      activeTopic,
+      activeMode
+    }));
+  }catch(_){}
+}
+function scheduleSaveDraft(immediate){
+  clearTimeout(saveTimer);
+  if(immediate){ saveDraftNow(); return; }
+  saveTimer=setTimeout(saveDraftNow, 150);
+}
+
+try{
+  const raw=localStorage.getItem(DRAFT_KEY);
+  if(raw){
+    const d=JSON.parse(raw);
+    if(d && d.fields && typeof d.fields==='object'){
+      if(typeof d.fields.bSchool==='string') bSchool.value=d.fields.bSchool;
+      if(typeof d.fields.bIssue==='string') bIssue.value=d.fields.bIssue;
+      if(typeof d.fields.bAuthor==='string') bAuthor.value=d.fields.bAuthor;
+    }
+    if(!hasUrlTopic && d && typeof d.activeTopic==='string' && PACKS[d.activeTopic]) activeTopic=d.activeTopic;
+    if(d && (d.activeMode==='brosur' || d.activeMode==='sunum')) activeMode=d.activeMode;
+  }
+}catch(_){}
 
 function syncChips(){
   document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===activeTopic?'true':'false'));
+}
+function syncMode(){
+  document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-selected',x.dataset.m===activeMode?'true':'false'));
+  document.getElementById('brosurPane').hidden=activeMode!=='brosur';
+  document.getElementById('sunumPane').hidden=activeMode!=='sunum';
 }
 
 const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -389,12 +432,16 @@ function setTopic(key,updateUrl){
   if(!PACKS[key]) return;
   activeTopic=key;slideIdx=0;
   syncChips();renderBrosur();renderSlide();
+  scheduleSaveDraft(true);
   if(updateUrl&&window.history&&window.history.replaceState){
     try{window.history.replaceState(null,'','?konu='+key);}catch(_){}
   }
 }
 
-[bSchool,bIssue,bAuthor].forEach(el=>el.addEventListener('input',renderBrosur));
+[bSchool,bIssue,bAuthor].forEach(el=>{
+  el.addEventListener('input',()=>{renderBrosur();scheduleSaveDraft(false);});
+  el.addEventListener('change',()=>{renderBrosur();scheduleSaveDraft(true);});
+});
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.t,true)));
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{
   e.preventDefault();
@@ -403,10 +450,27 @@ document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e
 }));
 document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{
   activeMode=b.dataset.m;
-  document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
-  document.getElementById('brosurPane').hidden=activeMode!=='brosur';
-  document.getElementById('sunumPane').hidden=activeMode!=='sunum';
+  syncMode();
+  scheduleSaveDraft(true);
 }));
+const clearDraftBtn=document.getElementById('clearBrosurDraft');
+if(clearDraftBtn){
+  clearDraftBtn.addEventListener('click',()=>{
+    clearTimeout(saveTimer);
+    try{ localStorage.removeItem(DRAFT_KEY); }catch(_){}
+    bSchool.value=DEFAULT_FIELDS.bSchool;
+    bIssue.value=DEFAULT_FIELDS.bIssue;
+    bAuthor.value=DEFAULT_FIELDS.bAuthor;
+    activeTopic='zorbalik';
+    activeMode='brosur';
+    slideIdx=0;
+    syncChips();syncMode();renderBrosur();renderSlide();
+    if(window.history&&window.history.replaceState){
+      try{window.history.replaceState(null,'',window.location.pathname);}catch(_){}
+    }
+    notify('Taslak temizlendi ve varsayılan değerlere dönüldü.');
+  });
+}
 document.getElementById('sPrev').addEventListener('click',()=>{slideIdx--;renderSlide();});
 document.getElementById('sNext').addEventListener('click',()=>{slideIdx++;renderSlide();});
 document.getElementById('fsBtn').addEventListener('click',()=>{if(sStage.requestFullscreen)sStage.requestFullscreen().catch(()=>{});});
@@ -433,7 +497,7 @@ document.getElementById('copyTopicLink').addEventListener('click',()=>{
 });
 function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
 
-syncChips();renderBrosur();renderSlide();
+syncChips();syncMode();renderBrosur();renderSlide();
 })();
 </script>
 <script src="rotaai.js" defer></script>

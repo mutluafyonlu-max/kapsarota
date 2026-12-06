@@ -236,6 +236,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     <div class="skill-list" id="skillList"></div>
     <div class="actions">
       <button type="button" class="btn primary" id="buildBepBtn">Otomatik BEP / ZEP Taslağını Oluştur →</button>
+      <button type="button" class="btn" id="clearBepDraft">Taslağı Temizle</button>
     </div>
     <p class="note">Dayanak: <a href="https://mevzuat.meb.gov.tr/dosyalar/1963.pdf" target="_blank" rel="noopener noreferrer">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47)</a>, <a href="https://tymm.meb.gov.tr/farklilastirilmis-egitim" target="_blank" rel="noopener noreferrer">TYMM Farklılaştırılmış Öğretim (Destekleme &amp; Zenginleştirme)</a> ve 2026–2027 <a href="https://tymm.meb.gov.tr/taslak-cerceve-planlari/temel-egitim" target="_blank" rel="noopener noreferrer">Temel Eğitim</a> / <a href="https://tymm.meb.gov.tr/taslak-cerceve-planlari/ortaogretim" target="_blank" rel="noopener noreferrer">Ortaöğretim</a> çerçeve planları. Tüm işlem yalnızca tarayıcınızda yürütülür; sunucuya veri gönderilmez.</p>
   </section>
@@ -341,12 +342,14 @@ function updateTymmStrip(subjCount){
   }
 }
 
-async function syncGradeSubjects(preferZep){
+let onDraftChange=()=>{};
+
+async function syncGradeSubjects(preferZep, preferredArea, savedScores){
   const g=gradeEl.value;
   const band=getBand(g);
   skillList.innerHTML='<p style="font-size:14px;color:#5d4e63">Sınıf düzeyine ait ders ve öğrenme çıktıları yükleniyor...</p>';
   const bandData=await loadBand(band);
-  const prevArea=areaEl.value;
+  const prevArea=preferredArea||areaEl.value;
   areaEl.innerHTML='';
   if(bandData && bandData[g]){
     const subjects=Object.keys(bandData[g]);
@@ -355,26 +358,32 @@ async function syncGradeSubjects(preferZep){
       opt.value=s;opt.textContent=s;
       areaEl.appendChild(opt);
     });
-    if(preferZep){
+    if(preferredArea && subjects.includes(preferredArea)){
+      areaEl.value=preferredArea;
+    }else if(preferZep){
       const zSubj=subjects.find(s=>s.toUpperCase().includes('ZEP'));
       if(zSubj) areaEl.value=zSubj;
     }else if(subjects.includes(prevArea)){
       areaEl.value=prevArea;
     }
     updateTymmStrip(subjects.length);
-    loadSubjectItems(bandData[g][areaEl.value]||FALLBACK_ITEMS);
+    loadSubjectItems(bandData[g][areaEl.value]||FALLBACK_ITEMS, savedScores);
   }else{
     const opt=document.createElement('option');
     opt.value='Genel Alan';opt.textContent='Genel Gelişim Alanı (Çevrimdışı Yedek)';
     areaEl.appendChild(opt);
     updateTymmStrip(0);
-    loadSubjectItems(FALLBACK_ITEMS);
+    loadSubjectItems(FALLBACK_ITEMS, savedScores);
   }
 }
 
-function loadSubjectItems(items){
+function loadSubjectItems(items, savedScores){
   currentItems=items;
-  scores=items.map((_,i)=>i<2?2:(i===4?4:3));
+  if(Array.isArray(savedScores) && savedScores.length===items.length && savedScores.every(n=>Number.isInteger(n)&&n>=1&&n<=5)){
+    scores=savedScores.slice();
+  }else{
+    scores=items.map((_,i)=>i<2?2:(i===4?4:3));
+  }
   if(searchEl) searchEl.value='';
   renderSkills();
 }
@@ -399,26 +408,28 @@ function renderSkills(){
   skillList.querySelectorAll('.sc-btn').forEach(b=>b.addEventListener('click',()=>{
     scores[Number(b.dataset.i)]=Number(b.dataset.v);
     renderSkills();
+    onDraftChange(true);
   }));
 }
 
-gradeEl.addEventListener('change',()=>syncGradeSubjects(typeEl.value==='ZEP'));
+gradeEl.addEventListener('change',async()=>{await syncGradeSubjects(typeEl.value==='ZEP');onDraftChange(true);});
 areaEl.addEventListener('change',async()=>{
   const g=gradeEl.value, band=getBand(g);
   const bandData=await loadBand(band);
   if(bandData && bandData[g] && bandData[g][areaEl.value]){
     loadSubjectItems(bandData[g][areaEl.value]);
   }
+  onDraftChange(true);
 });
-typeEl.addEventListener('change',()=>{
-  if(typeEl.value==='ZEP'){diagEl.value='zep';syncGradeSubjects(true);}
+typeEl.addEventListener('change',async()=>{
+  if(typeEl.value==='ZEP'){diagEl.value='zep';await syncGradeSubjects(true);}
   else updateTymmStrip(areaEl.options.length);
+  onDraftChange(true);
 });
 if(searchEl) searchEl.addEventListener('input',renderSkills);
-document.getElementById('allTwo').addEventListener('click',()=>{scores=currentItems.map(()=>2);renderSkills();});
-document.getElementById('allThree').addEventListener('click',()=>{scores=currentItems.map(()=>3);renderSkills();});
-document.getElementById('allReset').addEventListener('click',()=>{scores=currentItems.map((_,i)=>i<2?2:(i===4?4:3));renderSkills();});
-syncGradeSubjects(false);
+document.getElementById('allTwo').addEventListener('click',()=>{scores=currentItems.map(()=>2);renderSkills();onDraftChange(true);});
+document.getElementById('allThree').addEventListener('click',()=>{scores=currentItems.map(()=>3);renderSkills();onDraftChange(true);});
+document.getElementById('allReset').addEventListener('click',()=>{scores=currentItems.map((_,i)=>i<2?2:(i===4?4:3));renderSkills();onDraftChange(true);});
 
 let lastTitle='',lastHtml='',lastPlain='';
 document.getElementById('buildBepBtn').addEventListener('click',()=>{
@@ -541,54 +552,137 @@ document.getElementById('copyBep').addEventListener('click',()=>{
   const DRAFT_KEY='kapsarota_bep_draft_v1';
   const KDF_KEY='kapsarota_kdf_transfer_v1';
   const fields=['bepType','bepGrade','bepDiag','bepArea','bepSchool','bepCode','bepYear','bepStart','bepEnd','bepEnv','bepResp','bepMat','bepSupportSvc','bepBehav'];
+  const DEFAULTS={};
+  fields.forEach(id=>{ const el=document.getElementById(id); if(el) DEFAULTS[id]=el.value; });
 
+  let isRestoring=true;
+  let saveTimer=null;
+
+  function snapshotDraft(){
+    const obj={version:1, savedAt:new Date().toISOString(), fields:{}, scores:scores.slice()};
+    fields.forEach(id=>{ const el=document.getElementById(id); if(el) obj.fields[id]=el.value; });
+    return obj;
+  }
+  function saveDraftNow(){
+    if(isRestoring) return;
+    try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(snapshotDraft())); }catch(_){}
+  }
+  function scheduleSaveDraft(immediate){
+    if(isRestoring) return;
+    clearTimeout(saveTimer);
+    if(immediate){ saveDraftNow(); return; }
+    saveTimer=setTimeout(saveDraftNow, 150);
+  }
+  onDraftChange=scheduleSaveDraft;
+
+  async function applyDraft(obj, persistAfter){
+    if(!obj || !obj.fields) return;
+    isRestoring=true;
+    try{
+      fields.forEach(id=>{
+        if(id==='bepArea') return;
+        const el=document.getElementById(id);
+        const val=obj.fields[id];
+        if(el && typeof val==='string'){
+          if(el.tagName==='SELECT'){
+            if(Array.from(el.options).some(o=>o.value===val)) el.value=val;
+          }else{
+            el.value=val;
+          }
+        }
+      });
+      await syncGradeSubjects(false, typeof obj.fields.bepArea==='string'?obj.fields.bepArea:undefined, obj.scores);
+    }finally{
+      isRestoring=false;
+    }
+    if(persistAfter) saveDraftNow();
+  }
+
+  let savedDraft=null;
+  try{
+    const rawDraft=localStorage.getItem(DRAFT_KEY);
+    if(rawDraft){
+      const parsed=JSON.parse(rawDraft);
+      if(parsed && parsed.fields && typeof parsed.fields==='object') savedDraft=parsed;
+    }
+  }catch(_){}
+
+  const fromKdf=new URLSearchParams(window.location.search).get('from')==='kdf';
+  let kdfData=null;
   try{
     const raw=localStorage.getItem(KDF_KEY);
     if(raw){
-      const d=JSON.parse(raw);
+      kdfData=JSON.parse(raw);
       const banner=document.getElementById('krKdfBanner');
       const sum=document.getElementById('krKdfSummary');
       const list=document.getElementById('krKdfNeeds');
       if(banner && sum && list){
         banner.hidden=false;
-        sum.textContent=`Anonim Kod: ${d.code||'—'} · Kademe: ${d.grade||'—'} · Alan: ${d.area||'—'} · Haftalık %40 Destek Odası Üst Sınırı: En fazla ${d.maxSupport||14} saat (${d.hours||35} ders saati üzerinden).`;
+        sum.textContent=`Anonim Kod: ${kdfData.code||'—'} · Kademe: ${kdfData.grade||'—'} · Alan: ${kdfData.area||'—'} · Haftalık %40 Destek Odası Üst Sınırı: En fazla ${kdfData.maxSupport||14} saat (${kdfData.hours||35} ders saati üzerinden).`;
         list.innerHTML='';
-        (d.needs||[]).slice(0,10).forEach(n=>{
+        (kdfData.needs||[]).slice(0,10).forEach(n=>{
           const li=document.createElement('li');
           li.textContent=`[${n.status}] ${n.text}`;
           list.appendChild(li);
         });
-        const codeEl=document.getElementById('bepCode');
-        if(codeEl && d.code) codeEl.value=d.code;
-        const supEl=document.getElementById('bepSupportSvc');
-        if(supEl && d.maxSupport && !supEl.value.includes('saat')){
-          supEl.value=`Destek Eğitim Odası (Haftalık en fazla ${d.maxSupport} saat — %40 sınırı)`;
-        }
       }
     }
   }catch(_){}
+
+  (async()=>{
+    if(savedDraft){
+      await applyDraft(savedDraft, false);
+    }else{
+      try{ await syncGradeSubjects(false); }finally{ isRestoring=false; }
+    }
+    if(kdfData && (!savedDraft || fromKdf)){
+      const codeEl=document.getElementById('bepCode');
+      if(codeEl && kdfData.code) codeEl.value=kdfData.code;
+      const supEl=document.getElementById('bepSupportSvc');
+      if(supEl && kdfData.maxSupport && !supEl.value.includes('saat')){
+        supEl.value=`Destek Eğitim Odası (Haftalık en fazla ${kdfData.maxSupport} saat — %40 sınırı)`;
+      }
+      if(fromKdf) saveDraftNow();
+    }
+  })();
+
+  fields.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    if(el.tagName==='SELECT'){
+      if(id!=='bepGrade' && id!=='bepArea' && id!=='bepType'){
+        el.addEventListener('change',()=>scheduleSaveDraft(true));
+      }
+    }else{
+      el.addEventListener('input',()=>scheduleSaveDraft(false));
+      el.addEventListener('change',()=>scheduleSaveDraft(true));
+    }
+  });
+
+  const clearDraftBtn=document.getElementById('clearBepDraft');
+  if(clearDraftBtn){
+    clearDraftBtn.addEventListener('click',async()=>{
+      clearTimeout(saveTimer);
+      isRestoring=true;
+      try{ localStorage.removeItem(DRAFT_KEY); }catch(_){}
+      fields.forEach(id=>{
+        if(id==='bepArea') return;
+        const el=document.getElementById(id);
+        if(el && Object.prototype.hasOwnProperty.call(DEFAULTS,id)) el.value=DEFAULTS[id];
+      });
+      if(searchEl) searchEl.value='';
+      lastTitle='';lastHtml='';lastPlain='';
+      const resSec=document.getElementById('resultSec'); if(resSec) resSec.hidden=true;
+      try{ await syncGradeSubjects(false); }finally{ isRestoring=false; }
+      if(typeof notify==='function') notify('Taslak temizlendi ve varsayılan değerlere dönüldü.');
+    });
+  }
 
   const clearBtn=document.getElementById('krClearKdf');
   if(clearBtn){
     clearBtn.addEventListener('click',()=>{
       try{ localStorage.removeItem(KDF_KEY); }catch(_){}
       const b=document.getElementById('krKdfBanner'); if(b) b.hidden=true;
-    });
-  }
-
-  function snapshotDraft(){
-    const obj={version:1, savedAt:new Date().toISOString(), fields:{}};
-    fields.forEach(id=>{ const el=document.getElementById(id); if(el) obj.fields[id]=el.value; });
-    return obj;
-  }
-  function applyDraft(obj){
-    if(!obj || !obj.fields) return;
-    Object.entries(obj.fields).forEach(([id,val])=>{
-      const el=document.getElementById(id);
-      if(el && typeof val==='string'){
-        el.value=val;
-        el.dispatchEvent(new Event('change',{bubbles:true}));
-      }
     });
   }
 
@@ -615,9 +709,9 @@ document.getElementById('copyBep').addEventListener('click',()=>{
     impIn.addEventListener('change',ev=>{
       const f=ev.target.files && ev.target.files[0]; if(!f) return;
       const r=new FileReader();
-      r.onload=()=>{
+      r.onload=async()=>{
         try{
-          applyDraft(JSON.parse(r.result));
+          await applyDraft(JSON.parse(r.result), true);
           if(typeof notify==='function') notify('Yerel JSON yedeği yüklendi.');
         }catch(_){ alert('Geçersiz JSON yedek dosyası.'); }
       };

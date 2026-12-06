@@ -85,6 +85,7 @@
     <div id="kdfList"></div>
     <div class="actions">
       <button type="button" class="btn primary" id="genKdfBtn">KDF + BÖP + Destek Odası Çizelgesi Oluştur →</button>
+      <button type="button" class="btn" id="clearKdfDraft">Taslağı Temizle</button>
     </div>
   </section>
 
@@ -171,8 +172,45 @@ const BANK={
   ]
 };
 
-const areaEl=document.getElementById('kArea'), listEl=document.getElementById('kdfList'), hEl=document.getElementById('kHours'), calcEl=document.getElementById('hourCalc');
-let states=['evet','kismen','hayir','hayir','kismen','evet','kismen','hayir','kismen','hayir'];
+const DRAFT_KEY='kapsarota_kdf_draft_v1';
+const codeEl=document.getElementById('kCode'), gradeEl=document.getElementById('kGrade'), areaEl=document.getElementById('kArea'), listEl=document.getElementById('kdfList'), hEl=document.getElementById('kHours'), calcEl=document.getElementById('hourCalc');
+const DEFAULT_FIELDS={kCode:codeEl.value, kGrade:gradeEl.value, kArea:areaEl.value, kHours:hEl.value};
+const DEFAULT_STATES=['evet','kismen','hayir','hayir','kismen','evet','kismen','hayir','kismen','hayir'];
+const VALID_STATES=new Set(['evet','kismen','hayir']);
+let states=DEFAULT_STATES.slice();
+let saveTimer=null;
+
+function saveDraftNow(){
+  try{
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      version:1,
+      savedAt:new Date().toISOString(),
+      fields:{kCode:codeEl.value, kGrade:gradeEl.value, kArea:areaEl.value, kHours:hEl.value},
+      states:states.slice()
+    }));
+  }catch(_){}
+}
+function scheduleSaveDraft(immediate){
+  clearTimeout(saveTimer);
+  if(immediate){ saveDraftNow(); return; }
+  saveTimer=setTimeout(saveDraftNow, 150);
+}
+
+try{
+  const raw=localStorage.getItem(DRAFT_KEY);
+  if(raw){
+    const d=JSON.parse(raw);
+    if(d && d.fields && typeof d.fields==='object'){
+      if(typeof d.fields.kCode==='string') codeEl.value=d.fields.kCode;
+      if(typeof d.fields.kGrade==='string' && Array.from(gradeEl.options).some(o=>o.value===d.fields.kGrade)) gradeEl.value=d.fields.kGrade;
+      if(typeof d.fields.kArea==='string' && BANK[d.fields.kArea]) areaEl.value=d.fields.kArea;
+      if(typeof d.fields.kHours==='string' || typeof d.fields.kHours==='number') hEl.value=String(d.fields.kHours);
+    }
+    if(d && Array.isArray(d.states) && d.states.length===BANK[areaEl.value].length && d.states.every(s=>VALID_STATES.has(s))){
+      states=d.states.slice();
+    }
+  }
+}catch(_){}
 
 function updateCalc(){
   const h=Math.max(10,Math.min(45,Number(hEl.value)||30));
@@ -180,7 +218,11 @@ function updateCalc(){
   calcEl.textContent='MEB Özel Eğitim Hizmetleri Yön. Md. 25/1 (%40 sınırı): Haftalık '+h+' ders saati için en fazla '+maxD+' saat destek eğitim odası planlanabilir.';
   return {h,maxD};
 }
-hEl.addEventListener('input',updateCalc);
+codeEl.addEventListener('input',()=>scheduleSaveDraft(false));
+codeEl.addEventListener('change',()=>scheduleSaveDraft(true));
+gradeEl.addEventListener('change',()=>scheduleSaveDraft(true));
+hEl.addEventListener('input',()=>{updateCalc();scheduleSaveDraft(false);});
+hEl.addEventListener('change',()=>{updateCalc();scheduleSaveDraft(true);});
 updateCalc();
 
 function renderKdf(){
@@ -193,12 +235,29 @@ function renderKdf(){
     row.innerHTML='<span><strong>'+(i+1)+'.</strong> '+txt+'</span><div class="kdf-btns"><button type="button" class="kbtn" data-i="'+i+'" data-st="evet" aria-pressed="'+(st==='evet')+'">Yapabiliyor</button><button type="button" class="kbtn" data-i="'+i+'" data-st="kismen" aria-pressed="'+(st==='kismen')+'">İpucuyla</button><button type="button" class="kbtn" data-i="'+i+'" data-st="hayir" aria-pressed="'+(st==='hayir')+'">Destek Gerekli</button></div>';
     listEl.appendChild(row);
   });
-  listEl.querySelectorAll('.kbtn').forEach(b=>b.addEventListener('click',()=>{states[Number(b.dataset.i)]=b.dataset.st;renderKdf();}));
+  listEl.querySelectorAll('.kbtn').forEach(b=>b.addEventListener('click',()=>{states[Number(b.dataset.i)]=b.dataset.st;renderKdf();scheduleSaveDraft(true);}));
 }
-areaEl.addEventListener('change',()=>{states=['evet','kismen','hayir','hayir','kismen','evet','kismen','hayir','kismen','hayir'];renderKdf();});
+areaEl.addEventListener('change',()=>{states=DEFAULT_STATES.slice();renderKdf();scheduleSaveDraft(true);});
 renderKdf();
 
 let lastHtml='';
+const clearDraftBtn=document.getElementById('clearKdfDraft');
+if(clearDraftBtn){
+  clearDraftBtn.addEventListener('click',()=>{
+    clearTimeout(saveTimer);
+    try{ localStorage.removeItem(DRAFT_KEY); }catch(_){}
+    codeEl.value=DEFAULT_FIELDS.kCode;
+    gradeEl.value=DEFAULT_FIELDS.kGrade;
+    areaEl.value=DEFAULT_FIELDS.kArea;
+    hEl.value=DEFAULT_FIELDS.kHours;
+    states=DEFAULT_STATES.slice();
+    lastHtml='';
+    const outSec=document.getElementById('kdfOutSec'); if(outSec) outSec.hidden=true;
+    updateCalc();
+    renderKdf();
+    notify('Taslak temizlendi ve varsayılan değerlere dönüldü.');
+  });
+}
 document.getElementById('genKdfBtn').addEventListener('click',()=>{
   const items=BANK[areaEl.value], code=document.getElementById('kCode').value.trim()||'ÖĞR-01', grade=document.getElementById('kGrade').value, areaName=areaEl.options[areaEl.selectedIndex].text;
   const {h,maxD}=updateCalc();
