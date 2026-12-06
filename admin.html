@@ -2,7 +2,119 @@
 :root{--wine:#781c50;--dark:#41132e;--paper:#f7f3f6;--ink:#28242b;--muted:#6d6470;--line:#e7dde4}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header{background:var(--dark);color:white;padding:20px max(20px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header strong{font-size:21px}header small{display:block;color:#ecd6e3}header a{color:white}main{max-width:1160px;margin:auto;padding:24px 20px 60px}h1{font-size:clamp(25px,4vw,36px);margin:0}h2{font-size:19px;margin:0 0 14px}p{margin:8px 0}button,a.btn{border:1px solid var(--wine);background:var(--wine);color:white;padding:10px 15px;border-radius:9px;font:inherit;font-weight:650;text-decoration:none;cursor:pointer;display:inline-block}button.secondary,a.secondary{background:white;color:var(--wine)}button:disabled{opacity:.45;cursor:default}.muted{color:var(--muted)}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.metric{padding:17px;background:white;border:1px solid var(--line);border-radius:13px}.metric span{display:block;color:var(--muted);font-size:13px}.metric b{font-size:29px;color:var(--wine);display:block}.columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.columns .card{margin:0}.barline{display:grid;grid-template-columns:1fr auto;gap:4px;margin:11px 0;font-size:13px}.bar{grid-column:1/-1;height:7px;background:#f0e6ed;border-radius:6px;overflow:hidden}.bar i{display:block;background:var(--wine);height:100%}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}input{padding:11px;border:1px solid #d6c8d1;border-radius:9px;font:inherit;min-width:0;flex:1}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{background:#faf6f9;color:var(--wine)}.scroll{overflow-x:auto;margin:12px 0}.pill{background:#f1e5ed;color:var(--wine);border-radius:5px;padding:2px 7px}.pager{display:flex;align-items:center;justify-content:space-between;gap:8px}.warn{border-left:4px solid var(--wine)}[hidden]{display:none!important}@media(max-width:640px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}main{padding:20px 12px}.metric{padding:12px}.toolbar input{flex-basis:100%}}
 
 html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gradient(115deg,#41132e,#781c50);padding-top:24px;padding-bottom:24px}header strong{letter-spacing:.3px}.card,.metric{box-shadow:0 3px 14px #41132e08}.metric b{font-variant-numeric:tabular-nums}.metric span{min-height:2.6em}.metric{border-top:3px solid #b77a9d}.overview{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.quicknav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.quicknav a{padding:8px 12px;border:1px solid var(--line);background:white;border-radius:9px;text-decoration:none;color:var(--wine);font-weight:650}.quicknav a:hover{background:#f1e5ed}.sectionlabel{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin-top:20px}.metricgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}.ratio{display:grid;gap:9px}.ratio .bar{height:12px}.ratio strong{font-size:22px;color:var(--wine)}.supportgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.supportgrid>div{background:#faf6f9;padding:12px;border-radius:10px}.supportgrid b{display:block;font-size:23px;color:var(--wine)}.supportgrid span{font-size:13px;color:var(--muted)}.sectionanchor{scroll-margin-top:12px}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bd79a4;outline-offset:3px}.filtermeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}.filtermeta select{font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px;background:white}.actions{display:flex;gap:10px;flex-wrap:wrap} @media(max-width:640px){.metricgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.quicknav a{flex:1 0 auto;text-align:center}.metric b{font-size:25px}.overview{align-items:flex-start}.card{padding:14px}}
-</style></head><body><header><div><strong>KapsaRota</strong><small>Yönetim merkezi · By MYS</small></div><a href="panel.html">Çalışma paneline dön</a></header><main><h1>Yönetici paneli</h1><p class="muted">Üyelik ve kayıt istatistikleri · Öğrenci ve danışan kayıtları kapsam dışıdır.</p><section class="card warn" id="gate" role="status"><h2 id="gateTitle">Yetki kontrol ediliyor</h2><p id="gateText">Supabase oturumu kontrol ediliyor.</p><a href="panel.html" class="btn" id="login" hidden>Üye girişi yap</a></section><section id="dashboard" hidden><div class="toolbar"><span class="pill">Yetkili yönetici</span><button class="secondary" id="reload">Yenile</button><span class="muted" id="updated"></span></div><nav class="quicknav" aria-label="Yönetim bölümleri"><a href="#overview">Genel bakış</a><a href="#members">Üyeler</a><a href="#supportSection">Destek</a><a href="#announcementAdmin">Duyurular</a><a href="#systemSection">Sistem</a></nav><div id="overview" class="sectionanchor"><div class="sectionlabel">Üyelik göstergeleri</div><div class="metrics" id="metrics"></div><section class="card ratio"><h2>E-posta doğrulama oranı</h2><strong id="verifyRate">—</strong><div class="bar" role="progressbar" aria-label="E-posta doğrulama oranı" aria-valuemin="0" aria-valuemax="100" id="verifyTrack"><i id="verifyFill" style="width:0%"></i></div><span class="muted" id="verifyDetail"></span></section></div><div class="columns"><section class="card"><h2>Mesleklere göre dağılım</h2><div id="jobs"></div></section><section class="card"><h2>İllere göre dağılım</h2><div id="cities"></div></section></div><section class="card sectionanchor" id="members"><h2>Üye listesi</h2><p class="muted">Profil bilgileri üyelerin kendi beyanlarıdır. Son giriş tarihi, gerçek kullanım süresini göstermez.</p><form id="filter" class="toolbar"><input id="query" aria-label="Üye ara" placeholder="Ad, meslek, kurum, il veya e-posta" maxlength="150"><button>Ara</button><button type="button" class="secondary" id="clear">Temizle</button><button type="button" class="secondary" id="export">Görünen üyeleri CSV indir</button></form><div id="notice" role="status" class="muted"></div><div class="filtermeta"><label for="verifyFilter">Bu sayfadaki üyeler:</label><select id="verifyFilter"><option value="all">Tümü</option><option value="verified">Doğrulanmış</option><option value="pending">Doğrulanmamış</option></select><span class="muted" id="localCount" role="status"></span></div><div class="scroll"><table><thead><tr><th>Ad soyad</th><th>E-posta</th><th>Meslek / branş</th><th>Okul / kurum</th><th>İl / ilçe</th><th>Doğrulama</th><th>Kayıt</th><th>Son giriş</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button class="secondary" id="prev">Önceki</button><span id="page"></span><button class="secondary" id="next">Sonraki</button></div></section><section class="card sectionanchor" id="supportSection"><h2>Destek merkezi</h2><p class="muted">Üyelerden gelen talepleri ve yanıtları yönetin.</p><div class="supportgrid"><div><span>Yeni talepler</span><b id="supportNew">—</b></div><div><span>İncelenen talepler</span><b id="supportReview">—</b></div></div><p class="muted" id="supportStatus" role="status"></p><a class="btn" href="destek.html?yonetim=1">Destek yönetimini aç</a></section><section class="card sectionanchor" id="announcementAdmin"><h2>Duyuru merkezi</h2><p class="muted">Duyurular doğrulanmış üyelerin çalışma panelinde görünür. Öğrenci, danışan veya kişisel bilgi yazmayın.</p><form id="announcementForm" style="display:grid;gap:9px"><label>Başlık<br><input id="annTitle" required maxlength="150" style="width:100%"></label><label>Tür<br><select id="annKind" style="font:inherit;padding:10px;max-width:100%"><option>Genel</option><option>Güncelleme</option><option>Bakım</option></select></label><label>Mesaj<br><textarea id="annBody" required maxlength="3000" rows="5" style="width:100%;font:inherit;padding:10px;border:1px solid #d6c8d1;border-radius:9px"></textarea></label><div class="toolbar"><button id="annPublish" type="submit">Duyuruyu yayımla</button><button id="annRefresh" class="secondary" type="button">Listeyi yenile</button></div></form><p id="annStatus" role="status" class="muted"></p><div id="annList"></div></section><section class="card sectionanchor" id="systemSection"><h2>Sistem ve hesap yönetimi</h2><p>Hesap silme, askıya alma ve doğrulama işlemleri şimdilik yalnızca Supabase proje sahibi tarafından yürütülür.</p><a class="btn secondary" href="https://supabase.com/dashboard/project/oaslfkjyhtbxnewcdacv/auth/users" target="_blank" rel="noopener noreferrer">Supabase kullanıcıları</a><p class="muted">Premium üyelik ve ödeme: henüz etkin değil. Mevcut üyelik erişimi değişmedi.</p><div class="actions"><a class="btn secondary" href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Google Analytics</a><a class="btn secondary" href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Search Console</a></div></section><p class="muted">Kişisel verileri yalnızca yetkili amaçla inceleyin. CSV dosyalarını güvenli saklayın; üçüncü kişilerle paylaşmayın.</p></section></main><script>
+
+.cms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cms-grid .wide{grid-column:1/-1}
+.cms-grid label{display:grid;gap:4px;font-size:13px;font-weight:650;color:#41132e}
+.cms-grid input,.cms-grid select,.cms-grid textarea{width:100%;padding:9px 11px;border:1px solid #d6c8d1;border-radius:9px;font:14px inherit;background:#fff}
+.st-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.st-taslak{background:#f3f4f6;color:#374151}
+.st-onay{background:#fef3c7;color:#92400e}
+.st-yayinda{background:#dcfce7;color:#166534}
+.cms-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cms-actions button,.cms-actions a{padding:6px 10px;font-size:12.5px}
+.btn-danger{background:#fff;color:#991b1b;border-color:#fca5a5}
+.btn-danger:hover{background:#fef2f2}
+@media(max-width:640px){.cms-grid{grid-template-columns:1fr}}
+</style></head><body><header><div><strong>KapsaRota</strong><small>Yönetim merkezi · By MYS</small></div><a href="panel.html">Çalışma paneline dön</a></header><main><h1>Yönetici paneli</h1><p class="muted">Üyelik ve kayıt istatistikleri · Öğrenci ve danışan kayıtları kapsam dışıdır.</p><section class="card warn" id="gate" role="status"><h2 id="gateTitle">Yetki kontrol ediliyor</h2><p id="gateText">Supabase oturumu kontrol ediliyor.</p><a href="panel.html" class="btn" id="login" hidden>Üye girişi yap</a></section><section id="dashboard" hidden><div class="toolbar"><span class="pill">Yetkili yönetici</span><button class="secondary" id="reload">Yenile</button><span class="muted" id="updated"></span></div><nav class="quicknav" aria-label="Yönetim bölümleri"><a href="#overview">Genel bakış</a><a href="#members">Üyeler</a><a href="#supportSection">Destek</a><a href="#cmsSection">İçerik &amp; Dosya</a><a href="#auditSection">İşlem Kayıtları</a><a href="#announcementAdmin">Duyurular</a><a href="#systemSection">Sistem</a></nav><div id="overview" class="sectionanchor"><div class="sectionlabel">Üyelik göstergeleri</div><div class="metrics" id="metrics"></div><section class="card ratio"><h2>E-posta doğrulama oranı</h2><strong id="verifyRate">—</strong><div class="bar" role="progressbar" aria-label="E-posta doğrulama oranı" aria-valuemin="0" aria-valuemax="100" id="verifyTrack"><i id="verifyFill" style="width:0%"></i></div><span class="muted" id="verifyDetail"></span></section></div><div class="columns"><section class="card"><h2>Mesleklere göre dağılım</h2><div id="jobs"></div></section><section class="card"><h2>İllere göre dağılım</h2><div id="cities"></div></section></div><section class="card sectionanchor" id="members"><h2>Üye listesi</h2><p class="muted">Profil bilgileri üyelerin kendi beyanlarıdır. Son giriş tarihi, gerçek kullanım süresini göstermez.</p><form id="filter" class="toolbar"><input id="query" aria-label="Üye ara" placeholder="Ad, meslek, kurum, il veya e-posta" maxlength="150"><button>Ara</button><button type="button" class="secondary" id="clear">Temizle</button><button type="button" class="secondary" id="export">Görünen üyeleri CSV indir</button></form><div id="notice" role="status" class="muted"></div><div class="filtermeta"><label for="verifyFilter">Bu sayfadaki üyeler:</label><select id="verifyFilter"><option value="all">Tümü</option><option value="verified">Doğrulanmış</option><option value="pending">Doğrulanmamış</option></select><span class="muted" id="localCount" role="status"></span></div><div class="scroll"><table><thead><tr><th>Ad soyad</th><th>E-posta</th><th>Meslek / branş</th><th>Okul / kurum</th><th>İl / ilçe</th><th>Doğrulama</th><th>Kayıt</th><th>Son giriş</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button class="secondary" id="prev">Önceki</button><span id="page"></span><button class="secondary" id="next">Sonraki</button></div></section><section class="card sectionanchor" id="supportSection"><h2>Destek merkezi</h2><p class="muted">Üyelerden gelen talepleri ve yanıtları yönetin.</p><div class="supportgrid"><div><span>Yeni talepler</span><b id="supportNew">—</b></div><div><span>İncelenen talepler</span><b id="supportReview">—</b></div></div><p class="muted" id="supportStatus" role="status"></p><a class="btn" href="destek.html?yonetim=1">Destek yönetimini aç</a></section><section class="card sectionanchor" id="cmsSection">
+  <div class="overview">
+    <div>
+      <h2>İçerik ve Dosya Yönetimi (PDF · Word · Excel)</h2>
+      <p class="muted">Rehberlik etkinlikleri, 5395 tedbir içerikleri, mevzuat güncellemeleri ve duyurular ekleyin; taslak/onay/yayında durumunu yönetin.</p>
+    </div>
+    <a class="btn secondary" href="icerik-merkezi.html" target="_blank" rel="noopener">Canlı İçerik Merkezini Gör ↗</a>
+  </div>
+  <form id="cmsForm" class="cms-grid" style="margin-top:12px">
+    <input type="hidden" id="cmsEditId" value="">
+    <label class="wide">İçerik Başlığı *<input id="cmsTitle" required maxlength="200" placeholder="Örn: 2026–2027 Sınıf Rehberliği Akran Zorbalığı Etkinlik Seti"></label>
+    <label>Kategori *
+      <select id="cmsCategory">
+        <option>Rehberlik Etkinlikleri</option>
+        <option>Danışmanlık ve Eğitim Tedbiri</option>
+        <option>Mevzuat ve Yönetmelik</option>
+        <option>Duyuru ve Bilgilendirme</option>
+        <option>BEP ve Özel Eğitim</option>
+        <option>Sınav ve Koçluk</option>
+      </select>
+    </label>
+    <label>Yayınlanacağı Modül *
+      <select id="cmsModule">
+        <option value="rehberlik">Rehberlik ve Faaliyetler</option>
+        <option value="tedbir">Danışmanlık ve Eğitim Tedbiri</option>
+        <option value="mevzuat">Mevzuat ve Yönetmelik</option>
+        <option value="duyuru">Duyuru ve Bilgilendirme</option>
+        <option value="bep">BEP ve Özel Eğitim</option>
+        <option value="kocluk">Sınav ve Koçluk</option>
+      </select>
+    </label>
+    <label>Hedef Kullanıcı *
+      <select id="cmsAudience">
+        <option>Herkese Açık</option>
+        <option>Üyelere Özel</option>
+        <option>Okul Psikolojik Danışmanları (PDR)</option>
+        <option>Özel Eğitim Öğretmenleri</option>
+        <option>Sınıf / Branş Öğretmenleri</option>
+        <option>Veliler</option>
+      </select>
+    </label>
+    <label>Yayın Durumu *
+      <select id="cmsStatus">
+        <option value="taslak">Taslak (Sadece yönetici görür)</option>
+        <option value="onay">Onay Bekliyor</option>
+        <option value="yayinda">Yayında (Kullanıcılara açık)</option>
+      </select>
+    </label>
+    <label>Tarih *<input type="date" id="cmsDate" required></label>
+    <label>Dosya Ekle (PDF, Word .doc/.docx, Excel .xls/.xlsx · Maks. 20 MB)
+      <input type="file" id="cmsFile" accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    </label>
+    <label class="wide">Açıklama / İçerik Metni<textarea id="cmsSummary" rows="4" maxlength="4000" placeholder="Kısa açıklama, uygulama adımları veya mevzuat özeti... (Kişisel öğrenci verisi girmeyin)"></textarea></label>
+    <div class="toolbar wide">
+      <button type="submit" id="cmsSaveBtn">İçeriği Kaydet</button>
+      <button type="button" class="secondary" id="cmsCancelEdit" hidden>Düzenlemeyi İptal Et</button>
+      <button type="button" class="secondary" id="cmsRefresh">Listeyi Yenile</button>
+    </div>
+  </form>
+  <p id="cmsMsg" role="status" class="muted" style="margin-top:8px"></p>
+  <div class="filtermeta" style="margin-top:14px">
+    <label for="cmsFilterStatus">Durum:</label>
+    <select id="cmsFilterStatus">
+      <option value="all">Tümü</option>
+      <option value="taslak">Taslak</option>
+      <option value="onay">Onay Bekliyor</option>
+      <option value="yayinda">Yayında</option>
+    </select>
+    <label for="cmsFilterCat">Kategori:</label>
+    <select id="cmsFilterCat">
+      <option value="all">Tüm Kategoriler</option>
+      <option>Rehberlik Etkinlikleri</option>
+      <option>Danışmanlık ve Eğitim Tedbiri</option>
+      <option>Mevzuat ve Yönetmelik</option>
+      <option>Duyuru ve Bilgilendirme</option>
+      <option>BEP ve Özel Eğitim</option>
+      <option>Sınav ve Koçluk</option>
+    </select>
+  </div>
+  <div id="cmsList"></div>
+</section>
+
+<section class="card sectionanchor" id="auditSection">
+  <div class="overview">
+    <div>
+      <h2>İşlem Kayıtları (Audit Log)</h2>
+      <p class="muted">İçerik ekleme, düzenleme, durum değişikliği ve silme işlemlerinin otomatik güvenlik günlüğü.</p>
+    </div>
+    <button type="button" class="secondary" id="auditRefresh">Kayıtları Yenile</button>
+  </div>
+  <p id="auditStatus" role="status" class="muted"></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Tarih</th><th>Yönetici</th><th>İşlem</th><th>İçerik</th><th>Detay</th></tr></thead>
+      <tbody id="auditRows"></tbody>
+    </table>
+  </div>
+</section>
+<section class="card sectionanchor" id="announcementAdmin"><h2>Duyuru merkezi</h2><p class="muted">Duyurular doğrulanmış üyelerin çalışma panelinde görünür. Öğrenci, danışan veya kişisel bilgi yazmayın.</p><form id="announcementForm" style="display:grid;gap:9px"><label>Başlık<br><input id="annTitle" required maxlength="150" style="width:100%"></label><label>Tür<br><select id="annKind" style="font:inherit;padding:10px;max-width:100%"><option>Genel</option><option>Güncelleme</option><option>Bakım</option></select></label><label>Mesaj<br><textarea id="annBody" required maxlength="3000" rows="5" style="width:100%;font:inherit;padding:10px;border:1px solid #d6c8d1;border-radius:9px"></textarea></label><div class="toolbar"><button id="annPublish" type="submit">Duyuruyu yayımla</button><button id="annRefresh" class="secondary" type="button">Listeyi yenile</button></div></form><p id="annStatus" role="status" class="muted"></p><div id="annList"></div></section><section class="card sectionanchor" id="systemSection"><h2>Sistem ve hesap yönetimi</h2><p>Hesap silme, askıya alma ve doğrulama işlemleri şimdilik yalnızca Supabase proje sahibi tarafından yürütülür.</p><a class="btn secondary" href="https://supabase.com/dashboard/project/oaslfkjyhtbxnewcdacv/auth/users" target="_blank" rel="noopener noreferrer">Supabase kullanıcıları</a><p class="muted">Premium üyelik ve ödeme: henüz etkin değil. Mevcut üyelik erişimi değişmedi.</p><div class="actions"><a class="btn secondary" href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">Google Analytics</a><a class="btn secondary" href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Search Console</a></div></section><p class="muted">Kişisel verileri yalnızca yetkili amaçla inceleyin. CSV dosyalarını güvenli saklayın; üçüncü kişilerle paylaşmayın.</p></section></main><script>
 'use strict';
 const URL_BASE='https://oaslfkjyhtbxnewcdacv.supabase.co', PUBLIC_KEY='sb_publishable_uWoOm2DtQdMqjA1efjg8fA_iHWbSFqR', SESSION_KEY='sb-oaslfkjyhtbxnewcdacv-auth-token';
 const $=id=>document.getElementById(id);let offset=0,rows=[],matched=0,serial=0,supportGeneration=0;
@@ -17,7 +129,7 @@ function values(r){return [combined([r.first_name,r.last_name].filter(Boolean).j
 function visibleRows(){const f=$('verifyFilter').value;return rows.filter(r=>f==='all'||(f==='verified'?!!r.email_confirmed_at:!r.email_confirmed_at))}
 function renderRows(){const shown=visibleRows();$('rows').replaceChildren();for(const r of shown){const tr=txt('tr','');for(const v of values(r))tr.append(txt('td',v));$('rows').append(tr)}$('localCount').textContent=shown.length+' / '+rows.length+' gösteriliyor';$('export').disabled=!shown.length;}
 $('verifyFilter').onchange=renderRows;
-function draw(data){stats(data.stats);bars('jobs',data.professions,data.stats.total);bars('cities',data.cities,data.stats.total);rows=data.rows;matched=Number(data.matched);renderRows();$('notice').textContent=matched?`${matched} eşleşen üye`:'Eşleşen üye yok.';$('page').textContent=matched?`${offset+1}–${Math.min(offset+rows.length,matched)} / ${matched}`:'0 / 0';$('prev').disabled=offset===0;$('next').disabled=offset+50>=matched;$('updated').textContent='Güncelleme: '+new Date().toLocaleTimeString('tr-TR');$('gate').hidden=true;$('dashboard').hidden=false;loadAnnouncements();loadSupportCounts()}
+function draw(data){stats(data.stats);bars('jobs',data.professions,data.stats.total);bars('cities',data.cities,data.stats.total);rows=data.rows;matched=Number(data.matched);renderRows();$('notice').textContent=matched?`${matched} eşleşen üye`:'Eşleşen üye yok.';$('page').textContent=matched?`${offset+1}–${Math.min(offset+rows.length,matched)} / ${matched}`:'0 / 0';$('prev').disabled=offset===0;$('next').disabled=offset+50>=matched;$('updated').textContent='Güncelleme: '+new Date().toLocaleTimeString('tr-TR');$('gate').hidden=true;$('dashboard').hidden=false;loadAnnouncements();loadSupportCounts();loadCms();loadAudit()}
 async function load(){const ticket=++serial,s=session();if(!s){locked('Giriş gerekli','KapsaRota çalışma panelinden oturum açın veya süresi dolan oturumu yenileyin.');return} $('reload').disabled=true;try{const res=await fetch(URL_BASE+'/rest/v1/rpc/kapsarota_admin_dashboard_v1',{method:'POST',cache:'no-store',headers:{'apikey':PUBLIC_KEY,'Authorization':'Bearer '+s.access_token,'Content-Type':'application/json'},body:JSON.stringify({p_query:$('query').value.trim(),p_offset:offset})});if(ticket!==serial)return;if(!res.ok){if(res.status===401||res.status===403){locked('Erişim reddedildi','Bu sayfayı yalnızca doğrulanmış ve yetkilendirilmiş yönetici hesabı kullanabilir.');return}locked('Bağlantı kurulamadı','SQL kurulumu ve Supabase Data API ayarlarını kontrol edin.');return}const data=await res.json();if(ticket!==serial||session()?.access_token!==s.access_token){locked('Oturum değişti','Lütfen sayfayı yeniden açın.');return}if(!data?.stats||!Array.isArray(data.rows))throw Error('invalid');draw(data)}catch{if(ticket===serial)locked('Bağlantı hatası','İnternet bağlantısını ve Supabase kurulumunu kontrol edip yeniden deneyin.')}finally{$('reload').disabled=false}}
 
 async function loadSupportCounts(){const ticket=++supportGeneration,s=session();if(!s||$('dashboard').hidden)return;for(const id of ['supportNew','supportReview'])$(id).textContent='—';$('supportStatus').textContent='Sayılar yükleniyor…';try{const counts=await Promise.all(['Yeni','İnceleniyor'].map(async status=>{const r=await fetch(URL_BASE+'/rest/v1/kapsarota_support_v1?select=id&status=eq.'+encodeURIComponent(status),{method:'HEAD',cache:'no-store',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token,Prefer:'count=exact'}});if(!r.ok)throw Error('api');const m=(r.headers.get('content-range')||'').match(/\/(\d+)$/);if(!m)throw Error('count');return Number(m[1])}));if(ticket!==supportGeneration||session()?.access_token!==s.access_token||$('dashboard').hidden)return;$('supportNew').textContent=counts[0].toLocaleString('tr-TR');$('supportReview').textContent=counts[1].toLocaleString('tr-TR');$('supportStatus').textContent='Mevcut erişim yetkileriyle alınan güncel sayılar.'}catch{if(ticket===supportGeneration&&!$('dashboard').hidden)$('supportStatus').textContent='Sayılar alınamadı; destek yönetiminden kontrol edin.'}}
@@ -29,5 +141,192 @@ async function loadAnnouncements(){const ticket=++annGeneration;try{const data=a
 $('annRefresh').onclick=loadAnnouncements;
 $('announcementForm').onsubmit=async e=>{e.preventDefault();if(annBusy)return;const title=$('annTitle').value.trim(),body=$('annBody').value.trim(),kind=$('annKind').value;if(!title||!body||!confirm('Bu genel duyuru tüm doğrulanmış üyelerin panelinde yayımlansın mı?'))return;annBusy=true;$('annPublish').disabled=true;try{const result=await annFetch('','POST',{title,body,kind,published:true});if(result.length!==1)throw Error('not saved');$('announcementForm').reset();$('annStatus').textContent='Duyuru yayımlandı.';await loadAnnouncements()}catch{$('annStatus').textContent='Yayın doğrulanamadı. Tekrar göndermeden önce listeyi yenileyin.'}finally{annBusy=false;$('annPublish').disabled=false}};
 
-$('filter').onsubmit=e=>{e.preventDefault();offset=0;load()};$('clear').onclick=()=>{$('query').value='';offset=0;load()};$('reload').onclick=load;$('prev').onclick=()=>{offset=Math.max(0,offset-50);load()};$('next').onclick=()=>{offset+=50;load()};function csv(v){v=String(v);if(/^[\s]*[=+@-]|^[\t\r\n]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}$('export').onclick=()=>{if(!session()||$('dashboard').hidden||!visibleRows().length)return;if(!confirm('Bu sayfada görünen kişisel üyelik bilgilerini CSV olarak indirmek istiyor musunuz? Dosyayı güvenli saklayın.'))return;let lines=[['Ad soyad','E-posta','Meslek / branş','Okul / kurum','İl / ilçe','Doğrulama','Kayıt','Son giriş'],...visibleRows().map(values)];let url=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(csv).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='KapsaRota-uyeler-sayfa-'+(Math.floor(offset/50)+1)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};window.addEventListener('storage',e=>{if(e.key===SESSION_KEY||e.key===null){serial++;locked('Oturum değişti','Yetki yeniden kontrol ediliyor.');load()}});window.addEventListener('pageshow',e=>{if(e.persisted)load()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!$('dashboard').hidden&&!session()){serial++;locked('Oturum sona erdi','Lütfen yeniden giriş yapın.')}},5000);load();
+$('filter').onsubmit=e=>{e.preventDefault();offset=0;load()};$('clear').onclick=()=>{$('query').value='';offset=0;load()};$('reload').onclick=load;$('prev').onclick=()=>{offset=Math.max(0,offset-50);load()};$('next').onclick=()=>{offset+=50;load()};function csv(v){v=String(v);if(/^[\s]*[=+@-]|^[\t\r\n]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}$('export').onclick=()=>{if(!session()||$('dashboard').hidden||!visibleRows().length)return;if(!confirm('Bu sayfada görünen kişisel üyelik bilgilerini CSV olarak indirmek istiyor musunuz? Dosyayı güvenli saklayın.'))return;let lines=[['Ad soyad','E-posta','Meslek / branş','Okul / kurum','İl / ilçe','Doğrulama','Kayıt','Son giriş'],...visibleRows().map(values)];let url=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(csv).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='KapsaRota-uyeler-sayfa-'+(Math.floor(offset/50)+1)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};window.addEventListener('storage',e=>{if(e.key===SESSION_KEY||e.key===null){serial++;locked('Oturum değişti','Yetki yeniden kontrol ediliyor.');load()}});window.addEventListener('pageshow',e=>{if(e.persisted)load()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(()=>{if(!$('dashboard').hidden&&!session()){serial++;locked('Oturum sona erdi','Lütfen yeniden giriş yapın.')}},5000);
+/* === KapsaRota İçerik & Dosya Yönetimi (CMS) + Audit Log === */
+const CMS_TABLE='/rest/v1/kapsarota_contents_v1';
+const AUDIT_TABLE='/rest/v1/kapsarota_audit_logs_v1';
+const BUCKET='kapsarota-icerikler';
+let cmsItems=[], cmsBusy=false;
+const STATUS_LABELS={taslak:'Taslak',onay:'Onay Bekliyor',yayinda:'Yayında'};
+const MODULE_LABELS={rehberlik:'Rehberlik',tedbir:'5395 Tedbir',mevzuat:'Mevzuat',duyuru:'Duyuru',bep:'BEP/Özel Eğt.',kocluk:'Sınav/Koçluk'};
+if($('cmsDate')) $('cmsDate').value=new Date().toISOString().slice(0,10);
+
+function sanitizeFileName(name){
+  const tr={'ç':'c','ğ':'g','ı':'i','İ':'i','ö':'o','ş':'s','ü':'u','Ç':'c','Ğ':'g','Ö':'o','Ş':'s','Ü':'u'};
+  return String(name||'dosya').replace(/[çğıİöşüÇĞÖŞÜ]/g,m=>tr[m]||m).replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/-+/g,'-').slice(0,90);
+}
+function formatBytes(b){if(!b)return '';const kb=b/1024;return kb<1024?Math.round(kb)+' KB':(kb/1024).toFixed(1)+' MB';}
+function publicFileUrl(path){return path?`${URL_BASE}/storage/v1/object/public/${BUCKET}/${path.split('/').map(encodeURIComponent).join('/')}`:'';}
+
+async function cmsApi(path,method='GET',body){
+  const s=session();if(!s||$('dashboard').hidden)throw Error('session');
+  const res=await fetch(URL_BASE+CMS_TABLE+path,{
+    method,cache:'no-store',
+    headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json',Prefer:'return=representation'},
+    ...(body===undefined?{}:{body:JSON.stringify(body)})
+  });
+  if(!res.ok){const t=await res.text().catch(()=>'');throw Error(t||('HTTP '+res.status));}
+  return method==='DELETE'?true:res.json();
+}
+
+async function uploadCmsFile(file,mod){
+  const s=session();if(!s)throw Error('session');
+  if(file.size>20*1024*1024) throw Error('Dosya 20 MB sınırını aşıyor.');
+  const ext=(file.name.split('.').pop()||'').toLowerCase();
+  if(!['pdf','doc','docx','xls','xlsx'].includes(ext)) throw Error('Yalnızca PDF, Word (.doc/.docx) ve Excel (.xls/.xlsx) dosyaları yüklenebilir.');
+  const path=`${mod}/${Date.now()}-${sanitizeFileName(file.name)}`;
+  const res=await fetch(`${URL_BASE}/storage/v1/object/${BUCKET}/${path}`,{
+    method:'POST',
+    headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'true'},
+    body:file
+  });
+  if(!res.ok) throw Error('Dosya depolama yüklemesi başarısız (Storage yetkisini kontrol edin).');
+  return {file_path:path,file_name:file.name,file_mime:file.type||'application/octet-stream',file_size:file.size};
+}
+
+async function deleteStorageFile(path){
+  if(!path)return;
+  const s=session();if(!s)return;
+  await fetch(`${URL_BASE}/storage/v1/object/${BUCKET}/${path}`,{
+    method:'DELETE',
+    headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token}
+  }).catch(()=>{});
+}
+
+function renderCmsList(){
+  const stF=$('cmsFilterStatus').value, catF=$('cmsFilterCat').value;
+  const list=$('cmsList');list.replaceChildren();
+  const filtered=cmsItems.filter(it=>(stF==='all'||it.status===stF)&&(catF==='all'||it.category===catF));
+  if(!filtered.length){list.append(txt('p','Filtreye uyan içerik bulunamadı.','muted'));return;}
+  for(const it of filtered){
+    const card=txt('article','','card');
+    const head=txt('div','','toolbar');
+    const pill=txt('span',STATUS_LABELS[it.status]||it.status,'st-pill st-'+it.status);
+    head.append(pill, txt('strong',it.title));
+    const meta=txt('p',`${it.category} · Modül: ${MODULE_LABELS[it.target_module]||it.target_module} · Hedef: ${it.target_audience} · Tarih: ${it.publish_date||'—'}`,'muted');
+    card.append(head,meta);
+    if(it.summary){const p=txt('p',it.summary);p.style.whiteSpace='pre-wrap';card.append(p);}
+    const acts=txt('div','','cms-actions');
+    if(it.file_path){
+      const dl=txt('a',`📎 ${it.file_name||'Dosyayı İndir'} ${formatBytes(it.file_size)}`,'btn secondary');
+      dl.href=publicFileUrl(it.file_path);dl.target='_blank';dl.rel='noopener noreferrer';
+      acts.append(dl);
+    }
+    const editBtn=txt('button','Düzenle','secondary');editBtn.type='button';
+    editBtn.onclick=()=>{
+      $('cmsEditId').value=it.id;
+      $('cmsTitle').value=it.title;
+      $('cmsCategory').value=it.category;
+      $('cmsModule').value=it.target_module;
+      $('cmsAudience').value=it.target_audience;
+      $('cmsStatus').value=it.status;
+      $('cmsDate').value=it.publish_date||new Date().toISOString().slice(0,10);
+      $('cmsSummary').value=it.summary||'';
+      $('cmsSaveBtn').textContent='Değişiklikleri Güncelle';
+      $('cmsCancelEdit').hidden=false;
+      $('cmsMsg').textContent='Düzenleme modu aktif. Yeni dosya seçmezseniz mevcut dosya korunur.';
+      $('cmsSection').scrollIntoView({behavior:'smooth'});
+    };
+    const nextStatus=it.status==='yayinda'?'taslak':'yayinda';
+    const toggleBtn=txt('button',it.status==='yayinda'?'Yayından Kaldır':'Yayınla','secondary');toggleBtn.type='button';
+    toggleBtn.onclick=async()=>{
+      if(cmsBusy)return;cmsBusy=true;toggleBtn.disabled=true;
+      try{
+        await cmsApi('?id=eq.'+encodeURIComponent(it.id),'PATCH',{status:nextStatus});
+        $('cmsMsg').textContent=nextStatus==='yayinda'?'İçerik yayına alındı.':'İçerik taslağa çekildi (yayından kaldırıldı).';
+        await loadCms();await loadAudit();
+      }catch(err){$('cmsMsg').textContent='Durum güncellenemedi: '+err.message;}
+      finally{cmsBusy=false;toggleBtn.disabled=false;}
+    };
+    const delBtn=txt('button','Sil','btn-danger');delBtn.type='button';
+    delBtn.onclick=async()=>{
+      if(cmsBusy||!confirm(`"${it.title}" içeriği ve varsa ekli dosyası kalıcı olarak silinsin mi?`))return;
+      cmsBusy=true;delBtn.disabled=true;
+      try{
+        await cmsApi('?id=eq.'+encodeURIComponent(it.id),'DELETE');
+        if(it.file_path) await deleteStorageFile(it.file_path);
+        $('cmsMsg').textContent='İçerik silindi ve işlem kaydına işlendi.';
+        await loadCms();await loadAudit();
+      }catch(err){$('cmsMsg').textContent='Silinemedi: '+err.message;}
+      finally{cmsBusy=false;delBtn.disabled=false;}
+    };
+    acts.append(editBtn,toggleBtn,delBtn);
+    card.append(acts);
+    list.append(card);
+  }
+}
+
+async function loadCms(){
+  try{
+    cmsItems=await cmsApi('?select=*&order=publish_date.desc,created_at.desc&limit=100');
+    renderCmsList();
+  }catch(_){
+    $('cmsList').replaceChildren();
+    $('cmsMsg').textContent='İçerik tablosu henüz kurulmamış olabilir. Önce 02-icerik-yonetimi-kurulum.sql dosyasını Supabase SQL Editor üzerinden çalıştırın.';
+  }
+}
+
+async function loadAudit(){
+  const s=session();if(!s||$('dashboard').hidden)return;
+  try{
+    const res=await fetch(URL_BASE+AUDIT_TABLE+'?select=created_at,actor_email,action,content_title,details&order=created_at.desc&limit=50',{
+      cache:'no-store',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token}
+    });
+    if(!res.ok)throw Error('audit');
+    const logs=await res.json();
+    const tbody=$('auditRows');tbody.replaceChildren();
+    if(!logs.length){$('auditStatus').textContent='Henüz işlem kaydı yok.';return;}
+    $('auditStatus').textContent=`Son ${logs.length} işlem kaydı gösteriliyor.`;
+    for(const l of logs){
+      const tr=txt('tr','');
+      tr.append(txt('td',date(l.created_at)),txt('td',l.actor_email||'—'),txt('td',l.action),txt('td',l.content_title||'—'),txt('td',l.details||'—'));
+      tbody.append(tr);
+    }
+  }catch(_){$('auditStatus').textContent='İşlem kayıtları yüklenemedi (SQL kurulumunu kontrol edin).';}
+}
+
+$('cmsFilterStatus').onchange=renderCmsList;
+$('cmsFilterCat').onchange=renderCmsList;
+$('cmsRefresh').onclick=loadCms;
+$('auditRefresh').onclick=loadAudit;
+$('cmsCancelEdit').onclick=()=>{
+  $('cmsForm').reset();$('cmsEditId').value='';$('cmsDate').value=new Date().toISOString().slice(0,10);
+  $('cmsSaveBtn').textContent='İçeriği Kaydet';$('cmsCancelEdit').hidden=true;$('cmsMsg').textContent='';
+};
+
+$('cmsForm').onsubmit=async e=>{
+  e.preventDefault();if(cmsBusy)return;
+  const editId=$('cmsEditId').value.trim();
+  const payload={
+    title:$('cmsTitle').value.trim(),
+    category:$('cmsCategory').value,
+    target_module:$('cmsModule').value,
+    target_audience:$('cmsAudience').value,
+    status:$('cmsStatus').value,
+    publish_date:$('cmsDate').value,
+    summary:$('cmsSummary').value.trim()
+  };
+  if(!payload.title)return;
+  cmsBusy=true;$('cmsSaveBtn').disabled=true;$('cmsMsg').textContent='Kaydediliyor…';
+  try{
+    const f=$('cmsFile').files&&$('cmsFile').files[0];
+    if(f){
+      $('cmsMsg').textContent='Dosya güvenli depolamaya yükleniyor…';
+      Object.assign(payload, await uploadCmsFile(f,payload.target_module));
+    }
+    if(editId){
+      await cmsApi('?id=eq.'+encodeURIComponent(editId),'PATCH',payload);
+      $('cmsMsg').textContent='İçerik güncellendi ve işlem kaydına işlendi.';
+    }else{
+      await cmsApi('','POST',payload);
+      $('cmsMsg').textContent='Yeni içerik kaydedildi ve işlem kaydına işlendi.';
+    }
+    $('cmsCancelEdit').click();
+    await loadCms();await loadAudit();
+  }catch(err){
+    $('cmsMsg').textContent='Hata: '+err.message;
+  }finally{cmsBusy=false;$('cmsSaveBtn').disabled=false;}
+};
+
+load();
 </script></body></html>
