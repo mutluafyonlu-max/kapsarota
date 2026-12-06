@@ -34,6 +34,17 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 .output-box{border:1.5px solid #c99fb8;border-radius:14px;padding:20px;background:#fff;margin-top:14px}
 .output-box[hidden]{display:none}
 .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0 14px;padding:12px;background:#faf5f8;border:1px solid #e8d8e3;border-radius:10px;font-size:13.5px}
+.dossier-panel{margin:12px 0 14px;padding:14px 16px;border:1px solid #dfc5d5;border-radius:14px;background:#fcf7fa}
+.dossier-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.dossier-head h3{margin:0;font-size:15.5px;color:#481332}
+.dossier-meeting-wrap{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#481332}
+.dossier-meeting-wrap select{padding:6px 10px;border:1px solid #d8c5d2;border-radius:8px;font:13.5px inherit;color:#2b2030;background:#fff}
+.dossier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:9px}
+.doc-tile{border:1px solid #e3d0dc;border-radius:11px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:7px}
+.doc-tile.active{border-color:#781c50;background:#fdf4f9;box-shadow:0 0 0 1px #781c50 inset}
+.doc-tile strong{font-size:13.5px;color:#2b2030;line-height:1.3}
+.doc-tile-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.doc-tile-acts .btn{padding:5px 10px;font-size:12.5px;border-radius:7px}
 @media(max-width:768px){header{position:static}section,[id]{scroll-margin-top:16px}}
 @media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}section{border:0;padding:0;margin:0}.output-box{border:0;padding:0}}
 </style>
@@ -246,10 +257,24 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
   </section>
 
   <section id="resultSec" hidden>
-    <div class="actions no-print" style="margin-top:0;margin-bottom:14px">
-      <button type="button" class="btn primary" id="dlBepDoc">Word (.doc) İndir</button>
+    <div class="actions no-print" style="margin-top:0;margin-bottom:12px">
+      <button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (7 Evrak · Tek Word)</button>
+      <button type="button" class="btn" id="dlBepDoc">Sadece Ana Plan (.doc)</button>
       <button type="button" class="btn" id="printBep">Yazdır / PDF</button>
       <button type="button" class="btn" id="saveBepLocal">Tarayıcıya Kaydet (Yerel)</button><button type="button" class="btn" id="exportBepJson">Yedek İndir (.json)</button><label class="btn" style="cursor:pointer;margin:0">Yedek Yükle (.json)<input type="file" id="importBepJson" accept=".json,application/json" hidden></label><button type="button" class="btn" id="copyBep">Metni Kopyala</button>
+    </div>
+    <div class="dossier-panel no-print" id="dossierPanel">
+      <div class="dossier-head">
+        <h3>📁 Resmî BEP Dosyası Ek Evrakları (Tek Tıkla Önizle veya Ayrı Word İndir)</h3>
+        <label class="dossier-meeting-wrap">Toplantı Dönemi:
+          <select id="dossierMeetingType">
+            <option value="senebasi">Sene Başı (Hazırlama)</option>
+            <option value="donem1">1. Dönem Sonu (Değerlendirme)</option>
+            <option value="yilsonu">Yıl Sonu (Değerlendirme &amp; Devir)</option>
+          </select>
+        </label>
+      </div>
+      <div class="dossier-grid" id="dossierGrid"></div>
     </div>
     <div class="output-box" id="bepOutput"></div>
   </section>
@@ -258,6 +283,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 <footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a> · <a href="yeni-calismalarimiz.html">Yeni Çalışmalarımız</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
+<script src="bep-dosya-ekleri.js?v=1"></script>
 <script>
 (function(){'use strict';
 const TYMM_GRADES=new Set(['0','1','2','3','5','6','7','9','10','11']);
@@ -648,25 +674,105 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
 
   lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\nTarih: '+dateRange+'\nOrtam: '+envVal+'\nSorumlu: '+respVal+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.tag+'] '+t.name+' — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR & MEB MD. 20:\n'+ADAPTS[diagEl.value]+'\nDestek Hizmeti: '+supportSvc+'\nOlumlu Davranış Desteği: '+behavTxt;
 
+  let weeklyHours=null;
+  try{
+    const rawK=localStorage.getItem('kapsarota_kdf_transfer_v1');
+    if(rawK){const kd=JSON.parse(rawK); if(kd && kd.hours) weeklyHours=Number(kd.hours);}
+  }catch(_){}
+  lastCtx={
+    pType, diffLabel, curLabel, code, year, gradeVal:g, gradeText, areaLabel,
+    diagVal:diagEl.value, diagLabel, dateRange, startFormatted:fmtDate(startRaw), endFormatted:fmtDate(endRaw),
+    envVal, respVal, schoolVal, supportSvc, behavTxt,
+    adaptText:ADAPTS[diagEl.value]||'', perfText, strengths, targets, weeklyHours
+  };
+  activeDocId='main';
+  renderDossierPanel();
+
   const outEl=document.getElementById('bepOutput');
   outEl.innerHTML=lastHtml;
   outEl.hidden=false;
   const sec=document.getElementById('resultSec');
   sec.hidden=false;
   sec.scrollIntoView({behavior:'smooth',block:'start'});
-  notify('Otomatik '+pType+' taslağı oluşturuldu ('+gradeText+' · '+targets.length+' hedef).');
+  notify('Otomatik '+pType+' taslağı ve 6 resmî ek evrak hazırlandı ('+gradeText+' · '+targets.length+' hedef).');
 });
+
+let lastCtx=null;
+let activeDocId='main';
+const dossierGridEl=document.getElementById('dossierGrid');
+const dossierMeetingEl=document.getElementById('dossierMeetingType');
+
+function downloadWordFile(fileName, title, bodyHtml){
+  const D=window.KAPSA_BEP_DOSSIER;
+  const doc=D?D.wrapWordDoc(title, bodyHtml):('<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title></head><body>'+bodyHtml+'<\/body><\/html>');
+  const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+function fileGradeSlug(){
+  return String(gradeEl.value).startsWith('oe')?gradeEl.value.toUpperCase():(gradeEl.value==='0'?'OkulOncesi':gradeEl.value+'-Sinif');
+}
+function previewDossierDoc(docId){
+  const D=window.KAPSA_BEP_DOSSIER;
+  if(!lastCtx || !lastHtml) return;
+  activeDocId=docId;
+  const mType=dossierMeetingEl?dossierMeetingEl.value:'senebasi';
+  const html=D?D.renderDocById(docId, lastCtx, lastHtml, mType):lastHtml;
+  const outEl=document.getElementById('bepOutput');
+  if(outEl){ outEl.innerHTML=html; outEl.hidden=false; }
+  renderDossierPanel();
+}
+function renderDossierPanel(){
+  const D=window.KAPSA_BEP_DOSSIER;
+  if(!dossierGridEl || !D) return;
+  dossierGridEl.innerHTML=D.DOC_CATALOG.map(doc=>{
+    const isAct=activeDocId===doc.id;
+    return '<div class="doc-tile'+(isAct?' active':'')+'"><strong>'+doc.label+'</strong><div class="doc-tile-acts"><button type="button" class="btn'+(isAct?' primary':'')+'" data-preview-doc="'+doc.id+'">'+(isAct?'Önizleniyor':'Önizle')+'</button><button type="button" class="btn" data-dl-doc="'+doc.id+'">Word (.doc)</button></div></div>';
+  }).join('');
+}
+if(dossierGridEl){
+  dossierGridEl.addEventListener('click',ev=>{
+    const prevBtn=ev.target.closest('[data-preview-doc]');
+    if(prevBtn){
+      previewDossierDoc(prevBtn.dataset.previewDoc);
+      return;
+    }
+    const dlBtn=ev.target.closest('[data-dl-doc]');
+    if(dlBtn && lastCtx && lastHtml){
+      const D=window.KAPSA_BEP_DOSSIER;
+      const docId=dlBtn.dataset.dlDoc;
+      const item=D.DOC_CATALOG.find(x=>x.id===docId)||D.DOC_CATALOG[0];
+      const mType=dossierMeetingEl?dossierMeetingEl.value:'senebasi';
+      const bodyHtml=D.renderDocById(docId, lastCtx, lastHtml, mType);
+      const mSuffix=docId==='meeting'?('-'+mType):'';
+      downloadWordFile('KapsaRota-BEP-'+fileGradeSlug()+'-'+item.fileSuffix+mSuffix+'.doc', item.label+' — '+lastCtx.code, bodyHtml);
+      notify(item.short+' Word (.doc) olarak indirildi.');
+    }
+  });
+}
+if(dossierMeetingEl){
+  dossierMeetingEl.addEventListener('change',()=>{
+    if(activeDocId==='meeting' && lastCtx && lastHtml) previewDossierDoc('meeting');
+  });
+}
+const dlFullBtn=document.getElementById('dlFullDossierDoc');
+if(dlFullBtn){
+  dlFullBtn.addEventListener('click',()=>{
+    const D=window.KAPSA_BEP_DOSSIER;
+    if(!lastCtx || !lastHtml || !D) return;
+    const mType=dossierMeetingEl?dossierMeetingEl.value:'senebasi';
+    const fullHtml=D.buildFullDossierHtml(lastCtx, lastHtml, mType);
+    downloadWordFile('KapsaRota-TAM-BEP-DOSYASI-'+fileGradeSlug()+'-'+(lastCtx.code||'OGR')+'.doc', 'Tam BEP Dosyası — '+lastTitle, fullHtml);
+    notify('Tam BEP Dosyası (7 Evrak · Tek Word) indirildi.');
+  });
+}
 
 const toast=document.getElementById('krToast');let tt;
 function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2600);}
 document.getElementById('dlBepDoc').addEventListener('click',()=>{
   if(!lastHtml)return;
-  const safeTitle=String(lastTitle).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+safeTitle+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h2{font-size:14pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}h3{font-size:11.5pt;color:#481332;margin-top:12pt}.meta-grid{border:1pt solid #999;background:#faf5f8;padding:6pt;margin:6pt 0;font-size:9.5pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt;text-align:left;vertical-align:top}th{background:#f3e8ef}</style></head><body>'+lastHtml+'<\/body><\/html>';
-  const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download='KapsaRota-TYMM-BEP-'+(String(gradeEl.value).startsWith('oe')?gradeEl.value.toUpperCase():(gradeEl.value==='0'?'OkulOncesi':gradeEl.value+'-Sinif'))+'.doc';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-  notify('Word (.doc) dosyası indirildi.');
+  downloadWordFile('KapsaRota-TYMM-BEP-'+fileGradeSlug()+'.doc', lastTitle, lastHtml);
+  notify('Ana BEP Planı Word (.doc) indirildi.');
 });
 document.getElementById('printBep').addEventListener('click',()=>{if(lastHtml)window.print();});
 document.getElementById('copyBep').addEventListener('click',()=>{
