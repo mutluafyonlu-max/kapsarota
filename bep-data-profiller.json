@@ -1,0 +1,1136 @@
+{
+  "_map": {
+    "osb": [
+      "OSB · Duyusal Düzenleme ve Öz Düzenleme",
+      "OSB · Alternatif ve Destekleyici İletişim (PECS / AAC)",
+      "OSB · Ortak Dikkat, Taklit, Oyun ve Sosyal Öykü",
+      "OSB · Geçiş Yönetimi ve Olumlu Davranış Becerileri"
+    ],
+    "gorme_total": [
+      "Görme · Braille Okuma-Yazma ve Kabartma Grafik",
+      "Görme · Yönelim ve Bağımsız Hareket (Baston & Rehber)",
+      "Görme · Optik Büyütme ve Ekran Okuyucu (NVDA / JAWS)"
+    ],
+    "gorme_az": [
+      "Görme · Optik Büyütme ve Ekran Okuyucu (NVDA / JAWS)",
+      "Görme · Yönelim ve Bağımsız Hareket (Baston & Rehber)",
+      "Görme · Braille Okuma-Yazma ve Kabartma Grafik"
+    ],
+    "isitme": [
+      "İşitme · İşitsel Algı, Dinleme ve Cihaz Yönetimi",
+      "İşitme · Türk İşaret Dili (TİD) ve Dudak Okuma Destekli İletişim",
+      "İşitme · Uyarlanmış Dil Bilgisi ve Okuduğunu Anlama"
+    ],
+    "dil_konusma": [
+      "Dil-Konuşma · Artikülasyon (Sesletim) ve Fonolojik Farkındalık",
+      "Dil-Konuşma · Alıcı ve İfade Edici Dil (Söz Dizimi & Pragmatik)",
+      "Dil-Konuşma · Akıcı Konuşma Destek Stratejileri"
+    ]
+  },
+  "modules": {
+    "OSB · Duyusal Düzenleme ve Öz Düzenleme": [
+      [
+        "Duyusal Profil & Tetikleyici",
+        "Görsel duygu/duyu termometresiyle yüksek ses, parlak ışık veya kalabalık gibi 3 duyusal tetikleyiciyi işaret etme",
+        "Sınıf içi duyusal uyaran arttığında 5 basamaklı görsel termometrede kendi rahatsızlık düzeyini (1–5) 4/5 (%80) fırsatla işaret ederek bildirir.",
+        "5 renkli duyusal termometre kartı ve modelleme ile durum etiketleme",
+        "Lamine 1–5 duyusal termometre kartı, günlük tetikleyici kayıt çizelgesi"
+      ],
+      [
+        "Yardım & Mola Kartı Kullanımı",
+        "Duyusal aşırı yüklenme başlamadan önce 'Mola / Kulaklık / Sessiz Köşe' görsel kartını uzatarak yardım isteme",
+        "Haftalık gözlemlerde bunalma öncesi kriz davranışı göstermeden mola/kulaklık kartını 4/5 (%80) denemede bağımsız kullanır.",
+        "İşlevsel iletişim eğitimi (FCT) ve erken uyarı işaretiyle kart yönlendirme",
+        "Cırt cırtlı masa üstü 'Mola / Kulaklık' kartları, olay kayıt formu"
+      ],
+      [
+        "İşitsel Koruma & Kulaklık Rutini",
+        "Zil sesi, tören veya gürültülü atölye geçişlerinde gürültü azaltıcı kulaklığı yönergeyle takıp etkinlik bitince çıkarma",
+        "Gürültülü geçiş durumlarında tek sözel/görsel ipucuyla kulaklığı 4/5 (%80) denemede reddetmeden takıp belirlenen sürede çıkarır.",
+        "Önceden duyurma ('2 dk sonra zil çalacak') ve kademeli duyarsızlaştırma",
+        "Gürültü azaltıcı kulaklık, görsel geçiş uyarı kartı, gözlem listesi"
+      ],
+      [
+        "Sakinleşme Köşesi Protokolü",
+        "Sakinleşme/duyu köşesinde 3–5 dakikalık görsel kum saati eşliğinde sakinleşip süre bitince sırasına dönme",
+        "Sakinleşme köşesine geçtiğinde görsel zamanlayıcı bitiminde ek direnç göstermeden 4/5 (%80) oturumda sınıf etkinliğine geri döner.",
+        "Yapılandırılmış 3 adımlı 'Köşeye Git → Zamanlayıcıyı Çevir → Sıraya Dön' şeridi",
+        "3–5 dk kum saati / görsel zamanlayıcı, sakinleşme köşesi kural şeridi"
+      ],
+      [
+        "Derin Basınç & Propriyoseptif Mola",
+        "Masa başı görev aralarında duvar itme, stres topu sıkma veya ağırlıklı yastık gibi 2 güvenli propriyoseptif etkinliği seçme",
+        "Öğretmen yönlendirmesiyle seçtiği 2 güvenli duyusal stratejiyi 4/5 (%80) denemede 2 dakika süreyle amacına uygun uygular.",
+        "Ergoterapi uyumlu görsel 'Duyu Menüsü' kartlarından seçim yaptırma",
+        "4 seçenekli duyu menüsü kartı, stres topu, duvar itme şeması"
+      ],
+      [
+        "Dokunsal Tolerans (Kademeli Alışma)",
+        "Kaçındığı 3 sınıf materyaline (hamur, yapıştırıcı, sulu boya, farklı kumaş) önce araçla sonra parmak ucuyla temas etme",
+        "Kademeli dokunma basamaklarında seçilen 3 materyalle en az 60 saniye güvenli çalışma toleransını 3/4 (%75) oturumda sürdürür.",
+        "Kademeli duyusal maruz bırakma (fırça/eldiven → parmak ucu → serbest temas)",
+        "Dokunsal materyal kutusu, 4 basamaklı tolerans takip çizelgesi"
+      ],
+      [
+        "Görsel Nefes & Beden Gevşetme",
+        "Yükselen stres anında 'Kare Nefes' veya 'Beş Parmak Nefesi' görsel kılavuzunu 3 döngü takip ederek nefes düzenleme",
+        "Görsel nefes kartı sunulduğunda 3 ardışık nefes döngüsünü sakin tempoda 4/5 (%80) denemede tamamlar.",
+        "Parmak izleme tekniğiyle eş zamanlı model olma ve yavaş ritim sayma",
+        "Lamine 5 parmak / kare nefes kılavuz kartı, uygulama kontrol listesi"
+      ],
+      [
+        "Vestibüler Denge & Hareket İhtiyacı",
+        "Sınıf içinde amaçsız dolaşma/sallanma yerine belirlenen hareket molasında (kitap taşıma, tahta silme) enerjisini yönlendirme",
+        "15 dakikalık ders bloğunda izinsiz yerinden kalkma yerine yapılandırılmış görev/hareket molasını 4/5 (%80) derste kullanır.",
+        "İşlevsel hareket görevi atama ve görsel 'Önce Çalışma → Sonra Hareket' kartı",
+        "Önce-Sonra kartı, sınıf içi yapılandırılmış hareket görev kartları"
+      ],
+      [
+        "Bekleme Süresi Öz Düzenleme",
+        "Sıra veya etkinlik beklerken sakinleştirici el objesi (fidget) veya sayı sayma stratejisiyle 3 dakika uygun bekleme",
+        "3 dakikalık bekleme durumlarında çevreye zarar vermeden ve bağırmadan sakin bekleme ölçütünü 4/5 (%80) denemede karşılar.",
+        "Görsel geri sayım çubuğu ile 30 saniyeden 3 dakikaya kademeli süre artırma",
+        "Sessiz dokunsal bekleme aracı, görsel zamanlayıcı, süre kayıt formu"
+      ],
+      [
+        "Öz İfade · Duygu & İhtiyaç Eşleme",
+        "4 temel duyguyu (sakin, gergin, kızgın, yorgun) kendi bedensel işaretiyle eşleyip uygun düzenleme kartını seçme",
+        "Verilen 4 duygu durumunda uygun sakinleşme seçeneğini (su içme, nefes, sessiz köşe) en az 3/4 (%75) doğrulukla seçip uygular.",
+        "Duygu–Beden İşareti–Çözüm 3 sütunlu eşleştirme panosu",
+        "4'lü duygu-çözüm kartı, kişisel öz düzenleme kutusu"
+      ],
+      [
+        "Ders İçi Odak & Duyu Dengesi",
+        "Bireysel masa çalışması sırasında uygun oturma desteği (denge minderi/ayak dayanağı) ile 12 dakika görevde kalma",
+        "Ergonomik/duyusal destek araçlarıyla 12 dakikalık yapılandırılmış masa görevini 4/5 (%80) oturumda tamamlar.",
+        "Çevresel uyaran sadeleştirme (masa paravanı/oturma minderi) ve görev kutusu",
+        "Denge minderi veya masa ayırıcı, 12 dk zamanlayıcı, görev takip kartı"
+      ],
+      [
+        "Kişisel Duyu Çantası Bağımsızlığı",
+        "Okul ortamında (teneffüs, yemekhane, gezi) kişisel sakinleşme setini yetişkin hatırlatması olmadan taşıma ve kullanma",
+        "Ardışık 4/5 (%80) okul gününde kalabalık ortamlarda kişisel duyu çantasındaki araçtan en az 1'ini bağımsız kullanır.",
+        "Kişisel öz düzenleme planı ve hafta sonu aile-öğretmen veri paylaşımı",
+        "Kişisel duyu çantası (kulaklık, kart, stres aracı), haftalık bağımsızlık çizelgesi"
+      ]
+    ],
+    "OSB · Alternatif ve Destekleyici İletişim (PECS / AAC)": [
+      [
+        "PECS Evre I · Fiziksel Değiş Tokuş",
+        "İstediği 1 pekiştireç/nesneyi elde etmek için tek resimli kartı alıp iletişim ortağının açık avucuna bırakma",
+        "Sevdiği 3 farklı nesne sunulduğunda sözel ipucu olmadan kartı alıp öğretmenin eline bırakma davranışını 8/10 (%80) denemede sergiler.",
+        "İki kişilik PECS Evre I fiziksel yönlendirme ve arkadan ipucu silikleştirme",
+        "Lamine 5×5 cm pekiştireç kartları, tercih değerlendirme listesi, veri föyü"
+      ],
+      [
+        "PECS Evre II · Mesafe ve Israr",
+        "İletişim kitabından hedef kartı söküp 2–3 metre uzaktaki yetişkine yürüyerek dikkat çekip kartı teslim etme",
+        "Sınıf içi 2–3 metre mesafede ve farklı 2 yetişkinle kart teslimi davranışını 8/10 (%80) denemede bağımsız tamamlar.",
+        "Mesafeyi ve iletişim ortağını aşamalı çeşitlendirerek genelleme çalışması",
+        "Cırt cırtlı kişisel PECS iletişim klasörü, mesafe takip kayıt tablosu"
+      ],
+      [
+        "PECS Evre III · Sembol Ayırt Etme",
+        "İletişim panosundaki 4–6 sembol arasından gerçekten istediği nesnenin kartını çeldiricilerden ayırarak seçme",
+        "İstenen ve istenmeyen/ilgisiz nesne kartları karışık sunulduğunda doğru sembolü seçip eşleşen nesneyi alma ölçütünü 8/10 (%80) sağlar.",
+        "PECS Evre IIIA–IIIB 4 aşamalı hata düzeltme prosedürü",
+        "6'lı sembol kart seti, gerçek nesne eşleştirme kutusu, hata kayıt föyü"
+      ],
+      [
+        "PECS Evre IV · Cümle Şeridi Kurma",
+        "'İstiyorum' başlatıcı kartı + nesne kartını cümle şeridine yan yana dizip şeridi uzatarak talep etme",
+        "En az 6 farklı istek durumunda 'İstiyorum + [Nesne]' iki kartlı cümle şeridini 4/5 (%80) denemede doğru sırayla oluşturup sunar.",
+        "Geriye zincirleme yöntemiyle cümle şeridi kurma ve parmakla okuma modeli",
+        "Cırt cırtlı cümle şeridi, 'İstiyorum' kartı, 10 temel istek sembolü"
+      ],
+      [
+        "Nitelik (Renk/Boyut) Ekleyerek İsteme",
+        "Cümle şeridinde 'Büyük kırmızı top istiyorum' gibi 3 kartlı (eylem + sıfat + nesne) talepler oluşturma",
+        "İki farklı renk veya boyutta sunulan nesneler arasından doğru nitelik kartını ekleyerek 4/5 (%80) denemede talebini iletir.",
+        "Zıt özellikli (büyük/küçük, mavi/sarı) nesne çiftleriyle ayırt etme çalışması",
+        "Renk/boyut sembol kartları, ikili nesne setleri, cümle şeridi"
+      ],
+      [
+        "Reddetme & 'Bitti / İstemiyorum' İletişimi",
+        "İstemediği yiyecek, oyuncak veya etkinlikte problem davranış yerine 'İstemiyorum / Hayır / Bitti' sembolünü kullanma",
+        "Hoşlanmadığı 5 uyaran sunulduğunda itme/bağırma yerine uygun ret kartını veya işaretini 4/5 (%80) denemede kullanır.",
+        "Kabul edilebilir ret öğretimi ve anında geri çekme ile doğal pekiştirme",
+        "'Hayır / İstemiyorum / Bitti' yüksek kontrastlı kartlar, davranış kayıt formu"
+      ],
+      [
+        "Yardım & Bilgi İsteme (AAC / Kart)",
+        "Açamadığı kutu, eksik malzeme veya zor görevde 'Yardım et / Aç' sembolünü veya tablet AAC tuşunu seçme",
+        "Bilinçli oluşturulan 5 iletişim fırsatında (sıkı kavanoz, kalemsiz kâğıt) yardım sembolünü 4/5 (%80) denemede bağımsız kullanır.",
+        "Doğal ortamda iletişim fırsatı yaratma (sabotaj/engelleme stratejisi)",
+        "Sıkı kapaklı tercih kutuları, 'Yardım' kartı / sesli AAC uygulaması"
+      ],
+      [
+        "PECS Evre V · 'Ne İstiyorsun?' Yanıtı",
+        "Yetişkinin 'Ne istiyorsun?' sorusunu duyduktan sonra 5 saniye içinde cümle şeridiyle veya AAC ekranıyla yanıt verme",
+        "Farklı 3 etkinlikte (beslenme, oyun, sanat) sorulan 'Ne istiyorsun?' sorusuna 4/5 (%80) denemede 5 saniye içinde doğru yanıt oluşturur.",
+        "Gecikmeli ipucu (0 sn → 3 sn → 5 sn) ile soruya yanıt oluşturma",
+        "PECS klasörü / tablet AAC panosu, tepki süresi kayıt formu"
+      ],
+      [
+        "PECS Evre VI · Yorumlama ('Görüyorum / Duyuyorum')",
+        "İstek dışındaki durumlarda 'Görüyorum / Bu bir...' başlatıcısıyla çevresindeki nesne veya görseller hakkında yorum yapma",
+        "Sürpriz kutudan çıkan 5 görsel/nesne hakkında 'Görüyorum + [Nesne]' cümle şeridini 4/5 (%80) denemede oluşturur.",
+        "Sürpriz kutu etkinliğiyle talep etme ve yorumlama başlatıcılarını ayırt etme",
+        "'Görüyorum / Duyuyorum' kartları, sürpriz nesne torbası, veri çizelgesi"
+      ],
+      [
+        "Dijital AAC / Tablet İletişim Panosu",
+        "Ses çıkışlı AAC tablet uygulamasında (ör. kategori → nesne) 2 adımlı gezinmeyle temel ihtiyaç ve sınıf yanıtı üretme",
+        "Ana ekrandan ilgili kategoriye (Yiyecek, Sınıf, Duygu) girip doğru tuşa basarak sesli çıktı üretmeyi 4/5 (%80) denemede başarır.",
+        "Yardımlı dil uyarımı (öğretmenin de aynı AAC ekranında model olması)",
+        "Kilitli erişimli AAC tablet uygulaması, kategori kılavuz kartı"
+      ],
+      [
+        "Sınıf İçi Akademik Yanıtta AAC Kullanımı",
+        "Ders sorularında 'Evet / Hayır', 'Bilmiyorum' veya çoktan seçmeli görsel/AAC yanıt tahtasıyla derse katılma",
+        "Grup dersinde yöneltilen 5 basit sorudan en az 4/5'ine (%80) kendi iletişim panosu/AAC aracıyla yanıt verir.",
+        "Ders konusuna özel 4–6 seçenekli tematik iletişim panosu hazırlama",
+        "Tematik ders AAC şablonları, sınıf içi katılım takip çizelgesi"
+      ],
+      [
+        "Farklı Ortamlarda İletişim Genellemesi",
+        "Kendi PECS klasörünü veya AAC cihazını sınıf, kantin/yemekhane ve evde en az 3 farklı iletişim ortağıyla kullanma",
+        "Haftalık gözlemlerde sınıf dışı en az 2 ortamda (yemekhane/ev/koridor) toplam ≥6 bağımsız AAC/PECS etkileşimi başlatır.",
+        "Okul-aile ortak sembol sözlüğü oluşturma ve doğal ortam genelleme planı",
+        "Taşınabilir AAC/PECS askılı çantası, okul-aile iletişim günlüğü"
+      ]
+    ],
+    "OSB · Ortak Dikkat, Taklit, Oyun ve Sosyal Öykü": [
+      [
+        "İsme Tepki & Göz Yönelimi",
+        "Yakın mesafeden (1–2 m) adı söylendiğinde 3 saniye içinde başını çevirerek konuşan kişiye yönelme",
+        "Sınıf içi doğal etkinliklerde adı çağrıldığında 8/10 (%80) denemede 3 saniye içinde yüz/göz yönelimi gösterir.",
+        "İsim çağırma + pekiştireç hizalaması ile ayrık denemeli/doğal öğretim",
+        "Tercih edilen görsel/işitsel pekiştireçler, 10 denemelik tepki kayıt föyü"
+      ],
+      [
+        "İşaret Parmağını İzleme (Tepkisel Ortak Dikkat)",
+        "Yetişkinin işaret parmağıyla gösterdiği nesneye bakıp tekrar yetişkine dönerek dikkat paylaşma",
+        "Yakın ve orta mesafede (1–3 m) işaret edilen 5 ilginç nesneye bakış kaydırmayı 4/5 (%80) denemede sergiler.",
+        "İlgi çekici sürpriz oyuncaklarla kademeli mesafe artırımlı işaret izleme",
+        "Işıklı/sesli ilgi çekici oyuncaklar, ortak dikkat gözlem çizelgesi"
+      ],
+      [
+        "Gösterme & Paylaşma (Başlatıcı Ortak Dikkat)",
+        "İlgi çekici bir nesne veya olay gördüğünde işaret ederek veya nesneyi uzatarak yetişkinin dikkatini paylaşma",
+        "Yapılandırılmış 5 paylaşım fırsatında nesneyi gösterme veya işaret edip bakış yöneltmeyi 4/5 (%80) denemede başlatır.",
+        "Doğal oyun içinde şaşırtıcı/komik durumlar oluşturarak etkileşim başlatma",
+        "Kukla, baloncuk, kurmalı oyuncak seti, başlatma sıklık kayıt formu"
+      ],
+      [
+        "Nesneli & Kaba Motor Taklit",
+        "'Sen de yap' yönergesiyle 6 farklı tek adımlı nesneli (blok üst üste koyma, davula vurma) ve bedensel hareketi taklit etme",
+        "Model olunan 6 temel motor/nesneli hareketten en az 5/6'sını (%83) 5 saniye içinde doğru taklit eder.",
+        "Eş zamanlı ayna modelleme ve tam fiziksel ipucundan bağımsızlığa geçiş",
+        "Eşli oyuncak setleri (2 blok, 2 marakas, 2 araba), taklit kontrol listesi"
+      ],
+      [
+        "Eşleme & Sınıflandırma (TEACCH Çalışma Sistemi)",
+        "Aynı nesneleri, nesne-resim çiftlerini ve renk/kategori kartlarını soldan sağa görev sepetiyle tamamlama",
+        "6'lı eşleme/sınıflandırma görev kutusunu yetişkin müdahalesi olmadan soldan sağa sırayla 5/6 (%83) doğrulukla bitirir.",
+        "TEACCH yapılandırılmış çalışma sistemi (Sol: Yapılacak → Sağ: Bitti kutusu)",
+        "Bölmeli eşleme kutuları, nesne-fotoğraf kartları, 'Bitti' sepeti"
+      ],
+      [
+        "İşlevsel Oyun (Amacına Uygun Kullanım)",
+        "5 farklı oyuncağı (araba sürme, bebeğe kaşık verme, telefonla konuşma, kule yapma) tekrarlayıcı sallama yerine işlevine uygun kullanma",
+        "Serbest/yapılandırılmış oyun oturumunda sunulan 5 oyuncaktan en az 4/5'iyle (%80) en az 2 işlevsel eylem sergiler.",
+        "Video modelleme ve yetişkinle paralel oyun içinde işlevsel eylem genişletme",
+        "5'li işlevsel oyuncak seti, 30 saniyelik oyun video klipleri, gözlem formu"
+      ],
+      [
+        "Sıra Alma (Benim Sıram / Senin Sıran)",
+        "Yetişkin veya 1 akranla top yuvarlama, blok ekleme ya da masa oyununda en az 4 tur sırasını bekleme",
+        "Görsel 'Sıra Bende' kartı desteğiyle 2 kişilik oyunda 4/5 (%80) oturumda en az 4 ardışık sıra değişimini tamamlar.",
+        "Dönen 'Sıra Bende' rozeti ile yapılandırılmış ikili oyun pratiği",
+        "Çift taraflı 'Sıra Bende / Sıra Sende' kartı, basit kule/masa oyunu"
+      ],
+      [
+        "Sembolik & Senaryolu Oyun Temeli",
+        "Doktorculuk, market veya mutfak temalı 3 adımlı basit oyun senaryosunu görsel senaryo şeridiyle oynama",
+        "Görsel oyun şeridi desteğiyle 3 adımlı senaryoyu (ör. seç → öde → poşete koy) 3/4 (%75) oturumda sırasıyla canlandırır.",
+        "3 kareli görsel oyun senaryosu ve rol kartlarıyla rehberli canlandırma",
+        "3 adımlı oyun senaryo şeridi, rol yapma aksesuarları"
+      ],
+      [
+        "Sosyal Öykü Okuma & Kural Anlama",
+        "Teneffüs, sıra bekleme, sınıfa girme veya paylaşma konulu kısa Sosyal Öykü'yü okuyup 2 davranış kuralını gösterme",
+        "Yeni veya zorlayıcı bir okul durumu öncesi sunulan Sosyal Öykü'deki 2 hedef davranışı gerçek ortamda 3/4 (%75) fırsatla uygular.",
+        "Carol Gray ilkelerine uygun betimleyici/yönlendirici görsel Sosyal Öykü hazırlama",
+        "Kişiselleştirilmiş resimli Sosyal Öykü kitapçıkları, uygulama kontrol listesi"
+      ],
+      [
+        "Selamlaşma & Basit Sohbet Başlatma",
+        "Sınıfa girdiğinde veya teneffüste 1 akranına göz/yüz yönelterek 'Günaydın / Oynayalım mı?' (sözel veya kartla) etkileşimi başlatma",
+        "Haftada en az 4/5 (%80) okul gününde en az 1 akran veya öğretmenle selamlaşma/oyun başlatma etkileşimi kurar.",
+        "Akran aracılı öğretim (eğitilmiş sınıf arkadaşı) ve kapı girişi görsel hatırlatıcı",
+        "Sınıf kapısı selamlaşma seçici (el sallama/yumruk/merhaba), akran kayıt formu"
+      ],
+      [
+        "Kişisel Alan & Fiziksel Sınır Bilinci",
+        "Konuşurken veya sırada beklerken kol mesafesi kişisel alanını koruma ve izin almadan dokunmama kuralını uygulama",
+        "Sıra ve teneffüs gözlemlerinde görsel 'Kol Mesafesi' hatırlatmasıyla kişisel alan sınırına 4/5 (%80) fırsatla uyar.",
+        "Hula-hoop / yer işareti ile somut kişisel alan çemberi provası",
+        "Kişisel alan görsel kartı, zemin durma işaretleri, gözlem çizelgesi"
+      ],
+      [
+        "Mecaz, Yüz İfadesi & Bakış Açısı İpucu",
+        "Fotoğraf/çizgi roman kartlarında 4 temel duygu ifadesini ve 4 yaygın mecaz/deyim anlamını (ör. 'gözü korkmak') ayırt etme",
+        "Verilen 6 sosyal durum/yüz ifadesi kartında kişinin ne hissettiğini ve ne yapılması gerektiğini en az 5/6 (%83) doğrulukla belirler.",
+        "Çizgi roman konuşma/düşünce balonu (Comic Strip Conversations) analizi",
+        "6'lı yüz ifadesi ve konuşma balonu kartları, mecaz-gerçek anlam sözlüğü"
+      ]
+    ],
+    "OSB · Geçiş Yönetimi ve Olumlu Davranış Becerileri": [
+      [
+        "Görsel Günlük Çizelge Takibi",
+        "Sınıf/bireysel etkinlik çizelgesinde biten etkinliğin kartını çıkarıp 'Bitti' cebine atarak sıradaki etkinliğe geçme",
+        "Gün içindeki 6 etkinlik geçişinden en az 5/6'sını (%83) görsel çizelgeyi takip ederek bağımsız gerçekleştirir.",
+        "Nesne → Fotoğraf → Piktogram → Yazılı liste sırasıyla bireysel görsel çizelge",
+        "Cırt cırtlı günlük görsel çizelge şeridi, 'Bitti' zarfı, etkinlik kartları"
+      ],
+      [
+        "Önce–Sonra (Premack) Kuralına Uyum",
+        "Tercih etmediği kısa görev ile sevdiği etkinliği gösteren 'Önce–Sonra' kartı sunulduğunda önce görevi tamamlama",
+        "5 dakikalık masa görevini 'Önce görev → Sonra tercih edilen etkinlik' düzeninde 4/5 (%80) oturumda tamamlar.",
+        "Premack ilkesi ve görsel 'Önce–Sonra' panosuyla anında pekiştirme",
+        "Lamine 'Önce–Sonra' panosu, pekiştireç kartları, 5 dk zamanlayıcı"
+      ],
+      [
+        "2 Dakika Önceden Geçiş Uyarısı",
+        "Sevdiği etkinlik (tablet, serbest oyun) bitmeden 2 dk önce verilen görsel geri sayımı kabul edip süre bitince bırakma",
+        "Görsel geri sayım (2 dk → 1 dk → Bitti) uygulandığında ağlama/direnç olmadan etkinliği bırakmayı 4/5 (%80) denemede sergiler.",
+        "Görsel geri sayım + geçiş nesnesi (bir sonraki etkinliğe taşınır kart) kullanımı",
+        "Görsel zamanlayıcı (Time Timer/uygulama), geçiş kartı, direnç sıklık kaydı"
+      ],
+      [
+        "Beklenmedik Değişiklik ('Sürpriz / Değişiklik' Kartı)",
+        "Günlük planda değişiklik olduğunda (öğretmen değişikliği, yağmur nedeniyle bahçe iptali) 'Değişiklik' kartıyla yeni plana uyum sağlama",
+        "Planlı veya doğal 4 program değişikliğinde 'Değişiklik' sembolü ve yeni seçenek sunulduğunda 3/4 (%75) durumla kriz yaşamadan uyum gösterir.",
+        "Haftada 1 kontrollü küçük sürpriz değişikliğiyle esneklik provası",
+        "Sarı 'Değişiklik / Yeni Plan' kartı, alternatif etkinlik görselleri"
+      ],
+      [
+        "Sembol Ekonomi (Jeton / Yıldız Panosu)",
+        "Hedef davranışları sergileyerek 5 jetonluk panoyu doldurup sonunda seçtiği ödülü takas etme",
+        "Ders bloğu boyunca 5 jetonu biriktirip bekleme ve takas kuralını 4/5 (%80) oturumda kurallara uygun tamamlar.",
+        "Net davranış tanımlı 5'li sembol pekiştirme sistemi ve kademeli oran artırma",
+        "5 bölmeli cırt cırtlı jeton panosu, 4 seçenekli ödül menüsü"
+      ],
+      [
+        "Sınıf İçi Görev Başlatma & Bitirme",
+        "Masa başı 3 adımlı görsel görev listesini (ör. kalem al → 4 örneği yap → dosyaya koy) tek başlatma ipucuyla tamamlama",
+        "3 adımlı görsel görev şeridini öğretmen başında beklemeden 4/5 (%80) oturumda son adıma kadar bitirir.",
+        "Görsel görev analizi şeridi ve her adım sonunda kutucuk işaretleme",
+        "Silinebilir 3 adımlı görev kontrol şeridi, tahta kalemi"
+      ],
+      [
+        "Alternatif Uygun Davranış (DRI / DRA)",
+        "Dikkat çekmek veya zor görevden kaçınmak için istenmeyen davranış yerine el kaldırma / 'Zor / Yardım' kartı kullanma",
+        "İşlevsel davranış değerlendirmesiyle belirlenen alternatif uygun davranışı 4/5 (%80) fırsatla hedef davranış yerine kullanır.",
+        "ABC veri kaydına dayalı farklılaştırmalı pekiştirme (DRA/DRI) planı",
+        "ABC davranış veri formu, masa üstü 'El Kaldır / Yardım' hatırlatma kartı"
+      ],
+      [
+        "Mekânlar Arası Güvenli Geçiş",
+        "Sınıftan bahçeye, yemekhaneye veya atölyeye yürürken gruptan ayrılmadan ve belirlenen sınır çizgisinde yürüme",
+        "Okul içi 5 mekân geçişinde kaçma/uzaklaşma göstermeden 4/5 (%80) geçişte grubu ve yön oklarını takip eder.",
+        "Geçiş liderliği görevi (ör. kapı kartını taşıma) ve durak noktaları belirleme",
+        "Geçiş görev kartı, koridor yön işaretleri, güvenlik gözlem formu"
+      ],
+      [
+        "Hata Yapmaya & Kaybetmeye Tolerans",
+        "Çalışmada hata yaptığında veya oyunda kaybettiğinde kâğıdı yırtmadan/öfkelenmeden 'Tekrar dene' veya 'Tebrikler' kartını kullanma",
+        "Yapılandırılmış 4 hata/kaybetme durumunda yıkıcı tepki vermeden onarma/devam etme adımını 3/4 (%75) fırsatla uygular.",
+        "'Hata Yapmak Normaldir' görsel kural kartı ve kontrollü oyun provası",
+        "Görsel onarma kartı ('Sil ve Tekrar Dene'), basit şans oyunları"
+      ],
+      [
+        "Bağımsız Kontrol Listesiyle Gün Sonu Rutini",
+        "Çıkış zili öncesi 4 adımlı (defteri çantaya koy, masayı topla, montu al, sıraya geç) gün sonu rutinini tamamlama",
+        "Ardışık 4/5 (%80) okul gününde 4 adımlı gün sonu kontrol listesini en fazla 1 sözel hatırlatmayla tamamlar.",
+        "Sıra köşesine sabitlenmiş 4 maddelik gün sonu kontrol listesi",
+        "Lamine gün sonu kontrol listesi, haftalık başarı çizelgesi"
+      ]
+    ],
+    "Görme · Braille Okuma-Yazma ve Kabartma Grafik": [
+      [
+        "Dokunsal Ayırt Etme & Parmak Hassasiyeti",
+        "Farklı doku, kabartma çizgi (düz, kesik, dalgalı) ve geometrik kabartma şekilleri iki elin işaret parmaklarıyla ayırt etme",
+        "Verilen 8 kabartma çizgi/doku eşleştirme kartından en az 7/8'ini (%88) bakmadan dokunarak doğru eşleştirir.",
+        "Çift el hafif dokunuş (scrubbing önleyici) dokunsal izleme alıştırmaları",
+        "Kabartma doku kartları, kabartma çizgi izleme föyleri, gözlem listesi"
+      ],
+      [
+        "6 Noktalı Braille Hücre Konumu",
+        "Braille hücresindeki 1–2–3 (sol) ve 4–5–6 (sağ) nokta numaralarını 6'lı yumurta kolisi/pegboard modeli üzerinde gösterme",
+        "Söylenen 10 nokta kombinasyonunu (ör. 1-4, 1-2-5) 6 noktalı modelde en az 9/10 (%90) doğrulukla yerleştirir.",
+        "Büyük ölçekli 6'lı hücre modelinden standart Braille hücresine kademeli geçiş",
+        "6'lı Braille eğitim bloğu/pegboard, ahşap/plastik pimler, kayıt föyü"
+      ],
+      [
+        "Braille Satır Takibi & El Pozisyonu",
+        "İki elin işaret parmaklarıyla soldan sağa Braille satırını kesintisiz izleyip sol elle bir sonraki satır başını bulma",
+        "6 satırlık kabartma izleme sayfasında satır atlamadan doğru el geçişini en az 5/6 (%83) satırda uygular.",
+        "Makas tekniği (sağ el satırı bitirirken sol el alt satır başını bulma) eğitimi",
+        "Kabartma satır takip sayfaları, parmak pozisyonu gözlem rubriği"
+      ],
+      [
+        "Türkçe Braille Alfabe · 1. ve 2. Grup Harfler",
+        "İlk 10 temel harfi (a–j, 1–2–4–5. noktalar) ve Türkçe ünlü/ünsüzleri kabartma kartlarda dokunarak okuma",
+        "Karışık sunulan 15 temel Türkçe Braille harfinden en az 13/15'ini (%87) 3 saniye içinde doğru okur.",
+        "Ayna simetrili harfleri (e/i, d/f, h/j) ayrı oturumlarda kontrastlı öğretim",
+        "Braille harf flaş kartları, kabartma harf tarama yaprakları"
+      ],
+      [
+        "Türkçe Özel Karakterler (ç, ğ, ı, ö, ş, ü)",
+        "Türkçeye özgü 6 harf (ç, ğ, ı, ö, ş, ü) ile büyük harf (4-6) işaretini kelime içinde doğru okuyup ayırt etme",
+        "Verilen 12 Türkçe kelime kartındaki özel karakter ve büyük harf işaretlerini en az 10/12 (%83) doğrulukla okur.",
+        "Türkçe özel harf nokta şifre kartları ve sözcük içi eşleştirme pratiği",
+        "Türkçe Braille özel karakter kartları, 12'li kelime şeritleri"
+      ],
+      [
+        "Braille Hece, Kelime & Kısa Cümle Okuma",
+        "Açık-kapalı heceleri birleştirerek 4–6 kelimelik basit Türkçe Braille cümlelerini anlamlı okuma",
+        "Verilen 6 kısa Braille cümlesinden en az 5/6'sını (%83) harf atlamadan okur ve cümleyle ilgili 1 soruyu yanıtlar.",
+        "Geniş satır aralıklı Braille okuma şeritleriyle akıcılık ve kavrama çalışması",
+        "Geniş aralıklı Braille cümle kitapçığı, okuma hatası kayıt çizelgesi"
+      ],
+      [
+        "Braille Tablet & Kalem (Stilus) ile Yazma",
+        "Braille tablete kâğıdı doğru yerleştirip sağdan sola ayna düzeniyle temel harf ve kendi adını/kodunu yazma",
+        "Braille tablet ve kalem kullanarak dikte edilen 8 basit kelimeden en az 6/8'ini (%75) okunaklı ve nokta kaydırmadan yazar.",
+        "Sağdan sola yazma yönü için 6'lı ayna kalıp modeli ve el bileği konumlandırma",
+        "Braille yazı tableti, kalem (stilus), 160 gr Braille kâğıdı"
+      ],
+      [
+        "Braille Daktilo (Perkins) Tuş Kullanımı",
+        "Perkins/Braille daktiloda 6 tuşa parmak yerleşimini (sol: 3-2-1, sağ: 4-5-6, başparmak: boşluk) doğru uygulayıp cümle yazma",
+        "Dikte edilen 5 basit cümleyi Braille daktiloda en az %80 karakter doğruluğuyla ve uygun parmak yerleşimiyle yazar.",
+        "6 tuş eş zamanlı basma (akor) egzersizleri ve ritmik harf pratiği",
+        "Braille daktilo (Perkins), Braille kâğıdı, doğruluk kontrol çizelgesi"
+      ],
+      [
+        "Braille Noktalama & Satır Düzeni",
+        "Nokta, virgül, soru işareti, ünlem ve paragraf başı (2 hücre boşluk) kurallarını okuma ve yazmada uygulama",
+        "Verilen 8 cümlelik Braille metinde noktalama işaretlerini en az 6/8 (%75) doğrulukla tanır ve diktede doğru yazar.",
+        "Noktalama işaretlerini alt hücre (2-3-5-6) konum kuralıyla gruplayarak öğretim",
+        "Braille noktalama referans kartı, 8 cümlelik dikte föyü"
+      ],
+      [
+        "Braille Sayı İşareti & Matematik (Dört İşlem)",
+        "Sayı işareti (3-4-5-6) ile 0–9 rakamlarını, toplama-çıkarma-çarpma-bölme ve eşittir sembollerini okuyup yazma",
+        "Braille ile verilen 8 temel işlem ve sayı kartından en az 6/8'ini (%75) doğru okuyup sonucunu Braille yazar.",
+        "Sayı işareti sonrası a–j harf karşılığı eşleştirme ve küptaş (kübik) kasa pratiği",
+        "Braille matematik referans kartı, küptaş matematik kasası, 8'li işlem kartı"
+      ],
+      [
+        "Türkçe Braille Kısaltmalar Temeli",
+        "MEB Türkçe Braille sistemindeki sık kullanılan 10 temel tek/iki hücreli kısaltmayı metin içinde tanıyıp okuma",
+        "10 temel kısaltmayı içeren kısa Braille paragrafında kısaltmaların en az 8/10'unu (%80) tereddüt etmeden doğru okur.",
+        "Sık kullanılan bağlaç/ek kısaltmalarını bağlam içi cümlelerle pekiştirme",
+        "10'lu Braille kısaltma flaş kartı, kısa okuma paragrafı"
+      ],
+      [
+        "Kabartma Şekil, Tablo & Grafik Okuma",
+        "Kabartma (taktil) sütun grafiği, koordinat düzlemi veya 2×3 tabloda eksen başlıklarını ve en büyük/en küçük değeri bulma",
+        "Sunulan 4 kabartma grafik/tablodan sorulan 4 temel veri okuma sorusunun en az 3/4'ünü (%75) dokunarak doğru yanıtlar.",
+        "Önce genel tarama (çerçeve/başlık) → sonra detay okuma (eksen/değer) stratejisi",
+        "Termoform/kabartma yazıcı (embosser) grafik seti, 4'lü soru kartı"
+      ],
+      [
+        "Kabartma Harita & Geometrik Çizim",
+        "Kabartma Türkiye/bölge haritasında lejant sembollerini (deniz, sınır, şehir noktası) bulma ve çizim tahtasında basit şekil çizme",
+        "Kabartma haritada istenen 6 coğrafi ögeden en az 5/6'sını (%83) bulur ve kauçuk çizim tahtasında 2 temel geometrik şekil çizer.",
+        "Saat yönü referansıyla harita tarama ve kauçuk kaplı kabartma çizim tekniği",
+        "Kabartma Türkiye haritası, kauçuk çizim tahtası, çizim filmi ve rulet/kalem"
+      ],
+      [
+        "Braille Akıcı Okuma & Not Tutma",
+        "100–120 kelimelik sınıf düzeyi Braille metni akıcı okuyup kendi belirlediği 3 anahtar bilgiyi Braille not alma",
+        "Verilen Braille metinden 3 temel anlama sorusunun en az 2/3'ünü (%67+) doğru yanıtlar ve 3 anlaşılır Braille anahtar notu yazar.",
+        "Çift el ileri tarama ile hız geliştirme ve ders içi hızlı Braille özetleme",
+        "Sınıf düzeyi Braille metin kitapçığı, Braille not defteri, rubrik"
+      ]
+    ],
+    "Görme · Yönelim ve Bağımsız Hareket (Baston & Rehber)": [
+      [
+        "Beden Farkındalığı & Mekânsal Kavramlar",
+        "Ön-arka, sağ-sol, alt-üst, saat yönü (12-3-6-9) ve çeyrek/yarım dönüş kavramlarını kendi bedenine göre uygulama",
+        "Verilen 10 yön ve dönüş komutundan (ör. 'saat 3 yönüne dön', 'soluna 2 adım') en az 9/10'unu (%90) doğru uygular.",
+        "Saat kadranı referans sistemiyle uygulamalı mekân yönelim drilleri",
+        "Saat kadranı dokunsal yer matı, 10'lu yönelim komut kartı"
+      ],
+      [
+        "Gören Rehber Tekniği (Temel Tutuş)",
+        "Gören rehberin dirseğinin hemen üstünden C-tutuşuyla tutup yarım adım geride yürüyerek durma ve yön değişimini izleme",
+        "Koridor ve kalabalık geçişlerde rehber tutuşunu, yarım adım mesafesini ve durma sinyalini 4/5 (%80) uygulamada doğru korur.",
+        "Adım adım rehber-öğrenci rol değişimli güvenlik provası",
+        "Koridor parkuru, rehber tekniği 5 ölçütlü gözlem kontrol listesi"
+      ],
+      [
+        "Dar Geçiş, Kapı & Merdiven (Rehberle)",
+        "Rehberin kolu arkaya almasıyla dar geçiş pozisyonuna geçme, kapı tutma ve merdiven iniş-çıkışında bir basamak geride ilerleme",
+        "Dar geçit, kapı geçişi ve 1 kat merdiven iniş-çıkış parkurunda 5 güvenlik adımından en az 4/5'ini (%80) doğru uygular.",
+        "Sözel ipucu + dokunsal kol sinyaliyle aşamalı okul içi parkur uygulaması",
+        "Okul içi kapı-merdiven parkuru, güvenlik performans çizelgesi"
+      ],
+      [
+        "Üst & Alt Koruma Teknikleri",
+        "Tanımadığı kapalı alanda baş/göğüs hizasını üst koruma, bel/masa hizasını alt koruma kol pozisyonuyla güvenle koruma",
+        "Kapalı sınıf/oda içinde 4 yönelim geçişinde üst ve alt koruma pozisyonlarını 3/4 (%75) uygulamada doğru açıda tutar.",
+        "Ayna geri bildirimi (az gören) veya fiziksel konumlandırmayla kol açısı eğitimi",
+        "Sınıf içi güvenli mobilya parkuru, koruma tekniği gözlem listesi"
+      ],
+      [
+        "Duvar Takibi (İzleme) & Nesne Arama",
+        "El sırtıyla duvar yüzeyini takip ederek kapı bulma ve düşen nesneyi sistematik dairesel/ızgara taramayla güvenli arama",
+        "Belirlenen 3 sınıf kapısını duvar takibiyle bulur ve yere düşen 4 nesneden en az 3/4'ünü (%75) başını koruyarak toplar.",
+        "Sistematik el sırtı duvar izleme ve çömelerek daire çizme arama tekniği",
+        "Koridor duvar izleme hattı, 4 güvenli nesne, gözlem rubriği"
+      ],
+      [
+        "İşitsel & Dokunsal İpuçlarıyla Konum Belirleme",
+        "Zemin dokusu (fayans, halı, hissedilebilir yüzey), koku (yemekhane) ve ses yankısından okul içindeki konumunu söyleme",
+        "Okul içinde götürüldüğü 5 farklı noktada (kantin, merdiven başı, giriş, koridor, tuvalet) en az 4/5 (%80) doğru konum tahmini yapar.",
+        "Çok duyulu çevresel ipucu keşif yürüyüşü ve ses kaynağına yönelme",
+        "Okul içi 5 duraklı keşif rotası, duyusal ipucu haritası"
+      ],
+      [
+        "Sınıf & Sıra Düzeninde Bağımsız Yerleşim",
+        "Kendi sırasını, dolabını, çöp kutusunu ve tahta/öğretmen masası yönünü bağımsız bularak eşyalarını düzenli yerleştirme",
+        "Ardışık 4/5 (%80) okul gününde sınıf içi temel 4 noktaya (sıra, dolap, kapı, öğretmen masası) bağımsız ve çarpmadan ulaşır.",
+        "Sınıfın kabartma krokisini inceleyip sabit referans noktaları belirleme",
+        "Sınıf kabartma krokisi, dokunsal dolap etiketi, gözlem formu"
+      ],
+      [
+        "Beyaz Baston Tutuşu & Çapraz Teknik",
+        "Boyuna uygun beyaz bastonu işaret parmağı uzatılmış tutuşla vücudun önünü koruyacak şekilde çapraz konumda taşıma",
+        "Düz koridor yürüyüşünde baston tutuş açısını ve gövde genişliği korumasını 4/5 (%80) denemede doğru sürdürür.",
+        "Bireysel boya uygun baston seçimi ve kapalı alanda çapraz teknik pratiği",
+        "Öğrenci boyuna uygun katlanır beyaz baston, tutuş kontrol listesi"
+      ],
+      [
+        "İki Nokta Dokunma (Sarkaç) Baston Tekniği",
+        "Bilek hareketiyle baston ucunu omuz genişliğinde sağa-sola ritmik sallayarak karşı adım eşleştirmesiyle yürüme",
+        "20 metrelik koridor/bahçe parkurunda omuz genişliğinde yay ve ters ayak ritmini en az %80 süreklilikle korur.",
+        "Ritmik tempo sayma ('sağ adım–sol dokunuş') ile adım-yay eşleştirme eğitimi",
+        "Beyaz baston, hissedilebilir zemin şeridi, performans gözlem rubriği"
+      ],
+      [
+        "Bastonla Merdiven, Kaldırım & Engel Aşma",
+        "Bastonla basamak kenarını, kot farkını ve engeli tespit edip durarak güvenli yön değiştirme veya tırabzanı bulma",
+        "Okul bahçesi ve merdiven parkurunda karşılaşılan 5 engel/basamak geçişinden en az 4/5'ini (%80) güvenli biçimde tamamlar.",
+        "Kontrollü engelli parkurda dur–yokla–karar ver protokolü",
+        "Beyaz baston, okul merdiveni ve bahçe kaldırımı, güvenlik çizelgesi"
+      ],
+      [
+        "Okul İçi Bağımsız Rota Planlama",
+        "Sınıftan lavaboya, rehberlik servisine veya bahçe çıkışına en az 2 sabit referans noktası kullanarak bağımsız gitme",
+        "Belirlenen 3 temel okul içi rotayı ardışık 3/3 (%100) denemede yön kaybı yaşamadan bağımsız tamamlar.",
+        "Kabartma okul kat planı üzerinden rota kodlama ve geri dönüş provası",
+        "Kabartma okul kat planı, 3 rota kartı, bağımsızlık değerlendirme formu"
+      ],
+      [
+        "Toplumsal Alanda Güvenli Yardım İsteme",
+        "Gerektiğinde çevredeki kişiden net ve nazik ifadeyle yol tarifi/yardım isteme veya gereksiz fiziksel müdahaleyi kibarca reddetme",
+        "Rol canlandırmada 4 toplumsal durumdan (karşıdan karşıya geçiş, yön sorma, kolundan çekilme) en az 3/4'ünde (%75) doğru öz savunuculuk cümlesi kurar.",
+        "Sosyal beceri rol canlandırması ve güvenli yardım isteme cümle kalıpları",
+        "4'lü senaryo kartı, toplumsal güvenlik kontrol listesi"
+      ]
+    ],
+    "Görme · Optik Büyütme ve Ekran Okuyucu (NVDA / JAWS)": [
+      [
+        "Aydınlatma, Kontrast & Okuma Mesafesi",
+        "Kendi göz yorgunluğunu azaltacak masa lambası açısını, parlamasız mat zemini ve 16–24 punto kontrast tercihini ayarlama",
+        "4 farklı okuma etkinliğinde kendine en uygun aydınlatma/kontrast düzenini (ör. siyah zemin-sarı yazı veya koyu-mat) 3/4 (%75) oturumda bağımsız kurar.",
+        "Kişisel görsel konfor testi (punto, renk kontrastı, eğimli okuma standı)",
+        "Eğimli okuma standı, mat renkli filtre/kâğıt örnekleri, tercih kartı"
+      ],
+      [
+        "Elde Taşınır & Masaüstü Büyüteç Kullanımı",
+        "Optik büyüteci uygun odak mesafesinde tutarak satır kaybetmeden 5 satırlık metin ve ürün etiketi okuma",
+        "Optik büyüteçle verilen 4 günlük/ders materyalinden (kitap sayfası, etiket, harita) en az 3/4'ündeki (%75) hedef bilgiyi doğru okur.",
+        "Odak mesafesi bulma ve baş yerine büyüteç/kâğıt kaydırma tekniği eğitimi",
+        "Işıklı el büyüteci / kubbe büyüteç, 4'lü okuma kartı, gözlem listesi"
+      ],
+      [
+        "Dijital Ekran Büyütme & Yüksek Kontrast",
+        "Bilgisayar veya tablette yakınlaştırma kısayollarını (Win++, Ctrl++, parmak hareketi) ve karanlık/yüksek kontrast temasını açma",
+        "4 temel erişilebilirlik ayarını (büyütme, imleç boyutu, yüksek kontrast, satır aralığı) 4/4 (%100) doğrulukla bağımsız uygular.",
+        "Adım adım erişilebilirlik kısayol kartıyla uygulamalı bilgisayar pratiği",
+        "Büyük puntolu kısayol rehberi, bilgisayar/tablet erişilebilirlik kontrol listesi"
+      ],
+      [
+        "On Parmak Klavye & F–J Referans Konumu",
+        "F ve J tuşlarındaki kabartma çentiklerden temel sırayı (ASDF–JKLŞ) bularak ekrana bakmadan temel harfleri yazma",
+        "Temel sıra ve sık kullanılan 10 kelimeyi klavyeye bakmadan en az %80 doğrulukla yazar.",
+        "Sesli klavye öğretim yazılımıyla temel sıra → üst/alt sıra aşamalı geçiş",
+        "Dokunsal F–J işaretli klavye, sesli klavye egzersiz programı"
+      ],
+      [
+        "Ekran Okuyucu Başlatma & Ses Hızı Ayarı",
+        "NVDA / JAWS / VoiceOver ekran okuyucuyu kısayolla açıp kapatma, konuşmayı durdurma (Ctrl) ve okuma hızını ayarlama",
+        "Ekran okuyucunun 5 temel denetim komutunu (aç, sustur, hızlandır/yavaşlat, tekrar oku, kapat) 5/5 (%100) doğru uygular.",
+        "Kısayol eşleştirme alıştırması ve dinleme hızı kademeli optimizasyonu",
+        "NVDA kurulu bilgisayar, kulaklık, 5 temel kısayol dokunsal/sesli kartı"
+      ],
+      [
+        "Ekran Okuyucuyla Metin & Belge Gezinme",
+        "Ok tuşları ve Ctrl+Ok kombinasyonlarıyla Word/PDF belgesinde harf, kelime, satır ve paragraf düzeyinde gezinme",
+        "Verilen 3 paragraflık belgede istenen 4 bilgiyi (belirli sözcük, 2. paragraf, yazım kontrolü) en az 3/4 (%75) doğrulukla bulur.",
+        "Harf (Sağ/Sol) – Kelime (Ctrl+Ok) – Paragraf (Ctrl+Yukarı/Aşağı) kademeli pratiği",
+        "NVDA/JAWS + örnek Word belgesi, 4'lü metin gezinme görevi"
+      ],
+      [
+        "Metin Düzenleme, Seçme & Kopyalama Kısayolları",
+        "Shift+Ok ile metin seçme, Ctrl+C/V/X/Z ve Ctrl+S kısayollarıyla ödev belgesini düzenleyip kaydetme",
+        "Verilen 5 düzenleme görevini (kopyala, taşı, geri al, başlık ekle, kaydet) fare kullanmadan en az 4/5 (%80) doğrulukla tamamlar.",
+        "Görev kartlı klavye pratiği ve ekran okuyucu geri bildirimini dinleme",
+        "Örnek ödev belgesi, kısayol referans listesi, uygulama rubriği"
+      ],
+      [
+        "Web Sayfasında Başlık (H) & Bağlantı (Tab/K) Gezinme",
+        "Tarayıcıda H (başlık), K/Tab (bağlantı) ve B (buton) tuşlarıyla MEB/EBA veya bilgi sayfasında istenen bölüme ulaşma",
+        "Verilen 4 web gezinme görevinden (başlığa atla, menü bul, arama kutusuna gir, geri dön) en az 3/4'ünü (%75) fare kullanmadan tamamlar.",
+        "Semantik web gezinme harf kısayolları (H, K, B, E) egzersiz sayfası",
+        "Erişilebilir örnek web sayfası, NVDA web kısayol rehberi"
+      ],
+      [
+        "Sesli Kitap & Dijital Ders Materyali Kullanımı",
+        "Sesli kitap (GETEM / erişilebilir PDF / EPUB) uygulamasında bölüm seçme, hız ayarlama ve yer imi koyma",
+        "Atanan ders metninde sesli kitap üzerinden 3 bölüm arası geçiş yapıp 2 yer imi ekleyerek 3 anlama sorusundan en az 2/3'ünü (%67+) yanıtlar.",
+        "Aktif dinleme + duraklatıp özet söyleme stratejisiyle sesli kitap kullanımı",
+        "Erişilebilir sesli kitap / EPUB okuyucu, kulaklık, dinleme görev formu"
+      ],
+      [
+        "Mobil Erişilebilirlik (TalkBack / VoiceOver)",
+        "Akıllı telefon veya tablette kaydırma ve çift dokunma hareketleriyle mesaj okuma, saat/takvim kontrolü ve sesli not alma",
+        "4 temel mobil erişilebilirlik görevini (uygulama aç, mesaj oku, sesli not kaydet, ana ekrana dön) en az 3/4 (%75) bağımsız tamamlar.",
+        "Tek parmak sağa/sola gezinti ve çift dokunma seçim hareketi provası",
+        "TalkBack/VoiceOver etkin tablet/telefon, 4'lü görev kontrol listesi"
+      ],
+      [
+        "OCR & Metin Tanıma Uygulamasıyla Basılı Belge Okuma",
+        "Basılı ders notu veya kitap sayfasını kamera tabanlı OCR uygulamasıyla taratıp sesli okutma",
+        "Verilen 4 basılı sayfa/etiketten en az 3/4'ünü (%75) kamerayı hizalayarak net taratır ve sesli çıktıyı dinleyip özetler.",
+        "Sayfa kenarı hizalama ve uygun ışık/mesafe kılavuzuyla OCR pratiği",
+        "OCR uygulaması (Seeing AI / Lookout / Envision), 4 basılı belge örneği"
+      ],
+      [
+        "Erişilebilir Ödev Hazırlama & Sunum Paylaşımı",
+        "Kendi seçtiği erişim aracıyla (büyük punto veya ekran okuyucu) 1 sayfalık düzenli ödev hazırlayıp e-posta/dosya olarak teslim etme",
+        "Başlık, 2 paragraf ve isim bilgisi içeren dijital ödevi en az %80 biçim/içerik doğruluğuyla hazırlayıp bağımsız teslim eder.",
+        "Uçtan uca bağımsız dijital ödev iş akışı (yaz → denetle → kaydet → gönder)",
+        "Dijital ödev kontrol listesi, 4 ölçütlü performans rubriği"
+      ]
+    ],
+    "İşitme · İşitsel Algı, Dinleme ve Cihaz Yönetimi": [
+      [
+        "İşitme Cihazı / Koklear İmplant Günlük Bakımı",
+        "İşitme cihazının veya koklear implantın açma-kapama, pil/şarj kontrolü ve kulak kalıbı temizliğini sabah rutininde yapma",
+        "Ardışık 4/5 (%80) okul gününde cihazının çalıştığını Ling 6 ses veya pil göstergesiyle kontrol edip nem/darbeden korur.",
+        "Görsel 5 adımlı sabah cihaz kontrol posteri ve modelleme",
+        "Cihaz kontrol posteri, pil test cihazı / şarj kutusu, günlük takip çizelgesi"
+      ],
+      [
+        "Cihaz Sorunu Bildirme & Öz Savunuculuk",
+        "Pil bittiğinde, cızırtı/ötme (feedback) olduğunda veya ses kesildiğinde 'Cihazım çalışmıyor / Pilim bitti' diyerek bildirme",
+        "Olası 4 dinleme engeli durumunda (boş pil, gürültü, uzak konuşmacı) en az 3/4 (%75) fırsatla gecikmeden öğretmenine bilgi verir.",
+        "Senaryolu rol canlandırması ve sınıf içi 'Cihaz Kontrol' sinyal kartı",
+        "4'lü senaryo kartı, yedek pil/kablo kutusu, öz savunuculuk kontrol listesi"
+      ],
+      [
+        "Ling 6 Ses Algılama & Ayırt Etme",
+        "Dudak okuma ipucu olmadan (dinleme perdesi arkasından) /a/, /u/, /i/, /ş/, /s/, /m/ Ling 6 seslerini fark edip tekrarlama",
+        "Günlük dinleme kontrolünde sunulan 6 Ling sesinden en az 5/6'sını (%83) yalnızca işitsel ipucuyla algılayıp tepki verir.",
+        "İşitsel-sözel yaklaşım (dinleme perdesi arkasından sabit mesafede ses sunumu)",
+        "Ling 6 ses görsel kartları, ses geçiren dinleme perdesi, takip tablosu"
+      ],
+      [
+        "Çevresel Ses Farkındalığı & Tanıma",
+        "Zil, alkış, kapı tıklatma, siren, telefon ve müzik aleti gibi 8 çevresel sesi görsel eşiyle eşleştirme",
+        "Yalnızca dinleyerek sunulan 8 çevresel ses kaydından en az 6/8'ini (%75) doğru görsel kartla eşleştirir.",
+        "Önce görsel+işitsel eşleştirme → sonra yalnızca işitsel ayırt etme aşamaları",
+        "8'li çevresel ses kaydı ve eşleştirme kartları, hoparlör"
+      ],
+      [
+        "Sesin Varlığı, Süresi & Şiddetini Ayırt Etme",
+        "Uzun-kısa (aaa vs. a), yüksek-alçak ve hızlı-yavaş ritim/ses kalıplarını beden hareketi veya çizgiyle gösterme",
+        "Verilen 8 ses özelliği çiftinden (uzun/kısa, hızlı/yavaş, tek/çift vuruş) en az 6/8'ini (%75) doğru ayırt eder.",
+        "Ritim çubuğu/davul ve görsel uzun-kısa çizgi eşleştirmesiyle işitsel algı",
+        "Ritim aletleri, uzun-kısa görsel şeritler, 8'li kayıt föyü"
+      ],
+      [
+        "Hece Sayısı & Vurgu Kalıbını Ayırma",
+        "1, 2 ve 3 heceli kelimeleri (ör. top, elma, kelebek) işitsel ritimden ayırıp doğru hece sayısını işaretleme",
+        "Dudak ipucu olmadan sunulan 8 farklı hece uzunluğundaki kelimeden en az 6/8'ini (%75) doğru nesne/resimle eşleştirir.",
+        "Hece alkışlama ve ritim bloklarıyla işitsel uzunluk karşılaştırması",
+        "1–2–3 heceli 12 resimli kelime kartı, hece blokları"
+      ],
+      [
+        "Kapalı Küme Kelime Ayırt Etme",
+        "Önündeki 6 resimli kelime kartı arasından işitsel olarak söylenen hedef sözcüğü (ör. bal–dal, kas–taş) seçme",
+        "Benzer sesli 8 sözcük çifti/kapalı küme denemesinden en az 6/8'ini (%75) doğru seçer.",
+        "Minimal çift (tek ses farklı) resimli kartlarla işitsel kontrast çalışması",
+        "8'li minimal çift kelime kartları, dinleme perdesi, doğruluk çizelgesi"
+      ],
+      [
+        "FM / Roger Mikrofon & Dinleme Ortamı Yönetimi",
+        "Öğretmenin yakasına takılan FM/Roger yardımcı dinleme sistemini ders öncesi hatırlatma ve parazit/kapalı mikrofon durumunu bildirme",
+        "Haftalık derslerin en az 4/5'inde (%80) FM/yardımcı dinleme alıcısını doğru konumlandırır ve gürültü kaynağına sırtını döner.",
+        "Sınıf oturma düzeni (ön-yan sıra) ve FM mikrofon kullanım protokolü",
+        "FM/Roger sistemi, sınıf içi dinleme düzeni kontrol kartı"
+      ],
+      [
+        "Gürültüde Konuşmayı Ayırt Etme",
+        "Hafif arka plan sınıf sesi varken 1–2 metre mesafeden verilen 4 basit tek adımlı yönergeyi doğru uygulama",
+        "Hafif arka plan gürültüsü altında sunulan 5 tek adımlı yönergeden en az 4/5'ini (%80) doğru yerine getirir.",
+        "Sessiz ortamdan hafif arka plan sesine (kademeli sinyal-gürültü oranı) geçiş",
+        "Sınıf ortamı arka plan ses kaydı, 5'li yönerge kartı, gözlem formu"
+      ],
+      [
+        "İşitsel Bellek & 2–3 Ögeli Yönerge Takibi",
+        "İşitsel olarak sunulan 2–3 ögeli yönergeleri ('Kırmızı kalemi al, defterin üstüne koy') sırasıyla uygulama",
+        "Verilen 6 iki/üç ögeli işitsel yönergeden en az 5/6'sını (%83) nesne ve eylem sırasını bozmadan uygular.",
+        "İçten tekrar etme (sessiz prova) ve kademeli öge sayısı artırma (2 → 3 → 4)",
+        "Sınıf nesneleri seti, 6'lı kademeli yönerge kartları"
+      ],
+      [
+        "Kısa İşitsel Hikâyede 3 Bilgiyi Yakalama",
+        "3–4 cümlelik kısa bir olayı dinleyerek 'Kim, Nerede, Ne Yaptı?' sorularını görsel ipucu azaltılarak yanıtlama",
+        "Dinlediği 4 kısa öyküden her birinde sorulan 3 temel sorunun en az 9/12'sini (%75) doğru yanıtlar.",
+        "Önce görsel destekli dinleme → ikinci dinlemede yalnızca işitsel kavrama",
+        "4'lü kısa sesli/canlı öykü kartları, 3'lü soru şablonu"
+      ],
+      [
+        "Açık Küme Konuşma & Onarım Stratejisi",
+        "Anlamadığı bir sözcüğü 'Tekrar eder misiniz? / Daha yavaş söyler misiniz? / Tahtaya yazar mısınız?' diyerek netleştirme",
+        "Sınıf içi 5 anlaşılmayan/hızlı konuşma fırsatında pasif kalmak yerine uygun iletişim onarım cümlesini 4/5 (%80) kullanır.",
+        "4 onarım cümlesini rol canlandırma ile otomatikleştirme",
+        "4'lü iletişim onarım kartı, sınıf içi gözlem takip formu"
+      ]
+    ],
+    "İşitme · Türk İşaret Dili (TİD) ve Dudak Okuma Destekli İletişim": [
+      [
+        "Görsel Dikkat & Konuşmacıya Odaklanma",
+        "İletişim başlamadan önce omuz dokunuşu/el sallama işaretine tepki verip konuşmacının yüzüne ve ellerine bakma",
+        "Sınıf içi 5 görsel dikkat çağırma fırsatında 4/5 (%80) oranında 3 saniye içinde konuşmacıya görsel odaklanma sağlar.",
+        "Görsel dikkat sinyali (el sallama/ışık/masa dokunuşu) ve konuşma sırası kuralı",
+        "Görsel dikkat kural posteri, gözlem kayıt çizelgesi"
+      ],
+      [
+        "TİD Parmak Alfabesi (Ad & Temel Kelime Heceleme)",
+        "Türk İşaret Dili (TİD) parmak alfabesiyle kendi adını, okul adını ve 5 temel özel ismi doğru el şekliyle heceleme",
+        "TİD parmak alfabesindeki 29 harften kendi adı ve verilen 6 kısa kelimedeki harflerin en az %80'ini doğru gösterir ve okur.",
+        "MEB TİD sözlüğü görsel el şekli kartlarıyla ayna karşısı eşleştirme",
+        "MEB TİD parmak alfabesi afişi, 6'lı kelime heceleme kartları"
+      ],
+      [
+        "TİD Temel İhtiyaç & Okul İşaretleri (25 İşaret)",
+        "Selamlaşma, teşekkür, yardım, tuvalet, su, öğretmen, kitap, anlamadım gibi 25 temel okul işaretini kullanma",
+        "Günlük okul rutininde 25 temel TİD işaretinden en az 20/25'ini (%80) doğru el şekli, konum ve hareketle sergiler.",
+        "MEB Güncel TİD Sözlüğü video modeli + doğal sınıf rutininde uygulama",
+        "25'li TİD resimli/QR video kartları, okul rutini gözlem listesi"
+      ],
+      [
+        "TİD Mimik & Kaş-Baş Hareketleri (Soru / Olumsuz)",
+        "TİD'de evet-hayır sorusu, soru kelimesi (ne/nerede/kim) ve olumsuzlukta yüz/kaş/baş hareketlerini işaretle birleştirme",
+        "Verilen 6 soru ve olumsuz cümle örneğinden en az 5/6'sında (%83) uygun mimik ve baş hareketini işaretle eş zamanlı kullanır.",
+        "El dışı bileşen (mimik-kaş-baş) karşılaştırmalı video analizi ve ayna pratiği",
+        "6'lı TİD cümle video/fotoğraf kartları, ayna, değerlendirme rubriği"
+      ],
+      [
+        "TİD Sayılar, Zaman & Günlük Takvim",
+        "1–20 sayıları, haftanın günleri, dün-bugün-yarın ve temel ders saatlerini TİD ile ifade etme ve anlama",
+        "Ders programı ve takvimle ilgili 8 TİD zaman/sayı sorusundan en az 6/8'ini (%75) doğru yanıtlar.",
+        "Sınıf takvimi ve saat modeli üzerinde günlük TİD zaman rutini",
+        "TİD sayı ve gün posteri, görsel ders programı, 8'li soru kartı"
+      ],
+      [
+        "Dudak Okuma · Görünür Ünsüz/Ünlü Kümeleri",
+        "İyi aydınlatılmış yüz karşısında dudak hareketi belirgin /p-b-m/, /f-v/, /o-u-a-i/ seslerini içeren 8 temel kelimeyi tanıma",
+        "Konuşmacının yüzü net görünürken dudak okuma + bağlam desteğiyle 8 temel okul sözcüğünden en az 6/8'ini (%75) doğru belirler.",
+        "Abartısız doğal konuşma hızıyla dudak şekli gruplarını bağlamda eşleştirme",
+        "8'li resimli kelime kartı, doğru aydınlatma/oturma kılavuzu"
+      ],
+      [
+        "Bağlam İpucuyla Dudak Okuma & Görsel Eşleme",
+        "Ders konusu (ör. market, mevsimler, sınıf kuralları) bilindiğinde kısa 3–4 kelimelik cümleleri dudak okuma + görselle anlama",
+        "Konusu önceden belirtilen 6 günlük cümleden en az 5/6'sını (%83) ilgili görselle doğru eşleştirir.",
+        "Konu başlığı panosu + anahtar sözcük görseli ile bağlam destekli okuma",
+        "6'lı tematik cümle-görsel kart seti, konu başlık kartları"
+      ],
+      [
+        "TİD ile 3–4 Ögeli Olay Anlatımı",
+        "Bir resim sırasındaki olayı (kim, ne yaptı, nerede) TİD sözdizimine uygun olarak 3–4 işaretle akıcı anlatma",
+        "Verilen 4 üç kareli olay kartından en az 3/4'ünü (%75) özneleri ve eylemleri anlaşılır biçimde TİD ile anlatır.",
+        "3 kareli olay sıralama kartlarıyla TİD öyküleme modellemesi",
+        "4'lü sıralı olay kartları, TİD anlatım gözlem rubriği"
+      ],
+      [
+        "TİD–Yazılı Türkçe İki Dilli Köprüleme",
+        "Temel 15 TİD işaretini yazılı Türkçe kelime ve kısa cümle kartıyla çift yönlü eşleştirerek iki dilli sözlük oluşturma",
+        "Kişisel görsel-TİD-yazılı sözlüğündeki 15 kavramdan en az 12/15'ini (%80) işaretten yazıya ve yazıdan işarete doğru eşleştirir.",
+        "Sandviç tekniği (İşaret → Yazılı Kelime → Parmak Alfabesi → İşaret)",
+        "3 sütunlu (Görsel–TİD–Türkçe Yazı) kişisel sözlük kartları"
+      ],
+      [
+        "Grup İçi Görsel Sıra Alma & Tartışma",
+        "U-düzeni sınıfta konuşan kişiyi gözle izleyip söz almak için el kaldırarak grup etkileşimine katılma",
+        "15 dakikalık grup etkinliğinde konuşanı takip etme ve söz hakkı alma ölçütlerini 4/5 (%80) fırsatla uygular.",
+        "U-düzeni oturma planı ve konuşma sırası görsel el işareti kuralı",
+        "U-düzeni sınıf yerleşim şeması, grup katılım gözlem çizelgesi"
+      ],
+      [
+        "Altyazılı Video & Görsel Ders Takibi",
+        "Altyazılı veya TİD tercümanlı kısa (2–3 dk) eğitim videosundan 3 anahtar bilgiyi çıkarıp not etme",
+        "İzlediği 2–3 dakikalık altyazılı videoyla ilgili 4 anlama sorusundan en az 3/4'ünü (%75) doğru yanıtlar.",
+        "Duraklatmalı altyazı okuma ve anahtar kavram tahta özeti",
+        "Altyazılı 3 kısa eğitim videosu, 4'lü anlama çalışma yaprağı"
+      ],
+      [
+        "Tercüman / Yazılı İletişim Aracı Kullanımı",
+        "İşaret dili bilmeyen akran veya kamu görevlisiyle yazılı not, telefon metin ekranı veya görsel kartla etkili iletişim kurma",
+        "Verilen 4 günlük yaşam senaryosunda (kantin, hastane, kütüphane, otobüs) en az 3/4 (%75) durumda net yazılı/dijital mesajla ihtiyacını iletir.",
+        "Hızlı yazılı iletişim şablonları ve konuşmayı yazıya çeviren (Live Transcribe) araç pratiği",
+        "4'lü günlük yaşam kartı, canlı altyazı/not uygulaması kılavuzu"
+      ]
+    ],
+    "İşitme · Uyarlanmış Dil Bilgisi ve Okuduğunu Anlama": [
+      [
+        "Somut İsim–Eylem–Sıfat Kavram Hazinesi",
+        "Görsel-bağlam kartlarıyla 20 temel eylem ve sıfatı (koşmak/yürümek, ıslak/kuru, dolu/boş) cümle içinde doğru seçme",
+        "Resimli 10 boşluk doldurma cümlesinde doğru eylem/sıfatı en az 8/10 (%80) doğrulukla seçer.",
+        "Renk kodlu sözcük türleri (İsim: mavi, Eylem: yeşil, Sıfat: turuncu) kartları",
+        "20'li resimli sözcük kartları, 10'lu renk kodlu cümle föyü"
+      ],
+      [
+        "Hal Ekleri (-i, -e, -de, -den) Doğru Kullanımı",
+        "İşitme yetersizliğinde sık karıştırılan yönelme (-e), bulunma (-de) ve ayrılma (-den) eklerini görsel konumla eşleme",
+        "Verilen 8 resimli konum cümlesinde ('Okul-a gitti / Okul-da kaldı / Okul-dan çıktı') doğru hal ekini en az 6/8 (%75) seçer.",
+        "Ok yönlü görsel ek şeması (→ -e, ● -de, ← -den) ve renkli ek pulları",
+        "Ok yönlü ek şeması, 8'li resimli cümle kartı, cırt cırtlı ek pulları"
+      ],
+      [
+        "Çoğul, İyelik & Kişi Ekleri Uyumu",
+        "Cümlede özneye göre kişi eklerini ('Ben okudum / Sen okudun / Biz okuduk') ve iyelik eklerini ('benim kitabım') doğru eşleme",
+        "Verilen 8 özne-yüklem/iyelik eşleştirme maddesinden en az 6/8'ini (%75) hatasız tamamlar.",
+        "Renk eşlemeli 'Özne (Ben=Kırmızı) ↔ Ek (-m=Kırmızı)' bağlama çizelgesi",
+        "Renk kodlu zamir-ek eşleştirme tablosu, 8'li uygulama yaprağı"
+      ],
+      [
+        "Zaman Ekleri (Şimdiki, Geçmiş, Gelecek)",
+        "Dün (-di), şimdi (-yor) ve yarın (-ecek) zaman zarflarıyla yüklem zaman ekini 3'lü zaman şeridinde uyumlu kullanma",
+        "Verilen 8 zaman boşluğu cümlesinde zaman ipucuna uygun fiil çekimini en az 6/8 (%75) doğrulukla seçer.",
+        "3 sütunlu 'Dün (-di) | Şimdi (-yor) | Yarın (-ecek)' görsel zaman çizelgesi",
+        "Zaman şeridi kartı, 8'li fiil çekim eşleştirme kartları"
+      ],
+      [
+        "Soru Ekleri & 5N1K Soru Sözcükleri",
+        "Kim (kişi), Nerede (yer), Ne zaman (saat/gün), Neden (sebep) soru sözcüklerini doğru yanıt türüyle eşleştirme",
+        "Verilen 8 soru-cevap eşleştirme kartından en az 7/8'ini (%88) doğru soru sözcüğü kategorisiyle eşleştirir.",
+        "İkonlu soru sözcüğü kartları (Kim=👤, Nerede=📍, Ne Zaman=🕒, Neden=❓)",
+        "İkonlu 5N1K kart seti, 8'li soru-yanıt eşleştirme föyü"
+      ],
+      [
+        "Özne–Nesne–Yüklem Cümle Kurma",
+        "Karışık verilen 4–5 sözcüğü Türkçe kurallı cümle dizimine (Kim + Nerede + Ne + Yaptı) göre sıralayıp anlamlı cümle yazma",
+        "Verilen 6 karışık sözcük dizisinden en az 5/6'sını (%83) dil bilgisine uygun kurallı cümleye dönüştürür.",
+        "Renkli Fitzgerald Anahtarı (Kim–Ne–Nerede–Eylem) cümle kurma şeridi",
+        "4 renkli cümle dizim şeridi, 6'lı mıknatıslı/kesme kelime kartları"
+      ],
+      [
+        "Bağlaçlarla (ve, ama, çünkü) İki Cümle Birleştirme",
+        "Ek bilgi (ve), zıtlık (ama) ve sebep-sonuç (çünkü) ilişkilerini ayırt ederek iki kısa cümleyi doğru bağlaçla birleştirme",
+        "Verilen 8 ikili cümle boşluğunda uygun bağlacı (ve / ama / çünkü) en az 6/8 (%75) doğrulukla yerleştirir.",
+        "Sembollü bağlaç kartları (ve=+, ama=↔, çünkü=→) ile görsel ilişkilendirme",
+        "8'li cümle birleştirme yaprağı, sembollü bağlaç kılavuzu"
+      ],
+      [
+        "Eş Anlamlı, Zıt Anlamlı & Çok Anlamlı Sözcükler",
+        "Metin içi bağlam ipucuyla sık kullanılan 10 eş/zıt anlamlı sözcüğü ve 4 çok anlamlı kelimenin ('yüz', 'yol') doğru anlamını seçme",
+        "Verilen 8 bağlam cümlesinden en az 6/8'inde (%75) altı çizili sözcüğün doğru anlamını veya eş/zıt karşılığını belirler.",
+        "Çok anlamlı kelimeler için 2 resimli 'Hangi Anlam?' karşılaştırma kartları",
+        "8'li bağlam cümle kartı, resimli çok anlamlı sözcük posteri"
+      ],
+      [
+        "Deyim & Örtük Anlamı Görsel Örnekle Çözme",
+        "Günlük okul metinlerinde geçen 8 yaygın deyimi ('kulak kabartmak', 'etekleri zil çalmak') gerçek anlamından ayırıp doğru yorumlama",
+        "Verilen 8 deyim-anlam/durum kartından en az 6/8'ini (%75) mecaz anlamıyla doğru eşleştirir.",
+        "'Kelime Anlamı (Komik Çizim) vs. Gerçek Mesaj' ikili deyim kartları",
+        "8'li resimli deyim kart seti, durum eşleştirme yaprağı"
+      ],
+      [
+        "Görsel Destekli Paragrafta Ana Fikir & Detay",
+        "80–100 kelimelik sadeleştirilmiş metinde 2 açık detay sorusunu ve 1 ana fikir sorusunu metinden altını çizerek yanıtlama",
+        "Verilen 4 kısa metinde toplam 12 sorudan en az 9/12'sini (%75) metin içi kanıt cümlesini işaretleyerek doğru yanıtlar.",
+        "Renkli fosforlu kalemle soru-kanıt eşleştirme stratejisi",
+        "4'lü sadeleştirilmiş metin föyü, 3 renkli işaretleme kalemi"
+      ],
+      [
+        "Yazılı Sınav Yönergesini Çözümleme",
+        "Sınav sorularındaki olumsuz kökleri ('değildir', 'yanlıştır') ve görev fiillerini ('eşleştir', 'sırala', 'nedenini yaz') doğru yorumlama",
+        "Verilen 8 farklı sınav soru kökünde istenen işlemi en az 7/8 (%88) doğrulukla belirleyip uygun yanıt formatını seçer.",
+        "Soru kökü anahtar sözcük (olumsuz = kırmızı kutu) tarama rutini",
+        "8'li soru kökü alıştırma kartı, görev fiilleri görsel rehberi"
+      ],
+      [
+        "4–5 Cümlelik Tutarlı Kısa Paragraf Yazma",
+        "Verilen 3 sıralı görsele bakarak ek ve zaman uyumunu koruyan en az 4 kurallı cümlelik kısa olay metni yazma",
+        "Yazdığı 4–5 cümlelik metinde olay sırası, özne-yüklem uyumu ve hal ekleri ölçütlerinden en az %75 rubrik puanı alır.",
+        "Görsel olay şeridi + 4 maddelik öz kontrol listesi (Kim? Ek? Zaman? Nokta?)",
+        "3 kareli yazma görseli, öz kontrol listesi, 4 ölçütlü yazma rubriği"
+      ]
+    ],
+    "Dil-Konuşma · Artikülasyon (Sesletim) ve Fonolojik Farkındalık": [
+      [
+        "Nefes Kontrolü & Oral-Motor Farkındalık",
+        "Burundan nefes alıp ağızdan kontrollü verme ile dudak/dil konumlarını (dil ucu yukarı, dudak yuvarlama) modelle taklit etme",
+        "5 temel nefes ve artikülatör konumlama (pipetle üfleme, dil ucu diş ardı) hareketinden en az 4/5'ini (%80) doğru uygular.",
+        "Ayna karşısında görsel hedef noktası (dil ucu noktası) ile farkındalık çalışması",
+        "Masa aynası, pamuk/pipet üfleme parkuru, artikülatör görsel şeması"
+      ],
+      [
+        "Hedef Sesi İşitsel Ayırt Etme (Minimal Çiftler)",
+        "Karıştırdığı hedef ses ile yerine ürettiği sesi (ör. /k/-/t/, /r/-/l/, /s/-/ş/) 10 sözcük çiftinde dinleyerek doğru ayırt etme",
+        "Öğretmenin söylediği 10 minimal çift sözcükten (ör. 'kaz–taz', 'arı–alı') en az 8/10'unda (%80) doğru resimli kartı gösterir.",
+        "İşitsel bombardıman ve minimal çift resimli kart ayırt etme oyunu",
+        "10'lu minimal çift resimli kart seti, işaretleme fişleri, kayıt formu"
+      ],
+      [
+        "Hedef Sesi İzole (Tek Başına) Üretme",
+        "Dil-konuşma terapistinin belirlediği hedef sesi (ör. /s/, /ş/, /k/, /r/, /l/) görsel-dokunsal yerleşim ipucuyla tek başına doğru çıkarma",
+        "Ayna ve konum ipucu desteğiyle hedef sesi izole olarak 8/10 (%80) denemede doğru sesletir.",
+        "Fonemik yerleşim ipucu (ağız kesiti görseli + el işareti) ile şekillendirme",
+        "Ağız/dil yerleşim görsel kartı, ayna, 10 denemelik sesletim çizelgesi"
+      ],
+      [
+        "Hedef Sesi Hece Düzeyinde Üretme",
+        "Hedef sesi ünlü harflerle birleştirerek açık (sa-se-si), kapalı (as-es) ve orta (asa-ese) hece konumlarında doğru üretme",
+        "Verilen 10 hedef heceden en az 8/10'unu (%80) bozulma veya ses değişimi olmadan doğru okur/tekrarlar.",
+        "Hece merdiveni görsel kartlarıyla yavaş tempodan normal tempoya geçiş",
+        "Hedef ses hece merdiveni kartı, 10'lu deneme kayıt tablosu"
+      ],
+      [
+        "Hedef Sesi Kelime Başında Üretme",
+        "Hedef sesin başta bulunduğu 10 resimli günlük kelimeyi (ör. /k/ için 'kedi, kalem, kapı') doğru sesletimle adlandırma",
+        "Sunulan 10 kelime başı görsel kartından en az 8/10'unu (%80) ek model almadan doğru sesletir.",
+        "Resimli kartlarla oyunlaştırılmış (hafıza/zar) tekrar ve anında görsel geri bildirim",
+        "10'lu kelime başı artikülasyon kartı, puanlama çizelgesi"
+      ],
+      [
+        "Hedef Sesi Kelime Ortası & Sonunda Üretme",
+        "Hedef sesi kelime ortasında ve sonunda içeren 10 resimli sözcüğü doğru söyleyerek tüm konumlara genelleme",
+        "Karışık sunulan 10 kelime ortası/sonu kartından en az 8/10'unu (%80) hedef sesi düşürmeden doğru üretir.",
+        "Konum kodlu (Baş–Orta–Son tren vagonları) görsel sesletim pratiği",
+        "3 vagonlu konum şeridi, 10'lu orta/son ses kartları"
+      ],
+      [
+        "İki-Üç Kelimelik İfadelerde Hedef Ses",
+        "Hedef sesi taşıyan kelimeleri kısa tamlama ve kalıplarda ('kırmızı kalem', 'sarı saat') doğru sesletimle kullanma",
+        "Verilen 8 resimli iki/üç kelimelik ifadeden en az 6/8'ini (%75) doğal konuşma akışında doğru üretir.",
+        "Sıfat + İsim eşleştirme kartlarıyla kalıp içi sesletim pekiştirme",
+        "8'li tamlama kart seti, doğruluk takip çizelgesi"
+      ],
+      [
+        "Cümle Düzeyinde & Okumada Hedef Ses",
+        "Hedef sesi içeren 6 kısa cümleyi (5–7 kelimelik) sesli okurken veya resme bakarak kurarken doğru sesletme",
+        "Verilen 6 hedef cümlede geçen hedef seslerin en az %80'ini kendi kendini düzelterek veya doğru üretir.",
+        "Hedef harfi renkli vurgulanmış cümle şeritleri ve ses kaydından öz dinleme",
+        "Renkli vurgulu 6'lı cümle kartı, ses kayıt cihazı/tablet"
+      ],
+      [
+        "Uyak (Kafiye) & İlk-Son Ses Farkındalığı",
+        "Verilen sözcükle uyaklı olanı seçme ve 8 basit kelimenin ilk ve son sesini doğru söyleme",
+        "Verilen 8 uyak ve ilk/son ses bulma sorusundan en az 6/8'ini (%75) resimli/işitsel destekle doğru yanıtlar.",
+        "Elkonin ses kutuları ve uyaklı resimli eşleştirme kartları",
+        "Elkonin 3–4 bölmeli ses kutuları, 8'li uyak kartı"
+      ],
+      [
+        "Heceleme, Ses Birleştirme & Ses Silme",
+        "Ayrı söylenen sesleri birleştirip kelime bulma (k-a-ş → kaş) ve kelimeden ilk sesi çıkarıp kalanı söyleme (masa → asa)",
+        "Verilen 8 fonolojik birleştirme/ayırma denemesinden en az 6/8'ini (%75) renkli pullarla doğru gerçekleştirir.",
+        "Renkli ses pulları (her ses = 1 pul) ile somut birleştirme ve çıkarma",
+        "Renkli ses pulları, 8'li fonolojik farkındalık görev kartı"
+      ],
+      [
+        "Kendi Sesletimini İzleme & Öz Düzeltme",
+        "Konuşma sırasında hedef sesi hatalı söylediğinde öğretmenin sessiz el işaretiyle durup sözcüğü doğru yineleme",
+        "Sınıf içi 5 okuma/konuşma fırsatında sessiz görsel hatırlatmayla en az 4/5 (%80) kez kendi sesletimini düzeltir.",
+        "Öğrenciyle ortak belirlenen gizli hatırlatma işareti (masa köşesi sembolü)",
+        "Gizli hatırlatma sembol kartı, öz düzeltme sıklık çizelgesi"
+      ],
+      [
+        "Doğal Konuşmada Genelleme (2 Dk Sohbet)",
+        "Seçtiği bir resim veya hafta sonu olayı hakkında 2 dakikalık doğal sohbet sırasında hedef sesi doğru kullanma",
+        "2 dakikalık sohbet/anlatım örneğinde geçen hedef ses üretimlerinin en az %75'ini anlaşılır biçimde gerçekleştirir.",
+        "Aile-öğretmen ortak 'Günün 5 Dakikası Sohbet' genelleme ev ödevi",
+        "Sohbet konu kartları, 2 dk sesletim doğruluk takip formu"
+      ]
+    ],
+    "Dil-Konuşma · Alıcı ve İfade Edici Dil (Söz Dizimi & Pragmatik)": [
+      [
+        "Temel Kavramları & 2 Adımlı Yönergeyi Anlama",
+        "Konum (içinde/üstünde/yanında), miktar (az/çok) ve zaman (önce/sonra) içeren 2 adımlı yönergeleri eksiksiz uygulama",
+        "Verilen 8 iki adımlı kavramlı yönergeden en az 6/8'ini (%75) doğru nesne ve sırayla yerine getirir.",
+        "Somut nesnelerle uygulamalı yönerge pratiği ve anahtar kavram vurgusu",
+        "Kavram nesne kutusu (kutu, blok, kalem), 8'li yönerge kartı"
+      ],
+      [
+        "Kategoriye Göre Sözcük Bulma & Adlandırma",
+        "Meyve, taşıt, meslek, giysi ve okul eşyası gibi 5 kategoriden her biri için 4'er sözcük söyleme ve kategori dışı olanı bulma",
+        "Verilen 5 kategoride en az 4'er doğru sözcük sayar ve 6 'hangisi farklı?' kartından en az 5/6'sını (%83) gerekçesiyle ayırır.",
+        "Semantik ağ haritası ve hızlı kategori adlandırma oyunları",
+        "5 kategorili resimli kart destesi, 6'lı farklıyı bulma föyü"
+      ],
+      [
+        "Sözcük Bulma (İsimlendirme) Stratejileri",
+        "Aklına gelmeyen bir nesnenin adını hatırlamak için işlevini, rengini veya ilk sesini söyleme stratejisini kullanma",
+        "İsimlendirmede zorlandığı 6 görselde donup kalmak yerine tarif etme veya ilk ses ipucuyla en az 5/6 (%83) doğru sözcüğe ulaşır.",
+        "Semantik Özellik Analizi (SFA: Ne işe yarar? Nerede bulunur? Neye benzer?) çemberi",
+        "Semantik özellik analiz (SFA) şablonu, 6'lı nesne kartı"
+      ],
+      [
+        "5N1K Sorularını Anlama & Tam Cümleyle Yanıtlama",
+        "Kısa metin veya görsel üzerinden sorulan Kim, Ne, Nerede, Ne zaman, Neden sorularını tek kelime yerine tam cümleyle yanıtlama",
+        "Sunulan 6 sorudan en az 5/6'sını (%83) en az 3–4 sözcüklü anlamlı tam cümleyle yanıtlar.",
+        "Cümle başlatıcı ipucu kartları ('Çünkü...', 'Okulda...') ve genişletme (expansion)",
+        "Görsel olay kartları, 5N1K cümle başlatıcı şeritleri"
+      ],
+      [
+        "3–4 Ögeli Dil Bilgisel Cümle Kurma",
+        "Resimli eylem kartlarına bakarak özne + yer/nesne + doğru çekimli eylem içeren tam cümleler kurma",
+        "Verilen 8 eylem görselinden en az 6/8'i (%75) için ekleri ve sözcük sırası doğru 4+ kelimelik cümle üretir.",
+        "Renkli cümle blokları (Kim–Nerede–Neyi–Ne yapıyor) ile modelleme ve yeniden biçimlendirme",
+        "8'li resimli eylem kartı, 4 renkli cümle şablonu"
+      ],
+      [
+        "Sebep–Sonuç & Bağlaçlı Bileşik Cümle",
+        "'Çünkü, bu yüzden, eğer, ama' bağlaçlarını kullanarak 2 olayı neden-sonuç veya koşul ilişkisiyle tek cümlede anlatma",
+        "Verilen 6 sebep-sonuç resim çiftinden en az 5/6'sını (%83) doğru bağlaç kullanarak sözlü ifade eder.",
+        "İkili neden-sonuç kartlarını bağlaç köprüsü kartıyla birleştirme",
+        "6'lı sebep-sonuç görsel çifti, bağlaç köprü kartları"
+      ],
+      [
+        "Sıralı Olay Anlatımı (Önce–Sonra–En Sonunda)",
+        "4 kareli olay kartını mantıklı sıraya dizip 'Önce, sonra, ardından, sonunda' geçiş sözcükleriyle tutarlı anlatma",
+        "Verilen 4 sıralı hikâye setinden en az 3/4'ünü (%75) doğru kronoloji ve en az 3 geçiş sözcüğü kullanarak anlatır.",
+        "4 kutulu hikâye şeridi ve geçiş sözcüğü görsel okları",
+        "4'lü sıralı olay kartları, hikâye anlatım rubriği"
+      ],
+      [
+        "Öykü Dil Bilgisi (Karakter, Yer, Sorun, Çözüm)",
+        "Dinlediği veya okuduğu kısa bir öyküyü karakter, yer, sorun ve çözüm bileşenleriyle 4–5 cümlede yeniden anlatma",
+        "Hikâye haritası desteğiyle 3 kısa öyküde 4 temel bileşenin en az 3/4'ünü (%75) eksiksiz anlatır.",
+        "Görsel 'Hikâye Örgüsü' (👤Kim · 📍Nerede · ⚡Sorun · ✅Çözüm) panosu",
+        "Hikâye haritası şablonu, 3 kısa öykü kartı"
+      ],
+      [
+        "Konuyu Sürdürme & Karşılıklı Sohbet (3 Tur)",
+        "Bir arkadaşının veya öğretmenin açtığı sohbet konusunda konudan sapmadan en az 3 karşılıklı konuşma turu sürdürme",
+        "Yapılandırılmış ikili sohbet etkinliğinde konuya ilgili yanıt/soru üreterek 4/5 (%80) oturumda en az 3 turu tamamlar.",
+        "Konu topu / sohbet blokları (aynı renk blok = aynı konuda kalma) oyunu",
+        "Sohbet konu kartları, renkli tur blokları, pragmatik gözlem formu"
+      ],
+      [
+        "Dinleyicinin İhtiyacına Göre Bilgi Verme",
+        "Bir olayı anlatırken dinleyicinin bilmediği kişi/yer bilgisini belirsiz zamir ('o, orada') yerine açık isimle belirtme",
+        "Bariyer oyununda (arada paravan varken resim tarif etme) 6 nesnenin konumunu en az 5/6 (%83) doğrulukla açık tarif eder.",
+        "İkili bariyer (paravan) iletişim oyunuyla net referans verme pratiği",
+        "Masa paravanı, eşli görsel ızgara kartları, doğruluk listesi"
+      ],
+      [
+        "Sınıf İçi Söz Alma & Nezaket Dili (Pragmatik)",
+        "Öğretmen ve akranlarıyla konuşurken duruma uygun hitap, rica ('Alabilir miyim?') ve söz kesmeden bekleme kurallarını uygulama",
+        "Sınıf içi 5 pragmatik iletişim fırsatında (ödünç isteme, soru sorma, özür dileme) en az 4/5 (%80) uygun nezaket kalıbı kullanır.",
+        "Sınıf içi pragmatik durum kartlarıyla rol canlandırma ve modelleme",
+        "5'li pragmatik senaryo kartları, sınıf gözlem çizelgesi"
+      ],
+      [
+        "Kısa Hazırlıklı Konuşma / Sunum (1–2 Dk)",
+        "3 maddelik görsel ipucu kartı desteğiyle sevdiği bir konu veya ders başlığı hakkında 1–2 dakikalık düzenli konuşma yapma",
+        "Giriş, 2 bilgi cümlesi ve kapanış içeren 1–2 dakikalık konuşmayı anlaşılırlık ve konu bütünlüğü rubriğinden ≥%75 puanla tamamlar.",
+        "3 kutulu 'Giriş – 2 Bilgi – Kapanış' konuşma iskeleti ve prova",
+        "Konuşma ipucu kartı, 4 ölçütlü sözlü anlatım rubriği"
+      ]
+    ],
+    "Dil-Konuşma · Akıcı Konuşma Destek Stratejileri": [
+      [
+        "Konuşma Hızı Farkındalığı (Kaplumbağa / Tavşan)",
+        "Çok hızlı ve sakin-dengeli konuşma hızını işitsel örneklerde ayırt edip 4 kısa cümleyi dengeli tempoda okuma",
+        "Görsel hız göstergesi (yeşil dengeli bölge) desteğiyle 6 kısa cümleden en az 5/6'sını (%83) acele etmeden dengeli hızda okur.",
+        "Görsel hız kadranı ve ritmik durak işaretiyle model olma",
+        "Lamine hız kadranı kartı, 6'lı cümle okuma şeritleri"
+      ],
+      [
+        "Diyafram Nefesi & Rahat Başlangıç",
+        "Cümleye başlamadan önce omuzları kaldırmadan sakin karın nefesi alıp ilk heceyi gerginlik olmadan çıkarma",
+        "5 cümlelik sesli okuma pratiğinde nefes tutma/zorlanma olmadan yumuşak nefesle başlamayı 4/5 (%80) cümlede uygular.",
+        "El karında sakin nefes alma ve balon/tüy görselli yumuşak başlatma provası",
+        "Nefes kılavuz kartı, 5'li kısa cümle föyü"
+      ],
+      [
+        "Yumuşak Başlangıç (Easy Onset) Tekniği",
+        "Ünlü ve sürtünmeli seslerle başlayan 8 kelimenin ilk sesini sert vurgu yerine yumuşak ve akışkan sesle başlatma",
+        "Verilen 8 hedef kelime ve kısa ifadede yumuşak ses başlangıcını en az 6/8 (%75) denemede gerilimsiz uygular.",
+        "Ses dalgası rampası (yavaş yükselen çizgi) takibiyle yumuşak başlangıç pratiği",
+        "Yumuşak başlangıç rampa kartı, 8'li kelime/ifade listesi"
+      ],
+      [
+        "Hafif Artikülatör Temas (Light Contact)",
+        "/p, b, t, d, k, g/ gibi patlamalı seslerde dudak ve dili sıkmadan hafif dokunuşla 8 kelimeyi akıcı söyleme",
+        "Patlamalı seslerle başlayan 8 kelimede aşırı dudak/çene gerginliği olmadan hafif teması 6/8 (%75) denemede sergiler.",
+        "'Sert Dokunuş vs. Tüy Gibi Hafif Dokunuş' karşılaştırmalı modelleme",
+        "8'li patlamalı ses kelime kartı, görsel tüy hatırlatıcı kart"
+      ],
+      [
+        "Öbekleme & Doğal Duraklama (Phrasing)",
+        "Uzun cümleleri 3–4 sözcüklük anlamlı öbeklere bölüp slash (/) işaretlerinde 1 saniyelik doğal nefes molası verme",
+        "Durak işaretli 4 kısa paragrafta öbek sonu duraklamalarını en az 3/4 (%75) paragrafta düzenli uygular.",
+        "Metin üzerinde eğik çizgi (/) ile doğal nefes-durak noktalarını işaretleme",
+        "Öbeklenmiş 4 kısa okuma metni, fosforlu işaretleme kalemi"
+      ],
+      [
+        "Eşli / Koro Okuma ile Akıcılık Deneyimi",
+        "Öğretmen veya akranla eş zamanlı (koro) okuma yaparken kendi temposunu uyumlu tutarak 6 satırlık metni akıcı okuma",
+        "3 ardışık oturumda eşli okumadan bağımsız cümle geçişine gerginlik göstermeden en az %80 akıcılık konforuyla katılır.",
+        "Koro okuma → öğretmenin sesini kademeli kısma (fade-out) tekniği",
+        "Sınıf düzeyi 6 satırlık kısa metinler, rahatlık öz değerlendirme ölçeği"
+      ],
+      [
+        "Blok / Takılma Anında Sakin Kalma (Pull-Out)",
+        "Konuşma sırasında takılma hissettiğinde zorlamak/itmek yerine durup nefesini gevşeterek kelimeyi sakin biçimde tamamlama",
+        "Yapılandırılmış 5 konuşma pratiğinde takılma anında kaçınma/panik yerine gevşetme adımını en az 4/5 (%80) uygular.",
+        "Terapist eş güdümlü 'Dur → Gevşet → Yumuşak Devam Et' 3 adım provası",
+        "3 adımlı akıcılık cep kartı, öz izleme günlüğü"
+      ],
+      [
+        "Kaçınma Davranışını Azaltma & Söz Alma",
+        "Takılma kaygısıyla soruya 'bilmiyorum' demek veya sözcük değiştirmek yerine sınıf içinde 1 gönüllü yanıt verme",
+        "Haftalık gözlemlerde önceden anlaşılan güvenli soru işaretinde haftada en az 3/4 (%75) derste gönüllü söz alır.",
+        "Öğretmenle 'Hazır Olduğumda El Kaldır / İlk Sıra Tercihi' güvenli anlaşması",
+        "Sınıf içi güvenli katılım planı, haftalık öz güven takip kartı"
+      ],
+      [
+        "Konuşmaya İlişkin Olumlu Tutum & Öz Güven",
+        "Konuşma akıcılığıyla ilgili kaygısını 1–5 ölçeğinde ifade edip 'Ne söylediğim, nasıl söylediğimden önemlidir' mesajını içselleştirme",
+        "4 haftalık görüşme/günlükte konuşma kaygısını tetikleyen durumları tanımlayıp en az 2 kişisel rahatlama stratejisini aktif kullanır.",
+        "Bilişsel destekleyici konuşma günlüğü ve yargısız sınıf dinleme kültürü",
+        "Konuşma rahatlık ölçeği (1–5), kişisel strateji kartı"
+      ],
+      [
+        "Günlük İletişim Ortamlarında Akıcı Strateji Genellemesi",
+        "Sınıf içi okuma, ikili diyalog ve küçük grup sohbetinde seçtiği 1 akıcılık stratejisini (duraklama veya yumuşak başlangıç) kullanma",
+        "3 farklı okul ortamında (bireysel okuma, akran sohbeti, öğretmene soru sorma) en az 2/3'ünde (%67+) belirlenen stratejiyi bağımsız uygular.",
+        "Düşük stresli ortamdan yüksek stresli ortama kademeli konuşma merdiveni",
+        "Kişisel konuşma merdiveni formu, okul-aile-terapist bilgi paylaşım kartı"
+      ]
+    ]
+  }
+}

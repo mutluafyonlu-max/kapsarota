@@ -101,7 +101,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     <p>Sınıf düzeyini, dersi ve öğrencinin beceri puanlarını (1–5) seçin; sistem 2026–2027 Türkiye Yüzyılı Maarif Modeli (TYMM) öğrenme çıktıları, destekleme/zenginleştirme farklılaştırması, ölçme araçları ve 4 haftalık izleme çizelgesiyle Word (.doc) taslağınızı otomatik hazırlasın.</p>
     <div class="hero-badges">
       <span class="hero-badge">🔒 Üyeliksiz Araç · Form Verileri Tarayıcınızda İşlenir</span>
-      <span class="hero-badge">📘 2026–2027 TYMM & Özel Eğitim · 17 Kademe · 206 Ders Seti · 2562 Amaç</span>
+      <span class="hero-badge">📘 2026–2027 TYMM & Özel Eğitim · 17 Kademe · 206 Ders + 13 Tanı Modülü · 2716 Amaç</span>
     </div>
   </div>
 
@@ -200,6 +200,10 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
           <option value="Genel Eğitim Sınıfı (Kaynaştırma / Bütünleştirme)">Genel Eğitim Sınıfı (Kaynaştırma / Bütünleştirme)</option>
           <option value="Genel Eğitim Sınıfı + Destek Eğitim Odası">Genel Eğitim Sınıfı + Destek Eğitim Odası</option>
           <option value="Özel Eğitim Sınıfı">Özel Eğitim Sınıfı</option>
+          <option value="Özel Eğitim Anaokulu">Özel Eğitim Anaokulu</option>
+          <option value="Özel Eğitim Uygulama Okulu (I–III. Kademe)">Özel Eğitim Uygulama Okulu (I–III. Kademe)</option>
+          <option value="Özel Eğitim Meslek Okulu">Özel Eğitim Meslek Okulu</option>
+          <option value="Bilim ve Sanat Merkezi (BİLSEM)">Bilim ve Sanat Merkezi (BİLSEM)</option>
           <option value="Evde / Hastanede Eğitim Ortamı">Evde / Hastanede Eğitim Ortamı</option>
         </select>
       </label>
@@ -295,6 +299,77 @@ const ADAPTS={
   zep:'Tekrarlayıcı alıştırma yerine TYMM Zenginleştirme yaklaşımıyla derinleştirme, açık uçlu problem çözme, portfolyo değerlendirmesi ve BİLSEM ile uyumlu destek eğitim odası planlanır.'
 };
 
+const DIAG_PRESETS={
+  disleksi:{
+    support:'Destek Eğitim Odası (Haftada 4 Saat · Fonolojik Farkındalık ve Akıcı Okuma Desteği)',
+    behav:'Okuma kaygısını azaltan güvenli sınıf iklimi, sesli okuma zorunluluğundan muafiyet ve çaba odaklı olumlu pekiştirme'
+  },
+  disgrafi:{
+    support:'Destek Eğitim Odası (Haftada 4 Saat · Grafomotor ve Alternatif Yazım Becerileri)',
+    behav:'Yazı hızına bağlı baskıyı azaltma, kısa yazılı bölümler, sözlü/dijital yanıt hakkı ve düzenli olumlu geri bildirim'
+  },
+  diskalkuli:{
+    support:'Destek Eğitim Odası (Haftada 4 Saat · Somut-Yarı Somut-Soyut Matematik Desteği)',
+    behav:'İşlem kaygısını azaltan adım kartları, hata dostu geri bildirim, kısa başlangıç hedefleri ve olumlu pekiştirme'
+  },
+  dehb:{
+    support:'Destek Eğitim Odası (Haftada 4 Saat · Yürütücü İşlevler, Dikkat ve Görev Takibi)',
+    behav:'10–15 dk çalışma blokları, görsel zamanlayıcı, planlı hareket molası ve anında olumlu davranış pekiştirmesi'
+  },
+  osb:{
+    support:'Destek Eğitim Odası / Özel Eğitim Sınıfı (Bire Bir Yapılandırılmış Öğretim, İletişim ve Sosyal Beceri)',
+    behav:'Görsel günlük çizelge, 2 dk geçiş uyarısı, mola/kulaklık yardım kartı, sakinleşme köşesi ve Önce–Sonra pekiştirmesi'
+  },
+  zihin_hafif:{
+    support:'Destek Eğitim Odası (Haftada 4–8 Saat · İşlevsel Akademik ve Günlük Yaşam Becerileri)',
+    behav:'Kısa ve net sınıf kuralları, model olma, somut başarı çizelgesi ve sık sözel/sembolik olumlu pekiştirme'
+  },
+  zihin_orta:{
+    support:'Özel Eğitim Sınıfı / Uygulama Okulu (Birebir Görev Analizi, Öz Bakım ve İşlevsel Yaşam Becerileri)',
+    behav:'Öngörülebilir günlük rutin, görsel ipucu şeritleri, küçük basamaklı pekiştirme ve aileyle eş güdümlü davranış desteği'
+  },
+  zihin_agir:{
+    support:'Özel Eğitim Uygulama Okulu / Birebir Yoğun Destek (Temel İletişim, Duyusal Uyarım ve Öz Bakım)',
+    behav:'Sakin duyusal ortam, güvenli pozisyonlama, tercih/rahatsızlık sinyallerine anında yanıt ve aile-fizyoterapist iş birliği'
+  },
+  gorme_az:{
+    support:'Destek Eğitim Odası (Haftada 4 Saat · Optik/Dijital Büyütme ve Bağımsız Hareket Desteği)',
+    behav:'Parlamasız ön sıra düzeni, sabit sınıf yerleşimi, görsel yorgunlukta kısa göz dinlendirme molası ve olumlu geri bildirim'
+  },
+  gorme_total:{
+    support:'Destek Eğitim Odası (Haftada 4–8 Saat · Braille Okuma-Yazma, Yönelim-Bağımsız Hareket ve Ekran Okuyucu)',
+    behav:'Sınıf içi sabit eşya/sıra düzeni, mekân değişikliğinde önceden sözlü/dokunsal bilgilendirme ve bağımsız katılım pekiştirmesi'
+  },
+  isitme:{
+    support:'Destek Eğitim Odası (Haftada 4–6 Saat · İşitsel Algı, Dil Gelişimi ve Akademik Destek)',
+    behav:'Ön-yan oturma düzeni, görsel dikkat sinyali, konuşmacının yüzünü görebilme, gürültü kontrolü ve yazılı/görsel yönerge desteği'
+  },
+  dil_konusma:{
+    support:'Destek Eğitim Odası + Dil ve Konuşma Terapisti Eş Güdümü (Haftada 2–4 Saat · Sesletim / Dil / Akıcılık)',
+    behav:'Sözlü yanıtlarda acele etmeme, cümle tamamlamama, alay/kesintiyi önleyen yargısız dinleme kültürü ve güvenli söz hakkı'
+  },
+  bedensel:{
+    support:'Destek Eğitim Odası + Fizyoterapi/Ergoterapi Eş Güdümü (Yardımcı Teknoloji ve Uyarlanmış Katılım)',
+    behav:'Fiziksel erişilebilir sıra/sınıf düzeni, yorgunlukta esnek mola hakkı, alternatif yanıt araçları ve bağımsızlık pekiştirmesi'
+  },
+  suregen:{
+    support:'Evde / Hastanede Eğitim veya Esnek Telafi Destek Odası (Tedavi Takvimine Uyarlanmış Plan)',
+    behav:'Enerji düzeyine göre bölünmüş görev blokları, devamsızlık kaygısını azaltan esnek teslim ve akran bağlantısını koruma'
+  },
+  coklu:{
+    support:'Özel Eğitim Uygulama Okulu / Disiplinler Arası Ekip (Özel Eğitim, Fizyoterapi ve Dil-Konuşma Eş Güdümü)',
+    behav:'Bireysel iletişim/rahatsızlık sinyallerini tanıma, güvenli duyusal-fiziksel rutin ve aileyle tutarlı olumlu destek'
+  },
+  duygusal:{
+    support:'Destek Eğitim Odası + Okul Rehberlik Servisi (Haftalık Duygu Düzenleme ve Sosyal Beceri İzlemi)',
+    behav:'Öngörülebilir kurallar, kriz öncesi erken uyarı sinyali, sakinleşme/mola kartı ve olumlu davranış desteği (PBIS)'
+  },
+  zep:{
+    support:'Destek Eğitim Odası (ZEP) ve BİLSEM Eş Güdümü (Haftada 2–4 Saat · Zenginleştirme ve Proje Mentorluğu)',
+    behav:'Tekrarlayıcı görev yerine derinleştirme seçeneği, mükemmeliyetçilik kaygısına yapıcı geri bildirim ve özerk çalışma alanı'
+  }
+};
+
 const FALLBACK_ITEMS=[
   ['Temel Beceri','Sınıf düzeyine uygun temel öğrenme çıktısı','Gözlem ve ölçütlere göre bağımsız uygulama düzeyine ulaşır.','Model olma, görsel ipucu ve kademeli azaltma','Çalışma kâğıdı, gözlem formu']
 ];
@@ -313,6 +388,30 @@ async function loadBand(band){
   }
 }
 
+let profilesCache=null;
+async function loadProfiles(){
+  if(profilesCache) return profilesCache;
+  try{
+    const res=await fetch('bep-data-profiller.json?v=1');
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    profilesCache=await res.json();
+    return profilesCache;
+  }catch(e){
+    return null;
+  }
+}
+function getProfileModulesForDiag(profData, diagVal){
+  if(!profData || !profData._map || !profData.modules) return [];
+  const names=profData._map[diagVal];
+  if(!Array.isArray(names)) return [];
+  return names.filter(n=>Array.isArray(profData.modules[n])).map(n=>({name:n, items:profData.modules[n]}));
+}
+function resolveAreaItems(bandData, profData, g, areaVal){
+  if(profData && profData.modules && Array.isArray(profData.modules[areaVal])) return profData.modules[areaVal];
+  if(bandData && bandData[g] && Array.isArray(bandData[g][areaVal])) return bandData[g][areaVal];
+  return FALLBACK_ITEMS;
+}
+
 const skillList=document.getElementById('skillList');
 const areaEl=document.getElementById('bepArea');
 const typeEl=document.getElementById('bepType');
@@ -321,18 +420,34 @@ const gradeEl=document.getElementById('bepGrade');
 const searchEl=document.getElementById('skillSearch');
 const tymmStatusEl=document.getElementById('tymmStatus');
 const step2TitleEl=document.getElementById('step2Title');
+const supportSvcEl=document.getElementById('bepSupportSvc');
+const behavEl=document.getElementById('bepBehav');
+
+const KNOWN_SUPPORT_DEFAULTS=new Set([supportSvcEl?supportSvcEl.value:''].concat(Object.values(DIAG_PRESETS).map(p=>p.support)));
+const KNOWN_BEHAV_DEFAULTS=new Set([behavEl?behavEl.value:''].concat(Object.values(DIAG_PRESETS).map(p=>p.behav)));
+function applyDiagPresets(diagVal){
+  const preset=DIAG_PRESETS[diagVal];
+  if(!preset) return;
+  if(supportSvcEl && (KNOWN_SUPPORT_DEFAULTS.has(supportSvcEl.value.trim()) || !supportSvcEl.value.trim())){
+    supportSvcEl.value=preset.support;
+  }
+  if(behavEl && (KNOWN_BEHAV_DEFAULTS.has(behavEl.value.trim()) || !behavEl.value.trim())){
+    behavEl.value=preset.behav;
+  }
+}
 
 let currentItems=[];
 let scores=[2,2,3,3,4,3];
 
-function updateTymmStrip(subjCount){
+function updateTymmStrip(subjCount, profCount){
   const g=gradeEl.value;
   const levelLabel=getLevelLabel(g);
   const isTymm=TYMM_GRADES.has(g);
   const diffMode=typeEl.value==='ZEP'?'Zenginleştirme (ZEP)':'Destekleme (BEP)';
   const planUrl=Number(g)<=8?'https://tymm.meb.gov.tr/taslak-cerceve-planlari/temel-egitim':'https://tymm.meb.gov.tr/taslak-cerceve-planlari/ortaogretim';
   const gText=String(g).startsWith('oe')?getLevelLabel(g):(g==='0'?'Okul Öncesi (36–72 Ay)':g+'. sınıf');
-  const dbInfo=subjCount?' · Bu sınıfta <strong>'+subjCount+' ders/alan</strong> yüklendi.':'';
+  const profInfo=profCount?' + <strong>'+profCount+' özel tanı modülü</strong>':'';
+  const dbInfo=subjCount?' · Bu sınıfta <strong>'+subjCount+' ders/alan</strong>'+profInfo+' yüklendi.':'';
   if(isTymm){
     tymmStatusEl.innerHTML='<span class="tymm-pill">'+(g==='0'?'TYMM Aktif · Okul Öncesi':'TYMM Aktif · '+g+'. Sınıf')+'</span><span>2026–2027 eğitim-öğretim yılında <strong>'+gText+'</strong> Türkiye Yüzyılı Maarif Modeli kapsamındadır. Taslak <strong>'+diffMode+'</strong> farklılaştırmasıyla hazırlanır'+dbInfo+' (<a href="'+planUrl+'" target="_blank" rel="noopener noreferrer">MEB Çerçeve Planı</a>)</span>';
     step2TitleEl.textContent=(g==='0'?'2. Adım · Okul Öncesi TYMM':'2. Adım · '+g+'. Sınıf TYMM')+' Öğrenme Çıktılarını 1–5 Arası Puanlayın';
@@ -348,32 +463,63 @@ async function syncGradeSubjects(preferZep, preferredArea, savedScores){
   const g=gradeEl.value;
   const band=getBand(g);
   skillList.innerHTML='<p style="font-size:14px;color:#5d4e63">Sınıf düzeyine ait ders ve öğrenme çıktıları yükleniyor...</p>';
-  const bandData=await loadBand(band);
+  const [bandData, profData]=await Promise.all([loadBand(band), loadProfiles()]);
   const prevArea=preferredArea||areaEl.value;
+  const profModules=getProfileModulesForDiag(profData, diagEl.value);
   areaEl.innerHTML='';
   if(bandData && bandData[g]){
     const subjects=Object.keys(bandData[g]);
-    subjects.forEach(s=>{
-      const opt=document.createElement('option');
-      opt.value=s;opt.textContent=s;
-      areaEl.appendChild(opt);
-    });
-    if(preferredArea && subjects.includes(preferredArea)){
+    const allValues=[];
+    if(profModules.length){
+      const ogProf=document.createElement('optgroup');
+      ogProf.label='Seçili Tanıya Özel Destek Modülleri';
+      profModules.forEach(m=>{
+        const opt=document.createElement('option');
+        opt.value=m.name;opt.textContent=m.name;
+        ogProf.appendChild(opt);
+        allValues.push(m.name);
+      });
+      areaEl.appendChild(ogProf);
+
+      const ogGrade=document.createElement('optgroup');
+      ogGrade.label=(String(g).startsWith('oe')?getLevelLabel(g):(g==='0'?'Okul Öncesi':g+'. Sınıf'))+' Ders / Gelişim Alanları';
+      subjects.forEach(s=>{
+        const opt=document.createElement('option');
+        opt.value=s;opt.textContent=s;
+        ogGrade.appendChild(opt);
+        allValues.push(s);
+      });
+      areaEl.appendChild(ogGrade);
+    }else{
+      subjects.forEach(s=>{
+        const opt=document.createElement('option');
+        opt.value=s;opt.textContent=s;
+        areaEl.appendChild(opt);
+        allValues.push(s);
+      });
+    }
+    if(preferredArea && allValues.includes(preferredArea)){
       areaEl.value=preferredArea;
     }else if(preferZep){
-      const zSubj=subjects.find(s=>s.toUpperCase().includes('ZEP'));
+      const zSubj=allValues.find(s=>s.toUpperCase().includes('ZEP'));
       if(zSubj) areaEl.value=zSubj;
-    }else if(subjects.includes(prevArea)){
+    }else if(allValues.includes(prevArea)){
       areaEl.value=prevArea;
+    }else if(profModules.length){
+      areaEl.value=profModules[0].name;
+    }else if(subjects.length){
+      areaEl.value=subjects[0];
     }
-    updateTymmStrip(subjects.length);
-    loadSubjectItems(bandData[g][areaEl.value]||FALLBACK_ITEMS, savedScores);
+    updateTymmStrip(subjects.length, profModules.length);
+    loadSubjectItems(resolveAreaItems(bandData, profData, g, areaEl.value), savedScores);
+    return profModules.length;
   }else{
     const opt=document.createElement('option');
     opt.value='Genel Alan';opt.textContent='Genel Gelişim Alanı (Çevrimdışı Yedek)';
     areaEl.appendChild(opt);
-    updateTymmStrip(0);
+    updateTymmStrip(0, 0);
     loadSubjectItems(FALLBACK_ITEMS, savedScores);
+    return 0;
   }
 }
 
@@ -415,15 +561,25 @@ function renderSkills(){
 gradeEl.addEventListener('change',async()=>{await syncGradeSubjects(typeEl.value==='ZEP');onDraftChange(true);});
 areaEl.addEventListener('change',async()=>{
   const g=gradeEl.value, band=getBand(g);
-  const bandData=await loadBand(band);
-  if(bandData && bandData[g] && bandData[g][areaEl.value]){
-    loadSubjectItems(bandData[g][areaEl.value]);
+  const [bandData, profData]=await Promise.all([loadBand(band), loadProfiles()]);
+  loadSubjectItems(resolveAreaItems(bandData, profData, g, areaEl.value));
+  onDraftChange(true);
+});
+diagEl.addEventListener('change',async()=>{
+  applyDiagPresets(diagEl.value);
+  const profCount=await syncGradeSubjects(typeEl.value==='ZEP');
+  if(profCount>0 && typeof notify==='function'){
+    notify('Seçili tanıya özel '+profCount+' destek modülü "Ders / Gelişim Alanı" listesine eklendi.');
   }
   onDraftChange(true);
 });
 typeEl.addEventListener('change',async()=>{
-  if(typeEl.value==='ZEP'){diagEl.value='zep';await syncGradeSubjects(true);}
-  else updateTymmStrip(areaEl.options.length);
+  if(typeEl.value==='ZEP'){diagEl.value='zep';applyDiagPresets('zep');await syncGradeSubjects(true);}
+  else{
+    const profCount=getProfileModulesForDiag(await loadProfiles(), diagEl.value).length;
+    const subjCount=Math.max(0, areaEl.options.length - profCount);
+    updateTymmStrip(subjCount, profCount);
+  }
   onDraftChange(true);
 });
 if(searchEl) searchEl.addEventListener('input',renderSkills);
@@ -464,7 +620,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     targets.push({tag:items[0][0],name:items[0][1],desc:items[0][2],method:items[0][3],mat:items[0][4],score:4,support:'Genelleme ve bağımsız pekiştirme'});
   }
   lastTitle=year+' '+pType+' Taslağı — '+gradeText+' / '+areaLabel+' ('+code+')';
-  const lowerKeep=s=>s.toLocaleLowerCase('tr').replace(/5n1k/g,'5N1K').replace(/sdb/g,'SDB').replace(/stem/g,'STEM').replace(/tymm/g,'TYMM').replace(/bi̇lsem|bilsem/g,'BİLSEM').replace(/tyt/g,'TYT').replace(/lgs/g,'LGS');
+  const lowerKeep=s=>s.toLocaleLowerCase('tr').replace(/5n1k/g,'5N1K').replace(/\bsdb\b/g,'SDB').replace(/\bstem\b/g,'STEM').replace(/\btymm\b/g,'TYMM').replace(/bi̇lsem|bilsem/g,'BİLSEM').replace(/\btyt\b/g,'TYT').replace(/\bayt\b/g,'AYT').replace(/\blgs\b/g,'LGS').replace(/\bosb\b/g,'OSB').replace(/\bpecs\b/g,'PECS').replace(/\baac\b/g,'AAC').replace(/\bti̇d\b|\btid\b/g,'TİD').replace(/\bnvda\b/g,'NVDA').replace(/\bjaws\b/g,'JAWS').replace(/\bocr\b/g,'OCR').replace(/\bfm\b/g,'FM').replace(/\bteacch\b/g,'TEACCH').replace(/\bpbis\b/g,'PBIS').replace(/\bdra\b/g,'DRA').replace(/\bdri\b/g,'DRI').replace(/\bbraille\b/g,'Braille');
   const perfText='Öğrenci ('+code+'), '+gradeText+' düzeyi '+areaLabel+' alanında yapılan kaba değerlendirmede '+(strengths.length?strengths.map(s=>lowerKeep(s)).join(', ')+(strengths.length===1?' becerisinde ':' becerilerinde ')+'bağımsız/kısmen bağımsız performans göstermektedir. ':'temel destek gereksinimi göstermektedir. ')+'Öncelikli olarak '+targets.map(t=>lowerKeep(t.name)).join(', ')+' alanlarında '+(pType==='ZEP'?'zenginleştirilmiş ve derinleştirilmiş öğrenme yaşantılarına':'yapılandırılmış eğitsel desteklemeye')+' ihtiyaç duymaktadır.';
 
   const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -650,7 +806,7 @@ document.getElementById('copyBep').addEventListener('click',()=>{
     const el=document.getElementById(id);
     if(!el) return;
     if(el.tagName==='SELECT'){
-      if(id!=='bepGrade' && id!=='bepArea' && id!=='bepType'){
+      if(id!=='bepGrade' && id!=='bepArea' && id!=='bepType' && id!=='bepDiag'){
         el.addEventListener('change',()=>scheduleSaveDraft(true));
       }
     }else{
