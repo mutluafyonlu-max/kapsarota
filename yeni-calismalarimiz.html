@@ -826,11 +826,19 @@ NOT: Bu metin çalışma taslağıdır; kurum onayı ve uzman değerlendirmesiyl
 
 <footer>KapsaRota · By MYS · <a href="rehber-hakkimizda.html">Hakkımızda</a> · <a href="/">Ana sayfa</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
+<div id="krPrintArea" aria-hidden="true"></div>
 
-<script>
+<script id="kr-tools-js">
 (function(){'use strict';
-const logoImg=document.getElementById('krLogoImg'),logoFb=document.getElementById('krLogoFb');
-if(logoImg&&logoFb){logoImg.addEventListener('error',()=>{logoImg.hidden=true;logoFb.hidden=false;});}
+const toast=document.getElementById('krToast');
+let tt;
+function notify(m){if(!toast)return;toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2600);}
+function fbCopy(t,msg){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify(msg||'Panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
+function copyStr(text,msg){
+  const done=msg||'Panoya kopyalandı.';
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>notify(done)).catch(()=>fbCopy(text,done));}
+  else fbCopy(text,done);
+}
 
 const catBtns=Array.from(document.querySelectorAll('[data-cat-filter]'));
 const lvlBtns=Array.from(document.querySelectorAll('[data-lvl-filter]'));
@@ -877,27 +885,7 @@ if(ara){
   });
 }
 
-const toast=document.getElementById('krToast');let tt;
-function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2600);}
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{
-  const t=b.dataset.copy;
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>notify('Taslak panoya kopyalandı.')).catch(()=>fb(t));}
-  else fb(t);
-}));
-function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Taslak panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
-})();
-</script>
-<div id="krPrintArea" aria-hidden="true"></div>
-<script id="kr-tools-js">
-(function(){'use strict';
-const toast=document.getElementById('krToast');
-let tt;
-function notify(m){if(!toast)return;toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2600);}
-function copyStr(text){
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>notify('Panoya kopyalandı.')).catch(()=>fbCopy(text));}
-  else fbCopy(text);
-}
-function fbCopy(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyStr(b.dataset.copy,'Taslak panoya kopyalandı.')));
 
 function downloadDoc(filename, title, bodyHtml){
   const docHtml='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#111}h1{font-size:15pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}h2,h3,h4{font-size:12pt;color:#481332;margin-top:12pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #888;padding:5pt;text-align:left;vertical-align:top}th{background:#f3e8ef}.meta{font-size:9.5pt;color:#555;margin-bottom:10pt}.sign{margin-top:20pt}</style></head><body><h1>'+title+'</h1><p class="meta">KapsaRota örnek çalışma taslağıdır. Kurgusal verileri kendi gözlemlerinizle güncelleyin; resmî işlemde kurum formatını esas alın.</p>'+bodyHtml+'<table class="sign"><tr><th>Hazırlayan / Uygulayıcı</th><th>Veli Bilgilendirme</th><th>Okul Yönetimi Onayı</th></tr><tr><td style="height:48pt">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></table><hr style="margin-top:14pt;border:0;border-top:1pt solid #666"><table style="width:100%;border-collapse:collapse;margin-top:8pt"><thead><tr><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Okul Müdürü / Birim Başkanı</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Rehber Öğretmen / PDR</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Sınıf / Branş Öğretmeni</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Veli / Yasal Temsilci</th></tr></thead><tbody><tr><td style="border:1pt solid #666;height:42pt;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td></tr></tbody></table><p style="font-size:8.5pt;color:#555;margin-top:6pt"><strong>Resmî Uyarı:</strong> Bu doküman KapsaRota üzerinden oluşturulan çalışma taslağıdır; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurum onayıyla resmîleştirilir.</p><\/body><\/html>';

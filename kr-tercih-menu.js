@@ -8,7 +8,7 @@
   menu.addEventListener('toggle', () => { if (menu.open) closeOther(menu); });
   menu.addEventListener('keydown', e => {
    if (e.key === 'Escape' && menu.open) {
-    e.preventDefault(); e.stopPropagation(); menu.open = false; trigger.focus();
+    e.preventDefault(); e.stopPropagation(); menu.open = false; if (trigger) trigger.focus();
    }
   });
  }
