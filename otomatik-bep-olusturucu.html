@@ -258,14 +258,14 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 
   <section id="resultSec" hidden>
     <div class="actions no-print" style="margin-top:0;margin-bottom:12px">
-      <button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (7 Evrak · Tek Word)</button>
+      <button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (8 Evrak · Tek Word)</button>
       <button type="button" class="btn" id="dlBepDoc">Sadece Ana Plan (.doc)</button>
       <button type="button" class="btn" id="printBep">Yazdır / PDF</button>
       <button type="button" class="btn" id="saveBepLocal">Tarayıcıya Kaydet (Yerel)</button><button type="button" class="btn" id="exportBepJson">Yedek İndir (.json)</button><label class="btn" style="cursor:pointer;margin:0">Yedek Yükle (.json)<input type="file" id="importBepJson" accept=".json,application/json" hidden></label><button type="button" class="btn" id="copyBep">Metni Kopyala</button>
     </div>
     <div class="dossier-panel no-print" id="dossierPanel">
       <div class="dossier-head">
-        <h3>📁 Resmî BEP Dosyası Ek Evrakları (Tek Tıkla Önizle veya Ayrı Word İndir)</h3>
+        <h3>📁 Resmî BEP Dosyası Ek Evrakları (7 Ek Evrak · Tek Tıkla Önizle veya Ayrı Word İndir)</h3>
         <label class="dossier-meeting-wrap">Toplantı Dönemi:
           <select id="dossierMeetingType">
             <option value="senebasi">Sene Başı (Hazırlama)</option>
@@ -283,7 +283,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 <footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a> · <a href="yeni-calismalarimiz.html">Yeni Çalışmalarımız</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
-<script src="bep-dosya-ekleri.js?v=1"></script>
+<script src="bep-dosya-ekleri.js?v=2"></script>
 <script>
 (function(){'use strict';
 const TYMM_GRADES=new Set(['0','1','2','3','5','6','7','9','10','11']);
@@ -694,7 +694,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const sec=document.getElementById('resultSec');
   sec.hidden=false;
   sec.scrollIntoView({behavior:'smooth',block:'start'});
-  notify('Otomatik '+pType+' taslağı ve 6 resmî ek evrak hazırlandı ('+gradeText+' · '+targets.length+' hedef).');
+  notify('Otomatik '+pType+' taslağı ve 7 resmî ek evrak hazırlandı ('+gradeText+' · '+targets.length+' hedef).');
 });
 
 let lastCtx=null;
@@ -763,7 +763,7 @@ if(dlFullBtn){
     const mType=dossierMeetingEl?dossierMeetingEl.value:'senebasi';
     const fullHtml=D.buildFullDossierHtml(lastCtx, lastHtml, mType);
     downloadWordFile('KapsaRota-TAM-BEP-DOSYASI-'+fileGradeSlug()+'-'+(lastCtx.code||'OGR')+'.doc', 'Tam BEP Dosyası — '+lastTitle, fullHtml);
-    notify('Tam BEP Dosyası (7 Evrak · Tek Word) indirildi.');
+    notify('Tam BEP Dosyası (8 Evrak · Tek Word) indirildi.');
   });
 }
 

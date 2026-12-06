@@ -158,8 +158,9 @@
       ['6', 'Veli Bilgilendirme, Görüş ve Onam Formu', 'Hazır (Ek Evrak 3)', '[✓]'],
       ['7', 'BEP İzleme ve Dönem Sonu Değerlendirme Formu', 'Hazır (Ek Evrak 4)', '[✓]'],
       ['8', 'Destek Eğitim Odası (DEO) Haftalık Programı ve Takip Çizelgesi (%40)', 'Hazır (Ek Evrak 5)', '[✓]'],
-      ['9', 'BEP Sınav Uyarlama Karar Tutanağı ve Uyarlanmış Ölçme Örnekleri', 'Hazır (Ek Evrak 6)', '[✓]'],
-      ['10', 'Varsa Bireyselleştirilmiş Öğretim Planı (BÖP) ve Öğrenci Ürün Dosyası', 'Süreç içinde eklenecek', '[ ]']
+      ['9', 'BEP Sınav Uyarlama Karar Tutanağı (17 Tanıya Özel Matris)', 'Hazır (Ek Evrak 6)', '[✓]'],
+      ['10', 'Öğrenciye Özel BEP Yazılı Sınav Kâğıdı ve Puanlama Anahtarı (100 Puan)', 'Hazır (Ek Evrak 7)', '[✓]'],
+      ['11', 'Varsa Bireyselleştirilmiş Öğretim Planı (BÖP) ve Öğrenci Ürün Dosyası', 'Süreç içinde eklenecek', '[ ]']
     ];
 
     return (
@@ -414,6 +415,158 @@
     );
   }
 
+  // 7 (8. Evrak). Öğrenciye Özel BEP Yazılı Sınav Kâğıdı ve Puanlama Anahtarı (100 Puan)
+  function distributePoints(n) {
+    if (n <= 1) return [100];
+    if (n === 2) return [50, 50];
+    if (n === 3) return [35, 35, 30];
+    if (n === 4) return [25, 25, 25, 25];
+    if (n === 5) return [20, 20, 20, 20, 20];
+    if (n === 6) return [20, 20, 15, 15, 15, 15];
+    const base = Math.floor(100 / n), rem = 100 % n;
+    return Array.from({ length: n }, (_, i) => base + (i < rem ? 1 : 0));
+  }
+
+  function getExamPaperProfile(diagVal) {
+    if (diagVal === 'disleksi' || diagVal === 'gorme_az') {
+      return {
+        mode: 'large_3opt',
+        badge: '16 pt Ferah Satır Aralığı · 3 Şıklı Sade Yapı · Ek Süre',
+        wrapStyle: 'font-size:16px;line-height:1.85;letter-spacing:.015em',
+        duration: '40 dk + 15 dk Ek Süre (55 dk)',
+        studentNote: 'Soruları acele etmeden oku. Her soruda 3 seçenek vardır; doğru bulduğun tek seçeneği yuvarlak içine al veya kısa yanıt çizgisine yaz.'
+      };
+    }
+    if (diagVal === 'gorme_total') {
+      return {
+        mode: 'accessible_tactile',
+        badge: 'Braille / Ekran Okuyucu Doğrusal Düzen · Okuyucu-Kodlayıcı',
+        wrapStyle: 'font-size:14.5px;line-height:1.75',
+        duration: '40 dk + 20 dk Ek Süre (60 dk)',
+        studentNote: 'Bu kâğıt Braille baskı, ekran okuyucu veya okuyucu/kodlayıcı öğretmen desteğiyle doğrusal sırayla uygulanmak üzere düzenlenmiştir.'
+      };
+    }
+    if (diagVal === 'osb' || diagVal === 'zihin_hafif' || diagVal === 'zihin_orta' || diagVal === 'zihin_agir' || diagVal === 'coklu') {
+      return {
+        mode: 'structured_match',
+        badge: 'Eşleştirme & Kısa Yanıt Blokları · Açık Doğrudan Yönerge',
+        wrapStyle: 'font-size:15px;line-height:1.75',
+        duration: '30–40 dk (Gerekirse Ara Mola + Ek Süre)',
+        studentNote: 'Her kutuda yalnızca 1 görev vardır. Bitirdiğin kutunun yanındaki [ ] işaretini koyabilir veya öğretmenine göstererek yanıtlayabilirsin.'
+      };
+    }
+    if (diagVal === 'zep') {
+      return {
+        mode: 'zep_analytic',
+        badge: 'Açık Uçlu Analitik Görev · Problem Çözme & Rubrik (ZEP)',
+        wrapStyle: 'font-size:14px;line-height:1.6',
+        duration: '40–50 dk (Açık Uçlu / Ürün Temelli)',
+        studentNote: 'Yanıtlarında yalnızca sonucu değil; gerekçeni, alternatif çözüm yollarını ve kanıt/veri dayanağını açıkça ortaya koy.'
+      };
+    }
+    return {
+      mode: 'short_modular',
+      badge: 'Parçalı Modüler Yapı · Vurgulu Soru Kökü · Esnek Yanıt',
+      wrapStyle: 'font-size:14.5px;line-height:1.7',
+      duration: '40 dk + 15 dk Ek Süre (Bölünmüş Oturum Uygulanabilir)',
+      studentNote: 'Soruları bölüm bölüm yanıtla. Gerekirse yazılı yerine kısa işaretleme, dijital klavye veya sözlü yanıt seçeneğini kullanabilirsin.'
+    };
+  }
+
+  function renderQuestionBlock(t, idx, pts, prof) {
+    const num = idx + 1;
+    const head = '<div style="border:1px solid #d7c3d0;border-radius:10px;padding:11px 13px;margin:9px 0;background:#fff;page-break-inside:avoid">';
+    const titleLine = '<p style="margin:0 0 6px"><strong>Soru ' + num + ' (' + pts + ' Puan) · [' + esc(t.tag) + ']:</strong> ' + esc(t.name) + '</p>';
+    const scaffold = '<p style="margin:0 0 8px;color:#3d2e42"><em>Görev / Ölçüt Odaklı Soru:</em> ' + esc(t.desc) + ' <small style="color:#6c6170">(Öğretmen ders içi metin/işlem/görsel örneğini bu alana ekleyebilir.)</small></p>';
+
+    if (prof.mode === 'large_3opt') {
+      return head + titleLine + scaffold +
+        '<div style="margin:6px 0 4px;padding-left:8px">' +
+          '<div><strong>A)</strong> ________________________________________________</div>' +
+          '<div><strong>B)</strong> ________________________________________________</div>' +
+          '<div><strong>C)</strong> ________________________________________________</div>' +
+        '</div>' +
+        '<p style="margin:6px 0 0;font-size:13px;color:#5d4e63">Kısa Açıklama / İşlem Alanı: ____________________________________________</p>' +
+      '</div>';
+    }
+    if (prof.mode === 'structured_match') {
+      const isMatch = idx % 2 === 0;
+      const body = isMatch
+        ? '<table style="margin:6px 0"><thead><tr><th style="width:45%">Verilen Örnek / İpucu</th><th style="width:10%;text-align:center">Eşle</th><th style="width:45%">Doğru Kavram / Sonuç</th></tr></thead><tbody><tr><td>1) _______________________</td><td style="text-align:center">( __ )</td><td>a) _______________________</td></tr><tr><td>2) _______________________</td><td style="text-align:center">( __ )</td><td>b) _______________________</td></tr></tbody></table>'
+        : '<p style="margin:6px 0"><strong>Kısa Yanıt / Uygulama:</strong> ________________________________________________</p><p style="margin:4px 0 0;font-size:13px;color:#5d4e63">Durum: [ ] Bağımsız Yaptı &nbsp; [ ] Görsel/Model İpucuyla Yaptı &nbsp; [ ] Tamamlandı</p>';
+      return head + titleLine + scaffold + body + '</div>';
+    }
+    if (prof.mode === 'zep_analytic') {
+      return head + titleLine + scaffold +
+        '<p style="margin:4px 0 6px;font-size:13px"><strong>Analiz &amp; Gerekçelendirme:</strong> (1) Temel hipotez/yaklaşımını yaz, (2) En az 2 kanıt veya alternatif çözümle savun.</p>' +
+        '<div style="border:1px dashed #b99bb0;border-radius:8px;min-height:66px;padding:6px 8px;color:#7b6b7e;font-size:12px">Açık uçlu çözüm, diyagram veya sentez alanı...</div>' +
+      '</div>';
+    }
+    if (prof.mode === 'accessible_tactile') {
+      return head + titleLine + scaffold +
+        '<p style="margin:6px 0 0"><strong>Yanıt Alanı (Braille / Sözlü / Dijital):</strong> ________________________________________________</p>' +
+      '</div>';
+    }
+    return head +
+      (idx === 2 ? '<div style="font-size:12px;font-weight:700;color:#781c50;margin-bottom:5px">--- 2. Bölüm (İsteğe Bağlı 2 Dakika Kısa Mola) ---</div>' : '') +
+      titleLine + scaffold +
+      '<p style="margin:6px 0"><strong>Yanıt / Boşluk Doldurma:</strong> ________________________________________________</p>' +
+      '<p style="margin:4px 0 0;font-size:12.5px;color:#5d4e63">Yanıt Biçimi: [ ] Yazılı &nbsp; [ ] Sözlü &nbsp; [ ] Dijital/Klavye</p>' +
+    '</div>';
+  }
+
+  function buildExamPaper(ctx) {
+    const prof = getExamPaperProfile(ctx.diagVal);
+    const chosen = (ctx.targets && ctx.targets.length ? ctx.targets : []).slice(0, 6);
+    const pts = distributePoints(chosen.length);
+    const totalPts = pts.reduce((a, b) => a + b, 0);
+
+    const qBlocks = chosen.map((t, i) => renderQuestionBlock(t, i, pts[i], prof)).join('');
+    const keyRows = chosen.map((t, i) =>
+      '<tr>' +
+        '<td style="text-align:center"><strong>Soru ' + (i + 1) + '</strong></td>' +
+        '<td><small style="color:#781c50;font-weight:700">' + esc(t.tag) + '</small><br><strong>' + esc(t.name) + '</strong></td>' +
+        '<td>' + esc(t.desc) + '</td>' +
+        '<td>' + esc(t.mat) + '</td>' +
+        '<td style="text-align:center"><strong>' + pts[i] + '</strong></td>' +
+      '</tr>'
+    ).join('');
+
+    const zepRubric = prof.mode === 'zep_analytic'
+      ? '<h3>ZEP Analitik Değerlendirme Rubriği</h3>' +
+        '<div class="table-scroll"><table><thead><tr><th>Düzey</th><th>Puan Aralığı</th><th>Performans Göstergesi</th></tr></thead><tbody>' +
+          '<tr><td><strong>4 · İleri Özgün</strong></td><td>%85 – %100</td><td>Özgün sentez, çoklu kanıt/veri dayanağı ve yaratıcı alternatif çözüm sunar.</td></tr>' +
+          '<tr><td><strong>3 · Yetkin</strong></td><td>%70 – %84</td><td>Kavramları doğru ilişkilendirir, gerekçeli ve tutarlı analitik yanıt verir.</td></tr>' +
+          '<tr><td><strong>2 · Gelişen</strong></td><td>%50 – %69</td><td>Temel adımları doğru kurar ancak kanıt veya derinleştirme eksiktir.</td></tr>' +
+          '<tr><td><strong>1 · Başlangıç</strong></td><td>%0 – %49</td><td>Yönlendirici soru veya mentor ipucu desteğiyle yapılandırılması gerekir.</td></tr>' +
+        '</tbody></table></div>'
+      : '';
+
+    return (
+      '<div style="' + prof.wrapStyle + '">' +
+        docHeader(ctx, ctx.year + ' ' + ctx.gradeText.toUpperCase() + ' ' + ctx.areaLabel.toUpperCase() + ' — UYARLANMIŞ ' + ctx.pType + ' YAZILI SINAV KÂĞIDI', 'Öğrenciye Özel Biçimlendirme: ' + prof.badge) +
+        '<div class="table-scroll"><table><tbody>' +
+          '<tr><th style="width:20%">Öğrenci Kodu</th><td style="width:30%"><strong>' + esc(ctx.code) + '</strong></td><th style="width:20%">Sınav Tarihi / Süre</th><td style="width:30%">__.__.202__ · ' + esc(prof.duration) + '</td></tr>' +
+          '<tr><th>Profil / Uyarlama</th><td>' + esc(ctx.diagLabel) + '</td><th>Alınan Puan</th><td><strong>_______ / ' + totalPts + '</strong></td></tr>' +
+        '</tbody></table></div>' +
+        '<div style="border-left:4px solid #781c50;background:#faf5f8;padding:8px 12px;border-radius:0 9px 9px 0;margin:8px 0 12px;font-size:13.5px"><strong>Öğrenci Yönergesi:</strong> ' + esc(prof.studentNote) + '</div>' +
+        qBlocks +
+      '</div>' +
+      '<hr style="margin:16px 0 12px;border:0;border-top:2px dashed #b99bb0">' +
+      '<h3>Öğretmen İçin Kazanım–Puan Eşleştirmeli Puanlama Anahtarı (' + totalPts + ' Puan)</h3>' +
+      '<p style="font-size:12.5px;color:#5d4e63"><strong>Uyarlama İlkesi:</strong> ' + esc(ctx.adaptText) + '</p>' +
+      '<div class="table-scroll"><table><thead><tr><th style="width:10%;text-align:center">Soru</th><th>İlgili ' + esc(ctx.pType) + ' Kazanımı (KDA)</th><th>Tam Puan Ölçütü</th><th style="width:22%">Ölçme Aracı / Materyal</th><th style="width:10%;text-align:center">Puan</th></tr></thead><tbody>' +
+        keyRows +
+        '<tr><th colspan="4" style="text-align:right">TOPLAM PUAN</th><th style="text-align:center">' + totalPts + '</th></tr>' +
+      '</tbody></table></div>' +
+      zepRubric +
+      '<div class="table-scroll"><table style="page-break-inside:avoid;margin-top:10px"><thead><tr><th>Sınavı Hazırlayan Ders Öğretmeni</th><th>BEP Birimi İnceleme / Rehber Öğretmen</th><th>Okul Müdürü Onayı</th></tr></thead><tbody>' +
+        '<tr><td style="height:46px;vertical-align:bottom;font-size:12px;text-align:center">Ad Soyad / İmza</td><td style="height:46px;vertical-align:bottom;font-size:12px;text-align:center">Ad Soyad / İmza</td><td style="height:46px;vertical-align:bottom;font-size:12px;text-align:center">Ad Soyad / İmza / Mühür</td></tr>' +
+      '</tbody></table></div>' +
+      legalDisclaimer()
+    );
+  }
+
   const PAGE_BREAK = '<br clear="all" style="page-break-before:always;mso-break-type:section-break">';
 
   function buildFullDossierHtml(ctx, mainBepHtml, meetingType) {
@@ -424,7 +577,8 @@
       buildParentConsent(ctx),
       buildMonitoring(ctx),
       buildDeoSchedule(ctx),
-      buildExamDecision(ctx)
+      buildExamDecision(ctx),
+      buildExamPaper(ctx)
     ].join(PAGE_BREAK);
   }
 
@@ -453,7 +607,8 @@
     { id: 'parent', label: '3. Veli Bilgilendirme & Onam Formu', short: 'Veli Onam Formu', fileSuffix: '03-Veli-Bilgilendirme-Onam' },
     { id: 'monitoring', label: '4. İzleme & Dönem Sonu Değerlendirme', short: 'Dönem Sonu İzleme', fileSuffix: '04-Izleme-Donem-Sonu' },
     { id: 'deo', label: '5. DEO Haftalık Program (%40)', short: 'DEO Programı (%40)', fileSuffix: '05-DEO-Haftalik-Program' },
-    { id: 'exam', label: '6. Sınav Uyarlama Karar Tutanağı', short: 'Sınav Uyarlama', fileSuffix: '06-Sinav-Uyarlama-Tutanagi' }
+    { id: 'exam', label: '6. Sınav Uyarlama Karar Tutanağı', short: 'Sınav Uyarlama', fileSuffix: '06-Sinav-Uyarlama-Tutanagi' },
+    { id: 'exam_paper', label: '7. BEP Yazılı Sınav Kâğıdı & Puanlama', short: 'Yazılı Sınav Kâğıdı', fileSuffix: '07-Yazili-Sinav-Kagidi-Puanlama' }
   ];
 
   function renderDocById(docId, ctx, mainBepHtml, meetingType) {
@@ -463,6 +618,7 @@
     if (docId === 'monitoring') return buildMonitoring(ctx);
     if (docId === 'deo') return buildDeoSchedule(ctx);
     if (docId === 'exam') return buildExamDecision(ctx);
+    if (docId === 'exam_paper') return buildExamPaper(ctx);
     return mainBepHtml;
   }
 
@@ -476,6 +632,7 @@
     buildMonitoring: buildMonitoring,
     buildDeoSchedule: buildDeoSchedule,
     buildExamDecision: buildExamDecision,
+    buildExamPaper: buildExamPaper,
     buildFullDossierHtml: buildFullDossierHtml,
     renderDocById: renderDocById,
     wrapWordDoc: wrapWordDoc
