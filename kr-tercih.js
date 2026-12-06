@@ -125,3 +125,23 @@
  window.addEventListener('hashchange',land);
  lFields();yFields();renderL(false);renderY(false);land();
 })();
+
+
+/* 81 İl Seçicisi Entegrasyonu */
+(function(){
+  const yil=document.getElementById('yil'), yq=document.getElementById('yq');
+  if(!yil||!yq) return;
+  const slugMap={};
+  Array.from(yil.options).forEach(o=>{
+    if(!o.value) return;
+    const sl=o.value.toLocaleLowerCase('tr').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u');
+    slugMap[sl]=o.value;
+  });
+  const paramIl=(new URLSearchParams(location.search).get('il')||'').toLowerCase();
+  if(paramIl && slugMap[paramIl]){ yil.value=slugMap[paramIl]; yq.value=slugMap[paramIl]; }
+  yil.addEventListener('change',()=>{
+    yq.value=yil.value;
+    const yf=document.getElementById('yf');
+    if(yf) yf.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+  });
+})();
