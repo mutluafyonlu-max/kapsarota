@@ -101,7 +101,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     <p>Sınıf düzeyini, dersi ve öğrencinin beceri puanlarını (1–5) seçin; sistem 2026–2027 Türkiye Yüzyılı Maarif Modeli (TYMM) öğrenme çıktıları, destekleme/zenginleştirme farklılaştırması, ölçme araçları ve 4 haftalık izleme çizelgesiyle Word (.doc) taslağınızı otomatik hazırlasın.</p>
     <div class="hero-badges">
       <span class="hero-badge">🔒 Üyeliksiz Araç · Form Verileri Tarayıcınızda İşlenir</span>
-      <span class="hero-badge">📘 2026–2027 TYMM & Özel Eğitim · 17 Kademe · 206 Ders + 24 Tanı Modülü · 2846 Amaç</span>
+      <span class="hero-badge">📘 2026–2027 TYMM & Özel Eğitim · 17 Kademe · 219 Ders + 29 Tanı/ZEP Modülü · 3034 Amaç</span>
     </div>
   </div>
 
@@ -378,7 +378,7 @@ const dbCache={};
 async function loadBand(band){
   if(dbCache[band]) return dbCache[band];
   try{
-    const res=await fetch('bep-data-'+band+'.json?v=6');
+    const res=await fetch('bep-data-'+band+'.json?v=7');
     if(!res.ok) throw new Error('HTTP '+res.status);
     const data=await res.json();
     dbCache[band]=data;
@@ -392,7 +392,7 @@ let profilesCache=null;
 async function loadProfiles(){
   if(profilesCache) return profilesCache;
   try{
-    const res=await fetch('bep-data-profiller.json?v=2');
+    const res=await fetch('bep-data-profiller.json?v=3');
     if(!res.ok) throw new Error('HTTP '+res.status);
     profilesCache=await res.json();
     return profilesCache;
@@ -620,7 +620,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     targets.push({tag:items[0][0],name:items[0][1],desc:items[0][2],method:items[0][3],mat:items[0][4],score:4,support:'Genelleme ve bağımsız pekiştirme'});
   }
   lastTitle=year+' '+pType+' Taslağı — '+gradeText+' / '+areaLabel+' ('+code+')';
-  const lowerKeep=s=>s.toLocaleLowerCase('tr').replace(/5n1k/g,'5N1K').replace(/\bsdb\b/g,'SDB').replace(/\bstem\b/g,'STEM').replace(/\btymm\b/g,'TYMM').replace(/bi̇lsem|bilsem/g,'BİLSEM').replace(/\btyt\b/g,'TYT').replace(/\bayt\b/g,'AYT').replace(/\blgs\b/g,'LGS').replace(/\bosb\b/g,'OSB').replace(/\bpecs\b/g,'PECS').replace(/\baac\b/g,'AAC').replace(/\bti̇d\b|\btid\b/g,'TİD').replace(/\bnvda\b/g,'NVDA').replace(/\bjaws\b/g,'JAWS').replace(/\bocr\b/g,'OCR').replace(/\bfm\b/g,'FM').replace(/\bteacch\b/g,'TEACCH').replace(/\bpbis\b/g,'PBIS').replace(/\bdra\b/g,'DRA').replace(/\bdri\b/g,'DRI').replace(/\bbraille\b/g,'Braille').replace(/\böög\b/g,'ÖÖG').replace(/\bdehb\b/g,'DEHB').replace(/\bcra\b/g,'CRA').replace(/\btts\b/g,'TTS').replace(/\bcico\b/g,'CICO').replace(/\bskt\b/g,'SKT').replace(/\btett\b/g,'TETT').replace(/\beba\b/g,'EBA').replace(/\bpdf\b/g,'PDF').replace(/\btl\b/g,'TL');
+  const lowerKeep=s=>s.toLocaleLowerCase('tr').replace(/5n1k/g,'5N1K').replace(/\bsdb\b/g,'SDB').replace(/\bstem\b/g,'STEM').replace(/\btymm\b/g,'TYMM').replace(/bi̇lsem|bilsem/g,'BİLSEM').replace(/\btyt\b/g,'TYT').replace(/\bayt\b/g,'AYT').replace(/\blgs\b/g,'LGS').replace(/\bosb\b/g,'OSB').replace(/\bpecs\b/g,'PECS').replace(/\baac\b/g,'AAC').replace(/\bti̇d\b|\btid\b/g,'TİD').replace(/\bnvda\b/g,'NVDA').replace(/\bjaws\b/g,'JAWS').replace(/\bocr\b/g,'OCR').replace(/\bfm\b/g,'FM').replace(/\bteacch\b/g,'TEACCH').replace(/\bpbis\b/g,'PBIS').replace(/\bdra\b/g,'DRA').replace(/\bdri\b/g,'DRI').replace(/\bbraille\b/g,'Braille').replace(/\böög\b/g,'ÖÖG').replace(/\bdehb\b/g,'DEHB').replace(/\bcra\b/g,'CRA').replace(/\btts\b/g,'TTS').replace(/\bcico\b/g,'CICO').replace(/\bskt\b/g,'SKT').replace(/\btett\b/g,'TETT').replace(/\beba\b/g,'EBA').replace(/\bpdf\b/g,'PDF').replace(/\btl\b/g,'TL').replace(/\bscamper\b/g,'SCAMPER').replace(/\bdaw\b/g,'DAW').replace(/\bieee\b/g,'IEEE').replace(/\bapa\b/g,'APA').replace(/\byz\b/g,'YZ').replace(/\bkvkk\b/g,'KVKK').replace(/tübi̇tak|tübitak/g,'TÜBİTAK').replace(/\bteknofest\b/g,'TEKNOFEST').replace(/\bska\b/g,'SKA').replace(/\bfifo\b/g,'FIFO').replace(/\bkkd\b/g,'KKD').replace(/\b2e\b/g,'2e');
   const perfText='Öğrenci ('+code+'), '+gradeText+' düzeyi '+areaLabel+' alanında yapılan kaba değerlendirmede '+(strengths.length?strengths.map(s=>lowerKeep(s)).join(', ')+(strengths.length===1?' becerisinde ':' becerilerinde ')+'bağımsız/kısmen bağımsız performans göstermektedir. ':'temel destek gereksinimi göstermektedir. ')+'Öncelikli olarak '+targets.map(t=>lowerKeep(t.name)).join(', ')+' alanlarında '+(pType==='ZEP'?'zenginleştirilmiş ve derinleştirilmiş öğrenme yaşantılarına':'yapılandırılmış eğitsel desteklemeye')+' ihtiyaç duymaktadır.';
 
   const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');

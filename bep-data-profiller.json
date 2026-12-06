@@ -58,6 +58,13 @@
     ],
     "suregen": [
       "Süreğen / Evde Eğitim · Esnek Tempo Akademik Telafi ve Enerji Yönetimi"
+    ],
+    "zep": [
+      "ZEP / BİLSEM · Üst Düzey Düşünme ve Yaratıcı Problem Çözme",
+      "ZEP / BİLSEM · STEM, Algoritmik Düşünme ve Etik Yapay Zekâ",
+      "ZEP / BİLSEM · Bilimsel Araştırma ve TÜBİTAK / TEKNOFEST Proje Yönetimi",
+      "ZEP / BİLSEM · Görsel Sanatlar ve Müzik Özel Yetenek Zenginleştirme",
+      "ZEP / BİLSEM · Özel Yeteneklilerde SDB (Mükemmeliyetçilik, Liderlik ve 2e)"
     ]
   },
   "modules": {
@@ -2095,6 +2102,422 @@
         "Verilen 4 okul/evde eğitim senaryosunda ve gerçek derslerde ihtiyacını en az 3/4 (%75) fırsatla gecikmeden ve net biçimde iletir.",
         "3 cümlelik 'İhtiyacım Var' öz savunuculuk kalıpları ve güvenli sinyal kartı",
         "4'lü öz savunuculuk senaryo kartı, haftalık geri bildirim formu"
+      ]
+    ],
+    "ZEP / BİLSEM · Üst Düzey Düşünme ve Yaratıcı Problem Çözme": [
+      [
+        "Çoklu Bakış Açısı · Altı Şapkalı Düşünme",
+        "Güncel bir okul veya çevre problemini Altı Şapka (veri, duygu, risk, fayda, yaratıcı fikir, süreç) perspektifleriyle sistematik analiz etme",
+        "Seçtiği 1 gerçek yaşam problemi için 6 şapkanın en az 5/6'sında (%83) kanıta veya özgün gerekçeye dayalı 2'şer madde üretir.",
+        "Renk kodlu 6 Şapka analiz matrisi ve grup/bireysel rol değişimi",
+        "6 renkli düşünme şapkası kartları, problem analiz matrisi"
+      ],
+      [
+        "SCAMPER ile Mevcut Ürün / Süreç Yenileme",
+        "Günlük bir ürün veya sistemi SCAMPER (Yer değiştir, Birleştir, Uyarla, Değiştir, Başka amaçla kullan, Çıkar, Tersine çevir) adımlarıyla yeniden tasarlama",
+        "SCAMPER'ın 7 basamağından en az 5/7'sini (%71+) kullanarak 1 özgün ve uygulanabilir tasarım eskizi geliştirir.",
+        "7 basamaklı SCAMPER fikir üretim kartları ve hızlı eskiz atölyesi",
+        "SCAMPER 7 kart destesi, tasarım eskiz föyü, yaratıcılık rubriği"
+      ],
+      [
+        "Iraksak Düşünme · Akıcılık, Esneklik & Özgünlük",
+        "Tek bir açık uçlu probleme (ör. 'Su tasarrufu') 10 dakikada en az 3 farklı kategoriden 8 alternatif çözüm üretip en özgün 2'sini gerekçelendirme",
+        "Süreli beyin fırtınasında en az 3 farklı kategoride ≥8 uygulanabilir fikir üretip özgünlük ölçütüyle ilk 2'sini seçer.",
+        "Zaman sınırlı 'Fikir Yağmuru → Kategorileme → Özgünlük Puanlama' döngüsü",
+        "Fikir haritalama tahtası, 3 ölçütlü (akıcılık-esneklik-özgünlük) rubrik"
+      ],
+      [
+        "Ters Beyin Fırtınası & Kök Neden Analizi (5 Neden)",
+        "Bir sorunun görünen belirtisini değil kök nedenini '5 Neden' zinciriyle bulup 'Sorunu nasıl büyütürdük?' ters sorusundan çözüme ulaşma",
+        "Seçtiği 1 toplumsal/okul sorununda en az 4 basamaklı 'Neden?' zinciri kurup kök nedene dönük 2 somut çözüm tasarlar.",
+        "5 Neden kök ağaç diyagramı ve Ters Beyin Fırtınası tersine çevirme tablosu",
+        "5 Neden çalışma şablonu, ters fikir-çözüm dönüşüm tablosu"
+      ],
+      [
+        "Analoji & Biyomimikri (Doğadan İlhamla Tasarım)",
+        "Doğadaki bir mekanizmayı (ör. dulavrat otu–cırt bant, lotus yaprağı–su iticilik, arı peteği–dayanıklılık) insan yapımı 1 soruna uyarlama",
+        "Seçtiği 1 biyolojik mekanizmanın işlevini, mühendislik karşılığını ve 3 avantajını tasarım panosunda rubrikten ≥%80 puanla sunar.",
+        "Doğal sistem kartlarıyla 'Doğa Nasıl Çözer? → Biz Nasıl Uygularız?' köprüsü",
+        "Biyomimikri ilham kartları, tasarım şeması ve değerlendirme rubriği"
+      ],
+      [
+        "Sistem Düşüncesi · Girdi, Döngü & İstenmeyen Sonuç",
+        "Bir kararın (ör. şehir içi trafik veya dijitalleşme) kısa ve uzun vadeli zincirleme etkilerini geri bildirim döngüsü oklarıyla modelleme",
+        "En az 6 düğümlü neden-sonuç/geri bildirim sistem haritası çizip 2 olası istenmeyen yan etki ve 1 dengeleyici önlem belirler.",
+        "Pozitif (+)/Negatif (−) geri bildirim oklarıyla sistem haritalama atölyesi",
+        "Sistem haritası kılavuz şablonu, renkli etkileşim okları"
+      ],
+      [
+        "Varsayım Sorgulama & Eleştirel Kanıt Değerlendirme",
+        "Bir haber, reklam veya bilimsel iddiadaki gizli 2 varsayımı, veri eksikliğini ve olası çıkar çatışmasını tespit etme",
+        "İncelediği 4 güncel iddia/haber metninden en az 3/4'ünde (%75) gizli varsayımı ve kanıt kalitesini 4 ölçütlü rubrikle doğru çözümler.",
+        "CRAP / CRAAP kaynak güvenilirlik testi ve gizli varsayım avı",
+        "4'lü medya/bilim iddia kartı, kanıt değerlendirme matrisi"
+      ],
+      [
+        "Çok Ölçütlü Karar Matrisi (Ağırlıklı Puanlama)",
+        "3 alternatif çözümü maliyet, etki, sürdürülebilirlik ve uygulanabilirlik ölçütlerine 1–5 puan vererek nesnel biçimde karşılaştırma",
+        "4 ölçütlü ağırlıklı karar matrisini 3 alternatif için %100 hesap doğruluğuyla tamamlayıp en yüksek puanlı çözümü sayısal gerekçesiyle savunur.",
+        "Ağırlıklı karar matrisi (Ölçüt × Ağırlık = Toplam) hesaplama atölyesi",
+        "Karar matrisi şablonu, 3 senaryo alternatifi kartı"
+      ],
+      [
+        "Tasarım Odaklı Düşünme (Empati → Prototip → Test)",
+        "Gerçek bir kullanıcı grubunun ihtiyacını 3 görüşme sorusuyla belirleyip hızlı kâğıt/dijital prototip üretme ve geri bildirimle 1 kez iyileştirme",
+        "5 aşamalı tasarım döngüsünü (Empati, Tanımlama, Fikir, Prototip, Test) eksiksiz belgeleyip test sonrası en az 2 somut revizyon yapar.",
+        "Stanford d.school 5 aşamalı Tasarım Odaklı Düşünme sprint çalışması",
+        "Kullanıcı empati haritası, hızlı prototipleme kiti, test geri bildirim formu"
+      ],
+      [
+        "Fermi Tahmini & Mantıksal Modelleme",
+        "Kesin verisi olmayan büyük ölçekli 1 problemi (ör. okulun yıllık kâğıt tüketimi) mantıklı alt varsayımlara bölerek mertebe tahmini yapma",
+        "Seçtiği 2 Fermi tahmin probleminden en az 2/2'sinde (%100) adım adım varsayım, birim dönüşümü ve gerçekçi aralık hesabı sunar.",
+        "Büyük soruyu 4 ölçülebilir alt faktöre ayırma (ayrıştırma) modeli",
+        "Fermi tahmin çalışma föyü, birim dönüşüm referansı"
+      ],
+      [
+        "Sokratik Sorgulama & Yapılandırılmış Münazara",
+        "Tartışmalı bir konuda (ör. 'Otonom araçlar / Genetik düzenleme') hem lehte hem aleyhte 3'er kanıtlı argüman geliştirip karşı görüşü çürütme",
+        "Münazara veya Sokratik seminerde 3 gerekçeli tez ve en az 2 karşı argüman yanıtını rubrikten ≥%80 puanla savunur.",
+        "Çift taraflı argüman hazırlığı ve safsata önleyici Sokratik soru kartları",
+        "Münazara argüman föyü, Sokratik soru kartları, değerlendirme rubriği"
+      ],
+      [
+        "Senaryo Planlama & Gelecek Öngörüsü (2040)",
+        "Seçtiği 1 alanda (enerji, eğitim, sağlık, kent) mevcut eğilimlerden yola çıkarak iyimser, olası ve riskli 3 gelecek senaryosu kurgulama",
+        "3/3 (%100) gelecek senaryosunun her biri için en az 2 itici trend ve bugünden alınabilecek en az 2 önleyici/hazırlayıcı eylem adımı yazar.",
+        "2×2 Belirsizlik Ekseni (Gelecek Senaryo Matrisi) oluşturma atölyesi",
+        "Gelecek senaryosu matrisi, trend analiz kartları"
+      ]
+    ],
+    "ZEP / BİLSEM · STEM, Algoritmik Düşünme ve Etik Yapay Zekâ": [
+      [
+        "Hesaplamalı Düşünme · Ayrıştırma & Örüntü Tanıma",
+        "Karmaşık bir problemi bağımsız alt modüllere ayırıp tekrar eden örüntüleri soyutlayarak adım adım sözde kod (pseudocode) yazma",
+        "Verilen 3 gerçek hayat probleminden en az 3/3'ü (%100) için koşul (Eğer-Değilse) ve döngü içeren eksiksiz akış şeması/sözde kod oluşturur.",
+        "Kağıt-kalem akış şeması tasarımı → masa başı adım izleme (dry run) testi",
+        "Akış şeması sembol şablonu, 3'lü algoritma problem kartı"
+      ],
+      [
+        "Blok / Metin Tabanlı Programlamada Fonksiyon & Veri",
+        "Değişken, liste/dizi ve yeniden kullanılabilir fonksiyon kullanarak etkileşimli 1 simülasyon veya araç (Python / Scratch / JS) kodlama",
+        "En az 1 döngü, 1 koşul ve 2 özel fonksiyon içeren çalışan programı 3 test senaryosunda hatasız çalıştırıp kodunu açıklar.",
+        "Test güdümlü mini kodlama ve adım adım hata ayıklama (debugging) günlüğü",
+        "Kod editörü (Python/Scratch/VS Code), 3'lü test vakası kontrol listesi"
+      ],
+      [
+        "Sensör, Mikrodenetleyici & Fiziksel Prototipleme",
+        "Micro:bit, Arduino veya Deneyap Kart üzerinde en az 1 sensör (mesafe, ışık, nem) okuyup eşik değerine göre LED/buzzer/motor tetikleme",
+        "Bağlantı şeması ve kodunu oluşturduğu fiziksel prototipin 3 farklı eşik testinde en az 3/3 (%100) beklenen tepkiyi vermesini sağlar.",
+        "Sanal devre simülasyonu (Tinkercad/MakeCode) sonrası fiziksel devre kurulumu",
+        "Mikrodenetleyici/simülasyon ortamı, sensör kiti, devre kontrol şeması"
+      ],
+      [
+        "Mühendislik Tasarım Döngüsü & Yinelemeli İyileştirme",
+        "Belirli kısıtlar (ağırlık, bütçe, dayanıklılık) altında köprü, rüzgâr türbini veya yalıtım prototipi kurup ölçüm verisiyle 2. sürümü geliştirme",
+        "1. sürüm ile 2. sürüm arasındaki ölçülebilir performans artışını (en az %15 iyileştirme veya hedef kısıt uyumu) veri tablosuyla eksiksiz belgelendirir.",
+        "Sürüm 1 → Ölçüm & Hata Analizi → Sürüm 2 mühendislik günlüğü",
+        "Ölçüm araçları (terazi/termometre/cetvel), mühendislik tasarım defteri"
+      ],
+      [
+        "Veri Bilimi · Veri Toplama, Temizleme & Görselleştirme",
+        "En az 30 satırlık açık veya kendi topladığı veri setindeki eksik/aykırı değerleri temizleyip anlamlı 2 grafik ve özet istatistik üretme",
+        "Temizlenmiş veri setinden ortalama/medyan/dağılım değerlerini %100 doğru hesaplayıp doğru ölçekli en az 2 grafik ve 3 veri bulgusu yazar.",
+        "Elektronik tablo veya Python (pandas/grafik) ile uygulamalı veri keşfi",
+        "Örnek açık veri seti (CSV), veri görselleştirme doğruluk kontrol listesi"
+      ],
+      [
+        "Matematiksel Modelleme & Simülasyon",
+        "Salgın yayılımı, enerji tüketimi veya nüfus artışı gibi 1 olguyu değişkenli basit denklem/tablo modeliyle simüle edip parametre etkisini test etme",
+        "Kurduğu modelde en az 2 parametreyi değiştirerek oluşan 3 senaryo sonucunu grafik üzerinde karşılaştırıp yorumlar.",
+        "Parametre duyarlılık testi ('X iki katına çıkarsa sonuç nasıl değişir?')",
+        "Elektronik tablo / GeoGebra simülasyon dosyası, analiz raporu şablonu"
+      ],
+      [
+        "Makine Öğrenmesi Mantığı (Eğitim Verisi & Sınıflandırma)",
+        "Görsel veya ses sınıflandırma aracıyla (ör. Teachable Machine) dengeli eğitim verisi toplayıp 3 sınıflı basit bir model eğitip test etme",
+        "Eğittiği 3 sınıflı modelin en az 10 yeni test örneğinde doğruluğunu ölçer ve hatalı sınıflanan örneklerin veri kaynaklı nedenini açıklar.",
+        "Kodsuz makine öğrenmesi laboratuvarı ve eğitim/test verisi ayrımı",
+        "Teachable Machine / Orange Data Mining, 10'lu test veri seti, hata tablosu"
+      ],
+      [
+        "Yapay Zekâda Veri Önyargısı (Bias) & Adalet Analizi",
+        "Eksik veya dengesiz eğitim verisinin YZ kararlarında (ör. işe alım, görüntü tanıma, çeviri) nasıl önyargı ürettiğini 3 örnekle çözümleme",
+        "İncelediği 3 YZ önyargı vakasından en az 3/3'ü (%100) için önyargı kaynağını ve veri/süreç iyileştirme önerisini yazılı sunar.",
+        "Dengeli vs. dengesiz veri setiyle kontrollü önyargı deneyi ve etik inceleme",
+        "3'lü YZ önyargı vaka dosyası, etik değerlendirme rubriği"
+      ],
+      [
+        "Eleştirel Prompt Mühendisliği & Halüsinasyon Doğrulama",
+        "Üretken YZ araçlarına bağlam, rol, kısıt ve çıktı formatı içeren yapılandırılmış istem yazıp üretilen 5 bilgiyi güvenilir kaynakla doğrulama",
+        "YZ çıktısındaki olası uydurma (halüsinasyon) veya eksik 3 noktayı birincil kaynakla karşılaştırarak %100 doğruluk raporu oluşturur.",
+        "'Üret → Çapraz Doğrula → Kaynakla Karşılaştır' 3 adımlı YZ okuryazarlığı",
+        "Yapılandırılmış prompt şablonu, 5 maddelik doğrulama kayıt tablosu"
+      ],
+      [
+        "Akademik Dürüstlük, Telif & Etik YZ Kullanım Beyanı",
+        "Ödev ve projelerde YZ'yi kopyalama yerine fikir geliştirme/geri bildirim aracı olarak kullanıp şeffaf 'YZ Kullanım Beyanı' yazma",
+        "Verilen 6 akademik YZ senaryosundan en az 5/6'sında (%83) etik/etik dışı ayrımını doğru yapar ve kendi projesine şeffaf kullanım beyanı ekler.",
+        "6'lı akademik etik senaryo analizi ve şeffaf beyan şablonu",
+        "6'lı YZ etik kartı, 'YZ Kullanım ve Katkı Beyanı' formu"
+      ],
+      [
+        "Siber Güvenlik, Mahremiyet & Dijital Ayak İzi",
+        "İki faktörlü doğrulama, oltalama (phishing) analizi, veri şifreleme mantığı ve YZ araçlarına kişisel veri girmeme kurallarını uygulama",
+        "Verilen 6 teknik güvenlik/oltalama örneğinden en az 5/6'sında (%83) risk göstergesini doğru tespit edip önlemini açıklar.",
+        "Gerçekçi oltalama e-posta/link anatomisi incelemesi ve veri gizliliği kontrolü",
+        "6'lı siber güvenlik vaka kartı, güvenlik kontrol listesi"
+      ],
+      [
+        "Sürdürülebilir Kalkınma Amaçları (SKA) için STEM Çözümü",
+        "BM Sürdürülebilir Kalkınma Amaçları'ndan 1'ini (temiz su, erişilebilirlik, yenilenebilir enerji) seçip disiplinler arası 1 STEM prototip önerisi sunma",
+        "Seçtiği SKA problemine yönelik teknik çözüm, ölçülebilir etki göstergesi ve etik/çevresel değerlendirmeyi içeren 5 dakikalık sunumu ≥%80 rubrikle tamamlar.",
+        "SKA problem eşleştirme atölyesi ve disiplinler arası çözüm sunumu",
+        "17 SKA hedef kartları, STEM proje sunum şablonu, 5 ölçütlü rubrik"
+      ]
+    ],
+    "ZEP / BİLSEM · Bilimsel Araştırma ve TÜBİTAK / TEKNOFEST Proje Yönetimi": [
+      [
+        "Özgün Araştırma Problemi & Hipotez Formülasyonu",
+        "Gözlem ve ön okumadan yola çıkarak daraltılmış, test edilebilir ve özgün 1 araştırma sorusu ile doğrulanabilir/yanlışlanabilir hipotez yazma",
+        "Hazırladığı araştırma sorusu ve hipotezin 4 bilimsel ölçütü (özgünlük, ölçülebilirlik, sınanabilirlik, kapsam netliği) %100 karşılamasını sağlar.",
+        "PICO / 'Geniş Konu → Dar Problem → Test Edilebilir Hipotez' huni şablonu",
+        "Problem daraltma huni şablonu, 4 ölçütlü hipotez kontrol listesi"
+      ],
+      [
+        "Akademik Literatür Taraması & Bilgi Sentezi",
+        "DergiPark, Google Akademik veya TR Dizin üzerinden konusuyla ilgili en az 5 güvenilir akademik kaynağı tarayıp ortak/eksik noktaları sentezleme",
+        "5 akademik kaynağı 'Yazar–Yıl–Yöntem–Temel Bulgu–Boşluk' literatür matrisine eksiksiz işleyip kendi projesinin farkını 1 paragrafta yazar.",
+        "Anahtar kelime ve Boolean (VE/VEYA) arama stratejisiyle literatür matrisi",
+        "5 satırlı literatür sentez matrisi, akademik arama kılavuzu"
+      ],
+      [
+        "Değişken Kontrolü & Deney / Araştırma Deseni",
+        "Araştırmasında bağımsız değişken, bağımlı değişken, kontrol değişkenleri ile deney/kontrol grubunu veya mühendislik test ölçütlerini tanımlama",
+        "Verilen 3 örnek deney ile kendi projesindeki tüm değişken türlerini en az 3/4 (%75) hata olmadan doğru sınıflandırıp test planı yazar.",
+        "Değişken kontrol matrisi ve 'Adil Test (Fair Test)' doğrulama atölyesi",
+        "Değişken tasarım şablonu, 3'lü örnek deney kartı"
+      ],
+      [
+        "Bilimsel Etik, Veli Onamı & Güvenlik Değerlendirmesi",
+        "İnsan/hayvan/çevre verisi içeren çalışmalarda anonimleştirme, bilgilendirilmiş gönüllü onamı ve laboratuvar güvenlik kurallarını planlama",
+        "TÜBİTAK 2204/2204-B etik kontrol listesindeki 6 temel etik kuralı (gizlilik, zarar vermeme, intihal önleme, telif) projesine %100 uygular.",
+        "TÜBİTAK proje rehberi etik kontrol listesi ve örnek onam formu incelemesi",
+        "6 maddelik proje etik kontrol listesi, anonim veri toplama kılavuzu"
+      ],
+      [
+        "Veri Toplama Aracı Geliştirme & Pilot Uygulama",
+        "Ölçüm çizelgesi, deney gözlem protokolü veya 5'li Likert anket maddeleri hazırlayıp 5 kişilik pilot uygulamayla anlaşılırlığını test etme",
+        "Pilot test sonucunda tespit ettiği en az 2 belirsiz maddeyi veya ölçüm hatasını düzelterek nihai veri toplama aracını belgeler.",
+        "Pilot test → geri bildirim → revizyon döngülü araç geliştirme atölyesi",
+        "Anket/ölçüm protokol şablonu, pilot revizyon günlüğü"
+      ],
+      [
+        "İstatistiksel Veri Analizi & Bulgu Yorumlama",
+        "Toplanan nicel/nitel verileri tablo, yüzde, ortalama, standart sapma veya tema kodlamasıyla analiz edip hipotezle karşılaştırma",
+        "Ham veriden en az 2 doğru grafik/tablo ve hipotezin desteklenip desteklenmediğini açıklayan 4 kanıtlı bulgu cümlesi yazar.",
+        "Korelasyon ≠ Nedensellik ayrımıyla nesnel bulgu yorumlama eğitimi",
+        "Veri analiz şablonu, grafik ve bulgu kalite kontrol listesi"
+      ],
+      [
+        "Zaman Çizelgesi (Gantt), İş Paketi & Bütçe Planı",
+        "Proje sürecini 4–6 iş paketine bölerek haftalık Gantt şeması, sorumlu paylaşımı ve gerçekçi malzeme-maliyet bütçesi hazırlama",
+        "Gantt şeması, risk-önlem satırı ve kalem bazlı bütçe tablosunu eksiksiz oluşturup proje boyunca haftalık ilerleme kaydı tutar.",
+        "İş Kırılım Yapısı (WBS) ve TEKNOFEST/TÜBİTAK proje yönetim şablonu",
+        "Haftalık Gantt şeması, kalem bazlı maliyet/bütçe şablonu"
+      ],
+      [
+        "TÜBİTAK / TEKNOFEST Standart Teknik Rapor Yazımı",
+        "Özet, Amaç, Giriş, Yöntem, Bulgular, Sonuç-Tartışma, Öneriler ve Kaynakça bölümlerini bilimsel dil ve biçim kurallarına uygun yazma",
+        "8 zorunlu bölümden oluşan proje raporunu edilgen/nesnel akademik dil ve tutarlı biçimlendirme rubriğinden ≥%80 puanla tamamlar.",
+        "Bölüm bazlı kelime/sayfa sınırı ve değerlendirme ölçütü eşleştirmesi",
+        "Standart proje raporu şablonu, 8 bölümlü teknik rapor rubriği"
+      ],
+      [
+        "APA / IEEE Kaynakça Yönetimi & Özgünlük Denetimi",
+        "Metin içi tüm alıntı ve şekil/tablo referanslarını APA veya IEEE standardıyla eşleştirip doğrudan kopyalamadan kendi cümlesiyle aktarma",
+        "En az 6 kaynağın metin içi atıf ve kaynakça listesini eksiksiz eşleştirir; kendi metninde özgün sentez oranını korur.",
+        "Parafraz (kendi cümlesiyle yeniden yazma) atölyesi ve atıf eşleştirme kontrolü",
+        "APA/IEEE hızlı atıf kılavuzu, kaynakça çapraz kontrol listesi"
+      ],
+      [
+        "Fikrî Mülkiyet, Patent & Faydalı Model Okuryazarlığı",
+        "Patent, faydalı model, tasarım tescili ve açık kaynak (MIT/CC) farklarını tanıyıp kendi buluş fikri için ön benzerlik taraması yapma",
+        "Verilen 4 fikrî mülkiyet kavramını doğru eşleştirir ve TürkPatent/Google Patents üzerinde en az 3 benzer çözüm taraması raporlar.",
+        "Örnek patent özet incelemesi ve 'Mevcut Çözümden Farkım Nedir?' tablosu",
+        "Fikrî mülkiyet karşılaştırma kartı, patent ön tarama çalışma föyü"
+      ],
+      [
+        "Bilimsel Poster & Görsel İletişim Tasarımı",
+        "Projenin amacını, yöntem akışını, temel grafiğini ve sonucunu 2 metreden okunabilir hiyerarşik 1 bilimsel postere sığdırma",
+        "Bilimsel poster tasarımını görsel denge, okunabilirlik, veri netliği ve eksiksiz başlık ölçütlerinden ≥%80 rubrik puanıyla üretir.",
+        "3 sütunlu bilimsel poster ızgarası ve '%30 boş alan' görsel tasarım ilkesi",
+        "Poster tasarım şablonu, 5 ölçütlü poster değerlendirme rubriği"
+      ],
+      [
+        "Jüri Sunumu, Süre Yönetimi & Eleştirel Soru Savunması",
+        "Projeyi 5 dakikada akıcı biçimde sunup jürinin yöntem, kısıtlılık, maliyet ve ölçeklenebilirlik sorularını veriye dayanarak yanıtlama",
+        "5 dk (±30 sn) süreli prova sunumunu tamamlar ve yöneltilen 5 zorlu jüri sorusundan en az 4/5'ini (%80) bilimsel gerekçeyle yanıtlar.",
+        "Kronometreli jüri simülasyonu ve 'Sınırlılığı Kabul Et + Gelişim Yolunu Sun' tekniği",
+        "5'li jüri soru bankası, 6 ölçütlü sunum ve savunma rubriği"
+      ]
+    ],
+    "ZEP / BİLSEM · Görsel Sanatlar ve Müzik Özel Yetenek Zenginleştirme": [
+      [
+        "İleri Gözlemsel Çizim · Oran, Işık-Gölge & Hacim",
+        "Canlı model veya natürmort üzerinde ölçüm alma, 5 basamaklı ton skalası (valör) ve ışık-gölge geçişleriyle 3 boyutlu hacim oluşturma",
+        "5 tonlu valör skalasını uygulayarak tamamladığı gözlemsel çizimde oran, perspektif ve hacim ölçütlerinden ≥%80 rubrik puanı alır.",
+        "Kör kontur → konstrüksiyon çizimi → 5 basamaklı tarama/tonlama atölyesi",
+        "Dereceli çizim kalemleri (2H–6B), 5'li valör kartı, gözlem natürmortu"
+      ],
+      [
+        "Kavramsal Sanat & Görsel Metaforla Özgün Kompozisyon",
+        "Soyut bir temayı (zaman, hafıza, ekoloji, kimlik) klişe semboller yerine özgün görsel metafor ve altın oran/denge kurgusuyla ifade etme",
+        "Ön eskiz defterinde en az 3 farklı kompozisyon denemesi üretip seçtiği metaforik eseri 1 paragraflık sanatçı açıklamasıyla sunar.",
+        "Beyin fırtınasından görsel metafora dönüşüm ve 3 küçük taslak (thumbnail) çalışması",
+        "Eskiz defteri, kompozisyon ızgara kartları, sanatçı beyanı şablonu"
+      ],
+      [
+        "Deneysel Teknikler & Karma Medya (Mixed Media)",
+        "Baskı, kolaj, suluboya, mürekkep veya doku katmanlarından en az 2 farklı tekniği bilinçli estetik uyumla tek eserde birleştirme",
+        "Karma medya deney kartı sonrası ürettiği nihai çalışmada malzeme uyumu ve teknik hâkimiyet rubriğinden ≥%80 puan alır.",
+        "Malzeme etkileşim test kartı (ıslak/kuru/dokulu) ve katmanlı çalışma",
+        "Karma medya boya/mürekkep/doku seti, deney test kartı, rubrik"
+      ],
+      [
+        "Dijital İllüstrasyon, Hareketli Grafik veya Fotoğraf Serisi",
+        "Dijital çizim tableti veya fotoğraf makinesi/telefonla kadraj, ışık ve renk düzenleme ilkelerini kullanarak 3 karelik görsel hikâye üretme",
+        "Aynı tema etrafında bütünlük taşıyan 3 karelik dijital/fotoğraf serisini teknik netlik ve anlatı gücü ölçütlerinden ≥%80 puanla tamamlar.",
+        "Üçler kuralı, derinlik ve renk paleti uyumu odaklı dijital görsel atölye",
+        "Dijital çizim/fotoğraf aracı, 3 karelik hikâye panosu (storyboard)"
+      ],
+      [
+        "Karşılaştırmalı Sanat Tarihi & Eleştirel Analiz",
+        "Farklı dönem veya kültürlerden 2 sanat eserini biçim, simge, toplumsal bağlam ve teknik yönünden karşılaştırmalı inceleme",
+        "Seçtiği 2 eseri 4 eleştiri boyutunda (betimleme, çözümleme, bağlam, özgün yargı) en az 1 sayfalık karşılaştırmalı metinle değerlendirir.",
+        "Venn diyagramlı karşılaştırmalı sanat eleştirisi ve dönem bağlamı araştırması",
+        "Eser karşılaştırma föyü, sanat tarihi referans görselleri"
+      ],
+      [
+        "İleri Ritim, Aksak Ölçü (5/8, 7/8, 9/8) & Poliritim",
+        "Türk müziği ve dünya müziğindeki 5/8, 7/8, 9/8 aksak ölçüleri çözümleyip beden perküsyonu veya çalgıyla 4 ölçülük ritim üretme",
+        "Verilen 4 aksak ölçü kalıbından en az 3/4'ünü (%75) metronom eşliğinde doğru vurgu dağılımıyla (ör. 2+2+3) icra eder.",
+        "Vurgu gruplaması (2'li–3'lü bloklar) ile aksak ölçü çözümleme ve eşlik",
+        "Metronom, aksak ölçü ritim kartları, perküsyon/çalgı seti"
+      ],
+      [
+        "İşitsel Kulak Eğitimi · Aralık, Akor & Ezgi Diktesi",
+        "Dinlediği 4 ölçülük kısa ezgiyi veya majör/minör akor ile temel aralıkları (3'lü, 5'li, 8'li) işitsel olarak ayırt edip notaya/şemaya dökme",
+        "Sunulan 8 aralık/akor tanıma örneğinden en az 6/8'ini (%75) doğru adlandırır ve 2 ölçülük basit ezgiyi doğru yazar/çalar.",
+        "Tanıdık melodi referanslarıyla aralık kodlama ve kademeli kulak diktesi",
+        "Piyano/klavye veya kulak eğitimi uygulaması, porte defteri"
+      ],
+      [
+        "Özgün Motif Geliştirme & Kısa Beste / Düzenleme",
+        "4–8 ölçülük özgün bir melodi veya ritim motifi oluşturup tekrar, varyasyon veya karşıt bölüm (A–B–A) tekniğiyle kısa parça besteleme",
+        "Oluşturduğu en az 8 ölçülük özgün besteyi nota veya dijital kayıt olarak belgeler ve form/dinamik işaretlerini eksiksiz uygular.",
+        "Motif → Çeşitleme (ritmik/melodik değişim) → Form kurgusu beste atölyesi",
+        "Nota yazım yazılımı (MuseScore) / porte kâğıdı, beste rubriği"
+      ],
+      [
+        "Müzik Teknolojisi & Çok Kanallı Kayıt (DAW Temeli)",
+        "Dijital ses işleme aracında (BandLab, GarageBand, Audacity vb.) en az 3 katmanlı (ritim + armoni + melodi) temiz ses kaydı/düzenleme yapma",
+        "Ürettiği 30–60 saniyelik 3 kanallı dijital müzik projesinde ses dengesi, tempo uyumu ve temiz kurgu ölçütlerinden ≥%80 puan alır.",
+        "Çok kanallı DAW arayüzünde katmanlı düzenleme ve miksaj temelleri",
+        "DAW yazılımı, kulaklık/mikrofon, 4 ölçütlü ses prodüksiyon rubriği"
+      ],
+      [
+        "Müzikte İfade, Dinamikler & Bireysel/Oda Müziği İcrası",
+        "Seçtiği 1 eseri tempo, gürlük (p–mf–f), artikülasyon ve doğru nefes/duruşla bireysel veya 2–3 kişilik oda müziği grubunda icra etme",
+        "Hazırladığı 2–3 dakikalık icrada teknik doğruluk, müzikal ifade ve grup uyumu ölçütlerinden ≥%80 performans puanı alır.",
+        "Kayıt alarak öz dinleme → mikro bölüm provası → tam icra döngüsü",
+        "Enstrüman/nota partisyonu, ses kayıt cihazı, icra rubriği"
+      ],
+      [
+        "Disiplinler Arası Sanat–Bilim / Sanat–Müzik Projesi",
+        "Ses dalgaları–görsel desen, fraktal geometri–resim veya müzik–dijital hikâye gibi sanatla bilimi/teknolojiyi birleştiren 1 özgün proje üretme",
+        "Disiplinler arası tasarım sürecini, 2 alan arasındaki kavramsal bağı ve nihai ürünü 4 ölçütlü rubrikten ≥%80 puanla sunar.",
+        "Sanat–STEM kesişim atölyesi (altın oran, akustik, dijital sanat)",
+        "Proje tasarım günlüğü, disiplinler arası değerlendirme rubriği"
+      ],
+      [
+        "Küratörlük, Sanatçı Portfolyosu & Sergi / Resital Sunumu",
+        "Dönem boyunca ürettiği en az 5 özgün görsel/müzik çalışmasını tematik sıraya dizip sanatçı manifestosuyla okul/BİLSEM sergisinde sunma",
+        "5 eserlik seçkiyi künye, üretim süreci belgeleri ve 3 dakikalık küratöryel sunumla portfolyo rubriğinden ≥%85 puanla tamamlar.",
+        "Dijital/fiziksel portfolyo küratörlüğü ve akran eleştirisi (kritik) oturumu",
+        "Portfolyo şablonu, eser künye kartları, sergi/resital sunum rubriği"
+      ]
+    ],
+    "ZEP / BİLSEM · Özel Yeteneklilerde SDB (Mükemmeliyetçilik, Liderlik ve 2e)": [
+      [
+        "Sağlıklı Çaba vs. Yıkıcı Mükemmeliyetçilik Ayrımı",
+        "Yüksek standart koyma ile 'Hata yaparsam başarısızım' felaketleştirmesi arasındaki farkı kendi 3 akademik/sanatsal durumunda tanımlama",
+        "Verilen 6 düşünce kartını sağlıklı/yıkıcı mükemmeliyetçilik olarak en az 5/6 (%83) ayırır ve kendi 2 yıkıcı düşüncesini dengeli cümleye dönüştürür.",
+        "2 sütunlu 'Gelişim Odaklı Mükemmellik vs. Felç Eden Mükemmeliyetçilik' çalışması",
+        "6'lı düşünce kartı, kişisel yeniden çerçeveleme föyü"
+      ],
+      [
+        "Hata Yapma Toleransı & 'Yeterince İyi Taslak' Kuralı",
+        "Mükemmel olmayacak kaygısıyla görevi ertelemek yerine 15 dakikalık bilinçli 'Kusurlu İlk Taslak' çıkarıp ardından iyileştirme",
+        "Ertelediği 3 proje/ödev görevinden en az 3/3'ünde (%100) zamanında ilk taslağı üretip 1 iyileştirme turuyla teslim eder.",
+        "'Önce Bitir, Sonra Parlat' 2 aşamalı erteleme kırıcı çalışma protokolü",
+        "İlk taslak zamanlayıcısı, 3 görevlik süreç takip kartı"
+      ],
+      [
+        "Asenkron Gelişim & Duygusal Yoğunluk Farkındalığı",
+        "Bilişsel hız ile duygusal/sosyal veya motor hız arasındaki eş zamansızlığı (asenkron gelişim) ve aşırı duyarlılıkları kendi profilinde tanıma",
+        "Kişisel 'Güçlü Yanlar – Gelişen Yanlar – Duyusal/Duygusal Hassasiyetler' haritasını eksiksiz doldurup 2 denge stratejisi belirler.",
+        "Özel yeteneklilerde asenkron gelişim ve Dabrowski duyarlılık alanları rehberliği",
+        "Kişisel profil haritası, 2'li duygu düzenleme strateji kartı"
+      ],
+      [
+        "İki Kere Farklılık (2e) · Güçlü Yandan Destekle Öz Savunuculuk",
+        "Üstün potansiyel ile eşlik eden öğrenme/dikkat/duyusal güçlüğün (2e) bir arada olabileceğini kavrayıp hem zenginleştirme hem uyarlama talep etme",
+        "Kişisel öğrenme profilinde en az 2 güçlü yetenek alanını ve 2 destek/uyarlama ihtiyacını eksiksiz netleştirip 2/2 (%100) rol canlandırmada saygılı biçimde ifade eder.",
+        "Güç temelli 2e profilleme ('Ne Zaman Parlarım / Ne Zaman Desteğe İhtiyaç Duyarım?')",
+        "2e kişisel öğrenme profili kartı, öğretmen-öğrenci iletişim şablonu"
+      ],
+      [
+        "Farklı Öğrenme Hızlarına Saygı & Akran Empatisi",
+        "Sınıf içi grup çalışmalarında hızlı sonuca ulaştığında sabırsızlanmak veya kontrolü tek başına almak yerine akranının hızına alan açma",
+        "4 karma grup etkinliğinden en az 3/4'ünde (%75) arkadaşlarının fikrini dinleme, söz kesmeme ve eşit görev paylaşımı sergiler.",
+        "'Tek Başına Hızlı vs. Birlikte Güçlü' grup dinamikleri ve kolaylaştırıcı rolü",
+        "Grup etkileşimi öz değerlendirme rubriği, kolaylaştırıcı soru kartları"
+      ],
+      [
+        "Empatik & Hizmetkâr Liderlik Becerileri",
+        "Proje veya kulüp ekibinde emir vermek yerine her üyenin güçlü yönünü fark ederek görev dağıtan ve yapıcı geri bildirim veren liderlik uygulama",
+        "Liderlik/koordinatörlük üstlendiği 1 ekip görevinde akran geri bildirim formundan dinleme, adalet ve destek ölçütlerinde ≥%80 puan alır.",
+        "Sandviç geri bildirim (Takdir → Öneri → Destek) ve demokratik toplantı yönetimi",
+        "Ekip görev dağılım tablosu, akran liderlik geri bildirim formu"
+      ],
+      [
+        "Varoluşsal / Küresel Kaygıyı Eyleme Dönüştürme",
+        "İklim krizi, adaletsizlik veya gelecek kaygısı gibi büyük konularda çaresizlik hissetmek yerine kendi etki alanında 1 somut mikro eylem seçme",
+        "'Kontrol Alanım vs. Kaygı Alanım' çemberinde en az 3/3 (%100) konuyu ayrıştırıp kontrol alanından seçtiği 1 somut eylemi ardışık 2 hafta uygular.",
+        "Stephen Covey Etki Çemberi çalışması ve somut mikro katkı planı",
+        "Etki–Kaygı Çemberi şablonu, 2 haftalık mikro eylem günlüğü"
+      ],
+      [
+        "Çoklu İlgi Alanlarını Önceliklendirme & Denge",
+        "Aynı anda çok fazla proje, kurs ve yarışmaya girip tükenmek yerine 1 dönem için en fazla 2 ana odak + 1 dinlenme hobisi seçme",
+        "Dönemlik zaman-enerji bütçesinde okul, BİLSEM/proje, uyku ve serbest zaman dengesini 4 haftanın en az 3/4'ünde (%75) korur.",
+        "Haftalık enerji pastası ve 'Neye Hayır Diyeceğim?' önceliklendirme matrisi",
+        "Haftalık denge çizelgesi, önceliklendirme (Önem–Zaman) matrisi"
+      ],
+      [
+        "Yapıcı Eleştiriyi Kimlikten Ayırarak Kabul Etme",
+        "Jüri, öğretmen veya akran eleştirisini 'Ben yetersizim' yerine 'Çalışmamı geliştirecek veri' olarak görüp savunmaya geçmeden 1 eylem çıkarma",
+        "Aldığı 3 proje/performans geri bildiriminden en az 3/3'ünde (%100) savunmacı tepki vermeden en az 1 somut iyileştirme notu çıkarır.",
+        "'Ürün ≠ Kişilik' ayrımı ve geri bildirim ayrıştırma (Ne doğru? Ne gelişebilir?)",
+        "Geri bildirim yansıtma formu, gelişim odaklı yanıt kartları"
+      ],
+      [
+        "Uzun Vadeli Tutku, Mentorluk & Kariyer Vizyonu",
+        "İlgi duyduğu 2 disiplinler arası alan için 1 üniversite/sektör mentoru veya güvenilir kaynak araştırıp 1 yıllık kişisel gelişim haritası oluşturma",
+        "1 yıllık kişisel gelişim ve mentorluk yol haritasında 3 somut öğrenme hedefi, 2 kaynak/topluluk ve 1 çıktı hedefini eksiksiz planlar.",
+        "Kişisel vizyon panosu ve mentor görüşmesi için 5 nitelikli soru hazırlığı",
+        "1 yıllık gelişim yol haritası şablonu, mentor görüşme soru kartı"
       ]
     ]
   }
