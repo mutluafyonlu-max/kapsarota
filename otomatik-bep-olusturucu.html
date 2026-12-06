@@ -101,7 +101,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     <p>Sınıf düzeyini, dersi ve öğrencinin beceri puanlarını (1–5) seçin; sistem 2026–2027 Türkiye Yüzyılı Maarif Modeli (TYMM) öğrenme çıktıları, destekleme/zenginleştirme farklılaştırması, ölçme araçları ve 4 haftalık izleme çizelgesiyle Word (.doc) taslağınızı otomatik hazırlasın.</p>
     <div class="hero-badges">
       <span class="hero-badge">🔒 Üyeliksiz Araç · Form Verileri Tarayıcınızda İşlenir</span>
-      <span class="hero-badge">📘 2026–2027 TYMM & Özel Eğitim · 17 Kademe · 206 Ders Seti · 1410 Amaç</span>
+      <span class="hero-badge">📘 2026–2027 TYMM & Özel Eğitim · 17 Kademe · 206 Ders Seti · 2562 Amaç</span>
     </div>
   </div>
 
@@ -303,7 +303,7 @@ const dbCache={};
 async function loadBand(band){
   if(dbCache[band]) return dbCache[band];
   try{
-    const res=await fetch('bep-data-'+band+'.json?v=5');
+    const res=await fetch('bep-data-'+band+'.json?v=6');
     if(!res.ok) throw new Error('HTTP '+res.status);
     const data=await res.json();
     dbCache[band]=data;
