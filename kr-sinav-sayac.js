@@ -1,8 +1,8 @@
 /* KapsaRota Sınav Rotası v1.0 | Tarihler: 02.12.2026 resmî takvimleri.
    Tarihleri aşağıdaki tek listede düzenleyin. Saatler açıklanmadığından hedef, sınav gününün Türkiye saatiyle 00:00 başlangıcıdır. */
 (()=>{'use strict';
-const OSYM='https://www.osym.gov.tr/Sayfa/SinavTakvimi/canonical';
-const MEB='https://www.meb.gov.tr/lgs-kapsamindaki-merkezi-sinavin-tarihi-belli-oldu//haber/42348/tr';
+const OSYM='https://www.osym.gov.tr/Sayfa/SinavTakvimi';
+const MEB='https://www.meb.gov.tr/lgs-kapsamindaki-merkezi-sinavin-tarihi-belli-oldu/haber/42348/tr';
 const groups=[
  {key:'yks',name:'YKS',title:'YKS’ye',source:OSYM,events:[['2027-06-19','YKS · TYT'],['2027-06-20','YKS · AYT / YDT']]},
  {key:'lgs',name:'LGS',title:'LGS’ye',source:MEB,events:[['2027-06-13','LGS · Merkezî sınav']]},
