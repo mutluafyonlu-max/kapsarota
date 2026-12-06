@@ -764,6 +764,8 @@ document.getElementById('copyBep').addEventListener('click',()=>{
   }catch(_){}
 
   const fromKdf=new URLSearchParams(window.location.search).get('from')==='kdf';
+  const LEGACY_KDF_GRADE={'İlkokul':'3','Ortaokul':'5','Lise':'9'};
+  const KDF_STATE_TO_SCORE={hayir:1, kismen:3, evet:5};
   let kdfData=null;
   try{
     const raw=localStorage.getItem(KDF_KEY);
@@ -774,31 +776,87 @@ document.getElementById('copyBep').addEventListener('click',()=>{
       const list=document.getElementById('krKdfNeeds');
       if(banner && sum && list){
         banner.hidden=false;
-        sum.textContent=`Anonim Kod: ${kdfData.code||'—'} · Kademe: ${kdfData.grade||'—'} · Alan: ${kdfData.area||'—'} · Haftalık %40 Destek Odası Üst Sınırı: En fazla ${kdfData.maxSupport||14} saat (${kdfData.hours||35} ders saati üzerinden).`;
+        const gShow=kdfData.gradeLabel||kdfData.grade||'—';
+        const dShow=kdfData.diagLabel?(' · Profil: '+kdfData.diagLabel):'';
+        const aShow=kdfData.areaLabel||kdfData.area||'—';
+        const scCount=Array.isArray(kdfData.mappedScores)?kdfData.mappedScores.length:0;
+        sum.textContent=`Anonim Kod: ${kdfData.code||'—'} · Kademe: ${gShow}${dShow} · Alan: ${aShow} · Haftalık %40 Destek Odası Üst Sınırı: En fazla ${kdfData.maxSupport||14} saat (${kdfData.hours||35} ders saati üzerinden)${scCount?' · '+scCount+' beceri 1–5 puana eşlendi':''}.`;
         list.innerHTML='';
-        (kdfData.needs||[]).slice(0,10).forEach(n=>{
+        (kdfData.needs||[]).slice(0,12).forEach(n=>{
           const li=document.createElement('li');
-          li.textContent=`[${n.status}] ${n.text}`;
+          const scTxt=n.score?(' → BEP '+n.score+'/5'):'';
+          li.textContent=`[${n.status}${scTxt}] ${n.text}`;
           list.appendChild(li);
         });
       }
     }
   }catch(_){}
 
+  function pickSmartEnvFromKdf(gVal, dVal){
+    if(gVal==='oe1'||gVal==='oe2'||gVal==='oe3') return 'Özel Eğitim Uygulama Okulu (I–III. Kademe)';
+    if(gVal==='oem') return 'Özel Eğitim Meslek Okulu';
+    if(dVal==='zep') return 'Bilim ve Sanat Merkezi (BİLSEM)';
+    if(dVal==='suregen') return 'Evde / Hastanede Eğitim Ortamı';
+    return 'Genel Eğitim Sınıfı + Destek Eğitim Odası';
+  }
+
   (async()=>{
-    if(savedDraft){
+    if(kdfData && (fromKdf || !savedDraft)){
+      isRestoring=true;
+      try{
+        const codeEl=document.getElementById('bepCode');
+        if(codeEl && kdfData.code) codeEl.value=kdfData.code;
+
+        const mappedG=LEGACY_KDF_GRADE[kdfData.grade]||kdfData.grade;
+        if(mappedG && Array.from(gradeEl.options).some(o=>o.value===mappedG)){
+          gradeEl.value=mappedG;
+        }
+        if(kdfData.diag && Array.from(diagEl.options).some(o=>o.value===kdfData.diag)){
+          diagEl.value=kdfData.diag;
+        }
+        const pType=(kdfData.programType==='ZEP' || diagEl.value==='zep')?'ZEP':'BEP';
+        typeEl.value=pType;
+
+        const envEl=document.getElementById('bepEnv');
+        const smartEnv=pickSmartEnvFromKdf(gradeEl.value, diagEl.value);
+        if(envEl && Array.from(envEl.options).some(o=>o.value===smartEnv)){
+          envEl.value=smartEnv;
+        }
+
+        if(typeof DIAG_PRESETS!=='undefined' && DIAG_PRESETS[diagEl.value]){
+          if(behavEl) behavEl.value=DIAG_PRESETS[diagEl.value].behav;
+          if(supportSvcEl){
+            if(kdfData.maxSupport){
+              const basePreset=DIAG_PRESETS[diagEl.value].support;
+              supportSvcEl.value=String(gradeEl.value).startsWith('oe')
+                ?(basePreset+' · KDF %40 Referans: En fazla '+kdfData.maxSupport+' saat')
+                :('Destek Eğitim Odası (Haftalık en fazla '+kdfData.maxSupport+' saat — %40 sınırı · '+diagEl.options[diagEl.selectedIndex].text.split('—')[0].trim()+')');
+            }else{
+              supportSvcEl.value=DIAG_PRESETS[diagEl.value].support;
+            }
+          }
+        }else if(supportSvcEl && kdfData.maxSupport){
+          supportSvcEl.value=`Destek Eğitim Odası (Haftalık en fazla ${kdfData.maxSupport} saat — %40 sınırı)`;
+        }
+
+        let kdfScores=null;
+        if(Array.isArray(kdfData.mappedScores) && kdfData.mappedScores.length){
+          kdfScores=kdfData.mappedScores;
+        }else if(Array.isArray(kdfData.states) && kdfData.states.length){
+          kdfScores=kdfData.states.map(s=>KDF_STATE_TO_SCORE[s]||1);
+        }
+        await syncGradeSubjects(pType==='ZEP', typeof kdfData.area==='string'?kdfData.area:undefined, kdfScores);
+      }finally{
+        isRestoring=false;
+      }
+      if(fromKdf){
+        saveDraftNow();
+        if(typeof notify==='function') notify('KDF verileri, profil ve 1–5 puanlar Otomatik BEP formuna aktarıldı.');
+      }
+    }else if(savedDraft){
       await applyDraft(savedDraft, false);
     }else{
       try{ await syncGradeSubjects(false); }finally{ isRestoring=false; }
-    }
-    if(kdfData && (!savedDraft || fromKdf)){
-      const codeEl=document.getElementById('bepCode');
-      if(codeEl && kdfData.code) codeEl.value=kdfData.code;
-      const supEl=document.getElementById('bepSupportSvc');
-      if(supEl && kdfData.maxSupport && !supEl.value.includes('saat')){
-        supEl.value=`Destek Eğitim Odası (Haftalık en fazla ${kdfData.maxSupport} saat — %40 sınırı)`;
-      }
-      if(fromKdf) saveDraftNow();
     }
   })();
 

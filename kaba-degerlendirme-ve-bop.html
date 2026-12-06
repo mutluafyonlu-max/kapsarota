@@ -15,12 +15,17 @@
 .hero h1{font-size:clamp(24px,4vw,36px);line-height:1.18;margin:.25em 0}
 .hero p{color:#f6dfec;margin:8px 0 0}
 .kdf-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:1px solid #e7dbe3;border-radius:11px;background:#fffcfd;margin-top:8px}
-.kdf-btns{display:flex;gap:6px}
+.kdf-text{flex:1 1 300px;min-width:0}
+.kdf-text strong{display:block;font-size:14.5px;color:#231b26}
+.kdf-text span.kdf-desc{display:block;font-size:13px;color:#5d4e63;margin-top:2px}
+.kdf-tag{display:inline-block;padding:2px 8px;border-radius:999px;background:#f3e5ee;color:#761c4c;font-size:11.5px;font-weight:700;margin-bottom:4px}
+.kdf-btns{display:flex;flex-wrap:wrap;gap:6px}
 .kbtn{padding:6px 12px;border-radius:8px;border:1px solid #d7c3d0;background:#fff;color:#481332;font:700 13px inherit;cursor:pointer}
 .kbtn[data-st="evet"][aria-pressed="true"]{background:#14633e;color:#fff;border-color:#14633e}
 .kbtn[data-st="kismen"][aria-pressed="true"]{background:#a85514;color:#fff;border-color:#a85514}
 .kbtn[data-st="hayir"][aria-pressed="true"]{background:#a62639;color:#fff;border-color:#a62639}
 .calc-pill{display:inline-block;padding:8px 14px;border-radius:10px;background:#eef6f8;color:#123f50;font-weight:700;font-size:14px;margin-top:10px}
+.kdf-meta-pill{display:inline-block;padding:6px 12px;border-radius:9px;background:#f6edf3;color:#481332;font-weight:650;font-size:13.5px;margin-top:8px}
 .out-box{border:1.5px solid #c99fb8;border-radius:14px;padding:20px;background:#fff;margin-top:14px}
 @media(max-width:768px){header{position:static}section,[id]{scroll-margin-top:16px}}
 @media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}section{border:0;padding:0;margin:0}.out-box{border:0;padding:0}}
@@ -68,20 +73,90 @@
     <div class="eyebrow">KapsaRota · Uçtan Uca Özel Eğitim Akışı</div>
     <h1>Kaba Değerlendirme (KDF), BÖP ve Destek Eğitim Odası Çizelgesi</h1>
     <p>Öğrencinin yapabildiklerini ve destek gerektiren becerilerini işaretleyin; sistem <strong>KDF özetini</strong>, <strong>Bireyselleştirilmiş Öğretim Planı (BÖP)</strong> basamaklarını ve <strong>MEB %40 saat sınırlı Destek Eğitim Odası çizelgesini</strong> tek Word (.doc) belgesinde üretsin.</p>
-    <div style="display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 12px;border-radius:999px;background:#ffffff24;border:1px solid #ffffff45;font-size:12.5px;font-weight:700;color:#fff">🔒 Üyeliksiz · Form Verileri Tarayıcınızda İşlenir · Sunucuya Veri Gönderilmez</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+      <span style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#ffffff24;border:1px solid #ffffff45;font-size:12.5px;font-weight:700;color:#fff">🔒 Üyeliksiz · Form Verileri Tarayıcınızda İşlenir</span>
+      <span style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#ffffff24;border:1px solid #ffffff45;font-size:12.5px;font-weight:700;color:#fff">📘 17 Kademe · 219 Ders + 29 Tanı/ZEP Modülü · 3034 Beceri</span>
+    </div>
   </div>
 
   <section class="no-print">
-    <h2>1. Adım · Öğrenci Kodu, Ders ve Destek Eğitim Odası Hesabı</h2>
+    <h2>1. Adım · Öğrenci Kodu, Kademe, Tanı Profili ve Destek Odası Hesabı</h2>
     <div class="form-grid">
-      <label class="field">Öğrenci Kodu (Anonim)<input type="text" id="kCode" value="ÖĞR-01"></label>
-      <label class="field">Kademe<select id="kGrade"><option>İlkokul</option><option selected>Ortaokul</option><option>Lise</option></select></label>
-      <label class="field">Değerlendirme Alanı<select id="kArea"><option value="okuma">Okuma-Yazma ve Anlama</option><option value="mat">Matematik ve İşlem</option><option value="fen">Fen Bilimleri / Hayat Bilgisi</option><option value="sosyal">Sosyal İletişim ve Ders Katılımı</option><option value="ozbakim">Öz-Bakım ve Günlük Yaşam</option></select></label>
+      <label class="field">Öğrenci Kodu (Anonim)<input type="text" id="kCode" value="ÖĞR-01" maxlength="20" placeholder="Gerçek ad girmeyin"></label>
+      <label class="field">Kademe / Sınıf Düzeyi (2026–2027)
+        <select id="kGrade">
+          <optgroup label="Okul Öncesi">
+            <option value="0">Okul Öncesi (TYMM · 36–72 Ay)</option>
+          </optgroup>
+          <optgroup label="İlkokul">
+            <option value="1">1. Sınıf (TYMM)</option>
+            <option value="2">2. Sınıf (TYMM)</option>
+            <option value="3">3. Sınıf (TYMM)</option>
+            <option value="4">4. Sınıf (Mevcut Program)</option>
+          </optgroup>
+          <optgroup label="Ortaokul">
+            <option value="5" selected>5. Sınıf (TYMM)</option>
+            <option value="6">6. Sınıf (TYMM)</option>
+            <option value="7">7. Sınıf (TYMM)</option>
+            <option value="8">8. Sınıf (Mevcut Program)</option>
+          </optgroup>
+          <optgroup label="Lise (Ortaöğretim)">
+            <option value="9">9. Sınıf (TYMM)</option>
+            <option value="10">10. Sınıf (TYMM)</option>
+            <option value="11">11. Sınıf (TYMM)</option>
+            <option value="12">12. Sınıf (Mevcut Program)</option>
+          </optgroup>
+          <optgroup label="Özel Eğitim Uygulama / Meslek Okulu">
+            <option value="oe1">Özel Eğitim Uygulama · I. Kademe</option>
+            <option value="oe2">Özel Eğitim Uygulama · II. Kademe</option>
+            <option value="oe3">Özel Eğitim Uygulama · III. Kademe</option>
+            <option value="oem">Özel Eğitim Meslek Okulu</option>
+          </optgroup>
+        </select>
+      </label>
+      <label class="field">Tanı / İhtiyaç Profili
+        <select id="kDiag">
+          <option value="disleksi">Özel Öğrenme Güçlüğü — Disleksi (Okuma)</option>
+          <option value="disgrafi">Özel Öğrenme Güçlüğü — Disgrafi (Yazma)</option>
+          <option value="diskalkuli">Özel Öğrenme Güçlüğü — Diskalkuli (Matematik)</option>
+          <option value="dehb">Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB)</option>
+          <option value="osb">Otizm Spektrum Bozukluğu (OSB)</option>
+          <option value="zihin_hafif">Hafif Düzeyde Zihinsel Yetersizlik</option>
+          <option value="zihin_orta">Orta Düzeyde Zihinsel Yetersizlik</option>
+          <option value="zihin_agir">Ağır Düzeyde Zihinsel Yetersizlik</option>
+          <option value="gorme_az">Görme Yetersizliği (Az Gören)</option>
+          <option value="gorme_total">Görme Yetersizliği (Total / Braille)</option>
+          <option value="isitme">İşitme Yetersizliği</option>
+          <option value="dil_konusma">Dil ve Konuşma Güçlüğü</option>
+          <option value="bedensel">Bedensel / Ortopedik Yetersizlik</option>
+          <option value="suregen">Süreğen Hastalık / Evde Eğitim</option>
+          <option value="coklu">Çoklu Yetersizlik</option>
+          <option value="duygusal">Duygusal ve Davranışsal Uyum Güçlüğü</option>
+          <option value="zep">Özel Yetenekli Öğrenci (ZEP / BİLSEM)</option>
+        </select>
+      </label>
+      <label class="field">Değerlendirme Alanı
+        <select id="kArea">
+          <option value="okuma">Okuma-Yazma ve Anlama</option>
+          <option value="mat">Matematik ve İşlem</option>
+          <option value="fen">Fen Bilimleri / Hayat Bilgisi</option>
+          <option value="sosyal">Sosyal İletişim ve Ders Katılımı</option>
+          <option value="ozbakim">Öz-Bakım ve Günlük Yaşam</option>
+        </select>
+      </label>
       <label class="field">Haftalık Toplam Ders Saati<input type="number" id="kHours" value="35" min="10" max="45"></label>
     </div>
     <div class="calc-pill" id="hourCalc">MEB Md. 25/1 sınırı (%40): Öğrencinin haftalık ders saatine göre dinamik hesaplanır.</div>
+    <div class="kdf-meta-pill" id="kdfPoolInfo" aria-live="polite">BEP/ZEP veri havuzu yükleniyor...</div>
 
     <h3 style="margin-top:20px">2. Adım · Kaba Değerlendirme Formu (KDF) İşaretlemesi</h3>
+    <div class="note" style="margin:8px 0 10px"><strong>BEP 1–5 Puan Aktarım Kuralı:</strong> <strong>Destek Gerekli</strong> → <em>1 Puan (6 haftalık öncelikli hedef)</em> · <strong>İpucuyla</strong> → <em>3 Puan (4 haftalık öncelikli hedef)</em> · <strong>Yapabiliyor</strong> → <em>5 Puan (Güçlü yanlara yazılır, hedefe eklenmez)</em>.</div>
+    <div class="actions" style="margin-top:4px;margin-bottom:10px">
+      <button type="button" class="btn" id="kAllHayir">Tümünü Destek Gerekli</button>
+      <button type="button" class="btn" id="kAllKismen">Tümünü İpucuyla</button>
+      <button type="button" class="btn" id="kAllReset">Varsayılan</button>
+    </div>
+    <div style="margin:8px 0 10px"><input type="search" id="kdfSearch" placeholder="Bu alanda beceri ara (örn: Braille, PECS, kesir, paragraf, nefes)..." style="width:100%;padding:9px 12px;border:1px solid #d7c3d0;border-radius:9px;font:14px inherit;color:#231b26;background:#fff"></div>
     <div id="kdfList"></div>
     <div class="actions">
       <button type="button" class="btn primary" id="genKdfBtn">KDF + BÖP + Destek Odası Çizelgesi Oluştur →</button>
@@ -173,44 +248,127 @@ const BANK={
 };
 
 const DRAFT_KEY='kapsarota_kdf_draft_v1';
-const codeEl=document.getElementById('kCode'), gradeEl=document.getElementById('kGrade'), areaEl=document.getElementById('kArea'), listEl=document.getElementById('kdfList'), hEl=document.getElementById('kHours'), calcEl=document.getElementById('hourCalc');
-const DEFAULT_FIELDS={kCode:codeEl.value, kGrade:gradeEl.value, kArea:areaEl.value, kHours:hEl.value};
-const DEFAULT_STATES=['evet','kismen','hayir','hayir','kismen','evet','kismen','hayir','kismen','hayir'];
+const LEGACY_GRADE_MAP={'İlkokul':'3','Ortaokul':'5','Lise':'9'};
+const LEGACY_AREA_HINTS={
+  okuma:['Türkçe','Türk Dili','İşlevsel Okuma'],
+  mat:['Matematik','İşlevsel Matematik'],
+  fen:['Fen Bilimleri','Hayat Bilgisi','Biyoloji'],
+  sosyal:['Sosyal-Duygusal','SDB','İletişim'],
+  ozbakim:['Öz Bakım','Bağımsız Çalışma','Günlük Yaşam']
+};
+const BANK_LABELS={
+  okuma:'Okuma-Yazma ve Anlama',
+  mat:'Matematik ve İşlem',
+  fen:'Fen Bilimleri / Hayat Bilgisi',
+  sosyal:'Sosyal İletişim ve Ders Katılımı',
+  ozbakim:'Öz-Bakım ve Günlük Yaşam'
+};
+const STATE_TO_SCORE={hayir:1, kismen:3, evet:5};
+const STATE_LABEL={hayir:'Destek Gerekli', kismen:'İpucuyla', evet:'Yapabiliyor'};
 const VALID_STATES=new Set(['evet','kismen','hayir']);
-let states=DEFAULT_STATES.slice();
+
+function getBand(g){
+  if(String(g).startsWith('oe')) return 'ozelegitim';
+  const n=Number(g);
+  if(n===0) return 'okuloncesi';
+  if(n<=4) return 'ilkokul';
+  if(n<=8) return 'ortaokul';
+  return 'lise';
+}
+function getLevelLabel(g){
+  if(g==='oe1') return 'Özel Eğitim Uygulama · I. Kademe';
+  if(g==='oe2') return 'Özel Eğitim Uygulama · II. Kademe';
+  if(g==='oe3') return 'Özel Eğitim Uygulama · III. Kademe';
+  if(g==='oem') return 'Özel Eğitim Meslek Okulu';
+  if(g==='0') return 'Okul Öncesi';
+  return g+'. Sınıf';
+}
+function getDefaultHoursForGrade(g){
+  if(g==='0'||g==='1'||g==='2'||g==='3'||g==='4'||g==='oe1') return '30';
+  if(g==='5'||g==='6'||g==='7'||g==='8'||g==='oe2') return '35';
+  return '40';
+}
+
+const dbCache={};
+async function loadBand(band){
+  if(dbCache[band]) return dbCache[band];
+  try{
+    const res=await fetch('bep-data-'+band+'.json?v=7');
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    dbCache[band]=await res.json();
+    return dbCache[band];
+  }catch(_){ return null; }
+}
+let profilesCache=null;
+async function loadProfiles(){
+  if(profilesCache) return profilesCache;
+  try{
+    const res=await fetch('bep-data-profiller.json?v=3');
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    profilesCache=await res.json();
+    return profilesCache;
+  }catch(_){ return null; }
+}
+function getProfileModulesForDiag(profData, diagVal){
+  if(!profData || !profData._map || !profData.modules) return [];
+  const names=profData._map[diagVal];
+  if(!Array.isArray(names)) return [];
+  return names.filter(n=>Array.isArray(profData.modules[n])).map(n=>({name:n, items:profData.modules[n]}));
+}
+function bankToTuples(key){
+  const list=BANK[key]||BANK.okuma;
+  const lbl=BANK_LABELS[key]||'Temel Beceri';
+  return list.map(txt=>[lbl, txt, txt, 'Model olma, görsel/sözel ipucu ve ipucunu kademeli azaltma', 'Gözlem formu, çalışma kâğıdı']);
+}
+function resolveAreaItems(bandData, profData, g, areaVal){
+  if(profData && profData.modules && Array.isArray(profData.modules[areaVal])) return profData.modules[areaVal];
+  if(bandData && bandData[g] && Array.isArray(bandData[g][areaVal])) return bandData[g][areaVal];
+  if(BANK[areaVal]) return bankToTuples(areaVal);
+  return bankToTuples('okuma');
+}
+function makeDefaultStates(n){
+  const pattern=['evet','kismen','hayir','hayir','kismen','evet','kismen','hayir','kismen','hayir'];
+  return Array.from({length:n},(_,i)=>pattern[i%pattern.length]);
+}
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+const codeEl=document.getElementById('kCode');
+const gradeEl=document.getElementById('kGrade');
+const diagEl=document.getElementById('kDiag');
+const areaEl=document.getElementById('kArea');
+const listEl=document.getElementById('kdfList');
+const hEl=document.getElementById('kHours');
+const calcEl=document.getElementById('hourCalc');
+const poolInfoEl=document.getElementById('kdfPoolInfo');
+const searchEl=document.getElementById('kdfSearch');
+
+const DEFAULT_FIELDS={kCode:codeEl.value, kGrade:gradeEl.value, kDiag:diagEl.value, kHours:hEl.value};
+const KNOWN_HOUR_DEFAULTS=new Set(['30','35','40']);
+
+let currentItems=bankToTuples('okuma');
+let states=makeDefaultStates(currentItems.length);
+let isRestoring=true;
 let saveTimer=null;
 
 function saveDraftNow(){
+  if(isRestoring) return;
   try{
     localStorage.setItem(DRAFT_KEY, JSON.stringify({
-      version:1,
+      version:2,
       savedAt:new Date().toISOString(),
-      fields:{kCode:codeEl.value, kGrade:gradeEl.value, kArea:areaEl.value, kHours:hEl.value},
+      fields:{kCode:codeEl.value, kGrade:gradeEl.value, kDiag:diagEl.value, kArea:areaEl.value, kHours:hEl.value},
       states:states.slice()
     }));
   }catch(_){}
 }
 function scheduleSaveDraft(immediate){
+  if(isRestoring) return;
   clearTimeout(saveTimer);
   if(immediate){ saveDraftNow(); return; }
   saveTimer=setTimeout(saveDraftNow, 150);
 }
-
-try{
-  const raw=localStorage.getItem(DRAFT_KEY);
-  if(raw){
-    const d=JSON.parse(raw);
-    if(d && d.fields && typeof d.fields==='object'){
-      if(typeof d.fields.kCode==='string') codeEl.value=d.fields.kCode;
-      if(typeof d.fields.kGrade==='string' && Array.from(gradeEl.options).some(o=>o.value===d.fields.kGrade)) gradeEl.value=d.fields.kGrade;
-      if(typeof d.fields.kArea==='string' && BANK[d.fields.kArea]) areaEl.value=d.fields.kArea;
-      if(typeof d.fields.kHours==='string' || typeof d.fields.kHours==='number') hEl.value=String(d.fields.kHours);
-    }
-    if(d && Array.isArray(d.states) && d.states.length===BANK[areaEl.value].length && d.states.every(s=>VALID_STATES.has(s))){
-      states=d.states.slice();
-    }
-  }
-}catch(_){}
 
 function updateCalc(){
   const h=Math.max(10,Math.min(45,Number(hEl.value)||30));
@@ -218,72 +376,250 @@ function updateCalc(){
   calcEl.textContent='MEB Özel Eğitim Hizmetleri Yön. Md. 25/1 (%40 sınırı): Haftalık '+h+' ders saati için en fazla '+maxD+' saat destek eğitim odası planlanabilir.';
   return {h,maxD};
 }
-codeEl.addEventListener('input',()=>scheduleSaveDraft(false));
-codeEl.addEventListener('change',()=>scheduleSaveDraft(true));
-gradeEl.addEventListener('change',()=>scheduleSaveDraft(true));
-hEl.addEventListener('input',()=>{updateCalc();scheduleSaveDraft(false);});
-hEl.addEventListener('change',()=>{updateCalc();scheduleSaveDraft(true);});
-updateCalc();
+
+function loadAreaItems(items, savedStates){
+  currentItems=items;
+  if(Array.isArray(savedStates) && savedStates.length===items.length && savedStates.every(s=>VALID_STATES.has(s))){
+    states=savedStates.slice();
+  }else{
+    states=makeDefaultStates(items.length);
+  }
+  if(searchEl) searchEl.value='';
+  renderKdf();
+}
 
 function renderKdf(){
-  const items=BANK[areaEl.value];
+  const q=(searchEl?searchEl.value.trim().toLocaleLowerCase('tr'):'');
   listEl.innerHTML='';
-  items.forEach((txt,i)=>{
+  let shown=0;
+  currentItems.forEach((item,i)=>{
+    const hay=(item[0]+' '+item[1]+' '+item[2]).toLocaleLowerCase('tr');
+    if(q && !hay.includes(q)) return;
+    shown++;
     const row=document.createElement('div');
     row.className='kdf-row';
     const st=states[i]||'hayir';
-    row.innerHTML='<span><strong>'+(i+1)+'.</strong> '+txt+'</span><div class="kdf-btns"><button type="button" class="kbtn" data-i="'+i+'" data-st="evet" aria-pressed="'+(st==='evet')+'">Yapabiliyor</button><button type="button" class="kbtn" data-i="'+i+'" data-st="kismen" aria-pressed="'+(st==='kismen')+'">İpucuyla</button><button type="button" class="kbtn" data-i="'+i+'" data-st="hayir" aria-pressed="'+(st==='hayir')+'">Destek Gerekli</button></div>';
+    const descHtml=(item[2] && item[2]!==item[1])?'<span class="kdf-desc">'+escHtml(item[2])+'</span>':'';
+    row.innerHTML='<div class="kdf-text"><span class="kdf-tag">'+escHtml(item[0])+'</span><strong>'+(i+1)+'. '+escHtml(item[1])+'</strong>'+descHtml+'</div><div class="kdf-btns" role="group" aria-label="'+escHtml(item[1])+' durumu"><button type="button" class="kbtn" data-i="'+i+'" data-st="evet" aria-pressed="'+(st==='evet')+'">Yapabiliyor</button><button type="button" class="kbtn" data-i="'+i+'" data-st="kismen" aria-pressed="'+(st==='kismen')+'">İpucuyla</button><button type="button" class="kbtn" data-i="'+i+'" data-st="hayir" aria-pressed="'+(st==='hayir')+'">Destek Gerekli</button></div>';
     listEl.appendChild(row);
   });
-  listEl.querySelectorAll('.kbtn').forEach(b=>b.addEventListener('click',()=>{states[Number(b.dataset.i)]=b.dataset.st;renderKdf();scheduleSaveDraft(true);}));
+  if(shown===0){
+    listEl.innerHTML='<p style="font-size:14px;color:#5d4e63">Aramanızla eşleşen beceri bulunamadı. Farklı bir anahtar kelime deneyin.</p>';
+  }
+  listEl.querySelectorAll('.kbtn').forEach(b=>b.addEventListener('click',()=>{
+    states[Number(b.dataset.i)]=b.dataset.st;
+    renderKdf();
+    scheduleSaveDraft(true);
+  }));
 }
-areaEl.addEventListener('change',()=>{states=DEFAULT_STATES.slice();renderKdf();scheduleSaveDraft(true);});
-renderKdf();
+
+async function syncKdfSubjects(preferredArea, savedStates){
+  const g=gradeEl.value;
+  const band=getBand(g);
+  listEl.innerHTML='<p style="font-size:14px;color:#5d4e63">Seçili kademe ve tanıya ait değerlendirme maddeleri yükleniyor...</p>';
+  const [bandData, profData]=await Promise.all([loadBand(band), loadProfiles()]);
+  const prevArea=preferredArea||areaEl.value;
+  const profModules=getProfileModulesForDiag(profData, diagEl.value);
+  areaEl.innerHTML='';
+
+  if(bandData && bandData[g]){
+    const subjects=Object.keys(bandData[g]);
+    const allValues=[];
+    if(profModules.length){
+      const ogProf=document.createElement('optgroup');
+      ogProf.label='Seçili Tanıya Özel Destek Modülleri';
+      profModules.forEach(m=>{
+        const opt=document.createElement('option');
+        opt.value=m.name;opt.textContent=m.name;
+        ogProf.appendChild(opt);
+        allValues.push(m.name);
+      });
+      areaEl.appendChild(ogProf);
+
+      const ogGrade=document.createElement('optgroup');
+      ogGrade.label=getLevelLabel(g)+' Ders / Gelişim Alanları';
+      subjects.forEach(s=>{
+        const opt=document.createElement('option');
+        opt.value=s;opt.textContent=s;
+        ogGrade.appendChild(opt);
+        allValues.push(s);
+      });
+      areaEl.appendChild(ogGrade);
+    }else{
+      subjects.forEach(s=>{
+        const opt=document.createElement('option');
+        opt.value=s;opt.textContent=s;
+        areaEl.appendChild(opt);
+        allValues.push(s);
+      });
+    }
+
+    let chosen='';
+    if(preferredArea && allValues.includes(preferredArea)){
+      chosen=preferredArea;
+    }else if(preferredArea && LEGACY_AREA_HINTS[preferredArea]){
+      const hints=LEGACY_AREA_HINTS[preferredArea];
+      chosen=allValues.find(v=>hints.some(h=>v.includes(h)))||'';
+    }
+    if(!chosen && allValues.includes(prevArea)) chosen=prevArea;
+    if(!chosen && profModules.length) chosen=profModules[0].name;
+    if(!chosen && subjects.length) chosen=subjects[0];
+    areaEl.value=chosen;
+
+    if(poolInfoEl){
+      poolInfoEl.innerHTML='<strong>'+escHtml(getLevelLabel(g))+'</strong>: '+subjects.length+' ders/alan'+(profModules.length?' + <strong>'+profModules.length+' özel tanı modülü</strong>':'')+' yüklendi · Seçili alanda <strong>'+resolveAreaItems(bandData, profData, g, areaEl.value).length+' beceri</strong>.';
+    }
+    loadAreaItems(resolveAreaItems(bandData, profData, g, areaEl.value), savedStates);
+    return profModules.length;
+  }else{
+    Object.keys(BANK).forEach(k=>{
+      const opt=document.createElement('option');
+      opt.value=k;opt.textContent=BANK_LABELS[k]||k;
+      areaEl.appendChild(opt);
+    });
+    if(preferredArea && BANK[preferredArea]) areaEl.value=preferredArea;
+    if(poolInfoEl) poolInfoEl.textContent='Çevrimdışı yedek havuz aktif (5 temel değerlendirme alanı).';
+    loadAreaItems(bankToTuples(areaEl.value), savedStates);
+    return 0;
+  }
+}
+
+codeEl.addEventListener('input',()=>scheduleSaveDraft(false));
+codeEl.addEventListener('change',()=>scheduleSaveDraft(true));
+hEl.addEventListener('input',()=>{updateCalc();scheduleSaveDraft(false);});
+hEl.addEventListener('change',()=>{updateCalc();scheduleSaveDraft(true);});
+if(searchEl) searchEl.addEventListener('input',renderKdf);
+
+gradeEl.addEventListener('change',async()=>{
+  if(KNOWN_HOUR_DEFAULTS.has(String(hEl.value).trim())){
+    hEl.value=getDefaultHoursForGrade(gradeEl.value);
+    updateCalc();
+  }
+  await syncKdfSubjects();
+  scheduleSaveDraft(true);
+});
+diagEl.addEventListener('change',async()=>{
+  const profCount=await syncKdfSubjects();
+  if(profCount>0) notify('Seçili tanıya özel '+profCount+' destek modülü değerlendirme alanlarına eklendi.');
+  scheduleSaveDraft(true);
+});
+areaEl.addEventListener('change',async()=>{
+  const g=gradeEl.value, band=getBand(g);
+  const [bandData, profData]=await Promise.all([loadBand(band), loadProfiles()]);
+  const items=resolveAreaItems(bandData, profData, g, areaEl.value);
+  if(poolInfoEl && bandData && bandData[g]){
+    const profCount=getProfileModulesForDiag(profData, diagEl.value).length;
+    poolInfoEl.innerHTML='<strong>'+escHtml(getLevelLabel(g))+'</strong>: '+Object.keys(bandData[g]).length+' ders/alan'+(profCount?' + <strong>'+profCount+' özel tanı modülü</strong>':'')+' yüklendi · Seçili alanda <strong>'+items.length+' beceri</strong>.';
+  }
+  loadAreaItems(items);
+  scheduleSaveDraft(true);
+});
+
+const btnAllHayir=document.getElementById('kAllHayir');
+const btnAllKismen=document.getElementById('kAllKismen');
+const btnAllReset=document.getElementById('kAllReset');
+if(btnAllHayir) btnAllHayir.addEventListener('click',()=>{states=currentItems.map(()=>'hayir');renderKdf();scheduleSaveDraft(true);});
+if(btnAllKismen) btnAllKismen.addEventListener('click',()=>{states=currentItems.map(()=>'kismen');renderKdf();scheduleSaveDraft(true);});
+if(btnAllReset) btnAllReset.addEventListener('click',()=>{states=makeDefaultStates(currentItems.length);renderKdf();scheduleSaveDraft(true);});
+
+(async function restoreKdfDraft(){
+  let prefArea=undefined;
+  let savedStates=undefined;
+  try{
+    const raw=localStorage.getItem(DRAFT_KEY);
+    if(raw){
+      const d=JSON.parse(raw);
+      if(d && d.fields && typeof d.fields==='object'){
+        if(typeof d.fields.kCode==='string') codeEl.value=d.fields.kCode;
+        if(typeof d.fields.kGrade==='string'){
+          const mappedG=LEGACY_GRADE_MAP[d.fields.kGrade]||d.fields.kGrade;
+          if(Array.from(gradeEl.options).some(o=>o.value===mappedG)) gradeEl.value=mappedG;
+        }
+        if(typeof d.fields.kDiag==='string' && Array.from(diagEl.options).some(o=>o.value===d.fields.kDiag)){
+          diagEl.value=d.fields.kDiag;
+        }
+        if(typeof d.fields.kArea==='string') prefArea=d.fields.kArea;
+        if(typeof d.fields.kHours==='string' || typeof d.fields.kHours==='number') hEl.value=String(d.fields.kHours);
+      }
+      if(d && Array.isArray(d.states)) savedStates=d.states;
+    }
+  }catch(_){}
+  updateCalc();
+  try{ await syncKdfSubjects(prefArea, savedStates); }finally{ isRestoring=false; }
+})();
 
 let lastHtml='';
 const clearDraftBtn=document.getElementById('clearKdfDraft');
 if(clearDraftBtn){
-  clearDraftBtn.addEventListener('click',()=>{
+  clearDraftBtn.addEventListener('click',async()=>{
     clearTimeout(saveTimer);
+    isRestoring=true;
     try{ localStorage.removeItem(DRAFT_KEY); }catch(_){}
     codeEl.value=DEFAULT_FIELDS.kCode;
     gradeEl.value=DEFAULT_FIELDS.kGrade;
-    areaEl.value=DEFAULT_FIELDS.kArea;
+    diagEl.value=DEFAULT_FIELDS.kDiag;
     hEl.value=DEFAULT_FIELDS.kHours;
-    states=DEFAULT_STATES.slice();
+    if(searchEl) searchEl.value='';
     lastHtml='';
     const outSec=document.getElementById('kdfOutSec'); if(outSec) outSec.hidden=true;
     updateCalc();
-    renderKdf();
+    try{ await syncKdfSubjects(); }finally{ isRestoring=false; }
     notify('Taslak temizlendi ve varsayılan değerlere dönüldü.');
   });
 }
+
 document.getElementById('genKdfBtn').addEventListener('click',()=>{
-  const items=BANK[areaEl.value], code=document.getElementById('kCode').value.trim()||'ÖĞR-01', grade=document.getElementById('kGrade').value, areaName=areaEl.options[areaEl.selectedIndex].text;
+  const code=codeEl.value.trim()||'ÖĞR-01';
+  const gradeLabel=gradeEl.options[gradeEl.selectedIndex].text;
+  const diagLabel=diagEl.options[diagEl.selectedIndex].text;
+  const areaName=areaEl.options[areaEl.selectedIndex]?areaEl.options[areaEl.selectedIndex].text:areaEl.value;
   const {h,maxD}=updateCalc();
-  const can=[], need=[];
-  items.forEach((t,i)=>{ if(states[i]==='evet')can.push(t); else need.push({t,st:states[i]}); });
-  const bopRows=(need.length?need:[{t:items[0],st:'kismen'}]).map((x,i)=>'<tr><td>'+(i+1)+'</td><td><strong>'+x.t+'</strong></td><td>'+(x.st==='hayir'?'Model olma + görsel/fiziksel ipucu':'Sözel ipucu + ipucunu silikleştirme')+'</td><td>'+(x.st==='hayir'?'Model olma ile 3/4 denemede (%75)':'İki ardışık haftada bağımsız 4/5 (%80)')+'</td><td>[ ] Başladı · [ ] Gelişiyor · [ ] Kazandı</td></tr>').join('');
+  const can=[], partial=[], need=[];
+  currentItems.forEach((it,i)=>{
+    const st=states[i]||'hayir';
+    if(st==='evet') can.push(it);
+    else if(st==='kismen') partial.push({it, st});
+    else need.push({it, st});
+  });
+  const targets=need.concat(partial);
+  const bopList=targets.length?targets:[{it:currentItems[0], st:'kismen'}];
+
+  const bopRows=bopList.map((x,i)=>{
+    const it=x.it;
+    const promptHint=x.st==='hayir'?'Tam model + yoğun görsel/fiziksel ipucu (BEP: 1/5)':'Sözel/görsel ipucu + kademeli silikleştirme (BEP: 3/5)';
+    return '<tr><td>'+(i+1)+'</td><td><small style="color:#761c4c;font-weight:700">'+escHtml(it[0])+'</small><br><strong>'+escHtml(it[1])+'</strong></td><td>'+escHtml(it[3])+'<br><small><em>İpucu: '+promptHint+'</em></small></td><td>'+escHtml(it[2])+'<br><small><em>Ölçme/Materyal:</em> '+escHtml(it[4])+'</small></td><td>[ ] Başladı · [ ] Gelişiyor · [ ] Kazandı</td></tr>';
+  }).join('');
 
   const days5=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
   const baseH=Math.floor(maxD/5), remH=maxD%5;
   const schedRows=days5.map((dy,i)=>{
     const dh=baseH+(i<remH?1:0);
-    const ders=dh>0?(areaName+' (Bire Bir / En Fazla 3 Öğrenci)'):'Planlanmadı';
-    return '<tr><th>'+dy+'</th><td><strong>'+dh+' Saat</strong></td><td>'+ders+'</td><td></td></tr>';
-  }).join('')+'<tr><th>Toplam (Üst Sınır)</th><td><strong>'+maxD+' Saat / '+h+' Saat (%'+Math.round((maxD/h)*100)+')</strong></td><td colspan="2">BEP Geliştirme Birimi kararıyla ders dağılımı kesinleştirilir.</td></tr>';
-  lastHtml='<h2>Kaba Değerlendirme (KDF), BÖP ve Destek Eğitim Odası Planı</h2><p><strong>Öğrenci Kodu:</strong> '+code+' · <strong>Kademe:</strong> '+grade+' · <strong>Alan:</strong> '+areaName+' · <strong>Haftalık Ders / Maks. Destek Odası:</strong> '+h+' / '+maxD+' saat</p><h3>1. Kaba Değerlendirme Özeti</h3><p><strong>Yapabildikleri:</strong> '+(can.length?can.join(' '):'Temel becerilerde destekle başlanacaktır.')+'</p><p><strong>Öncelikli Destek Gerektiren Beceriler:</strong> '+(need.length?need.map(x=>x.t).join(' '):'Genelleme çalışması planlanır.')+'</p><h3>2. Bireyselleştirilmiş Öğretim Planı (BÖP)</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>Öğretim Hedefi</th><th>Öğretim Yöntemi ve İpucu Düzeyi</th><th>Başarı Ölçütü</th><th>İzleme Durumu</th></tr></thead><tbody>'+bopRows+'</tbody></table></div><h3>3. Destek Eğitim Odası Haftalık Çizelgesi (Maks. '+maxD+' Saat · Bire Bir / En Fazla 3 Öğrenci)</h3><div class="table-scroll"><table><thead><tr><th>Gün</th><th>Ders Saati</th><th>Çalışılacak BÖP Hedefi</th><th>Görevli Öğretmen</th><th>Oturum Katılım / İmza</th></tr></thead><tbody><tr><td>Pazartesi</td><td>[__. Ders]</td><td>Hedef 1</td><td>[Öğretmen]</td><td>[ ]</td></tr><tr><td>Çarşamba</td><td>[__. Ders]</td><td>Hedef 2</td><td>[Öğretmen]</td><td>[ ]</td></tr><tr><td>Cuma</td><td>[__. Ders]</td><td>Haftalık Yoklama ve Genelleme</td><td>[Öğretmen]</td><td>[ ]</td></tr></tbody></table></div>';
+    const goalObj=bopList[i % bopList.length].it;
+    const goalTxt=dh>0?(i===4?'Haftalık Yoklama ve Genelleme ('+escHtml(goalObj[0])+')':escHtml(goalObj[1])):'Planlanmadı';
+    return '<tr><th>'+dy+'</th><td><strong>'+dh+' Saat</strong></td><td>'+goalTxt+'</td><td>[Öğretmen]</td><td>[ ]</td></tr>';
+  }).join('')+'<tr><th>Toplam (Üst Sınır)</th><td><strong>'+maxD+' / '+h+' Saat (%'+Math.round((maxD/h)*100)+')</strong></td><td colspan="3">MEB Md. 25/1 üst sınırıdır; kesin ders saatleri BEP Geliştirme Birimi kararıyla belirlenir.</td></tr>';
+
+  lastHtml='<h2>Kaba Değerlendirme (KDF), BÖP ve Destek Eğitim Odası Planı</h2>'
+    +'<p><strong>Öğrenci Kodu:</strong> '+escHtml(code)+' · <strong>Kademe:</strong> '+escHtml(gradeLabel)+' · <strong>Profil:</strong> '+escHtml(diagLabel)+'<br><strong>Alan:</strong> '+escHtml(areaName)+' · <strong>Haftalık Ders / Maks. Destek Odası:</strong> '+h+' / '+maxD+' saat (%40 üst sınır)</p>'
+    +'<h3>1. Kaba Değerlendirme Özeti</h3>'
+    +'<p><strong>Yapabildikleri (BEP 5/5):</strong> '+(can.length?can.map(it=>escHtml(it[1])).join('; '):'Temel becerilerde yapılandırılmış destekle başlanacaktır.')+'</p>'
+    +'<p><strong>İpucuyla Yapabildikleri (BEP 3/5):</strong> '+(partial.length?partial.map(x=>escHtml(x.it[1])).join('; '):'Bu kategoride madde işaretlenmedi.')+'</p>'
+    +'<p><strong>Öncelikli Destek Gerektiren Beceriler (BEP 1/5):</strong> '+(need.length?need.map(x=>escHtml(x.it[1])).join('; '):'Öncelikli tam destek gerektiren madde yok; genelleme planlanır.')+'</p>'
+    +'<h3>2. Bireyselleştirilmiş Öğretim Planı (BÖP)</h3>'
+    +'<div class="table-scroll"><table><thead><tr><th>#</th><th>Öğretim Hedefi</th><th>Öğretim Yöntemi ve İpucu Düzeyi</th><th>Başarı Ölçütü ve Materyal</th><th>İzleme Durumu</th></tr></thead><tbody>'+bopRows+'</tbody></table></div>'
+    +'<h3>3. Destek Eğitim Odası Haftalık Çizelgesi (Maks. '+maxD+' Saat · Bire Bir / En Fazla 3 Öğrenci)</h3>'
+    +'<div class="table-scroll"><table><thead><tr><th>Gün</th><th>Ders Saati</th><th>Çalışılacak BÖP Hedefi</th><th>Görevli Öğretmen</th><th>Oturum Katılım / İmza</th></tr></thead><tbody>'+schedRows+'</tbody></table></div>';
 
   document.getElementById('kdfOut').innerHTML=lastHtml;
   const sec=document.getElementById('kdfOutSec');sec.hidden=false;sec.scrollIntoView({behavior:'smooth'});
-  notify('KDF + BÖP + Destek Odası planı hazırlandı.');
+  notify('KDF + BÖP + Destek Odası planı hazırlandı ('+bopList.length+' öncelikli hedef).');
 });
 
 const toast=document.getElementById('krToast');let tt;
 function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2600);}
 document.getElementById('dlKdfDoc').addEventListener('click',()=>{
   if(!lastHtml)return;
-  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>KDF ve BOP Plani</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h2{font-size:14pt;color:#481332;border-bottom:1.5pt solid #761c4c}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt;text-align:left}th{background:#f3e8ef}</style></head><body>'+lastHtml+'<hr style="margin-top:12pt;border:0;border-top:1pt solid #666"><table style="width:100%;border-collapse:collapse;margin-top:8pt"><thead><tr><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Okul Müdürü / Birim Başkanı</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Rehber Öğretmen / PDR</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Sınıf / Branş Öğretmeni</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Veli / Yasal Temsilci</th></tr></thead><tbody><tr><td style="border:1pt solid #666;height:40pt;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td></tr></tbody></table><p style="font-size:8.5pt;color:#555;margin-top:6pt"><strong>Resmî Uyarı:</strong> Bu doküman KapsaRota üzerinden üretilen <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurum onayı ile resmîleştirilir.</p><\/body><\/html>';
+  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>KDF ve BOP Plani</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h2{font-size:14pt;color:#481332;border-bottom:1.5pt solid #761c4c}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt;text-align:left;vertical-align:top}th{background:#f3e8ef}</style></head><body>'+lastHtml+'<hr style="margin-top:12pt;border:0;border-top:1pt solid #666"><table style="width:100%;border-collapse:collapse;margin-top:8pt"><thead><tr><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Okul Müdürü / Birim Başkanı</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Rehber Öğretmen / PDR</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Sınıf / Branş Öğretmeni</th><th style="border:1pt solid #666;padding:5pt;background:#f3e8ef">Veli / Yasal Temsilci</th></tr></thead><tbody><tr><td style="border:1pt solid #666;height:40pt;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td><td style="border:1pt solid #666;padding:5pt">Ad Soyad / İmza</td></tr></tbody></table><p style="font-size:8.5pt;color:#555;margin-top:6pt"><strong>Resmî Uyarı:</strong> Bu doküman KapsaRota üzerinden üretilen <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurum onayı ile resmîleştirilir.</p><\/body><\/html>';
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='KapsaRota-KDF-BOP-DestekOdasi.doc';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -292,21 +628,39 @@ document.getElementById('dlKdfDoc').addEventListener('click',()=>{
 document.getElementById('printKdf').addEventListener('click',()=>window.print());
 
 function collectKdfPayload(){
-  const code=(document.getElementById('kCode')?.value||'OGR-2026-01').trim();
-  const grade=(document.getElementById('kGrade')?.value||'İlkokul').trim();
-  const area=(document.getElementById('kArea')?.value||'okuma').trim();
-  const hours=parseInt(document.getElementById('kHours')?.value||'35',10)||35;
-  const maxSupport=Math.floor(hours*0.4);
-  const items=[];
-  document.querySelectorAll('input[type="radio"]:checked').forEach(r=>{
-    const row=r.closest('.kdf-row, .item, tr, div');
-    const lbl=row?(row.querySelector('.kdf-title, strong, .q-text, p, td')?.textContent||row.textContent||'').trim():'';
-    const val=r.value;
-    if(val && val!=='yapabiliyor' && val!=='2' && val!=='3'){
-      items.push({text:lbl.replace(/\s+/g,' ').slice(0,180), status:val});
+  const code=(codeEl.value||'ÖĞR-01').trim();
+  const grade=gradeEl.value;
+  const gradeLabel=gradeEl.options[gradeEl.selectedIndex]?gradeEl.options[gradeEl.selectedIndex].text:grade;
+  const diag=diagEl.value;
+  const diagLabel=diagEl.options[diagEl.selectedIndex]?diagEl.options[diagEl.selectedIndex].text:diag;
+  const area=areaEl.value;
+  const areaLabel=areaEl.options[areaEl.selectedIndex]?areaEl.options[areaEl.selectedIndex].text:area;
+  const {h:hours, maxD:maxSupport}=updateCalc();
+  const mappedScores=currentItems.map((_,i)=>STATE_TO_SCORE[states[i]||'hayir']||1);
+  const needs=[];
+  currentItems.forEach((it,i)=>{
+    const st=states[i]||'hayir';
+    if(st!=='evet'){
+      needs.push({tag:it[0], text:it[1], status:STATE_LABEL[st]||st, state:st, score:mappedScores[i]});
     }
   });
-  return {version:1, savedAt:new Date().toISOString(), code, grade, area, hours, maxSupport, needs:items};
+  return {
+    version:2,
+    savedAt:new Date().toISOString(),
+    code,
+    grade,
+    gradeLabel,
+    diag,
+    diagLabel,
+    programType:diag==='zep'?'ZEP':'BEP',
+    area,
+    areaLabel,
+    hours,
+    maxSupport,
+    states:states.slice(),
+    mappedScores,
+    needs
+  };
 }
 const sendBtn=document.getElementById('sendToBepBtn');
 if(sendBtn){
