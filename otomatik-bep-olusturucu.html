@@ -155,12 +155,12 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     <ul id="krKdfNeeds" style="margin:8px 0 0;padding-left:20px;font-size:13.5px"></ul>
   </div>
   <div class="hero no-print">
-    <div class="eyebrow">KapsaRota · 2026–2027 TYMM Uyumlu Akıllı Taslak</div>
+    <div class="eyebrow">KapsaRota · 2026–2027 TYMM &amp; MTAL Uyumlu Akıllı Taslak</div>
     <h1>Sınıf Düzeyi Seçicili Otomatik BEP ve ZEP Oluşturucu</h1>
-    <p>Sınıf düzeyini, dersi ve öğrencinin beceri puanlarını (1–5) seçin; sistem 2026–2027 Türkiye Yüzyılı Maarif Modeli (TYMM) öğrenme çıktıları, destekleme/zenginleştirme farklılaştırması, ölçme araçları ve 4 haftalık izleme çizelgesiyle Word (.doc) taslağınızı otomatik hazırlasın.</p>
+    <p>Sınıf düzeyini, dersi (Okul Öncesi, 1–12. sınıflar, <strong>MTAL Meslek Lisesi alan dersleri</strong> ve Özel Eğitim Uygulama Okulu) ve öğrencinin beceri puanlarını (1–5) seçin; sistem TTKB TYMM kodları, destekleme/zenginleştirme farklılaştırması ve 50 öğrencilik yerel klasör desteğiyle <strong>gerçek Word (.docx)</strong> ve <strong>A4 PDF</strong> dosyanızı otomatik hazırlasın.</p>
     <div class="hero-badges">
-      <span class="hero-badge">🔒 Üyeliksiz Araç · Form Verileri Tarayıcınızda İşlenir</span>
-      <span class="hero-badge">📘 2026–2027 TYMM & Özel Eğitim · 17 Kademe · 219 Ders + 29 Tanı/ZEP Modülü · 3034 Amaç</span>
+      <span class="hero-badge">🔒 Üyeliksiz · 50 Öğrencilik Yerel Klasör (KVKK)</span>
+      <span class="hero-badge">📘 21 Kademe (MTAL Dahil) · 242+ Ders + 29 Tanı/ZEP · 3.310+ Amaç · .docx &amp; PDF</span>
     </div>
   </div>
 
@@ -196,6 +196,12 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
             <option value="10">10. Sınıf (TYMM)</option>
             <option value="11">11. Sınıf (TYMM)</option>
             <option value="12">12. Sınıf (Mevcut Program)</option>
+          </optgroup>
+          <optgroup label="Meslek Lisesi (MTAL · Alan / Dal Dersleri)">
+            <option value="mtal9">MTAL 9. Sınıf (Mesleki Alan &amp; İSG)</option>
+            <option value="mtal10">MTAL 10. Sınıf (Alan / Atölye Dersleri)</option>
+            <option value="mtal11">MTAL 11. Sınıf (Dal / Uygulama Dersleri)</option>
+            <option value="mtal12">MTAL 12. Sınıf (Staj &amp; Beceri Sınavı)</option>
           </optgroup>
           <optgroup label="Özel Eğitim Uygulama / Meslek Okulu">
             <option value="oe1">Özel Eğitim Uygulama · I. Kademe</option>
@@ -284,13 +290,16 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 
     <div id="bepRosterPanel" class="no-print" style="margin-top:14px;padding:14px 16px;border:1.5px solid #d8c5d2;border-radius:12px;background:#fffcfd">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
-        <strong style="color:#481332;font-size:14.5px">🗂️ Çoklu Öğrenci BEP Klasörü (Tarayıcıda Yerel · KVKK Anonim Kod)</strong>
+        <strong style="color:#481332;font-size:14.5px">🗂️ Çoklu Öğrenci BEP Klasörü <span id="rosterCount" style="font-weight:700;font-size:12.5px;padding:2px 8px;border-radius:999px;background:#f4e6ef;color:#761c4c;margin-left:4px">0 / 50</span> <small style="font-weight:500;color:#625468">(Tarayıcıda Yerel · KVKK Anonim Kod)</small></strong>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
-          <button type="button" class="btn" id="rosterSaveBtn" style="padding:6px 11px;font-size:13px">➕ Bu Öğrenciyi Klasöre Kaydet</button>
-          <button type="button" class="btn" id="rosterExportBtn" style="padding:6px 11px;font-size:13px">💾 Tüm Klasörü Yedekle (.json)</button>
+          <button type="button" class="btn primary" id="rosterSaveBtn" style="padding:6px 11px;font-size:13px">➕ Kaydet / Güncelle</button>
+          <button type="button" class="btn" id="rosterNewBtn" style="padding:6px 11px;font-size:13px">✨ Yeni Öğrenci</button>
+          <button type="button" class="btn" id="rosterExportBtn" style="padding:6px 11px;font-size:13px">💾 Klasörü Dışa Aktar (.json)</button>
+          <label class="btn" style="padding:6px 11px;font-size:13px;cursor:pointer;margin:0">📂 Klasörü İçe Aktar (.json)<input type="file" id="rosterImportInput" accept=".json,application/json" hidden></label>
         </div>
       </div>
-      <div id="rosterList" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;font-size:13px;color:#5d4e63">Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Klasöre Kaydet"e basın.</div>
+      <div style="margin-top:8px"><input type="search" id="rosterSearch" placeholder="Klasörde öğrenci kodu, sınıf veya ders ara (ör. ÖĞR-04, 5. Sınıf, MTAL, Matematik)..." style="width:100%;max-width:440px;padding:6px 10px;border:1px solid #d8c5d2;border-radius:8px;font:13px inherit;color:#2b2030;background:#fff"></div>
+      <div id="rosterList" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;font-size:13px;color:#5d4e63">Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Kaydet / Güncelle"ye basın (50 öğrenciye kadar yerel saklanır).</div>
     </div>
 
     <h3 style="margin-top:20px" id="step2Title">2. Adım · Öğrenme Çıktılarını 1–5 Arası Puanlayın</h3>
@@ -306,7 +315,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       <button type="button" class="btn" id="allThree">Tümünü 3 Puanla</button>
       <button type="button" class="btn" id="allReset">Varsayılan</button>
     </div>
-    <div style="margin:8px 0 10px"><input type="search" id="skillSearch" placeholder="Bu derste öğrenme çıktısı ara (örn: kesir, paragraf, denklem, hücre)..." style="width:100%;padding:9px 12px;border:1px solid #d8c5d2;border-radius:9px;font:14px inherit;color:#2b2030;background:#fff"></div>
+    <div style="margin:8px 0 10px"><input type="search" id="skillSearch" placeholder="Bu derste öğrenme çıktısı ara (örn: kesir, paragraf, denklem, hücre, İSG, PLC)..." style="width:100%;padding:9px 12px;border:1px solid #d8c5d2;border-radius:9px;font:14px inherit;color:#2b2030;background:#fff"></div>
     <div class="skill-list" id="skillList"></div>
     <div class="actions">
       <button type="button" class="btn primary" id="buildBepBtn">Otomatik BEP / ZEP Taslağını Oluştur →</button>
@@ -320,13 +329,13 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       <button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (8 Evrak · Gerçek .docx)</button>
       <button type="button" class="btn primary" id="dlHolidayBopDoc" style="background:#155e38;border-color:#155e38">📅 Tatil Atlayan Haftalık BÖP Planı (.docx)</button>
       <button type="button" class="btn" id="dlBepDoc">Sadece Ana Plan (.docx)</button>
-      <button type="button" class="btn" id="printBep">Yazdır / PDF</button>
+      <button type="button" class="btn" id="printBep">🖨️ Yerel A4 PDF / Yazdır</button>
       <button type="button" class="btn" id="saveBepLocal">Tarayıcıya Kaydet (Yerel)</button><button type="button" class="btn" id="exportBepJson">Yedek İndir (.json)</button><label class="btn" style="cursor:pointer;margin:0">Yedek Yükle (.json)<input type="file" id="importBepJson" accept=".json,application/json" hidden></label><button type="button" class="btn" id="copyBep">Metni Kopyala</button>
       <a class="btn" style="background:#ecfdf3;color:#14532d;border-color:#86efac;text-decoration:none" href="https://wa.me/?text=2026%E2%80%932027%20TYMM%20uyumlu%20%C3%BCcretsiz%2C%20%C3%BCyeliksiz%20Otomatik%20BEP%2FZEP%20ve%208%20Evrakl%C4%B1k%20Word%20Dosyas%C4%B1%20Olu%C5%9Fturucu%3A%20https%3A%2F%2Fwww.kapsarota.com%2Fotomatik-bep-olusturucu.html" target="_blank" rel="noopener noreferrer">💬 WhatsApp’ta Paylaş</a>
     </div>
     <div class="dossier-panel no-print" id="dossierPanel">
       <div class="dossier-head">
-        <h3>📁 Resmî BEP Dosyası Ek Evrakları (7 Ek Evrak · Tek Tıkla Önizle veya Ayrı Word İndir)</h3>
+        <h3>📁 Resmî BEP Dosyası Ek Evrakları (7 Ek Evrak · Tek Tıkla Önizle veya Gerçek .docx İndir)</h3>
         <label class="dossier-meeting-wrap">Toplantı Dönemi:
           <select id="dossierMeetingType">
             <option value="senebasi">Sene Başı (Hazırlama)</option>
@@ -339,18 +348,21 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     </div>
     <div class="output-box" id="bepOutput"></div>
   </section>
-<div class="no-print" style="margin-top:10px;font-size:12.5px;color:#5d4e63">📅 <strong>Son mevzuat kontrolü:</strong> 5 Aralık 2026 · <em>Üyeliksiz araçlarda form verileri yalnızca tarayıcınızda işlenir.</em></div></main>
+<div class="no-print" style="margin-top:10px;font-size:12.5px;color:#5d4e63">📅 <strong>Son mevzuat kontrolü:</strong> 7 Aralık 2026 · <em>Üyeliksiz araçlarda form verileri yalnızca tarayıcınızda işlenir.</em></div></main>
 
-<footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a> · <a href="yeni-calismalarimiz.html">Yeni Çalışmalarımız</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
+<footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a> · <a href="yeni-calismalarimiz.html">15 Vakalık BEP/Tedbir Bankası</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
+<script src="kr-tymm-codes.js"></script>
 <script src="bep-dosya-ekleri.js?v=2"></script>
 <script>
 (function(){'use strict';
-const TYMM_GRADES=new Set(['0','1','2','3','5','6','7','9','10','11']);
+const TYMM_GRADES=new Set(['0','1','2','3','5','6','7','9','10','11','mtal9','mtal10','mtal11']);
 function getBand(g){
-  if(String(g).startsWith('oe')) return 'ozelegitim';
-  const n=Number(g);
+  const s=String(g||'');
+  if(s.startsWith('oe')) return 'ozelegitim';
+  if(s.startsWith('mtal')) return 'mtal';
+  const n=Number(s);
   if(n===0) return 'okuloncesi';
   if(n<=4) return 'ilkokul';
   if(n<=8) return 'ortaokul';
@@ -361,6 +373,10 @@ function getLevelLabel(g){
   if(g==='oe2') return 'Özel Eğitim Uygulama II. Kademe';
   if(g==='oe3') return 'Özel Eğitim Uygulama III. Kademe';
   if(g==='oem') return 'Özel Eğitim Meslek Okulu';
+  if(g==='mtal9') return 'MTAL 9. Sınıf (Meslek Lisesi)';
+  if(g==='mtal10') return 'MTAL 10. Sınıf (Meslek Lisesi)';
+  if(g==='mtal11') return 'MTAL 11. Sınıf (Meslek Lisesi)';
+  if(g==='mtal12') return 'MTAL 12. Sınıf (Meslek Lisesi)';
   if(g==='0') return 'Okul Öncesi';
   const b=getBand(g);
   return b==='ilkokul'?'İlkokul':(b==='ortaokul'?'Ortaokul':'Lise');
@@ -621,85 +637,122 @@ function loadSubjectItems(items, savedScores){
   renderSkills();
 }
 
-function makeTymmCode(g, areaName, idx, itemTag){
-  const a=String(areaName||'').toLocaleLowerCase('tr');
-  const tag=String(itemTag||'').toLocaleLowerCase('tr');
-  const gTag=g==='oe1'?'ÖE1':g==='oe2'?'ÖE2':g==='oe3'?'ÖE3':g==='oem'?'ÖEM':(g==='0'?'OÖ':String(g));
-  const unit=Math.floor(idx/4)+1;
-  const sub=(idx%4)+1;
-  if(a==='türkçe'||a.startsWith('türkçe')){
-    let dom='O';
-    if(tag.includes('yazma')||tag.includes('yazım')||tag.includes('noktalama')) dom='Y';
-    else if(tag.includes('dinleme')||tag.includes('izleme')) dom='D';
-    else if(tag.includes('konuşma')||tag.includes('sunum')) dom='K';
-    return 'T.'+dom+'.'+gTag+'.'+(idx+1);
+function makeTymmCode(g, areaName, idx, itemTag, itemTopic){
+  if(window.KR_TYMM && typeof window.KR_TYMM.code==='function'){
+    return window.KR_TYMM.code(g, areaName, idx, itemTag, itemTopic, currentItems);
   }
-  if(a.includes('fen bilimleri')) return 'FB.'+gTag+'.'+unit+'.'+sub+'.1';
-  let pfx='GEN';
-  if(a.includes('türk dili')) pfx='TDE';
-  else if(a.includes('okuryazar')) pfx='T';
-  else if(a.includes('matematik')) pfx='MAT';
-  else if(a.includes('fizik')) pfx='FİZ';
-  else if(a.includes('kimya')) pfx='KİM';
-  else if(a.includes('biyoloji')) pfx='BİY';
-  else if(a.includes('hayat bilgisi')) pfx='HB';
-  else if(a.includes('inkılap')) pfx='İTA';
-  else if(a.includes('sosyal bilgiler')) pfx='SB';
-  else if(a.includes('tarih')) pfx='TAR';
-  else if(a.includes('coğrafya')) pfx='COĞ';
-  else if(a.includes('din kültürü')) pfx='DKAB';
-  else if(a.includes('ingilizce')||a.includes('yabancı dil')) pfx='ENG';
-  else if(a.includes('felsefe')) pfx='FEL';
-  else if(a.includes('görsel')) pfx='GS';
-  else if(a.includes('müzik')) pfx='MÜZ';
-  else if(a.includes('beden')) pfx='BES';
-  else if(a.includes('zep')) pfx='ZEP';
-  else if(a.includes('sosyal-duygusal')||a.includes('sdb')) pfx='SDB';
-  else if(a.includes('osb')) pfx='MOD-OSB';
-  else if(a.includes('öög')||a.includes('disleksi')||a.includes('disgrafi')||a.includes('diskalkuli')) pfx='MOD-ÖÖG';
-  else if(a.includes('dehb')||a.includes('dikkat')) pfx='MOD-DEHB';
-  else if(a.includes('görme')||a.includes('braille')) pfx='MOD-GÖR';
-  else if(a.includes('işitme')||a.includes('işaret')) pfx='MOD-İŞT';
-  else if(a.includes('dil-konuşma')||a.includes('artikülasyon')) pfx='MOD-DK';
-  else if(a.includes('bedensel')||a.includes('çoklu')||a.includes('ağır')) pfx='MOD-ÖE';
-  else if(a.includes('öz bakım')||a.includes('günlük yaşam')||a.includes('bağımsız')) pfx='ÖB';
-  return pfx+'.'+gTag+'.'+unit+'.'+sub;
+  const gTag=g==='oe1'?'ÖE1':g==='oe2'?'ÖE2':g==='oe3'?'ÖE3':g==='oem'?'ÖEM':(g==='0'?'OÖ':String(g));
+  return 'TYMM.'+gTag+'.'+(Math.floor(idx/4)+1)+'.'+((idx%4)+1);
 }
 
 const ROSTER_KEY='kapsarota_bep_roster_v1';
+const MAX_ROSTER=50;
 function getRoster(){try{const r=JSON.parse(localStorage.getItem(ROSTER_KEY)||'[]');return Array.isArray(r)?r:[];}catch(_){return [];}}
-function setRoster(arr){try{localStorage.setItem(ROSTER_KEY,JSON.stringify(arr.slice(0,30)));}catch(_){}}
+function setRoster(arr){try{localStorage.setItem(ROSTER_KEY,JSON.stringify(arr.slice(0,MAX_ROSTER)));}catch(_){}}
+function escR(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function renderRoster(){
   const box=document.getElementById('rosterList');
+  const cnt=document.getElementById('rosterCount');
+  const qEl=document.getElementById('rosterSearch');
   if(!box) return;
   const arr=getRoster();
-  if(!arr.length){box.innerHTML='Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Bu Öğrenciyi Klasöre Kaydet"e basın.';return;}
-  box.innerHTML=arr.map((r,i)=>'<span style="display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;background:#f6edf3;border:1px solid #d8c5d2;color:#481332;font-weight:700"><button type="button" data-rload="'+i+'" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0">'+r.code+' · '+r.gradeLabel+' · '+r.area.slice(0,22)+'</button><button type="button" data-rdel="'+i+'" aria-label="Sil" style="background:none;border:0;color:#9a1c3c;cursor:pointer;font-weight:800;padding:0 2px">×</button></span>').join('');
+  if(cnt) cnt.textContent=arr.length+' / '+MAX_ROSTER;
+  if(!arr.length){
+    box.innerHTML='Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Kaydet / Güncelle"ye basın (50 öğrenciye kadar yerel saklanır).';
+    return;
+  }
+  const q=(qEl?qEl.value.trim().toLocaleLowerCase('tr'):'');
+  const curCode=(document.getElementById('bepCode').value||'').trim();
+  const filtered=arr.map((r,i)=>({r,i})).filter(({r})=>!q || (r.code+' '+r.gradeLabel+' '+r.area+' '+(r.diag||'')).toLocaleLowerCase('tr').includes(q));
+  if(!filtered.length){
+    box.innerHTML='Aramanızla eşleşen kayıtlı öğrenci bulunamadı.';
+    return;
+  }
+  box.innerHTML=filtered.map(({r,i})=>{
+    const active=(r.code===curCode && r.area===areaEl.value);
+    const bg=active?'#481332':'#f6edf3';
+    const fg=active?'#fff':'#481332';
+    return '<span style="display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;background:'+bg+';border:1px solid #d8c5d2;color:'+fg+';font-weight:700">'
+      +'<button type="button" data-rload="'+i+'" title="Bu öğrenciyi forma yükle" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0">'+escR(r.code)+' · '+escR(r.gradeLabel)+' · '+escR(String(r.area||'').slice(0,22))+'</button>'
+      +'<button type="button" data-rclone="'+i+'" title="Kopyalayarak yeni öğrenci oluştur" aria-label="Kopyala" style="background:none;border:0;color:'+(active?'#f6dfec':'#155e38')+';cursor:pointer;font-weight:800;padding:0 3px">⧉</button>'
+      +'<button type="button" data-rdel="'+i+'" title="Klasörden sil" aria-label="Sil" style="background:none;border:0;color:'+(active?'#ffd6e0':'#9a1c3c')+';cursor:pointer;font-weight:800;padding:0 2px">×</button>'
+      +'</span>';
+  }).join('');
   box.querySelectorAll('[data-rload]').forEach(b=>b.addEventListener('click',async()=>{
     const rec=getRoster()[Number(b.dataset.rload)]; if(!rec) return;
     document.getElementById('bepCode').value=rec.code;
+    if(rec.school && document.getElementById('bepSchool')) document.getElementById('bepSchool').value=rec.school;
+    if(rec.resp && document.getElementById('bepResp')) document.getElementById('bepResp').value=rec.resp;
+    if(rec.mat!==undefined && document.getElementById('bepMat')) document.getElementById('bepMat').value=rec.mat;
+    if(rec.supportSvc && document.getElementById('bepSupportSvc')) document.getElementById('bepSupportSvc').value=rec.supportSvc;
+    if(rec.behav && document.getElementById('bepBehav')) document.getElementById('bepBehav').value=rec.behav;
     typeEl.value=rec.type||'BEP'; gradeEl.value=rec.grade||'5'; diagEl.value=rec.diag||'disleksi';
     await syncGradeSubjects(rec.type==='ZEP', rec.area, rec.scores);
+    renderRoster();
     if(typeof notify==='function') notify(rec.code+' öğrencisinin BEP kaydı yüklendi.');
   }));
+  box.querySelectorAll('[data-rclone]').forEach(b=>b.addEventListener('click',()=>{
+    const list=getRoster(); const rec=list[Number(b.dataset.rclone)]; if(!rec) return;
+    const nextCode=rec.code+'-K'+(list.length+1);
+    list.unshift(Object.assign({}, rec, {code:nextCode, savedAt:new Date().toISOString()}));
+    setRoster(list); renderRoster();
+    if(typeof notify==='function') notify(rec.code+' kopyalandı → '+nextCode);
+  }));
   box.querySelectorAll('[data-rdel]').forEach(b=>b.addEventListener('click',()=>{
-    const list=getRoster(); list.splice(Number(b.dataset.rdel),1); setRoster(list); renderRoster();
+    const list=getRoster(); const removed=list.splice(Number(b.dataset.rdel),1)[0]; setRoster(list); renderRoster();
+    if(removed && typeof notify==='function') notify(removed.code+' klasörden silindi.');
   }));
 }
-const rSave=document.getElementById('rosterSaveBtn'), rExp=document.getElementById('rosterExportBtn');
+const rSave=document.getElementById('rosterSaveBtn'), rNew=document.getElementById('rosterNewBtn'), rExp=document.getElementById('rosterExportBtn'), rImp=document.getElementById('rosterImportInput'), rSrch=document.getElementById('rosterSearch');
+if(rSrch) rSrch.addEventListener('input', renderRoster);
+if(rNew) rNew.addEventListener('click',()=>{
+  const nextNo=String(getRoster().length+1).padStart(2,'0');
+  const codeEl=document.getElementById('bepCode');
+  if(codeEl){ codeEl.value='ÖĞR-'+nextNo; codeEl.focus(); }
+  scores=currentItems.map((_,i)=>i<2?2:(i===4?4:3));
+  renderSkills(); renderRoster();
+  if(typeof notify==='function') notify('Yeni öğrenci formu açıldı ('+'ÖĞR-'+nextNo+'). Puanlayıp "Kaydet / Güncelle"ye basın.');
+});
 if(rSave) rSave.addEventListener('click',()=>{
   const code=(document.getElementById('bepCode').value||'ÖĞR-01').trim();
-  const list=getRoster().filter(x=>!(x.code===code && x.area===areaEl.value));
-  list.unshift({code, type:typeEl.value, grade:gradeEl.value, gradeLabel:getLevelLabel(gradeEl.value), diag:diagEl.value, area:areaEl.value, scores:scores.slice(), savedAt:new Date().toISOString()});
+  const list=getRoster().filter(x=>!(x.code===code && x.grade===gradeEl.value && x.area===areaEl.value));
+  list.unshift({
+    code, type:typeEl.value, grade:gradeEl.value, gradeLabel:getLevelLabel(gradeEl.value),
+    diag:diagEl.value, area:areaEl.value, scores:scores.slice(),
+    school:(document.getElementById('bepSchool')||{}).value||'',
+    resp:(document.getElementById('bepResp')||{}).value||'',
+    mat:(document.getElementById('bepMat')||{}).value||'',
+    supportSvc:(document.getElementById('bepSupportSvc')||{}).value||'',
+    behav:(document.getElementById('bepBehav')||{}).value||'',
+    savedAt:new Date().toISOString()
+  });
   setRoster(list); renderRoster();
-  if(typeof notify==='function') notify(code+' yerel BEP klasörüne kaydedildi ('+list.length+' kayıt).');
+  if(typeof notify==='function') notify(code+' yerel BEP klasörüne kaydedildi ('+list.length+' / '+MAX_ROSTER+').');
 });
 if(rExp) rExp.addEventListener('click',()=>{
   const list=getRoster();
   const url=URL.createObjectURL(new Blob([JSON.stringify(list,null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='KapsaRota-BEP-Sinif-Klasoru.json';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1200);
-  if(typeof notify==='function') notify('BEP sınıf klasörü (.json) indirildi.');
+  if(typeof notify==='function') notify('BEP sınıf klasörü ('+list.length+' öğrenci) .json olarak indirildi.');
+});
+if(rImp) rImp.addEventListener('change',ev=>{
+  const f=ev.target.files&&ev.target.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const parsed=JSON.parse(String(rd.result||'[]'));
+      if(!Array.isArray(parsed)) throw new Error('Geçersiz biçim');
+      const existing=getRoster();
+      const merged=[...parsed.filter(x=>x&&x.code&&x.area), ...existing];
+      const uniq=[]; const seen=new Set();
+      merged.forEach(x=>{const k=x.code+'|'+x.grade+'|'+x.area; if(!seen.has(k)){seen.add(k);uniq.push(x);}});
+      setRoster(uniq); renderRoster();
+      if(typeof notify==='function') notify('Klasör içe aktarıldı: '+uniq.length+' öğrenci kaydı hazır.');
+    }catch(_){ if(typeof notify==='function') notify('Geçerli bir KapsaRota BEP klasörü (.json) seçin.'); }
+    ev.target.value='';
+  };
+  rd.readAsText(f,'utf-8');
 });
 renderRoster();
 
@@ -709,7 +762,7 @@ function renderSkills(){
   skillList.innerHTML='';
   let shown=0;
   currentItems.forEach((item,i)=>{
-    const code=makeTymmCode(gVal, aVal, i, item[0]);
+    const code=makeTymmCode(gVal, aVal, i, item[0], item[1]);
     const hay=(code+' '+item[0]+' '+item[1]+' '+item[2]).toLocaleLowerCase('tr');
     if(q && !hay.includes(q)) return;
     shown++;
@@ -784,12 +837,12 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const strengths=[], targets=[];
   items.forEach((it,i)=>{
     const sc=scores[i]||3;
-    const tCode=makeTymmCode(g, areaLabel, i);
+    const tCode=makeTymmCode(g, areaLabel, i, it[0], it[1]);
     if(sc>=4) strengths.push('['+tCode+'] '+it[1]+' (Puan: '+sc+'/5)');
     else targets.push({code:tCode,tag:it[0],name:it[1],desc:it[2],method:it[3],mat:it[4],score:sc,support:pType==='ZEP'?(sc<=2?'Rehberli derinleştirme ve mentor desteği':'Yönlendirici soru ve bağımsız proje üretimi'):(sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma')});
   });
   if(targets.length===0){
-    targets.push({code:makeTymmCode(g, areaLabel, 0),tag:items[0][0],name:items[0][1],desc:items[0][2],method:items[0][3],mat:items[0][4],score:4,support:'Genelleme ve bağımsız pekiştirme'});
+    targets.push({code:makeTymmCode(g, areaLabel, 0, items[0][0], items[0][1]),tag:items[0][0],name:items[0][1],desc:items[0][2],method:items[0][3],mat:items[0][4],score:4,support:'Genelleme ve bağımsız pekiştirme'});
   }
   lastTitle=year+' '+pType+' Taslağı — '+gradeText+' / '+areaLabel+' ('+code+')';
   const lowerKeep=s=>s.toLocaleLowerCase('tr').replace(/5n1k/g,'5N1K').replace(/\bsdb\b/g,'SDB').replace(/\bstem\b/g,'STEM').replace(/\btymm\b/g,'TYMM').replace(/bi̇lsem|bilsem/g,'BİLSEM').replace(/\btyt\b/g,'TYT').replace(/\bayt\b/g,'AYT').replace(/\blgs\b/g,'LGS').replace(/\bosb\b/g,'OSB').replace(/\bpecs\b/g,'PECS').replace(/\baac\b/g,'AAC').replace(/\bti̇d\b|\btid\b/g,'TİD').replace(/\bnvda\b/g,'NVDA').replace(/\bjaws\b/g,'JAWS').replace(/\bocr\b/g,'OCR').replace(/\bfm\b/g,'FM').replace(/\bteacch\b/g,'TEACCH').replace(/\bpbis\b/g,'PBIS').replace(/\bdra\b/g,'DRA').replace(/\bdri\b/g,'DRI').replace(/\bbraille\b/g,'Braille').replace(/\böög\b/g,'ÖÖG').replace(/\bdehb\b/g,'DEHB').replace(/\bcra\b/g,'CRA').replace(/\btts\b/g,'TTS').replace(/\bcico\b/g,'CICO').replace(/\bskt\b/g,'SKT').replace(/\btett\b/g,'TETT').replace(/\beba\b/g,'EBA').replace(/\bpdf\b/g,'PDF').replace(/\btl\b/g,'TL').replace(/\bscamper\b/g,'SCAMPER').replace(/\bdaw\b/g,'DAW').replace(/\bieee\b/g,'IEEE').replace(/\bapa\b/g,'APA').replace(/\byz\b/g,'YZ').replace(/\bkvkk\b/g,'KVKK').replace(/tübi̇tak|tübitak/g,'TÜBİTAK').replace(/\bteknofest\b/g,'TEKNOFEST').replace(/\bska\b/g,'SKA').replace(/\bfifo\b/g,'FIFO').replace(/\bkkd\b/g,'KKD').replace(/\b2e\b/g,'2e');
@@ -873,7 +926,7 @@ function renderDossierPanel(){
   if(!dossierGridEl || !D) return;
   dossierGridEl.innerHTML=D.DOC_CATALOG.map(doc=>{
     const isAct=activeDocId===doc.id;
-    return '<div class="doc-tile'+(isAct?' active':'')+'"><strong>'+doc.label+'</strong><div class="doc-tile-acts"><button type="button" class="btn'+(isAct?' primary':'')+'" data-preview-doc="'+doc.id+'">'+(isAct?'Önizleniyor':'Önizle')+'</button><button type="button" class="btn" data-dl-doc="'+doc.id+'">Word (.doc)</button></div></div>';
+    return '<div class="doc-tile'+(isAct?' active':'')+'"><strong>'+doc.label+'</strong><div class="doc-tile-acts"><button type="button" class="btn'+(isAct?' primary':'')+'" data-preview-doc="'+doc.id+'">'+(isAct?'Önizleniyor':'Önizle')+'</button><button type="button" class="btn" data-dl-doc="'+doc.id+'">Word (.docx)</button></div></div>';
   }).join('');
 }
 if(dossierGridEl){
@@ -892,7 +945,7 @@ if(dossierGridEl){
       const bodyHtml=D.renderDocById(docId, lastCtx, lastHtml, mType);
       const mSuffix=docId==='meeting'?('-'+mType):'';
       downloadWordFile('KapsaRota-BEP-'+fileGradeSlug()+'-'+item.fileSuffix+mSuffix+'.doc', item.label+' — '+lastCtx.code, bodyHtml);
-      notify(item.short+' Word (.doc) olarak indirildi.');
+      notify(item.short+' gerçek Word (.docx) olarak indirildi.');
     }
   });
 }
@@ -977,7 +1030,7 @@ if(dlHolBtn){
     if(!lastCtx){ notify('Önce BEP/ZEP taslağını oluşturun.'); return; }
     const html=buildHolidayAwareBopHtml(lastCtx);
     downloadWordFile('KapsaRota-Tatil-Atlayan-Haftalik-BOP-'+fileGradeSlug()+'-'+(lastCtx.code||'OGR')+'.doc', 'Tatil Atlayan Haftalık BÖP — '+lastCtx.code, html);
-    notify('2026–2027 Tatil Atlayan Haftalık BÖP Planı (.doc) indirildi.');
+    notify('2026–2027 Tatil Atlayan Haftalık BÖP Planı (Gerçek .docx) indirildi.');
   });
 }
 
@@ -986,9 +1039,15 @@ function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=se
 document.getElementById('dlBepDoc').addEventListener('click',()=>{
   if(!lastHtml)return;
   downloadWordFile('KapsaRota-TYMM-BEP-'+fileGradeSlug()+'.doc', lastTitle, lastHtml);
-  notify('Ana BEP Planı Word (.doc) indirildi.');
+  notify('Ana BEP Planı gerçek Word (.docx) olarak indirildi.');
 });
-document.getElementById('printBep').addEventListener('click',()=>{if(lastHtml)window.print();});
+document.getElementById('printBep').addEventListener('click',()=>{
+  const outEl=document.getElementById('bepOutput');
+  const html=(outEl&&outEl.innerHTML)||lastHtml;
+  if(!html) return;
+  if(window.KR_DOCX && typeof window.KR_DOCX.exportPdf==='function') window.KR_DOCX.exportPdf(lastTitle||'KapsaRota BEP Dosyası', html, {landscape:false});
+  else window.print();
+});
 document.getElementById('copyBep').addEventListener('click',()=>{
   if(!lastPlain)return;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(lastPlain).then(()=>notify('Panoya kopyalandı.')).catch(()=>fb(lastPlain));}else fb(lastPlain);

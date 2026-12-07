@@ -428,9 +428,48 @@
     return origClick.call(this);
   };
 
+  function exportPdf(title, htmlContent, opts) {
+    const o = opts || {};
+    const landscape = !!o.landscape;
+    const rtl = !!o.rtl;
+    const bodyHtml = extractBodyHtml(htmlContent);
+    const frame = document.createElement('iframe');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+    document.body.appendChild(frame);
+    const doc = frame.contentWindow.document;
+    doc.open();
+    doc.write(
+      '<!doctype html><html lang="tr"' + (rtl ? ' dir="rtl"' : '') + '><head><meta charset="utf-8"><title>' +
+      String(title || 'KapsaRota Belgesi').replace(/</g, '&lt;') +
+      '</title><style>' +
+      '@page{size:A4' + (landscape ? ' landscape' : '') + ';margin:14mm}' +
+      '*{box-sizing:border-box}body{font:10.5pt/1.45 Calibri,Arial,sans-serif;color:#1b1520;margin:0;padding:0}' +
+      'h1{font-size:14pt;color:#481332;border-bottom:1.5pt solid #761c4c;padding-bottom:4pt;margin:0 0 8pt}' +
+      'h2{font-size:12pt;color:#481332;margin:12pt 0 5pt}h3,h4{font-size:10.8pt;color:#481332;margin:9pt 0 4pt}' +
+      'p{margin:0 0 6pt}ul,ol{margin:4pt 0 8pt;padding-left:18pt}li{margin:2pt 0}' +
+      'table{width:100%;border-collapse:collapse;margin:6pt 0;font-size:9.3pt;page-break-inside:auto}' +
+      'tr{page-break-inside:avoid}th,td{border:.75pt solid #8a7383;padding:4pt 5pt;text-align:left;vertical-align:top}' +
+      'th{background:#f3e8ef;color:#3d112b;font-weight:700}' +
+      '.hol-row td{background:#fef3c7;color:#78350f;font-weight:700}' +
+      '.code-chip{font:700 8.5pt Consolas,monospace;background:#eef0ff;color:#251d5c;padding:1pt 4pt;border-radius:3pt}' +
+      '.no-print,button{display:none!important}' +
+      '</style></head><body>' + bodyHtml + '</body></html>'
+    );
+    doc.close();
+    setTimeout(() => {
+      try {
+        frame.contentWindow.focus();
+        frame.contentWindow.print();
+      } catch (_) {}
+      setTimeout(() => { try { frame.remove(); } catch (_) {} }, 2500);
+    }, 120);
+  }
+
   global.KR_DOCX = {
-    version: '1.0',
+    version: '1.1',
     buildDocxUint8Array,
-    downloadHtmlAsDocx
+    downloadHtmlAsDocx,
+    exportPdf
   };
 })(window);

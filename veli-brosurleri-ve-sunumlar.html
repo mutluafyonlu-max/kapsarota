@@ -39,10 +39,10 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "Veli broşürlerine kendi okulumun adını ve rehberlik servisini yazabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Kurum adı, dönem ve psikolojik danışman bilgisi anlık olarak A4 broşür antetine işlenir ve tek tıkla Word (.doc) veya PDF olarak yazdırılabilir."}},
+        {"@type": "Question", "name": "Veli broşürlerine kendi okulumun adını ve rehberlik servisini yazabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Kurum adı, dönem ve psikolojik danışman bilgisi anlık olarak A4 broşür antetine işlenir ve tek tıkla Word (.docx) veya PDF olarak yazdırılabilir."}},
         {"@type": "Question", "name": "Veli broşürleri hangi 9 temayı kapsıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Akran zorbalığı, mahremiyet ve beden güvenliği, teknoloji/ekran dengesi, sınav kaygısı, okul devamsızlığı, öfke ve ev içi sınırlar, BİLSEM/ZEP, DEHB-Disleksi (ÖÖG) ve OSB temalarını kapsar."}},
         {"@type": "Question", "name": "Sınıf rehberlik sunumları akıllı tahtada tam ekran açılır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Her temada 6 slaytlık akıllı tahta sunumu ve öğretmen konuşma notları üyeliksiz olarak tarayıcıda doğrudan açılır."}},
-        {"@type": "Question", "name": "Broşürler tek sayfa A4 çıktıya sığar mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Yazdırma ve Word (.doc) çıktıları A4 kağıt boyutuna uygun kenar boşlukları ve tablo yapısıyla hazırlanmıştır."}},
+        {"@type": "Question", "name": "Broşürler tek sayfa A4 çıktıya sığar mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Yazdırma ve Word (.docx) çıktıları A4 kağıt boyutuna uygun kenar boşlukları ve tablo yapısıyla hazırlanmıştır."}},
         {"@type": "Question", "name": "LGS veli toplantısı için ayrı sunum var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. 2026–2027 LGS & YKS Çalışma Programı sayfasında 6 slaytlık LGS Veli Sunumu ve A4 Veli Destek Özeti (.doc) bulunmaktadır."}}
       ]
     }
@@ -210,7 +210,7 @@
     <div id="brosurPane">
       <div class="actions no-print" style="margin-top:0">
         <button type="button" class="btn primary" id="printBrosur">A4 Olarak Yazdır / PDF Kaydet</button>
-        <button type="button" class="btn" id="dlBrosurDoc">Word (.doc) İndir</button>
+        <button type="button" class="btn" id="dlBrosurDoc">Word (.docx) İndir</button>
         <button type="button" class="btn" id="copyBrosur">Metni Kopyala</button>
         <button type="button" class="btn" id="copyTopicLink">Bu Konunun Linkini Kopyala</button>
       </div>
@@ -840,7 +840,7 @@ document.getElementById('dlBrosurDoc').addEventListener('click',()=>{
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='KapsaRota-Veli-Bulteni-'+activeTopic+'.doc';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  notify('Veli bülteni Word (.doc) olarak indirildi.');
+  notify('Veli bülteni Word (.docx) olarak indirildi.');
 });
 document.getElementById('copyBrosur').addEventListener('click',()=>{
   const txt=bSheet.innerText;
