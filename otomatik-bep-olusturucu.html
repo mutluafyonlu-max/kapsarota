@@ -136,12 +136,10 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
   <nav aria-label="Ana menü">
     <a class="brand" href="index.html"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
     <a href="bep-ve-ozel-egitim.html">BEP &amp; Özel Eğitim</a>
-    <a href="zep-ozel-yetenekliler.html">ZEP / BİLSEM</a>
     <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
-    <a href="bep-sinavi-hazirlama.html">BEP Sınavı</a>
-    <a href="bep-toplanti-tutanaklari.html">BEP Tutanakları</a>
+    <a href="zep-ozel-yetenekliler.html">ZEP / BİLSEM</a>
     <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
-    <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
+    <a href="rehberler.html">Kaynak Merkezi</a>
   </nav>
 </header>
 
@@ -284,6 +282,17 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 
     <div class="tymm-strip" id="tymmStatus" aria-live="polite"></div>
 
+    <div id="bepRosterPanel" class="no-print" style="margin-top:14px;padding:14px 16px;border:1.5px solid #d8c5d2;border-radius:12px;background:#fffcfd">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+        <strong style="color:#481332;font-size:14.5px">🗂️ Çoklu Öğrenci BEP Klasörü (Tarayıcıda Yerel · KVKK Anonim Kod)</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <button type="button" class="btn" id="rosterSaveBtn" style="padding:6px 11px;font-size:13px">➕ Bu Öğrenciyi Klasöre Kaydet</button>
+          <button type="button" class="btn" id="rosterExportBtn" style="padding:6px 11px;font-size:13px">💾 Tüm Klasörü Yedekle (.json)</button>
+        </div>
+      </div>
+      <div id="rosterList" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;font-size:13px;color:#5d4e63">Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Klasöre Kaydet"e basın.</div>
+    </div>
+
     <h3 style="margin-top:20px" id="step2Title">2. Adım · Öğrenme Çıktılarını 1–5 Arası Puanlayın</h3>
     <div class="note" style="margin:8px 0 12px"><strong>1–5 Puanlama Ölçütü ve Otomatik Hedef Karar Kuralı:</strong><br>• <strong>1 Puan (%0–20):</strong> Beceriyi sergileyemez; tam model ve fiziksel/görsel destek gerekir → <em>6 haftalık öncelikli hedefe eklenir.</em><br>• <strong>2 Puan (%21–40):</strong> Yoğun ipucu ve modelleme ile başlatır → <em>6 haftalık öncelikli hedefe eklenir.</em><br>• <strong>3 Puan (%41–60):</strong> Sözel veya görsel ipucuyla uygular → <em>4 haftalık öncelikli hedefe eklenir.</em><br>• <strong>4 Puan (%61–79):</strong> Kısmen bağımsız yapar → <em>Güçlü yanlara yazılır, pekiştirme önerilir.</em><br>• <strong>5 Puan (%80+):</strong> İki ardışık gözlemde bağımsız yapar → <em>Ölçüt karşılandığı için hedefe eklenmez.</em></div><div class="legend">
       <span><strong>1:</strong> Tam destek gerekir</span>
@@ -308,9 +317,9 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 
   <section id="resultSec" hidden>
     <div class="actions no-print" style="margin-top:0;margin-bottom:12px">
-      <button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (8 Evrak · Tek Word)</button>
-      <button type="button" class="btn primary" id="dlHolidayBopDoc" style="background:#155e38;border-color:#155e38">📅 Tatil Atlayan Haftalık BÖP Planı (.doc)</button>
-      <button type="button" class="btn" id="dlBepDoc">Sadece Ana Plan (.doc)</button>
+      <button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (8 Evrak · Gerçek .docx)</button>
+      <button type="button" class="btn primary" id="dlHolidayBopDoc" style="background:#155e38;border-color:#155e38">📅 Tatil Atlayan Haftalık BÖP Planı (.docx)</button>
+      <button type="button" class="btn" id="dlBepDoc">Sadece Ana Plan (.docx)</button>
       <button type="button" class="btn" id="printBep">Yazdır / PDF</button>
       <button type="button" class="btn" id="saveBepLocal">Tarayıcıya Kaydet (Yerel)</button><button type="button" class="btn" id="exportBepJson">Yedek İndir (.json)</button><label class="btn" style="cursor:pointer;margin:0">Yedek Yükle (.json)<input type="file" id="importBepJson" accept=".json,application/json" hidden></label><button type="button" class="btn" id="copyBep">Metni Kopyala</button>
       <a class="btn" style="background:#ecfdf3;color:#14532d;border-color:#86efac;text-decoration:none" href="https://wa.me/?text=2026%E2%80%932027%20TYMM%20uyumlu%20%C3%BCcretsiz%2C%20%C3%BCyeliksiz%20Otomatik%20BEP%2FZEP%20ve%208%20Evrakl%C4%B1k%20Word%20Dosyas%C4%B1%20Olu%C5%9Fturucu%3A%20https%3A%2F%2Fwww.kapsarota.com%2Fotomatik-bep-olusturucu.html" target="_blank" rel="noopener noreferrer">💬 WhatsApp’ta Paylaş</a>
@@ -612,16 +621,27 @@ function loadSubjectItems(items, savedScores){
   renderSkills();
 }
 
-function makeTymmCode(g, areaName, idx){
+function makeTymmCode(g, areaName, idx, itemTag){
   const a=String(areaName||'').toLocaleLowerCase('tr');
+  const tag=String(itemTag||'').toLocaleLowerCase('tr');
+  const gTag=g==='oe1'?'ÖE1':g==='oe2'?'ÖE2':g==='oe3'?'ÖE3':g==='oem'?'ÖEM':(g==='0'?'OÖ':String(g));
+  const unit=Math.floor(idx/4)+1;
+  const sub=(idx%4)+1;
+  if(a==='türkçe'||a.startsWith('türkçe')){
+    let dom='O';
+    if(tag.includes('yazma')||tag.includes('yazım')||tag.includes('noktalama')) dom='Y';
+    else if(tag.includes('dinleme')||tag.includes('izleme')) dom='D';
+    else if(tag.includes('konuşma')||tag.includes('sunum')) dom='K';
+    return 'T.'+dom+'.'+gTag+'.'+(idx+1);
+  }
+  if(a.includes('fen bilimleri')) return 'FB.'+gTag+'.'+unit+'.'+sub+'.1';
   let pfx='GEN';
   if(a.includes('türk dili')) pfx='TDE';
-  else if(a.includes('türkçe')||a.includes('okuryazar')) pfx='T';
+  else if(a.includes('okuryazar')) pfx='T';
   else if(a.includes('matematik')) pfx='MAT';
   else if(a.includes('fizik')) pfx='FİZ';
   else if(a.includes('kimya')) pfx='KİM';
   else if(a.includes('biyoloji')) pfx='BİY';
-  else if(a.includes('fen bilimleri')) pfx='FB';
   else if(a.includes('hayat bilgisi')) pfx='HB';
   else if(a.includes('inkılap')) pfx='İTA';
   else if(a.includes('sosyal bilgiler')) pfx='SB';
@@ -643,11 +663,45 @@ function makeTymmCode(g, areaName, idx){
   else if(a.includes('dil-konuşma')||a.includes('artikülasyon')) pfx='MOD-DK';
   else if(a.includes('bedensel')||a.includes('çoklu')||a.includes('ağır')) pfx='MOD-ÖE';
   else if(a.includes('öz bakım')||a.includes('günlük yaşam')||a.includes('bağımsız')) pfx='ÖB';
-  const gTag=g==='oe1'?'ÖE1':g==='oe2'?'ÖE2':g==='oe3'?'ÖE3':g==='oem'?'ÖEM':(g==='0'?'OÖ':String(g));
-  const unit=Math.floor(idx/4)+1;
-  const sub=(idx%4)+1;
   return pfx+'.'+gTag+'.'+unit+'.'+sub;
 }
+
+const ROSTER_KEY='kapsarota_bep_roster_v1';
+function getRoster(){try{const r=JSON.parse(localStorage.getItem(ROSTER_KEY)||'[]');return Array.isArray(r)?r:[];}catch(_){return [];}}
+function setRoster(arr){try{localStorage.setItem(ROSTER_KEY,JSON.stringify(arr.slice(0,30)));}catch(_){}}
+function renderRoster(){
+  const box=document.getElementById('rosterList');
+  if(!box) return;
+  const arr=getRoster();
+  if(!arr.length){box.innerHTML='Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Bu Öğrenciyi Klasöre Kaydet"e basın.';return;}
+  box.innerHTML=arr.map((r,i)=>'<span style="display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;background:#f6edf3;border:1px solid #d8c5d2;color:#481332;font-weight:700"><button type="button" data-rload="'+i+'" style="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0">'+r.code+' · '+r.gradeLabel+' · '+r.area.slice(0,22)+'</button><button type="button" data-rdel="'+i+'" aria-label="Sil" style="background:none;border:0;color:#9a1c3c;cursor:pointer;font-weight:800;padding:0 2px">×</button></span>').join('');
+  box.querySelectorAll('[data-rload]').forEach(b=>b.addEventListener('click',async()=>{
+    const rec=getRoster()[Number(b.dataset.rload)]; if(!rec) return;
+    document.getElementById('bepCode').value=rec.code;
+    typeEl.value=rec.type||'BEP'; gradeEl.value=rec.grade||'5'; diagEl.value=rec.diag||'disleksi';
+    await syncGradeSubjects(rec.type==='ZEP', rec.area, rec.scores);
+    if(typeof notify==='function') notify(rec.code+' öğrencisinin BEP kaydı yüklendi.');
+  }));
+  box.querySelectorAll('[data-rdel]').forEach(b=>b.addEventListener('click',()=>{
+    const list=getRoster(); list.splice(Number(b.dataset.rdel),1); setRoster(list); renderRoster();
+  }));
+}
+const rSave=document.getElementById('rosterSaveBtn'), rExp=document.getElementById('rosterExportBtn');
+if(rSave) rSave.addEventListener('click',()=>{
+  const code=(document.getElementById('bepCode').value||'ÖĞR-01').trim();
+  const list=getRoster().filter(x=>!(x.code===code && x.area===areaEl.value));
+  list.unshift({code, type:typeEl.value, grade:gradeEl.value, gradeLabel:getLevelLabel(gradeEl.value), diag:diagEl.value, area:areaEl.value, scores:scores.slice(), savedAt:new Date().toISOString()});
+  setRoster(list); renderRoster();
+  if(typeof notify==='function') notify(code+' yerel BEP klasörüne kaydedildi ('+list.length+' kayıt).');
+});
+if(rExp) rExp.addEventListener('click',()=>{
+  const list=getRoster();
+  const url=URL.createObjectURL(new Blob([JSON.stringify(list,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='KapsaRota-BEP-Sinif-Klasoru.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1200);
+  if(typeof notify==='function') notify('BEP sınıf klasörü (.json) indirildi.');
+});
+renderRoster();
 
 function renderSkills(){
   const q=(searchEl?searchEl.value.trim().toLocaleLowerCase('tr'):'');
@@ -655,7 +709,7 @@ function renderSkills(){
   skillList.innerHTML='';
   let shown=0;
   currentItems.forEach((item,i)=>{
-    const code=makeTymmCode(gVal, aVal, i);
+    const code=makeTymmCode(gVal, aVal, i, item[0]);
     const hay=(code+' '+item[0]+' '+item[1]+' '+item[2]).toLocaleLowerCase('tr');
     if(q && !hay.includes(q)) return;
     shown++;
@@ -1238,5 +1292,6 @@ function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.p
 </script>
 <script src="rotaai.js" defer></script>
 <script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
+<script src="kr-docx.js" defer></script>
 </body>
 </html>

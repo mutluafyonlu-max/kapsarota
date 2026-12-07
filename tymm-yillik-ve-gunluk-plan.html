@@ -196,10 +196,10 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <div class="status-pill" id="poolStatus">Ders havuzu yükleniyor...</div>
 
     <div class="actions">
-      <button type="button" class="btn primary" id="dlAnnualDoc">📄 36 Haftalık Yıllık Plan İndir (.doc)</button>
-      <button type="button" class="btn primary" id="dlDailyDoc" style="background:#251d5c;border-color:#251d5c">📝 Seçili Hafta Günlük Ders Planı (.doc)</button>
+      <button type="button" class="btn primary" id="dlAnnualDoc">📄 36 Haftalık Yıllık Plan İndir (.docx)</button>
+      <button type="button" class="btn primary" id="dlDailyDoc" style="background:#251d5c;border-color:#251d5c">📝 Seçili Hafta Günlük Ders Planı (.docx)</button>
       <button type="button" class="btn" id="printPlanBtn">🖨️ Yazdır / PDF</button>
-      <a class="btn wa" href="https://wa.me/?text=2026%E2%80%932027%20TYMM%20Tatil%20Atlayan%20Y%C4%B1ll%C4%B1k%20Plan%20ve%20G%C3%BCnl%C3%BCk%20Ders%20Plan%C4%B1%20Olu%C5%9Fturucu%20(17%20Kademe%20%C2%B7%20%C3%9Ccretsiz%20Word)%3A%20https%3A%2F%2Fwww.kapsarota.com%2Ftymm-yillik-ve-gunluk-plan.html" target="_blank" rel="noopener noreferrer">💬 Meslektaşınla WhatsApp’ta Paylaş</a>
+      <a class="btn wa" href="https://wa.me/?text=2026%E2%80%932027%20TYMM%20Tatil%20Atlayan%20Y%C4%B1ll%C4%B1k%20Plan%20ve%20G%C3%BCnl%C3%BCk%20Ders%20Plan%C4%B1%20Olu%C5%9Fturucu%20(17%20Kademe%20%C2%B7%20%C3%9Ccretsiz%20.docx)%3A%20https%3A%2F%2Fwww.kapsarota.com%2Ftymm-yillik-ve-gunluk-plan.html" target="_blank" rel="noopener noreferrer">💬 Meslektaşınla WhatsApp’ta Paylaş</a>
     </div>
     <div class="note"><strong>MEB Takvim Uyarısı:</strong> 14 Eylül 2026 – 18 Haziran 2027 takvimi baz alınarak 1. Ara Tatil, Yarıyıl, 2. Ara Tatil ve resmî bayramlar otomatik işaretlenir. Kesin tarihler her öğretim yılı başında yayımlanan MEB Çalışma Takvimi genelgesine göre kurumunuzca teyit edilir.</div>
   </section>
@@ -211,7 +211,14 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     </div>
 
     <div id="annualPane">
-      <h2 id="tabTitle">2026–2027 Ünitelendirilmiş Yıllık Plan Önizlemesi</h2>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
+        <h2 id="tabTitle" style="margin:4px 0">2026–2027 Ünitelendirilmiş Yıllık Plan Önizlemesi</h2>
+        <div class="no-print" id="termFilterBar" style="display:flex;flex-wrap:wrap;gap:6px">
+          <button type="button" class="btn primary" data-term="d1" aria-pressed="true" style="padding:6px 11px;font-size:13px">1. Dönem (Eylül–Ocak)</button>
+          <button type="button" class="btn" data-term="d2" aria-pressed="false" style="padding:6px 11px;font-size:13px">2. Dönem (Şubat–Haziran)</button>
+          <button type="button" class="btn" data-term="all" aria-pressed="false" style="padding:6px 11px;font-size:13px">Tüm Yıl (36 Hafta)</button>
+        </div>
+      </div>
       <div class="table-scroll" id="annualTableWrap"></div>
     </div>
 
@@ -335,6 +342,15 @@ async function loadBand(band){
 
 let currentRows=[];
 let currentItems=[];
+let activeTerm='d1';
+const ASSESS_POOL=[
+  'Hazırbulunuşluk yoklaması ve süreç gözlemi',
+  '3 maddelik çıkış kartı ve kavram haritası',
+  'Açık uçlu kısa soru ve akran geri bildirimi',
+  'Dereceli puanlama anahtarı (rubrik) ile uygulama',
+  'Ürün dosyası (portfolyo) ve öz değerlendirme',
+  'Ortak yazılı sınav hazırlık / hata analizi'
+];
 
 function buildCalendarWeeks(items){
   const g=$('pGrade').value, subj=$('pSubject').value, hrs=Math.max(1,Number($('pHours').value)||4);
@@ -346,7 +362,8 @@ function buildCalendarWeeks(items){
     const fri=new Date(mon.getTime()+4*86400000);
     const monIso=iso(mon);
     const hol=HOLIDAY_WEEKS.find(h=>monIso>=h.start && monIso<=h.end);
-    raw.push({mon:new Date(mon), fri, monIso, hol, sp:SPECIAL_DAYS[monIso]||''});
+    const term=monIso<'2027-02-01'?'d1':'d2';
+    raw.push({mon:new Date(mon), fri, monIso, hol, term, sp:SPECIAL_DAYS[monIso]||''});
     mon.setDate(mon.getDate()+7);
   }
   const activeCount=raw.filter(w=>!w.hol).length;
@@ -354,34 +371,50 @@ function buildCalendarWeeks(items){
   let wNum=0;
   return raw.map(w=>{
     const rng=trd(w.mon)+' – '+trd(w.fri);
-    if(w.hol) return {isHol:true, rng, label:w.hol.label};
+    if(w.hol) return {isHol:true, term:w.term, rng, label:w.hol.label};
     const idx=Math.min(src.length-1, Math.floor((wNum*src.length)/Math.max(1,activeCount)));
     const it=src[idx];
     const code=makeTymmCode(g, subj, idx);
+    const phase=wNum%3===0?'Kavram Girişi & Modelleme':(wNum%3===1?'Rehberli Uygulama & Derinleştirme':'Pekiştirme & Süreç Yoklaması');
+    const assess=ASSESS_POOL[wNum % ASSESS_POOL.length];
     wNum++;
     return {
-      isHol:false, weekNo:wNum, rng, hours:hrs, code,
-      unit:it[0], topic:it[1], outcome:it[2], method:it[3], mat:it[4], sp:w.sp
+      isHol:false, term:w.term, weekNo:wNum, rng, hours:hrs, code,
+      unit:it[0], topic:it[1], outcome:it[2], method:it[3], mat:it[4], sp:w.sp, phase, assess
     };
   });
 }
 
-function renderAnnual(){
-  currentRows=buildCalendarWeeks(currentItems);
+function buildAnnualTableHtml(termMode){
   const isTymm=TYMM_GRADES.has($('pGrade').value);
   const outCol=isTymm?'TYMM Öğrenme Çıktısı & Alan':'Kazanım & Tema';
-  const rowsHtml=currentRows.map(r=>{
+  const filtered=termMode==='all'?currentRows:currentRows.filter(r=>r.term===termMode);
+  const rowsHtml=filtered.map(r=>{
     if(r.isHol) return '<tr class="hol-row"><td>TATİL</td><td>'+esc(r.rng)+'</td><td colspan="5">'+esc(r.label)+'</td></tr>';
-    return '<tr><td><strong>'+r.weekNo+'. Hf.</strong><br><small>'+r.hours+' Saat</small></td><td>'+esc(r.rng)+(r.sp?'<br><small style="color:#761c4c;font-weight:700">★ '+esc(r.sp)+'</small>':'')+'</td><td><span class="code-chip">'+esc(r.code)+'</span><small style="color:#761c4c;font-weight:700">'+esc(r.unit)+'</small><br><strong>'+esc(r.topic)+'</strong><br><small>'+esc(r.outcome)+'</small></td><td>'+esc(r.method)+'<br><small><em>Materyal:</em> '+esc(r.mat)+'</small></td><td><strong>Destekleme:</strong> Görsel adım kartı ve somut örnek.<br><strong>Zenginleştirme:</strong> Açık uçlu problem/proje görevi.</td><td>Süreç gözlemi, çıkış kartı, açık uçlu yoklama</td></tr>';
+    return '<tr><td><strong>'+r.weekNo+'. Hf.</strong><br><small>'+r.hours+' Saat</small></td><td>'+esc(r.rng)+(r.sp?'<br><small style="color:#761c4c;font-weight:700">★ '+esc(r.sp)+'</small>':'')+'</td><td><span class="code-chip">'+esc(r.code)+'</span><small style="color:#761c4c;font-weight:700">'+esc(r.unit)+' · '+esc(r.phase)+'</small><br><strong>'+esc(r.topic)+'</strong><br><small>'+esc(r.outcome)+'</small></td><td>'+esc(r.method)+'<br><small><em>Materyal:</em> '+esc(r.mat)+'</small></td><td><strong>Destekleme:</strong> '+esc(r.unit)+' için görsel adım kartı ve modelleme.<br><strong>Zenginleştirme:</strong> '+esc(r.unit)+' bağlamında açık uçlu araştırma/problem görevi.</td><td>'+esc(r.assess)+'</td></tr>';
   }).join('');
-  $('annualTableWrap').innerHTML='<table><thead><tr><th style="width:8%">Hafta</th><th style="width:15%">Tarih &amp; Belirli Gün</th><th style="width:28%">'+outCol+'</th><th style="width:20%">Öğrenme Yaşantıları &amp; Materyal</th><th style="width:17%">Farklılaştırma (BEP/ZEP)</th><th style="width:12%">Ölçme</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>';
+  return '<table><thead><tr><th style="width:8%">Hafta</th><th style="width:15%">Tarih &amp; Belirli Gün</th><th style="width:28%">'+outCol+'</th><th style="width:20%">Öğrenme Yaşantıları &amp; Materyal</th><th style="width:17%">Farklılaştırma (BEP/ZEP)</th><th style="width:12%">Ölçme</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>';
+}
 
+function renderAnnual(){
+  currentRows=buildCalendarWeeks(currentItems);
+  $('annualTableWrap').innerHTML=buildAnnualTableHtml(activeTerm);
   const activeWeeks=currentRows.filter(r=>!r.isHol);
   const prevSel=$('dailyWeekSel').value;
   $('dailyWeekSel').innerHTML=activeWeeks.map(w=>'<option value="'+w.weekNo+'">'+w.weekNo+'. Hafta ('+w.rng+') — '+w.code+' · '+w.topic.slice(0,48)+'</option>').join('');
   if(prevSel && activeWeeks.some(w=>String(w.weekNo)===prevSel)) $('dailyWeekSel').value=prevSel;
   renderDaily();
 }
+
+document.querySelectorAll('#termFilterBar [data-term]').forEach(b=>b.addEventListener('click',()=>{
+  activeTerm=b.dataset.term;
+  document.querySelectorAll('#termFilterBar [data-term]').forEach(x=>{
+    const on=x.dataset.term===activeTerm;
+    x.classList.toggle('primary',on);
+    x.setAttribute('aria-pressed',on?'true':'false');
+  });
+  $('annualTableWrap').innerHTML=buildAnnualTableHtml(activeTerm);
+}));
 
 function buildDailyHtml(){
   const wNo=Number($('dailyWeekSel').value)||1;
@@ -394,7 +427,7 @@ function buildDailyHtml(){
     +'<table><tbody>'
     +'<tr><th style="width:22%">Sınıf / Kademe</th><td style="width:28%">'+esc(getLevelLabel(g))+'</td><th style="width:22%">Ders</th><td style="width:28%">'+esc(subj)+'</td></tr>'
     +'<tr><th>Hafta &amp; Tarih</th><td>'+w.weekNo+'. Hafta ('+esc(w.rng)+')</td><th>Süre</th><td>40 + 40 Dakika (2 Ders Saati)</td></tr>'
-    +'<tr><th>Ünite / Tema</th><td>'+esc(w.unit)+'</td><th>TYMM Kodu</th><td><strong>'+esc(w.code)+'</strong></td></tr>'
+    +'<tr><th>Ünite / Tema</th><td>'+esc(w.unit)+' ('+esc(w.phase)+')</td><th>TYMM Kodu</th><td><strong>'+esc(w.code)+'</strong></td></tr>'
     +'<tr><th>Öğrenme Çıktısı</th><td colspan="3"><strong>'+esc(w.topic)+'</strong> — '+esc(w.outcome)+'</td></tr>'
     +'<tr><th>SDB, Değerler &amp; Belirli Gün</th><td colspan="3">Öz düzenleme, iş birliği, sorumluluk ve saygı değerleri.'+(w.sp?' <strong>Belirli Gün/Atatürkçülük:</strong> '+esc(w.sp):'')+'</td></tr>'
     +'</tbody></table>'
@@ -403,8 +436,8 @@ function buildDailyHtml(){
     +'<tr><td><strong>Ön Değerlendirme &amp; Köprü Kurma (10 dk)</strong></td><td>Önceki dersin temel kavramları 2 kısa soruyla yoklanır; günlük yaşamdan somut bir örnekle yeni konuya dikkat çekilir.</td></tr>'
     +'<tr><td><strong>Keşfetme &amp; Yapılandırma (30 dk)</strong></td><td>'+esc(w.method)+'. Ders kitabı ve EBA/MEBİ etkileşimli içerikleri üzerinden modelleme yapılır; öğrencilerin aktif katılımıyla kavram haritası oluşturulur.</td></tr>'
     +'<tr><td><strong>Uygulama &amp; Pekiştirme (25 dk)</strong></td><td>İkili veya küçük grup çalışmasıyla rehberli uygulama yapılır. Kullanılacak materyaller: '+esc(w.mat)+'.</td></tr>'
-    +'<tr><td><strong>Farklılaştırma (BEP &amp; ZEP)</strong></td><td><strong>Destekleme:</strong> Görsel adım kartı, kısaltılmış yönerge ve bire bir model olma.<br><strong>Zenginleştirme:</strong> Açık uçlu analiz sorusu, akran rehberliği veya mini araştırma görevi.</td></tr>'
-    +'<tr><td><strong>Ölçme-Değerlendirme &amp; Kapanış (15 dk)</strong></td><td>3 maddelik çıkış kartı / kısa açık uçlu yoklama ile öğrenme çıktısı kontrol edilir; eksik noktalar özetlenir.</td></tr>'
+    +'<tr><td><strong>Farklılaştırma (BEP &amp; ZEP)</strong></td><td><strong>Destekleme:</strong> '+esc(w.unit)+' için görsel adım kartı, kısaltılmış yönerge ve bire bir model olma.<br><strong>Zenginleştirme:</strong> Açık uçlu analiz sorusu, akran rehberliği veya mini araştırma görevi.</td></tr>'
+    +'<tr><td><strong>Ölçme-Değerlendirme &amp; Kapanış (15 dk)</strong></td><td>'+esc(w.assess)+' ile öğrenme çıktısı kontrol edilir; eksik noktalar özetlenir.</td></tr>'
     +'</tbody></table>'
     +'<table style="margin-top:12px"><tr><th style="width:50%">Ders Öğretmeni</th><th style="width:50%">UYGUNDUR · Okul Müdürü</th></tr><tr><td style="height:44px;text-align:center">'+esc(teacher)+'<br><small>İmza</small></td><td style="text-align:center">'+esc(principal)+'<br><small>İmza &amp; Mühür · …/…/202…</small></td></tr></table>';
 }
@@ -437,7 +470,7 @@ function notify(m){const t=$('krToast');t.textContent=m;t.hidden=false;clearTime
 
 function downloadDoc(filename, title, bodyHtml, landscape){
   const pageCss=landscape?'@page{size:A4 landscape;margin:12mm}':'@page{size:A4;margin:16mm}';
-  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>'+pageCss+'body{font-family:Calibri,Arial,sans-serif;font-size:9.8pt;line-height:1.4;color:#111}h2,h3{color:#481332}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #555;padding:4.5pt 5pt;text-align:left;vertical-align:top}th{background:#f3e8ef}.hol-row td{background:#fef3c7;font-weight:bold}.code-chip{font-family:Consolas,monospace;font-weight:bold;color:#251d5c}</style></head><body>'+bodyHtml+'<p style="font-size:8.5pt;color:#555;margin-top:8pt;border-top:1pt solid #999;padding-top:4pt"><strong>Taslak Uyarısı:</strong> Bu plan KapsaRota üzerinden 2026–2027 TYMM/MEB çalışma taslağı olarak yerel üretilmiştir; zümre ve okul müdürü onayı ile resmîleştirilir.</p></body></html>';
+  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>'+pageCss+'body{font-family:Calibri,Arial,sans-serif;font-size:9.8pt;line-height:1.4;color:#111}h2,h3{color:#481332}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #555;padding:4.5pt 5pt;text-align:left;vertical-align:top}th{background:#f3e8ef}.hol-row td{background:#fef3c7;font-weight:bold}.code-chip{font-family:Consolas,monospace;font-weight:bold;color:#251d5c}</style></head><body>'+bodyHtml+'<p style="font-size:8.5pt;color:#555;margin-top:8pt;border-top:1pt solid #999;padding-top:4pt"><strong>Taslak Uyarısı:</strong> Bu plan KapsaRota üzerinden 2026–2027 TYMM/MEB çalışma taslağı olarak yerel üretilmiştir; zümre ve okul müdürü onayı ile resmîleştirilir.</p><\/body><\/html>';
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -445,16 +478,16 @@ function downloadDoc(filename, title, bodyHtml, landscape){
 
 $('dlAnnualDoc').addEventListener('click',()=>{
   const g=$('pGrade').value, subj=$('pSubject').value;
-  const head='<div style="text-align:center;border-bottom:2pt solid #481332;padding-bottom:6pt;margin-bottom:8pt"><strong>T.C. · '+esc($('pGov').value)+' · '+esc($('pSchool').value)+'</strong><h2 style="margin:4pt 0 2pt">2026–2027 EĞİTİM-ÖĞRETİM YILI '+esc(getLevelLabel(g).toLocaleUpperCase('tr-TR'))+' '+esc(subj.toLocaleUpperCase('tr-TR'))+' ÜNİTELENDİRİLMİŞ YILLIK PLANI</h2><div style="font-size:9pt">Haftalık Ders Saati: '+esc($('pHours').value)+' Saat · Tatil ve Ara Tatiller Otomatik Atlanmıştır</div></div>';
+  const head='<div style="text-align:center;border-bottom:2pt solid #481332;padding-bottom:6pt;margin-bottom:8pt"><strong>T.C. · '+esc($('pGov').value)+' · '+esc($('pSchool').value)+'</strong><h2 style="margin:4pt 0 2pt">2026–2027 EĞİTİM-ÖĞRETİM YILI '+esc(getLevelLabel(g).toLocaleUpperCase('tr-TR'))+' '+esc(subj.toLocaleUpperCase('tr-TR'))+' ÜNİTELENDİRİLMİŞ YILLIK PLANI</h2><div style="font-size:9pt">Haftalık Ders Saati: '+esc($('pHours').value)+' Saat · 36 Fiilî Hafta (Tatiller Otomatik Atlanmıştır)</div></div>';
   const sign='<table style="margin-top:14pt"><tr><th style="width:33%">Ders Öğretmeni</th><th style="width:33%">Zümre Başkanı</th><th style="width:34%">UYGUNDUR · Okul Müdürü</th></tr><tr><td style="height:42pt;text-align:center">'+esc($('pTeacher').value)+'<br>İmza</td><td style="text-align:center">'+esc($('pChair').value)+'<br>İmza</td><td style="text-align:center">'+esc($('pPrincipal').value)+'<br>…/…/202…</td></tr></table>';
-  downloadDoc('KapsaRota-TYMM-Yillik-Plan-'+g+'.doc','TYMM Yıllık Plan — '+subj, head+$('annualTableWrap').innerHTML+sign, true);
-  notify('36 Haftalık TYMM Ünitelendirilmiş Yıllık Plan (.doc) indirildi.');
+  downloadDoc('KapsaRota-TYMM-Yillik-Plan-'+g+'.doc','TYMM Yıllık Plan — '+subj, head+buildAnnualTableHtml('all')+sign, true);
+  notify('36 Haftalık TYMM Ünitelendirilmiş Yıllık Plan (.docx) indirildi.');
 });
 
 $('dlDailyDoc').addEventListener('click',()=>{
   const wNo=$('dailyWeekSel').value||'1';
   downloadDoc('KapsaRota-TYMM-Gunluk-Ders-Plani-Hafta-'+wNo+'.doc','TYMM Günlük Ders Planı', buildDailyHtml(), false);
-  notify(wNo+'. Hafta TYMM Günlük Ders Planı (.doc) indirildi.');
+  notify(wNo+'. Hafta TYMM Günlük Ders Planı (.docx) indirildi.');
 });
 $('printPlanBtn').addEventListener('click',()=>window.print());
 
@@ -486,5 +519,6 @@ $('dailyWeekSel').addEventListener('change',renderDaily);
 })();
 </script>
 <script src="rotaai.js" defer></script>
+<script src="kr-docx.js" defer></script>
 </body>
 </html>
