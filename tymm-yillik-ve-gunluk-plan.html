@@ -79,7 +79,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     {
       "@type": "WebApplication",
       "name": "2026–2027 TYMM Ünitelendirilmiş Yıllık Plan ve Günlük Ders Planı Oluşturucu | KapsaRota",
-      "description": "17 kademe, 219 derste 2026–2027 MEB resmî tatil ve ara tatillerini otomatik atlayan TYMM Ünitelendirilmiş Yıllık Plan ve Günlük Ders Planı oluşturucu (ücretsiz A4 Word .doc).",
+      "description": "17 kademe, 219 derste 2026–2027 MEB resmî tatil ve ara tatillerini otomatik atlayan TYMM Ünitelendirilmiş Yıllık Plan ve Günlük Ders Planı oluşturucu (ücretsiz A4 Word .docx).",
       "url": "https://www.kapsarota.com/tymm-yillik-ve-gunluk-plan.html",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web",
@@ -109,10 +109,10 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         },
         {
           "@type": "Question",
-          "name": "Hem 36 haftalık yıllık plan hem de günlük ders planı Word (.doc) olarak indirilebiliyor mu?",
+          "name": "Hem 36 haftalık yıllık plan hem de günlük ders planı Word (.docx) olarak indirilebiliyor mu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Evet. Seçtiğiniz ders için hem tüm öğretim yılını kapsayan yatay/dikey A4 Ünitelendirilmiş Yıllık Plan (.doc) hem de seçilen herhangi bir haftanın 40+40 dakikalık TYMM Günlük Ders Planı (.doc) tek tıkla indirilebilir."
+            "text": "Evet. Seçtiğiniz ders için hem tüm öğretim yılını kapsayan yatay/dikey A4 Ünitelendirilmiş Yıllık Plan (.docx) hem de seçilen herhangi bir haftanın 40+40 dakikalık TYMM Günlük Ders Planı (.docx) tek tıkla indirilebilir."
           }
         },
         {
@@ -136,7 +136,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
   ]
 }
 </script>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#761c4c"></head>
 <body>
 <header>
   <nav class="kr-nav" aria-label="Ana menü">
@@ -248,7 +248,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       <details class="faq-item"><summary>Yıllık planda BEP / ZEP farklılaştırma sütunu var mı?</summary><p>Evet. TYMM Farklılaştırılmış Öğretim yaklaşımına uygun olarak her haftanın satırında hem <em>Destekleme (BEP/öğrenme güçlüğü)</em> hem <em>Zenginleştirme (ZEP/ileri düzey)</em> uyarlaması otomatik yer alır.</p></details>
       <details class="faq-item"><summary>Resmî tatiller ve belirli gün-haftalar nasıl işleniyor?</summary><p>29 Ekim, 10 Kasım, 24 Kasım, 12 Mart, 18 Mart, 23 Nisan, 19 Mayıs gibi belirli gün ve Atatürkçülük başlıkları ilgili haftalara eklenir; ara tatil ve yarıyıl haftaları ise ders planından otomatik ayrılır.</p></details>
       <details class="faq-item"><summary>Günlük ders planı hangi bölümleri içerir?</summary><p>MEB TYMM formatına uygun olarak Ders/Süre (40+40 dk), TYMM Öğrenme Çıktısı Kodu, SDB/Değerler, Ön Değerlendirme &amp; Köprü Kurma, Öğrenme-Öğretme Yaşantıları, Farklılaştırma (Destekleme/Zenginleştirme), Ölçme-Değerlendirme ve Öğretmen Öz Değerlendirme/İmza alanlarını içerir.</p></details>
-      <details class="faq-item"><summary>Verilerim sunucuya gönderiliyor mu?</summary><p>Hayır. Kurum ve öğretmen bilgileriniz yalnızca tarayıcınızda yerel olarak işlenir ve Word (.doc) çıktısı cihazınızda üretilir.</p></details>
+      <details class="faq-item"><summary>Verilerim sunucuya gönderiliyor mu?</summary><p>Hayır. Kurum ve öğretmen bilgileriniz yalnızca tarayıcınızda yerel olarak işlenir ve Word (.docx) çıktısı cihazınızda üretilir.</p></details>
     </div>
     <p style="font-size:13px;color:#5d4e63;margin-top:12px">İlgili araçlar: <a href="otomatik-bep-olusturucu.html">Otomatik BEP &amp; ZEP Oluşturucu</a> · <a href="zumre-ve-sok-tutanaklari.html">10 Branşlı Zümre &amp; ŞÖK Motoru</a> · <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; Tatil Atlayan BÖP</a></p>
   </section>
@@ -552,5 +552,5 @@ $('dailyWeekSel').addEventListener('change',renderDaily);
 <script src="rotaai.js" defer></script>
 <script src="kr-docx.js" defer></script>
 <script src="kr-xlsx.js" defer></script>
-</body>
+<script defer src="kr-pwa.js"></script></body>
 </html>

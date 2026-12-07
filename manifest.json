@@ -1,0 +1,58 @@
+{
+  "name": "KapsaRota – By MYS | BEP, ZEP, PDR ve 5395 Platformu",
+  "short_name": "KapsaRota",
+  "description": "Üyeliksiz, yerel tarayıcıda ve çevrimdışı çalışan TYMM & MTAL BEP/ZEP, 5395 Plan-3/UDR, DEO %40, RAM, ŞÖK/Zümre ve 600 öğrencilik deneme analizi platformu.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fffcfd",
+  "theme_color": "#761c4c",
+  "orientation": "any",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Otomatik BEP & ZEP",
+      "short_name": "BEP / ZEP",
+      "description": "21 kademe TYMM & MTAL tam BEP dosyası (.docx/.xlsx)",
+      "url": "/otomatik-bep-olusturucu.html",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "5395 Plan-3 & UDR",
+      "short_name": "5395 Plan-3",
+      "description": "Resmî Danışmanlık Tedbiri Planı-3 ve Dönemlik UDR",
+      "url": "/danismanlik-tedbiri-formlari.html",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "DEO %40 Çizelge",
+      "short_name": "DEO %40",
+      "description": "Destek Eğitim Odası saat hesaplama ve yoklama",
+      "url": "/destek-egitim-odasi-cizelgesi.html",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "600 Öğrenci Deneme",
+      "short_name": "Deneme Analizi",
+      "description": "PDF/Excel/CSV okul deneme ayrıştırıcı",
+      "url": "/deneme-analizi-araci.html",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    }
+  ]
+}

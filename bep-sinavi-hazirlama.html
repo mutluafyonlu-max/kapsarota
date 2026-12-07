@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BEP Sınavı Hazırlama: Tanıya Özel Yazılı Sınav ve Uyarlama Karar Tutanağı (A4 Word) | KapsaRota</title>
-<meta name="description" content="ÖÖG/Disleksi, DEHB, Hafif Zihinsel, OSB ve Görme/İşitme ihtiyaçlarına göre uyarlanmış BEP yazılı sınav kâğıdı ve resmî BEP Sınav Uyarlama Karar Tutanağı oluşturucu (A4 Word .doc).">
+<meta name="description" content="ÖÖG/Disleksi, DEHB, Hafif Zihinsel, OSB ve Görme/İşitme ihtiyaçlarına göre uyarlanmış BEP yazılı sınav kâğıdı ve resmî BEP Sınav Uyarlama Karar Tutanağı oluşturucu (A4 Word .docx).">
 <link rel="canonical" href="https://www.kapsarota.com/bep-sinavi-hazirlama.html">
 <link rel="icon" href="logo.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="KapsaRota">
 <meta property="og:title" content="BEP Sınavı Hazırlama: Yazılı Sınav & Uyarlama Tutanağı | KapsaRota">
-<meta property="og:description" content="Tanıya özel uyarlanmış BEP yazılı sınav kâğıdı ve BEP Sınav Uyarlama Karar Tutanağını üyeliksiz, kurum antetli A4 Word (.doc) olarak indirin.">
+<meta property="og:description" content="Tanıya özel uyarlanmış BEP yazılı sınav kâğıdı ve BEP Sınav Uyarlama Karar Tutanağını üyeliksiz, kurum antetli A4 Word (.docx) olarak indirin.">
 <meta property="og:url" content="https://www.kapsarota.com/bep-sinavi-hazirlama.html">
 <meta property="og:image" content="https://www.kapsarota.com/logo.png">
 <script type="application/ld+json">
@@ -110,7 +110,7 @@ footer a{color:#fff;text-decoration:underline}
     <div class="wrap">
       <div class="eyebrow">BEP ÖLÇME &amp; DEĞERLENDİRME · TANIYA ÖZEL UYARLAMA</div>
       <h1>BEP Yazılı Sınavı ve Sınav Uyarlama Karar Tutanağı Oluşturucu</h1>
-      <p>Özel Eğitim Hizmetleri Yönetmeliği uyarınca öğrencinin yalnızca BEP kazanımlarından oluşan, tanıya özel uyarlanmış yazılı sınav kâğıdı ile resmî BEP Sınav Uyarlama Karar Tutanağını iki ayrı kurum antetli A4 Word (.doc) dosyası olarak üretin.</p>
+      <p>Özel Eğitim Hizmetleri Yönetmeliği uyarınca öğrencinin yalnızca BEP kazanımlarından oluşan, tanıya özel uyarlanmış yazılı sınav kâğıdı ile resmî BEP Sınav Uyarlama Karar Tutanağını iki ayrı kurum antetli A4 Word (.docx) dosyası olarak üretin.</p>
     </div>
   </section>
 
@@ -161,8 +161,8 @@ footer a{color:#fff;text-decoration:underline}
         </label>
 
         <div class="actions">
-          <button type="button" class="btn primary" id="dlExamWord">📄 Uyarlanmış BEP Yazılı Sınav Kâğıdını İndir (A4 Word .doc)</button>
-          <button type="button" class="btn dark" id="dlMinuteWord">📋 BEP Sınav Uyarlama Karar Tutanağını İndir (A4 Word .doc)</button>
+          <button type="button" class="btn primary" id="dlExamWord">📄 Uyarlanmış BEP Yazılı Sınav Kâğıdını İndir (A4 Word .docx)</button>
+          <button type="button" class="btn dark" id="dlMinuteWord">📋 BEP Sınav Uyarlama Karar Tutanağını İndir (A4 Word .docx)</button>
           <a class="btn" href="otomatik-bep-olusturucu.html">8 Evraklık Tam BEP Dosyasına Geç →</a>
         </div>
 
@@ -352,7 +352,7 @@ document.getElementById('dlExamWord').addEventListener('click',()=>{
     p.questions.map(q=>'<div class="qbox">'+q.t+'</div>').join('')+
     '<p style="text-align:right;margin-top:16pt">Başarılar dilerim. · '+esc(els.teacher.value)+'</p>';
   downloadDoc('KapsaRota-BEP-Yazili-Sinav-'+els.subj.value+'.doc','BEP Yazılı Sınav',html);
-  notify('Uyarlanmış BEP Yazılı Sınav Kâğıdı (.doc) indirildi.');
+  notify('Uyarlanmış BEP Yazılı Sınav Kâğıdı (.docx) indirildi.');
 });
 
 document.getElementById('dlMinuteWord').addEventListener('click',()=>{
@@ -374,7 +374,7 @@ document.getElementById('dlMinuteWord').addEventListener('click',()=>{
     '<tr><td style="height:46pt"></td><td>'+esc(els.teacher.value)+'</td><td></td><td></td></tr></table>'+
     '<p style="font-size:9pt;color:#555">KapsaRota üzerinde yerel olarak üretilmiştir; kilitli BEP dosyasında saklanır.</p>';
   downloadDoc('KapsaRota-BEP-Sinav-Uyarlama-Karar-Tutanagi.doc','BEP Sınav Uyarlama Karar Tutanağı',html);
-  notify('BEP Sınav Uyarlama Karar Tutanağı (.doc) indirildi.');
+  notify('BEP Sınav Uyarlama Karar Tutanağı (.docx) indirildi.');
 });
 
 els.subj.addEventListener('change',()=>{

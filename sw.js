@@ -1,0 +1,89 @@
+'use strict';
+
+const CACHE_NAME = 'kapsarota-offline-v1';
+const PRECACHE_URLS = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/logo.png',
+  '/kr-docx.js',
+  '/kr-xlsx.js',
+  '/kr-tymm-codes.js',
+  '/kr-backup.js',
+  '/kr-pwa.js',
+  '/kr-tercih-menu.js',
+  '/otomatik-bep-olusturucu.html',
+  '/danismanlik-tedbiri-formlari.html',
+  '/destek-egitim-odasi-cizelgesi.html',
+  '/ram-ogrenci-yonlendirme-sureci.html',
+  '/tymm-yillik-ve-gunluk-plan.html',
+  '/karne-gorusu-ve-gelisim-raporu.html',
+  '/riba-analiz-ve-rpd-programi.html',
+  '/sok-toplanti-tutanagi-ornegi.html',
+  '/zumre-ve-sok-tutanaklari.html',
+  '/site-haritasi.html',
+  '/veri-guvenligi.html'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.allSettled(PRECACHE_URLS.map(u => cache.add(u)))
+    ).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  const isDocOrData =
+    req.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.json') ||
+    url.pathname === '/';
+
+  if (isDocOrData) {
+    // Network-first so fresh deployments appear immediately online, with seamless offline cache fallback
+    event.respondWith(
+      fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('/index.html'))
+        )
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for local JS, CSS, PNG and static assets
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(cached => {
+      const net = fetch(req)
+        .then(res => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached);
+      return cached || net;
+    })
+  );
+});
