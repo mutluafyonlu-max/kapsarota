@@ -268,10 +268,38 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       <button type="button" class="btn primary" id="loadSample600">🏫 600 Öğrencilik Örnek Okul Denemesi Yükle (20 Şube · 4 Deneme)</button>
       <button type="button" class="btn" id="pickFilesBtn">📁 Dosya Seç (.pdf / .xlsx / .csv / .docx)</button>
       <button type="button" class="btn" id="dlSampleCsv">⬇️ Örnek Excel/CSV Şablonu İndir</button>
+      <button type="button" class="btn" id="toggleColMapBtn" hidden>🧭 Sütun Eşleştirmeyi Düzenle</button>
+      <button type="button" class="btn" id="exportJsonBtn" hidden>💾 JSON Arşiv Yedekle</button>
+      <button type="button" class="btn" id="importJsonBtn">📂 JSON Yedek Yükle</button>
+      <input type="file" id="importJsonInput" accept=".json" hidden>
       <button type="button" class="btn" id="clearDataBtn">↺ Verileri Temizle</button>
     </div>
 
     <div id="parseAlert" class="note" hidden role="status" aria-live="polite"></div>
+
+    <!-- 10 SANİYELİK MANUEL SÜTUN EŞLEŞTİRME & ÖNİZLEME PANELİ -->
+    <div id="colMapPanel" class="note" style="background:#fff;border:1px solid #d4b2c5;color:#2b2030" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <strong style="color:#481332;font-size:15px">🧭 Sütun Eşleştirme ve İlk 5 Satır Önizlemesi (<span id="colMapFileName">—</span>)</strong>
+        <button type="button" class="btn" id="closeColMapBtn" style="min-height:34px;padding:4px 10px;font-size:12.5px">Kapat</button>
+      </div>
+      <p style="margin:0 0 10px;font-size:13px;color:#5c5161">Yayınevi/optik dosyanız farklı kısaltmalar (ör. <code>OGR.AD</code>, <code>T.NET</code>, <code>SNF</code>) kullanıyorsa aşağıdan başlık satırını ve sütunları seçip tek tıkla yeniden eşleştirebilirsiniz.</p>
+      <div class="meta-grid" style="margin-bottom:10px">
+        <label class="field">Başlık Satırı (1’den başlar)<select id="mapHeaderRow"></select></label>
+        <label class="field">Öğrenci No / Kod<select id="mapColId"></select></label>
+        <label class="field">Ad Soyad<select id="mapColName"></select></label>
+        <label class="field">Şube / Sınıf<select id="mapColBranch"></select></label>
+        <label class="field">Deneme Adı<select id="mapColExam"></select></label>
+        <label class="field">Toplam Net<select id="mapColNet"></select></label>
+        <label class="field">Puan (Opsiyonel)<select id="mapColScore"></select></label>
+      </div>
+      <div class="table-scroll" style="max-height:190px;margin-bottom:10px">
+        <table class="school-table" id="mapPreviewTable" style="font-size:12.5px"></table>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="applyColMapBtn">✅ Bu Eşleştirmeyle Kayıtları Yeniden İşle</button>
+      </div>
+    </div>
 
     <div class="note warn"><strong>KVKK ve Yerel İşleme Güvencesi:</strong> Yüklediğiniz tüm deneme listeleri yalnızca kendi tarayıcınızın belleğinde işlenir; harici bir sunucuya gönderilmez. KVKK uyumu için mümkünse açık ad-soyad yerine <strong>Öğrenci No / Anonim Kod</strong> içeren listeler kullanınız.</div>
 
@@ -586,6 +614,25 @@ async function readZipEntries(arrayBuffer){
   };
 }
 
+let lastParsedGrid=null; // {fileName, defaultExam, rows}
+
+function isOle2Binary(u8){
+  return u8&&u8.length>=4&&u8[0]===0xD0&&u8[1]===0xCF&&u8[2]===0x11&&u8[3]===0xE0;
+}
+
+function decodeSmartText(ab){
+  const u8=new Uint8Array(ab);
+  let txt=new TextDecoder('utf-8',{fatal:false}).decode(u8);
+  const badUtf=(txt.match(/\uFFFD/g)||[]).length;
+  if(badUtf>0){
+    try{
+      const trTxt=new TextDecoder('windows-1254',{fatal:false}).decode(u8);
+      if((trTxt.match(/\uFFFD/g)||[]).length<=badUtf) txt=trTxt;
+    }catch(_){}
+  }
+  return txt.replace(/^\uFEFF/,'');
+}
+
 async function parseXlsx(ab){
   const zip=await readZipEntries(ab);
   const ssXml=await zip.text('xl/sharedStrings.xml');
@@ -601,14 +648,16 @@ async function parseXlsx(ab){
   if(!sheetPath) throw new Error('Excel çalışma sayfası bulunamadı.');
   const shXml=await zip.text(sheetPath);
   const sdoc=new DOMParser().parseFromString(shXml,'application/xml');
-  const rows=[];
   const colToIdx=ref=>{
     const m=/^([A-Z]+)/i.exec(ref||'');
     if(!m) return -1;
     let idx=0;for(const ch of m[1].toUpperCase()) idx=idx*26+(ch.charCodeAt(0)-64);
     return idx-1;
   };
-  Array.from(sdoc.getElementsByTagName('row')).forEach(r=>{
+  const rowMap=new Map();
+  let maxCols=0;
+  Array.from(sdoc.getElementsByTagName('row')).forEach((r,ri)=>{
+    const rNum=Number(r.getAttribute('r'))||(ri+1);
     const arr=[];
     Array.from(r.getElementsByTagName('c')).forEach(c=>{
       const idx=colToIdx(c.getAttribute('r'));
@@ -623,9 +672,33 @@ async function parseXlsx(ab){
         const v=c.getElementsByTagName('v')[0];
         val=v?v.textContent:'';
       }
-      if(idx>=0) arr[idx]=String(val).trim(); else arr.push(String(val).trim());
+      const pos=idx>=0?idx:arr.length;
+      arr[pos]=String(val).trim();
+      if(pos+1>maxCols) maxCols=pos+1;
     });
-    if(arr.some(x=>x)) rows.push(arr.map(x=>x||''));
+    rowMap.set(rNum,arr);
+  });
+  // Propagate horizontal merged header cells (e.g. Türkçe spanning D|Y|N)
+  Array.from(sdoc.getElementsByTagName('mergeCell')).forEach(mc=>{
+    const ref=mc.getAttribute('ref')||'';
+    const m=/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/i.exec(ref);
+    if(!m) return;
+    const c1=colToIdx(m[1]), r1=Number(m[2]), c2=colToIdx(m[3]), r2=Number(m[4]);
+    const srcRow=rowMap.get(r1);
+    const val=srcRow?(srcRow[c1]||''):'';
+    if(!val) return;
+    if(r1===r2 && c2>c1 && r1<=12){
+      for(let c=c1+1;c<=c2;c++){ if(!srcRow[c]) srcRow[c]=val; }
+    }
+  });
+  const rows=[];
+  Array.from(rowMap.keys()).sort((a,b)=>a-b).forEach(rk=>{
+    const arr=rowMap.get(rk);
+    if(arr&&arr.some(x=>x)){
+      const norm=[];
+      for(let c=0;c<Math.max(arr.length,maxCols);c++) norm.push(arr[c]||'');
+      rows.push(norm);
+    }
   });
   return rows;
 }
@@ -657,7 +730,12 @@ function parseHtmlTable(str){
   const trs=Array.from(doc.querySelectorAll('table tr'));
   const rows=[];
   trs.forEach(tr=>{
-    const cells=Array.from(tr.querySelectorAll('th,td')).map(td=>td.textContent.trim());
+    const cells=[];
+    Array.from(tr.querySelectorAll('th,td')).forEach(td=>{
+      const txt=td.textContent.trim();
+      const span=Math.min(6,Math.max(1,Number(td.getAttribute('colspan'))||1));
+      for(let s=0;s<span;s++) cells.push(txt);
+    });
     if(cells.some(Boolean)) rows.push(cells);
   });
   return rows;
@@ -666,7 +744,7 @@ function parseHtmlTable(str){
 function parseDelimitedText(text){
   const lines=text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').map(l=>l.trim()).filter(Boolean);
   if(!lines.length) return [];
-  const sample=lines.slice(0,5).join('\n');
+  const sample=lines.slice(0,12).join('\n');
   const counts={';':(sample.match(/;/g)||[]).length,'\t':(sample.match(/\t/g)||[]).length,',':(sample.match(/,/g)||[]).length,'|':(sample.match(/\|/g)||[]).length};
   let sep=';';
   if(counts['\t']>=counts[';']&&counts['\t']>0) sep='\t';
@@ -740,10 +818,8 @@ async function parsePdf(ab){
     return out;
   };
 
-  // Uncompressed streams & direct text
   chunks.push(...extractPdfText(latin));
 
-  // Compressed FlateDecode streams
   const stRe=/stream\r?\n/g;
   let sm;
   while((sm=stRe.exec(latin))!==null){
@@ -764,14 +840,17 @@ async function parsePdf(ab){
 
   const joined=chunks.join('\n').trim();
   if(joined.length<18){
-    return {scanned:true,rows:[]};
+    return {scanned:true,cidGarbled:false,rows:[]};
+  }
+  const printable=(joined.match(/[a-zA-Z0-9çğıöşüÇĞİÖŞÜ\s.;:,|\/-]/g)||[]).length;
+  if(printable/Math.max(1,joined.length)<0.55){
+    return {scanned:false,cidGarbled:true,rows:[]};
   }
   let rows=parseDelimitedText(joined);
   if(!rows.length){
-    // Fallback space-separated tabular lines
     rows=chunks.map(l=>l.split(/\s{2,}|\t|;|\|/).map(x=>x.trim()).filter(Boolean)).filter(r=>r.length>=3);
   }
-  return {scanned:false,rows};
+  return {scanned:false,cidGarbled:false,rows};
 }
 
 function parseNum(v){
@@ -781,38 +860,109 @@ function parseNum(v){
   return Number.isFinite(n)?n:NaN;
 }
 
-function mapRowsToRecords(rows, defaultExamName){
+function detectHeaderRow(rows){
+  const maxScan=Math.min(rows.length,15);
+  const kw=['ogrenci','ad soyad','adi soyadi','isim','sube','sinif','toplam net','net','puan','okul no','ogr no','turkce','matematik','fen','t.net','snf'];
+  let bestIdx=0, bestScore=-1;
+  for(let i=0;i<maxScan;i++){
+    const r=rows[i]||[];
+    let score=0;
+    const joined=r.map(c=>normKey(c));
+    joined.forEach(cell=>{
+      if(!cell) return;
+      if(kw.some(k=>cell===k||cell.includes(k))) score+=2;
+      if(/^(no|ad|soyad|net|puan|sube|sinif|snf|d|y|n)$/.test(cell)) score+=1;
+    });
+    if(score>bestScore){bestScore=score;bestIdx=i;}
+  }
+  return bestScore>=2?bestIdx:0;
+}
+
+function buildEffectiveHeaders(rows, headerIdx){
+  const top=(rows[headerIdx]||[]).map(h=>String(h||'').trim());
+  const next=rows[headerIdx+1]||[];
+  // Detect two-tier D | Y | N sub-header row (e.g. Türkçe -> D | Y | N)
+  let subTokens=0;
+  next.forEach(c=>{
+    const k=normKey(c);
+    if(/^(d|y|n|b|dogru|yanlis|net|bos)$/.test(k)) subTokens++;
+  });
+  const hasSubHeader=subTokens>=3;
+  if(!hasSubHeader) return {headers:top, startRow:headerIdx+1, hasSubHeader:false};
+  const len=Math.max(top.length,next.length);
+  const combined=[];
+  let carry='';
+  for(let c=0;c<len;c++){
+    const t=(top[c]||'').trim();
+    const s=(next[c]||'').trim();
+    if(t) carry=t;
+    const sk=normKey(s);
+    if(/^(d|y|n|b|dogru|yanlis|net|bos)$/.test(sk)){
+      combined.push((t||carry)+' '+s);
+    }else{
+      combined.push(t||s);
+    }
+  }
+  return {headers:combined, startRow:headerIdx+2, hasSubHeader:true};
+}
+
+function autoDetectColumnMap(rows, forcedHeaderIdx){
+  const headerIdx=forcedHeaderIdx!==undefined?forcedHeaderIdx:detectHeaderRow(rows);
+  const {headers, startRow}=buildEffectiveHeaders(rows, headerIdx);
+  const head=headers.map(h=>normKey(h));
+  const findCol=(pats, exclude=[])=>head.findIndex((h,idx)=>!exclude.includes(idx)&&pats.some(p=>h===p||h.includes(p)));
+
+  let cId=findCol(['ogrenci no','ogr no','okul no','numara','ogr.no','kod']);
+  if(cId<0) cId=head.findIndex(h=>h==='no'||h==='s.no');
+  let cName=findCol(['ad soyad','adi soyadi','ogrenci adi','ogrenci','ogr.ad','isim','ad_soyad'],[cId]);
+  if(cName<0) cName=head.findIndex((h,i)=>i!==cId&&(h==='ad'||h==='adi'));
+  let cBranch=findCol(['sube','sinif','snf','s/s'],[cId,cName]);
+  let cExam=findCol(['deneme','sinav','tarih','oturum'],[cId,cName,cBranch]);
+  let cNet=findCol(['toplam net','top.net','t.net','genel net','toplam n'],[cId,cName,cBranch]);
+  if(cNet<0) cNet=head.findIndex((h,i)=>![cId,cName,cBranch].includes(i)&&(h==='net'||h==='toplam'));
+  let cScore=findCol(['lgs puan','tyt puan','ayt puan','puan','p.lgs','p.tyt'],[cId,cName,cBranch,cNet]);
+
+  return {headerIdx, headers, startRow, cId, cName, cBranch, cExam, cNet, cScore};
+}
+
+function mapRowsToRecords(rows, defaultExamName, manualMap){
   if(!rows||rows.length<2) return [];
-  const head=rows[0].map(h=>normKey(h));
-  const findCol=pats=>head.findIndex(h=>pats.some(p=>h.includes(p)));
+  const det=manualMap||autoDetectColumnMap(rows);
+  let {headers, startRow, cId, cName, cBranch, cExam, cNet, cScore}=det;
+  const head=(headers||[]).map(h=>normKey(h));
 
-  let cId=findCol(['ogrenci no','ogr no','okul no','no','kod','numara']);
-  let cName=findCol(['ad soyad','adi soyadi','ogrenci','isim','ad']);
-  let cBranch=findCol(['sube','sinif']);
-  let cExam=findCol(['deneme','sinav','tarih','oturum']);
-  let cNet=findCol(['toplam net','net']);
-  let cScore=findCol(['puan','lgs puan','tyt puan']);
-
+  // Detect subject Net columns (prefer explicit 'net'/'n' sub-column over 'd'/'y')
   const subjDefs=[
     ['Türkçe',['turkce','tr']],
     ['Matematik',['matematik','mat']],
     ['Fen Bilimleri',['fen']],
     ['İnkılap / Sosyal',['inkilap','sosyal','tarih']],
     ['Din Kültürü',['din']],
-    ['İngilizce',['ingilizce','yabanci','ydt']]
+    ['İngilizce',['ingilizce','yabanci','ydt','ing']]
   ];
   const subjCols={};
+  const subjDY={};
+  const usedCore=[cId,cName,cBranch,cExam,cNet,cScore];
   subjDefs.forEach(([label,pats])=>{
-    const idx=findCol(pats);
-    if(idx>=0&&idx!==cNet&&idx!==cScore&&idx!==cName) subjCols[label]=idx;
+    const matches=[];
+    head.forEach((h,idx)=>{
+      if(usedCore.includes(idx)) return;
+      if(pats.some(p=>h===p||h.startsWith(p+' ')||h.includes(p))) matches.push({idx,h});
+    });
+    if(!matches.length) return;
+    const netM=matches.find(m=>/\b(net|n)\b/.test(m.h));
+    if(netM){subjCols[label]=netM.idx;return;}
+    const dM=matches.find(m=>/\b(d|dogru)\b/.test(m.h));
+    const yM=matches.find(m=>/\b(y|yanlis)\b/.test(m.h));
+    if(dM&&yM){subjDY[label]={d:dM.idx,y:yM.idx};return;}
+    subjCols[label]=matches[0].idx;
   });
 
-  // Fallback headerless mapping: No | Ad Soyad | Şube | Deneme | Net
-  let startRow=1;
-  if(cName<0&&cNet<0){
+  if(!manualMap && cName<0 && cNet<0 && Object.keys(subjCols).length===0){
     startRow=0;cId=0;cName=1;cBranch=2;cExam=3;cNet=4;
   }
 
+  const wrongDiv=els.mExamType.value==='LGS'?3:4;
   const out=[];
   for(let i=startRow;i<rows.length;i++){
     const r=rows[i];
@@ -822,12 +972,22 @@ function mapRowsToRecords(rows, defaultExamName){
     const branchVal=cBranch>=0?(r[cBranch]||'').trim():'Genel';
     const examVal=cExam>=0&&r[cExam]?r[cExam].trim():defaultExamName;
     if(!idVal&&!nameVal) continue;
+    // Skip repeated sub-headers or summary average rows
+    const nk=normKey(nameVal);
+    if(nk==='ortalama'||nk==='okul ortalamasi'||nk==='genel ortalama'||nk==='ad soyad') continue;
 
     const subjects={};
     let subjSum=0, subjCount=0;
     Object.keys(subjCols).forEach(lbl=>{
       const v=parseNum(r[subjCols[lbl]]);
       if(Number.isFinite(v)){subjects[lbl]=v;subjSum+=v;subjCount++;}
+    });
+    Object.keys(subjDY).forEach(lbl=>{
+      const d=parseNum(r[subjDY[lbl].d]), y=parseNum(r[subjDY[lbl].y]);
+      if(Number.isFinite(d)){
+        const n=Math.round((d-(Number.isFinite(y)?y:0)/wrongDiv)*100)/100;
+        subjects[lbl]=n;subjSum+=n;subjCount++;
+      }
     });
     let netVal=cNet>=0?parseNum(r[cNet]):NaN;
     if(!Number.isFinite(netVal)&&subjCount>0) netVal=Math.round(subjSum*100)/100;
@@ -863,6 +1023,8 @@ function aggregateStudents(){
   }
 
   students=Array.from(map.values()).map(st=>{
+    // Natural numeric sort on exam names (Deneme 1, 2, ..., 10)
+    st.exams.sort((a,b)=>String(a.exam||'').localeCompare(String(b.exam||''),'tr',{numeric:true,sensitivity:'base'}));
     const nets=st.exams.map(e=>e.net);
     const count=nets.length;
     const last=nets[count-1];
@@ -873,7 +1035,6 @@ function aggregateStudents(){
     const min=Math.min(...nets);
     const lastScore=st.exams[count-1].score;
 
-    // Weakest subject from latest exam with subject breakdown
     let weakest='—';
     const lastSubj=st.exams[count-1].subjects||{};
     const sEntries=Object.entries(lastSubj);
@@ -894,13 +1055,13 @@ function aggregateStudents(){
     return {...st, count, last, prev, delta, avg, max, min, lastScore, weakest, priority, priClass};
   });
 
-  // Populate branch filter
-  const branches=Array.from(new Set(students.map(s=>s.branch))).sort((a,b)=>a.localeCompare(b,'tr'));
+  const branches=Array.from(new Set(students.map(s=>s.branch))).sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
   const curBranch=els.branchFilter.value;
   els.branchFilter.innerHTML='<option value="all">Tüm Şubeler ('+branches.length+')</option>'+branches.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');
   if(branches.includes(curBranch)) els.branchFilter.value=curBranch;
 
   els.analyticsArea.hidden=students.length===0;
+  document.getElementById('exportJsonBtn').hidden=students.length===0;
   applyFilters();
 }
 
@@ -1126,48 +1287,90 @@ function loadSample600(){
   notify('600 öğrencilik örnek okul verisi hazırlandı.');
 }
 
+/* ================= INTERACTIVE COLUMN MAPPER ================= */
+function populateColMapUI(grid, openPanel){
+  lastParsedGrid=grid;
+  const toggleBtn=document.getElementById('toggleColMapBtn');
+  if(!grid||!grid.rows||!grid.rows.length){toggleBtn.hidden=true;return;}
+  toggleBtn.hidden=false;
+  document.getElementById('colMapFileName').textContent=grid.fileName;
+  const maxHeader=Math.min(12,grid.rows.length);
+  const det=autoDetectColumnMap(grid.rows);
+  const hSel=document.getElementById('mapHeaderRow');
+  hSel.innerHTML=Array.from({length:maxHeader},(_,i)=>'<option value="'+i+'"'+(i===det.headerIdx?' selected':'')+'>Satır '+(i+1)+': '+esc((grid.rows[i]||[]).slice(0,4).join(' | ').slice(0,55))+'</option>').join('');
+  refreshColMapDropdowns(det.headerIdx);
+  if(openPanel) document.getElementById('colMapPanel').hidden=false;
+}
+
+function refreshColMapDropdowns(headerIdx){
+  if(!lastParsedGrid) return;
+  const det=autoDetectColumnMap(lastParsedGrid.rows, headerIdx);
+  const opts='<option value="-1">— Yok / Kullanma —</option>'+det.headers.map((h,i)=>'<option value="'+i+'">Sütun '+(i+1)+': '+esc(h||'(boş)')+'</option>').join('');
+  [['mapColId',det.cId],['mapColName',det.cName],['mapColBranch',det.cBranch],['mapColExam',det.cExam],['mapColNet',det.cNet],['mapColScore',det.cScore]].forEach(([id,val])=>{
+    const sel=document.getElementById(id);
+    sel.innerHTML=opts;
+    sel.value=String(val>=0?val:-1);
+  });
+  const previewRows=lastParsedGrid.rows.slice(headerIdx,headerIdx+6);
+  const tbl=document.getElementById('mapPreviewTable');
+  tbl.innerHTML=previewRows.map((r,ri)=>'<tr>'+r.slice(0,12).map(c=>ri===0?'<th>'+esc(c)+'</th>':'<td>'+esc(c)+'</td>').join('')+'</tr>').join('');
+}
+
 /* ================= FILE UPLOAD HANDLER ================= */
 async function handleFiles(fileList){
   const files=Array.from(fileList||[]);
   if(!files.length) return;
-  let added=0, warnings=[];
+  let added=0, warnings=[], openMapper=false;
   for(const f of files){
     const ext=(f.name.split('.').pop()||'').toLowerCase();
     const baseName=f.name.replace(/\.[^.]+$/,'');
     try{
       if(ext==='csv'||ext==='tsv'||ext==='txt'){
-        const text=await f.text();
+        const ab=await f.arrayBuffer();
+        const text=decodeSmartText(ab);
         const rows=parseDelimitedText(text);
+        populateColMapUI({fileName:f.name,defaultExam:baseName,rows},false);
         const recs=mapRowsToRecords(rows,baseName);
+        if(!recs.length&&rows.length>=2) openMapper=true;
         rawRecords.push(...recs); added+=recs.length;
       }else if(ext==='xlsx'){
         const ab=await f.arrayBuffer();
         const rows=await parseXlsx(ab);
+        populateColMapUI({fileName:f.name,defaultExam:baseName,rows},false);
         const recs=mapRowsToRecords(rows,baseName);
+        if(!recs.length&&rows.length>=2) openMapper=true;
         rawRecords.push(...recs); added+=recs.length;
       }else if(ext==='xls'){
-        const text=await f.text();
-        let rows=parseHtmlTable(text);
-        if(!rows.length) rows=parseDelimitedText(text);
-        if(!rows.length){
-          warnings.push(esc(f.name)+': Eski ikili (.xls) biçimi tespit edildi; Excel’den <strong>.xlsx</strong> veya <strong>.csv</strong> olarak kaydedip yükleyiniz.');
+        const ab=await f.arrayBuffer();
+        if(isOle2Binary(new Uint8Array(ab))){
+          warnings.push('<strong>Eski ikili Excel (.xls / BIFF8) biçimi tespit edildi ('+esc(f.name)+'):</strong> Bu dosya sıkıştırılmamış eski ikili formatta. Excel veya LibreOffice’te <strong>Farklı Kaydet → .xlsx</strong> veya <strong>.csv</strong> seçerek yükleyiniz.');
         }else{
+          const text=decodeSmartText(ab);
+          let rows=parseHtmlTable(text);
+          if(!rows.length) rows=parseDelimitedText(text);
+          populateColMapUI({fileName:f.name,defaultExam:baseName,rows},false);
           const recs=mapRowsToRecords(rows,baseName);
+          if(!recs.length&&rows.length>=2) openMapper=true;
           rawRecords.push(...recs); added+=recs.length;
         }
       }else if(ext==='docx'){
         const ab=await f.arrayBuffer();
         const rows=await parseDocx(ab);
+        populateColMapUI({fileName:f.name,defaultExam:baseName,rows},false);
         const recs=mapRowsToRecords(rows,baseName);
+        if(!recs.length&&rows.length>=2) openMapper=true;
         rawRecords.push(...recs); added+=recs.length;
       }else if(ext==='doc'){
-        const text=await f.text();
-        let rows=parseHtmlTable(text);
-        if(!rows.length) rows=parseDelimitedText(text);
-        if(!rows.length){
-          warnings.push(esc(f.name)+': Eski ikili (.doc) dosya doğrudan okunamadı; Word’den <strong>.docx</strong> veya <strong>.csv</strong> olarak kaydedip yükleyiniz.');
+        const ab=await f.arrayBuffer();
+        if(isOle2Binary(new Uint8Array(ab))){
+          warnings.push('<strong>Eski ikili Word (.doc / OLE2) biçimi tespit edildi ('+esc(f.name)+'):</strong> Word’de <strong>Farklı Kaydet → .docx</strong> veya Excel’e aktarıp <strong>.xlsx/.csv</strong> olarak yükleyiniz.');
         }else{
+          const text=decodeSmartText(ab);
+          let rows=parseHtmlTable(text);
+          if(!rows.length) rows=parseDelimitedText(text);
+          populateColMapUI({fileName:f.name,defaultExam:baseName,rows},false);
           const recs=mapRowsToRecords(rows,baseName);
+          if(!recs.length&&rows.length>=2) openMapper=true;
           rawRecords.push(...recs); added+=recs.length;
         }
       }else if(ext==='pdf'){
@@ -1175,10 +1378,15 @@ async function handleFiles(fileList){
         const res=await parsePdf(ab);
         if(res.scanned){
           warnings.push('<strong>Taranmış (metin katmansız) PDF tespit edildi ('+esc(f.name)+'):</strong> Bu PDF görüntü olarak tarandığı için metin katmanı içermiyor. Optik okuma programından <strong>Excel (.xlsx / .csv)</strong> veya metin seçilebilir PDF çıktısı alarak yükleyiniz.');
+        }else if(res.cidGarbled){
+          warnings.push('<strong>Özel gömülü font (CIDFont/ToUnicode) PDF tespit edildi ('+esc(f.name)+'):</strong> PDF’deki harfler özel glif haritasıyla şifrelenmiş. Optik okuyucu yazılımından doğrudan <strong>Excel (.xlsx / .csv)</strong> çıktısı almanız önerilir.');
         }else{
+          populateColMapUI({fileName:f.name,defaultExam:baseName,rows:res.rows},false);
           const recs=mapRowsToRecords(res.rows,baseName);
-          if(!recs.length) warnings.push(esc(f.name)+': PDF metni okundu ancak tablo sütunları (Öğrenci No / Ad Soyad / Net) eşleştirilemedi.');
-          else{rawRecords.push(...recs); added+=recs.length;}
+          if(!recs.length){
+            openMapper=res.rows.length>=2;
+            warnings.push(esc(f.name)+': PDF metni okundu ancak tablo sütunları otomatik eşleştirilemedi. Aşağıdaki <strong>Sütun Eşleştirme</strong> panelinden sütunları seçebilirsiniz.');
+          }else{rawRecords.push(...recs); added+=recs.length;}
         }
       }else{
         warnings.push(esc(f.name)+': Desteklenmeyen dosya uzantısı.');
@@ -1187,6 +1395,7 @@ async function handleFiles(fileList){
       warnings.push(esc(f.name)+': Dosya işlenemedi ('+esc(err.message||err)+').');
     }
   }
+  if(openMapper) document.getElementById('colMapPanel').hidden=false;
   if(added>0){
     aggregateStudents();
     showAlert('<strong>'+added+' deneme kaydı başarıyla ayrıştırıldı</strong> ve <strong>'+students.length+' öğrenci</strong> kişi kişi eşleştirildi.'+(warnings.length?'<br>'+warnings.join('<br>'):''), warnings.length?'warn':'');
@@ -1194,7 +1403,7 @@ async function handleFiles(fileList){
   }else if(warnings.length){
     showAlert(warnings.join('<br>'),'err');
   }else{
-    showAlert('Dosyada geçerli öğrenci/net satırı bulunamadı. Başlık satırında <code>Öğrenci No;Ad Soyad;Şube;Deneme;Net</code> sütunlarını kullanabilirsiniz.','warn');
+    showAlert('Dosyada geçerli öğrenci/net satırı bulunamadı. Başlık satırında <code>Öğrenci No;Ad Soyad;Şube;Deneme;Net</code> sütunlarını kullanabilir veya yukarıdaki Sütun Eşleştirme panelinden manuel seçim yapabilirsiniz.','warn');
   }
   els.fileInput.value='';
 }
@@ -1230,9 +1439,83 @@ els.fileInput.addEventListener('change',e=>handleFiles(e.target.files));
 document.getElementById('pickFilesBtn').addEventListener('click',()=>els.fileInput.click());
 document.getElementById('loadSample600').addEventListener('click',loadSample600);
 document.getElementById('clearDataBtn').addEventListener('click',()=>{
-  rawRecords=[];students=[];filtered=[];selectedId=null;
+  rawRecords=[];students=[];filtered=[];selectedId=null;lastParsedGrid=null;
   els.analyticsArea.hidden=true;els.studentPanel.hidden=true;els.parseAlert.hidden=true;
+  document.getElementById('colMapPanel').hidden=true;
+  document.getElementById('toggleColMapBtn').hidden=true;
+  document.getElementById('exportJsonBtn').hidden=true;
   notify('Yüklü deneme verileri temizlendi.');
+});
+document.getElementById('toggleColMapBtn').addEventListener('click',()=>{
+  const p=document.getElementById('colMapPanel');
+  p.hidden=!p.hidden;
+});
+document.getElementById('closeColMapBtn').addEventListener('click',()=>{
+  document.getElementById('colMapPanel').hidden=true;
+});
+document.getElementById('mapHeaderRow').addEventListener('change',e=>{
+  refreshColMapDropdowns(Number(e.target.value)||0);
+});
+document.getElementById('applyColMapBtn').addEventListener('click',()=>{
+  if(!lastParsedGrid) return;
+  const hIdx=Number(document.getElementById('mapHeaderRow').value)||0;
+  const {headers,startRow}=buildEffectiveHeaders(lastParsedGrid.rows,hIdx);
+  const manual={
+    headerIdx:hIdx, headers, startRow,
+    cId:Number(document.getElementById('mapColId').value),
+    cName:Number(document.getElementById('mapColName').value),
+    cBranch:Number(document.getElementById('mapColBranch').value),
+    cExam:Number(document.getElementById('mapColExam').value),
+    cNet:Number(document.getElementById('mapColNet').value),
+    cScore:Number(document.getElementById('mapColScore').value)
+  };
+  const recs=mapRowsToRecords(lastParsedGrid.rows,lastParsedGrid.defaultExam,manual);
+  if(!recs.length){
+    showAlert('Seçilen sütun eşleştirmesiyle geçerli sayısal net satırı bulunamadı. Lütfen Toplam Net sütununu kontrol edin.','warn');
+    return;
+  }
+  rawRecords=recs;
+  aggregateStudents();
+  document.getElementById('colMapPanel').hidden=true;
+  showAlert('<strong>Manuel sütun eşleştirmesi uygulandı:</strong> '+recs.length+' deneme kaydı ayrıştırıldı ve <strong>'+students.length+' öğrenci</strong> kişi kişi gruplandı.','');
+  notify(recs.length+' kayıt manuel eşleştirildi.');
+});
+document.getElementById('exportJsonBtn').addEventListener('click',()=>{
+  const payload={
+    version:'kapsarota-deneme-v2',
+    exportedAt:new Date().toISOString(),
+    meta:{school:els.mSchool.value,year:els.mYear.value,examType:els.mExamType.value,coach:els.mCoach.value},
+    rawRecords,
+    coachNotes
+  };
+  const u=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json;charset=utf-8'}));
+  const a=document.createElement('a');a.href=u;a.download='KapsaRota-Okul-Deneme-Arsiv.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+  notify('JSON arşiv yedeği indirildi ('+rawRecords.length+' kayıt).');
+});
+document.getElementById('importJsonBtn').addEventListener('click',()=>document.getElementById('importJsonInput').click());
+document.getElementById('importJsonInput').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(!f) return;
+  try{
+    const data=JSON.parse(await f.text());
+    if(!Array.isArray(data.rawRecords)) throw new Error('Geçerli KapsaRota JSON arşivi değil.');
+    rawRecords=data.rawRecords;
+    if(data.coachNotes&&typeof data.coachNotes==='object'){coachNotes=data.coachNotes;saveNotes();}
+    if(data.meta){
+      if(data.meta.school) els.mSchool.value=data.meta.school;
+      if(data.meta.year) els.mYear.value=data.meta.year;
+      if(data.meta.examType) els.mExamType.value=data.meta.examType;
+      if(data.meta.coach) els.mCoach.value=data.meta.coach;
+      saveDraft();
+    }
+    aggregateStudents();
+    showAlert('<strong>JSON arşivi geri yüklendi:</strong> '+rawRecords.length+' deneme kaydı ve '+students.length+' öğrenci hazır.','');
+    notify('JSON arşivi yüklendi.');
+  }catch(err){
+    showAlert('JSON yedeği okunamadı: '+esc(err.message||err),'err');
+  }
+  e.target.value='';
 });
 document.getElementById('dlSampleCsv').addEventListener('click',()=>{
   const csv='\ufeffÖğrenci No;Ad Soyad;Şube;Deneme;Türkçe;Matematik;Fen Bilimleri;İnkılap / Sosyal;Din Kültürü;İngilizce;Toplam Net\n1001;ÖĞR-1001;8/A;1. Deneme;16;12;15;8;9;7;67\n1001;ÖĞR-1001;8/A;2. Deneme;17;14;16;9;9;8;73\n1002;ÖĞR-1002;8/A;1. Deneme;14;11;13;7;8;6;59\n1002;ÖĞR-1002;8/A;2. Deneme;13;8;11;7;8;6;53\n';
@@ -1260,7 +1543,6 @@ document.getElementById('printSchoolReport').addEventListener('click',()=>{
 
 document.getElementById('analysisForm').addEventListener('submit',e=>{e.preventDefault();runManualCompare();});
 
-// Optional prefill from lgs-net-hesaplama.html via URL query params (?bd=...&bw=...&rule=...)
 const params=new URLSearchParams(location.search);
 if(params.has('bd')){
   if(params.get('count')) document.getElementById('count').value=params.get('count');
