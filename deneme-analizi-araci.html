@@ -1,1 +1,1278 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ücretsiz deneme analizi aracı | KapsaRota</title><meta name="description" content="İki benzer deneme sonucunu karşılaştırın, net değişimini görün ve sonraki çalışma hedefinizi belirleyin."><meta name="robots" content="index,follow"><link rel="canonical" href="https://www.kapsarota.com/deneme-analizi-araci.html"><link rel="icon" href="logo.png"><link rel="stylesheet" href="kr-seo4.css"><meta property="og:type" content="website"><meta property="og:site_name" content="KapsaRota"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="Ücretsiz deneme analizi aracı"><meta property="og:description" content="İki benzer deneme sonucunu karşılaştırın, net değişimini görün ve sonraki çalışma hedefinizi belirleyin."><meta property="og:url" content="https://www.kapsarota.com/deneme-analizi-araci.html"><meta property="og:image" content="https://www.kapsarota.com/logo.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Ücretsiz deneme analizi aracı", "description": "İki benzer deneme sonucunu karşılaştırın, net değişimini görün ve sonraki çalışma hedefinizi belirleyin.", "url": "https://www.kapsarota.com/deneme-analizi-araci.html", "inLanguage": "tr", "isPartOf": {"@type": "WebSite", "name": "KapsaRota", "url": "https://www.kapsarota.com/"}}</script></head><body><header><nav aria-label="Ana menü"><a class="brand" href="/"><img src="logo.png" width="40" height="40" alt="" decoding="async">KapsaRota</a><a href="rehberler.html">Rehberler</a><a href="ucretsiz-egitim-materyalleri.html">Ücretsiz kaynaklar</a><a href="panel.html">Üye girişi</a></nav></header><main><div class="hero"><div class="kicker">KAPSAROTA · ÜCRETSİZ KAYNAKLAR</div><h1>Ücretsiz deneme analizi aracı</h1><p>İki benzer deneme sonucunu karşılaştırın, net değişimini görün ve sonraki çalışma hedefinizi belirleyin.</p></div><section><h2>İki deneme sonucunu girin</h2><p>Bu karşılaştırma aynı ders veya sınav kapsamındaki eşit soru sayılı denemeler içindir. LGS için 3, YKS için 4 yanlış kuralı varsayılan örneklerdir; kendi sınavınızın kuralını seçin.</p><form id="analysisForm"><div class="grid"><label>Soru sayısı<input id="count" type="number" value="20" min="1" max="300" required></label><label>Yanlış götürme kuralı<select id="rule"><option value="3">3 yanlış 1 doğru</option><option value="4">4 yanlış 1 doğru</option><option value="0">Yanlış götürmez</option></select></label><label>Önceki deneme doğru<input id="ad" type="number" value="0" min="0" max="300" required></label><label>Önceki deneme yanlış<input id="aw" type="number" value="0" min="0" max="300" required></label><label>Son deneme doğru<input id="bd" type="number" value="0" min="0" max="300" required></label><label>Son deneme yanlış<input id="bw" type="number" value="0" min="0" max="300" required></label><label>Öncelikli yanlış nedeni<select id="cause"><option>Konu eksiği</option><option>İşlem hatası</option><option>Dikkat / okuma hatası</option><option>Süre yönetimi</option><option>Henüz belirlemedim</option></select></label></div><div class="actions"><button type="submit">Sonuçları karşılaştır</button></div></form><output id="analysisStatus" aria-live="polite"></output><div id="analysisResult"></div><button id="printAnalysis" type="button" class="secondary no-print" hidden>Yazdır / PDF kaydet</button></section><section><h2>Sonraki adım</h2><p>Net farkı yalnızca bir göstergedir; sınav zorluğu ve konu dağılımı değişebilir. Çalışma hedefini yanlış nedenlerine göre belirleyin. <a href="deneme-analizi-nasil-yapilir.html">Deneme analizi rehberini</a> okuyabilirsiniz.</p></section><aside class="note">Örnek eğitim çalışmaları için hazırlanmıştır. Gerçek öğrenci ve danışan bilgisi girmeyin. Resmî belge veya uzman/kurum onayı yerine geçmez. <a href="veri-guvenligi.html">Veri güvenliği</a>.</aside><section class="related"><h2>KapsaRota ile devam edin</h2><p>Üye çalışma alanlarını ve diğer ücretsiz kaynakları keşfedin.</p><div class="actions"><a class="button" href="panel.html">Çalışma paneli</a><a class="button secondary" href="ucretsiz-egitim-materyalleri.html">Ücretsiz kaynaklar</a><a class="button secondary" href="https://wa.me/?text=%C3%9Ccretsiz%20deneme%20analizi%20arac%C4%B1%20%C2%B7%20https%3A%2F%2Fwww.kapsarota.com%2Fdeneme-analizi-araci.html" rel="noopener noreferrer">WhatsApp'ta paylaş</a></div></section></main><footer><div>KapsaRota · By MYS · <a href="rehber-hakkimizda.html">Hakkımızda</a> · <a href="/">Ana sayfa</a></div></footer><script>const q=id=>document.getElementById(id),fmt=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2}),tips={'Konu eksiği':'Bir konu seç, kısa tekrar yap, ardından bağımsız 5 örnek soru çöz.','İşlem hatası':'Çözümü adımlara ayır, her adımdan sonra kontrol yap ve benzer sorularla dene.','Dikkat / okuma hatası':'Soru kökünü kendi cümlenle ifade et, ana koşulu işaretle ve cevabı kontrol et.','Süre yönetimi':'Kısa süreli soru setleri ile prova yap, takıldığın soruya sonra dön.','Henüz belirlemedim':'Üç yanlış veya boş soruyu yeniden çöz; nedenlerini ayırıp bir çalışma hedefi seç.'};q('analysisForm').addEventListener('submit',e=>{e.preventDefault();let n=q('count').valueAsNumber,r=+q('rule').value,ad=q('ad').valueAsNumber,aw=q('aw').valueAsNumber,bd=q('bd').valueAsNumber,bw=q('bw').valueAsNumber;let o=q('analysisStatus'),area=q('analysisResult');area.replaceChildren();q('printAnalysis').hidden=true;if(![n,ad,aw,bd,bw].every(Number.isInteger)||n<1||n>300||Math.min(ad,aw,bd,bw)<0||ad+aw>n||bd+bw>n){o.textContent='Doğru ve yanlış toplamı soru sayısını aşamaz.';o.classList.add('error');return}let a=ad-(r?aw/r:0),b=bd-(r?bw/r:0);o.classList.remove('error');o.textContent=`Önceki: ${fmt(a)} net · Son: ${fmt(b)} net · Fark: ${fmt(b-a)} net`;let p=document.createElement('p');p.textContent=`Önceki boş: ${n-ad-aw} · Son boş: ${n-bd-bw}`;let h=document.createElement('h3');h.textContent='Bir sonraki çalışma önerisi';let t=document.createElement('p');t.textContent=tips[q('cause').value];area.append(p,h,t);q('printAnalysis').hidden=false});q('printAnalysis').onclick=()=>window.print();</script></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Okul Deneme Analizi Aracı (600 Öğrenci · PDF / Excel / Word) &amp; Koçluk Raporu | KapsaRota</title>
+<meta name="description" content="600 mevcutlu okul deneme sonuçlarını PDF, Excel (.xlsx/.csv) veya Word (.docx/.doc) dosyasından tarayıcıda kişi kişi ayırın; son net, değişim, en zayıf ders ve koçluk öncelik etiketiyle tek tıkla A4 Word (.doc) analiz raporu indirin.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.kapsarota.com/deneme-analizi-araci.html">
+<link rel="icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="KapsaRota">
+<meta property="og:title" content="Okul Deneme Analizi Aracı (600 Öğrenci · PDF / Excel / Word) | KapsaRota">
+<meta property="og:description" content="PDF, Excel ve Word deneme dosyalarını kişi kişi ayırın; 600 öğrencide şube/öncelik filtresi, deneme geçmişi ve tek tıkla öğrenci/okul A4 Word (.doc) analiz raporu.">
+<meta property="og:url" content="https://www.kapsarota.com/deneme-analizi-araci.html">
+<meta property="og:image" content="https://www.kapsarota.com/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="600 Öğrencilik Okul Deneme Analizi Motoru (PDF / Excel / Word) | KapsaRota">
+<meta name="twitter:description" content="Okul denemelerini tarayıcınızda kişi kişi ayırın, koçluk önceliklerini görün ve A4 Word (.doc) rapor indirin.">
+<meta name="twitter:image" content="https://www.kapsarota.com/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "600 Öğrencilik Okul Deneme Analizi ve Koçluk Önceliklendirme Motoru | KapsaRota",
+      "description": "PDF, Excel (.xlsx/.xls/.csv/.tsv) ve Word (.docx/.doc) okul deneme dosyalarını tamamen tarayıcıda ayrıştıran, 600 mevcutlu okulları kişi kişi gruplayan, koçluk öncelik etiketi üreten ve A4 Word (.doc) raporları oluşturan ücretsiz araç.",
+      "url": "https://www.kapsarota.com/deneme-analizi-araci.html",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "tr-TR",
+      "dateModified": "2026-12-07",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+      "isPartOf": {"@type": "WebSite", "name": "KapsaRota", "url": "https://www.kapsarota.com/"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Okul deneme analiz aracına hangi dosya türleri yüklenebilir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Metin katmanlı PDF (.pdf), Excel (.xlsx, .xls, .csv, .tsv) ve Word (.docx, .doc) dosyaları doğrudan sürükle-bırak veya dosya seçiciyle yüklenebilir. Birden fazla deneme dosyası arka arkaya yüklenerek aynı öğrencinin tüm deneme geçmişi birleştirilebilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "600 mevcutlu bir okulun deneme sonuçları kişi kişi nasıl eşleştirilir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sistem önce Öğrenci No / Anonim Kod sütununa göre birebir eşleştirme yapar; numara sütunu yoksa Ad Soyad + Şube bilgisini Türkçe karakter uyumlu olarak birleştirerek her öğrencinin tüm denemelerini tek profilde toplar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Taranmış (görüntü tabanlı) PDF yüklenirse ne olur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tarayıcıda okunabilir metin katmanı bulunmayan taranmış PDF dosyaları sistem tarafından otomatik olarak tespit edilir ve kullanıcıya açık uyarı gösterilir. Bu durumda optik okuma yazılımından Excel (.xlsx/.csv) veya metin tabanlı PDF çıktısı alınması önerilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Koçluk Öncelik Etiketleri (İvme Kazanan, Düşüşte, Kritik Sapma, İstikrarlı) neye göre hesaplanır?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Her öğrencinin son iki denemesi arasındaki net değişimi, en yüksek denemesiyle son denemesi arasındaki fark ve genel ortalaması analiz edilir. Son denemede keskin düşüş yaşayanlar 'Düşüşte — Görüşme Öncelikli', zirveden büyük kopuş yaşayanlar 'Kritik Sapma', belirgin artış yakalayanlar 'İvme Kazanan', dengeli seyredenler 'İstikrarlı' olarak etiketlenir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Yüklenen okul deneme dosyaları harici bir sunucuya gönderiliyor mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Dosya ayrıştırma, öğrenci gruplama ve A4 Word (.doc) rapor oluşturma işlemlerinin tamamı %100 tarayıcınızın belleğinde yerel olarak gerçekleşir; hiçbir dosya veya öğrenci verisi sunucuya gönderilmez. KVKK uyumu için öğrenci numarası veya anonim kod kullanımı önerilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tek bir öğrenci için iki denemeyi manuel olarak da karşılaştırabilir miyim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. Sayfadaki 'Hızlı İki Deneme Manuel Karşılaştırma' sekmesinde LGS (3 yanlış 1 doğru) veya YKS (4 yanlış 1 doğru) kuralıyla doğru/yanlış sayılarını girip net farkını ve yanlış nedenine göre somut koçluk önerisini anında görebilirsiniz."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f8f5f9;color:#261d2b;font:15.5px/1.64 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#761c4c;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bf75a0;outline-offset:2px}
+[hidden]{display:none!important}
+header{background:#fff;border-bottom:1px solid #e7dbe3;position:sticky;top:0;z-index:20}
+nav.top-nav{max-width:1120px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 20px}
+nav.top-nav a{font-weight:650;text-decoration:none;font-size:14.5px}
+nav.top-nav a:hover{text-decoration:underline}
+nav.top-nav .brand{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:20px;font-weight:800;color:#261d2b}
+main{max-width:1120px;margin:auto;padding:24px 20px 56px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+section{background:#fff;border:1px solid #e7dbe3;border-radius:18px;padding:24px;margin-top:20px;scroll-margin-top:78px}
+h1,h2,h3,h4{margin:0}
+h2{font-size:clamp(20px,3vw,26px);margin:4px 0 10px;color:#261d2b;line-height:1.25}
+h3{font-size:17.5px;margin:16px 0 8px;color:#481332;line-height:1.3}
+p{max-width:78ch;margin:0 0 10px;color:#493d50}
+.hero{background:linear-gradient(125deg,#1d2d50 0%,#481332 58%,#7a1d51 100%);color:#fff;padding:clamp(22px,5vw,38px);border-radius:20px}
+.hero h1{font-size:clamp(24px,4vw,36px);line-height:1.18;margin:.25em 0;color:#fff}
+.hero p{color:#f6e8f2;margin:8px 0 0;max-width:74ch}
+.hero-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.hero-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:#ffffff24;border:1px solid #ffffff45;font-size:12.2px;font-weight:700;color:#fff}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-links a{display:inline-block;background:#fff;color:#481332;padding:8px 13px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13.5px}
+.hero-links a:hover{background:#faeef4}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;border:1px solid #d7c3d0;background:#fff;color:#761c4c;font:700 13.6px inherit;cursor:pointer;text-decoration:none}
+.btn:hover{background:#faeef4}
+.btn.primary{background:#761c4c;color:#fff;border-color:#761c4c}
+.btn.primary:hover{background:#481332;border-color:#481332}
+.btn.dark{background:#184f63;color:#fff;border-color:#184f63}
+.btn.dark:hover{background:#103847;border-color:#103847}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
+.note{border-left:4px solid #761c4c;padding:12px 16px;background:#f7eef3;border-radius:0 12px 12px 0;font-size:13.8px;margin:14px 0;color:#35273b;max-width:none}
+.note.warn{border-left-color:#b26a00;background:#fff8ec;color:#5c3805}
+.note.err{border-left-color:#a61b34;background:#fff2f4;color:#6e1224}
+/* Dropzone & Controls */
+.dropzone{border:2px dashed #9d5c82;border-radius:16px;padding:24px 20px;text-align:center;background:linear-gradient(180deg,#fff,#fcf6fa);cursor:pointer;transition:border-color .15s,background .15s;margin-top:14px}
+.dropzone.dragover{border-color:#481332;background:#f7e8f1}
+.dropzone strong{display:block;font-size:16.5px;color:#481332;margin-bottom:4px}
+.dropzone small{display:block;color:#5d4d65;font-size:13.3px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:11px;margin-top:12px}
+label.field{display:grid;gap:4px;font-size:12.6px;font-weight:750;color:#481332;min-width:0}
+label.field input,label.field select,label.field textarea{width:100%;min-width:0;max-width:100%;padding:8px 11px;border:1px solid #d7c3d0;border-radius:9px;font:14px inherit;color:#261d2b;background:#fff}
+label.field textarea{min-height:66px;resize:vertical}
+/* KPI Summary */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px;margin:16px 0}
+.kpi{border:1px solid #e5d6e0;border-radius:13px;padding:13px 15px;background:#fcf9fb}
+.kpi small{display:block;font-size:11.6px;font-weight:750;color:#66546e;text-transform:uppercase;letter-spacing:.03em}
+.kpi strong{display:block;font-size:22px;color:#481332;margin-top:3px;line-height:1.15}
+.kpi.bad strong{color:#9e1a36}
+.kpi.good strong{color:#156348}
+/* Filter Bar & Data Table */
+.filter-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+.filter-row input[type="search"]{flex:1 1 240px;min-width:0;padding:9px 12px;border:1.5px solid #d7c3d0;border-radius:10px;font:14px inherit;color:#261d2b}
+.filter-row select{padding:9px 11px;border:1px solid #d7c3d0;border-radius:10px;font:13.6px inherit;color:#261d2b;background:#fff;max-width:100%}
+.table-scroll{overflow-x:auto;margin:12px 0}
+table.school-table{width:100%;border-collapse:collapse;font-size:13.4px;min-width:740px}
+table.school-table th,table.school-table td{border:1px solid #e2d4dd;padding:8px 9px;text-align:left;vertical-align:middle}
+table.school-table th{background:#f7eef3;color:#481332;font-weight:750;white-space:nowrap}
+table.school-table tbody tr{cursor:pointer}
+table.school-table tbody tr:hover{background:#fcf4f9}
+table.school-table tbody tr.selected{background:#f6e6f0;outline:2px solid #761c4c}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11.3px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pill.up{background:#e7f6f0;color:#11593f;border:1px solid #bce4d4}
+.pill.down{background:#fdecef;color:#8a183f;border:1px solid #efc6d2}
+.pill.crit{background:#fff1df;color:#8c420e;border:1px solid #edd0ab}
+.pill.steady{background:#eef3f8;color:#1b4f6e;border:1px solid #c9dce9}
+.delta-pos{color:#116344;font-weight:800}
+.delta-neg{color:#a11936;font-weight:800}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13.4px;color:#55455d}
+/* Selected Student Detail Panel */
+.student-panel{margin-top:18px;border:2px solid #761c4c;border-radius:16px;padding:20px;background:#fffcfd;box-shadow:0 8px 24px #48133214}
+.sp-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #e7dbe3;padding-bottom:12px}
+.sp-head h3{margin:0;font-size:19px;color:#481332}
+.trend-bars{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0;padding:12px;border:1px solid #ebe0e8;border-radius:12px;background:#fff}
+.t-bar{flex:1 1 95px;min-width:85px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.t-bar-fill{width:100%;max-width:48px;background:linear-gradient(180deg,#7a1d51,#481332);border-radius:6px 6px 2px 2px;min-height:8px}
+.t-bar strong{color:#481332;font-size:13px}
+/* Methodology & Manual Compare */
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:13px;margin-top:14px}
+.m-card{border:1px solid #e5d6e0;border-top:4px solid #761c4c;border-radius:14px;padding:16px;background:#fffcfd}
+.m-card h3{margin:0 0 6px;font-size:16px;color:#261d2b}
+.m-card p{margin:0;font-size:13.6px;color:#4e4056;max-width:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.card{border:1px solid #e7dbe3;border-radius:14px;padding:17px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:16px;color:#261d2b}
+.card p{margin:0;font-size:13.7px;color:#54475a;max-width:none}
+.badge{align-self:flex-start;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#faeef4;color:#761c4c}
+.card a{margin-top:auto;font-size:13.6px;font-weight:700}
+details.faq-item{border:1px solid #e7dbe3;border-radius:12px;padding:13px 16px;margin-top:10px;background:#fffcfd}
+details.faq-item summary{font-weight:750;color:#261d2b;cursor:pointer;font-size:15px}
+details.faq-item p{margin:9px 0 0;font-size:14.2px;color:#493d50;max-width:none}
+.toast{position:fixed;right:18px;bottom:84px;z-index:60;background:#481332;color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 8px 24px #0003}
+footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#fff;font-size:14px}
+#printZone{display:none}
+@media(max-width:768px){header{position:static}section,[id]{scroll-margin-top:16px}section{padding:16px}}
+@media print{
+  header,footer,.no-print,.toast{display:none!important}
+  body{background:#fff}
+  main{max-width:none;padding:0}
+  #printZone{display:block!important;font-family:Calibri,Arial,sans-serif;font-size:10pt;color:#111}
+  #printZone table{width:100%;border-collapse:collapse;margin:8pt 0;font-size:9pt}
+  #printZone th,#printZone td{border:1pt solid #888;padding:4pt 6pt;text-align:left}
+  #printZone th{background:#f5ecf1;color:#481332}
+}
+</style>
+</head>
+<body>
+<header class="no-print">
+  <nav class="top-nav" aria-label="Ana menü">
+    <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
+    <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
+    <a href="calisma-programi-olustur.html">Çalışma Programı</a>
+    <a href="deneme-analizi-araci.html" style="text-decoration:underline">Deneme Analizi</a>
+    <a href="lgs-net-hesaplama.html">LGS Net</a>
+    <a href="deneme-analizi-nasil-yapilir.html">Analiz Rehberi</a>
+    <a href="lgs-yks-calisma-programi-pdf.html">2026–2027 Program</a>
+    <a href="rehberlik-ve-tedbir.html">Rehberlik</a>
+  </nav>
+</header>
+
+<main id="icerik">
+  <div class="hero no-print">
+    <div class="eyebrow">KapsaRota · Öğrenci &amp; Koçluk Çalışma Merkezi · 600 Mevcutlu Okul Deneme Motoru</div>
+    <h1>Okul Denemesi Yükleme, Kişi Kişi Ayırma ve Koçluk Analiz Motoru</h1>
+    <p>Tek tek veri girmek yerine <strong>PDF (.pdf), Excel (.xlsx, .xls, .csv, .tsv) veya Word (.docx, .doc)</strong> okul deneme sonuçlarınızı yükleyin; 600 mevcutlu bir okulun kayıtlarını saniyeler içinde kişi kişi ayırıp koçluk öncelik etiketleriyle A4 Word (.doc) raporuna dönüştürün.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">🔒 %100 Tarayıcınızda İşlenir · Harici Sunucuya Gönderilmez</span>
+      <span class="hero-badge">📂 PDF · Excel · CSV · Word Ayrıştırıcı</span>
+      <span class="hero-badge">🏫 600 Öğrencide Akıcı Filtre &amp; Sıralama</span>
+      <span class="hero-badge">📄 Kişisel &amp; Şube/Okul A4 Word (.doc)</span>
+    </div>
+    <div class="hero-links">
+      <a href="#okul-motoru">600 Öğrencilik Dosya Yükleme Motoru</a>
+      <a href="#manuel-karsilastirma">Hızlı 2 Deneme Karşılaştır</a>
+      <a href="#analiz-metodoloji">Hata Nedeni Analiz Rehberi</a>
+      <a href="#sss">Sık Sorulanlar</a>
+    </div>
+  </div>
+
+  <!-- BÖLÜM 1: 600 MEVCUTLU OKUL DENEMESİ YÜKLEME & KİŞİ KİŞİ ANALİZ MOTORU -->
+  <section id="okul-motoru" class="no-print" aria-labelledby="okulMotorBaslik">
+    <div class="eyebrow" style="color:#761c4c">1. Bölüm · Çoklu Format Dosya Yükleme &amp; Kişi Kişi Eşleştirme</div>
+    <h2 id="okulMotorBaslik">Okul Deneme Dosyalarını Yükleyin veya 600 Öğrencilik Örneği Test Edin</h2>
+
+    <div class="form-grid">
+      <label class="field">Okul / Kurum Adı (A4 Rapor Anteti)
+        <input type="text" id="mSchool" value="[OKUL / KURUM ADI] MÜDÜRLÜĞÜ" maxlength="90">
+      </label>
+      <label class="field">Öğretim Yılı / Dönem
+        <input type="text" id="mYear" value="2026–2027 · 1. Dönem" maxlength="40">
+      </label>
+      <label class="field">Sınav Türü
+        <select id="mExamType">
+          <option value="LGS">LGS (90 Soru · 3 Yanlış 1 Doğru)</option>
+          <option value="TYT">TYT (120 Soru · 4 Yanlış 1 Doğru)</option>
+          <option value="AYT">AYT (80 Soru · 4 Yanlış 1 Doğru)</option>
+        </select>
+      </label>
+      <label class="field">Koç / Psikolojik Danışman
+        <input type="text" id="mCoach" value="[Eğitim Koçu / Psikolojik Danışman]" maxlength="70">
+      </label>
+    </div>
+
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="PDF, Excel veya Word deneme dosyası yüklemek için tıklayın veya sürükleyin">
+      <strong>📂 Deneme Dosyalarını Buraya Sürükleyip Bırakın veya Seçin</strong>
+      <small>Desteklenen formatlar: <strong>.pdf</strong> (metin katmanlı), <strong>.xlsx, .xls, .csv, .tsv</strong>, <strong>.docx, .doc</strong> · Birden fazla deneme dosyasını arka arkaya ekleyebilirsiniz.</small>
+      <input type="file" id="fileInput" multiple accept=".pdf,.xlsx,.xls,.csv,.tsv,.docx,.doc,.txt" hidden>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn primary" id="loadSample600">🏫 600 Öğrencilik Örnek Okul Denemesi Yükle (20 Şube · 4 Deneme)</button>
+      <button type="button" class="btn" id="pickFilesBtn">📁 Dosya Seç (.pdf / .xlsx / .csv / .docx)</button>
+      <button type="button" class="btn" id="dlSampleCsv">⬇️ Örnek Excel/CSV Şablonu İndir</button>
+      <button type="button" class="btn" id="clearDataBtn">↺ Verileri Temizle</button>
+    </div>
+
+    <div id="parseAlert" class="note" hidden role="status" aria-live="polite"></div>
+
+    <div class="note warn"><strong>KVKK ve Yerel İşleme Güvencesi:</strong> Yüklediğiniz tüm deneme listeleri yalnızca kendi tarayıcınızın belleğinde işlenir; harici bir sunucuya gönderilmez. KVKK uyumu için mümkünse açık ad-soyad yerine <strong>Öğrenci No / Anonim Kod</strong> içeren listeler kullanınız.</div>
+
+    <!-- KPI ÖZET BANDI -->
+    <div id="analyticsArea" hidden>
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="filter-row">
+        <input type="search" id="stuSearch" placeholder="Ara: Ad Soyad, Öğrenci No/Kod veya Şube (ör. 8/A, 1042)..." aria-label="Öğrenci ara">
+        <select id="branchFilter" aria-label="Şube filtresi"><option value="all">Tüm Şubeler</option></select>
+        <select id="priorityFilter" aria-label="Koçluk önceliği filtresi">
+          <option value="all">Tüm Öncelikler</option>
+          <option value="Düşüşte — Görüşme Öncelikli">🔴 Düşüşte — Görüşme Öncelikli</option>
+          <option value="Kritik Sapma">🟠 Kritik Sapma</option>
+          <option value="İvme Kazanan">🟢 İvme Kazanan</option>
+          <option value="İstikrarlı">🔵 İstikrarlı</option>
+        </select>
+        <select id="sortBy" aria-label="Sıralama">
+          <option value="lastDesc">Sırala: Son Net (Yüksek → Düşük)</option>
+          <option value="lastAsc">Sırala: Son Net (Düşük → Yüksek)</option>
+          <option value="deltaDesc">Sırala: Net Artışı (En Çok Artan)</option>
+          <option value="deltaAsc">Sırala: Net Düşüşü (En Çok Düşen)</option>
+          <option value="nameAsc">Sırala: Ad Soyad (A → Z)</option>
+        </select>
+      </div>
+
+      <div class="actions" style="margin-top:6px">
+        <button type="button" class="btn dark" id="dlSchoolReportDoc">📦 Filtrelenmiş Okul / Şube Analiz Raporunu İndir (Word .doc)</button>
+        <button type="button" class="btn" id="printSchoolReport">🖨️ Özet Raporu Yazdır</button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="school-table" id="schoolTable">
+          <thead>
+            <tr>
+              <th>No / Kod</th>
+              <th>Öğrenci</th>
+              <th>Şube</th>
+              <th>Deneme</th>
+              <th>Son Net</th>
+              <th>Değişim (+/-)</th>
+              <th>Ortalama</th>
+              <th>En Yük. / Düş.</th>
+              <th>En Zayıf Ders</th>
+              <th>Koçluk Öncelik Etiketi</th>
+            </tr>
+          </thead>
+          <tbody id="schoolTbody"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <span id="pagerInfo"></span>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button type="button" class="btn sm" id="prevPage">← Önceki</button>
+          <button type="button" class="btn sm" id="nextPage">Sonraki →</button>
+        </div>
+      </div>
+
+      <!-- SEÇİLİ ÖĞRENCİ DETAY & KOÇLUK PANELİ -->
+      <div id="studentPanel" class="student-panel" hidden></div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 2: HIZLI İKİ DENEME MANUEL KARŞILAŞTIRMA -->
+  <section id="manuel-karsilastirma" class="no-print" aria-labelledby="manuelBaslik">
+    <div class="eyebrow" style="color:#761c4c">2. Bölüm · Hızlı Tekil İki Deneme Manuel Karşılaştırma</div>
+    <h2 id="manuelBaslik">İki Benzer Denemeyi Hızlıca Karşılaştırın</h2>
+    <p>Tek bir öğrenci veya branş denemesi için doğru/yanlış sayılarını girerek net değişimini ve yanlış nedenine göre somut koçluk adımını anında görün.</p>
+    <form id="analysisForm">
+      <div class="form-grid">
+        <label class="field">Soru Sayısı
+          <input id="count" type="number" value="90" min="1" max="300" required>
+        </label>
+        <label class="field">Yanlış Götürme Kuralı
+          <select id="rule">
+            <option value="3">LGS — 3 yanlış 1 doğru</option>
+            <option value="4">YKS (TYT/AYT) — 4 yanlış 1 doğru</option>
+            <option value="0">Yanlış götürmez</option>
+          </select>
+        </label>
+        <label class="field">Önceki Deneme Doğru
+          <input id="ad" type="number" value="62" min="0" max="300" required>
+        </label>
+        <label class="field">Önceki Deneme Yanlış
+          <input id="aw" type="number" value="15" min="0" max="300" required>
+        </label>
+        <label class="field">Son Deneme Doğru
+          <input id="bd" type="number" value="68" min="0" max="300" required>
+        </label>
+        <label class="field">Son Deneme Yanlış
+          <input id="bw" type="number" value="12" min="0" max="300" required>
+        </label>
+        <label class="field">Birincil Yanlış Nedeni
+          <select id="cause">
+            <option value="Konu eksiği">Konu eksiği</option>
+            <option value="Dikkat / okuma hatası">Dikkat / soru kökü okuma hatası</option>
+            <option value="İşlem hatası">İşlem / dikkatsiz aktarım hatası</option>
+            <option value="Süre ve kaygı yönetimi">Süre ve sınav kaygısı yönetimi</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn primary">Sonuçları Karşılaştır →</button>
+        <a class="btn" href="lgs-net-hesaplama.html">Ders Bazlı LGS / TYT Net Hesapla</a>
+      </div>
+    </form>
+    <div id="manualResult" class="note" style="margin-top:12px" aria-live="polite"></div>
+  </section>
+
+  <!-- BÖLÜM 3: DENEME ANALİZİ METODOLOJİSİ & İLGİLİ ARAÇLAR -->
+  <section id="analiz-metodoloji" class="no-print" aria-labelledby="metodBaslik">
+    <div class="eyebrow" style="color:#761c4c">3. Bölüm · Hata Nedeni Ayrımı ve Koçluk Karar Rehberi</div>
+    <h2 id="metodBaslik">Yanlışları 3 Temel Nedene Ayırın, Planı Veriye Bağlayın</h2>
+    <div class="method-grid">
+      <article class="m-card">
+        <h3>1. Konu / Kavram Eksikliği</h3>
+        <p>Öğrenci soruya tekrar baktığında da çözüm yolunu kuramıyorsa sorun soru sayısı değil kavram açığıdır. Önce 20 dk temel konu özeti + 5 çözümlü örnek, ardından 10 bağımsız soru planlanır.</p>
+      </article>
+      <article class="m-card">
+        <h3>2. Dikkatsizlik / Soru Kökü Okuma</h3>
+        <p>Öğrenci soruyu sınav sonrası hemen çözebiliyorsa sorun bilgi değil okuma hızı ve işaretlemedir. Olumsuz soru kökünü (“değildir/ulaşılamaz”) daire içine alma ve 20 soruda 1 kodlama kontrolü uygulanır.</p>
+      </article>
+      <article class="m-card">
+        <h3>3. Süre ve Sınav Kaygısı Yönetimi</h3>
+        <p>Son 15 soruda boş/yanlış yığılması varsa takılınan soruda 90 saniyeden fazla kalınmaktadır. “Turlama tekniği” ve haftada 2 kez süreli 20 soruluk branş seti haftalık programa eklenir.</p>
+      </article>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <span class="badge">Adım Adım Metodoloji</span>
+        <h3>Deneme Analizi Nasıl Yapılır?</h3>
+        <p>Hata sınıflandırma tablosu, boş soru karar akışı ve A4 Word (.doc) yanlış analiz çizelgesi.</p>
+        <a href="deneme-analizi-nasil-yapilir.html">Analiz Rehberini Aç →</a>
+      </div>
+      <div class="card">
+        <span class="badge">Kişisel Plan &amp; Konu Takibi</span>
+        <h3>Haftalık Çalışma Programı Oluştur</h3>
+        <p>Zayıf dersleri ve eksik LGS konularını otomatik Pazartesi–Pazar bloklarına yansıtan A4 Word plan motoru.</p>
+        <a href="calisma-programi-olustur.html">Programı Oluştur →</a>
+      </div>
+      <div class="card">
+        <span class="badge">LGS &amp; TYT Net</span>
+        <h3>LGS / TYT Net Hesaplama</h3>
+        <p>6 LGS veya 4 TYT dersinde doğru/yanlış/boş ve en zayıf ders analizi + tek tıkla A4 net karnesi.</p>
+        <a href="lgs-net-hesaplama.html">Net Hesaplayıcıyı Aç →</a>
+      </div>
+      <div class="card">
+        <span class="badge">Ana Merkez</span>
+        <h3>Sınav &amp; Eğitim Koçluğu Merkezi</h3>
+        <p>Geri sayım, Günlük Rota, veli sunumu ve tüm sınav koçluğu araçları tek merkezde.</p>
+        <a href="sinav-ve-kocluk.html">Koçluk Merkezine Git →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BÖLÜM 4: SIK SORULAN SORULAR -->
+  <section id="sss" class="no-print" aria-labelledby="sssBaslik">
+    <div class="eyebrow" style="color:#761c4c">4. Bölüm · Sık Sorulan Sorular</div>
+    <h2 id="sssBaslik">Okul Deneme Analizi Motoru Hakkında Sık Sorulanlar</h2>
+    <details class="faq-item" open>
+      <summary>1. Okul deneme analiz aracına hangi dosya türleri yüklenebilir?</summary>
+      <p>Metin katmanlı PDF (<code>.pdf</code>), Excel (<code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, <code>.tsv</code>) ve Word (<code>.docx</code>, <code>.doc</code>) dosyaları doğrudan sürükle-bırak veya dosya seçiciyle yüklenebilir. Birden fazla deneme dosyası arka arkaya yüklenerek aynı öğrencinin tüm deneme geçmişi birleştirilebilir.</p>
+    </details>
+    <details class="faq-item">
+      <summary>2. 600 mevcutlu bir okulun deneme sonuçları kişi kişi nasıl eşleştirilir?</summary>
+      <p>Sistem önce Öğrenci No / Anonim Kod sütununa göre birebir eşleştirme yapar; numara sütunu yoksa Ad Soyad + Şube bilgisini Türkçe karakter uyumlu olarak birleştirerek her öğrencinin tüm denemelerini tek profilde toplar.</p>
+    </details>
+    <details class="faq-item">
+      <summary>3. Taranmış (görüntü tabanlı) PDF yüklenirse ne olur?</summary>
+      <p>Tarayıcıda okunabilir metin katmanı bulunmayan taranmış PDF dosyaları otomatik olarak tespit edilir ve kullanıcıya açık uyarı gösterilir. Bu durumda optik okuma yazılımından Excel (<code>.xlsx</code>/<code>.csv</code>) veya metin tabanlı PDF çıktısı alınması önerilir.</p>
+    </details>
+    <details class="faq-item">
+      <summary>4. Koçluk Öncelik Etiketleri neye göre hesaplanır?</summary>
+      <p>Son iki deneme arasındaki net değişimi, en yüksek deneme ile son deneme arasındaki kopuş ve genel ortalama birlikte değerlendirilir: keskin düşüşler <strong>Düşüşte — Görüşme Öncelikli</strong>, zirveden büyük kopuşlar <strong>Kritik Sapma</strong>, belirgin artışlar <strong>İvme Kazanan</strong>, dengeli seyir ise <strong>İstikrarlı</strong> olarak etiketlenir.</p>
+    </details>
+    <details class="faq-item">
+      <summary>5. Yüklenen okul deneme dosyaları harici bir sunucuya gönderiliyor mu?</summary>
+      <p>Hayır. Dosya ayrıştırma, öğrenci gruplama ve A4 Word (<code>.doc</code>) rapor üretiminin tamamı %100 tarayıcınızın belleğinde yerel olarak çalışır; sunucuya hiçbir veri gönderilmez.</p>
+    </details>
+    <details class="faq-item">
+      <summary>6. Tek bir öğrenci için iki denemeyi manuel olarak da karşılaştırabilir miyim?</summary>
+      <p>Evet. Yukarıdaki 2. bölümde LGS (3 yanlış 1 doğru) veya YKS (4 yanlış 1 doğru) kuralıyla iki denemeyi anında karşılaştırabilirsiniz.</p>
+    </details>
+    <div style="margin-top:14px;font-size:12.5px;color:#5d4e63">📅 <strong>Son güncelleme:</strong> 7 Aralık 2026 · <a href="veri-guvenligi.html">Veri Güvenliği ve KVKK</a></div>
+  </section>
+
+  <div id="printZone" aria-hidden="true"></div>
+</main>
+
+<footer class="no-print">KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="sinav-ve-kocluk.html">Sınav ve Koçluk</a> · <a href="calisma-programi-olustur.html">Çalışma Programı</a> · <a href="veri-guvenligi.html">Gizlilik</a></footer>
+<div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){'use strict';
+
+const DRAFT_KEY='kapsarota_deneme_motor_v1';
+const NOTES_KEY='kapsarota_deneme_notes_v1';
+const PAGE_SIZE=50;
+
+let rawRecords=[]; // [{id, name, branch, exam, net, score, subjects:{Türkçe,Matematik,Fen,Sosyal/İnkılap,Din,İngilizce}}]
+let students=[];   // aggregated per person
+let filtered=[];
+let currentPage=1;
+let selectedId=null;
+let coachNotes={};
+
+const els={
+  mSchool:document.getElementById('mSchool'),
+  mYear:document.getElementById('mYear'),
+  mExamType:document.getElementById('mExamType'),
+  mCoach:document.getElementById('mCoach'),
+  dropzone:document.getElementById('dropzone'),
+  fileInput:document.getElementById('fileInput'),
+  parseAlert:document.getElementById('parseAlert'),
+  analyticsArea:document.getElementById('analyticsArea'),
+  kpiGrid:document.getElementById('kpiGrid'),
+  stuSearch:document.getElementById('stuSearch'),
+  branchFilter:document.getElementById('branchFilter'),
+  priorityFilter:document.getElementById('priorityFilter'),
+  sortBy:document.getElementById('sortBy'),
+  tbody:document.getElementById('schoolTbody'),
+  pagerInfo:document.getElementById('pagerInfo'),
+  prevPage:document.getElementById('prevPage'),
+  nextPage:document.getElementById('nextPage'),
+  studentPanel:document.getElementById('studentPanel'),
+  printZone:document.getElementById('printZone'),
+  toast:document.getElementById('krToast')
+};
+
+let toastTimer;
+function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function fmt(n){return Number(n||0).toLocaleString('tr-TR',{minimumFractionDigits:0,maximumFractionDigits:2});}
+function normKey(s){
+  return String(s||'').trim().toLocaleLowerCase('tr-TR')
+    .replace(/ı/g,'i').replace(/İ/g,'i').replace(/ş/g,'s').replace(/ğ/g,'g')
+    .replace(/ü/g,'u').replace(/ö/g,'o').replace(/ç/g,'c').replace(/\s+/g,' ');
+}
+function notify(msg){els.toast.textContent=msg;els.toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{els.toast.hidden=true;},2800);}
+function showAlert(msg, kind){
+  els.parseAlert.className='note'+(kind?' '+kind:'');
+  els.parseAlert.innerHTML=msg;
+  els.parseAlert.hidden=false;
+}
+function loadDraft(){
+  try{
+    const d=JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}');
+    if(d.school) els.mSchool.value=d.school;
+    if(d.year) els.mYear.value=d.year;
+    if(d.examType) els.mExamType.value=d.examType;
+    if(d.coach) els.mCoach.value=d.coach;
+    coachNotes=JSON.parse(localStorage.getItem(NOTES_KEY)||'{}')||{};
+  }catch(_){}
+}
+function saveDraft(){
+  try{
+    localStorage.setItem(DRAFT_KEY,JSON.stringify({
+      school:els.mSchool.value,year:els.mYear.value,examType:els.mExamType.value,coach:els.mCoach.value
+    }));
+  }catch(_){}
+}
+function saveNotes(){try{localStorage.setItem(NOTES_KEY,JSON.stringify(coachNotes));}catch(_){}}
+
+/* ================= NATIVE ZERO-DEPENDENCY FILE PARSERS (ZIP/XLSX/DOCX/PDF/CSV) ================= */
+async function inflateBytes(u8, format){
+  if(typeof DecompressionStream==='undefined') throw new Error('Tarayıcı yerleşik sıkıştırma açmayı desteklemiyor.');
+  const ds=new DecompressionStream(format);
+  const writer=ds.writable.getWriter();
+  writer.write(u8);writer.close();
+  const ab=await new Response(ds.readable).arrayBuffer();
+  return new Uint8Array(ab);
+}
+
+async function readZipEntries(arrayBuffer){
+  const u8=new Uint8Array(arrayBuffer);
+  const dv=new DataView(arrayBuffer);
+  let eocd=-1;
+  for(let i=u8.length-22;i>=Math.max(0,u8.length-65558);i--){
+    if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}
+  }
+  if(eocd<0) throw new Error('Geçerli ZIP (XLSX/DOCX) yapısı bulunamadı.');
+  const cdSize=dv.getUint32(eocd+12,true);
+  const cdOff=dv.getUint32(eocd+16,true);
+  const dec=new TextDecoder('utf-8');
+  const files={};
+  let ptr=cdOff;
+  while(ptr<cdOff+cdSize){
+    if(dv.getUint32(ptr,true)!==0x02014b50) break;
+    const compMethod=dv.getUint16(ptr+10,true);
+    const compSize=dv.getUint32(ptr+20,true);
+    const nameLen=dv.getUint16(ptr+28,true);
+    const extraLen=dv.getUint16(ptr+30,true);
+    const commLen=dv.getUint16(ptr+32,true);
+    const lfhOff=dv.getUint32(ptr+42,true);
+    const name=dec.decode(u8.subarray(ptr+46,ptr+46+nameLen));
+    ptr+=46+nameLen+extraLen+commLen;
+    if(name.endsWith('/')) continue;
+    const lNameLen=dv.getUint16(lfhOff+26,true);
+    const lExtraLen=dv.getUint16(lfhOff+28,true);
+    const dataStart=lfhOff+30+lNameLen+lExtraLen;
+    const raw=u8.subarray(dataStart,dataStart+compSize);
+    files[name]={compMethod,raw};
+  }
+  return {
+    async text(path){
+      const f=files[path];
+      if(!f) return null;
+      const out=f.compMethod===8?await inflateBytes(f.raw,'deflate-raw'):f.raw;
+      return new TextDecoder('utf-8').decode(out);
+    },
+    keys:()=>Object.keys(files)
+  };
+}
+
+async function parseXlsx(ab){
+  const zip=await readZipEntries(ab);
+  const ssXml=await zip.text('xl/sharedStrings.xml');
+  const shared=[];
+  if(ssXml){
+    const doc=new DOMParser().parseFromString(ssXml,'application/xml');
+    Array.from(doc.getElementsByTagName('si')).forEach(si=>{
+      const ts=Array.from(si.getElementsByTagName('t')).map(t=>t.textContent||'').join('');
+      shared.push(ts);
+    });
+  }
+  const sheetPath=zip.keys().find(k=>/^xl\/worksheets\/sheet1\.xml$/i.test(k))||zip.keys().find(k=>/^xl\/worksheets\/sheet\d+\.xml$/i.test(k));
+  if(!sheetPath) throw new Error('Excel çalışma sayfası bulunamadı.');
+  const shXml=await zip.text(sheetPath);
+  const sdoc=new DOMParser().parseFromString(shXml,'application/xml');
+  const rows=[];
+  const colToIdx=ref=>{
+    const m=/^([A-Z]+)/i.exec(ref||'');
+    if(!m) return -1;
+    let idx=0;for(const ch of m[1].toUpperCase()) idx=idx*26+(ch.charCodeAt(0)-64);
+    return idx-1;
+  };
+  Array.from(sdoc.getElementsByTagName('row')).forEach(r=>{
+    const arr=[];
+    Array.from(r.getElementsByTagName('c')).forEach(c=>{
+      const idx=colToIdx(c.getAttribute('r'));
+      const t=c.getAttribute('t');
+      let val='';
+      if(t==='s'){
+        const v=c.getElementsByTagName('v')[0];
+        val=v?shared[Number(v.textContent)]||'':'';
+      }else if(t==='inlineStr'){
+        val=Array.from(c.getElementsByTagName('t')).map(x=>x.textContent||'').join('');
+      }else{
+        const v=c.getElementsByTagName('v')[0];
+        val=v?v.textContent:'';
+      }
+      if(idx>=0) arr[idx]=String(val).trim(); else arr.push(String(val).trim());
+    });
+    if(arr.some(x=>x)) rows.push(arr.map(x=>x||''));
+  });
+  return rows;
+}
+
+async function parseDocx(ab){
+  const zip=await readZipEntries(ab);
+  const xml=await zip.text('word/document.xml');
+  if(!xml) throw new Error('Word (.docx) belge içeriği okunamadı.');
+  const doc=new DOMParser().parseFromString(xml,'application/xml');
+  const rows=[];
+  const trs=Array.from(doc.getElementsByTagNameNS('*','tr'));
+  if(trs.length){
+    trs.forEach(tr=>{
+      const cells=Array.from(tr.getElementsByTagNameNS('*','tc')).map(tc=>
+        Array.from(tc.getElementsByTagNameNS('*','t')).map(t=>t.textContent||'').join('').trim()
+      );
+      if(cells.some(c=>c)) rows.push(cells);
+    });
+    if(rows.length) return rows;
+  }
+  const ps=Array.from(doc.getElementsByTagNameNS('*','p')).map(p=>
+    Array.from(p.getElementsByTagNameNS('*','t')).map(t=>t.textContent||'').join('').trim()
+  ).filter(Boolean);
+  return parseDelimitedText(ps.join('\n'));
+}
+
+function parseHtmlTable(str){
+  const doc=new DOMParser().parseFromString(str,'text/html');
+  const trs=Array.from(doc.querySelectorAll('table tr'));
+  const rows=[];
+  trs.forEach(tr=>{
+    const cells=Array.from(tr.querySelectorAll('th,td')).map(td=>td.textContent.trim());
+    if(cells.some(Boolean)) rows.push(cells);
+  });
+  return rows;
+}
+
+function parseDelimitedText(text){
+  const lines=text.replace(/\r\n/g,'\n').replace(/\r/g,'\n').split('\n').map(l=>l.trim()).filter(Boolean);
+  if(!lines.length) return [];
+  const sample=lines.slice(0,5).join('\n');
+  const counts={';':(sample.match(/;/g)||[]).length,'\t':(sample.match(/\t/g)||[]).length,',':(sample.match(/,/g)||[]).length,'|':(sample.match(/\|/g)||[]).length};
+  let sep=';';
+  if(counts['\t']>=counts[';']&&counts['\t']>0) sep='\t';
+  else if(counts['|']>counts[';']&&counts['|']>2) sep='|';
+  else if(counts[';']===0&&counts[',']>0) sep=',';
+  const rows=[];
+  for(const line of lines){
+    if(sep===','){
+      const out=[];let cur='',inQ=false;
+      for(let i=0;i<line.length;i++){
+        const ch=line[i];
+        if(ch==='"'){inQ=!inQ;}
+        else if(ch===','&&!inQ){out.push(cur.trim());cur='';}
+        else cur+=ch;
+      }
+      out.push(cur.trim());
+      if(out.length>=2) rows.push(out);
+    }else{
+      const parts=line.split(sep).map(x=>x.replace(/^"|"$/g,'').trim());
+      if(parts.length>=2) rows.push(parts);
+      else{
+        const sp=line.split(/\s{2,}/).map(x=>x.trim()).filter(Boolean);
+        if(sp.length>=2) rows.push(sp);
+      }
+    }
+  }
+  return rows;
+}
+
+async function parsePdf(ab){
+  const u8=new Uint8Array(ab);
+  const latin=new TextDecoder('latin1').decode(u8);
+  const chunks=[];
+  const extractPdfText=s=>{
+    const out=[];
+    const btRe=/BT([\s\S]*?)ET/g;
+    const unesc=t=>t.replace(/\\([()\\])/g,'$1').replace(/\\r|\\n/g,' ');
+    let m;
+    while((m=btRe.exec(s))!==null){
+      const blk=m[1];
+      const tokRe=/(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+T[dD]\b|(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+Tm\b|\bT\*|\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj|\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*'|\[([\s\S]*?)\]\s*TJ/g;
+      let sm, line='', lastX=null, lastY=null;
+      const flush=()=>{if(line.trim()) out.push(line.trim()); line='';};
+      while((sm=tokRe.exec(blk))!==null){
+        if(sm[1]!==undefined){
+          const dx=parseFloat(sm[1]), dy=parseFloat(sm[2]);
+          if(Math.abs(dy)>2) flush();
+          else if(Math.abs(dx)>6&&line) line+='  ';
+        }else if(sm[3]!==undefined){
+          const x=parseFloat(sm[7]), y=parseFloat(sm[8]);
+          if(lastY!==null&&Math.abs(y-lastY)>2) flush();
+          else if(lastX!==null&&Math.abs(x-lastX)>12&&line) line+='  ';
+          lastX=x; lastY=y;
+        }else if(sm[0]==='T*'){
+          flush();
+        }else if(sm[9]!==undefined){
+          line+=unesc(sm[9]);
+        }else if(sm[10]!==undefined){
+          flush();
+          line+=unesc(sm[10]);
+        }else if(sm[11]!==undefined){
+          const parts=sm[11].match(/\(([^()\\]*(?:\\.[^()\\]*)*)\)|-?\d+(?:\.\d+)?/g)||[];
+          parts.forEach(p=>{
+            if(p.startsWith('(')) line+=unesc(p.slice(1,-1));
+            else if(parseFloat(p)<-180) line+=' ';
+          });
+        }
+      }
+      flush();
+    }
+    return out;
+  };
+
+  // Uncompressed streams & direct text
+  chunks.push(...extractPdfText(latin));
+
+  // Compressed FlateDecode streams
+  const stRe=/stream\r?\n/g;
+  let sm;
+  while((sm=stRe.exec(latin))!==null){
+    const start=sm.index+sm[0].length;
+    const end=latin.indexOf('endstream',start);
+    if(end<0) break;
+    const header=latin.slice(Math.max(0,sm.index-240),sm.index);
+    if(/\/FlateDecode/i.test(header)){
+      let slice=u8.subarray(start,end);
+      while(slice.length>0&&(slice[slice.length-1]===10||slice[slice.length-1]===13)) slice=slice.subarray(0,slice.length-1);
+      try{
+        const dec=await inflateBytes(slice,'deflate');
+        const txt=new TextDecoder('utf-8',{fatal:false}).decode(dec);
+        chunks.push(...extractPdfText(txt));
+      }catch(_){}
+    }
+  }
+
+  const joined=chunks.join('\n').trim();
+  if(joined.length<18){
+    return {scanned:true,rows:[]};
+  }
+  let rows=parseDelimitedText(joined);
+  if(!rows.length){
+    // Fallback space-separated tabular lines
+    rows=chunks.map(l=>l.split(/\s{2,}|\t|;|\|/).map(x=>x.trim()).filter(Boolean)).filter(r=>r.length>=3);
+  }
+  return {scanned:false,rows};
+}
+
+function parseNum(v){
+  if(v===undefined||v===null||v==='') return NaN;
+  const s=String(v).replace(/[^\d.,-]/g,'').replace(',','.');
+  const n=Number(s);
+  return Number.isFinite(n)?n:NaN;
+}
+
+function mapRowsToRecords(rows, defaultExamName){
+  if(!rows||rows.length<2) return [];
+  const head=rows[0].map(h=>normKey(h));
+  const findCol=pats=>head.findIndex(h=>pats.some(p=>h.includes(p)));
+
+  let cId=findCol(['ogrenci no','ogr no','okul no','no','kod','numara']);
+  let cName=findCol(['ad soyad','adi soyadi','ogrenci','isim','ad']);
+  let cBranch=findCol(['sube','sinif']);
+  let cExam=findCol(['deneme','sinav','tarih','oturum']);
+  let cNet=findCol(['toplam net','net']);
+  let cScore=findCol(['puan','lgs puan','tyt puan']);
+
+  const subjDefs=[
+    ['Türkçe',['turkce','tr']],
+    ['Matematik',['matematik','mat']],
+    ['Fen Bilimleri',['fen']],
+    ['İnkılap / Sosyal',['inkilap','sosyal','tarih']],
+    ['Din Kültürü',['din']],
+    ['İngilizce',['ingilizce','yabanci','ydt']]
+  ];
+  const subjCols={};
+  subjDefs.forEach(([label,pats])=>{
+    const idx=findCol(pats);
+    if(idx>=0&&idx!==cNet&&idx!==cScore&&idx!==cName) subjCols[label]=idx;
+  });
+
+  // Fallback headerless mapping: No | Ad Soyad | Şube | Deneme | Net
+  let startRow=1;
+  if(cName<0&&cNet<0){
+    startRow=0;cId=0;cName=1;cBranch=2;cExam=3;cNet=4;
+  }
+
+  const out=[];
+  for(let i=startRow;i<rows.length;i++){
+    const r=rows[i];
+    if(!r||r.length<2) continue;
+    const idVal=cId>=0?(r[cId]||'').trim():'';
+    const nameVal=cName>=0?(r[cName]||'').trim():(idVal?'Öğrenci '+idVal:'');
+    const branchVal=cBranch>=0?(r[cBranch]||'').trim():'Genel';
+    const examVal=cExam>=0&&r[cExam]?r[cExam].trim():defaultExamName;
+    if(!idVal&&!nameVal) continue;
+
+    const subjects={};
+    let subjSum=0, subjCount=0;
+    Object.keys(subjCols).forEach(lbl=>{
+      const v=parseNum(r[subjCols[lbl]]);
+      if(Number.isFinite(v)){subjects[lbl]=v;subjSum+=v;subjCount++;}
+    });
+    let netVal=cNet>=0?parseNum(r[cNet]):NaN;
+    if(!Number.isFinite(netVal)&&subjCount>0) netVal=Math.round(subjSum*100)/100;
+    if(!Number.isFinite(netVal)) continue;
+    const scoreVal=cScore>=0?parseNum(r[cScore]):NaN;
+
+    out.push({
+      id:idVal||'',
+      name:nameVal||('Öğrenci '+idVal),
+      branch:branchVal||'Genel',
+      exam:examVal||defaultExamName,
+      net:netVal,
+      score:Number.isFinite(scoreVal)?scoreVal:Math.round((200+netVal*3.3)*10)/10,
+      subjects
+    });
+  }
+  return out;
+}
+
+/* ================= AGGREGATION & PRIORITY ENGINE ================= */
+function aggregateStudents(){
+  const map=new Map();
+  for(const rec of rawRecords){
+    const key=rec.id?('ID:'+normKey(rec.id)):('NS:'+normKey(rec.name)+'|'+normKey(rec.branch));
+    if(!map.has(key)){
+      map.set(key,{
+        key, id:rec.id||'—', name:rec.name, branch:rec.branch, exams:[]
+      });
+    }
+    const st=map.get(key);
+    if(st.id==='—'&&rec.id) st.id=rec.id;
+    st.exams.push({exam:rec.exam, net:rec.net, score:rec.score, subjects:rec.subjects});
+  }
+
+  students=Array.from(map.values()).map(st=>{
+    const nets=st.exams.map(e=>e.net);
+    const count=nets.length;
+    const last=nets[count-1];
+    const prev=count>=2?nets[count-2]:last;
+    const delta=Math.round((last-prev)*100)/100;
+    const avg=Math.round((nets.reduce((a,b)=>a+b,0)/count)*100)/100;
+    const max=Math.max(...nets);
+    const min=Math.min(...nets);
+    const lastScore=st.exams[count-1].score;
+
+    // Weakest subject from latest exam with subject breakdown
+    let weakest='—';
+    const lastSubj=st.exams[count-1].subjects||{};
+    const sEntries=Object.entries(lastSubj);
+    if(sEntries.length){
+      const maxBySubj={'Türkçe':20,'Matematik':20,'Fen Bilimleri':20,'İnkılap / Sosyal':10,'Din Kültürü':10,'İngilizce':10};
+      sEntries.sort((a,b)=>(a[1]/(maxBySubj[a[0]]||20))-(b[1]/(maxBySubj[b[0]]||20)));
+      weakest=sEntries[0][0]+' ('+fmt(sEntries[0][1])+')';
+    }
+
+    let priority='İstikrarlı', priClass='steady';
+    if(count>=2&&(max-last>=10 || delta<=-7)){
+      priority='Kritik Sapma'; priClass='crit';
+    }else if(count>=2&&delta<=-3){
+      priority='Düşüşte — Görüşme Öncelikli'; priClass='down';
+    }else if(count>=2&&delta>=3){
+      priority='İvme Kazanan'; priClass='up';
+    }
+    return {...st, count, last, prev, delta, avg, max, min, lastScore, weakest, priority, priClass};
+  });
+
+  // Populate branch filter
+  const branches=Array.from(new Set(students.map(s=>s.branch))).sort((a,b)=>a.localeCompare(b,'tr'));
+  const curBranch=els.branchFilter.value;
+  els.branchFilter.innerHTML='<option value="all">Tüm Şubeler ('+branches.length+')</option>'+branches.map(b=>'<option value="'+esc(b)+'">'+esc(b)+'</option>').join('');
+  if(branches.includes(curBranch)) els.branchFilter.value=curBranch;
+
+  els.analyticsArea.hidden=students.length===0;
+  applyFilters();
+}
+
+function renderKpis(){
+  const n=filtered.length;
+  const total=students.length;
+  const avgNet=n?Math.round((filtered.reduce((a,s)=>a+s.last,0)/n)*100)/100:0;
+  const downCnt=filtered.filter(s=>s.priority==='Düşüşte — Görüşme Öncelikli').length;
+  const critCnt=filtered.filter(s=>s.priority==='Kritik Sapma').length;
+  const upCnt=filtered.filter(s=>s.priority==='İvme Kazanan').length;
+
+  els.kpiGrid.innerHTML=
+    '<div class="kpi"><small>Kişi Kişi Ayrıştırılan</small><strong>'+n+' / '+total+'</strong></div>'+
+    '<div class="kpi"><small>Son Deneme Ort. Net</small><strong>'+fmt(avgNet)+'</strong></div>'+
+    '<div class="kpi bad"><small>Düşüşte (Görüşme Önc.)</small><strong>'+downCnt+'</strong></div>'+
+    '<div class="kpi bad"><small>Kritik Sapma</small><strong>'+critCnt+'</strong></div>'+
+    '<div class="kpi good"><small>İvme Kazanan</small><strong>'+upCnt+'</strong></div>';
+}
+
+function applyFilters(){
+  const q=normKey(els.stuSearch.value);
+  const br=els.branchFilter.value;
+  const pr=els.priorityFilter.value;
+  const sort=els.sortBy.value;
+
+  filtered=students.filter(s=>{
+    if(br!=='all'&&s.branch!==br) return false;
+    if(pr!=='all'&&s.priority!==pr) return false;
+    if(q){
+      const hay=normKey(s.id+' '+s.name+' '+s.branch+' '+s.weakest+' '+s.priority);
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  filtered.sort((a,b)=>{
+    if(sort==='lastDesc') return b.last-a.last;
+    if(sort==='lastAsc') return a.last-b.last;
+    if(sort==='deltaDesc') return b.delta-a.delta;
+    if(sort==='deltaAsc') return a.delta-b.delta;
+    return a.name.localeCompare(b.name,'tr');
+  });
+
+  currentPage=1;
+  renderKpis();
+  renderTable();
+}
+
+function renderTable(){
+  const totalPages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+  if(currentPage>totalPages) currentPage=totalPages;
+  const start=(currentPage-1)*PAGE_SIZE;
+  const slice=filtered.slice(start,start+PAGE_SIZE);
+
+  els.tbody.innerHTML=slice.map(s=>{
+    const dStr=s.count<2?'—':(s.delta>0?'+'+fmt(s.delta):fmt(s.delta));
+    const dCls=s.delta>0?'delta-pos':s.delta<0?'delta-neg':'';
+    return '<tr data-stu-key="'+esc(s.key)+'" class="'+(s.key===selectedId?'selected':'')+'">'+
+      '<td><code>'+esc(s.id)+'</code></td>'+
+      '<td><strong>'+esc(s.name)+'</strong></td>'+
+      '<td>'+esc(s.branch)+'</td>'+
+      '<td>'+s.count+'</td>'+
+      '<td><strong>'+fmt(s.last)+'</strong></td>'+
+      '<td class="'+dCls+'">'+dStr+'</td>'+
+      '<td>'+fmt(s.avg)+'</td>'+
+      '<td>'+fmt(s.max)+' / '+fmt(s.min)+'</td>'+
+      '<td>'+esc(s.weakest)+'</td>'+
+      '<td><span class="pill '+s.priClass+'">'+esc(s.priority)+'</span></td>'+
+    '</tr>';
+  }).join('');
+
+  els.pagerInfo.textContent=filtered.length
+    ?('Gösterilen: '+(start+1)+'–'+Math.min(start+PAGE_SIZE,filtered.length)+' / '+filtered.length+' öğrenci (Sayfa '+currentPage+' / '+totalPages+')')
+    :'Seçili filtreyle eşleşen öğrenci bulunamadı.';
+  els.prevPage.disabled=currentPage<=1;
+  els.nextPage.disabled=currentPage>=totalPages;
+
+  els.tbody.querySelectorAll('tr[data-stu-key]').forEach(tr=>{
+    tr.addEventListener('click',()=>{
+      selectedId=tr.dataset.stuKey;
+      renderTable();
+      renderStudentDetail(students.find(x=>x.key===selectedId));
+    });
+  });
+}
+
+function renderStudentDetail(s){
+  if(!s){els.studentPanel.hidden=true;return;}
+  els.studentPanel.hidden=false;
+  const maxBar=Math.max(90,s.max);
+  const noteVal=coachNotes[s.key]||'';
+  const weakClean=s.weakest.split(' (')[0];
+  const advice=s.priority==='Kritik Sapma'
+    ?'Zirve performanstan sert sapma var: sınav kaygısı, süre yönetimi veya psikososyal etken için bu hafta bireysel koçluk görüşmesi planlayın.'
+    :s.priority==='Düşüşte — Görüşme Öncelikli'
+    ?'Son denemede net düşüşü tespit edildi: '+weakClean+' dersindeki son 10 yanlışı bilgi/dikkat/süre olarak ayırıp haftalık plana 2 blok ekleyin.'
+    :s.priority==='İvme Kazanan'
+    ?'Artış trendini pekiştirin: işe yarayan çalışma rutinini koruyup '+weakClean+' dersinde süreli yeni nesil soru setine geçin.'
+    :'İstikrarlı seyir: '+weakClean+' dersindeki 2 eksik konuyu hedefleyerek bir üst net bandına sıçrama planı yapın.';
+
+  els.studentPanel.innerHTML=
+    '<div class="sp-head">'+
+      '<div><span class="pill '+s.priClass+'" style="margin-bottom:6px">'+esc(s.priority)+'</span><h3>'+esc(s.name)+' · '+esc(s.branch)+' (No: '+esc(s.id)+')</h3></div>'+
+      '<div class="actions" style="margin:0">'+
+        '<button type="button" class="btn primary sm" id="dlSingleStuDoc">📄 Kişisel Analiz &amp; Koçluk Föyü (.doc)</button>'+
+        '<a class="btn sm" href="calisma-programi-olustur.html?weak='+encodeURIComponent(weakClean)+'&code='+encodeURIComponent(s.id)+'">Zayıf Dersle Plan Oluştur →</a>'+
+      '</div>'+
+    '</div>'+
+    '<p style="margin:10px 0 6px"><strong>Koçluk Değerlendirmesi:</strong> '+esc(advice)+'</p>'+
+    '<div class="trend-bars">'+s.exams.map(e=>{
+      const h=Math.max(12,Math.round((e.net/maxBar)*90));
+      return '<div class="t-bar"><strong>'+fmt(e.net)+'</strong><div class="t-bar-fill" style="height:'+h+'px"></div><span>'+esc(e.exam)+'</span></div>';
+    }).join('')+'</div>'+
+    '<div class="table-scroll"><table class="school-table" style="min-width:520px"><thead><tr><th>Deneme</th><th>Toplam Net</th><th>Yaklaşık Puan</th><th>Ders Dağılımı</th></tr></thead><tbody>'+
+      s.exams.map(e=>'<tr><td><strong>'+esc(e.exam)+'</strong></td><td><strong>'+fmt(e.net)+'</strong></td><td>'+fmt(e.score)+'</td><td>'+
+        (Object.keys(e.subjects||{}).length?Object.entries(e.subjects).map(([k,v])=>esc(k)+': '+fmt(v)).join(' · '):'Genel net kaydı')+
+      '</td></tr>').join('')+
+    '</tbody></table></div>'+
+    '<label class="field" style="margin-top:10px">Koçluk Görüşme Notu (Yalnızca Tarayıcınızda Saklanır — Hassas Kişisel Bilgi Yazmayınız)'+
+      '<textarea id="stuCoachNote" placeholder="Örn. Matematikte işlem dikkati çalışılacak; 15 dk yanlış defteri kontrolü...">' +esc(noteVal)+ '</textarea>'+
+    '</label>';
+
+  document.getElementById('stuCoachNote').addEventListener('input',e=>{
+    coachNotes[s.key]=e.target.value;saveNotes();
+  });
+  document.getElementById('dlSingleStuDoc').addEventListener('click',()=>downloadStudentWord(s,advice));
+  els.studentPanel.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ================= WORD (.DOC) EXPORTS ================= */
+function buildWordBlob(filename, title, bodyHtml){
+  const wordHtml='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:1.5cm 1.4cm}body{font-family:Calibri,Arial,sans-serif;font-size:10pt;line-height:1.42;color:#111}.a4-head{text-align:center;border-bottom:1.5pt solid #222;padding-bottom:6pt;margin-bottom:10pt}.a4-head p{margin:0;font-weight:bold;font-size:10.8pt}.a4-head h3{margin:5pt 0 0;font-size:11.8pt;color:#481332}table{width:100%;border-collapse:collapse;margin:7pt 0;font-size:9pt}th,td{border:1pt solid #888;padding:4pt 5.5pt;text-align:left;vertical-align:top}th{background:#f5ecf1;color:#481332}.foot{margin-top:9pt;padding-top:5pt;border-top:1pt solid #999;font-size:8.4pt;color:#555}</style></head><body>'+bodyHtml+'<\/body><\/html>';
+  const url=URL.createObjectURL(new Blob(['\ufeff',wordHtml],{type:'application/msword;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+function downloadStudentWord(s, advice){
+  const school=esc(els.mSchool.value.trim()||'[OKUL ADI]');
+  const yr=esc(els.mYear.value.trim());
+  const coach=esc(els.mCoach.value.trim());
+  const note=esc(coachNotes[s.key]||'');
+  const html='<div class="a4-head"><p>T.C. MİLLÎ EĞİTİM BAKANLIĞI<br>'+school+'</p><h3>KİŞİSEL DENEME ANALİZİ VE EĞİTİM KOÇLUĞU FÖYÜ</h3></div>'+
+    '<table><tbody>'+
+    '<tr><th style="width:24%">Öğrenci / Kod</th><td><strong>'+esc(s.name)+' ('+esc(s.id)+')</strong></td><th style="width:22%">Şube / Dönem</th><td>'+esc(s.branch)+' · '+yr+'</td></tr>'+
+    '<tr><th>Son Net / Değişim</th><td><strong>'+fmt(s.last)+'</strong> ('+(s.delta>0?'+':'')+fmt(s.delta)+')</td><th>Ortalama / En Yük.-Düş.</th><td>'+fmt(s.avg)+' · '+fmt(s.max)+' / '+fmt(s.min)+'</td></tr>'+
+    '<tr><th>En Zayıf Ders</th><td>'+esc(s.weakest)+'</td><th>Koçluk Önceliği</th><td><strong>'+esc(s.priority)+'</strong></td></tr>'+
+    '</tbody></table>'+
+    '<h4 style="color:#481332;margin:10pt 0 4pt">1. DENEME GEÇMİŞİ VE DERS DAĞILIMI</h4>'+
+    '<table><thead><tr><th>Deneme</th><th>Toplam Net</th><th>Yaklaşık Puan</th><th>Ders Netleri</th></tr></thead><tbody>'+
+    s.exams.map(e=>'<tr><td>'+esc(e.exam)+'</td><td><strong>'+fmt(e.net)+'</strong></td><td>'+fmt(e.score)+'</td><td>'+
+      (Object.keys(e.subjects||{}).length?Object.entries(e.subjects).map(([k,v])=>esc(k)+': '+fmt(v)).join(' · '):'—')+'</td></tr>').join('')+
+    '</tbody></table>'+
+    '<h4 style="color:#481332;margin:10pt 0 4pt">2. KOÇLUK DEĞERLENDİRMESİ VE 1 HAFTALIK EYLEM</h4>'+
+    '<p>'+esc(advice)+'</p>'+
+    (note?'<p><strong>Görüşme Notu:</strong> '+note.replace(/\n/g,'<br>')+'</p>':'')+
+    '<table><thead><tr><th>Hata Türü</th><th>Öğrencinin Somut 1 Haftalık Adımı</th><th>Kontrol Tarihi</th></tr></thead><tbody>'+
+    '<tr><td>☐ Konu Eksiği ☐ Dikkat ☐ Süre</td><td style="height:36pt"></td><td>__.__.____</td></tr></tbody></table>'+
+    '<table><thead><tr><th style="text-align:center">Eğitim Koçu / Psikolojik Danışman</th><th style="text-align:center">Öğrenci / Veli Bilgilendirme</th></tr></thead><tbody><tr><td style="height:36pt;text-align:center">'+coach+'</td><td style="height:36pt;text-align:center">İmza</td></tr></tbody></table>'+
+    '<div class="foot">KapsaRota üzerinde %100 tarayıcıda üretilmiştir; KVKK gereği gizlilikle muhafaza ediniz.</div>';
+  buildWordBlob('KapsaRota-Ogrenci-Analiz-'+normKey(s.id!=='—'?s.id:s.name).replace(/[^a-z0-9]+/g,'-')+'.doc', s.name+' Deneme Analizi', html);
+  notify('Kişisel analiz ve koçluk föyü (.doc) indirildi.');
+}
+
+function buildSchoolReportHtml(){
+  const school=esc(els.mSchool.value.trim()||'[OKUL ADI]');
+  const yr=esc(els.mYear.value.trim());
+  const coach=esc(els.mCoach.value.trim());
+  const br=els.branchFilter.value==='all'?'Tüm Şubeler':els.branchFilter.value;
+  const pr=els.priorityFilter.value==='all'?'Tüm Öncelikler':els.priorityFilter.value;
+  const avg=filtered.length?Math.round((filtered.reduce((a,s)=>a+s.last,0)/filtered.length)*100)/100:0;
+  const rows=filtered.map(s=>'<tr><td>'+esc(s.id)+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.branch)+'</td><td>'+s.count+'</td><td><strong>'+fmt(s.last)+'</strong></td><td>'+(s.delta>0?'+':'')+fmt(s.delta)+'</td><td>'+fmt(s.avg)+'</td><td>'+esc(s.weakest)+'</td><td>'+esc(s.priority)+'</td></tr>').join('');
+  return '<div class="a4-head"><p>T.C. MİLLÎ EĞİTİM BAKANLIĞI<br>'+school+'</p><h3>OKUL / ŞUBE DENEME ANALİZİ VE KOÇLUK ÖNCELİK RAPORU</h3></div>'+
+    '<p><strong>Dönem:</strong> '+yr+' · <strong>Sınav:</strong> '+esc(els.mExamType.value)+' · <strong>Filtre:</strong> '+esc(br)+' / '+esc(pr)+' · <strong>Öğrenci Sayısı:</strong> '+filtered.length+' · <strong>Ortalama Son Net:</strong> '+fmt(avg)+' · <strong>Hazırlayan:</strong> '+coach+'</p>'+
+    '<table><thead><tr><th>No</th><th>Öğrenci</th><th>Şube</th><th>Den.</th><th>Son Net</th><th>Değişim</th><th>Ort.</th><th>En Zayıf</th><th>Öncelik</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+    '<div class="foot">KapsaRota 600 Mevcutlu Okul Deneme Analizi Motoru · Veriler yalnızca yerel cihazda işlenmiştir (KVKK).</div>';
+}
+
+/* ================= SAMPLE 600-STUDENT GENERATOR ================= */
+function loadSample600(){
+  const firstNames=['Ahmet','Zeynep','Yusuf','Elif','Mustafa','Defne','Ömer','Ecrin','Kerem','Azra','Emir','Nehir','Eymen','Asya','Mert','Yağmur','Berat','Miray','Ege','Beren','Ali','Eylül','Arda','Zehra','Kaan','Cemre','Deniz','Buse','Can','İrem'];
+  const lastNames=['Yılmaz','Kaya','Demir','Çelik','Şahin','Yıldız','Yıldırım','Öztürk','Aydın','Özdemir','Arslan','Doğan','Kılıç','Aslan','Çetin','Kara','Koç','Kurt','Özkan','Şimşek'];
+  const branches=[];
+  for(let i=0;i<20;i++) branches.push('8/'+String.fromCharCode(65+i)); // 8/A .. 8/T (20 branches * 30 = 600 students)
+  rawRecords=[];
+  let seed=42;
+  const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296;};
+  const examNames=['1. Deneme (Ekim)','2. Deneme (Kasım)','3. Deneme (Aralık)','4. Deneme (Ocak)'];
+  let idx=1001;
+  for(const br of branches){
+    for(let k=0;k<30;k++){
+      const id=String(idx++);
+      const name=firstNames[(idx+k)%firstNames.length]+' '+lastNames[(idx*3+k)%lastNames.length];
+      let base=38+rnd()*40; // 38..78 net
+      const profile=rnd(); // trend type
+      for(let e=0;e<4;e++){
+        let drift=0;
+        if(profile<0.22) drift=-2.2*e-(e===3?3.5:0); // düşüşte
+        else if(profile<0.32) drift=(e===3?-12.5:1.5*e); // kritik sapma
+        else if(profile<0.62) drift=2.4*e; // ivme kazanan
+        else drift=(rnd()-0.5)*2.4; // istikrarlı
+        const net=Math.max(12,Math.min(89,Math.round((base+drift+(rnd()-0.5)*2)*10)/10));
+        const ratio=net/90;
+        const tr=Math.min(20,Math.max(2,Math.round((20*ratio+(rnd()-0.5)*3)*10)/10));
+        const mat=Math.min(20,Math.max(1,Math.round((20*ratio*0.84+(rnd()-0.5)*3.5)*10)/10));
+        const fen=Math.min(20,Math.max(2,Math.round((20*ratio*0.96+(rnd()-0.5)*3)*10)/10));
+        const ink=Math.min(10,Math.max(1,Math.round((10*ratio*1.05)*10)/10));
+        const din=Math.min(10,Math.max(2,Math.round((10*ratio*1.1)*10)/10));
+        const ing=Math.min(10,Math.max(1,Math.round((10*ratio*0.92)*10)/10));
+        rawRecords.push({
+          id, name, branch:br, exam:examNames[e], net,
+          score:Math.round((205+net*3.25)*10)/10,
+          subjects:{'Türkçe':tr,'Matematik':mat,'Fen Bilimleri':fen,'İnkılap / Sosyal':ink,'Din Kültürü':din,'İngilizce':ing}
+        });
+      }
+    }
+  }
+  selectedId=null;
+  els.studentPanel.hidden=true;
+  aggregateStudents();
+  showAlert('<strong>600 öğrencilik örnek okul denemesi yüklendi:</strong> 20 şube (8/A–8/T) · 4 deneme · 2.400 satır kişi kişi eşleştirildi. Bir öğrenciye tıklayarak kişisel analiz panelini açabilirsiniz.','');
+  notify('600 öğrencilik örnek okul verisi hazırlandı.');
+}
+
+/* ================= FILE UPLOAD HANDLER ================= */
+async function handleFiles(fileList){
+  const files=Array.from(fileList||[]);
+  if(!files.length) return;
+  let added=0, warnings=[];
+  for(const f of files){
+    const ext=(f.name.split('.').pop()||'').toLowerCase();
+    const baseName=f.name.replace(/\.[^.]+$/,'');
+    try{
+      if(ext==='csv'||ext==='tsv'||ext==='txt'){
+        const text=await f.text();
+        const rows=parseDelimitedText(text);
+        const recs=mapRowsToRecords(rows,baseName);
+        rawRecords.push(...recs); added+=recs.length;
+      }else if(ext==='xlsx'){
+        const ab=await f.arrayBuffer();
+        const rows=await parseXlsx(ab);
+        const recs=mapRowsToRecords(rows,baseName);
+        rawRecords.push(...recs); added+=recs.length;
+      }else if(ext==='xls'){
+        const text=await f.text();
+        let rows=parseHtmlTable(text);
+        if(!rows.length) rows=parseDelimitedText(text);
+        if(!rows.length){
+          warnings.push(esc(f.name)+': Eski ikili (.xls) biçimi tespit edildi; Excel’den <strong>.xlsx</strong> veya <strong>.csv</strong> olarak kaydedip yükleyiniz.');
+        }else{
+          const recs=mapRowsToRecords(rows,baseName);
+          rawRecords.push(...recs); added+=recs.length;
+        }
+      }else if(ext==='docx'){
+        const ab=await f.arrayBuffer();
+        const rows=await parseDocx(ab);
+        const recs=mapRowsToRecords(rows,baseName);
+        rawRecords.push(...recs); added+=recs.length;
+      }else if(ext==='doc'){
+        const text=await f.text();
+        let rows=parseHtmlTable(text);
+        if(!rows.length) rows=parseDelimitedText(text);
+        if(!rows.length){
+          warnings.push(esc(f.name)+': Eski ikili (.doc) dosya doğrudan okunamadı; Word’den <strong>.docx</strong> veya <strong>.csv</strong> olarak kaydedip yükleyiniz.');
+        }else{
+          const recs=mapRowsToRecords(rows,baseName);
+          rawRecords.push(...recs); added+=recs.length;
+        }
+      }else if(ext==='pdf'){
+        const ab=await f.arrayBuffer();
+        const res=await parsePdf(ab);
+        if(res.scanned){
+          warnings.push('<strong>Taranmış (metin katmansız) PDF tespit edildi ('+esc(f.name)+'):</strong> Bu PDF görüntü olarak tarandığı için metin katmanı içermiyor. Optik okuma programından <strong>Excel (.xlsx / .csv)</strong> veya metin seçilebilir PDF çıktısı alarak yükleyiniz.');
+        }else{
+          const recs=mapRowsToRecords(res.rows,baseName);
+          if(!recs.length) warnings.push(esc(f.name)+': PDF metni okundu ancak tablo sütunları (Öğrenci No / Ad Soyad / Net) eşleştirilemedi.');
+          else{rawRecords.push(...recs); added+=recs.length;}
+        }
+      }else{
+        warnings.push(esc(f.name)+': Desteklenmeyen dosya uzantısı.');
+      }
+    }catch(err){
+      warnings.push(esc(f.name)+': Dosya işlenemedi ('+esc(err.message||err)+').');
+    }
+  }
+  if(added>0){
+    aggregateStudents();
+    showAlert('<strong>'+added+' deneme kaydı başarıyla ayrıştırıldı</strong> ve <strong>'+students.length+' öğrenci</strong> kişi kişi eşleştirildi.'+(warnings.length?'<br>'+warnings.join('<br>'):''), warnings.length?'warn':'');
+    notify(added+' kayıt yüklendi ('+students.length+' öğrenci).');
+  }else if(warnings.length){
+    showAlert(warnings.join('<br>'),'err');
+  }else{
+    showAlert('Dosyada geçerli öğrenci/net satırı bulunamadı. Başlık satırında <code>Öğrenci No;Ad Soyad;Şube;Deneme;Net</code> sütunlarını kullanabilirsiniz.','warn');
+  }
+  els.fileInput.value='';
+}
+
+/* ================= MANUAL 2-EXAM COMPARATOR ================= */
+const manualTips={
+  'Konu eksiği':'Öncelik: Yanlış çıkan 2 temel konuda 20 dk özet + 5 çözümlü örnek + 10 bağımsız soru planlayın.',
+  'Dikkat / okuma hatası':'Öncelik: Olumsuz soru köklerini daire içine alma ve her 15 soruda 1 optik kontrol rutini uygulayın.',
+  'İşlem hatası':'Öncelik: Çözümü basamaklara bölerek yazın; son adımda birim ve işaret kontrolü yapın.',
+  'Süre ve kaygı yönetimi':'Öncelik: Turlama tekniği (90 sn aşan soruya işaret koyup geçme) ve haftada 2 süreli 20 soruluk set uygulayın.'
+};
+function runManualCompare(){
+  const n=Number(document.getElementById('count').value), r=Number(document.getElementById('rule').value);
+  const ad=Number(document.getElementById('ad').value), aw=Number(document.getElementById('aw').value);
+  const bd=Number(document.getElementById('bd').value), bw=Number(document.getElementById('bw').value);
+  const out=document.getElementById('manualResult');
+  if(ad+aw>n||bd+bw>n||ad<0||aw<0||bd<0||bw<0){
+    out.className='note err';out.textContent='Doğru ve yanlış toplamı soru sayısını aşamaz.';return;
+  }
+  const netA=ad-(r?aw/r:0), netB=bd-(r?bw/r:0), diff=netB-netA;
+  out.className='note';
+  out.innerHTML='<strong>Önceki Net:</strong> '+fmt(netA)+' (Boş: '+(n-ad-aw)+') · <strong>Son Net:</strong> '+fmt(netB)+' (Boş: '+(n-bd-bw)+') · <strong>Fark:</strong> <span class="'+(diff>=0?'delta-pos':'delta-neg')+'">'+(diff>=0?'+':'')+fmt(diff)+' net</span><br><strong>Koçluk Eylem Önerisi:</strong> '+esc(manualTips[document.getElementById('cause').value]);
+}
+
+/* ================= EVENTS ================= */
+[els.mSchool,els.mYear,els.mExamType,els.mCoach].forEach(el=>el.addEventListener('input',saveDraft));
+els.dropzone.addEventListener('click',()=>els.fileInput.click());
+els.dropzone.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();els.fileInput.click();}});
+els.dropzone.addEventListener('dragover',e=>{e.preventDefault();els.dropzone.classList.add('dragover');});
+els.dropzone.addEventListener('dragleave',()=>els.dropzone.classList.remove('dragover'));
+els.dropzone.addEventListener('drop',e=>{e.preventDefault();els.dropzone.classList.remove('dragover');handleFiles(e.dataTransfer.files);});
+els.fileInput.addEventListener('change',e=>handleFiles(e.target.files));
+document.getElementById('pickFilesBtn').addEventListener('click',()=>els.fileInput.click());
+document.getElementById('loadSample600').addEventListener('click',loadSample600);
+document.getElementById('clearDataBtn').addEventListener('click',()=>{
+  rawRecords=[];students=[];filtered=[];selectedId=null;
+  els.analyticsArea.hidden=true;els.studentPanel.hidden=true;els.parseAlert.hidden=true;
+  notify('Yüklü deneme verileri temizlendi.');
+});
+document.getElementById('dlSampleCsv').addEventListener('click',()=>{
+  const csv='\ufeffÖğrenci No;Ad Soyad;Şube;Deneme;Türkçe;Matematik;Fen Bilimleri;İnkılap / Sosyal;Din Kültürü;İngilizce;Toplam Net\n1001;ÖĞR-1001;8/A;1. Deneme;16;12;15;8;9;7;67\n1001;ÖĞR-1001;8/A;2. Deneme;17;14;16;9;9;8;73\n1002;ÖĞR-1002;8/A;1. Deneme;14;11;13;7;8;6;59\n1002;ÖĞR-1002;8/A;2. Deneme;13;8;11;7;8;6;53\n';
+  const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='KapsaRota-Ornek-Okul-Deneme-Sablonu.csv';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+});
+
+els.stuSearch.addEventListener('input',applyFilters);
+els.branchFilter.addEventListener('change',applyFilters);
+els.priorityFilter.addEventListener('change',applyFilters);
+els.sortBy.addEventListener('change',applyFilters);
+els.prevPage.addEventListener('click',()=>{if(currentPage>1){currentPage--;renderTable();}});
+els.nextPage.addEventListener('click',()=>{currentPage++;renderTable();});
+document.getElementById('dlSchoolReportDoc').addEventListener('click',()=>{
+  if(!filtered.length) return;
+  buildWordBlob('KapsaRota-Okul-Deneme-Analiz-Raporu.doc','Okul Deneme Analizi Raporu',buildSchoolReportHtml());
+  notify(filtered.length+' öğrencilik okul/şube analiz raporu (.doc) indirildi.');
+});
+document.getElementById('printSchoolReport').addEventListener('click',()=>{
+  if(!filtered.length) return;
+  els.printZone.innerHTML=buildSchoolReportHtml();
+  window.print();
+});
+
+document.getElementById('analysisForm').addEventListener('submit',e=>{e.preventDefault();runManualCompare();});
+
+// Optional prefill from lgs-net-hesaplama.html via URL query params (?bd=...&bw=...&rule=...)
+const params=new URLSearchParams(location.search);
+if(params.has('bd')){
+  if(params.get('count')) document.getElementById('count').value=params.get('count');
+  if(params.get('rule')) document.getElementById('rule').value=params.get('rule');
+  document.getElementById('bd').value=params.get('bd');
+  if(params.get('bw')) document.getElementById('bw').value=params.get('bw');
+}
+
+loadDraft();
+runManualCompare();
+})();
+</script>
+<script src="rotaai.js" defer></script>
+</body>
+</html>
