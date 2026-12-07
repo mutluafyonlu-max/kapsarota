@@ -1,11 +1,743 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Uygulama Kütüphanesi | KapsaRota</title><meta name="description" content="LGS konu takibi, veli sunumu, kazanım etkinlikleri, 81 il rehberlik kaynakları ve modüler PDR panosu."><link rel="canonical" href="https://www.kapsarota.com/uygulama-kutuphanesi.html"><link rel="icon" href="logo.png"><link rel="stylesheet" href="kr-kutuphane.css?v=1"><script defer src="kr-kutuphane.js?v=1"></script><style>
-:root{--ink:#2b2030;--wine:#761c4c;--plum:#481332;--rose:#faeef4;--muted:#6c6170;--line:#e8dce4;--paper:#fffcfd;--gold:#e6b56b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--wine);text-decoration:none}a:focus-visible,button:focus-visible{outline:3px solid #bf75a0;outline-offset:4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,6vw,78px);line-height:1.04;letter-spacing:-.055em}h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.035em}h3{font-size:19px;line-height:1.3}p{color:var(--muted)}.wrap{max-width:1160px;margin:auto;padding:0 24px}.nav{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:82px}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:800;font-size:23px;letter-spacing:-.04em}.brand img{width:44px;height:44px;border-radius:12px}.brand small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--muted);line-height:1.1}.navlinks{display:flex;gap:24px;align-items:center;font-size:14px;font-weight:650}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 20px;background:var(--wine);color:#fff;border:1px solid var(--wine);border-radius:10px;font-weight:700;font-size:15px}.btn:hover{background:var(--plum);color:#fff}.btn.secondary{background:white;color:var(--wine);border-color:#d8bdce}.btn.secondary:hover{background:var(--rose)}.hero{background:linear-gradient(145deg,#fff7fb 20%,#f4e7f0);border-block:1px solid var(--line);padding:72px 0}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin-bottom:16px}.hero p{font-size:19px;max-width:600px;margin:22px 0}.actions{display:flex;flex-wrap:wrap;gap:12px}.note{font-size:13px!important;margin:18px 0 0!important}.mock{background:#fff;border:1px solid #e2ccda;border-radius:24px;padding:22px;box-shadow:0 24px 65px #48133218}.mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.mock-top span{font-size:12px;color:var(--muted)}.mock-title{font-size:23px;font-weight:750;letter-spacing:-.04em}.mock-inner{background:var(--plum);padding:20px;border-radius:15px;color:white;margin-bottom:15px}.mock-inner p{color:#e8cddc;font-size:13px;margin:4px 0 0}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#fbf6f9;border:1px solid var(--line);padding:15px;border-radius:12px}.mini strong{display:block;font-size:14px}.mini small{color:var(--muted);font-size:12px}.statbar{display:grid;grid-template-columns:repeat(3,1fr);padding:30px 0;gap:15px;border-bottom:1px solid var(--line)}.statbar div{padding:5px 16px;border-left:2px solid #d7a8c2}.statbar strong{display:block;font-size:25px;color:var(--wine);letter-spacing:-.04em}.statbar span{font-size:13px;color:var(--muted)}section.block{padding:66px 0}.intro{max-width:700px;margin:12px 0 28px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:24px;border:1px solid var(--line);border-radius:16px;background:white;display:flex;flex-direction:column;align-items:flex-start;gap:12px}.card p{font-size:14px}.num{background:var(--rose);color:var(--wine);font-weight:750;border-radius:9px;padding:5px 10px;font-size:13px}.card a{margin-top:auto;font-size:14px;font-weight:700}.roadmap{background:#f8f2f6;border-block:1px solid var(--line)}.roadgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.road{display:flex;gap:14px;align-items:flex-start;background:white;padding:18px;border:1px solid var(--line);border-radius:13px}.road span{font-size:13px;color:var(--wine);font-weight:800}.road p{font-size:14px}.sources{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.source{padding:14px 17px;border:1px solid var(--line);background:white;border-radius:10px;display:flex;justify-content:space-between;gap:12px;font-weight:650}.source small{font-weight:400;display:block;color:var(--muted)}.warning{background:#fff5e6;border:1px solid #e8d2ad;border-radius:14px;padding:20px;margin:24px 0;color:#573b1d}.warning p{color:#573b1d;font-size:14px;margin-top:6px}footer{background:#2d1928;color:#f7e7f0;padding:34px 0}footer p{color:#d6c0cf;font-size:13px;margin-top:8px}footer a{color:#fff;text-decoration:underline}.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.pill{font-size:11px;color:var(--wine);font-weight:750;background:var(--rose);padding:5px 10px;border-radius:20px}@media(max-width:800px){.nav{flex-wrap:wrap;padding-block:12px;gap:12px}.navlinks{gap:14px;flex-wrap:wrap}.navlinks .btn{display:none}.hero-grid{grid-template-columns:1fr;gap:28px}.hero{padding:44px 0}.cards{grid-template-columns:repeat(2,1fr)}.roadgrid,.sources{grid-template-columns:1fr}section.block{padding:46px 0}}@media(max-width:480px){.wrap{padding:0 17px}.cards{grid-template-columns:1fr}.statbar{gap:5px}.statbar div{padding:2px 8px}.statbar strong{font-size:20px}.statbar span{font-size:11px}.hero p{font-size:17px}.mock{padding:15px}.navlinks{font-size:12px}.card{padding:19px}}
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rehberlik Etkinlik Kütüphanesi (A4 Word Föyü), LGS Takip ve Modüler PDR Panosu | KapsaRota</title>
+<meta name="description" content="2026–2027 TYMM & SRP uyumlu kademe ve alan filtreli 12 rehberlik etkinliği, 3 aşamalı (Isınma–Uygulama–Kapanış) kurum antetli A4 Word (.doc) etkinlik föyü, LGS konu takibi, veli sunumu, 81 il yerel hedef dizini ve modüler PDR panosu.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.kapsarota.com/uygulama-kutuphanesi.html">
+<link rel="icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="KapsaRota">
+<meta property="og:title" content="Rehberlik Etkinlik Kütüphanesi (A4 Word Föyü), LGS Takip &amp; PDR Panosu | KapsaRota">
+<meta property="og:description" content="4 kademe ve 5 tematik alanda 12 rehberlik etkinliğini tek tıkla 3 aşamalı A4 Word (.doc) föyü olarak indirin; LGS konu takibi, 6 slaytlık veli sunumu, 81 il rehberlik dizini ve modüler PDR panosu tek sayfada.">
+<meta property="og:url" content="https://www.kapsarota.com/uygulama-kutuphanesi.html">
+<meta property="og:image" content="https://www.kapsarota.com/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Rehberlik Etkinlik Kütüphanesi &amp; 3 Aşamalı A4 Word (.doc) Föyü | KapsaRota">
+<meta name="twitter:description" content="Okul Öncesi, İlkokul, Ortaokul ve Lise rehberlik etkinliklerini tek tıkla 3 aşamalı A4 Word (.doc) föyü indirin; LGS takip, veli sunumu ve PDR panosu.">
+<meta name="twitter:image" content="https://www.kapsarota.com/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Kademe Filtreli Rehberlik Etkinlik Kütüphanesi & A4 Word Etkinlik Föyü Oluşturucu | KapsaRota",
+      "description": "2026–2027 TYMM & SRP, MEB RPD Yönetmeliği ve SSDP 160.02 uyumlu 4 kademeli ve 5 tematik alanlı 12 rehberlik etkinliği için 3 aşamalı A4 Word (.doc) etkinlik föyü üreticisi; LGS konu takip çizelgesi, 6 slaytlık veli sunumu, 81 il yerel hedef dizini ve modüler PDR panosu.",
+      "url": "https://www.kapsarota.com/uygulama-kutuphanesi.html",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "tr-TR",
+      "dateModified": "2026-12-07",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+      "isPartOf": {"@type": "WebSite", "name": "KapsaRota", "url": "https://www.kapsarota.com/"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A4 Word (.doc) rehberlik etkinlik föyü hangi bölümleri içerir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Her etkinlik föyü kurum antetiyle birlikte 6 standart bölümden oluşur: Etkinlik Künyesi (kademe, sınıf/şube, süre, TYMM/SRP alanı ve SSDP 160.02 kodu), Kazanım ve Gerekli Materyaller, Aşama 1 Isınma (5 dk), Aşama 2 Ana Uygulama (25 dk), Aşama 3 Paylaşım ve Kapanış (10 dk) ile 3 açık uçlu Değerlendirme Sorusu, Gözlem Notu ve KVKK/gönüllülük şerhi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Etkinlikler hangi kademelere ve tematik alanlara göre filtrelenebilir?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kütüphanedeki 12 etkinlik Okul Öncesi, İlkokul, Ortaokul ve Lise kademelerine; ayrıca Duygu Düzenleme, Akran İlişkileri & Zorbalık, Sınav & Akademik Motivasyon, Kariyer & Hedef ve Dijital Güvenlik & Teknoloji tematik alanlarına göre canlı arama ile birlikte anında süzülebilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sınıf rehber öğretmeni ile okul psikolojik danışmanı etkinlik uygulamasında görev sınırlarını nasıl korur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "MEB RPD Yönetmeliği Md. 22 gereği önleyici ve gelişimsel sınıf rehberliği etkinlikleri sınıf rehber öğretmeni veya psikolojik danışman tarafından uygulanabilir; etkinlik sırasında bireysel kriz, yoğun kaygı veya risk belirtisi fark edildiğinde gönüllülük ve gizlilik ilkesi gözetilerek öğrenci bireysel görüşme için okul psikolojik danışmanına (Md. 21) yönlendirilir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sayfadaki LGS konu takibi, veli sunumu, 81 il dizini ve modüler PDR panosu ücretsiz mi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Evet. 35 başlıklı LGS konu takip çizelgesi, 6 slaytlık LGS veli sunumu, 81 il İl MEM ve yerel hedef dizini, seçilebilir 4 kartlık yazdırılabilir modüler PDR panosu ve 12 etkinlik föyü %100 ücretsiz ve üyeliksiz olarak doğrudan tarayıcınızda çalışır."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kurum anteti ve LGS ilerleme verileri sunucuya kaydediliyor mu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hayır. Kurum anteti bilgileri ve LGS konu takip işaretleri yalnızca kendi tarayıcınızın localStorage belleğinde saklanır; oluşturulan A4 Word (.doc) föyleri cihazınızda üretilir ve sunucuya hiçbir kişisel veri gönderilmez."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="kr-kutuphane.css?v=1">
+<script defer src="kr-kutuphane.js?v=1"></script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f8f5f9;color:#261d2b;font:15.5px/1.66 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#761c4c;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #bf75a0;outline-offset:2px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:10px;top:8px;z-index:1001;padding:8px;background:#fff;transform:translateY(-160%)}
+.skip:focus{transform:none}
+header{background:#fff;border-bottom:1px solid #e7dbe3;position:sticky;top:0;z-index:20}
+nav.top-nav{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 20px}
+nav.top-nav a{font-weight:650;text-decoration:none;font-size:14.5px}
+nav.top-nav a:hover{text-decoration:underline}
+nav.top-nav .brand{display:flex;align-items:center;gap:9px;margin-right:auto;font-size:20px;font-weight:800;color:#261d2b}
+main{max-width:1080px;margin:auto;padding:24px 20px 56px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.hero{background:linear-gradient(125deg,#481332,#7a1d51);color:#fff;padding:clamp(22px,5vw,38px);border-radius:20px}
+.hero h1{font-size:clamp(24px,4vw,36px);line-height:1.18;margin:.25em 0;color:#fff}
+.hero p{color:#f8e6f0;margin:8px 0 0;max-width:74ch}
+.hero-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.hero-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;background:#ffffff24;border:1px solid #ffffff45;font-size:12.2px;font-weight:700;color:#fff}
+.hero-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-links a{display:inline-block;background:#fff;color:#481332;padding:8px 13px;border-radius:10px;text-decoration:none;font-weight:700;font-size:13.5px}
+.hero-links a:hover{background:#faeef4}
+.studio-body{padding-bottom:10px}
+.studio-section{background:#fff;border:1px solid #e7dbe3;border-radius:18px;padding:24px;margin:20px 0 0;scroll-margin-top:78px}
+.studio-section h2{font-size:clamp(20px,3vw,26px);margin:4px 0 10px;color:#261d2b;line-height:1.25}
+.studio-section h3{font-size:17.5px;margin:14px 0 8px;color:#481332}
+.studio-section p{max-width:78ch;color:#493d50}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid #d7c3d0;background:#fff;color:#761c4c;font:700 13.5px inherit;cursor:pointer;text-decoration:none}
+.btn:hover{background:#faeef4}
+.btn.primary{background:#761c4c;color:#fff;border-color:#761c4c}
+.btn.primary:hover{background:#481332;border-color:#481332}
+.btn.sm{padding:6px 11px;font-size:12.6px;border-radius:8px}
+/* Form & Filter Studio */
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:11px;margin-top:12px}
+label.field{display:grid;gap:4px;font-size:12.6px;font-weight:750;color:#481332;min-width:0}
+label.field input,label.field textarea{width:100%;min-width:0;max-width:100%;padding:8px 11px;border:1px solid #d7c3d0;border-radius:9px;font:14px inherit;color:#261d2b;background:#fff}
+label.field textarea{min-height:56px;resize:vertical}
+.filter-stack{display:grid;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid #ece1e9}
+.search-bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.search-input{flex:1 1 260px;min-width:0;padding:10px 13px;border:1.5px solid #d7c3d0;border-radius:10px;font:14.2px inherit;color:#261d2b;background:#fff}
+.count-pill{font-size:12.8px;font-weight:800;padding:6px 11px;border-radius:999px;background:#faeef4;color:#761c4c;white-space:nowrap}
+.chip-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip-label{font-size:12.3px;font-weight:800;color:#5d4b64;margin-right:2px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid #d7c3d0;background:#fff;color:#481332;font:700 12.8px inherit;cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{background:#faeef4}
+.chip[aria-pressed="true"]{background:#761c4c;color:#fff;border-color:#761c4c}
+.chip.theme[aria-pressed="true"]{background:#19596e;border-color:#19596e}
+/* Activity Cards */
+.act-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:15px;margin-top:16px}
+.act-card{border:1.5px solid #e5d7e1;border-top:4px solid #761c4c;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fff,#fdf9fc);display:flex;flex-direction:column;gap:8px;box-shadow:0 6px 16px #48133208}
+.act-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:11.4px;font-weight:800;padding:3px 9px;border-radius:999px}
+.pill.grade{background:#481332;color:#fff}
+.pill.theme{background:#e9f4f8;color:#145266;border:1px solid #c3dfe8}
+.pill.meta{background:#faeef4;color:#761c4c}
+.act-card h3{margin:0;font-size:17px;color:#261d2b;line-height:1.3}
+.act-tymm{font-size:12.5px;font-weight:700;color:#624d69;margin:-2px 0 0}
+.act-desc{font-size:13.7px;color:#3d3044;margin:0;max-width:none}
+.stage-mini{display:grid;gap:4px;font-size:12.8px;color:#42334b;background:#faf4f8;border:1px solid #eadce5;border-radius:10px;padding:9px 11px}
+.stage-mini div strong{color:#481332}
+details.act-more{border:1px solid #ebe0e8;border-radius:9px;padding:6px 10px;background:#fff;font-size:12.8px}
+details.act-more summary{cursor:pointer;font-weight:750;color:#761c4c}
+details.act-more ul,details.act-more ol{margin:6px 0 0;padding-left:18px;color:#3e3146;display:grid;gap:3px}
+.act-actions{margin-top:auto;padding-top:10px;border-top:1px dashed #e3d5df;display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.empty-state{padding:20px;text-align:center;border:1px dashed #cbb8c5;border-radius:12px;color:#5a4b62;font-weight:650;margin:14px 0}
+details.faq-item{border:1px solid #e7dbe3;border-radius:12px;padding:13px 16px;margin-top:10px;background:#fffcfd}
+details.faq-item summary{font-weight:750;color:#261d2b;cursor:pointer;font-size:15px}
+details.faq-item p{margin:9px 0 0;font-size:14.2px;color:#493d50;max-width:none}
+.toast{position:fixed;right:18px;bottom:84px;z-index:60;background:#481332;color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 8px 24px #0003}
+footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#fff;font-size:14px}
+#printActivitySheet{display:none}
+@media(max-width:768px){header{position:static}.studio-section,[id]{scroll-margin-top:16px}.studio-section{padding:16px}}
+@media print{
+  .print-activity-only header,.print-activity-only footer,.print-activity-only .hero,.print-activity-only .studio-body,.print-activity-only .toast,.print-activity-only .no-print{display:none!important}
+  .print-activity-only main{max-width:none;padding:0}
+  .print-activity-only #printActivitySheet{display:block!important;color:#111;font-family:Calibri,Arial,sans-serif;font-size:10.3pt;line-height:1.45}
+  .print-activity-only #printActivitySheet .a4-head{text-align:center;border-bottom:1.5pt solid #222;padding-bottom:6pt;margin-bottom:10pt}
+  .print-activity-only #printActivitySheet .a4-head p{margin:0;font-weight:bold;max-width:none;color:#111}
+  .print-activity-only #printActivitySheet .a4-head h3{margin:5pt 0 0;font-size:12pt;color:#481332}
+  .print-activity-only #printActivitySheet table{width:100%;border-collapse:collapse;margin:7pt 0;font-size:9.5pt}
+  .print-activity-only #printActivitySheet th,.print-activity-only #printActivitySheet td{border:1pt solid #888;padding:5pt 6pt;text-align:left;vertical-align:top}
+  .print-activity-only #printActivitySheet th{background:#f5ecf1;color:#481332}
+  .print-pano-only #printActivitySheet{display:none!important}
+}
+</style>
+</head>
+<body>
+<a href="#icerik" class="skip no-print">İçeriğe geç</a>
+<header class="no-print">
+  <nav class="top-nav" aria-label="Ana menü">
+    <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
+    <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
+    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
+    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
+    <a href="pdr-toplanti-ve-mevzuat.html">RPD Tutanak</a>
+    <a href="rehber-pdr-dokumanlari.html">PDR Evrakları</a>
+    <a href="standart-dosya-kodlari-160.html">160 Kodları</a>
+    <a href="rehberlik-ve-tedbir.html">Rehberlik</a>
+  </nav>
+</header>
 
-@media(max-width:480px){.hero-actions .btn{width:100%;text-align:center}}
-:root{color-scheme:light}.new-hero{padding:clamp(32px,5vw,56px) 0}.new-hero h1{font-size:clamp(34px,6vw,64px);max-width:19ch}.new-hero p{margin:14px 0;max-width:64ch}.new-hero .note{margin-top:12px!important}.area-block{padding:32px 0 36px}.area-block h2{font-size:clamp(24px,4vw,34px)}.area-block .intro{margin-bottom:18px}.route-card{color:var(--ink);box-shadow:0 6px 18px #4813320a;transition:border-color .15s,background .15s;text-decoration:none}.route-card:hover{background:#fff7fb;border-color:#bd81a0}.route-card strong{color:var(--wine);margin-top:auto}.route-card .num{margin:0}.aside-home{padding:0 0 30px}.disclosure,.hub-disclosure{border:1px solid var(--line);border-radius:14px;background:#fff;margin:10px 0}.disclosure>summary,.hub-disclosure>summary{padding:15px 18px;cursor:pointer;font-weight:750;color:var(--wine)}summary:focus-visible{outline:3px solid #bf75a0;outline-offset:3px}.disclosure .block{padding:22px 0}.disclosure .roadmap{border:0;border-radius:0 0 14px 14px}.hub-disclosure>div{padding:0 16px 16px}.hub-main{padding-bottom:34px}.hub-main>section{margin:24px 0}.hub-main .cards{margin-top:14px}.hub-main .card{gap:9px}.hub-main .card .links{margin-top:auto;display:flex;gap:12px;flex-wrap:wrap}.hub-main .card .links a,.hub-main table a{min-height:40px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:3px}.current{color:var(--ink);text-decoration:underline;text-underline-offset:4px}.badge{font-size:.8rem;font-weight:750;color:var(--wine)}.legal-note{margin:16px 0;padding:12px 16px;background:var(--rose);border-radius:9px}.minute-panel{margin:14px 0;padding:17px;border:1px solid var(--line);border-radius:12px;background:white}.minute-panel h3{margin:1em 0 .35em}.minute-panel p{margin:.55em 0}.table-scroll{overflow-x:auto}.table-scroll:focus-visible{outline:3px solid #bf75a0}.minutes-table{border-collapse:collapse;min-width:480px;width:100%;font-size:14px}.minutes-table th,.minutes-table td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.minutes-table th{background:var(--rose)}.minutes-table caption{text-align:left;font-weight:700;padding:.4em 0}.skip{position:absolute;left:10px;top:8px;z-index:1001;padding:8px;background:#fff;transform:translateY(-160%)}.skip:focus{transform:none}@media(max-width:560px){.nav{gap:8px;min-height:auto}.navlinks{gap:8px 12px}.navlinks a{min-height:40px;display:inline-flex;align-items:center}.area-block{padding-block:23px}.route-card{padding:15px;gap:7px}.hub-main .actions .btn{width:100%;text-align:center}.minutes-table td,.minutes-table th{padding:6px}}@media print{header,footer,.skip,.actions,.breadcrumb{display:none}.hero{background:white;padding:0}.minute-panel{border:0;padding:0}.table-scroll{overflow:visible}.minutes-table{min-width:0}.minutes-table tr{break-inside:avoid}}</style><meta property="og:type" content="website"/><meta property="og:locale" content="tr_TR"/><meta property="og:site_name" content="KapsaRota"/><meta property="og:title" content="Uygulama Kütüphanesi | KapsaRota"/><meta property="og:description" content="LGS konu takibi, veli sunumu, kazanım etkinlikleri, 81 il rehberlik kaynakları ve modüler PDR panosu."/><meta property="og:url" content="https://www.kapsarota.com/uygulama-kutuphanesi.html"/><meta property="og:image" content="https://www.kapsarota.com/logo.png"/></head><body><a href="#icerik" class="skip">İçeriğe geç</a><header class="wrap nav"><a class="brand" href="/"><img src="logo.png" alt="" width="44" height="44" decoding="async">KapsaRota</a><nav class="navlinks" aria-label="Ana menü"><a href="/">Ana sayfa</a><a href="rehberler.html">Kaynak Merkezi</a><a href="panel.html?v=53">Giriş yap / Üye ol</a></nav></header><main id="icerik"><section class="hero new-hero"><div class="wrap"><span class="eyebrow">KAPSAROTA · ÜYELİKSİZ KAYNAKLAR</span><h1>Uygulama Kütüphanesi</h1><p>Günlük okul çalışmalarında sınıfta, veli toplantısında veya rehberlik servisinde kullanabileceğiniz örnekler.</p><nav class="studio-nav" aria-label="Bu sayfanın bölümleri"><a href="#lgs-konu">LGS konu takibi</a><a href="#lgs-sunum">LGS veli sunumu</a><a href="#kazanim">Kazanım etkinlikleri</a><a href="#yerel-hedef">81 il ve yerel hedef çalışmaları</a><a href="#moduler-pano">Modüler PDR panosu</a></nav></div></section><div class="wrap studio-body">
-<section id="lgs-konu" class="studio-section" aria-labelledby="lgs-konu-h"><h2 id="lgs-konu-h">LGS konu takip çizelgesi</h2><p>Altı ders için <strong>çalışma başlangıç listesi</strong>. Liste resmî sınav kapsamı veya soru dağılımı değildir. İşaretler yalnızca bu tarayıcıda saklanır. <a href="https://meb.gov.tr/lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/haber/42666/tr">MEB: LGS örnek sorularını aç</a>.</p><p class="studio-note" data-topic-total role="status">İlerleme: 0 / 35 başlık tamamlandı.</p><details class="studio-detail" open><summary>Türkçe</summary><div><label class="topic-row"><span>Sözcükte ve cümlede anlam</span><select data-topic="0-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Paragrafta anlam</span><select data-topic="0-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Metin türleri</span><select data-topic="0-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Fiilimsiler</span><select data-topic="0-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Yazım ve noktalama</span><select data-topic="0-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Görsel, grafik ve tablo yorumlama</span><select data-topic="0-5"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>Matematik</summary><div><label class="topic-row"><span>Çarpanlar ve katlar</span><select data-topic="1-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Üslü ifadeler</span><select data-topic="1-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Kareköklü ifadeler</span><select data-topic="1-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Veri analizi ve olasılık</span><select data-topic="1-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Cebirsel ifadeler ve özdeşlikler</span><select data-topic="1-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Doğrusal denklemler ve eşitsizlikler</span><select data-topic="1-5"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Üçgenler ve geometrik cisimler</span><select data-topic="1-6"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>Fen Bilimleri</summary><div><label class="topic-row"><span>Mevsimler ve iklim</span><select data-topic="2-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>DNA ve genetik kod</span><select data-topic="2-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Basınç</span><select data-topic="2-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Madde ve endüstri</span><select data-topic="2-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Basit makineler</span><select data-topic="2-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Enerji dönüşümleri ve çevre bilimi</span><select data-topic="2-5"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Elektrik yükleri ve elektrik enerjisi</span><select data-topic="2-6"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>T.C. İnkılap Tarihi ve Atatürkçülük</summary><div><label class="topic-row"><span>Bir Kahraman Doğuyor</span><select data-topic="3-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Millî Uyanış</span><select data-topic="3-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Millî Bir Destan</span><select data-topic="3-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Atatürkçülük ve çağdaşlaşan Türkiye</span><select data-topic="3-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Demokratikleşme ve dış politika</span><select data-topic="3-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>Din Kültürü ve Ahlak Bilgisi</summary><div><label class="topic-row"><span>Kader inancı</span><select data-topic="4-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Zekât ve sadaka</span><select data-topic="4-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Din ve hayat</span><select data-topic="4-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Hz. Muhammed’in örnekliği</span><select data-topic="4-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Kur’an-ı Kerim ve özellikleri</span><select data-topic="4-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>İngilizce</summary><div><label class="topic-row"><span>Friendship / Teen Life</span><select data-topic="5-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>In the Kitchen / On the Phone</span><select data-topic="5-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>The Internet / Adventures</span><select data-topic="5-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Tourism / Chores</span><select data-topic="5-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Science / Natural Forces</span><select data-topic="5-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><a href="calisma-programi-olustur.html">Haftalık çalışma programını aç →</a></section>
-<section id="lgs-sunum" class="studio-section" aria-labelledby="lgs-sunum-h"><h2 id="lgs-sunum-h">LGS veli sunumu: Evde sürdürülebilir destek</h2><p>8. sınıf velileri için altı kısa slayt ve konuşmacı notları. İndirme gerekmez.</p><div class="studio-controls" data-slide-controls hidden><button type="button" data-slide-prev>← Önceki</button><span data-slide-count aria-live="polite"></span><button type="button" data-slide-next>Sonraki →</button></div><div data-slides><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 1 / 6</span><h3>Bugünkü hedefimiz</h3><p>Öğrencinin yerine plan yapmak değil, sürdürebileceği bir çalışma düzeni kurmasına yardım etmek.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Velilere sorun: Bu hafta evde hangi küçük değişiklik yapılabilir?</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 2 / 6</span><h3>Bir haftayı birlikte tasarla</h3><p>Öğrenci bir güçlü alan ve bir çalışma önceliği seçsin. Planı okul, dinlenme ve diğer sorumluluklarla birlikte kurun.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Örnek: Salı ve perşembe, matematikte en çok karıştırdığı bir konuyla ilgili iki kısa tekrar.</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 3 / 6</span><h3>Deneme sonucunu konuşma</h3><p>Yalnız toplam neti sormayın. Yanlışı konu eksiği, işlem, soru okuma veya zaman yönetimi olarak inceleyin.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> “Bu soruyu bir dahaki sefere nasıl denersin?” sorusuyla başlayın.</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 4 / 6</span><h3>Destek olan ev ortamı</h3><p>Sessiz bir köşe, ulaşılabilir malzeme ve üzerinde uzlaşılmış ekran düzeni sağlayın. Kardeşlerle veya arkadaşlarla kıyas yapmayın.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Örnek ifade: “Başlamak için nasıl bir desteğe ihtiyacın var?”</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 5 / 6</span><h3>Sınav kaygısı ve destek</h3><p>Kaygıyı küçümsemeyin. Uyku ve dinlenme düzenini korumaya çalışın. Kaygı gündelik işlevi etkiliyorsa okul rehberlik servisiyle görüşün.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Öğrenciye başvurabileceği bir yetişkin belirlemesi için alan tanıyın.</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 6 / 6</span><h3>Kapanış: tek küçük adım</h3><p>Öğrenci bir çalışma adımı, veli bir destek adımı seçsin. Gelecek hafta bunu kısa bir görüşmeyle gözden geçirin.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Kaynak ve uygulamalar için MEB örnek sorular sayfası ve okul rehberlik servisiyle devam edin.</p></article></div></section>
-<section id="kazanim" class="studio-section" aria-labelledby="kazanim-h"><h2 id="kazanim-h">Sınıf rehberliği: kazanım odaklı etkinlikler</h2><p>KapsaRota’ya ait özgün örneklerdir; resmî kazanım kodu atanmamıştır. Kendi sınıf düzeyiniz için <a href="https://orgm.meb.gov.tr/disrep/ortaokuletkinlik.html">MEB DİSREP ortaokul etkinliklerini</a> inceleyin.</p><div class="studio-grid"><article class="studio-tile"><span class="studio-tag">8. sınıf · Akademik gelişim · 25 dakika</span><h3>Bir engel, iki çözüm</h3><p><strong>Hedef:</strong> Öğrenci çalışma planındaki bir engeli tanımlar ve iki uygulanabilir seçenekten birini gerekçesiyle seçer.</p><p><strong>Kurgusal durum:</strong> Kurgusal bir öğrenci, iki gün planının gerisinde kalıyor.</p><p><strong>Akış:</strong> 5 dk: örneği oku. 8 dk: ikililer ayrı iki seçenek yazar. 7 dk: uygulanabilirliği tartış. 5 dk: öğrenci bir adımı ve kontrol gününü yazar.</p><p><strong>İzleme:</strong> Çıkış kâğıdı: engel, seçilen çözüm ve ilk adım. Paylaşma isteğe bağlıdır.</p></article><article class="studio-tile"><span class="studio-tag">Ortaokul · Sosyal-duygusal gelişim · 25 dakika</span><h3>Güvenli yardım haritası</h3><p><strong>Hedef:</strong> Öğrenci kurgusal bir okul durumunda güvenli iki destek kaynağı ve bir yardım cümlesi belirler.</p><p><strong>Kurgusal durum:</strong> Kurgusal bir öğrenci teneffüste düzenli olarak dışlandığını düşünüyor.</p><p><strong>Akış:</strong> 5 dk: senaryoyu oku. 8 dk: iki destek seçeneği üret. 7 dk: gönüllüler yardım cümlesini prova eder. 5 dk: güvenli yetişkinleri ve başvuru yollarını hatırlat.</p><p><strong>İzleme:</strong> Çıkış kartı: “Kime giderim? Ne söylerim?” Gerçek kişisel olaylar grup önünde istenmez.</p></article></div></section>
-<section id="yerel-hedef" class="studio-section" aria-labelledby="yerel-hedef-h"><h2 id="yerel-hedef-h">81 il rehberlik dizini ve yerel hedef çalışmaları</h2><p>81 ilin <a href="https://www.meb.gov.tr/baglantilar/mem/index_ilmem.php">resmî İl MEM bağlantısı</a> var. 2026–2027 yerel hedefi doğrulanmış <strong>19 il</strong> için hedef ve kaynak ayrıca gösteriliyor. Diğer illerde “doğrulanmadı”, o ilin hedef belirlemediği anlamına gelmez.</p><details class="studio-detail" open><summary>İl dizinini aç</summary><div class="province-filter" data-province-filter hidden><label>İl ara <input type="search" data-province-query placeholder="Ör. Afyonkarahisar"></label> <label><input type="checkbox" data-official-only> Yalnızca hedefi doğrulananlar</label><p data-prov-count role="status">81 il</p></div><ul class="province-list"><li data-province="Adana"><strong>Adana</strong> · <a href="https://adana.meb.gov.tr/" aria-label="Adana İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Adıyaman"><strong>Adıyaman</strong> · <a href="https://adiyaman.meb.gov.tr/" aria-label="Adıyaman İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Afyonkarahisar" data-official="true"><strong>Afyonkarahisar</strong> · <a href="https://afyon.meb.gov.tr/" aria-label="Afyonkarahisar İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://afyonram.meb.k12.tr/icerikler/20262027egitimogretimyilihedefcalismalari_17636168.html">2026–2027: Duygu Düzenleme (resmî kaynak)</a></li><li data-province="Ağrı"><strong>Ağrı</strong> · <a href="https://agri.meb.gov.tr/" aria-label="Ağrı İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Amasya"><strong>Amasya</strong> · <a href="https://amasya.meb.gov.tr/" aria-label="Amasya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Ankara" data-official="true"><strong>Ankara</strong> · <a href="https://ankara.meb.gov.tr/" aria-label="Ankara İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://ankara.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedef-icerikleri/icerik/2647/">2026–2027: Etik Davranış (resmî kaynak)</a></li><li data-province="Antalya"><strong>Antalya</strong> · <a href="https://antalya.meb.gov.tr/" aria-label="Antalya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Artvin"><strong>Artvin</strong> · <a href="https://artvin.meb.gov.tr/" aria-label="Artvin İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Aydın"><strong>Aydın</strong> · <a href="https://aydin.meb.gov.tr/" aria-label="Aydın İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Balıkesir" data-official="true"><strong>Balıkesir</strong> · <a href="https://balikesir.meb.gov.tr/" aria-label="Balıkesir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://bandirmaram.meb.k12.tr/icerikler/20262027egitimogretimyiligenelveyerelhedefler_17667986.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Bilecik"><strong>Bilecik</strong> · <a href="https://bilecik.meb.gov.tr/" aria-label="Bilecik İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bingöl"><strong>Bingöl</strong> · <a href="https://bingol.meb.gov.tr/" aria-label="Bingöl İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bitlis"><strong>Bitlis</strong> · <a href="https://bitlis.meb.gov.tr/" aria-label="Bitlis İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bolu"><strong>Bolu</strong> · <a href="https://bolu.meb.gov.tr/" aria-label="Bolu İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Burdur"><strong>Burdur</strong> · <a href="https://burdur.meb.gov.tr/" aria-label="Burdur İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bursa" data-official="true"><strong>Bursa</strong> · <a href="https://bursa.meb.gov.tr/" aria-label="Bursa İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://osmangaziram.meb.k12.tr/icerikler/20262027egitimogretimyilirehberogretmeniolmayanokullarimizicinrehberlikprogramlari_17696836.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Çanakkale" data-official="true"><strong>Çanakkale</strong> · <a href="https://canakkale.meb.gov.tr/" aria-label="Çanakkale İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://canakkale.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-canakkale-ili-yerel-hedef-egitim-icerikleri/icerik/6945/tr">2026–2027: Öz Düzenlemeli Öğrenme (resmî kaynak)</a></li><li data-province="Çankırı"><strong>Çankırı</strong> · <a href="https://cankiri.meb.gov.tr/" aria-label="Çankırı İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Çorum"><strong>Çorum</strong> · <a href="https://corum.meb.gov.tr/" aria-label="Çorum İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Denizli" data-official="true"><strong>Denizli</strong> · <a href="https://denizli.meb.gov.tr/" aria-label="Denizli İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://denizli.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-hizmetleri-kapsaminda-belirlenen-yerel-hedef-icerikleri/icerik/4669/tr">2026–2027: Otokontrol (resmî kaynak)</a></li><li data-province="Diyarbakır"><strong>Diyarbakır</strong> · <a href="https://diyarbakir.meb.gov.tr/" aria-label="Diyarbakır İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Edirne"><strong>Edirne</strong> · <a href="https://edirne.meb.gov.tr/" aria-label="Edirne İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Elazığ"><strong>Elazığ</strong> · <a href="https://elazig.meb.gov.tr/" aria-label="Elazığ İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Erzincan"><strong>Erzincan</strong> · <a href="https://erzincan.meb.gov.tr/" aria-label="Erzincan İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Erzurum"><strong>Erzurum</strong> · <a href="https://erzurum.meb.gov.tr/" aria-label="Erzurum İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Eskişehir"><strong>Eskişehir</strong> · <a href="https://eskisehir.meb.gov.tr/" aria-label="Eskişehir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Gaziantep"><strong>Gaziantep</strong> · <a href="https://gaziantep.meb.gov.tr/" aria-label="Gaziantep İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Giresun"><strong>Giresun</strong> · <a href="https://giresun.meb.gov.tr/" aria-label="Giresun İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Gümüşhane"><strong>Gümüşhane</strong> · <a href="https://gumushane.meb.gov.tr/" aria-label="Gümüşhane İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Hakkari"><strong>Hakkari</strong> · <a href="https://hakkari.meb.gov.tr/" aria-label="Hakkari İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Hatay"><strong>Hatay</strong> · <a href="https://hatay.meb.gov.tr/" aria-label="Hatay İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Isparta"><strong>Isparta</strong> · <a href="https://isparta.meb.gov.tr/" aria-label="Isparta İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Mersin" data-official="true"><strong>Mersin</strong> · <a href="https://mersin.meb.gov.tr/" aria-label="Mersin İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://mersin.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedefimiz-olan-quototokontrolquot-ile-ilgili-icerikler/icerik/7368/tr">2026–2027: Otokontrol (resmî kaynak)</a></li><li data-province="İstanbul" data-official="true"><strong>İstanbul</strong> · <a href="https://istanbul.meb.gov.tr/" aria-label="İstanbul İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://sariyerram.meb.k12.tr/icerikler/20262027egitimogretimyilirehberlikvepsikolojikdanismahizmetleriyillikprogramhazirlamasureciistanbulilmemileylemplanlarimebgenelhedefveistanbulilmemyerelhedefcalismalari_17711484.html">2026–2027: Oto Kontrol (resmî kaynak)</a></li><li data-province="İzmir"><strong>İzmir</strong> · <a href="https://izmir.meb.gov.tr/" aria-label="İzmir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kars"><strong>Kars</strong> · <a href="https://kars.meb.gov.tr/" aria-label="Kars İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kastamonu"><strong>Kastamonu</strong> · <a href="https://kastamonu.meb.gov.tr/" aria-label="Kastamonu İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kayseri" data-official="true"><strong>Kayseri</strong> · <a href="https://kayseri.meb.gov.tr/" aria-label="Kayseri İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://kayseri.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedef-egitim-icerikleri/icerik/6334/tr">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Kırklareli"><strong>Kırklareli</strong> · <a href="https://kirklareli.meb.gov.tr/" aria-label="Kırklareli İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kırşehir"><strong>Kırşehir</strong> · <a href="https://kirsehir.meb.gov.tr/" aria-label="Kırşehir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kocaeli"><strong>Kocaeli</strong> · <a href="https://kocaeli.meb.gov.tr/" aria-label="Kocaeli İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Konya"><strong>Konya</strong> · <a href="https://konya.meb.gov.tr/" aria-label="Konya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kütahya"><strong>Kütahya</strong> · <a href="https://kutahya.meb.gov.tr/" aria-label="Kütahya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Malatya"><strong>Malatya</strong> · <a href="https://malatya.meb.gov.tr/" aria-label="Malatya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Manisa" data-official="true"><strong>Manisa</strong> · <a href="https://manisa.meb.gov.tr/" aria-label="Manisa İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://manisa.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedefler/icerik/7333/tr">2026–2027: Atılganlık (resmî kaynak)</a></li><li data-province="Kahramanmaraş"><strong>Kahramanmaraş</strong> · <a href="https://kmaras.meb.gov.tr/" aria-label="Kahramanmaraş İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Mardin" data-official="true"><strong>Mardin</strong> · <a href="https://mardin.meb.gov.tr/" aria-label="Mardin İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://mardin.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedefi/icerik/3992/tr?KeepThis=true&amp;TB_iframe=true&amp;height=75&amp;width=60">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Muğla"><strong>Muğla</strong> · <a href="https://mugla.meb.gov.tr/" aria-label="Muğla İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Muş"><strong>Muş</strong> · <a href="https://mus.meb.gov.tr/" aria-label="Muş İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Nevşehir"><strong>Nevşehir</strong> · <a href="https://nevsehir.meb.gov.tr/" aria-label="Nevşehir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Niğde" data-official="true"><strong>Niğde</strong> · <a href="https://nigde.meb.gov.tr/" aria-label="Niğde İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://nigde.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-hedef-calismalari/icerik/2613/tr">2026–2027: İletişim Becerileri (resmî kaynak)</a></li><li data-province="Ordu"><strong>Ordu</strong> · <a href="https://ordu.meb.gov.tr/" aria-label="Ordu İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Rize"><strong>Rize</strong> · <a href="https://rize.meb.gov.tr/" aria-label="Rize İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Sakarya"><strong>Sakarya</strong> · <a href="https://sakarya.meb.gov.tr/" aria-label="Sakarya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Samsun"><strong>Samsun</strong> · <a href="https://samsun.meb.gov.tr/" aria-label="Samsun İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Siirt"><strong>Siirt</strong> · <a href="https://siirt.meb.gov.tr/" aria-label="Siirt İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Sinop"><strong>Sinop</strong> · <a href="https://sinop.meb.gov.tr/" aria-label="Sinop İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Sivas"><strong>Sivas</strong> · <a href="https://sivas.meb.gov.tr/" aria-label="Sivas İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Tekirdağ" data-official="true"><strong>Tekirdağ</strong> · <a href="https://tekirdag.meb.gov.tr/" aria-label="Tekirdağ İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://tekirdag.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-tekirdag-ili-yerel-hedefi-kapsaminda-kullanilabilecek-icerikler/icerik/7388">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Tokat"><strong>Tokat</strong> · <a href="https://tokat.meb.gov.tr/" aria-label="Tokat İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Trabzon" data-official="true"><strong>Trabzon</strong> · <a href="https://trabzon.meb.gov.tr/" aria-label="Trabzon İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://trabzon.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedef-calismalari/icerik/4668/tr">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Tunceli"><strong>Tunceli</strong> · <a href="https://tunceli.meb.gov.tr/" aria-label="Tunceli İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Şanlıurfa"><strong>Şanlıurfa</strong> · <a href="https://sanliurfa.meb.gov.tr/" aria-label="Şanlıurfa İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Uşak" data-official="true"><strong>Uşak</strong> · <a href="https://usak.meb.gov.tr/" aria-label="Uşak İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://usakram.meb.k12.tr/icerikler/20262027egitimogretimyiliyerelhedefeyonelikicerikgelistirmecalismalaritamamlandi_17691217.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Van"><strong>Van</strong> · <a href="https://van.meb.gov.tr/" aria-label="Van İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Yozgat"><strong>Yozgat</strong> · <a href="https://yozgat.meb.gov.tr/" aria-label="Yozgat İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Zonguldak"><strong>Zonguldak</strong> · <a href="https://zonguldak.meb.gov.tr/" aria-label="Zonguldak İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Aksaray" data-official="true"><strong>Aksaray</strong> · <a href="https://aksaray.meb.gov.tr/" aria-label="Aksaray İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://aksarayram.meb.k12.tr/icerikler/20262027yerelhedeficerikgelistirmecalismalarimiztamamlandi_17708825.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Bayburt"><strong>Bayburt</strong> · <a href="https://bayburt.meb.gov.tr/" aria-label="Bayburt İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Karaman"><strong>Karaman</strong> · <a href="https://karaman.meb.gov.tr/" aria-label="Karaman İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kırıkkale" data-official="true"><strong>Kırıkkale</strong> · <a href="https://kirikkale.meb.gov.tr/" aria-label="Kırıkkale İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://kirikkaleram.meb.k12.tr/icerikler/rehberlikvepsikolojikdanismahizmetleriyerelhedefegitimicerikleri_17689166.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Batman"><strong>Batman</strong> · <a href="https://batman.meb.gov.tr/" aria-label="Batman İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Şırnak"><strong>Şırnak</strong> · <a href="https://sirnak.meb.gov.tr/" aria-label="Şırnak İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bartın"><strong>Bartın</strong> · <a href="https://bartin.meb.gov.tr/" aria-label="Bartın İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Ardahan"><strong>Ardahan</strong> · <a href="https://ardahan.meb.gov.tr/" aria-label="Ardahan İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Iğdır" data-official="true"><strong>Iğdır</strong> · <a href="https://igdir.meb.gov.tr/" aria-label="Iğdır İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://igdirram.meb.k12.tr/meb_iys_dosyalar/76/01/290977/dosyalar/2026_10/6adf2f2271993777080089_Rehberlik_ve_%C3%96zel_E%C4%9Fitim_Hizmetleri_Uygulama_Rehberi_sema_eklendi.pdf#page=3">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Yalova"><strong>Yalova</strong> · <a href="https://yalova.meb.gov.tr/" aria-label="Yalova İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Karabük" data-official="true"><strong>Karabük</strong> · <a href="https://karabuk.meb.gov.tr/" aria-label="Karabük İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://karabukram.meb.k12.tr/icerikler/20262027egitimogretimyilikademebazindaokulrehberlikhizmetleriyillikplanlariornekleri_17702991.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Kilis"><strong>Kilis</strong> · <a href="https://kilis.meb.gov.tr/" aria-label="Kilis İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Osmaniye"><strong>Osmaniye</strong> · <a href="https://osmaniye.meb.gov.tr/" aria-label="Osmaniye İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Düzce"><strong>Düzce</strong> · <a href="https://duzce.meb.gov.tr/" aria-label="Düzce İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li></ul></details><h3>Yerel hedefe yönelik üç örnek çalışma</h3><p>İl hedefi resmî kaynaktan, aşağıdaki etkinlik önerileri KapsaRota’dan. Kendi ilinizi ve okul ihtiyacınızı ayrıca doğrulayın.</p><div class="studio-grid"><article class="studio-tile"><span class="studio-tag">Afyonkarahisar teması · KapsaRota uyarlaması, resmî etkinlik değildir.</span><h4>Duygu Düzenleme</h4><p>Öğrenci: Kurgusal durumda duyguyu adlandır, kısa ara veya yardım isteme seçeneklerinden birini seç. Veli: evde bir duygu sorusuyla dinle. Öğretmen: sınıfta ortak, kısa bir sakinleşme rutini belirle.</p><p>İzleme: Senaryo kartında duygu ve baş etme adımının belirtilmesini toplu say; öğrenci adı yayımlama.</p></article><article class="studio-tile"><span class="studio-tag">Ankara teması · KapsaRota uyarlaması, resmî etkinlik değildir.</span><h4>Etik Davranış</h4><p>Öğrenci: Bulunan bir eşya senaryosunda iki seçeneği karşılaştır. Veli: güven ve sorumluluk üzerine kısa bir aile sohbeti yap. Öğretmen: sınıf için ortak bir davranış kuralı yaz.</p><p>İzleme: Çıkış kartında seçilen davranış ve gerekçeyi incele.</p></article><article class="studio-tile"><span class="studio-tag">Çanakkale teması · KapsaRota uyarlaması, resmî etkinlik değildir.</span><h4>Öz Düzenlemeli Öğrenme</h4><p>Öğrenci: Bir haftalık hedefini, engelini ve kontrol gününü yaz. Veli: sonucu değil, öğrencinin seçtiği yöntemi sor. Öğretmen: hafta sonunda planla gerçekleşeni birlikte karşılaştır.</p><p>İzleme: Bir sonraki adımın öğrencinin kendi gerekçesiyle değişip değişmediğine bak.</p></article></div></section>
-<section id="moduler-pano" class="studio-section" aria-labelledby="moduler-pano-h"><h2 id="moduler-pano-h">Modüler PDR panosu</h2><p>Rehberlik servisini tanıtmak ve yardım istemeyi kolaylaştırmak için dört özgün pano kartı. İstediğin kartları seçerek yazdırabilirsin.</p><div class="studio-controls no-print" data-print-controls hidden><button type="button" data-print-board>Seçili kartları yazdır</button><span data-print-status role="status"></span></div><div class="studio-grid poster-grid"><article class="studio-tile poster" data-panel><label class="no-print"><input type="checkbox" checked data-poster-pick> Yazdırmaya ekle</label><span class="studio-tag">KAPSAROTA · 01</span><h3>PDR servisi ne yapar?</h3><p>Okula uyum, akran ilişkileri, çalışma alışkanlıkları ve kariyer farkındalığında destek sağlar. Görüşme için okulunun rehberlik servisine başvurabilirsin.</p></article><article class="studio-tile poster" data-panel><label class="no-print"><input type="checkbox" checked data-poster-pick> Yazdırmaya ekle</label><span class="studio-tag">KAPSAROTA · 02</span><h3>Duygumu fark ediyorum</h3><p>Dur. Hissettiğin duyguyu adlandır. Neye ihtiyacın olduğunu düşün. Gerekirse güvendiğin bir yetişkinden destek iste.</p></article><article class="studio-tile poster" data-panel><label class="no-print"><input type="checkbox" checked data-poster-pick> Yazdırmaya ekle</label><span class="studio-tag">KAPSAROTA · 03</span><h3>Yardım isteyebilirim</h3><p>“Bir konuda desteğe ihtiyacım var. Uygun olduğunda konuşabilir miyiz?” Acil güvenlik durumunda en yakındaki güvenilir yetişkine haber ver.</p></article><article class="studio-tile poster" data-panel><label class="no-print"><input type="checkbox" checked data-poster-pick> Yazdırmaya ekle</label><span class="studio-tag">KAPSAROTA · 04</span><h3>Bu haftaki küçük adımım</h3><p>Tek bir hedef seç. Ne zaman ve nasıl başlayacağını yaz. Hafta sonunda işe yarayan yöntemi belirle.</p></article></div></section>
-<p class="studio-note">Kaynaklar kurgusal örnek ve çalışma materyalidir; siteye gerçek öğrenci veya danışan bilgisi girmeyin.</p></div></main><footer><div class="wrap"><a href="/">Ana sayfa</a> · <a href="veri-guvenligi.html">Gizlilik ve kullanım</a></div></footer></body></html>
+<main id="icerik">
+  <div class="hero no-print">
+    <div class="eyebrow">KapsaRota · 2026–2027 TYMM &amp; SRP · MEB RPD Yönetmeliği · SSDP 160.02</div>
+    <h1>Rehberlik Etkinlik Kütüphanesi ve 3 Aşamalı A4 Word (.doc) Föyü</h1>
+    <p>4 kademe ve 5 tematik alanda hazırlanmış 12 sınıf rehberliği etkinliğini tek tıkla <strong>Isınma (5 dk) → Ana Uygulama (25 dk) → Paylaşım &amp; Kapanış (10 dk)</strong> yapısında kurum antetli A4 Word (.doc) föyü olarak indirin; ayrıca LGS konu takibi, 6 slaytlık veli sunumu, 81 il yerel hedef dizini ve yazdırılabilir modüler PDR panosunu tek sayfada kullanın.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">🔒 %100 Tarayıcınızda Çalışır</span>
+      <span class="hero-badge">📄 12 Etkinlik · 3 Aşamalı A4 Word (.doc)</span>
+      <span class="hero-badge">🎯 35 Başlıklı LGS Takip + 6 Slayt Sunum</span>
+      <span class="hero-badge">🗺️ 81 İl Dizini &amp; Modüler Pano</span>
+    </div>
+    <nav class="hero-links" aria-label="Bu sayfanın bölümleri">
+      <a href="#kazanim">12 Rehberlik Etkinliği (.doc)</a>
+      <a href="#lgs-konu">LGS Konu Takibi</a>
+      <a href="#lgs-sunum">LGS Veli Sunumu</a>
+      <a href="#yerel-hedef">81 İl &amp; Yerel Hedef</a>
+      <a href="#moduler-pano">Modüler PDR Panosu</a>
+      <a href="#sss">Sık Sorulanlar</a>
+    </nav>
+  </div>
+
+  <div class="studio-body">
+    <!-- BÖLÜM 1: KADEME FİLTRELİ REHBERLİK ETKİNLİK KÜTÜPHANESİ & A4 WORD FÖYÜ OLUŞTURUCU -->
+    <section id="kazanim" class="studio-section" aria-labelledby="kazanim-h">
+      <div class="eyebrow" style="color:#761c4c">1. Bölüm · Kademe &amp; Alan Filtreli Rehberlik Etkinlik Kütüphanesi (A4 Word .doc)</div>
+      <h2 id="kazanim-h">3 Aşamalı A4 Etkinlik Föyü Oluşturucu (2026–2027 TYMM &amp; SRP)</h2>
+      <p>Kurum anteti ve sınıf bilgilerini girin, kademe veya tematik alana göre etkinliği seçin; 6 bölümlü (Künye, Kazanım/Materyal, Isınma 5 dk, Ana Uygulama 25 dk, Paylaşım/Kapanış 10 dk, Değerlendirme &amp; KVKK) A4 Word (.doc) föyünü tek tıkla indirin. Resmî etkinlik örnekleri için ayrıca <a href="https://orgm.meb.gov.tr/disrep/ortaokuletkinlik.html" target="_blank" rel="noopener noreferrer">MEB DİSREP</a> sayfasını inceleyebilirsiniz.</p>
+
+      <div class="form-grid">
+        <label class="field">İl / İlçe (Resmî Antet)
+          <input type="text" id="aGov" value="[İL / İLÇE] KAYMAKAMLIĞI" maxlength="80">
+        </label>
+        <label class="field">Okul / Kurum Adı
+          <input type="text" id="aSchool" value="[OKUL / KURUM ADI] MÜDÜRLÜĞÜ" maxlength="90">
+        </label>
+        <label class="field">Öğretim Yılı
+          <input type="text" id="aYear" value="2026–2027" maxlength="20">
+        </label>
+        <label class="field">Sınıf / Şube
+          <input type="text" id="aClass" value="6/A" maxlength="24">
+        </label>
+        <label class="field">Süre
+          <input type="text" id="aDuration" value="40 dk / 1 Ders Saati" maxlength="32">
+        </label>
+        <label class="field">Uygulayıcı (Psikolojik Danışman / Sınıf Rehber Öğrt.)
+          <input type="text" id="aPractitioner" value="[Uygulayıcı Adı Soyadı]" maxlength="70">
+        </label>
+      </div>
+      <div class="form-grid" style="grid-template-columns:1fr;margin-top:9px">
+        <label class="field">İsteğe Bağlı Ek Not / Sınıf İçi Uyarlama (KVKK — Öğrenci Ad-Soyadı Yazmayınız)
+          <textarea id="aNote" placeholder="Örn. Kaynaştırma öğrencisi için görsel yönerge kartı hazırlanacaktır..."></textarea>
+        </label>
+      </div>
+
+      <div class="filter-stack">
+        <div class="search-bar">
+          <input type="search" id="actSearch" class="search-input" placeholder="Etkinlik, kavram veya alan ara (ör. duygu, zorbalık, LGS, YKS, siber, kariyer, sınır)..." aria-label="Rehberlik etkinliği ara">
+          <span class="count-pill" id="actCount" aria-live="polite">12 / 12 etkinlik</span>
+          <button type="button" class="btn sm" id="actReset" hidden>Filtreyi Sıfırla</button>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="Kademe filtresi">
+          <span class="chip-label">Kademe:</span>
+          <button type="button" class="chip" data-act-grade="all" aria-pressed="true">Tümü (12)</button>
+          <button type="button" class="chip" data-act-grade="okuloncesi" aria-pressed="false">Okul Öncesi (2)</button>
+          <button type="button" class="chip" data-act-grade="ilkokul" aria-pressed="false">İlkokul (3)</button>
+          <button type="button" class="chip" data-act-grade="ortaokul" aria-pressed="false">Ortaokul (4)</button>
+          <button type="button" class="chip" data-act-grade="lise" aria-pressed="false">Lise (3)</button>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="Tematik alan filtresi">
+          <span class="chip-label">Tematik Alan:</span>
+          <button type="button" class="chip theme" data-act-theme="all" aria-pressed="true">Tümü</button>
+          <button type="button" class="chip theme" data-act-theme="duygu" aria-pressed="false">Duygu Düzenleme</button>
+          <button type="button" class="chip theme" data-act-theme="akran" aria-pressed="false">Akran İlişkileri &amp; Zorbalık</button>
+          <button type="button" class="chip theme" data-act-theme="akademik" aria-pressed="false">Sınav &amp; Akademik Motivasyon</button>
+          <button type="button" class="chip theme" data-act-theme="kariyer" aria-pressed="false">Kariyer &amp; Hedef</button>
+          <button type="button" class="chip theme" data-act-theme="dijital" aria-pressed="false">Dijital Güvenlik &amp; Teknoloji</button>
+        </div>
+      </div>
+
+      <div id="actEmpty" class="empty-state" hidden>Seçili kademe, tematik alan ve arama ölçütleriyle eşleşen etkinlik bulunamadı.</div>
+      <div class="act-grid" id="actGrid"></div>
+    </section>
+
+    <!-- MEVCUT ARAÇLAR (EKSİKSİZ KORUNDU) -->
+    <section id="lgs-konu" class="studio-section" aria-labelledby="lgs-konu-h"><h2 id="lgs-konu-h">LGS konu takip çizelgesi</h2><p>Altı ders için <strong>çalışma başlangıç listesi</strong>. Liste resmî sınav kapsamı veya soru dağılımı değildir. İşaretler yalnızca bu tarayıcıda saklanır. <a href="https://meb.gov.tr/lgs-kapsamindaki-merkezi-sinava-yonelik-ornek-sorular-yayimlandi/haber/42666/tr">MEB: LGS örnek sorularını aç</a>.</p><p class="studio-note" data-topic-total role="status">İlerleme: 0 / 35 başlık tamamlandı.</p><details class="studio-detail" open><summary>Türkçe</summary><div><label class="topic-row"><span>Sözcükte ve cümlede anlam</span><select data-topic="0-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Paragrafta anlam</span><select data-topic="0-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Metin türleri</span><select data-topic="0-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Fiilimsiler</span><select data-topic="0-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Yazım ve noktalama</span><select data-topic="0-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Görsel, grafik ve tablo yorumlama</span><select data-topic="0-5"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>Matematik</summary><div><label class="topic-row"><span>Çarpanlar ve katlar</span><select data-topic="1-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Üslü ifadeler</span><select data-topic="1-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Kareköklü ifadeler</span><select data-topic="1-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Veri analizi ve olasılık</span><select data-topic="1-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Cebirsel ifadeler ve özdeşlikler</span><select data-topic="1-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Doğrusal denklemler ve eşitsizlikler</span><select data-topic="1-5"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Üçgenler ve geometrik cisimler</span><select data-topic="1-6"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>Fen Bilimleri</summary><div><label class="topic-row"><span>Mevsimler ve iklim</span><select data-topic="2-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>DNA ve genetik kod</span><select data-topic="2-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Basınç</span><select data-topic="2-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Madde ve endüstri</span><select data-topic="2-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Basit makineler</span><select data-topic="2-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Enerji dönüşümleri ve çevre bilimi</span><select data-topic="2-5"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Elektrik yükleri ve elektrik enerjisi</span><select data-topic="2-6"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>T.C. İnkılap Tarihi ve Atatürkçülük</summary><div><label class="topic-row"><span>Bir Kahraman Doğuyor</span><select data-topic="3-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Millî Uyanış</span><select data-topic="3-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Millî Bir Destan</span><select data-topic="3-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Atatürkçülük ve çağdaşlaşan Türkiye</span><select data-topic="3-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Demokratikleşme ve dış politika</span><select data-topic="3-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>Din Kültürü ve Ahlak Bilgisi</summary><div><label class="topic-row"><span>Kader inancı</span><select data-topic="4-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Zekât ve sadaka</span><select data-topic="4-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Din ve hayat</span><select data-topic="4-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Hz. Muhammed’in örnekliği</span><select data-topic="4-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Kur’an-ı Kerim ve özellikleri</span><select data-topic="4-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><details class="studio-detail"><summary>İngilizce</summary><div><label class="topic-row"><span>Friendship / Teen Life</span><select data-topic="5-0"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>In the Kitchen / On the Phone</span><select data-topic="5-1"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>The Internet / Adventures</span><select data-topic="5-2"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Tourism / Chores</span><select data-topic="5-3"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label><label class="topic-row"><span>Science / Natural Forces</span><select data-topic="5-4"><option value="0">Başlamadım</option><option value="1">Çalışıyorum</option><option value="2">Tekrar etmeliyim</option><option value="3">Tamamladım</option></select></label></div></details><a href="calisma-programi-olustur.html">Haftalık çalışma programını aç →</a></section>
+    <section id="lgs-sunum" class="studio-section" aria-labelledby="lgs-sunum-h"><h2 id="lgs-sunum-h">LGS veli sunumu: Evde sürdürülebilir destek</h2><p>8. sınıf velileri için altı kısa slayt ve konuşmacı notları. İndirme gerekmez.</p><div class="studio-controls" data-slide-controls hidden><button type="button" data-slide-prev>← Önceki</button><span data-slide-count aria-live="polite"></span><button type="button" data-slide-next>Sonraki →</button></div><div data-slides><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 1 / 6</span><h3>Bugünkü hedefimiz</h3><p>Öğrencinin yerine plan yapmak değil, sürdürebileceği bir çalışma düzeni kurmasına yardım etmek.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Velilere sorun: Bu hafta evde hangi küçük değişiklik yapılabilir?</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 2 / 6</span><h3>Bir haftayı birlikte tasarla</h3><p>Öğrenci bir güçlü alan ve bir çalışma önceliği seçsin. Planı okul, dinlenme ve diğer sorumluluklarla birlikte kurun.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Örnek: Salı ve perşembe, matematikte en çok karıştırdığı bir konuyla ilgili iki kısa tekrar.</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 3 / 6</span><h3>Deneme sonucunu konuşma</h3><p>Yalnız toplam neti sormayın. Yanlışı konu eksiği, işlem, soru okuma veya zaman yönetimi olarak inceleyin.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> “Bu soruyu bir dahaki sefere nasıl denersin?” sorusuyla başlayın.</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 4 / 6</span><h3>Destek olan ev ortamı</h3><p>Sessiz bir köşe, ulaşılabilir malzeme ve üzerinde uzlaşılmış ekran düzeni sağlayın. Kardeşlerle veya arkadaşlarla kıyas yapmayın.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Örnek ifade: “Başlamak için nasıl bir desteğe ihtiyacın var?”</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 5 / 6</span><h3>Sınav kaygısı ve destek</h3><p>Kaygıyı küçümsemeyin. Uyku ve dinlenme düzenini korumaya çalışın. Kaygı gündelik işlevi etkiliyorsa okul rehberlik servisiyle görüşün.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Öğrenciye başvurabileceği bir yetişkin belirlemesi için alan tanıyın.</p></article><article class="ls-slide" data-slide><span class="studio-tag">SLAYT 6 / 6</span><h3>Kapanış: tek küçük adım</h3><p>Öğrenci bir çalışma adımı, veli bir destek adımı seçsin. Gelecek hafta bunu kısa bir görüşmeyle gözden geçirin.</p><p class="studio-note"><strong>Konuşmacı notu:</strong> Kaynak ve uygulamalar için MEB örnek sorular sayfası ve okul rehberlik servisiyle devam edin.</p></article></div></section>
+    <section id="yerel-hedef" class="studio-section" aria-labelledby="yerel-hedef-h"><h2 id="yerel-hedef-h">81 il rehberlik dizini ve yerel hedef çalışmaları</h2><p>81 ilin <a href="https://www.meb.gov.tr/baglantilar/mem/index_ilmem.php">resmî İl MEM bağlantısı</a> var. 2026–2027 yerel hedefi doğrulanmış <strong>19 il</strong> için hedef ve kaynak ayrıca gösteriliyor. Diğer illerde “doğrulanmadı”, o ilin hedef belirlemediği anlamına gelmez.</p><details class="studio-detail" open><summary>İl dizinini aç</summary><div class="province-filter" data-province-filter hidden><label>İl ara <input type="search" data-province-query placeholder="Ör. Afyonkarahisar"></label> <label><input type="checkbox" data-official-only> Yalnızca hedefi doğrulananlar</label><p data-prov-count role="status">81 il</p></div><ul class="province-list"><li data-province="Adana"><strong>Adana</strong> · <a href="https://adana.meb.gov.tr/" aria-label="Adana İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Adıyaman"><strong>Adıyaman</strong> · <a href="https://adiyaman.meb.gov.tr/" aria-label="Adıyaman İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Afyonkarahisar" data-official="true"><strong>Afyonkarahisar</strong> · <a href="https://afyon.meb.gov.tr/" aria-label="Afyonkarahisar İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://afyonram.meb.k12.tr/icerikler/20262027egitimogretimyilihedefcalismalari_17636168.html">2026–2027: Duygu Düzenleme (resmî kaynak)</a></li><li data-province="Ağrı"><strong>Ağrı</strong> · <a href="https://agri.meb.gov.tr/" aria-label="Ağrı İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Amasya"><strong>Amasya</strong> · <a href="https://amasya.meb.gov.tr/" aria-label="Amasya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Ankara" data-official="true"><strong>Ankara</strong> · <a href="https://ankara.meb.gov.tr/" aria-label="Ankara İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://ankara.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedef-icerikleri/icerik/2647/">2026–2027: Etik Davranış (resmî kaynak)</a></li><li data-province="Antalya"><strong>Antalya</strong> · <a href="https://antalya.meb.gov.tr/" aria-label="Antalya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Artvin"><strong>Artvin</strong> · <a href="https://artvin.meb.gov.tr/" aria-label="Artvin İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Aydın"><strong>Aydın</strong> · <a href="https://aydin.meb.gov.tr/" aria-label="Aydın İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Balıkesir" data-official="true"><strong>Balıkesir</strong> · <a href="https://balikesir.meb.gov.tr/" aria-label="Balıkesir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://bandirmaram.meb.k12.tr/icerikler/20262027egitimogretimyiligenelveyerelhedefler_17667986.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Bilecik"><strong>Bilecik</strong> · <a href="https://bilecik.meb.gov.tr/" aria-label="Bilecik İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bingöl"><strong>Bingöl</strong> · <a href="https://bingol.meb.gov.tr/" aria-label="Bingöl İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bitlis"><strong>Bitlis</strong> · <a href="https://bitlis.meb.gov.tr/" aria-label="Bitlis İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bolu"><strong>Bolu</strong> · <a href="https://bolu.meb.gov.tr/" aria-label="Bolu İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Burdur"><strong>Burdur</strong> · <a href="https://burdur.meb.gov.tr/" aria-label="Burdur İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bursa" data-official="true"><strong>Bursa</strong> · <a href="https://bursa.meb.gov.tr/" aria-label="Bursa İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://osmangaziram.meb.k12.tr/icerikler/20262027egitimogretimyilirehberogretmeniolmayanokullarimizicinrehberlikprogramlari_17696836.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Çanakkale" data-official="true"><strong>Çanakkale</strong> · <a href="https://canakkale.meb.gov.tr/" aria-label="Çanakkale İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://canakkale.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-canakkale-ili-yerel-hedef-egitim-icerikleri/icerik/6945/tr">2026–2027: Öz Düzenlemeli Öğrenme (resmî kaynak)</a></li><li data-province="Çankırı"><strong>Çankırı</strong> · <a href="https://cankiri.meb.gov.tr/" aria-label="Çankırı İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Çorum"><strong>Çorum</strong> · <a href="https://corum.meb.gov.tr/" aria-label="Çorum İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Denizli" data-official="true"><strong>Denizli</strong> · <a href="https://denizli.meb.gov.tr/" aria-label="Denizli İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://denizli.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-hizmetleri-kapsaminda-belirlenen-yerel-hedef-icerikleri/icerik/4669/tr">2026–2027: Otokontrol (resmî kaynak)</a></li><li data-province="Diyarbakır"><strong>Diyarbakır</strong> · <a href="https://diyarbakir.meb.gov.tr/" aria-label="Diyarbakır İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Edirne"><strong>Edirne</strong> · <a href="https://edirne.meb.gov.tr/" aria-label="Edirne İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Elazığ"><strong>Elazığ</strong> · <a href="https://elazig.meb.gov.tr/" aria-label="Elazığ İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Erzincan"><strong>Erzincan</strong> · <a href="https://erzincan.meb.gov.tr/" aria-label="Erzincan İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Erzurum"><strong>Erzurum</strong> · <a href="https://erzurum.meb.gov.tr/" aria-label="Erzurum İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Eskişehir"><strong>Eskişehir</strong> · <a href="https://eskisehir.meb.gov.tr/" aria-label="Eskişehir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Gaziantep"><strong>Gaziantep</strong> · <a href="https://gaziantep.meb.gov.tr/" aria-label="Gaziantep İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Giresun"><strong>Giresun</strong> · <a href="https://giresun.meb.gov.tr/" aria-label="Giresun İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Gümüşhane"><strong>Gümüşhane</strong> · <a href="https://gumushane.meb.gov.tr/" aria-label="Gümüşhane İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Hakkari"><strong>Hakkari</strong> · <a href="https://hakkari.meb.gov.tr/" aria-label="Hakkari İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Hatay"><strong>Hatay</strong> · <a href="https://hatay.meb.gov.tr/" aria-label="Hatay İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Isparta"><strong>Isparta</strong> · <a href="https://isparta.meb.gov.tr/" aria-label="Isparta İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Mersin" data-official="true"><strong>Mersin</strong> · <a href="https://mersin.meb.gov.tr/" aria-label="Mersin İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://mersin.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedefimiz-olan-quototokontrolquot-ile-ilgili-icerikler/icerik/7368/tr">2026–2027: Otokontrol (resmî kaynak)</a></li><li data-province="İstanbul" data-official="true"><strong>İstanbul</strong> · <a href="https://istanbul.meb.gov.tr/" aria-label="İstanbul İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://sariyerram.meb.k12.tr/icerikler/20262027egitimogretimyilirehberlikvepsikolojikdanismahizmetleriyillikprogramhazirlamasureciistanbulilmemileylemplanlarimebgenelhedefveistanbulilmemyerelhedefcalismalari_17711484.html">2026–2027: Oto Kontrol (resmî kaynak)</a></li><li data-province="İzmir"><strong>İzmir</strong> · <a href="https://izmir.meb.gov.tr/" aria-label="İzmir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kars"><strong>Kars</strong> · <a href="https://kars.meb.gov.tr/" aria-label="Kars İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kastamonu"><strong>Kastamonu</strong> · <a href="https://kastamonu.meb.gov.tr/" aria-label="Kastamonu İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kayseri" data-official="true"><strong>Kayseri</strong> · <a href="https://kayseri.meb.gov.tr/" aria-label="Kayseri İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://kayseri.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedef-egitim-icerikleri/icerik/6334/tr">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Kırklareli"><strong>Kırklareli</strong> · <a href="https://kirklareli.meb.gov.tr/" aria-label="Kırklareli İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kırşehir"><strong>Kırşehir</strong> · <a href="https://kirsehir.meb.gov.tr/" aria-label="Kırşehir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kocaeli"><strong>Kocaeli</strong> · <a href="https://kocaeli.meb.gov.tr/" aria-label="Kocaeli İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Konya"><strong>Konya</strong> · <a href="https://konya.meb.gov.tr/" aria-label="Konya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kütahya"><strong>Kütahya</strong> · <a href="https://kutahya.meb.gov.tr/" aria-label="Kütahya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Malatya"><strong>Malatya</strong> · <a href="https://malatya.meb.gov.tr/" aria-label="Malatya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Manisa" data-official="true"><strong>Manisa</strong> · <a href="https://manisa.meb.gov.tr/" aria-label="Manisa İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://manisa.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedefler/icerik/7333/tr">2026–2027: Atılganlık (resmî kaynak)</a></li><li data-province="Kahramanmaraş"><strong>Kahramanmaraş</strong> · <a href="https://kmaras.meb.gov.tr/" aria-label="Kahramanmaraş İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Mardin" data-official="true"><strong>Mardin</strong> · <a href="https://mardin.meb.gov.tr/" aria-label="Mardin İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://mardin.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedefi/icerik/3992/tr?KeepThis=true&amp;TB_iframe=true&amp;height=75&amp;width=60">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Muğla"><strong>Muğla</strong> · <a href="https://mugla.meb.gov.tr/" aria-label="Muğla İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Muş"><strong>Muş</strong> · <a href="https://mus.meb.gov.tr/" aria-label="Muş İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Nevşehir"><strong>Nevşehir</strong> · <a href="https://nevsehir.meb.gov.tr/" aria-label="Nevşehir İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Niğde" data-official="true"><strong>Niğde</strong> · <a href="https://nigde.meb.gov.tr/" aria-label="Niğde İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://nigde.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-hedef-calismalari/icerik/2613/tr">2026–2027: İletişim Becerileri (resmî kaynak)</a></li><li data-province="Ordu"><strong>Ordu</strong> · <a href="https://ordu.meb.gov.tr/" aria-label="Ordu İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Rize"><strong>Rize</strong> · <a href="https://rize.meb.gov.tr/" aria-label="Rize İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Sakarya"><strong>Sakarya</strong> · <a href="https://sakarya.meb.gov.tr/" aria-label="Sakarya İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Samsun"><strong>Samsun</strong> · <a href="https://samsun.meb.gov.tr/" aria-label="Samsun İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Siirt"><strong>Siirt</strong> · <a href="https://siirt.meb.gov.tr/" aria-label="Siirt İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Sinop"><strong>Sinop</strong> · <a href="https://sinop.meb.gov.tr/" aria-label="Sinop İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Sivas"><strong>Sivas</strong> · <a href="https://sivas.meb.gov.tr/" aria-label="Sivas İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Tekirdağ" data-official="true"><strong>Tekirdağ</strong> · <a href="https://tekirdag.meb.gov.tr/" aria-label="Tekirdağ İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://tekirdag.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-tekirdag-ili-yerel-hedefi-kapsaminda-kullanilabilecek-icerikler/icerik/7388">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Tokat"><strong>Tokat</strong> · <a href="https://tokat.meb.gov.tr/" aria-label="Tokat İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Trabzon" data-official="true"><strong>Trabzon</strong> · <a href="https://trabzon.meb.gov.tr/" aria-label="Trabzon İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://trabzon.meb.gov.tr/www/2026-2027-egitim-ogretim-yili-rehberlik-ve-psikolojik-danisma-hizmetleri-yerel-hedef-calismalari/icerik/4668/tr">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Tunceli"><strong>Tunceli</strong> · <a href="https://tunceli.meb.gov.tr/" aria-label="Tunceli İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Şanlıurfa"><strong>Şanlıurfa</strong> · <a href="https://sanliurfa.meb.gov.tr/" aria-label="Şanlıurfa İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Uşak" data-official="true"><strong>Uşak</strong> · <a href="https://usak.meb.gov.tr/" aria-label="Uşak İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://usakram.meb.k12.tr/icerikler/20262027egitimogretimyiliyerelhedefeyonelikicerikgelistirmecalismalaritamamlandi_17691217.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Van"><strong>Van</strong> · <a href="https://van.meb.gov.tr/" aria-label="Van İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Yozgat"><strong>Yozgat</strong> · <a href="https://yozgat.meb.gov.tr/" aria-label="Yozgat İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Zonguldak"><strong>Zonguldak</strong> · <a href="https://zonguldak.meb.gov.tr/" aria-label="Zonguldak İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Aksaray" data-official="true"><strong>Aksaray</strong> · <a href="https://aksaray.meb.gov.tr/" aria-label="Aksaray İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://aksarayram.meb.k12.tr/icerikler/20262027yerelhedeficerikgelistirmecalismalarimiztamamlandi_17708825.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Bayburt"><strong>Bayburt</strong> · <a href="https://bayburt.meb.gov.tr/" aria-label="Bayburt İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Karaman"><strong>Karaman</strong> · <a href="https://karaman.meb.gov.tr/" aria-label="Karaman İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Kırıkkale" data-official="true"><strong>Kırıkkale</strong> · <a href="https://kirikkale.meb.gov.tr/" aria-label="Kırıkkale İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://kirikkaleram.meb.k12.tr/icerikler/rehberlikvepsikolojikdanismahizmetleriyerelhedefegitimicerikleri_17689166.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Batman"><strong>Batman</strong> · <a href="https://batman.meb.gov.tr/" aria-label="Batman İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Şırnak"><strong>Şırnak</strong> · <a href="https://sirnak.meb.gov.tr/" aria-label="Şırnak İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Bartın"><strong>Bartın</strong> · <a href="https://bartin.meb.gov.tr/" aria-label="Bartın İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Ardahan"><strong>Ardahan</strong> · <a href="https://ardahan.meb.gov.tr/" aria-label="Ardahan İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Iğdır" data-official="true"><strong>Iğdır</strong> · <a href="https://igdir.meb.gov.tr/" aria-label="Iğdır İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://igdirram.meb.k12.tr/meb_iys_dosyalar/76/01/290977/dosyalar/2026_10/6adf2f2271993777080089_Rehberlik_ve_%C3%96zel_E%C4%9Fitim_Hizmetleri_Uygulama_Rehberi_sema_eklendi.pdf#page=3">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Yalova"><strong>Yalova</strong> · <a href="https://yalova.meb.gov.tr/" aria-label="Yalova İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Karabük" data-official="true"><strong>Karabük</strong> · <a href="https://karabuk.meb.gov.tr/" aria-label="Karabük İl Millî Eğitim Müdürlüğü">İl MEM</a> · <a href="https://karabukram.meb.k12.tr/icerikler/20262027egitimogretimyilikademebazindaokulrehberlikhizmetleriyillikplanlariornekleri_17702991.html">2026–2027: Sınır Koyma (resmî kaynak)</a></li><li data-province="Kilis"><strong>Kilis</strong> · <a href="https://kilis.meb.gov.tr/" aria-label="Kilis İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Osmaniye"><strong>Osmaniye</strong> · <a href="https://osmaniye.meb.gov.tr/" aria-label="Osmaniye İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li><li data-province="Düzce"><strong>Düzce</strong> · <a href="https://duzce.meb.gov.tr/" aria-label="Düzce İl Millî Eğitim Müdürlüğü">İl MEM</a> · <span class="province-muted">Hedef listemizde doğrulanmadı</span></li></ul></details><h3>Yerel hedefe yönelik üç örnek çalışma</h3><p>İl hedefi resmî kaynaktan, aşağıdaki etkinlik önerileri KapsaRota’dan. Kendi ilinizi ve okul ihtiyacınızı ayrıca doğrulayın.</p><div class="studio-grid"><article class="studio-tile"><span class="studio-tag">Afyonkarahisar teması · KapsaRota uyarlaması, resmî etkinlik değildir.</span><h4>Duygu Düzenleme</h4><p>Öğrenci: Kurgusal durumda duyguyu adlandır, kısa ara veya yardım isteme seçeneklerinden birini seç. Veli: evde bir duygu sorusuyla dinle. Öğretmen: sınıfta ortak, kısa bir sakinleşme rutini belirle.</p><p>İzleme: Senaryo kartında duygu ve baş etme adımının belirtilmesini toplu say; öğrenci adı yayımlama.</p></article><article class="studio-tile"><span class="studio-tag">Ankara teması · KapsaRota uyarlaması, resmî etkinlik değildir.</span><h4>Etik Davranış</h4><p>Öğrenci: Bulunan bir eşya senaryosunda iki seçeneği karşılaştır. Veli: güven ve sorumluluk üzerine kısa bir aile sohbeti yap. Öğretmen: sınıf için ortak bir davranış kuralı yaz.</p><p>İzleme: Çıkış kartında seçilen davranış ve gerekçeyi incele.</p></article><article class="studio-tile"><span class="studio-tag">Çanakkale teması · KapsaRota uyarlaması, resmî etkinlik değildir.</span><h4>Öz Düzenlemeli Öğrenme</h4><p>Öğrenci: Bir haftalık hedefini, engelini ve kontrol gününü yaz. Veli: sonucu değil, öğrencinin seçtiği yöntemi sor. Öğretmen: hafta sonunda planla gerçekleşeni birlikte karşılaştır.</p><p>İzleme: Bir sonraki adımın öğrencinin kendi gerekçesiyle değişip değişmediğine bak.</p></article></div></section>
+    <section id="moduler-pano" class="studio-section" aria-labelledby="moduler-pano-h"><h2 id="moduler-pano-h">Modüler PDR panosu</h2><p>Rehberlik servisini tanıtmak ve yardım istemeyi kolaylaştırmak için dört özgün pano kartı. İstediğin kartları seçerek yazdırabilirsin.</p><div class="studio-controls no-print" data-print-controls hidden><button type="button" data-print-board>Seçili kartları yazdır</button><span data-print-status role="status"></span></div><div class="studio-grid poster-grid"><article class="studio-tile poster" data-panel><label class="no-print"><input type="checkbox" checked data-poster-pick> Yazdırmaya ekle</label><span class="studio-tag">KAPSAROTA · 01</span><h3>PDR servisi ne yapar?</h3><p>Okula uyum, akran ilişkileri, çalışma alışkanlıkları ve kariyer farkındalığında destek sağlar. Görüşme için okulunun rehberlik servisine başvurabilirsin.</p></article><article class="studio-tile poster" data-panel><label class="no-print"><input type="checkbox" checked data-poster-pick> Yazdırmaya ekle</label><span class="studio-tag">KAPSAROTA · 02</span><h3>Duygumu fark ediyorum</h3><p>Dur. Hissettiğin duyguyu adlandır. Neye ihtiyacın olduğunu düşün. Gerekirse güvendiğin bir yetişkinden destek iste.</p></article><article class="studio-tile poster" data-panel><label class="no-print"><input type="checkbox" checked data-poster-pick> Yazdırmaya ekle</label><span class="studio-tag">KAPSAROTA · 03</span><h3>Yardım isteyebilirim</h3><p>“Bir konuda desteğe ihtiyacım var. Uygun olduğunda konuşabilir miyiz?” Acil güvenlik durumunda en yakındaki güvenilir yetişkine haber ver.</p></article><article class="studio-tile poster" data-panel><label class="no-print"><input type="checkbox" checked data-poster-pick> Yazdırmaya ekle</label><span class="studio-tag">KAPSAROTA · 04</span><h3>Bu haftaki küçük adımım</h3><p>Tek bir hedef seç. Ne zaman ve nasıl başlayacağını yaz. Hafta sonunda işe yarayan yöntemi belirle.</p></article></div></section>
+
+    <!-- SIK SORULAN SORULAR -->
+    <section id="sss" class="studio-section no-print" aria-labelledby="sssBaslik">
+      <div class="eyebrow" style="color:#761c4c">Sık Sorulan Sorular</div>
+      <h2 id="sssBaslik">Rehberlik Etkinlik Kütüphanesi ve A4 Föyü Hakkında</h2>
+      <details class="faq-item" open>
+        <summary>1. A4 Word (.doc) rehberlik etkinlik föyü hangi bölümleri içerir?</summary>
+        <p>Her etkinlik föyü kurum antetiyle birlikte 6 standart bölümden oluşur: Etkinlik Künyesi (kademe, sınıf/şube, süre, TYMM/SRP alanı ve SSDP 160.02 kodu), Kazanım ve Gerekli Materyaller, Aşama 1 Isınma (5 dk), Aşama 2 Ana Uygulama (25 dk), Aşama 3 Paylaşım ve Kapanış (10 dk) ile 3 açık uçlu Değerlendirme Sorusu, Gözlem Notu ve KVKK/gönüllülük şerhi.</p>
+      </details>
+      <details class="faq-item">
+        <summary>2. Etkinlikler hangi kademelere ve tematik alanlara göre filtrelenebilir?</summary>
+        <p>Kütüphanedeki 12 etkinlik Okul Öncesi, İlkokul, Ortaokul ve Lise kademelerine; ayrıca Duygu Düzenleme, Akran İlişkileri &amp; Zorbalık, Sınav &amp; Akademik Motivasyon, Kariyer &amp; Hedef ve Dijital Güvenlik &amp; Teknoloji tematik alanlarına göre canlı arama ile birlikte anında süzülebilir.</p>
+      </details>
+      <details class="faq-item">
+        <summary>3. Sınıf rehber öğretmeni ile okul psikolojik danışmanı etkinlik uygulamasında görev sınırlarını nasıl korur?</summary>
+        <p>MEB RPD Yönetmeliği Md. 22 gereği önleyici ve gelişimsel sınıf rehberliği etkinlikleri sınıf rehber öğretmeni veya psikolojik danışman tarafından uygulanabilir; etkinlik sırasında bireysel kriz, yoğun kaygı veya risk belirtisi fark edildiğinde gönüllülük ve gizlilik ilkesi gözetilerek öğrenci bireysel görüşme için okul psikolojik danışmanına (Md. 21) yönlendirilir.</p>
+      </details>
+      <details class="faq-item">
+        <summary>4. Sayfadaki LGS konu takibi, veli sunumu, 81 il dizini ve modüler PDR panosu ücretsiz mi?</summary>
+        <p>Evet. 35 başlıklı LGS konu takip çizelgesi, 6 slaytlık LGS veli sunumu, 81 il İl MEM ve yerel hedef dizini, seçilebilir 4 kartlık yazdırılabilir modüler PDR panosu ve 12 etkinlik föyü %100 ücretsiz ve üyeliksiz olarak doğrudan tarayıcınızda çalışır.</p>
+      </details>
+      <details class="faq-item">
+        <summary>5. Kurum anteti ve LGS ilerleme verileri sunucuya kaydediliyor mu?</summary>
+        <p>Hayır. Kurum anteti bilgileri ve LGS konu takip işaretleri yalnızca kendi tarayıcınızın <code>localStorage</code> belleğinde saklanır; oluşturulan A4 Word (.doc) föyleri cihazınızda üretilir ve sunucuya hiçbir kişisel veri gönderilmez.</p>
+      </details>
+      <p class="studio-note" style="margin-top:14px">Kaynaklar kurgusal örnek ve çalışma materyalidir; siteye gerçek öğrenci veya danışan bilgisi girmeyin. · 📅 <strong>Son kontrol:</strong> 7 Aralık 2026</p>
+    </section>
+  </div>
+
+  <!-- YALNIZCA ETKİNLİK FÖYÜ YAZDIRIRKEN GÖRÜNEN A4 ALAN -->
+  <div id="printActivitySheet" aria-hidden="true"></div>
+</main>
+
+<footer class="no-print">KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik Merkezi</a> · <a href="sinif-rehberlik-dosyasi-evraklari.html">Sınıf Dosyası</a> · <a href="veri-guvenligi.html">Gizlilik ve kullanım</a></footer>
+<div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){'use strict';
+
+const ACTIVITIES = [
+  {
+    id:'duygu-termometresi-okuloncesi',
+    grade:'okuloncesi', gradeLabel:'Okul Öncesi',
+    theme:'duygu', themeLabel:'Duygu Düzenleme',
+    code:'160.02.02',
+    tymm:'Sosyal-Duygusal Gelişim · Öz Düzenleme (TYMM & SRP)',
+    title:'Duygu Termometresi ve Sakinleşme Köşesi',
+    summary:'Okul öncesi çocukların mutlu, üzgün, kızgın ve korkmuş duygularını yüz/beden işaretleriyle tanıması ve öfkelendiğinde kullanabileceği 2 somut sakinleşme yöntemini oyunla deneyimlemesi.',
+    goal:'Öğrenci en az 4 temel duyguyu yüz ifadesiyle eşleştirir ve yoğun öfke/kaygı anında zarar vermeden uygulayabileceği 2 sakinleşme hareketini (çiçek kokla–mum üfle nefesi, sakinleşme köşesi) gösterir.',
+    materials:['4 temel duygu yüz kartı (mutlu, üzgün, kızgın, korkmuş)','Büyük kartondan çizilmiş 3 renkli duygu termometresi (yeşil–sarı–kırmızı)','Sınıf içi sakinleşme yastığı veya görsel nefes kartı'],
+    warmup:'Çocuklar çemberde oturur. Uygulayıcı “Yüzüm Ne Söylüyor?” oyunuyla 4 farklı yüz ifadesi yapar; çocuklar duyguyu tahmin edip kendi yüzleriyle taklit eder. Her duygunun doğal ve misafir olduğu vurgulanır.',
+    main:'1) Termometre üzerindeki yeşil (sakin), sarı (biraz gergin) ve kırmızı (çok öfkeli/üzgün) alanlar renklerle tanıtılır. 2) Kısa bir kukla öyküsü anlatılır (“Kule devrilince minik ayı kırmızıya çıktı”). 3) Çocuklarla “kırmızıdan yeşile inmek için ne yapabiliriz?” beyin fırtınası yapılır ve “çiçek kokla–mum üfle” nefesi ile “ellerini sık–bırak” egzersizi 3 kez birlikte uygulanır. Kritik nokta: Kızgın olmanın kötü değil, vurmanın/zarar vermenin sınırlı olduğu netleştirilir.',
+    closing:'Her çocuk bugün kendini termometrenin hangi renginde hissettiğini mandalla gösterir (paylaşım gönüllüdür). Veli aktarımı olarak “Evde Çiçek–Mum Nefesi” küçük hatırlatma notu sınıf duyurusunda paylaşılır.',
+    questions:[
+      'Kukla öyküsündeki ayı kulesi yıkılınca termometrede hangi renge çıktı?',
+      'Kırmızı alana yaklaştığında bedenini sakinleştirmek için hangi hareketi yapabilirsin?',
+      'Bugün sınıfta kendini hangi renkte hissediyorsun; sana iyi gelen şey ne oldu?'
+    ]
+  },
+  {
+    id:'sinir-cemberim-okuloncesi',
+    grade:'okuloncesi', gradeLabel:'Okul Öncesi',
+    theme:'akran', themeLabel:'Akran İlişkileri & Zorbalık',
+    code:'160.02.07',
+    tymm:'Uyumlu Eğitim Ortamları · Kişisel Sınır ve Empati (SRP)',
+    title:'Sınır Çemberim ve Güvenli Oyun Anlaşması',
+    summary:'Oyun saatinde kişisel alan farkındalığı, oyuncak isterken izin alma, “hayır / dur” diyebilme ve arkadaşının sınırına saygı gösterme becerisini hareketli çember oyunuyla kazandırır.',
+    goal:'Öğrenci oyun ortamında arkadaşının kişisel alanına saygı gösterir, bir eşyayı izin isteyerek alır ve istemediği bir temasta “Dur, bundan hoşlanmıyorum” cümlesini kullanır.',
+    materials:['Her çocuk için 1 adet jimnastik çemberi veya yere çizilmiş halka','2 el kuklası (izin isteyen ve izinsiz alan karakterler)','Sınıf “Güvenli Oyun Kuralları” resimli poster kâğıdı'],
+    warmup:'Çocuklar kollarını iki yana açarak kendi “görünmez baloncuklarını” çizer; kimseye çarpmadan oda içinde yavaşça yürüyerek kendi alanlarını fark eder.',
+    main:'1) Kuklalarla iki kısa canlandırma yapılır: İlkinde kukla arkadaşının oyuncağını izinsiz çeker; ikincisinde “Oynayabilir miyim? İşin bitince bana verir misin?” diye sorar. 2) Çocuklar hangi davranışın arkadaşını mutlu ettiğini tartışır. 3) Çember oyunuyla eşler birbirine yaklaşır; çocuk elini kaldırıp net ama sakin bir sesle “Dur, burası benim alanım” provası yapar. Kritik nokta: Utangaç çocuklara sözlü zorlama yapılmaz, el işaretiyle katılım desteklenir.',
+    closing:'Sınıfın 3 resimli “Güvenli Oyun Anlaşması” (İzin iste · Nazik ol · Dur denince dur) belirlenip duvara asılır. Velilere oyun saatinde izin isteme dilini evde de modellemeleri önerilir.',
+    questions:[
+      'Bir arkadaşın oyuncağını sormadan aldığında kukla kendini nasıl hissetti?',
+      'Hoşlanmadığın bir davranış olduğunda arkadaşını incitmeden nasıl “dur” diyebilirsin?',
+      'Sınıfımızda hepimizin güvenle oynaması için en önemli kural hangisi?'
+    ]
+  },
+  {
+    id:'duygu-hava-durumu-ilkokul',
+    grade:'ilkokul', gradeLabel:'İlkokul',
+    theme:'duygu', themeLabel:'Duygu Düzenleme',
+    code:'160.02.02',
+    tymm:'Sosyal-Duygusal Öğrenme · Duygu Farkındalığı (TYMM)',
+    title:'Duygu Hava Durumum ve Sakinleşme Kartları',
+    summary:'İlkokul öğrencilerinin gün içinde değişen duygularını hava durumu metaforuyla (güneşli, bulutlu, rüzgârlı, fırtınalı) adlandırmasını ve kendi 3 maddelik sakinleşme kartını oluşturmasını sağlar.',
+    goal:'Öğrenci yaşadığı zorlayıcı duygunun bedensel ipucunu (kalp çarpıntısı, sıkılmış yumruk vb.) fark eder ve kendi seçtiği 3 uygulanabilir sakinleşme adımını kartına yazar.',
+    materials:['Hava durumu simge kartları (güneşli, parçalı bulutlu, yağmurlu, fırtınalı)','Her öğrenci için 1 adet küçük karton/çalışma kartı','Renkli kalemler'],
+    warmup:'Uygulayıcı “Bugün içindeki hava nasıl?” sorusunu yöneltir; öğrenciler parmak işaretiyle (güneş/bulut/yağmur/fırtına) sessiz yoklama verir. Havanın gün içinde değişebileceği gibi duyguların da geçici olduğu konuşulur.',
+    main:'1) Kurgusal 3 kısa okul durumu okunur (sınavda takılma, oyuna alınmama, ödevini unutma). 2) Öğrenciler her durumda hangi “hava durumunun” oluşabileceğini ve bedende nerede hissedildiğini söyler. 3) Her öğrenci kendi “Fırtına Çantası / Sakinleşme Kartı”na 3 somut adım yazar veya çizer (ör. 5’e kadar sayarak nefes al, su iç, öğretmen/PDR ile konuş). Kritik nokta: Kişisel travmatik aile olayları sınıf önünde açtırılmaz; kurgusal örnekler üzerinden çalışılır.',
+    closing:'Gönüllü 3 öğrenci kartından 1 sakinleşme fikrini paylaşır. Kartlar öğrenci defterinin ön kapağına yapıştırılır; veli bilgilendirme notuyla evde de aynı kartın hatırlatılması önerilir.',
+    questions:[
+      'İçinde “fırtına” çıkmaya başladığını bedeninde ilk hangi işaretten anlıyorsun?',
+      'Sakinleşme kartına yazdığın 3 adımdan okulda en kolay hangisini uygulayabilirsin?',
+      'Bir arkadaşının havası bugün “yağmurlu” görünüyorsa ona nasıl nazikçe destek olabilirsin?'
+    ]
+  },
+  {
+    id:'nezaket-koprusu-ilkokul',
+    grade:'ilkokul', gradeLabel:'İlkokul',
+    theme:'akran', themeLabel:'Akran İlişkileri & Zorbalık',
+    code:'160.02.07',
+    tymm:'Kapsayıcı Sınıf İklimi · Akran Nezaketi (SRP)',
+    title:'Nezaket Köprüsü: Dışlamaya Dur De!',
+    summary:'İlkokul öğrencilerine şaka ile akran zorbalığı arasındaki farkı ayırt etmeyi, oyun dışında kalan arkadaşını davet etmeyi ve zorbalığa seyirci kalmamayı somut rol canlandırmasıyla öğretir.',
+    goal:'Öğrenci şaka ile incitici davranış (zorbalık) arasındaki farkı 2 ölçüt ile açıklar ve dışlanan bir arkadaşı oyuna katacak 1 somut nezaket cümlesi üretir.',
+    materials:['“Şaka mı, İncitici mi?” 6 senaryo kartı','Renkli kâğıt şeritler (köprü tuğlaları)','Büyük fon kartonu ve yapıştırıcı'],
+    warmup:'Tahtaya iki kelime yazılır: “İkimiz de gülüyoruz” ve “Sadece biri gülüyor”. Öğrenciler ikisi arasındaki farkı tek cümleyle tahmin eder.',
+    main:'1) 6 kurgusal teneffüs senaryosu okunur; öğrenciler “Şaka (ikisi de mutlu)” ise yeşil, “İncitici/Zorbalık (biri üzülüyor ve tekrarlanıyor)” ise kırmızı kart kaldırır. 2) Küçük gruplar “Kenarda tek başına oturan arkadaşa ne söyleriz?” ve “Alay edildiğini görünce ne yaparız?” sorularına somut cümleler üretir (ör. “Gel bizim gruba katıl”, “Bu hoş değil, dur”, öğretmene haber verme). 3) Her öğrenci kendi nezaket cümlesini bir kâğıt tuğlaya yazıp sınıfın “Nezaket Köprüsü” afişine yapıştırır. Kritik nokta: Sınıf içindeki gerçek öğrenci isimleri kesinlikle örnek verilmez.',
+    closing:'Köprü afişinden 4 cümle yüksek sesle okunur; haftanın “Nezaket Görevi” (teneffüste yalnız kalan birine selam vermek) duyurulur.',
+    questions:[
+      'Bir davranışın şaka değil incitici olduğunu nasıl anlarız?',
+      'Bir arkadaşınla alay edildiğini gördüğünde sessiz kalmak yerine yapabileceğin güvenli bir davranış nedir?',
+      'Bu hafta sınıfımızda Nezaket Köprüsü’nü güçlendirmek için hangi cümleyi kullanabilirsin?'
+    ]
+  },
+  {
+    id:'ekran-terazisi-ilkokul',
+    grade:'ilkokul', gradeLabel:'İlkokul',
+    theme:'dijital', themeLabel:'Dijital Güvenlik & Teknoloji',
+    code:'160.02.07',
+    tymm:'Teknoloji Okuryazarlığı · Sağlıklı Yaşam Alışkanlıkları',
+    title:'Ekran Terazisi: Oyun, Uyku ve Gerçek Hayat Dengesi',
+    summary:'İlkokul öğrencilerinin ekran süresinin uyku, göz sağlığı ve oyun dengesine etkisini fark etmesini, kişisel bilgi güvenliği kurallarını ve aileyle ortak ekran anlaşmasını öğrenmesini sağlar.',
+    goal:'Öğrenci günlük yaşamında ekran dışı en az 3 keyifli etkinlik belirler ve çevrim içi ortamda paylaşılmaması gereken 3 kişisel bilgiyi (adres, okul, şifre) doğru biçimde ayırt eder.',
+    materials:['Tahtaya çizilmiş iki kefeli “Ekran Terazisi” görseli','“Paylaşılır / Asla Paylaşılmaz” 8 kart','Öğrenci çalışma kâğıdı (Benim Günlük Dengem)'],
+    warmup:'“Ekranı kapattığında yapmayı sevdiğin en eğlenceli 1 şey nedir?” sorusuyla hızlı bir söz zinciri oluşturulur.',
+    main:'1) Terazinin bir kefesine ekran etkinlikleri, diğer kefesine uyku, sokak/kutu oyunu, kitap, spor ve aile sohbeti yerleştirilerek denge bozulduğunda bedende neler olduğu (yorgunluk, sinirlilik, göz yanması) konuşulur. 2) “Paylaşılır / Gizli Kalır” oyununda ad-soyad, ev adresi, okul adı, fotoğraf ve şifre kartları sınıflandırılır; tanımadık kişilerin mesajlarına yanıt vermeden büyüklere haber verme kuralı pekiştirilir. 3) Öğrenciler çalışma kâğıdına ekran dışı 3 favori aktivitesini çizer/yazar.',
+    closing:'Öğrenciler kâğıtlarını aileleriyle paylaşıp birlikte “Ev Ekran Saati” belirlemek üzere eve götürür; öğretmen veli grubuna kısa denge mesajı iletir.',
+    questions:[
+      'Ekran terazisi bir tarafa fazla ağır bastığında uykun ve ruh hâlin nasıl etkileniyor?',
+      'İnternette ya da oyun sohbetinde hiç tanımadığın biri adını ve okulunu sorarsa ne yapmalısın?',
+      'Bu hafta ekran yerine denemek istediğin en eğlenceli 2 gerçek hayat etkinliği hangisi?'
+    ]
+  },
+  {
+    id:'guvenli-yardim-haritasi-ortaokul',
+    grade:'ortaokul', gradeLabel:'Ortaokul',
+    theme:'akran', themeLabel:'Akran İlişkileri & Zorbalık',
+    code:'160.02.07',
+    tymm:'Sosyal-Duygusal Gelişim · Güvenli Yardım Arama (SRP)',
+    title:'Güvenli Yardım Haritası',
+    summary:'Ortaokul öğrencilerinin akran dışlanması, baskı veya zorlayıcı bir okul durumunda başvurabileceği en az 2 güvenilir destek kaynağını ve somut bir yardım isteme cümlesini önceden planlamasını sağlar.',
+    goal:'Öğrenci kurgusal bir akran dışlanması veya baskı senaryosunda güvenli 2 yetişkin/kurum destek kaynağını belirler ve çekinmeden kullanabileceği 1 açık yardım cümlesi yazar.',
+    materials:['Kurgusal senaryo metni (“Teneffüste düzenli dışlanan öğrenci”)','“Kime Giderim? Ne Söylerim?” çıkış kartları','Okul içi destek yolları bilgilendirme şeması'],
+    warmup:'“Bir konuda sıkıştığımızda yardım istemeyi bazen neden erteleriz?” sorusu 3 dakikalık kısa beyin fırtınasıyla açılır (“ispiyoncu sanılma korkusu”, “çekinme” gibi engeller normalleştirilir).',
+    main:'1) Kurgusal senaryo okunur: “Bir öğrenci haftalardır teneffüste oyunlara alınmıyor ve hakkında alaycı fısıltılar dolaşıyor.” 2) Öğrenciler ikili gruplarda “İspiyonculuk ile Güvenlik Bildirimi Arasındaki Fark”ı tartışır (amaç başkasını zor durumda bırakmak değil, zararı durdurmaktır). 3) Her ikili 2 güvenilir destek kaynağı (okul psikolojik danışmanı, sınıf rehber öğretmeni, nöbetçi öğretmen, aile) ve net bir yardım cümlesi yazar (“Bir konuda desteğe ihtiyacım var, uygun olduğunuzda konuşabilir miyiz?”). 4) Gönüllüler cümleleri sesli prova eder. Kritik nokta: Gerçek kişisel olaylar sınıf önünde anlattırılmaz; ihtiyacı olanlar bireysel görüşmeye davet edilir.',
+    closing:'Öğrenciler çıkış kartına kendi 2 güvenli kaynağını yazar (toplanmaz, öğrenci kendinde saklar). PDR odasının yeri ve randevu yolu hatırlatılır.',
+    questions:[
+      'Zararı durdurmak için yetişkinden yardım istemek ile ispiyonculuk arasındaki temel fark nedir?',
+      'Okulda zorlandığın bir anda ilk konuşabileceğin 2 güvenilir yetişkin kimdir?',
+      'Yardım isterken kullanabileceğin en sade ve net cümle nasıl olabilir?'
+    ]
+  },
+  {
+    id:'bir-engel-iki-cozum-ortaokul',
+    grade:'ortaokul', gradeLabel:'Ortaokul',
+    theme:'akademik', themeLabel:'Sınav & Akademik Motivasyon',
+    code:'160.02.04',
+    tymm:'Eğitsel Rehberlik · Öz Düzenlemeli Öğrenme (TYMM)',
+    title:'Bir Engel, İki Çözüm (LGS & Çalışma Planı)',
+    summary:'Ortaokul öğrencilerinin ders çalışma planını aksatan en yaygın engeli (erteleme, dikkat dağılması, plansız başlama) gerçekçi biçimde tanımasını ve 2 uygulanabilir çözüm arasından seçim yapmasını sağlar.',
+    goal:'Öğrenci çalışma düzenindeki 1 temel engeli somutlaştırır, 2 uygulanabilir çözüm seçeneği geliştirir ve haftalık kontrol gününü yazılı olarak belirler.',
+    materials:['Kurgusal vaka kartı (“İki gün planının gerisinde kalan 8. sınıf öğrencisi”)','“Engelim – 2 Çözüm – İlk Adımım” A5 çalışma kâğıdı','Zamanlayıcı / tahta kalemi'],
+    warmup:'“Çalışma masasına oturmayı en çok ne geciktiriyor?” sorusuna öğrencilerden tek kelimelik yanıtlar alınır (telefon, yorgunluk, zor ders, nereden başlayacağını bilememe).',
+    main:'1) Kurgusal durum okunur: “Bir öğrenci iki gün planına uyamadı ve ‘artık yetişmez’ diyerek tüm haftayı bırakma noktasına geldi.” 2) İkili gruplar “ya hep ya hiç” tuzağı yerine uygulanabilir 2 alternatif çözüm yazar (ör. 15 dakikalık başlangıç kuralı, telefonu başka odaya bırakma, en kolay 5 soruyla ısınma). 3) Sınıfla çözümlerin gerçekçiliği değerlendirilir. 4) Her öğrenci kendi çalışma kâğıdına 1 kişisel engelini, seçtiği 1 somut çözümü ve haftalık kontrol gününü (ör. Pazar 18.00) yazar.',
+    closing:'Gönüllüler bu hafta deneyeceği tek küçük adımı paylaşır. “Mükemmel plan değil, sürdürülebilir küçük adım kazandırır” mesajıyla oturum kapatılır; velilere sonucu değil çabayı sormaları önerilir.',
+    questions:[
+      'Planın iki gün aksadığında “tamamen bırakmak” yerine geri dönmeni kolaylaştıracak en küçük adım nedir?',
+      'Seçtiğin iki çözümden bu hafta uygulaması en gerçekçi olan hangisi ve neden?',
+      'Bu adımı uygulayıp uygulamadığını haftanın hangi günü ve saatinde kontrol edeceksin?'
+    ]
+  },
+  {
+    id:'dijital-ayak-izi-ortaokul',
+    grade:'ortaokul', gradeLabel:'Ortaokul',
+    theme:'dijital', themeLabel:'Dijital Güvenlik & Teknoloji',
+    code:'160.02.07',
+    tymm:'Dijital Vatandaşlık · Siber Zorbalığı Önleme (SRP)',
+    title:'Dijital Ayak İzim ve Siber Zorbalığa Karşı 3 Adım',
+    summary:'Ortaokul öğrencilerinin çevrim içi paylaşımların kalıcılığını (dijital ayak izi) kavramasını ve siber zorbalıkla karşılaştığında uygulayacağı 3 güvenli müdahale adımını prova etmesini sağlar.',
+    goal:'Öğrenci siber zorbalık durumunda izlenmesi gereken 3 güvenli adımı (yanıt verme/karşılık verme, kanıt/ekran görüntüsü al ve engelle, güvenilir yetişkine bildir) örnek senaryoda doğru uygular.',
+    materials:['3 kurgusal dijital mesajlaşma/oyun grubu senaryo kartı','“Dur – Kanıt Al – Bildir” akış posteri','Grup çalışma kâğıtları'],
+    warmup:'Uygulayıcı bir kâğıda kalemle çizgi çizer, silgiyle silmeye çalışır ama iz kalır; “İnternette silinen bir paylaşım neden tamamen kaybolmaz?” sorusuyla dijital ayak izi açılır.',
+    main:'1) Sınıf 4–5 kişilik gruplara ayrılır; her gruba kurgusal bir dijital senaryo verilir (izinsiz fotoğraf paylaşımı, sınıf grubunda alay, oyun içi hakaret). 2) Gruplar şu 3 adımı senaryoya uygular: Adım A: Öfkeyle karşılık vermeme; Adım B: Ekran görüntüsü/kanıt alma ve engelleme; Adım C: Aile, okul PDR servisi veya idareye bildirme. 3) “Paylaşmadan Önce 3 Soru” filtresi (Doğru mu? İzin var mı? İncitici mi?) tahtaya yazılır. Kritik nokta: Gerçek sınıf WhatsApp gruplarındaki kişisel olaylar ifşa edilmez.',
+    closing:'Her grup “Güvenli Dijital Sınıf” için 1 ortak ilke söyler. Velilere çocuğun telefonunu gizlice karıştırmak yerine açık dijital güvenlik sohbeti yapmaları önerilir.',
+    questions:[
+      'Siber zorbalık mesajına öfkeyle karşılık vermek sorunu neden daha da büyütür?',
+      'Bir fotoğrafı ya da yorumu paylaşmadan önce kendine soracağın 3 kontrol sorusu nelerdir?',
+      'Dijital ortamda rahatsız edici bir durumla karşılaştığında izleyeceğin ilk 3 adım hangileridir?'
+    ]
+  },
+  {
+    id:'guclu-yonlerim-kariyer-ortaokul',
+    grade:'ortaokul', gradeLabel:'Ortaokul',
+    theme:'kariyer', themeLabel:'Kariyer & Hedef',
+    code:'160.02.06',
+    tymm:'Kariyer Gelişimi · İlgi, Yetenek ve Değer Farkındalığı',
+    title:'Güçlü Yönlerim ve Gelecek Meslek Haritam',
+    summary:'Ortaokul öğrencilerinin yalnızca sınav puanına odaklanmadan kendi ilgi alanlarını, güçlü yönlerini ve değerlerini keşfetmesini; üst öğrenim (lise türleri) ve meslek alanlarıyla bağ kurmasını sağlar.',
+    goal:'Öğrenci kendine ait 3 güçlü yönü, 2 ilgi alanını ve bunlarla ilişkili en az 2 meslek/lise alanını kişisel kariyer haritasında eşleştirir.',
+    materials:['“İlgi – Güçlü Yön – Değer – Meslek” 4 bölmeli çalışma kâğıdı','Lise türleri (Anadolu, Fen, Mesleki-Teknik, Sosyal Bilimler, İmam Hatip, Güzel Sanatlar/Spor) kısa özet kartları'],
+    warmup:'“Hiç sıkılmadan 1 saat boyunca uğraşabildiğin bir konu veya beceri nedir?” sorusuyla öğrencilerden hızlı örnekler alınır.',
+    main:'1) Öğrenciler 4 bölmeli kâğıda önce 3 güçlü yönünü (ör. problem çözme, ikna etme, çizim, mekanik merak, insanlara yardım), sonra 2 ilgi alanını ve kendisi için önemli 2 değeri (üretmek, düzenli gelir, yardım etmek, seyahat vb.) yazar. 2) Lise türlerinin hangi becerilere kapı açtığı kısaca tanıtılır (akademik ve mesleki eğitimin her ikisinin de değerli olduğu vurgulanır). 3) İkili eşler birbirinin kâğıdına bakıp “Bu güçlü yönlerle şu meslek/alan da sana çok yakışabilir” diyerek yeni fikirler ekler.',
+    closing:'Öğrenciler merak ettikleri 1 meslek hakkında hafta içinde bir yetişkinden veya güvenilir kaynaktan 3 bilgi araştırmak üzere küçük bir keşif görevi alır.',
+    questions:[
+      'Sadece popüler olduğu için değil, gerçekten sana uygun olduğu için ilgini çeken bir alan hangisi?',
+      'Güçlü yönlerin ile seçmeyi düşündüğün lise türü/meslek arasında nasıl bir bağ kurdun?',
+      'Merak ettiğin bir mesleği daha yakından tanımak için bu ay nasıl bir araştırma yapabilirsin?'
+    ]
+  },
+  {
+    id:'sinav-kaygisi-kanit-terazisi-lise',
+    grade:'lise', gradeLabel:'Lise',
+    theme:'akademik', themeLabel:'Sınav & Akademik Motivasyon',
+    code:'160.02.04',
+    tymm:'Akademik Gelişim · Sınav Kaygısı ve Bilişsel Esneklik',
+    title:'Sınav Kaygısı ve Düşünce–Kanıt Terazisi (YKS)',
+    summary:'Lise öğrencilerinin YKS ve yazılı sınavlar öncesi zihinde dönen felaketleştirme düşüncelerini (“Hiçbir şey yapamayacağım, her şey bitti”) kanıt inceleme yöntemiyle gerçekçi ve işlevsel düşüncelere dönüştürmesini sağlar.',
+    goal:'Öğrenci sınav kaygısını artıran en az 1 otomatik felaketleştirme düşüncesini tanır, 2 karşıt kanıt yazar ve sınav anında kullanabileceği 1 bedensel odaklanma tekniğini uygular.',
+    materials:['“Otomatik Düşünce – Kanıtlar – Dengeli Düşünce” çalışma formu','4–4–6 nefes egzersizi kısa rehber kartı'],
+    warmup:'“Sıfır kaygı mı yoksa yönetilebilir orta düzey kaygı mı performansı destekler?” sorusuyla kaygının tamamen düşman değil, aşırıya kaçtığında yönetilmesi gereken bir alarm olduğu konuşulur.',
+    main:'1) Tahtaya 3 tipik sınav düşüncesi yazılır (“Tek deneme kötü geldi, YKS’yi kazanamam”, “Unutursam rezil olurum”, “Herkes benden iyi”). 2) Sınıfça “Kanıt Terazisi” yapılır: Bu düşünceyi destekleyen kanıtlar ve aksini gösteren gerçek kanıtlar (daha önce başarılan sınavlar, gelişim sağlanan konular, kalan süre) karşılaştırılır. 3) Her öğrenci kendi formuna kendisini en çok zorlayan 1 sınav düşüncesini yazıp yerine gerçekçi-dengeli cümlesini üretir (“Bu denemede geometride eksiğim çıktı; haftada 2 gün 20 soruyla bunu kapatabilirim”). 4) Oturum sonunda 2 dakikalık 4–4–6 nefes ve 5-4-3-2-1 odaklanma egzersizi prova edilir.',
+    closing:'Gönüllüler “dengeli cümle” örneklerini paylaşır; uyku/dinlenme düzeni hatırlatılır ve yoğun kaygı yaşayan öğrenciler bireysel görüşmeye davet edilir.',
+    questions:[
+      'Deneme veya yazılı öncesinde aklından en sık geçen kaygı artırıcı cümle hangisi?',
+      'Bu düşüncenin aksini gösteren, geçmiş çabanla ilgili en az 2 somut kanıtın nedir?',
+      'Sınav anında zihnin dağıldığında seni yeniden soruya döndürecek 30 saniyelik rutin ne olacak?'
+    ]
+  },
+  {
+    id:'kariyer-degerler-pusulasi-lise',
+    grade:'lise', gradeLabel:'Lise',
+    theme:'kariyer', themeLabel:'Kariyer & Hedef',
+    code:'160.02.06',
+    tymm:'Kariyer Planlama · Alan/Dal ve Yükseköğretim Kararı (SRP)',
+    title:'Alan–Dal ve Kariyer Değerler Pusulası',
+    summary:'Lise öğrencilerinin alan/dal seçimi ve üniversite-meslek tercihlerinde çevre baskısı yerine kendi değerlerini, akademik yeterliklerini ve iş dünyası gerçeklerini dengeleyen karar matrisi oluşturmasını sağlar.',
+    goal:'Öğrenci kendi en önemli 3 kariyer değerini belirler ve ilgilendiği 2 bölüm/mesleği 4 nesnel ölçüte (ilgi, yetenek, çalışma koşulları, gelecek eğilimi) göre puanlayarak somut bir araştırma planı çıkarır.',
+    materials:['12 kariyer değeri listesi (özerklik, gelir, toplumsal fayda, yaratıcılık, istikrar, ekip çalışması vb.)','“2 Meslek Karşılaştırma Matrisi” çalışma kâğıdı'],
+    warmup:'“Bir mesleği sadece 1 günlüğüne deneyimleme şansın olsa hangisini seçerdin ve neden?” sorusuyla ısınma sohbeti açılır.',
+    main:'1) Öğrenciler 12 değer listesinden kendileri için vazgeçilmez ilk 3 değeri seçer. 2) İlgilendikleri 2 üniversite bölümü veya mesleği matriste 1–5 arası 4 ölçütle değerlendirir: Ders ilgisi, kişisel yatkınlık, seçilen 3 değerle uyum, mezuniyet sonrası çalışma koşulları. 3) “Aile beklentisi vs. Kendi hedefim” dengesinde yapıcı konuşma ipuçları paylaşılır (somut veri ve araştırma ile aileyle konuşma). 4) Öğrenciler yükseköğretim program atlası (YÖK Atlas) veya meslek uzmanıyla görüşme içeren 2 haftalık araştırma adımı yazar.',
+    closing:'Öğrencilerden “bugün kariyerimle ilgili netleşen 1 nokta” paylaşımı alınır; bireysel tercih/alan danışmanlığı için PDR randevu takvimi duyurulur.',
+    questions:[
+      'Seçtiğin 3 temel değer ile düşündüğün meslek/bölüm ne kadar örtüşüyor?',
+      'Karar verirken en çok kendi araştırman mı yoksa çevrenin beklentileri mi belirleyici oluyor?',
+      'Önümüzdeki 2 hafta içinde hedeflediğin bölüm hakkında hangi somut veriyi (ders programı, çalışma ortamı, taban puan) araştıracaksın?'
+    ]
+  },
+  {
+    id:'stres-ve-saglikli-sinirlar-lise',
+    grade:'lise', gradeLabel:'Lise',
+    theme:'duygu', themeLabel:'Duygu Düzenleme',
+    code:'160.02.08',
+    tymm:'Psikososyal Koruma · Stres Yönetimi ve Hayır Diyebilme',
+    title:'Stresle Baş Etme ve Sağlıklı Sınırlar Atölyesi',
+    summary:'Lise öğrencilerinin akademik ve sosyal stres kaynaklarını ayırt etmesini, akran baskısına suçluluk duymadan “hayır” diyebilme becerisini ve haftalık koruyucu öz-bakım planını geliştirmesini sağlar.',
+    goal:'Öğrenci kontrol edebildiği ve edemediği stres kaynaklarını sınıflandırır, akran baskısına yönelik 2 sağlıklı “hayır” cümlesi geliştirir ve haftalık 3 maddelik öz-bakım planı hazırlar.',
+    materials:['“Kontrol Çemberi” (İç Çember / Dış Çember) çalışma kâğıdı','4 kurgusal akran baskısı senaryo kartı'],
+    warmup:'Öğrenciler son 1 haftadaki stres düzeylerini 1’den 10’a kadar sessizce kâğıda yazar; stresin bedensel, zihinsel ve duygusal sinyalleri kısaca özetlenir.',
+    main:'1) Her öğrenci stres kaynaklarını “Kontrol Çemberi”ne yerleştirir: İç çember (uyku, planlama, yardım isteme, sınır koyma) ve dış çember (başkalarının tepkileri, geçmiş olaylar). Enerjiyi iç çembere yönlendirme konuşulur. 2) 4 akran baskısı senaryosunda (istenmeyen bir riske katılma, ders/zaman sınırını zorlama vb.) üç iletişim stili karşılaştırılır: Pasif, Saldırgan ve Atılgan (sağlıklı sınır). 3) Küçük gruplar her senaryo için net, gerekçesiz veya kısa gerekçeli atılgan “hayır” cümleleri üretir (“Ben katılmıyorum, başka zaman görüşürüz”). 4) Öğrenciler haftalık 3 maddelik koruyucu öz-bakım rutini yazar.',
+    closing:'“Kendi sınırını korumak bencillik değil, sağlıklı ilişkinin temelidir” özetiyle oturum tamamlanır; yoğun tükenmişlik/stres yaşayanlar için PDR servisi hatırlatılır.',
+    questions:[
+      'Şu an enerjinin büyük kısmını kontrol edebildiğin iç çembere mi yoksa kontrol edemediğin dış çembere mi harcıyorsun?',
+      'Arkadaş ilişkilerinde istemediğin bir şeye “hayır” demeni en çok ne zorlaştırıyor?',
+      'Bu hafta zihnini ve bedenini dinlendirmek için takvimine ekleyeceğin 2 koruyucu öz-bakım adımı nedir?'
+    ]
+  }
+];
+
+const DRAFT_KEY='kapsarota_etkinlik_v1';
+const DEFAULTS={
+  aGov:'[İL / İLÇE] KAYMAKAMLIĞI',
+  aSchool:'[OKUL / KURUM ADI] MÜDÜRLÜĞÜ',
+  aYear:'2026–2027',
+  aClass:'6/A',
+  aDuration:'40 dk / 1 Ders Saati',
+  aPractitioner:'[Uygulayıcı Adı Soyadı]',
+  aNote:''
+};
+
+const els={
+  search:document.getElementById('actSearch'),
+  count:document.getElementById('actCount'),
+  reset:document.getElementById('actReset'),
+  empty:document.getElementById('actEmpty'),
+  grid:document.getElementById('actGrid'),
+  printSheet:document.getElementById('printActivitySheet'),
+  toast:document.getElementById('krToast')
+};
+Object.keys(DEFAULTS).forEach(k=>{els[k]=document.getElementById(k);});
+
+let activeGrade='all', activeTheme='all', toastTimer;
+
+function esc(s){
+  return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function notify(msg){
+  els.toast.textContent=msg;
+  els.toast.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{els.toast.hidden=true;},2600);
+}
+function loadDraft(){
+  try{
+    const raw=localStorage.getItem(DRAFT_KEY);
+    if(!raw) return;
+    const d=JSON.parse(raw);
+    Object.keys(DEFAULTS).forEach(k=>{if(typeof d[k]==='string') els[k].value=d[k];});
+  }catch(_){}
+}
+function saveDraft(){
+  try{
+    const d={};
+    Object.keys(DEFAULTS).forEach(k=>{d[k]=els[k].value;});
+    localStorage.setItem(DRAFT_KEY,JSON.stringify(d));
+  }catch(_){}
+}
+
+function buildActivitySheetHtml(a){
+  const gov=esc(els.aGov.value.trim()||DEFAULTS.aGov);
+  const school=esc(els.aSchool.value.trim()||DEFAULTS.aSchool);
+  const year=esc(els.aYear.value.trim()||DEFAULTS.aYear);
+  const cls=esc(els.aClass.value.trim()||DEFAULTS.aClass);
+  const dur=esc(els.aDuration.value.trim()||DEFAULTS.aDuration);
+  const prac=esc(els.aPractitioner.value.trim()||DEFAULTS.aPractitioner);
+  const note=els.aNote.value.trim();
+
+  return '<div class="a4-head"><p>T.C.<br>'+gov+'<br>'+school+'</p><h3>SINIF REHBERLİĞİ / GRUP ETKİNLİĞİ UYGULAMA FÖYÜ (3 AŞAMALI)</h3></div>'+
+    '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:8pt 0 5pt">1. ETKİNLİK KÜNYESİ</h4>'+
+    '<table><tbody>'+
+    '<tr><th style="width:24%">Etkinlik Adı</th><td colspan="3"><strong>'+esc(a.title)+'</strong></td></tr>'+
+    '<tr><th>Kademe / Sınıf-Şube</th><td>'+esc(a.gradeLabel)+' · '+cls+'</td><th style="width:22%">Öğretim Yılı / Süre</th><td>'+year+' · '+dur+'</td></tr>'+
+    '<tr><th>Gelişim / TYMM Alanı</th><td>'+esc(a.tymm)+'</td><th>SSDP Dosya Kodu</th><td>'+esc(a.code)+'</td></tr>'+
+    '<tr><th>Tematik Alan</th><td>'+esc(a.themeLabel)+'</td><th>Uygulayıcı</th><td>'+prac+'</td></tr>'+
+    '</tbody></table>'+
+    '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:10pt 0 5pt">2. KAZANIM / ÖLÇÜLEBİLİR HEDEF VE GEREKLİ MATERYALLER</h4>'+
+    '<p style="margin:0 0 5pt"><strong>Kazanım / Hedef:</strong> '+esc(a.goal)+'</p>'+
+    '<p style="margin:0 0 3pt"><strong>Gerekli Materyaller:</strong></p>'+
+    '<ul style="margin:2pt 0 8pt;padding-left:18pt">'+a.materials.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>'+
+    '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:10pt 0 5pt">3. AŞAMA 1 — ISINMA (5 dk)</h4>'+
+    '<p style="margin:0 0 8pt">'+esc(a.warmup)+'</p>'+
+    '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:10pt 0 5pt">4. AŞAMA 2 — ANA UYGULAMA (25 dk)</h4>'+
+    '<p style="margin:0 0 8pt">'+esc(a.main)+'</p>'+
+    '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:10pt 0 5pt">5. AŞAMA 3 — PAYLAŞIM VE KAPANIŞ (10 dk)</h4>'+
+    '<p style="margin:0 0 8pt">'+esc(a.closing)+'</p>'+
+    '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:10pt 0 5pt">6. DEĞERLENDİRME SORULARI VE GÖZLEM / UYGULAMA NOTU</h4>'+
+    '<ol style="margin:3pt 0 8pt;padding-left:18pt">'+a.questions.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>'+
+    (note?'<p style="margin:0 0 6pt"><strong>Sınıf İçi Uyarlama / Ek Not:</strong> '+esc(note).replace(/\n/g,'<br>')+'</p>':'')+
+    '<p style="margin:6pt 0 3pt"><strong>Uygulama Sonrası Gözlem ve Değerlendirme Notu (Anonim / Sınıf Düzeyi):</strong></p>'+
+    '<div style="border-bottom:1pt dotted #999;height:20pt;margin-bottom:5pt"></div>'+
+    '<div style="border-bottom:1pt dotted #999;height:20pt;margin-bottom:5pt"></div>'+
+    '<div style="border-bottom:1pt dotted #999;height:20pt;margin-bottom:10pt"></div>'+
+    '<table><thead><tr><th style="width:50%;text-align:center">Uygulayıcı (Psikolojik Danışman / Sınıf Rehber Öğrt.)</th><th style="width:50%;text-align:center">Uygulama Tarihi &amp; Sınıf Katılım Notu</th></tr></thead><tbody><tr><td style="height:36pt;text-align:center">'+prac+'<br><span style="font-size:8.5pt;color:#555">İmza</span></td><td style="height:36pt;text-align:center">[__.__.____] · Katılan Öğrenci Sayısı: [___]</td></tr></tbody></table>'+
+    '<p style="margin-top:8pt;padding-top:5pt;border-top:1pt solid #999;font-size:8.5pt;color:#555"><strong>KVKK &amp; Gönüllülük Şerhi:</strong> Bu etkinlik föyü KapsaRota üzerinde yerel olarak üretilmiştir. Paylaşım gönüllülük esasına dayanır; kişisel hassas durumlar sınıf içinde açtırılmaz, bireysel destek ihtiyacı fark edilen öğrenci gizlilik ilkesiyle okul PDR servisine yönlendirilir. (SSDP '+esc(a.code)+')</p>';
+}
+
+function downloadActivityWord(a){
+  const wordHtml='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+esc(a.title)+' - Etkinlik Föyü</title><style>@page{size:A4;margin:1.5cm 1.5cm}body{font-family:Calibri,Arial,sans-serif;font-size:10pt;line-height:1.44;color:#111}.a4-head{text-align:center;border-bottom:1.5pt solid #222;padding-bottom:6pt;margin-bottom:8pt}.a4-head p{margin:0;font-weight:bold;font-size:10.8pt}.a4-head h3{margin:5pt 0 0;font-size:11.8pt;color:#481332}table{width:100%;border-collapse:collapse;margin:7pt 0;font-size:9.3pt}th,td{border:1pt solid #888;padding:4.5pt 6pt;text-align:left;vertical-align:top}th{background:#f5ecf1;color:#481332}</style></head><body>'+buildActivitySheetHtml(a)+'<\/body><\/html>';
+  const url=URL.createObjectURL(new Blob(['\ufeff',wordHtml],{type:'application/msword;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='KapsaRota-Etkinlik-'+a.id+'.doc';
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  notify('A4 Etkinlik Föyü (.doc) indirildi: '+a.title);
+}
+
+function renderActivities(){
+  const q=els.search.value.trim().toLocaleLowerCase('tr');
+  const list=ACTIVITIES.filter(a=>{
+    const okG=activeGrade==='all'||a.grade===activeGrade;
+    const okT=activeTheme==='all'||a.theme===activeTheme;
+    const hay=(a.title+' '+a.gradeLabel+' '+a.themeLabel+' '+a.tymm+' '+a.code+' '+a.summary+' '+a.goal+' '+a.warmup+' '+a.main).toLocaleLowerCase('tr');
+    const okQ=!q||hay.includes(q);
+    return okG&&okT&&okQ;
+  });
+
+  els.count.textContent=list.length+' / '+ACTIVITIES.length+' etkinlik';
+  els.empty.hidden=list.length>0;
+  els.reset.hidden=(activeGrade==='all'&&activeTheme==='all'&&!q);
+
+  els.grid.innerHTML=list.map(a=>
+    '<article class="act-card" data-act-id="'+a.id+'">'+
+      '<div class="act-top">'+
+        '<span class="pill grade">'+esc(a.gradeLabel)+'</span>'+
+        '<span class="pill theme">'+esc(a.themeLabel)+'</span>'+
+        '<span class="pill meta">40 dk · '+esc(a.code)+'</span>'+
+      '</div>'+
+      '<h3>'+esc(a.title)+'</h3>'+
+      '<p class="act-tymm">'+esc(a.tymm)+'</p>'+
+      '<p class="act-desc">'+esc(a.summary)+'</p>'+
+      '<div class="stage-mini">'+
+        '<div><strong>Isınma (5 dk):</strong> '+esc(a.warmup.slice(0,95))+'…</div>'+
+        '<div><strong>Ana Uygulama (25 dk):</strong> '+esc(a.main.slice(0,105))+'…</div>'+
+        '<div><strong>Paylaşım &amp; Kapanış (10 dk):</strong> '+esc(a.closing.slice(0,95))+'…</div>'+
+      '</div>'+
+      '<details class="act-more"><summary>Kazanım, Materyaller ve 3 Değerlendirme Sorusunu Gör</summary>'+
+        '<p style="margin:6px 0 4px;font-size:12.8px"><strong>Hedef:</strong> '+esc(a.goal)+'</p>'+
+        '<p style="margin:4px 0 2px;font-size:12.6px"><strong>Materyaller:</strong></p><ul>'+a.materials.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>'+
+        '<p style="margin:6px 0 2px;font-size:12.6px"><strong>Değerlendirme Soruları:</strong></p><ol>'+a.questions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>'+
+      '</details>'+
+      '<div class="act-actions">'+
+        '<button type="button" class="btn primary sm" data-dl-act="'+a.id+'">📄 A4 Etkinlik Föyü (Word .doc)</button>'+
+        '<button type="button" class="btn sm" data-print-act="'+a.id+'">🖨️ Yazdır</button>'+
+      '</div>'+
+    '</article>'
+  ).join('');
+
+  els.grid.querySelectorAll('[data-dl-act]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const a=ACTIVITIES.find(x=>x.id===btn.dataset.dlAct);
+      if(a) downloadActivityWord(a);
+    });
+  });
+  els.grid.querySelectorAll('[data-print-act]').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const a=ACTIVITIES.find(x=>x.id===btn.dataset.printAct);
+      if(!a) return;
+      document.body.classList.remove('print-pano-only');
+      els.printSheet.innerHTML=buildActivitySheetHtml(a);
+      document.body.classList.add('print-activity-only');
+      window.print();
+    });
+  });
+}
+
+window.addEventListener('afterprint',()=>{
+  document.body.classList.remove('print-activity-only');
+});
+
+document.querySelectorAll('[data-act-grade]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activeGrade=btn.dataset.actGrade;
+    document.querySelectorAll('[data-act-grade]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.actGrade===activeGrade?'true':'false'));
+    renderActivities();
+  });
+});
+document.querySelectorAll('[data-act-theme]').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    activeTheme=btn.dataset.actTheme;
+    document.querySelectorAll('[data-act-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.actTheme===activeTheme?'true':'false'));
+    renderActivities();
+  });
+});
+els.search.addEventListener('input',renderActivities);
+els.reset.addEventListener('click',()=>{
+  activeGrade='all';activeTheme='all';els.search.value='';
+  document.querySelectorAll('[data-act-grade]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.actGrade==='all'?'true':'false'));
+  document.querySelectorAll('[data-act-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.actTheme==='all'?'true':'false'));
+  renderActivities();
+});
+Object.keys(DEFAULTS).forEach(k=>{
+  els[k].addEventListener('input',saveDraft);
+});
+
+loadDraft();
+renderActivities();
+})();
+</script>
+<script src="rotaai.js" defer></script>
+</body>
+</html>
