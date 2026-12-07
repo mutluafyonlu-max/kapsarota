@@ -246,6 +246,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <div class="actions">
       <button type="button" class="btn primary" id="genBulkBtn">📋 Toplu Sınıf Listesi Oluştur</button>
       <button type="button" class="btn" id="dlBulkDocx">📄 Toplu Sınıf Görüşlerini Word (.docx) İndir</button>
+      <button type="button" class="btn" id="dlBulkXlsx" style="border-color:#155e38;color:#155e38">📊 Toplu Görüşler Excel (.xlsx)</button>
     </div>
     <div class="table-scroll" id="bulkWrap" hidden></div>
   </section>
@@ -254,7 +255,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <div class="eyebrow" style="color:#761c4c">Sıkça Sorulan Sorular</div>
     <h2 id="faqTitle">Karne Görüşü ve TYMM Gelişim Raporu Hakkında</h2>
     <div class="faq-list">
-      <details class="faq-item" open><summary>Çıktılar Microsoft Word'de uyarı vermeden açılıyor mu?</summary><p>Evet. KapsaRota'nın yeni OOXML motoru (<code>kr-docx.js</code>) sayesinde belgeler doğrudan gerçek <strong>.docx</strong> formatında üretilir; Word, LibreOffice ve Google Dokümanlar'da güvenlik uyarısı olmadan açılır.</p></details>
+      <details class="faq-item" open><summary>Çıktılar Microsoft Word ve Excel'de uyarı vermeden açılıyor mu?</summary><p>Evet. KapsaRota'nın yerleşik OOXML motorları (<code>kr-docx.js</code> ve <code>kr-xlsx.js</code>) sayesinde belgeler doğrudan gerçek <strong>.docx</strong> ve <strong>.xlsx</strong> formatında üretilir; güvenlik uyarısı olmadan açılır.</p></details>
       <details class="faq-item"><summary>Karne görüşünde neden sonuç yerine çaba dili kullanılıyor?</summary><p>Gelişim odaklı zihniyet (growth mindset) araştırmaları, "çok zekisin" veya "tembelsin" gibi sabit etiketler yerine çabayı, stratejiyi ve somut sonraki adımı vurgulayan geri bildirimlerin akademik dayanıklılığı artırdığını göstermektedir.</p></details>
       <details class="faq-item"><summary>Okul Öncesi TYMM gelişim alanları kapsanıyor mu?</summary><p>Evet. Okul Öncesi + Ayrıntılı TYMM Gelişim Raporu seçildiğinde dil/erken okuryazarlık, matematik-keşif, sosyal-duygusal (SDB) ve öz bakım/motor gelişimi 4 ayrı başlıkta yapılandırılır.</p></details>
       <details class="faq-item"><summary>Toplu listede aynı profildeki öğrencilere aynı cümle mi yazılıyor?</summary><p>Hayır. Her profil için birden fazla özgün varyasyon havuzu döngüsel olarak kullanılır; böylece sınıf içinde birbirinin kopyası karne görüşleri oluşmaz.</p></details>
@@ -267,6 +268,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
 <script src="kr-docx.js" defer></script>
+<script src="kr-xlsx.js" defer></script>
 <script>
 (function(){'use strict';
 const mobBtn=document.getElementById('krMobToggle'), navLinks=document.getElementById('krNavLinks');
@@ -397,6 +399,17 @@ $('dlBulkDocx').addEventListener('click',()=>{
   window.KR_DOCX.downloadHtmlAsDocx('KapsaRota-Sinif-Karne-Gorusleri.docx','Toplu Karne Görüşleri',html);
   notify('Toplu sınıf karne görüşleri (.docx) indirildi.');
 });
+const dlBulkXlsx=$('dlBulkXlsx');
+if(dlBulkXlsx){
+  dlBulkXlsx.addEventListener('click',()=>{
+    if(!lastBulkRows.length) $('genBulkBtn').click();
+    if(!lastBulkRows.length || !window.KR_XLSX) return;
+    const rows=[['#','Öğrenci Kodu','Profil','e-Okul Karne / Gelişim Görüşü','Karakter Sayısı','≤280 Uygunluk']];
+    lastBulkRows.forEach(r=>rows.push([r.no, r.code, r.prof, r.text, r.len, r.len<=280?'Uygun':'Uzun']));
+    window.KR_XLSX.downloadWorkbook('KapsaRota-Sinif-Karne-Gorusleri.xlsx', [{name:'Karne Görüşleri', rows}]);
+    notify('Toplu sınıf karne görüşleri gerçek Excel (.xlsx) olarak indirildi.');
+  });
+}
 
 renderSingle(false);
 })();

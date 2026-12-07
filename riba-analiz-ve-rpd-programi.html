@@ -200,7 +200,8 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
   <section id="ribaResult" aria-labelledby="resTitle">
     <div class="actions no-print" style="margin-top:0;margin-bottom:12px">
       <button type="button" class="btn primary" id="dlRibaDocx">📄 RİBA Analiz &amp; Yıllık RPD Programı (.docx) İndir</button>
-      <button type="button" class="btn" id="printRibaBtn">🖨️ Yazdır / PDF</button>
+      <button type="button" class="btn" id="dlRibaXlsx" style="border-color:#155e38;color:#155e38">📊 RİBA &amp; RPD Excel (.xlsx)</button>
+      <button type="button" class="btn" id="printRibaBtn">🖨️ Yerel A4 PDF / Yazdır</button>
       <a class="btn wa" href="https://wa.me/?text=R%C4%B0BA%20Sonu%C3%A7%20Analizi%20ve%2010%20Ayl%C4%B1k%20Okul%20Y%C4%B1ll%C4%B1k%20RPD%20Program%C4%B1%20Olu%C5%9Fturucu%20(%C3%9Ccretsiz%20.docx)%3A%20https%3A%2F%2Fwww.kapsarota.com%2Friba-analiz-ve-rpd-programi.html" target="_blank" rel="noopener noreferrer">💬 Meslektaşınla Paylaş</a>
     </div>
     <h2 id="resTitle">Analiz Özeti, Öncelikli 3 Okul Hedefi ve 10 Aylık RPD Takvimi</h2>
@@ -212,7 +213,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <h2 id="faqTitle">RİBA Analizi ve Yıllık RPD Programı Hakkında</h2>
     <div class="faq-list">
       <details class="faq-item" open><summary>Ağırlıklı öncelik skoru nasıl hesaplanıyor?</summary><p>Öğrenci bildirimi (%45), öğretmen gözlemi (%30) ve veli bildirimi (%25) ağırlıklandırılarak okulun en gerçekçi 3 öncelik alanı otomatik sıralanır.</p></details>
-      <details class="faq-item"><summary>Bu çıktı doğrudan RPD Yürütme Komisyonu dosyasına konabilir mi?</summary><p>Evet. Kurum antetli gerçek Word (.docx) belgesinde RİBA tablosu, seçilen 3 okul özel hedefi, 10 aylık çalışma takvimi ve Psikolojik Danışman / Okul Müdürü onay bloğu hazır gelir.</p></details>
+      <details class="faq-item"><summary>Bu çıktı doğrudan RPD Yürütme Komisyonu dosyasına konabilir mi?</summary><p>Evet. Kurum antetli gerçek Word (.docx) ve Excel (.xlsx) belgelerinde RİBA tablosu, seçilen 3 okul özel hedefi, 10 aylık çalışma takvimi ve Psikolojik Danışman / Okul Müdürü onay bloğu hazır gelir.</p></details>
       <details class="faq-item"><summary>Komisyon toplantı tutanaklarına nereden ulaşabilirim?</summary><p>Eylül, Şubat ve Haziran RPD Yürütme Komisyonu tutanakları için <a href="pdr-toplanti-ve-mevzuat.html">RPD Komisyonu ve Mevzuat</a> sayfasını kullanabilirsiniz.</p></details>
       <details class="faq-item"><summary>Verilerim sunucuya gönderiliyor mu?</summary><p>Hayır. RİBA yüzdeleriniz yalnızca kendi tarayıcınızda işlenir.</p></details>
       <details class="faq-item"><summary>160 SSDP dosya kodunda nereye kaldırılır?</summary><p>RİBA raporu <strong>160.02.01</strong>, Okul Yıllık RPD Programı ise <strong>160.02.02</strong> klasöründe saklanır.</p></details>
@@ -224,6 +225,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
 <script src="kr-docx.js" defer></script>
+<script src="kr-xlsx.js" defer></script>
 <script>
 (function(){'use strict';
 const mobBtn=document.getElementById('krMobToggle'), navLinks=document.getElementById('krNavLinks');
@@ -309,7 +311,31 @@ $('dlRibaDocx').addEventListener('click',()=>{
   window.KR_DOCX.downloadHtmlAsDocx('KapsaRota-RIBA-Analiz-Yillik-RPD-Programi.docx','RİBA Analiz ve Yıllık RPD Programı',lastReportHtml);
   notify('Gerçek Word (.docx) RİBA & Yıllık RPD Programı indirildi.');
 });
-$('printRibaBtn').addEventListener('click',()=>window.print());
+const dlRibaXlsx=$('dlRibaXlsx');
+if(dlRibaXlsx){
+  dlRibaXlsx.addEventListener('click',()=>{
+    renderReport();
+    if(!window.KR_XLSX) return;
+    const scored=DOMAINS.map(d=>({...d, score:Math.round(d.s*0.45+d.t*0.30+d.v*0.25), gap:Math.abs(d.s-d.v)})).sort((a,b)=>b.score-a.score);
+    const s1=[['Sıra','RPD Alanı','Öğrenci (%)','Öğretmen (%)','Veli (%)','Ağırlıklı Skor','Öğrenci-Veli Farkı','Öncelik / Uyarı']];
+    scored.forEach((d,i)=>s1.push([i+1, d.name, d.s, d.t, d.v, d.score, d.gap, (i<3?'İlk 3 Okul Hedefi':'İzleme')+(d.gap>=25?' · Algı Farkı ≥25':'')]));
+    const s2=[['Ay','Planlanan Faaliyet','Hedef Kitle / Sorumlu','160 SSDP Kodu']];
+    document.querySelectorAll('#ribaOut table:last-of-type tbody tr').forEach(tr=>{
+      const tds=Array.from(tr.querySelectorAll('td')).map(td=>td.textContent.trim());
+      if(tds.length>=4) s2.push(tds.slice(0,4));
+    });
+    window.KR_XLSX.downloadWorkbook('KapsaRota-RIBA-Analiz-ve-RPD.xlsx', [
+      {name:'RİBA Paydaş Analizi', rows:s1},
+      {name:'10 Aylık RPD Takvimi', rows:s2}
+    ]);
+    notify('RİBA Analiz ve RPD Takvimi gerçek Excel (.xlsx) olarak indirildi.');
+  });
+}
+$('printRibaBtn').addEventListener('click',()=>{
+  renderReport();
+  if(window.KR_DOCX && typeof window.KR_DOCX.exportPdf==='function') window.KR_DOCX.exportPdf('RİBA Analiz ve Yıllık RPD Programı', lastReportHtml, {landscape:false});
+  else window.print();
+});
 
 renderInputs();
 renderReport();

@@ -302,6 +302,22 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       <div id="rosterList" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;font-size:13px;color:#5d4e63">Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Kaydet / Güncelle"ye basın (50 öğrenciye kadar yerel saklanır).</div>
     </div>
 
+    <details id="ramPrintIdentityPanel" class="no-print" style="margin-top:12px;padding:12px 15px;border:1.5px solid #86efac;border-radius:12px;background:#f4fdf7">
+      <summary style="cursor:pointer;font-weight:800;font-size:14px;color:#14532d">🖨️ İmzaya Hazır Çıktı İçin Geçici Kimlik &amp; RAM Bilgileri (Sadece RAM’de · Asla Kaydedilmez!)</summary>
+      <p style="font-size:13px;color:#166534;margin:8px 0 10px"><strong>KVKK Garantisi:</strong> Aşağıdaki alanlar <em>tarayıcı belleğine (localStorage), JSON yedeğine veya sunucuya kesinlikle yazılmaz</em>. Yalnızca indireceğiniz <strong>.docx / A4 PDF</strong> belgesini elle düzenlemeden doğrudan kurula imzalatabilmeniz için çıktı anında belgeye işlenir.</p>
+      <div class="form-grid" style="margin-top:6px">
+        <label class="field">Öğrenci Adı Soyadı (İsteğe Bağlı)<input type="text" id="ramStudentName" value="" placeholder="Boş bırakılırsa anonim kod kullanılır" autocomplete="off" spellcheck="false"></label>
+        <label class="field">Okul No / T.C. Kimlik No (İsteğe Bağlı)<input type="text" id="ramStudentId" value="" placeholder="Örn: Okul No 412" autocomplete="off" spellcheck="false"></label>
+        <label class="field">Sınıf / Şube<input type="text" id="ramStudentClass" value="" placeholder="Örn: 5/A" autocomplete="off" spellcheck="false"></label>
+        <label class="field">RAM Karar Tarihi ve Sayısı<input type="text" id="ramDecision" value="" placeholder="Örn: 12.09.2026 / E-12345" autocomplete="off" spellcheck="false"></label>
+        <label class="field">Veli / Yasal Temsilci Adı Soyadı<input type="text" id="ramParentName" value="" placeholder="İmza bloğuna otomatik yazılır" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;color:#14532d;cursor:pointer"><input type="checkbox" id="ramAutoWipe" checked> İndirme / PDF sonrasında kimlik alanlarını bellekten otomatik sil</label>
+        <button type="button" class="btn" id="ramWipeBtn" style="padding:5px 11px;font-size:12.5px;border-color:#86efac;color:#14532d">🧹 Kimlik Alanlarını Şimdi Temizle</button>
+      </div>
+    </details>
+
     <h3 style="margin-top:20px" id="step2Title">2. Adım · Öğrenme Çıktılarını 1–5 Arası Puanlayın</h3>
     <div class="note" style="margin:8px 0 12px"><strong>1–5 Puanlama Ölçütü ve Otomatik Hedef Karar Kuralı:</strong><br>• <strong>1 Puan (%0–20):</strong> Beceriyi sergileyemez; tam model ve fiziksel/görsel destek gerekir → <em>6 haftalık öncelikli hedefe eklenir.</em><br>• <strong>2 Puan (%21–40):</strong> Yoğun ipucu ve modelleme ile başlatır → <em>6 haftalık öncelikli hedefe eklenir.</em><br>• <strong>3 Puan (%41–60):</strong> Sözel veya görsel ipucuyla uygular → <em>4 haftalık öncelikli hedefe eklenir.</em><br>• <strong>4 Puan (%61–79):</strong> Kısmen bağımsız yapar → <em>Güçlü yanlara yazılır, pekiştirme önerilir.</em><br>• <strong>5 Puan (%80+):</strong> İki ardışık gözlemde bağımsız yapar → <em>Ölçüt karşılandığı için hedefe eklenmez.</em></div><div class="legend">
       <span><strong>1:</strong> Tam destek gerekir</span>
@@ -329,6 +345,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       <button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (8 Evrak · Gerçek .docx)</button>
       <button type="button" class="btn primary" id="dlHolidayBopDoc" style="background:#155e38;border-color:#155e38">📅 Tatil Atlayan Haftalık BÖP Planı (.docx)</button>
       <button type="button" class="btn" id="dlBepDoc">Sadece Ana Plan (.docx)</button>
+      <button type="button" class="btn" id="dlBepXlsx" style="border-color:#155e38;color:#155e38">📊 Excel (.xlsx) İzleme &amp; Klasör</button>
       <button type="button" class="btn" id="printBep">🖨️ Yerel A4 PDF / Yazdır</button>
       <button type="button" class="btn" id="saveBepLocal">Tarayıcıya Kaydet (Yerel)</button><button type="button" class="btn" id="exportBepJson">Yedek İndir (.json)</button><label class="btn" style="cursor:pointer;margin:0">Yedek Yükle (.json)<input type="file" id="importBepJson" accept=".json,application/json" hidden></label><button type="button" class="btn" id="copyBep">Metni Kopyala</button>
       <a class="btn" style="background:#ecfdf3;color:#14532d;border-color:#86efac;text-decoration:none" href="https://wa.me/?text=2026%E2%80%932027%20TYMM%20uyumlu%20%C3%BCcretsiz%2C%20%C3%BCyeliksiz%20Otomatik%20BEP%2FZEP%20ve%208%20Evrakl%C4%B1k%20Word%20Dosyas%C4%B1%20Olu%C5%9Fturucu%3A%20https%3A%2F%2Fwww.kapsarota.com%2Fotomatik-bep-olusturucu.html" target="_blank" rel="noopener noreferrer">💬 WhatsApp’ta Paylaş</a>
@@ -350,7 +367,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
   </section>
 <div class="no-print" style="margin-top:10px;font-size:12.5px;color:#5d4e63">📅 <strong>Son mevzuat kontrolü:</strong> 7 Aralık 2026 · <em>Üyeliksiz araçlarda form verileri yalnızca tarayıcınızda işlenir.</em></div></main>
 
-<footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a> · <a href="yeni-calismalarimiz.html">15 Vakalık BEP/Tedbir Bankası</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
+<footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a> · <a href="yeni-calismalarimiz.html">30 Vakalık BEP/Tedbir Bankası</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
 <script src="kr-tymm-codes.js"></script>
@@ -869,7 +886,17 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
 
   const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. ['+escHtml(t.code)+'] '+escHtml(t.name)+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
 
-  lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+escHtml(schoolVal)+'</div><h2 style="margin:4px 0 2px">'+escHtml(lastTitle)+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+escHtml(pType)+' · '+escHtml(diffLabel)+'</div><div><strong>Müfredat Çerçevesi:</strong> '+escHtml(curLabel)+'</div><div><strong>Profil / Uyarlama:</strong> '+escHtml(diagLabel)+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+escHtml(dateRange)+'</div><div><strong>Eğitim Ortamı:</strong> '+escHtml(envVal)+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+escHtml(respVal)+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+escHtml(perfText)+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+escHtml(col2Title)+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+escHtml(col4Title)+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav, Destek Eğitim Hizmeti ve Davranış Düzenlemeleri (MEB Md. 20)</h3><p><strong>Sınıf İçi &amp; Sınav Uyarlaması:</strong> '+escHtml(ADAPTS[diagEl.value]||'')+'</p><p><strong>Destek Eğitim Hizmetinin Türü, Süresi ve Sağlayıcısı:</strong> '+escHtml(supportSvc)+' — Sorumlu: '+escHtml(respVal)+'</p><p><strong>Davranış Problemlerini Önleyici / Olumlu Davranış Desteği:</strong> '+escHtml(behavTxt)+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+escHtml(fmtDate(startRaw))+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge bir <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurumunuzun BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
+  const ramId = getRamIdentity();
+  const ramBlockHtml = ramId.hasAny
+    ? '<div class="table-scroll" style="margin-bottom:10px"><table><tbody>'
+      +'<tr><th style="width:24%">Öğrenci Adı Soyadı</th><td style="width:26%">'+escHtml(ramId.name||code)+'</td><th style="width:24%">Okul No / T.C. No</th><td style="width:26%">'+escHtml(ramId.id||'—')+'</td></tr>'
+      +'<tr><th>Sınıf / Şube</th><td>'+escHtml(ramId.cls||gradeText)+'</td><th>RAM Karar Tarih / Sayı</th><td>'+escHtml(ramId.ram||'—')+'</td></tr>'
+      +'<tr><th>Veli / Yasal Temsilci</th><td colspan="3">'+escHtml(ramId.parent||'—')+'</td></tr>'
+      +'</tbody></table></div>'
+    : '';
+  const veliSignCell = ramId.parent ? (escHtml(ramId.parent)+'<br><small>Veli İmza</small>') : 'Ad Soyad / İmza';
+
+  lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+escHtml(schoolVal)+'</div><h2 style="margin:4px 0 2px">'+escHtml(lastTitle)+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div>'+ramBlockHtml+'<div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+escHtml(pType)+' · '+escHtml(diffLabel)+'</div><div><strong>Müfredat Çerçevesi:</strong> '+escHtml(curLabel)+'</div><div><strong>Profil / Uyarlama:</strong> '+escHtml(diagLabel)+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+escHtml(dateRange)+'</div><div><strong>Eğitim Ortamı:</strong> '+escHtml(envVal)+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+escHtml(respVal)+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+escHtml(perfText)+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+escHtml(col2Title)+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+escHtml(col4Title)+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav, Destek Eğitim Hizmeti ve Davranış Düzenlemeleri (MEB Md. 20)</h3><p><strong>Sınıf İçi &amp; Sınav Uyarlaması:</strong> '+escHtml(ADAPTS[diagEl.value]||'')+'</p><p><strong>Destek Eğitim Hizmetinin Türü, Süresi ve Sağlayıcısı:</strong> '+escHtml(supportSvc)+' — Sorumlu: '+escHtml(respVal)+'</p><p><strong>Davranış Problemlerini Önleyici / Olumlu Davranış Desteği:</strong> '+escHtml(behavTxt)+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>'+veliSignCell+'</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+escHtml(fmtDate(startRaw))+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge kurumunuzda yerel olarak üretilmiştir; BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
 
   lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\nTarih: '+dateRange+'\nOrtam: '+envVal+'\nSorumlu: '+respVal+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.code+' · '+t.tag+'] '+t.name+' — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR & MEB MD. 20:\n'+ADAPTS[diagEl.value]+'\nDestek Hizmeti: '+supportSvc+'\nOlumlu Davranış Desteği: '+behavTxt;
 
@@ -879,7 +906,8 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     if(rawK){const kd=JSON.parse(rawK); if(kd && kd.hours) weeklyHours=Number(kd.hours);}
   }catch(_){}
   lastCtx={
-    pType, diffLabel, curLabel, code, year, gradeVal:g, gradeText, areaLabel,
+    pType, diffLabel, curLabel, code: ramId.name ? (ramId.name + (ramId.id ? ' ('+ramId.id+')' : '')) : code,
+    anonCode: code, ramId, year, gradeVal:g, gradeText: ramId.cls ? (gradeText+' · '+ramId.cls) : gradeText, areaLabel,
     diagVal:diagEl.value, diagLabel, dateRange, startRaw, endRaw, startFormatted:fmtDate(startRaw), endFormatted:fmtDate(endRaw),
     envVal, respVal, schoolVal, supportSvc, behavTxt,
     adaptText:ADAPTS[diagEl.value]||'', perfText, strengths, targets, weeklyHours
@@ -896,6 +924,25 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   notify('Otomatik '+pType+' taslağı ve 7 resmî ek evrak hazırlandı ('+gradeText+' · '+targets.length+' hedef).');
 });
 
+function getRamIdentity(){
+  const v=id=>(document.getElementById(id)&&document.getElementById(id).value||'').trim();
+  const o={name:v('ramStudentName'),id:v('ramStudentId'),cls:v('ramStudentClass'),ram:v('ramDecision'),parent:v('ramParentName')};
+  o.hasAny=!!(o.name||o.id||o.cls||o.ram||o.parent);
+  return o;
+}
+function wipeRamIdentity(silent){
+  ['ramStudentName','ramStudentId','ramStudentClass','ramDecision','ramParentName'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  if(!silent && typeof notify==='function') notify('Geçici kimlik ve RAM alanları bellekten temizlendi.');
+}
+function maybeAutoWipeRam(){
+  const chk=document.getElementById('ramAutoWipe');
+  if(chk && chk.checked && getRamIdentity().hasAny){
+    setTimeout(()=>wipeRamIdentity(true), 400);
+  }
+}
+const ramWipeBtn=document.getElementById('ramWipeBtn');
+if(ramWipeBtn) ramWipeBtn.addEventListener('click',()=>wipeRamIdentity(false));
+
 let lastCtx=null;
 let activeDocId='main';
 const dossierGridEl=document.getElementById('dossierGrid');
@@ -907,6 +954,7 @@ function downloadWordFile(fileName, title, bodyHtml){
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
+  maybeAutoWipeRam();
 }
 function fileGradeSlug(){
   return String(gradeEl.value).startsWith('oe')?gradeEl.value.toUpperCase():(gradeEl.value==='0'?'OkulOncesi':gradeEl.value+'-Sinif');
@@ -1041,12 +1089,31 @@ document.getElementById('dlBepDoc').addEventListener('click',()=>{
   downloadWordFile('KapsaRota-TYMM-BEP-'+fileGradeSlug()+'.doc', lastTitle, lastHtml);
   notify('Ana BEP Planı gerçek Word (.docx) olarak indirildi.');
 });
+const dlBepXlsxBtn=document.getElementById('dlBepXlsx');
+if(dlBepXlsxBtn){
+  dlBepXlsxBtn.addEventListener('click',()=>{
+    if(!lastCtx || !window.KR_XLSX){ notify('Önce BEP taslağını oluşturun.'); return; }
+    const sheet1=[['#','TTKB TYMM Kodu','Alan / Tema','Uzun Dönemli Amaç (UDA)','Başlangıç (1-5)','Destek Düzeyi','Yöntem & Materyal','1. Hafta','2. Hafta','3. Hafta','4. Hafta']];
+    (lastCtx.targets||[]).forEach((t,i)=>sheet1.push([i+1, t.code, t.tag, t.name+' — '+t.desc, t.score, t.support, t.method+' | '+t.mat, '', '', '', '']));
+    const roster=getRoster();
+    const sheet2=[['Anonim Öğrenci Kodu','Program','Sınıf / Kademe','Ders / Alan','Tanı Profili','Kayıt Tarihi']];
+    roster.forEach(r=>sheet2.push([r.code, r.type||'BEP', r.gradeLabel||r.grade, r.area, r.diag||'', (r.savedAt||'').slice(0,10)]));
+    if(sheet2.length===1) sheet2.push([lastCtx.anonCode||lastCtx.code, lastCtx.pType, lastCtx.gradeText, lastCtx.areaLabel, lastCtx.diagLabel, new Date().toISOString().slice(0,10)]);
+    window.KR_XLSX.downloadWorkbook('KapsaRota-BEP-Izleme-'+fileGradeSlug()+'.xlsx', [
+      {name:'BEP Hedef ve İzleme', rows:sheet1},
+      {name:'BEP Öğrenci Klasörü', rows:sheet2}
+    ]);
+    maybeAutoWipeRam();
+    notify('BEP İzleme ve Klasör tablosu gerçek Excel (.xlsx) olarak indirildi.');
+  });
+}
 document.getElementById('printBep').addEventListener('click',()=>{
   const outEl=document.getElementById('bepOutput');
   const html=(outEl&&outEl.innerHTML)||lastHtml;
   if(!html) return;
   if(window.KR_DOCX && typeof window.KR_DOCX.exportPdf==='function') window.KR_DOCX.exportPdf(lastTitle||'KapsaRota BEP Dosyası', html, {landscape:false});
   else window.print();
+  maybeAutoWipeRam();
 });
 document.getElementById('copyBep').addEventListener('click',()=>{
   if(!lastPlain)return;
@@ -1352,5 +1419,6 @@ function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.p
 <script src="rotaai.js" defer></script>
 <script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 <script src="kr-docx.js" defer></script>
+<script src="kr-xlsx.js" defer></script>
 </body>
 </html>

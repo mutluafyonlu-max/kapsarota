@@ -203,6 +203,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 
     <div class="actions">
       <button type="button" class="btn primary" id="dlAnnualDoc">📄 36 Haftalık Yıllık Plan İndir (Gerçek .docx)</button>
+      <button type="button" class="btn" id="dlAnnualXlsx" style="border-color:#155e38;color:#155e38">📊 Yıllık Plan Excel (.xlsx)</button>
       <button type="button" class="btn primary" id="dlDailyDoc" style="background:#251d5c;border-color:#251d5c">📝 Seçili Hafta Günlük Ders Planı (.docx)</button>
       <button type="button" class="btn" id="printPlanBtn">🖨️ Yerel A4 PDF / Yazdır</button>
       <a class="btn wa" href="https://wa.me/?text=2026%E2%80%932027%20TYMM%20Tatil%20Atlayan%20Y%C4%B1ll%C4%B1k%20Plan%20ve%20G%C3%BCnl%C3%BCk%20Ders%20Plan%C4%B1%20Olu%C5%9Fturucu%20(21%20Kademe%20%C2%B7%20%C3%9Ccretsiz%20.docx)%3A%20https%3A%2F%2Fwww.kapsarota.com%2Ftymm-yillik-ve-gunluk-plan.html" target="_blank" rel="noopener noreferrer">💬 Meslektaşınla WhatsApp’ta Paylaş</a>
@@ -493,6 +494,20 @@ $('dlAnnualDoc').addEventListener('click',()=>{
   downloadDoc(p.filename, p.title, p.html, true);
   notify('36 Haftalık TYMM Yıllık Plan (Gerçek .docx) indirildi.');
 });
+const dlAnnualXlsx=$('dlAnnualXlsx');
+if(dlAnnualXlsx){
+  dlAnnualXlsx.addEventListener('click',()=>{
+    if(!window.KR_XLSX) return;
+    const g=$('pGrade').value, subj=$('pSubject').value;
+    const rows=[['Hafta','Tarih Aralığı','Ders Saati','TTKB TYMM Kodu','Ünite / Tema & Aşama','Haftalık Alt Odak & Öğrenme Çıktısı','Öğrenme Yaşantıları & Materyal','BEP Destekleme','ZEP Zenginleştirme','Ölçme-Değerlendirme','Belirli Gün / Tatil']];
+    currentRows.forEach(r=>{
+      if(r.isHol) rows.push(['TATİL', r.rng, 0, '', r.label, '', '', '', '', '', r.label]);
+      else rows.push([r.weekNo+'. Hafta', r.rng, r.hours, r.code, r.unit+' · '+r.phase, r.focusLine+' — '+r.outcome, r.method+' | Materyal: '+r.mat, r.support, r.enrich, r.assess, r.sp||'']);
+    });
+    window.KR_XLSX.downloadWorkbook('KapsaRota-TYMM-Yillik-Plan-'+g+'.xlsx', [{name:'36 Haftalık Plan', rows}]);
+    notify('36 Haftalık TYMM Yıllık Plan gerçek Excel (.xlsx) olarak indirildi.');
+  });
+}
 
 $('dlDailyDoc').addEventListener('click',()=>{
   const wNo=$('dailyWeekSel').value||'1';
@@ -536,5 +551,6 @@ $('dailyWeekSel').addEventListener('change',renderDaily);
 </script>
 <script src="rotaai.js" defer></script>
 <script src="kr-docx.js" defer></script>
+<script src="kr-xlsx.js" defer></script>
 </body>
 </html>
