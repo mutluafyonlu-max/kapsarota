@@ -189,6 +189,20 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 @media(max-width:768px){header{position:static}section,[id]{scroll-margin-top:16px}.a4-preview{padding:16px}section{padding:16px}}
 @media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}section{border:0;padding:0;margin:0;box-shadow:none}.a4-preview{border:0;box-shadow:none;padding:0;margin:0}}
 </style>
+<style id="kr-unified-chrome">
+.hero{background:linear-gradient(125deg,#481332,#761c4c)!important;color:#fff!important}
+.hero p{color:#f6dfec!important}
+.kr-mob-menu-btn{display:none;padding:7px 11px;border-radius:9px;border:1px solid #d7c3d0;background:#fff;color:#481332;font:700 13.5px/1 inherit;cursor:pointer;white-space:nowrap}
+@media(max-width:860px){
+  header{position:sticky!important;top:0;z-index:30}
+  header nav{padding:8px 14px!important;min-height:56px!important;gap:8px!important;align-items:center!important}
+  header nav .brand{font-size:18px!important;margin-right:auto!important}
+  header nav .brand img{width:32px!important;height:32px!important}
+  .kr-mob-menu-btn{display:inline-flex!important;align-items:center}
+  header nav>a:not(.brand){display:none!important;width:100%;padding:6px 2px;border-top:1px solid #f1e6ed}
+  header nav.kr-nav-open>a:not(.brand){display:block!important}
+}
+</style>
 </head>
 <body>
 <header class="no-print">
@@ -926,5 +940,6 @@ renderCalendar();
 })();
 </script>
 <script src="rotaai.js" defer></script>
+<script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 </body>
 </html>

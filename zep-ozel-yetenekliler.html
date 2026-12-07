@@ -112,6 +112,20 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
 @media(max-width:768px){header{position:static}section,[id]{scroll-margin-top:16px}.zep-cta-acts{align-items:flex-start;width:100%}.zep-cta-primary{width:100%;white-space:normal;text-align:center}.brochure-acts{width:100%}.brochure-acts button{flex:1 1 180px}}
 @media print{body.print-brochure-only header,body.print-brochure-only footer,body.print-brochure-only main>*:not(#veli-brosuru),body.print-brochure-only .no-print{display:none!important}body.print-brochure-only main{max-width:none;padding:0}body.print-brochure-only #veli-brosuru{border:none;margin:0;padding:8mm 6mm;box-shadow:none}}
 </style>
+<style id="kr-unified-chrome">
+.hero{background:linear-gradient(125deg,#481332,#761c4c)!important;color:#fff!important}
+.hero p{color:#f6dfec!important}
+.kr-mob-menu-btn{display:none;padding:7px 11px;border-radius:9px;border:1px solid #d7c3d0;background:#fff;color:#481332;font:700 13.5px/1 inherit;cursor:pointer;white-space:nowrap}
+@media(max-width:860px){
+  header{position:sticky!important;top:0;z-index:30}
+  header nav{padding:8px 14px!important;min-height:56px!important;gap:8px!important;align-items:center!important}
+  header nav .brand{font-size:18px!important;margin-right:auto!important}
+  header nav .brand img{width:32px!important;height:32px!important}
+  .kr-mob-menu-btn{display:inline-flex!important;align-items:center}
+  header nav>a:not(.brand){display:none!important;width:100%;padding:6px 2px;border-top:1px solid #f1e6ed}
+  header nav.kr-nav-open>a:not(.brand){display:block!important}
+}
+</style>
 </head>
 <body>
 <header>
@@ -378,75 +392,22 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
   <section id="veli-brosuru" aria-labelledby="veliBrosurBaslik">
     <div class="brochure-head">
       <div>
-        <div class="eyebrow" style="color:#781c50">Yazdırılabilir A4 Aile Rehberi · BİLSEM &amp; ZEP</div>
+        <div class="eyebrow" style="color:#781c50">Tek Kaynak A4 Aile Rehberi · BİLSEM &amp; ZEP</div>
         <h2 id="veliBrosurBaslik" style="margin-bottom:4px">Özel Yetenekli (BİLSEM / ZEP) Veli Bilgilendirme Broşürü</h2>
-        <p style="margin:0;font-size:14.5px;color:#55485a">Özel yetenekli çocukların bilişsel ve sosyal-duygusal dünyasını anlamak için sade veli kılavuzu — tek tıkla A4 Word (.doc) indirin veya yazdırın.</p>
+        <p style="margin:0;font-size:14.5px;color:#55485a">Asenkron gelişim, sağlıklı/yıkıcı mükemmeliyetçilik ve İki Kere Farklılık (2e) başlıklarını içeren kurum antetli A4 broşürü doğrudan buradan indirebilir veya 6 slaytlık veli sunumuyla birlikte Veli Broşürleri Merkezinde özelleştirebilirsiniz.</p>
       </div>
       <div class="brochure-acts no-print">
         <button type="button" class="btn-primary" id="dlVeliBrosurDoc">📄 Veli Broşürünü Word (.doc) İndir</button>
-        <button type="button" class="btn" id="printVeliBrosurBtn">🖨️ Broşürü Yazdır</button>
+        <button type="button" class="btn" id="printVeliBrosurBtn">🖨️ Yazdır</button>
+        <a class="btn" href="veli-brosurleri-ve-sunumlar.html">Tüm 9 A4 Broşür &amp; 6 Slayt Sunum →</a>
       </div>
     </div>
-
-    <div class="brochure-grid">
-      <article class="brochure-card">
-        <span class="pill">1. Gelişim Dinamiği</span>
-        <h3>Asenkron (Eş Zamanlı Olmayan) Gelişim</h3>
-        <p>Özel yetenekli bir çocuk 8 yaşında uzay fiziği veya felsefe üzerine 13 yaş düzeyinde derin sorular sorarken, aynı gün ayakkabısını bağlamakta, ödevini düzenli yazmakta ya da kaybettiği bir oyunda duygusunu kontrol etmekte tam kendi yaşı (veya daha küçük) gibi davranabilir. Zihin, duygu ve motor becerilerin farklı hızlarda gelişmesine <strong>asenkron gelişim</strong> denir.</p>
-        <div class="home-tip">
-          <strong>Evde Ne Yapabilirsiniz?</strong>
-          <ul>
-            <li>“Sen çok zekisin, bunu nasıl unutursun?” gibi kıyaslayıcı cümlelerden kaçının.</li>
-            <li>Zihinsel derinliğini beslerken, duygusal ihtiyaçlarında hâlâ bir <em>çocuk</em> olduğunu hatırlayın.</li>
-            <li>Günlük rutinleri (çanta hazırlama, uyku, zaman takibi) küçük görsel listelerle destekleyin.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="brochure-card">
-        <span class="pill">2. Duygusal Denge</span>
-        <h3>Sağlıklı vs. Yıkıcı Mükemmeliyetçilik</h3>
-        <p><strong>Sağlıklı mükemmeliyetçilik</strong> yüksek hedef koyup çaba göstermek ve hatalardan öğrenmektir. <strong>Yıkıcı mükemmeliyetçilik</strong> ise “en iyisini yapamayacaksam hiç başlamayayım” korkusuyla erteleme, en küçük hatada ağlama, öfke veya ödevi yırtma davranışına yol açar.</p>
-        <div class="home-tip">
-          <strong>Evde Ne Yapabilirsiniz?</strong>
-          <ul>
-            <li>Sonucu veya “çok akıllısın” etiketini değil; <em>stratejiyi, sabrı ve deneme cesaretini</em> övün.</li>
-            <li>Kendi yaptığınız küçük günlük hataları ve nasıl düzelttiğinizi çocuğunuzla doğal biçimde paylaşın.</li>
-            <li>“Hata yapmak beynin yeni bağlantı kurduğunu gösterir” dilini ev kültürünüz haline getirin.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="brochure-card">
-        <span class="pill">3. İki Kere Farklılık (2e)</span>
-        <h3>Üstün Potansiyel + Öğrenme/Dikkat Farklılığı</h3>
-        <p>Bazı çocuklar hem yüksek zihinsel/sanatsal potansiyele hem de <strong>disleksi, disgrafi, DEHB, OSB veya duyusal hassasiyet</strong> gibi ek bir öğrenme farklılığına aynı anda sahip olabilir (<strong>İki Kere Farklı — 2e</strong>). Yüksek zekâ bazen güçlüğü maskeleyebilir ya da güçlük, potansiyelin fark edilmesini geciktirebilir.</p>
-        <div class="home-tip">
-          <strong>Evde Ne Yapabilirsiniz?</strong>
-          <ul>
-            <li>Sözlü anlatımı çok güçlü ama yazılı ifadesi/dikkati zorlanan çocukta “tembellik” etiketi koymayın.</li>
-            <li>Okul rehberlik servisi ve RAM ile görüşerek hem güçlü alanı (ZEP) hem destek alanını (BEP) birlikte planlayın.</li>
-            <li>Güçlü yönlerini görünür kılacak proje ve ilgi alanlarını destek sürecinin merkezinde tutun.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-
-    <div class="golden-box">
-      <h3>★ Veliler İçin 3 Altın Kural</h3>
+    <div class="golden-box" style="margin-top:0">
+      <h3>★ Özel Yetenekli Öğrenci Velileri İçin 3 Temel İlke</h3>
       <div class="golden-list">
-        <div class="golden-item">
-          <strong>1. Etiketi Değil, Çabayı ve Merakı Övün</strong>
-          “Çok zekisin” yerine “Zorlandığın yerde pes etmeden farklı bir yol denemen harikaydı” cümlesi özgüveni kalıcı kılar.
-        </div>
-        <div class="golden-item">
-          <strong>2. Çocuğu “Sınav Projesi”ne Dönüştürmeyin</strong>
-          BİLSEM ve ZEP bir yarış değil keşif yolculuğudur. Serbest oyun, arkadaşlık, spor ve can sıkıntısına zaman bırakın.
-        </div>
-        <div class="golden-item">
-          <strong>3. Okul–BİLSEM–Aile Eşgüdümünü Koruyun</strong>
-          Örgün okul öğretmeni, rehberlik servisi ve BİLSEM ile dönem başında iletişim kurarak aşırı yüklenmeyi önleyin.
-        </div>
+        <div class="golden-item"><strong>1. Asenkron Gelişimi Tanıyın</strong>Zihinsel derinliği yüksek olan çocuk duygusal/motor alanlarda kendi yaşındadır; kıyaslamasız rutin desteği verin.</div>
+        <div class="golden-item"><strong>2. Etiketi Değil, Çabayı Övün</strong>“Çok zekisin” yerine stratejiyi ve deneme cesaretini övmek yıkıcı mükemmeliyetçiliği önler.</div>
+        <div class="golden-item"><strong>3. Okul–BİLSEM–Aile Eşgüdümü (2e)</strong>Hem güçlü alan (ZEP) hem varsa dikkat/okuma desteği (BEP) birlikte planlanarak aşırı yüklenme önlenir.</div>
       </div>
     </div>
   </section>
@@ -606,5 +567,6 @@ syncZHash();
 })();
 </script>
 <script src="rotaai.js" defer></script>
+<script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 </body>
 </html>

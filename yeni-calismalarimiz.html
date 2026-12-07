@@ -124,6 +124,20 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
   body.printing-case #krPrintArea th,body.printing-case #krPrintArea td{border:1px solid #555;padding:6px;text-align:left}
 }
 </style>
+<style id="kr-unified-chrome">
+.hero{background:linear-gradient(125deg,#481332,#761c4c)!important;color:#fff!important}
+.hero p{color:#f6dfec!important}
+.kr-mob-menu-btn{display:none;padding:7px 11px;border-radius:9px;border:1px solid #d7c3d0;background:#fff;color:#481332;font:700 13.5px/1 inherit;cursor:pointer;white-space:nowrap}
+@media(max-width:860px){
+  header{position:sticky!important;top:0;z-index:30}
+  header nav{padding:8px 14px!important;min-height:56px!important;gap:8px!important;align-items:center!important}
+  header nav .brand{font-size:18px!important;margin-right:auto!important}
+  header nav .brand img{width:32px!important;height:32px!important}
+  .kr-mob-menu-btn{display:inline-flex!important;align-items:center}
+  header nav>a:not(.brand){display:none!important;width:100%;padding:6px 2px;border-top:1px solid #f1e6ed}
+  header nav.kr-nav-open>a:not(.brand){display:block!important}
+}
+</style>
 </head>
 <body>
 <header>
@@ -781,50 +795,25 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
     </div>
   </section>
 
-  <!-- 04: GUVENLI VERI -->
+  <!-- 04: GUVENLI VERI (TEK KAYNAK) -->
   <section id="guvenlik">
-    <div class="eyebrow" style="color:#781c50">04 · Güvenli Veri Altyapısı</div>
-    <h2>Yetkilendirme, Saklama-Silme Süreleri ve Güvenlik Testleri</h2>
-    <p><a href="https://www.kvkk.gov.tr/Icerik/8833/kamu-kurumlari-icin-kisisel-verilerin-korunmasi-kanununa-uyum-rehberi" target="_blank" rel="noopener noreferrer">6698 sayılı KVKK</a> ilkeleri ve satır düzeyi güvenlik (RLS) yaklaşımıyla şeffaf yetkilendirme, saklama-silme süreleri ve düzenli güvenlik testleri.</p>
-    <div class="table-scroll">
-      <table>
-        <thead><tr><th>Veri Türü</th><th>Kim Erişebilir?</th><th>Saklama Süresi</th><th>Silme ve İmha</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Üyelik ve giriş bilgisi</strong></td><td>Yalnızca hesap sahibi</td><td>Hesap aktif oldukça</td><td>Hesap silme talebinde en geç 30 gün içinde kalıcı silme.</td></tr>
-          <tr><td><strong>Anonim taslaklar ve sürümler</strong></td><td>Yalnızca kayıt sahibi (RLS)</td><td>Eğitim yılı + 2 yıl veya silene dek</td><td>Çöp kutusunda 30 gün sonra geri döndürülemez silme.</td></tr>
-          <tr><td><strong>Erişim ve işlem kayıtları</strong></td><td>Hesap sahibi (özet) / güvenlik</td><td>12 ay</td><td>Süre sonunda otomatik anonimleştirme veya imha.</td></tr>
-          <tr><td><strong>Çevrim dışı yerel yedekler</strong></td><td>Yalnızca kendi cihazınız</td><td>Kullanıcı kontrolünde</td><td>Sunucuya yüklenmez; cihazdan silindiğinde tamamen kalkar.</td></tr>
-        </tbody>
-      </table>
+    <div class="eyebrow" style="color:#781c50">Tek Kaynak · KVKK &amp; Veri Güvenliği</div>
+    <h2>Yetkilendirme, Saklama–Silme Süreleri ve Gizlilik İlkeleri</h2>
+    <p>KapsaRota’nın üyeliksiz çekirdek araçlarında veriler yalnızca kendi tarayıcınızda yerel olarak işlenir. 6698 sayılı KVKK saklama-imha süreleri, satır düzeyi güvenlik (RLS) ve gizlilik sınırları tek resmî sayfada güncel tutulmaktadır.</p>
+    <div class="actions">
+      <a class="btn primary" href="veri-guvenligi.html">Veri Güvenliği ve KVKK Politikası →</a>
     </div>
-    <div class="note">Kurumsal paylaşım özellikleri kapsam onayı, KVKK uyumu ve en az 4 haftalık kurgusal veri pilotu tamamlanmadan açılmaz. Gerçek öğrenci bilgilerini siteye girmeyin. <a href="veri-guvenligi.html">Veri güvenliği ve kullanım sınırları →</a></div>
   </section>
 
+  <!-- 05: KRIZ & CERSH SEVK (TEK KAYNAK) -->
   <section id="kriz-sablonlari">
-    <div class="eyebrow" style="color:#991b1b">Klinik Güvenlik · Tek Tıkla Kopyalanabilir Taslak</div>
-    <h2>Acil Risk Değerlendirme, Güvenlik Planı ve ÇERSH Sevk Üst Yazısı Taslağı</h2>
-    <p>Yaşamsal risk veya istismar şüphesi durumunda kullanılabilecek kurum içi kayıt, yazılı güvenlik planı ve sevk üst yazısı başlangıç şablonu (gerçek öğrenci bilgisi tarayıcı dışına gönderilmez; kopyalayıp kendi kurum belgenizde doldurabilirsiniz):</p>
-    <textarea id="riskTplBox" rows="10" style="width:100%;padding:12px;border:1px solid #d9c5d3;border-radius:10px;font:13.5px/1.55 monospace;color:#2b2030">T.C. [İL/İLÇE] [OKUL ADI] MÜDÜRLÜĞÜ — REHBERLİK SERVİSİ
-GİZLİ · ACİL RİSK DEĞERLENDİRME, GÜVENLİK PLANI VE SEVK TASLAĞI
-Tarih / Saat: [GG.AA.YYYY · SS:DD]   Öğrenci Kodu: [ÖĞR-01]   Sınıf: [ ]
-
-1. RİSK TARAMASI ÖZETİ:
-- Gözlenen / ifade edilen risk göstergesi: [Umutsuzluk / öz-zarar / istismar şüphesi]
-- Düşünce, niyet, plan ve araç erişimi kontrolü: [ ]
-- Koruyucu faktörler ve güvenli yetişkinler: [ ]
-
-2. ACİL GÜVENLİK ADIMLARI (GİZLİLİK İSTİSNASI):
-- Öğrenci yalnız bırakılmadı; güvenli ortamda gözetim sağlandı.
-- Okul Yönetimi bilgilendirildi (Tarih/Saat): [ ]
-- Veli / Yasal Temsilci bilgilendirildi (İstismar şüphesinde fail riski gözetilerek TCK Md. 279 kapsamında doğrudan Savcılık / Kolluk / ALO 183 bildirimi yapılır): [ ]
-
-3. YÖNLENDİRME VE TESLİM:
-- Acil durum: 112 Acil Sağlık · ALO 183 Sosyal Destek Hattı
-- Klinik sevk: Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları (ÇERSH) Polikliniği
-- Teslim alan (Veli / Sağlık / Yetkili): Ad Soyad / İmza
-
-NOT: Bu metin çalışma taslağıdır; kurum onayı ve uzman değerlendirmesiyle resmîleştirilir.</textarea>
-    <div class="actions"><button type="button" class="btn primary" onclick="(function(){var el=document.getElementById('riskTplBox');if(!el)return;var t=el.value,done=function(){alert('Risk ve güvenlik planı taslağı kopyalandı.');},fb=function(){el.select();try{document.execCommand('copy');done();}catch(_){alert('Metin seçildi; Ctrl+C ile kopyalayabilirsiniz.');}};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fb);}else{fb();}})()">Risk &amp; Güvenlik Planı Taslağını Kopyala</button><button type="button" class="btn" id="dlRiskDocBtn" onclick="(function(){var t=document.getElementById('riskTplBox').value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\n/g,'<br>');var h='<!doctype html><html xmlns:o=\'urn:schemas-microsoft-com:office:office\' xmlns:w=\'urn:schemas-microsoft-com:office:word\' lang=\'tr\'><head><meta charset=\'utf-8\'><title>Risk ve Sevk Taslagi</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.5}</style></head><body>'+t+'<\/body><\/html>';var u=URL.createObjectURL(new Blob(['\ufeff',h],{type:'application/msword;charset=utf-8'}));var a=document.createElement('a');a.href=u;a.download='KapsaRota-Risk-Guvenlik-Sevk-Taslagi.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1500);})()">Sevk &amp; Güvenlik Planı Word (.doc) İndir</button></div>
+    <div class="eyebrow" style="color:#991b1b">Tek Kaynak · Klinik Güvenlik &amp; TCK Md. 279</div>
+    <h2>Acil Risk, Güvenlik Planı, Olay Tutanağı ve ÇERSH Sevk Motoru</h2>
+    <p>İntihar/öz-zarar riski, ihmal-istismar şüphesi (TCK Md. 279), okul olay tutanağı ve RAM/ÇERSH sevk formlarının en güncel, kurum antetli A4 Word (.doc) sürümleri ile adım adım kriz akış şeması tek merkezde toplanmıştır.</p>
+    <div class="actions">
+      <a class="btn primary" href="rehber-pdr-dokumanlari.html#kriz-akisi">Acil Risk, Kriz Akışı &amp; 10 PDR Formunu Aç →</a>
+      <a class="btn" href="danismanlik-tedbiri-formlari.html">5395 Tedbir Formları (EK-1…EK-5)</a>
+    </div>
   </section>
 </main>
 
@@ -1079,5 +1068,6 @@ syncYcHash();
 })();
 </script>
 <script src="rotaai.js" defer></script>
+<script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 </body>
 </html>

@@ -135,6 +135,20 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
   ]
 }
 </script>
+<style id="kr-unified-chrome">
+.hero{background:linear-gradient(125deg,#481332,#761c4c)!important;color:#fff!important}
+.hero p{color:#f6dfec!important}
+.kr-mob-menu-btn{display:none;padding:7px 11px;border-radius:9px;border:1px solid #d7c3d0;background:#fff;color:#481332;font:700 13.5px/1 inherit;cursor:pointer;white-space:nowrap}
+@media(max-width:860px){
+  header{position:sticky!important;top:0;z-index:30}
+  header nav{padding:8px 14px!important;min-height:56px!important;gap:8px!important;align-items:center!important}
+  header nav .brand{font-size:18px!important;margin-right:auto!important}
+  header nav .brand img{width:32px!important;height:32px!important}
+  .kr-mob-menu-btn{display:inline-flex!important;align-items:center}
+  header nav>a:not(.brand){display:none!important;width:100%;padding:6px 2px;border-top:1px solid #f1e6ed}
+  header nav.kr-nav-open>a:not(.brand){display:block!important}
+}
+</style>
 </head>
 <body>
 <header>
@@ -865,7 +879,7 @@ $('dlMinDoc').addEventListener('click',()=>{
     bodyHtml+='<p style="text-align:right;margin-top:18pt">UYGUNDUR<br>… / … / 202…<br><br><strong>'+esc(metaObj.principal)+'</strong><br>Okul Müdürü</p>';
   }
 
-  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+esc(metaObj.board||'KapsaRota Resmi Evrak')+'</title><style>@page{size:A4;margin:18mm}body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.46;color:#111}p{margin:0 0 8pt}table{width:100%;border-collapse:collapse;margin-top:12pt}th,td{border:1pt solid #444;padding:5pt 6pt;text-align:left;font-size:9.8pt;vertical-align:top}th{background:#f0e9ee}</style></head><body>'+bodyHtml+'<p style="font-size:8.5pt;color:#555;margin-top:12pt;border-top:1pt solid #999;padding-top:5pt"><strong>Mesleki Onay ve Taslak Uyarısı:</strong> Bu doküman KapsaRota üzerinden üretilen çalışma taslağıdır; tek başına resmî belge yerine geçmez. Kurum incelemesi ve yetkili onayı ile resmîleştirilir.</p></body></html>';
+  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+esc(metaObj.board||'KapsaRota Resmi Evrak')+'</title><style>@page{size:A4;margin:18mm}body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.46;color:#111}p{margin:0 0 8pt}table{width:100%;border-collapse:collapse;margin-top:12pt}th,td{border:1pt solid #444;padding:5pt 6pt;text-align:left;font-size:9.8pt;vertical-align:top}th{background:#f0e9ee}</style></head><body>'+bodyHtml+'<p style="font-size:8.5pt;color:#555;margin-top:12pt;border-top:1pt solid #999;padding-top:5pt"><strong>Mesleki Onay ve Taslak Uyarısı:</strong> Bu doküman KapsaRota üzerinden üretilen çalışma taslağıdır; tek başına resmî belge yerine geçmez. Kurum incelemesi ve yetkili onayı ile resmîleştirilir.</p><\/body><\/html>';
   const fnameMap={zumre:'KapsaRota-Zumre-Tutanagi.doc',sok:'KapsaRota-SOK-Tutanagi.doc',veli:'KapsaRota-Veli-Toplantisi-Imza-Cizelgesi.doc',ogretmenler:'KapsaRota-Ogretmenler-Kurulu-Tutanagi.doc',kulup:'KapsaRota-Sosyal-Kulup-Yillik-Plani.doc'};
   const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download=fnameMap[mode]||'KapsaRota-Resmi-Tutanak.doc';document.body.appendChild(a);a.click();a.remove();
@@ -886,5 +900,6 @@ renderAgendas();
 })();
 </script>
 <script src="rotaai.js" defer></script>
+<script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 </body>
 </html>
