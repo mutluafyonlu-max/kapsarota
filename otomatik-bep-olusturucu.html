@@ -295,9 +295,11 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
   <section id="resultSec" hidden>
     <div class="actions no-print" style="margin-top:0;margin-bottom:12px">
       <button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (8 Evrak · Tek Word)</button>
+      <button type="button" class="btn primary" id="dlHolidayBopDoc" style="background:#155e38;border-color:#155e38">📅 Tatil Atlayan Haftalık BÖP Planı (.doc)</button>
       <button type="button" class="btn" id="dlBepDoc">Sadece Ana Plan (.doc)</button>
       <button type="button" class="btn" id="printBep">Yazdır / PDF</button>
       <button type="button" class="btn" id="saveBepLocal">Tarayıcıya Kaydet (Yerel)</button><button type="button" class="btn" id="exportBepJson">Yedek İndir (.json)</button><label class="btn" style="cursor:pointer;margin:0">Yedek Yükle (.json)<input type="file" id="importBepJson" accept=".json,application/json" hidden></label><button type="button" class="btn" id="copyBep">Metni Kopyala</button>
+      <a class="btn" style="background:#ecfdf3;color:#14532d;border-color:#86efac;text-decoration:none" href="https://wa.me/?text=2026%E2%80%932027%20TYMM%20uyumlu%20%C3%BCcretsiz%2C%20%C3%BCyeliksiz%20Otomatik%20BEP%2FZEP%20ve%208%20Evrakl%C4%B1k%20Word%20Dosyas%C4%B1%20Olu%C5%9Fturucu%3A%20https%3A%2F%2Fwww.kapsarota.com%2Fotomatik-bep-olusturucu.html" target="_blank" rel="noopener noreferrer">💬 WhatsApp’ta Paylaş</a>
     </div>
     <div class="dossier-panel no-print" id="dossierPanel">
       <div class="dossier-head">
@@ -596,18 +598,57 @@ function loadSubjectItems(items, savedScores){
   renderSkills();
 }
 
+function makeTymmCode(g, areaName, idx){
+  const a=String(areaName||'').toLocaleLowerCase('tr');
+  let pfx='GEN';
+  if(a.includes('türk dili')) pfx='TDE';
+  else if(a.includes('türkçe')||a.includes('okuryazar')) pfx='T';
+  else if(a.includes('matematik')) pfx='MAT';
+  else if(a.includes('fizik')) pfx='FİZ';
+  else if(a.includes('kimya')) pfx='KİM';
+  else if(a.includes('biyoloji')) pfx='BİY';
+  else if(a.includes('fen bilimleri')) pfx='FB';
+  else if(a.includes('hayat bilgisi')) pfx='HB';
+  else if(a.includes('inkılap')) pfx='İTA';
+  else if(a.includes('sosyal bilgiler')) pfx='SB';
+  else if(a.includes('tarih')) pfx='TAR';
+  else if(a.includes('coğrafya')) pfx='COĞ';
+  else if(a.includes('din kültürü')) pfx='DKAB';
+  else if(a.includes('ingilizce')||a.includes('yabancı dil')) pfx='ENG';
+  else if(a.includes('felsefe')) pfx='FEL';
+  else if(a.includes('görsel')) pfx='GS';
+  else if(a.includes('müzik')) pfx='MÜZ';
+  else if(a.includes('beden')) pfx='BES';
+  else if(a.includes('zep')) pfx='ZEP';
+  else if(a.includes('sosyal-duygusal')||a.includes('sdb')) pfx='SDB';
+  else if(a.includes('osb')) pfx='MOD-OSB';
+  else if(a.includes('öög')||a.includes('disleksi')||a.includes('disgrafi')||a.includes('diskalkuli')) pfx='MOD-ÖÖG';
+  else if(a.includes('dehb')||a.includes('dikkat')) pfx='MOD-DEHB';
+  else if(a.includes('görme')||a.includes('braille')) pfx='MOD-GÖR';
+  else if(a.includes('işitme')||a.includes('işaret')) pfx='MOD-İŞT';
+  else if(a.includes('dil-konuşma')||a.includes('artikülasyon')) pfx='MOD-DK';
+  else if(a.includes('bedensel')||a.includes('çoklu')||a.includes('ağır')) pfx='MOD-ÖE';
+  else if(a.includes('öz bakım')||a.includes('günlük yaşam')||a.includes('bağımsız')) pfx='ÖB';
+  const gTag=g==='oe1'?'ÖE1':g==='oe2'?'ÖE2':g==='oe3'?'ÖE3':g==='oem'?'ÖEM':(g==='0'?'OÖ':String(g));
+  const unit=Math.floor(idx/4)+1;
+  const sub=(idx%4)+1;
+  return pfx+'.'+gTag+'.'+unit+'.'+sub;
+}
+
 function renderSkills(){
   const q=(searchEl?searchEl.value.trim().toLocaleLowerCase('tr'):'');
+  const gVal=gradeEl.value, aVal=areaEl.value;
   skillList.innerHTML='';
   let shown=0;
   currentItems.forEach((item,i)=>{
-    const hay=(item[0]+' '+item[1]+' '+item[2]).toLocaleLowerCase('tr');
+    const code=makeTymmCode(gVal, aVal, i);
+    const hay=(code+' '+item[0]+' '+item[1]+' '+item[2]).toLocaleLowerCase('tr');
     if(q && !hay.includes(q)) return;
     shown++;
     const row=document.createElement('div');
     row.className='skill-row';
     const sc=scores[i]||3;
-    row.innerHTML='<div class="skill-text"><span class="skill-tag">'+item[0]+'</span><strong>'+(i+1)+'. '+item[1]+'</strong><span>'+item[2]+'</span></div><div class="score-btns" role="group" aria-label="'+item[1]+' puanı">'+[1,2,3,4,5].map(n=>'<button type="button" class="sc-btn" data-i="'+i+'" data-v="'+n+'" aria-pressed="'+(sc===n?'true':'false')+'">'+n+'</button>').join('')+'</div>';
+    row.innerHTML='<div class="skill-text"><span class="skill-tag" style="background:#eef0ff;color:#251d5c;margin-right:6px">'+code+'</span><span class="skill-tag">'+item[0]+'</span><strong>'+(i+1)+'. '+item[1]+'</strong><span>'+item[2]+'</span></div><div class="score-btns" role="group" aria-label="'+item[1]+' puanı">'+[1,2,3,4,5].map(n=>'<button type="button" class="sc-btn" data-i="'+i+'" data-v="'+n+'" aria-pressed="'+(sc===n?'true':'false')+'">'+n+'</button>').join('')+'</div>';
     skillList.appendChild(row);
   });
   if(shown===0){
@@ -675,11 +716,12 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const strengths=[], targets=[];
   items.forEach((it,i)=>{
     const sc=scores[i]||3;
-    if(sc>=4) strengths.push(it[1]+' (Puan: '+sc+'/5)');
-    else targets.push({tag:it[0],name:it[1],desc:it[2],method:it[3],mat:it[4],score:sc,support:pType==='ZEP'?(sc<=2?'Rehberli derinleştirme ve mentor desteği':'Yönlendirici soru ve bağımsız proje üretimi'):(sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma')});
+    const tCode=makeTymmCode(g, areaLabel, i);
+    if(sc>=4) strengths.push('['+tCode+'] '+it[1]+' (Puan: '+sc+'/5)');
+    else targets.push({code:tCode,tag:it[0],name:it[1],desc:it[2],method:it[3],mat:it[4],score:sc,support:pType==='ZEP'?(sc<=2?'Rehberli derinleştirme ve mentor desteği':'Yönlendirici soru ve bağımsız proje üretimi'):(sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma')});
   });
   if(targets.length===0){
-    targets.push({tag:items[0][0],name:items[0][1],desc:items[0][2],method:items[0][3],mat:items[0][4],score:4,support:'Genelleme ve bağımsız pekiştirme'});
+    targets.push({code:makeTymmCode(g, areaLabel, 0),tag:items[0][0],name:items[0][1],desc:items[0][2],method:items[0][3],mat:items[0][4],score:4,support:'Genelleme ve bağımsız pekiştirme'});
   }
   lastTitle=year+' '+pType+' Taslağı — '+gradeText+' / '+areaLabel+' ('+code+')';
   const lowerKeep=s=>s.toLocaleLowerCase('tr').replace(/5n1k/g,'5N1K').replace(/\bsdb\b/g,'SDB').replace(/\bstem\b/g,'STEM').replace(/\btymm\b/g,'TYMM').replace(/bi̇lsem|bilsem/g,'BİLSEM').replace(/\btyt\b/g,'TYT').replace(/\bayt\b/g,'AYT').replace(/\blgs\b/g,'LGS').replace(/\bosb\b/g,'OSB').replace(/\bpecs\b/g,'PECS').replace(/\baac\b/g,'AAC').replace(/\bti̇d\b|\btid\b/g,'TİD').replace(/\bnvda\b/g,'NVDA').replace(/\bjaws\b/g,'JAWS').replace(/\bocr\b/g,'OCR').replace(/\bfm\b/g,'FM').replace(/\bteacch\b/g,'TEACCH').replace(/\bpbis\b/g,'PBIS').replace(/\bdra\b/g,'DRA').replace(/\bdri\b/g,'DRI').replace(/\bbraille\b/g,'Braille').replace(/\böög\b/g,'ÖÖG').replace(/\bdehb\b/g,'DEHB').replace(/\bcra\b/g,'CRA').replace(/\btts\b/g,'TTS').replace(/\bcico\b/g,'CICO').replace(/\bskt\b/g,'SKT').replace(/\btett\b/g,'TETT').replace(/\beba\b/g,'EBA').replace(/\bpdf\b/g,'PDF').replace(/\btl\b/g,'TL').replace(/\bscamper\b/g,'SCAMPER').replace(/\bdaw\b/g,'DAW').replace(/\bieee\b/g,'IEEE').replace(/\bapa\b/g,'APA').replace(/\byz\b/g,'YZ').replace(/\bkvkk\b/g,'KVKK').replace(/tübi̇tak|tübitak/g,'TÜBİTAK').replace(/\bteknofest\b/g,'TEKNOFEST').replace(/\bska\b/g,'SKA').replace(/\bfifo\b/g,'FIFO').replace(/\bkkd\b/g,'KKD').replace(/\b2e\b/g,'2e');
@@ -701,14 +743,14 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     const subRange=fmtD(tStart)+' – '+fmtD(tEndRaw);
     const wks=Math.max(1,Math.round((tEndRaw-tStart)/604800000));
     const matTxt=customMat?customMat+' · '+t.mat:t.mat;
-    return '<tr><td>'+(idx+1)+'</td><td><small style="color:#781c50;font-weight:700">'+escHtml(t.tag)+'</small><br><strong>'+escHtml(t.name)+'</strong><br><small>'+escHtml(t.desc)+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+escHtml(t.support)+' ile uygular.<br>2) İki ardışık haftalık yoklamada en az %80 bağımsız sergiler.</td><td>'+escHtml(t.method)+'<br><em>Ölçme &amp; Materyal:</em> '+escHtml(matTxt)+'</td><td>'+wks+' Hafta<br><small>'+escHtml(subRange)+'</small></td><td>'+escHtml(envVal)+'<br><small>'+escHtml(respVal)+'</small></td></tr>';
+    return '<tr><td>'+(idx+1)+'</td><td><small style="color:#251d5c;font-weight:800">['+escHtml(t.code)+']</small> <small style="color:#781c50;font-weight:700">'+escHtml(t.tag)+'</small><br><strong>'+escHtml(t.name)+'</strong><br><small>'+escHtml(t.desc)+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+escHtml(t.support)+' ile uygular.<br>2) İki ardışık haftalık yoklamada en az %80 bağımsız sergiler.</td><td>'+escHtml(t.method)+'<br><em>Ölçme &amp; Materyal:</em> '+escHtml(matTxt)+'</td><td>'+wks+' Hafta<br><small>'+escHtml(subRange)+'</small></td><td>'+escHtml(envVal)+'<br><small>'+escHtml(respVal)+'</small></td></tr>';
   }).join('');
 
-  const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. '+escHtml(t.name)+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
+  const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. ['+escHtml(t.code)+'] '+escHtml(t.name)+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
 
   lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+escHtml(schoolVal)+'</div><h2 style="margin:4px 0 2px">'+escHtml(lastTitle)+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div><div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+escHtml(pType)+' · '+escHtml(diffLabel)+'</div><div><strong>Müfredat Çerçevesi:</strong> '+escHtml(curLabel)+'</div><div><strong>Profil / Uyarlama:</strong> '+escHtml(diagLabel)+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+escHtml(dateRange)+'</div><div><strong>Eğitim Ortamı:</strong> '+escHtml(envVal)+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+escHtml(respVal)+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+escHtml(perfText)+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+escHtml(col2Title)+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+escHtml(col4Title)+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav, Destek Eğitim Hizmeti ve Davranış Düzenlemeleri (MEB Md. 20)</h3><p><strong>Sınıf İçi &amp; Sınav Uyarlaması:</strong> '+escHtml(ADAPTS[diagEl.value]||'')+'</p><p><strong>Destek Eğitim Hizmetinin Türü, Süresi ve Sağlayıcısı:</strong> '+escHtml(supportSvc)+' — Sorumlu: '+escHtml(respVal)+'</p><p><strong>Davranış Problemlerini Önleyici / Olumlu Davranış Desteği:</strong> '+escHtml(behavTxt)+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+escHtml(fmtDate(startRaw))+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge bir <em>çalışma taslağıdır</em>; tek başına resmî belge, tanı veya kurul kararı yerine geçmez. Kurumunuzun BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
 
-  lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\nTarih: '+dateRange+'\nOrtam: '+envVal+'\nSorumlu: '+respVal+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.tag+'] '+t.name+' — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR & MEB MD. 20:\n'+ADAPTS[diagEl.value]+'\nDestek Hizmeti: '+supportSvc+'\nOlumlu Davranış Desteği: '+behavTxt;
+  lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\nTarih: '+dateRange+'\nOrtam: '+envVal+'\nSorumlu: '+respVal+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.code+' · '+t.tag+'] '+t.name+' — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR & MEB MD. 20:\n'+ADAPTS[diagEl.value]+'\nDestek Hizmeti: '+supportSvc+'\nOlumlu Davranış Desteği: '+behavTxt;
 
   let weeklyHours=null;
   try{
@@ -717,7 +759,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   }catch(_){}
   lastCtx={
     pType, diffLabel, curLabel, code, year, gradeVal:g, gradeText, areaLabel,
-    diagVal:diagEl.value, diagLabel, dateRange, startFormatted:fmtDate(startRaw), endFormatted:fmtDate(endRaw),
+    diagVal:diagEl.value, diagLabel, dateRange, startRaw, endRaw, startFormatted:fmtDate(startRaw), endFormatted:fmtDate(endRaw),
     envVal, respVal, schoolVal, supportSvc, behavTxt,
     adaptText:ADAPTS[diagEl.value]||'', perfText, strengths, targets, weeklyHours
   };
@@ -800,6 +842,74 @@ if(dlFullBtn){
     const fullHtml=D.buildFullDossierHtml(lastCtx, lastHtml, mType);
     downloadWordFile('KapsaRota-TAM-BEP-DOSYASI-'+fileGradeSlug()+'-'+(lastCtx.code||'OGR')+'.doc', 'Tam BEP Dosyası — '+lastTitle, fullHtml);
     notify('Tam BEP Dosyası (8 Evrak · Tek Word) indirildi.');
+  });
+}
+
+const MEB_HOLIDAY_WEEKS_2627=[
+  {start:'2026-11-09',end:'2026-11-13',label:'1. Dönem Ara Tatili (9–13 Kasım 2026 — Ders Planlanmaz)'},
+  {start:'2027-01-18',end:'2027-01-22',label:'Yarıyıl Tatili · 1. Hafta (18–22 Ocak 2027 — Ders Planlanmaz)'},
+  {start:'2027-01-25',end:'2027-01-29',label:'Yarıyıl Tatili · 2. Hafta (25–29 Ocak 2027 — Ders Planlanmaz)'},
+  {start:'2027-04-05',end:'2027-04-09',label:'2. Dönem Ara Tatili (5–9 Nisan 2027 — Ders Planlanmaz)'}
+];
+const MEB_SINGLE_HOLIDAYS_2627={
+  '2026-10-29':'29 Ekim Cumhuriyet Bayramı (Perşembe Tatil)',
+  '2027-01-01':'1 Ocak Yılbaşı Resmî Tatili (Cuma Tatil)',
+  '2027-03-19':'Ramazan Bayramı Arifesi / Tatili',
+  '2027-03-22':'Ramazan Bayramı Resmî Tatili',
+  '2027-04-23':'23 Nisan Ulusal Egemenlik ve Çocuk Bayramı',
+  '2027-05-01':'1 Mayıs Emek ve Dayanışma Günü',
+  '2027-05-19':'19 Mayıs Atatürk’ü Anma, Gençlik ve Spor Bayramı',
+  '2027-05-27':'Kurban Bayramı Resmî Tatili',
+  '2027-05-28':'Kurban Bayramı Resmî Tatili'
+};
+function buildHolidayAwareBopHtml(ctx){
+  const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const trd=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
+  const sDt=ctx.startRaw?new Date(ctx.startRaw+'T00:00:00'):new Date(2026,8,14);
+  const eDt=ctx.endRaw?new Date(ctx.endRaw+'T00:00:00'):new Date(2027,0,15);
+  const mon=new Date(sDt); const dow=mon.getDay(); mon.setDate(mon.getDate()-(dow===0?6:dow-1));
+  const weeks=[];
+  let guard=0;
+  while(mon<=eDt && guard<44){
+    guard++;
+    const fri=new Date(mon.getTime()+4*86400000);
+    const monIso=iso(mon), friIso=iso(fri);
+    const holWk=MEB_HOLIDAY_WEEKS_2627.find(h=>monIso>=h.start && monIso<=h.end);
+    const midNotes=[];
+    for(let k=0;k<5;k++){
+      const dIso=iso(new Date(mon.getTime()+k*86400000));
+      if(MEB_SINGLE_HOLIDAYS_2627[dIso]) midNotes.push(MEB_SINGLE_HOLIDAYS_2627[dIso]);
+    }
+    weeks.push({mon:new Date(mon), fri, holWk, midNotes});
+    mon.setDate(mon.getDate()+7);
+  }
+  const activeCount=Math.max(1, weeks.filter(w=>!w.holWk).length);
+  const targets=ctx.targets&&ctx.targets.length?ctx.targets:[{code:'BEP.1',tag:ctx.areaLabel,name:'Temel Öğrenme Çıktısı',method:'Model olma ve görsel ipucu',mat:'Çalışma kâğıdı',support:'İpucu azaltma'}];
+  let instIdx=0;
+  const rows=weeks.map(w=>{
+    const rng=trd(w.mon)+' – '+trd(w.fri);
+    if(w.holWk){
+      return '<tr style="background:#fef3c7"><td><strong>TATİL</strong></td><td>'+rng+'</td><td colspan="4"><strong>'+esc(w.holWk.label)+'</strong></td></tr>';
+    }
+    const t=targets[Math.min(targets.length-1, Math.floor((instIdx*targets.length)/activeCount))];
+    instIdx++;
+    const noteHtml=w.midNotes.length?'<br><em style="color:#9a3412">⚠ Resmî Tatil Notu: '+esc(w.midNotes.join('; '))+'</em>':'';
+    return '<tr><td><strong>'+instIdx+'. Hafta</strong></td><td>'+rng+noteHtml+'</td><td><strong>['+esc(t.code||'BEP')+']</strong> '+esc(t.name)+'</td><td>'+esc(t.method)+'<br><small><em>Destek:</em> '+esc(t.support)+'</small></td><td>'+esc(t.mat)+'</td><td>[ ] Ulaşıldı<br>[ ] Tekrar</td></tr>';
+  }).join('');
+  return '<div style="text-align:center;border-bottom:2pt solid #481332;padding-bottom:8pt;margin-bottom:10pt"><div style="font-size:11pt;font-weight:bold">'+esc(ctx.schoolVal)+'</div><h2 style="margin:4pt 0">2026–2027 MEB TATİL ATLAYAN HAFTALIK BÖP ÇİZELGESİ</h2><div style="font-size:9.5pt;color:#444">Öğrenci Kodu: '+esc(ctx.code)+' · '+esc(ctx.gradeText)+' · '+esc(ctx.areaLabel)+' · '+esc(ctx.dateRange)+'</div></div>'
+    +'<p style="font-size:9.5pt"><strong>Takvim Otomasyonu:</strong> 29 Ekim, 1. Ara Tatil (9–13 Kasım 2026), 1 Ocak, Yarıyıl Tatili (18–29 Ocak 2027), 2. Ara Tatil (5–9 Nisan 2027), 23 Nisan, 1 Mayıs, 19 Mayıs ve dini bayramlar otomatik olarak işaretlenir/atlanır; <strong>'+instIdx+' fiilî ders haftasına</strong> '+targets.length+' öncelikli TYMM/BEP hedefi dengeli dağıtılır. Kesin tatil tarihleri için güncel MEB Çalışma Takvimi esas alınır.</p>'
+    +'<table><thead><tr><th style="width:9%">Hafta</th><th style="width:18%">Tarih Aralığı (Pzt–Cum)</th><th style="width:27%">TYMM Kodu &amp; BÖP Hedefi</th><th style="width:21%">Öğretim Yöntemi &amp; İpucu</th><th style="width:14%">Materyal</th><th style="width:11%">Değerlendirme</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    +'<table style="margin-top:14pt"><tr><th>Sınıf / Branş Öğretmeni</th><th>Rehber Öğretmen (PDR)</th><th>Okul Müdürü (Onay)</th></tr><tr><td style="height:40pt">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza · …/…/202…</td></tr></table>';
+}
+
+const dlHolBtn=document.getElementById('dlHolidayBopDoc');
+if(dlHolBtn){
+  dlHolBtn.addEventListener('click',()=>{
+    if(!lastCtx){ notify('Önce BEP/ZEP taslağını oluşturun.'); return; }
+    const html=buildHolidayAwareBopHtml(lastCtx);
+    downloadWordFile('KapsaRota-Tatil-Atlayan-Haftalik-BOP-'+fileGradeSlug()+'-'+(lastCtx.code||'OGR')+'.doc', 'Tatil Atlayan Haftalık BÖP — '+lastCtx.code, html);
+    notify('2026–2027 Tatil Atlayan Haftalık BÖP Planı (.doc) indirildi.');
   });
 }
 

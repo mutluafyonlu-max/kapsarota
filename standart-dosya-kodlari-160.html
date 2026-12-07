@@ -546,8 +546,12 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
           <strong>Gizli Evrak Teslim–Devir Tutanağı</strong>
         </button>
         <button type="button" class="doc-tab" data-tpl="dosya_sirtligi" aria-pressed="false">
-          <small>6 · 160.01 / 160.02 · Yeni · A4 Kesim</small>
-          <strong>Yıllık Desimal Dosya Sırtlığı ve Klasör Etiketi</strong>
+          <small>6 · 160.01 / 160.02 · A4 Kesim</small>
+          <strong>Yıllık Desimal Dosya Sırtlığı (Tek / 4'lü / 8'li)</strong>
+        </button>
+        <button type="button" class="doc-tab" data-tpl="teftis_kontrol" aria-pressed="false">
+          <small>7 · RPD Yön. + SSDP 160 · 18 Madde</small>
+          <strong>PDR Servisi Teftişe Hazırlık Kontrol Listesi</strong>
         </button>
       </div>
 
@@ -595,6 +599,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
           <select id="dSpineMode">
             <option value="single">Seçili 160 Kodu (Tek Geniş Sırtlık + 1 Yedek)</option>
             <option value="set4">4'lü Çekirdek PDR Klasör Seti (Tek Sayfa A4)</option>
+            <option value="set8">8'li Tam PDR Dolabı Klasör Sırtlığı Seti (2 Sayfa A4)</option>
           </select>
         </label>
       </div>
@@ -605,10 +610,13 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       </div>
 
       <div class="actions">
-        <button type="button" class="btn primary" id="dlArchDoc">📄 A4 Word (.doc) İndir</button>
+        <button type="button" class="btn primary" id="dlArchDoc">📄 Seçili Şablonu A4 Word (.doc) İndir</button>
+        <button type="button" class="btn primary" id="dlSpineLabelsDoc" style="background:#155e38;border-color:#155e38">🏷️ 8'li Klasör Sırtlığı Seti (.doc)</button>
+        <button type="button" class="btn primary" id="dlInspectDoc" style="background:#251d5c;border-color:#251d5c">✅ 18 Maddelik Teftiş Listesi (.doc)</button>
         <button type="button" class="btn" id="printArchDoc">🖨️ Yazdır (A4)</button>
         <button type="button" class="btn" id="copyArchDoc">📋 Metni Kopyala</button>
         <button type="button" class="btn" id="resetArchForm">↺ Varsayılana Sıfırla</button>
+        <a class="btn" style="background:#ecfdf3;color:#14532d;border-color:#86efac;text-decoration:none" href="https://wa.me/?text=MEB%20160%20Standart%20Dosya%20Kodlar%C4%B1%2C%208%27li%20Klas%C3%B6r%20S%C4%B1rtl%C4%B1%C4%9F%C4%B1%20ve%2018%20Maddelik%20PDR%20Tefti%C5%9F%20Listesi%20(Word%20.doc)%3A%20https%3A%2F%2Fwww.kapsarota.com%2Fstandart-dosya-kodlari-160.html" target="_blank" rel="noopener noreferrer">💬 WhatsApp’ta Paylaş</a>
       </div>
     </div>
 
@@ -791,6 +799,13 @@ const TEMPLATES = {
     title:'YILLIK DESİMAL DOSYA SIRTLIĞI VE KLASÖR ETİKETİ (160 SSDP)',
     showStudent:false, showConf:true, showSpine:true,
     intro:'Kesik çizgilerden kesilerek standart geniş veya dar klasör sırtlarına yerleştirilmek üzere Devlet Arşivleri 2024 SSDP V.4 formatında hazırlanmış MEB 160 desimal dosya sırtlığı şablonudur.'
+  },
+  teftis_kontrol: {
+    key:'pdr-teftis-hazirlik-kontrol-listesi-18',
+    code:'160.02.02',
+    title:'PDR SERVİSİ TEFTİŞE HAZIRLIK VE MEVZUAT KONTROL LİSTESİ (18 MADDE)',
+    showStudent:false, showConf:false, showSpine:false,
+    intro:'MEB Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği, Özel Eğitim Hizmetleri Yönetmeliği, 5395 Sayılı Kanun ve 2024 SSDP V.4 160 Standart Dosya Kodları doğrultusunda kurum içi öz denetim ve teftiş hazırlığı için 18 maddelik kontrol çizelgesidir.'
   }
 };
 
@@ -957,6 +972,18 @@ function buildTemplateHtml(){
         buildSpineCard(gov,school,year,codeMeta.code,codeMeta.title,conf,codeMeta.ret)+
         buildSpineCard(gov,school,year,codeMeta.code,codeMeta.title+' (YEDEK / CİLT 2)',conf,codeMeta.ret)+
       '</div>';
+    }else if(mode==='set8'){
+      const set8Items=[
+        ['160.01.02','DESTEK EĞİTİM ODASI (DEO) VE ÖZEL EĞİTİM SINIFI','🔒 GİZLİ / KİLİTLİ DOLAP','B'],
+        ['160.01.03','KAYNAŞTIRMA, BEP VE BÖP DOSYALARI','🔒 GİZLİ / KİLİTLİ DOLAP','B'],
+        ['160.01.06','ÖZEL YETENEKLİLER (ZEP / BİLSEM) DOSYASI','📁 GENEL / PDR ARŞİVİ','B'],
+        ['160.02.01','ÖLÇME ARAÇLARI, TEST VE ENVANTERLER','🔒 GİZLİ / KİLİTLİ DOLAP','C'],
+        ['160.02.02','YILLIK RPD PROGRAMI, RİBA, KOMİSYON VE e-REHBERLİK','📁 GENEL / EBYS','B'],
+        ['160.02.08','PSİKOSOSYAL KORUMA, KRİZ MÜDAHALE VE RİSK HARİTASI','🔒 GİZLİ / KİLİTLİ DOLAP','B'],
+        ['160.02.10','AİLE EĞİTİMİ, VELİ SEMİNERLERİ VE BÜLTENLER','📁 GENEL / EBYS','D'],
+        ['160.02.11','5395 DANIŞMANLIK TEDBİRİ VE BİREYSEL GÖRÜŞME ARŞİVİ','🔒 ÇOK GİZLİ / KİLİTLİ DOLAP','B']
+      ];
+      cardsHtml='<div class="a4-spine-grid">'+set8Items.map(x=>buildSpineCard(gov,school,year,x[0],x[1],x[2],x[3])).join('')+'</div>';
     }else{
       const gKey=grade==='Okul Öncesi'?'okuloncesi':grade==='İlkokul'?'ilkokul':grade==='Lise'?'lise':'ortaokul';
       const firstGradeFolder=GRADE_FOLDERS[gKey].items[0];
@@ -974,7 +1001,35 @@ function buildTemplateHtml(){
   }
 
   let bodyHtml='', signHtml='';
-  if(activeTpl==='deo_cizelge'){
+  if(activeTpl==='teftis_kontrol'){
+    const checks=[
+      ['1','160.02.02','Okul Yıllık RPD Programı e-Rehberlik sistemine işlendi ve onaylandı','RPD Yön. Md. 11–13'],
+      ['2','160.02.02','RPD Hizmetleri Yürütme Komisyonu (Eylül/Şubat/Haziran) tutanakları imzalandı','RPD Yön. Md. 16'],
+      ['3','160.02.02','Sınıf Rehberlik Yıllık Planları toplandı ve etkinlik izlemeleri güncel','RPD Yön. Md. 22'],
+      ['4','160.02.01','RİBA (Öğrenci-Öğretmen-Veli) anketleri uygulandı, sonuç raporu arşivlendi','RPD Yön. Md. 12'],
+      ['5','160.02.02','Aylık ve dönemlik e-Rehberlik faaliyet veri girişleri eksiksiz tamamlandı','e-Rehberlik Kılavuzu'],
+      ['6','160.01.03','BEP Geliştirme Birimi sene başı / dönem sonu tutanakları ve üye imzaları tam','ÖEHY Md. 47'],
+      ['7','160.01.03','Kaynaştırma/özel eğitim öğrencilerinin KDF, BEP ve 4 haftalık izlemeleri güncel','ÖEHY Md. 20, 47'],
+      ['8','160.01.02','Destek Eğitim Odası (%40 üst sınır) haftalık program ve yoklama çizelgeleri tam','ÖEHY Md. 25/1'],
+      ['9','160.01.06','Özel yetenekli öğrenciler için BİLSEM/ZEP yönlendirme ve izleme kayıtları mevcut','BİLSEM / ZEP Yönergesi'],
+      ['10','160.02.08','Okul Risk Haritası (Kasım RAM özeti) hazırlandı ve ilgili üst yazıyla iletildi','MEB Psikososyal Yönerge'],
+      ['11','160.02.08','Psikososyal Koruma, Önleme ve Kriz Müdahale Ekibi güncel görev dağılımı hazır','MEB Kriz Yönergesi'],
+      ['12','160.02.08','İhmal/istismar/acil risk vakalarında TCK 279 kapalı zarf bildirim tutanakları kilitli','TCK Md. 279'],
+      ['13','160.02.11','5395 Danışmanlık/Eğitim Tedbiri uygulama planları (10 gün) ve 3 aylık raporlar güncel','5395 Tebliği (2026)'],
+      ['14','160.02.11','Bireysel psikolojik danışma kayıtları anonim kodlu ve yalnızca kilitli dolapta','PDR Etik Yönergesi / KVKK'],
+      ['15','160.02.09','RAM / ÇERSH sevk ve eğitsel değerlendirme isteklerinde veli onamı alınmış','ÖEHY / RPD Yön.'],
+      ['16','160.02.10','Aile eğitimi, veli seminerleri ve A4 veli bilgilendirme bülteni kayıtları dosyalandı','RPD Yön. Md. 21'],
+      ['17','160.02.04','Eğitsel/kariyer rehberliği (LGS/YKS, alan seçimi, devamsızlık erken uyarı) belgeleri hazır','RPD Yön. Md. 5'],
+      ['18','160.01–.02','Klasör sırtlıkları 2024 SSDP V.4 (160) kodlarıyla etiketli ve kilitli dolap güvenliği tam','Devlet Arşivleri SSDP V.4']
+    ];
+    const rows=checks.map(c=>'<tr><td><strong>'+c[0]+'</strong></td><td><code>'+c[1]+'</code></td><td>'+c[2]+'</td><td><small>'+c[3]+'</small></td><td>☐ Hazır<br>☐ Eksik</td></tr>').join('');
+    bodyHtml='<div class="table-scroll"><table class="a4-table"><tbody>'+
+      '<tr><th style="width:26%">Öğretim Yılı / Kademe</th><td>'+year+' · '+grade+'</td><th style="width:24%">Öz Denetim Tarihi</th><td>'+dt+'</td></tr>'+
+      '</tbody></table></div>'+
+      '<div class="a4-sec-title">18 MADDELİK PDR SERVİSİ TEFTİŞ VE DOSYA BÜTÜNLÜĞÜ KONTROL ÇİZELGESİ</div>'+
+      '<div class="table-scroll"><table class="a4-table"><thead><tr><th style="width:6%">No</th><th style="width:13%">160 Kodu</th><th style="width:45%">Kontrol Kriteri / Evrak Bütünlüğü</th><th style="width:20%">Mevzuat Dayanağı</th><th style="width:16%">Durum</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    signHtml='<div class="table-scroll"><table class="a4-sign"><thead><tr><th>Öz Denetimi Yapan<br>Okul Psikolojik Danışmanı</th><th>Görüldü / Onay<br>Okul Müdürü</th></tr></thead><tbody><tr><td>'+counselor+'<br><span style="font-size:11px;color:#555">İmza · '+dt+'</span></td><td>'+principal+'<br><span style="font-size:11px;color:#555">İmza &amp; Mühür · '+dt+'</span></td></tr></tbody></table></div>';
+  }else if(activeTpl==='deo_cizelge'){
     bodyHtml='<div class="table-scroll"><table class="a4-table"><tbody>'+
       '<tr><th style="width:28%">Öğretim Yılı / Kademe</th><td>'+year+' · '+grade+'</td><th style="width:24%">SSDP Dosya Kodu</th><td>'+esc(selCode)+' (ÖEHY Md. 25/1)</td></tr>'+
       '<tr><th>Anonim Öğrenci Kodu</th><td>'+stCode+' (Ad-Soyad yazdırıldıktan sonra eklenir)</td><th>Tarih</th><td>'+dt+'</td></tr>'+
@@ -1135,14 +1190,28 @@ document.getElementById('resetArchForm').addEventListener('click',()=>{
   notify('Arşiv şablonu varsayılan değerlere sıfırlandı.');
 });
 
-document.getElementById('dlArchDoc').addEventListener('click',()=>{
+function triggerArchWordDownload(customName){
   const t=TEMPLATES[activeTpl];
   const wordHtml='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+esc(t.title)+'</title><style>@page{size:A4;margin:1.6cm 1.5cm}body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#111}.a4-header{text-align:center;border-bottom:1.5pt solid #222;padding-bottom:6pt;margin-bottom:10pt}.a4-header p{margin:0;font-weight:bold;font-size:11pt}.a4-header h3{margin:6pt 0 0;font-size:12pt;color:#481332}.a4-sec-title{font-size:11pt;font-weight:bold;color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:11pt 0 5pt}table{width:100%;border-collapse:collapse;margin:8pt 0;font-size:9.6pt}th,td{border:1pt solid #888;padding:5pt 6pt;text-align:left;vertical-align:top}th{background:#f5ecf1;color:#481332}.a4-sign th,.a4-sign td{text-align:center}.a4-sign td{height:44pt}.a4-foot{margin-top:10pt;padding-top:5pt;border-top:1pt solid #999;font-size:8.5pt;color:#555}.a4-spine-card{width:8cm;border:1.5pt dashed #481332;padding:12pt 10pt;margin:0 auto 14pt;text-align:center;page-break-inside:avoid}.sc-top{font-size:9.5pt;font-weight:bold;border-bottom:1pt solid #222;padding-bottom:5pt;margin-bottom:8pt}.sc-code{font-family:Consolas,monospace;font-size:18pt;font-weight:bold;background:#481332;color:#fff;padding:6pt;margin:6pt 0}.sc-name{font-size:11.5pt;font-weight:bold;margin:8pt 0}.sc-year{font-size:12pt;font-weight:bold;color:#481332;border:1pt solid #481332;padding:3pt 8pt;display:inline-block;margin:4pt 0}.sc-meta{font-size:9pt;border-top:1pt solid #999;padding-top:5pt;margin-top:8pt}</style></head><body>'+buildTemplateHtml()+'<\/body><\/html>';
   const url=URL.createObjectURL(new Blob(['\ufeff',wordHtml],{type:'application/msword;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download='KapsaRota-160-'+t.key+'.doc';
+  const a=document.createElement('a');a.href=url;a.download=customName||('KapsaRota-160-'+t.key+'.doc');
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+document.getElementById('dlArchDoc').addEventListener('click',()=>{
+  triggerArchWordDownload();
   notify('Kurum antetli A4 Word (.doc) şablonu indirildi.');
+});
+document.getElementById('dlSpineLabelsDoc').addEventListener('click',()=>{
+  els.dSpineMode.value='set8';
+  setActiveTpl('dosya_sirtligi',false);
+  triggerArchWordDownload('KapsaRota-160-8li-Klasor-Sirtligi-Seti.doc');
+  notify("8'li 160 SSDP Klasör Sırtlığı Seti (.doc) indirildi.");
+});
+document.getElementById('dlInspectDoc').addEventListener('click',()=>{
+  setActiveTpl('teftis_kontrol',false);
+  triggerArchWordDownload('KapsaRota-PDR-18-Madde-Teftis-Kontrol-Listesi.doc');
+  notify('18 Maddelik PDR Teftiş Kontrol Listesi (.doc) indirildi.');
 });
 document.getElementById('printArchDoc').addEventListener('click',()=>window.print());
 document.getElementById('copyArchDoc').addEventListener('click',()=>copyText(els.preview.innerText,'Şablon metni panoya kopyalandı.'));

@@ -267,6 +267,14 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 
     <div id="bookEmpty" class="empty-state" hidden>Arama ve filtre ölçütlerinizle eşleşen eser bulunamadı. Filtreleri sıfırlamayı deneyin.</div>
     <div class="book-grid" id="bookGrid"></div>
+    <div id="libPagerBar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid #e7dbe3">
+      <span id="libPagerInfo" style="font-size:13.5px;font-weight:700;color:#481332"></span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm" id="libPrev">← Önceki</button>
+        <button type="button" class="btn sm" id="libNext">Sonraki →</button>
+        <button type="button" class="btn sm" id="libShowAll">Tümünü Göster</button>
+      </div>
+    </div>
 
     <p class="note">Ana sayfada Türkiye saatine göre her gün gece 00.00’da bu seçkiden otomatik olarak 1 kitap ve 1 film öne çıkar. Kurum anteti bilgileriniz yalnızca kendi tarayıcınızda saklanır.</p>
   </section>
@@ -1066,13 +1074,34 @@ function downloadWord(filename, title, bodyHtml){
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
+const LIB_PAGE_SIZE=9;
+let libPage=1, libAllMode=false;
+
 function renderCards(){
   const list=getFilteredWorks();
   els.count.textContent=list.length+' / '+WORKS.length+' eser';
   els.empty.hidden=list.length>0;
   els.reset.hidden=(activeCat==='all'&&activeGrade==='all'&&!els.search.value.trim());
 
-  els.grid.innerHTML=list.map(w=>{
+  const totalPages=Math.max(1,Math.ceil(list.length/LIB_PAGE_SIZE));
+  if(libPage>totalPages) libPage=totalPages;
+  const start=(libPage-1)*LIB_PAGE_SIZE;
+  const pageItems=libAllMode?list:list.slice(start,start+LIB_PAGE_SIZE);
+
+  const pBar=document.getElementById('libPagerBar');
+  const pInfo=document.getElementById('libPagerInfo');
+  const pPrev=document.getElementById('libPrev');
+  const pNext=document.getElementById('libNext');
+  const pAll=document.getElementById('libShowAll');
+  if(pBar){
+    pBar.hidden=list.length===0;
+    pInfo.textContent=libAllMode?('Tümü gösteriliyor ('+list.length+' eser)'):('Gösterilen: '+(list.length?(start+1):0)+'–'+Math.min(start+LIB_PAGE_SIZE,list.length)+' / '+list.length+' eser (Sayfa '+libPage+' / '+totalPages+')');
+    pPrev.disabled=libAllMode||libPage<=1;
+    pNext.disabled=libAllMode||libPage>=totalPages;
+    pAll.textContent=libAllMode?'9’lu Sayfalamaya Dön':'Tümünü Göster ('+list.length+')';
+  }
+
+  els.grid.innerHTML=pageItems.map(w=>{
     const tagCls=w.cats.includes('basucu')?'basucu':w.primary;
     const gradeBadges=w.grades.slice(0,3).map(g=>'<span class="tag grade">'+GRADE_LABELS[g]+'</span>').join('');
     return '<article class="book" data-primary="'+w.primary+'" data-id="'+w.id+'">'+
@@ -1114,24 +1143,28 @@ function renderCards(){
   });
 }
 
+document.getElementById('libPrev').addEventListener('click',()=>{if(libPage>1){libPage--;renderCards();els.grid.scrollIntoView({behavior:'smooth',block:'start'});}});
+document.getElementById('libNext').addEventListener('click',()=>{libPage++;renderCards();els.grid.scrollIntoView({behavior:'smooth',block:'start'});});
+document.getElementById('libShowAll').addEventListener('click',()=>{libAllMode=!libAllMode;renderCards();});
+
 /* Event Bindings */
 document.querySelectorAll('[data-f]').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    activeCat=btn.dataset.f;
+    activeCat=btn.dataset.f;libPage=1;
     document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===activeCat?'true':'false'));
     renderCards();
   });
 });
 document.querySelectorAll('[data-g]').forEach(btn=>{
   btn.addEventListener('click',()=>{
-    activeGrade=btn.dataset.g;
+    activeGrade=btn.dataset.g;libPage=1;
     document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===activeGrade?'true':'false'));
     renderCards();
   });
 });
-els.search.addEventListener('input',renderCards);
+els.search.addEventListener('input',()=>{libPage=1;renderCards();});
 els.reset.addEventListener('click',()=>{
-  activeCat='all';activeGrade='all';els.search.value='';
+  activeCat='all';activeGrade='all';els.search.value='';libPage=1;libAllMode=false;
   document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f==='all'?'true':'false'));
   document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==='all'?'true':'false'));
   renderCards();

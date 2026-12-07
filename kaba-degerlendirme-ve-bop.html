@@ -57,6 +57,30 @@
         "@type": "Answer",
         "text": "KDF, öğrencinin bir dersteki başlangıç performansını belirler; BÖP (Bireyselleştirilmiş Öğretim Planı) ise KDF sonuçlarına göre seçilen kısa dönemli hedeflerin hangi yöntem, materyal ve ölçütlerle işleneceğini ayrıntılandırır."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "KDF sonuçları Otomatik BEP Oluşturucuya aktarılabiliyor mu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Evet. KDF işaretlemesini tamamladıktan sonra tek tıkla 'KDF Verilerini Otomatik BEP’e Aktar' butonuna basarak 1–5 puan karşılıklarını tarayıcı içinde doğrudan 8 evraklık BEP dosyasına aktarabilirsiniz."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Tatil atlayan haftalık BÖP planı hangi 2026–2027 resmî tatillerini atlar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "29 Ekim Cumhuriyet Bayramı, 1. Ara Tatil (9–13 Kasım 2026), 1 Ocak, Yarıyıl Tatili (18–29 Ocak 2027), 2. Ara Tatil (5–9 Nisan 2027), 23 Nisan, 1 Mayıs, 19 Mayıs ve dini bayramlar otomatik olarak işaretlenir veya atlanır."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "KDF ve BÖP verileri sunucuya kaydediliyor mu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hayır. Araç tamamen üyeliksizdir; anonim öğrenci koduyla girdiğiniz tüm değerlendirme verileri yalnızca kendi tarayıcınızda işlenir ve Word (.doc) çıktısı yerel olarak üretilir."
+      }
     }
   ]
 }
@@ -65,14 +89,13 @@
 <body>
 <header>
   <nav aria-label="Ana menü">
-    <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
+    <a class="brand" href="index.html"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
+    <a href="bep-ve-ozel-egitim.html">BEP &amp; Özel Eğitim</a>
     <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
-    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
-    <a href="yeni-calismalarimiz.html">15 Vaka</a>
-    <a href="danismanlik-tedbiri-formlari.html">5395 Tedbir</a>
-    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
-    <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
-    <a href="rehber-hakkimizda.html">Hakkımızda</a>
+    <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
+    <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
+    <a href="veli-brosurleri-ve-sunumlar.html">Veli Broşürleri</a>
+    <a href="rehberler.html">Kaynak Merkezi</a>
   </nav>
 </header>
 <main>
@@ -173,8 +196,10 @@
 
   <section id="kdfOutSec" hidden>
     <div class="actions no-print" style="margin-top:0">
-      <button type="button" class="btn primary" id="dlKdfDoc">Word (.doc) İndir</button>
+      <button type="button" class="btn primary" id="dlKdfDoc">📄 KDF + BÖP + DEO Word (.doc)</button>
+      <button type="button" class="btn primary" id="dlHolidayBopDoc" style="background:#155e38;border-color:#155e38">📅 2026–2027 Tatil Atlayan Haftalık BÖP (.doc)</button>
       <button type="button" class="btn primary" id="sendToBepBtn" title="İşaretlenen KDF verilerini tarayıcı içinde Otomatik BEP aracına aktarır">KDF Verilerini Otomatik BEP’e Aktar →</button><button type="button" class="btn" id="exportKdfJson">Yerel Yedek (.json)</button><button type="button" class="btn" id="printKdf">Yazdır / PDF</button>
+      <a class="btn" style="background:#ecfdf3;color:#14532d;border-color:#86efac;text-decoration:none" href="https://wa.me/?text=%C3%9Ccretsiz%20Kaba%20De%C4%9Ferlendirme%20(KDF)%2C%20Tatil%20Atlayan%20Haftal%C4%B1k%20B%C3%96P%20ve%20%2540%20Destek%20E%C4%9Fitim%20Odas%C4%B1%20%C3%87izelgesi%20(Word%20.doc)%3A%20https%3A%2F%2Fwww.kapsarota.com%2Fkaba-degerlendirme-ve-bop.html" target="_blank" rel="noopener noreferrer">💬 WhatsApp’ta Paylaş</a>
     </div>
     <div class="out-box" id="kdfOut"></div>
   </section>
@@ -395,19 +420,52 @@ function loadAreaItems(items, savedStates){
   renderKdf();
 }
 
+function makeTymmCode(g, areaName, idx){
+  const a=String(areaName||'').toLocaleLowerCase('tr');
+  let pfx='GEN';
+  if(a.includes('türk dili')) pfx='TDE';
+  else if(a.includes('türkçe')||a.includes('okuma')||a.includes('okuryazar')) pfx='T';
+  else if(a.includes('matematik')||a==='mat') pfx='MAT';
+  else if(a.includes('fizik')) pfx='FİZ';
+  else if(a.includes('kimya')) pfx='KİM';
+  else if(a.includes('biyoloji')) pfx='BİY';
+  else if(a.includes('fen')) pfx='FB';
+  else if(a.includes('hayat bilgisi')) pfx='HB';
+  else if(a.includes('inkılap')) pfx='İTA';
+  else if(a.includes('sosyal bilgiler')) pfx='SB';
+  else if(a.includes('tarih')) pfx='TAR';
+  else if(a.includes('coğrafya')) pfx='COĞ';
+  else if(a.includes('din kültürü')) pfx='DKAB';
+  else if(a.includes('ingilizce')||a.includes('yabancı dil')) pfx='ENG';
+  else if(a.includes('zep')) pfx='ZEP';
+  else if(a.includes('sosyal-duygusal')||a.includes('sdb')||a==='sosyal') pfx='SDB';
+  else if(a.includes('osb')) pfx='MOD-OSB';
+  else if(a.includes('öög')||a.includes('disleksi')||a.includes('disgrafi')||a.includes('diskalkuli')) pfx='MOD-ÖÖG';
+  else if(a.includes('dehb')||a.includes('dikkat')) pfx='MOD-DEHB';
+  else if(a.includes('görme')||a.includes('braille')) pfx='MOD-GÖR';
+  else if(a.includes('işitme')||a.includes('işaret')) pfx='MOD-İŞT';
+  else if(a.includes('dil-konuşma')||a.includes('artikülasyon')) pfx='MOD-DK';
+  else if(a.includes('bedensel')||a.includes('çoklu')||a.includes('ağır')) pfx='MOD-ÖE';
+  else if(a.includes('öz')||a.includes('ozbakim')||a.includes('günlük')) pfx='ÖB';
+  const gTag=g==='oe1'?'ÖE1':g==='oe2'?'ÖE2':g==='oe3'?'ÖE3':g==='oem'?'ÖEM':(g==='0'?'OÖ':String(g));
+  return pfx+'.'+gTag+'.'+(Math.floor(idx/4)+1)+'.'+((idx%4)+1);
+}
+
 function renderKdf(){
   const q=(searchEl?searchEl.value.trim().toLocaleLowerCase('tr'):'');
+  const gVal=gradeEl.value, aVal=areaEl.value;
   listEl.innerHTML='';
   let shown=0;
   currentItems.forEach((item,i)=>{
-    const hay=(item[0]+' '+item[1]+' '+item[2]).toLocaleLowerCase('tr');
+    const tCode=makeTymmCode(gVal, aVal, i);
+    const hay=(tCode+' '+item[0]+' '+item[1]+' '+item[2]).toLocaleLowerCase('tr');
     if(q && !hay.includes(q)) return;
     shown++;
     const row=document.createElement('div');
     row.className='kdf-row';
     const st=states[i]||'hayir';
     const descHtml=(item[2] && item[2]!==item[1])?'<span class="kdf-desc">'+escHtml(item[2])+'</span>':'';
-    row.innerHTML='<div class="kdf-text"><span class="kdf-tag">'+escHtml(item[0])+'</span><strong>'+(i+1)+'. '+escHtml(item[1])+'</strong>'+descHtml+'</div><div class="kdf-btns" role="group" aria-label="'+escHtml(item[1])+' durumu"><button type="button" class="kbtn" data-i="'+i+'" data-st="evet" aria-pressed="'+(st==='evet')+'">Yapabiliyor</button><button type="button" class="kbtn" data-i="'+i+'" data-st="kismen" aria-pressed="'+(st==='kismen')+'">İpucuyla</button><button type="button" class="kbtn" data-i="'+i+'" data-st="hayir" aria-pressed="'+(st==='hayir')+'">Destek Gerekli</button></div>';
+    row.innerHTML='<div class="kdf-text"><span class="kdf-tag" style="background:#eef0ff;color:#251d5c;margin-right:6px">'+escHtml(tCode)+'</span><span class="kdf-tag">'+escHtml(item[0])+'</span><strong>'+(i+1)+'. '+escHtml(item[1])+'</strong>'+descHtml+'</div><div class="kdf-btns" role="group" aria-label="'+escHtml(item[1])+' durumu"><button type="button" class="kbtn" data-i="'+i+'" data-st="evet" aria-pressed="'+(st==='evet')+'">Yapabiliyor</button><button type="button" class="kbtn" data-i="'+i+'" data-st="kismen" aria-pressed="'+(st==='kismen')+'">İpucuyla</button><button type="button" class="kbtn" data-i="'+i+'" data-st="hayir" aria-pressed="'+(st==='hayir')+'">Destek Gerekli</button></div>';
     listEl.appendChild(row);
   });
   if(shown===0){
@@ -575,26 +633,30 @@ if(clearDraftBtn){
   });
 }
 
+let lastBopData=null;
 document.getElementById('genKdfBtn').addEventListener('click',()=>{
   const code=codeEl.value.trim()||'ÖĞR-01';
   const gradeLabel=gradeEl.options[gradeEl.selectedIndex].text;
   const diagLabel=diagEl.options[diagEl.selectedIndex].text;
   const areaName=areaEl.options[areaEl.selectedIndex]?areaEl.options[areaEl.selectedIndex].text:areaEl.value;
+  const gVal=gradeEl.value;
   const {h,maxD}=updateCalc();
   const can=[], partial=[], need=[];
   currentItems.forEach((it,i)=>{
     const st=states[i]||'hayir';
-    if(st==='evet') can.push(it);
-    else if(st==='kismen') partial.push({it, st});
-    else need.push({it, st});
+    const tCode=makeTymmCode(gVal, areaName, i);
+    if(st==='evet') can.push({it, code:tCode});
+    else if(st==='kismen') partial.push({it, st, code:tCode});
+    else need.push({it, st, code:tCode});
   });
   const targets=need.concat(partial);
-  const bopList=targets.length?targets:[{it:currentItems[0], st:'kismen'}];
+  const bopList=targets.length?targets:[{it:currentItems[0], st:'kismen', code:makeTymmCode(gVal, areaName, 0)}];
+  lastBopData={code, gradeLabel, diagLabel, areaName, h, maxD, bopList};
 
   const bopRows=bopList.map((x,i)=>{
     const it=x.it;
     const promptHint=x.st==='hayir'?'Tam model + yoğun görsel/fiziksel ipucu (BEP: 1/5)':'Sözel/görsel ipucu + kademeli silikleştirme (BEP: 3/5)';
-    return '<tr><td>'+(i+1)+'</td><td><small style="color:#761c4c;font-weight:700">'+escHtml(it[0])+'</small><br><strong>'+escHtml(it[1])+'</strong></td><td>'+escHtml(it[3])+'<br><small><em>İpucu: '+promptHint+'</em></small></td><td>'+escHtml(it[2])+'<br><small><em>Ölçme/Materyal:</em> '+escHtml(it[4])+'</small></td><td>[ ] Başladı · [ ] Gelişiyor · [ ] Kazandı</td></tr>';
+    return '<tr><td>'+(i+1)+'</td><td><small style="color:#251d5c;font-weight:800">['+escHtml(x.code)+']</small> <small style="color:#761c4c;font-weight:700">'+escHtml(it[0])+'</small><br><strong>'+escHtml(it[1])+'</strong></td><td>'+escHtml(it[3])+'<br><small><em>İpucu: '+promptHint+'</em></small></td><td>'+escHtml(it[2])+'<br><small><em>Ölçme/Materyal:</em> '+escHtml(it[4])+'</small></td><td>[ ] Başladı · [ ] Gelişiyor · [ ] Kazandı</td></tr>';
   }).join('');
 
   const days5=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
@@ -609,11 +671,11 @@ document.getElementById('genKdfBtn').addEventListener('click',()=>{
   lastHtml='<h2>Kaba Değerlendirme (KDF), BÖP ve Destek Eğitim Odası Planı</h2>'
     +'<p><strong>Öğrenci Kodu:</strong> '+escHtml(code)+' · <strong>Kademe:</strong> '+escHtml(gradeLabel)+' · <strong>Profil:</strong> '+escHtml(diagLabel)+'<br><strong>Alan:</strong> '+escHtml(areaName)+' · <strong>Haftalık Ders / Maks. Destek Odası:</strong> '+h+' / '+maxD+' saat (%40 üst sınır)</p>'
     +'<h3>1. Kaba Değerlendirme Özeti</h3>'
-    +'<p><strong>Yapabildikleri (BEP 5/5):</strong> '+(can.length?can.map(it=>escHtml(it[1])).join('; '):'Temel becerilerde yapılandırılmış destekle başlanacaktır.')+'</p>'
-    +'<p><strong>İpucuyla Yapabildikleri (BEP 3/5):</strong> '+(partial.length?partial.map(x=>escHtml(x.it[1])).join('; '):'Bu kategoride madde işaretlenmedi.')+'</p>'
-    +'<p><strong>Öncelikli Destek Gerektiren Beceriler (BEP 1/5):</strong> '+(need.length?need.map(x=>escHtml(x.it[1])).join('; '):'Öncelikli tam destek gerektiren madde yok; genelleme planlanır.')+'</p>'
+    +'<p><strong>Yapabildikleri (BEP 5/5):</strong> '+(can.length?can.map(x=>'['+escHtml(x.code)+'] '+escHtml(x.it[1])).join('; '):'Temel becerilerde yapılandırılmış destekle başlanacaktır.')+'</p>'
+    +'<p><strong>İpucuyla Yapabildikleri (BEP 3/5):</strong> '+(partial.length?partial.map(x=>'['+escHtml(x.code)+'] '+escHtml(x.it[1])).join('; '):'Bu kategoride madde işaretlenmedi.')+'</p>'
+    +'<p><strong>Öncelikli Destek Gerektiren Beceriler (BEP 1/5):</strong> '+(need.length?need.map(x=>'['+escHtml(x.code)+'] '+escHtml(x.it[1])).join('; '):'Öncelikli tam destek gerektiren madde yok; genelleme planlanır.')+'</p>'
     +'<h3>2. Bireyselleştirilmiş Öğretim Planı (BÖP)</h3>'
-    +'<div class="table-scroll"><table><thead><tr><th>#</th><th>Öğretim Hedefi</th><th>Öğretim Yöntemi ve İpucu Düzeyi</th><th>Başarı Ölçütü ve Materyal</th><th>İzleme Durumu</th></tr></thead><tbody>'+bopRows+'</tbody></table></div>'
+    +'<div class="table-scroll"><table><thead><tr><th>#</th><th>TYMM Kodu &amp; Öğretim Hedefi</th><th>Öğretim Yöntemi ve İpucu Düzeyi</th><th>Başarı Ölçütü ve Materyal</th><th>İzleme Durumu</th></tr></thead><tbody>'+bopRows+'</tbody></table></div>'
     +'<h3>3. Destek Eğitim Odası Haftalık Çizelgesi (Maks. '+maxD+' Saat · Bire Bir / En Fazla 3 Öğrenci)</h3>'
     +'<div class="table-scroll"><table><thead><tr><th>Gün</th><th>Ders Saati</th><th>Çalışılacak BÖP Hedefi</th><th>Görevli Öğretmen</th><th>Oturum Katılım / İmza</th></tr></thead><tbody>'+schedRows+'</tbody></table></div>';
 
@@ -632,6 +694,69 @@ document.getElementById('dlKdfDoc').addEventListener('click',()=>{
   setTimeout(()=>URL.revokeObjectURL(url),1500);
   notify('Word (.doc) indirildi.');
 });
+
+const KDF_HOLIDAY_WEEKS_2627=[
+  {start:'2026-11-09',end:'2026-11-13',label:'1. Dönem Ara Tatili (9–13 Kasım 2026 — Ders Planlanmaz)'},
+  {start:'2027-01-18',end:'2027-01-22',label:'Yarıyıl Tatili · 1. Hafta (18–22 Ocak 2027 — Ders Planlanmaz)'},
+  {start:'2027-01-25',end:'2027-01-29',label:'Yarıyıl Tatili · 2. Hafta (25–29 Ocak 2027 — Ders Planlanmaz)'},
+  {start:'2027-04-05',end:'2027-04-09',label:'2. Dönem Ara Tatili (5–9 Nisan 2027 — Ders Planlanmaz)'}
+];
+const KDF_SINGLE_HOLIDAYS_2627={
+  '2026-10-29':'29 Ekim Cumhuriyet Bayramı (Perşembe Tatil)',
+  '2027-01-01':'1 Ocak Yılbaşı Resmî Tatili (Cuma Tatil)',
+  '2027-03-19':'Ramazan Bayramı Arifesi / Tatili',
+  '2027-03-22':'Ramazan Bayramı Resmî Tatili',
+  '2027-04-23':'23 Nisan Ulusal Egemenlik ve Çocuk Bayramı',
+  '2027-05-01':'1 Mayıs Emek ve Dayanışma Günü',
+  '2027-05-19':'19 Mayıs Atatürk’ü Anma, Gençlik ve Spor Bayramı',
+  '2027-05-27':'Kurban Bayramı Resmî Tatili',
+  '2027-05-28':'Kurban Bayramı Resmî Tatili'
+};
+const dlHolKdf=document.getElementById('dlHolidayBopDoc');
+if(dlHolKdf){
+  dlHolKdf.addEventListener('click',()=>{
+    if(!lastBopData){ notify('Önce KDF + BÖP planını oluşturun.'); return; }
+    const d=lastBopData;
+    const iso=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+    const trd=dt=>String(dt.getDate()).padStart(2,'0')+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+dt.getFullYear();
+    const mon=new Date(2026,8,14), eDt=new Date(2027,5,18);
+    const weeks=[];
+    while(mon<=eDt){
+      const fri=new Date(mon.getTime()+4*86400000);
+      const monIso=iso(mon);
+      const holWk=KDF_HOLIDAY_WEEKS_2627.find(h=>monIso>=h.start && monIso<=h.end);
+      const midNotes=[];
+      for(let k=0;k<5;k++){
+        const di=iso(new Date(mon.getTime()+k*86400000));
+        if(KDF_SINGLE_HOLIDAYS_2627[di]) midNotes.push(KDF_SINGLE_HOLIDAYS_2627[di]);
+      }
+      weeks.push({mon:new Date(mon), fri, holWk, midNotes});
+      mon.setDate(mon.getDate()+7);
+    }
+    const activeCount=Math.max(1, weeks.filter(w=>!w.holWk).length);
+    let instIdx=0;
+    const rows=weeks.map(w=>{
+      const rng=trd(w.mon)+' – '+trd(w.fri);
+      if(w.holWk){
+        return '<tr style="background:#fef3c7"><td><strong>TATİL</strong></td><td>'+rng+'</td><td colspan="4"><strong>'+escHtml(w.holWk.label)+'</strong></td></tr>';
+      }
+      const x=d.bopList[Math.min(d.bopList.length-1, Math.floor((instIdx*d.bopList.length)/activeCount))];
+      instIdx++;
+      const promptHint=x.st==='hayir'?'Tam model + görsel/fiziksel ipucu':'Sözel/görsel ipucu + silikleştirme';
+      const noteHtml=w.midNotes.length?'<br><em style="color:#9a3412">⚠ Resmî Tatil: '+escHtml(w.midNotes.join('; '))+'</em>':'';
+      return '<tr><td><strong>'+instIdx+'. Hafta</strong></td><td>'+rng+noteHtml+'</td><td><strong>['+escHtml(x.code)+']</strong> '+escHtml(x.it[1])+'</td><td>'+escHtml(x.it[3])+'<br><small><em>İpucu:</em> '+promptHint+'</small></td><td>'+escHtml(x.it[4])+'</td><td>[ ] Ulaşıldı<br>[ ] Tekrar</td></tr>';
+    }).join('');
+    const body='<h2>2026–2027 MEB TATİL ATLAYAN YILLIK / HAFTALIK BÖP ÇİZELGESİ</h2>'
+      +'<p><strong>Öğrenci Kodu:</strong> '+escHtml(d.code)+' · <strong>Kademe:</strong> '+escHtml(d.gradeLabel)+' · <strong>Profil:</strong> '+escHtml(d.diagLabel)+'<br><strong>Alan:</strong> '+escHtml(d.areaName)+' · <strong>Fiilî Ders Haftası:</strong> '+instIdx+' Hafta (Ara tatiller, Yarıyıl ve resmî bayramlar otomatik atlandı)</p>'
+      +'<table><thead><tr><th style="width:9%">Hafta</th><th style="width:18%">Tarih (Pzt–Cum)</th><th style="width:27%">TYMM Kodu &amp; BÖP Hedefi</th><th style="width:21%">Yöntem &amp; İpucu</th><th style="width:14%">Materyal</th><th style="width:11%">Değerlendirme</th></tr></thead><tbody>'+rows+'</tbody></table>'
+      +'<table style="margin-top:14pt"><tr><th>Sınıf / Branş Öğretmeni</th><th>Rehber Öğretmen (PDR)</th><th>Okul Müdürü (Onay)</th></tr><tr><td style="height:40pt">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza · …/…/202…</td></tr></table>';
+    const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>2026-2027 Tatil Atlayan Haftalik BOP</title><style>@page{size:A4;margin:16mm}body{font-family:Calibri,Arial,sans-serif;font-size:10pt;line-height:1.42}h2{font-size:13.5pt;color:#481332;border-bottom:1.5pt solid #761c4c;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:4.5pt;text-align:left;vertical-align:top}th{background:#f3e8ef}</style></head><body>'+body+'<p style="font-size:8.5pt;color:#555;margin-top:8pt"><strong>Resmî Uyarı:</strong> Kesin tatil tarihleri için güncel MEB Çalışma Takvimi esas alınır. Bu belge kurum onayı ile resmîleştirilen çalışma taslağıdır.</p><\/body><\/html>';
+    const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='KapsaRota-Tatil-Atlayan-Haftalik-BOP-2026-2027.doc';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    notify('2026–2027 Tatil Atlayan Haftalık BÖP Planı (.doc) indirildi.');
+  });
+}
 document.getElementById('printKdf').addEventListener('click',()=>window.print());
 
 function collectKdfPayload(){

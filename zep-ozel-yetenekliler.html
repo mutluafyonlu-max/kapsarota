@@ -116,14 +116,13 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
 <body>
 <header>
   <nav aria-label="Ana menü">
-    <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
-    <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
-    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
-    <a href="yeni-calismalarimiz.html">15 Vaka</a>
-    <a href="danismanlik-tedbiri-formlari.html">5395 Tedbir</a>
-    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
-    <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
-    <a href="rehber-hakkimizda.html">Hakkımızda</a>
+    <a class="brand" href="index.html"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
+    <a href="bep-ve-ozel-egitim.html">BEP &amp; Özel Eğitim</a>
+    <a href="otomatik-bep-olusturucu.html?type=zep">Otomatik ZEP</a>
+    <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
+    <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
+    <a href="veli-brosurleri-ve-sunumlar.html">Veli Broşürleri</a>
+    <a href="rehberler.html">Kaynak Merkezi</a>
   </nav>
 </header>
 
@@ -153,6 +152,13 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
       <a class="zep-cta-secondary" href="kaba-degerlendirme-ve-bop.html">KDF &amp; %40 Destek Odası (BÖP) →</a>
     </div>
   </aside>
+
+  <div id="zepTabs" role="tablist" aria-label="ZEP bölüm sekmeleri" style="display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px">
+    <button type="button" class="btn primary" data-ztab="moduller" aria-pressed="true">1. 5 ZEP Modülü &amp; ZEP Nedir?</button>
+    <button type="button" class="btn" data-ztab="bilsem" aria-pressed="false">2. BİLSEM Tanılama &amp; TUZÖ</button>
+    <button type="button" class="btn" data-ztab="veli" aria-pressed="false">3. Özel Yetenekli Veli Broşürü</button>
+    <button type="button" class="btn" data-ztab="ornekler" aria-pressed="false">4. 3 Örnek ZEP &amp; Kurul Tutanağı</button>
+  </div>
 
   <section id="bilsem-modulleri">
     <div class="eyebrow" style="color:#4e3ba8">Yeni Havuz · 5 Üst Düzey BİLSEM / ZEP Modülü (58 Amaç)</div>
@@ -562,6 +568,41 @@ if(prVB){
   });
 }
 const zp=document.getElementById('zepPrintBtn');if(zp)zp.addEventListener('click',()=>window.print());
+
+const ZTAB_MAP={
+  moduller:['bilsem-modulleri','zep-nedir'],
+  bilsem:['bilsem-tanilama','bilsem-rehberi'],
+  veli:['veli-brosuru'],
+  ornekler:['ornek-zepler','zep-tutanak']
+};
+const zTabBtns=Array.from(document.querySelectorAll('#zepTabs [data-ztab]'));
+function setZTab(tab){
+  const activeIds=ZTAB_MAP[tab]||ZTAB_MAP.moduller;
+  Object.values(ZTAB_MAP).flat().forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.hidden=!activeIds.includes(id);
+  });
+  zTabBtns.forEach(b=>{
+    const on=b.dataset.ztab===tab;
+    b.setAttribute('aria-pressed',on?'true':'false');
+    b.classList.toggle('primary',on);
+  });
+}
+function syncZHash(){
+  const h=location.hash.replace('#','');
+  if(!h) return setZTab('moduller');
+  for(const [k,ids] of Object.entries(ZTAB_MAP)){
+    if(ids.includes(h)){setZTab(k);return;}
+  }
+  setZTab('moduller');
+}
+zTabBtns.forEach(b=>b.addEventListener('click',()=>setZTab(b.dataset.ztab)));
+document.querySelectorAll('.hero-links a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+  const h=a.getAttribute('href').slice(1);
+  for(const [k,ids] of Object.entries(ZTAB_MAP)){ if(ids.includes(h)) setZTab(k); }
+}));
+window.addEventListener('hashchange',syncZHash);
+syncZHash();
 })();
 </script>
 <script src="rotaai.js" defer></script>

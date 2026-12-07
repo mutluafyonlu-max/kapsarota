@@ -220,7 +220,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 
   <section id="pdr-evrak-motoru" aria-labelledby="evrakBaslik">
     <div class="no-print">
-      <div class="eyebrow" style="color:#761c4c">1. Adım · PDR Servisi Formunu Seçin (6 Resmî Form)</div>
+      <div class="eyebrow" style="color:#761c4c">1. Adım · PDR Servisi Formunu Seçin (10 Resmî Form)</div>
       <h2 id="evrakBaslik">Dinamik PDR Servisi Evrak Oluşturucu (A4 Word .doc &amp; Yazdır)</h2>
       <p>Okul bilgilerini ve dahil etmek istediğiniz standart maddeleri seçin; kurum antetli, gizlilik şerhli ve imza bloklu A4 form anında hazırlansın.</p>
 
@@ -248,6 +248,22 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         <button type="button" class="doc-tab" data-form="acil_risk_guvenlik" aria-pressed="false">
           <small>6 · Kriz / TCK 279 / 5395 · 160.02.08</small>
           <strong>Acil Risk İlk Değerlendirme ve Güvenlik Planı</strong>
+        </button>
+        <button type="button" class="doc-tab" data-form="okul_olay_tutanagi" aria-pressed="false">
+          <small>7 · Nesnel Tespit · 160.02.08</small>
+          <strong>Okul Olay Tutanağı (İlk Müdahale)</strong>
+        </button>
+        <button type="button" class="doc-tab" data-form="ev_ziyareti_raporu" aria-pressed="false">
+          <small>8 · RPD Yön. Md. 21 · 160.02.10</small>
+          <strong>Ev Ziyareti Planı ve Raporu</strong>
+        </button>
+        <button type="button" class="doc-tab" data-form="veli_onam_gizlilik" aria-pressed="false">
+          <small>9 · Etik &amp; KVKK · 160.02.11</small>
+          <strong>Veli Bilgilendirilmiş Onam &amp; Gizlilik Formu</strong>
+        </button>
+        <button type="button" class="doc-tab" data-form="risk_haritasi_psikoegitim" aria-pressed="false">
+          <small>10 · Kasım RAM Özeti · 160.02.08</small>
+          <strong>Okul Risk Haritası &amp; Psikoeğitim Grup Planı</strong>
         </button>
       </div>
 
@@ -316,6 +332,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         <button type="button" class="btn primary" id="dlEvrakDoc">📄 Resmî A4 Word (.doc) İndir</button>
         <button type="button" class="btn" id="printEvrakDoc">🖨️ A4 Yazdır / PDF Kaydet</button>
         <button type="button" class="btn" id="copyEvrakDoc">📋 Metni Kopyala</button>
+        <a class="btn" style="background:#ecfdf3;color:#14532d;border-color:#86efac;text-decoration:none" href="https://wa.me/?text=10%20resm%C3%AE%20PDR%20Servisi%20Evrak%C4%B1%20(Olay%20Tutana%C4%9F%C4%B1%2C%20Ev%20Ziyareti%2C%20Veli%20Onam%2C%20Risk%20Haritas%C4%B1%20%E2%80%94%20%C3%BCcretsiz%20A4%20Word)%3A%20https%3A%2F%2Fwww.kapsarota.com%2Frehber-pdr-dokumanlari.html" target="_blank" rel="noopener noreferrer">💬 Meslektaşınla WhatsApp’ta Paylaş</a>
       </div>
     </div>
 
@@ -541,6 +558,75 @@ const FORMS={
       {title:'5. Gizli Teslim ve İzleme Planı',text:'Tutanak ve bildirim üst yazısı kapalı zarf ve teslim-tesellüm tutanağıyla kayda alınmış; öğrenci için okul içi psikososyal takip takvimi oluşturulmuştur.'}
     ],
     signMode:'crisis_full'
+  },
+  okul_olay_tutanagi:{
+    key:'okul_olay_tutanagi',
+    code:'160.02.08',
+    title:'OKUL OLAY TESPİT VE İLK MÜDAHALE TUTANAĞI',
+    basis:'MEB Okul Öncesi / İlköğretim / Ortaöğretim Kurumları Yönetmelikleri · MEB Psikososyal Koruma Yönergesi',
+    confidential:'GİZLİ — İdare ve Rehberlik Servisi Kaydı (Açık Paylaşılmaz)',
+    showCode:true,
+    intro:'Bu tutanak, okul sınırları içinde veya okul etkinlikleri sırasında meydana gelen kaza, yaralanma, akran çatışması, okuldan izinsiz ayrılma veya acil güvenlik olaylarını yorumsuz ve kronolojik olarak belgelemek için düzenlenir.',
+    clauses:[
+      {title:'1. Olayın Tarihi, Saati ve Yeri',text:'Olay [__.__.202_] tarihinde saat [__:__] sularında okulun [sınıf / koridor / bahçe / spor alanı] bölümünde meydana gelmiştir.'},
+      {title:'2. Nesnel Gözlem ve Kronolojik Tespit (Yorumsuz)',text:'Olay yerinde bulunan nöbetçi öğretmen / ilgili personel tarafından gözlenen fiilî durum, kişisel kanaat ve suçlayıcı yargı eklenmeden açık biçimde kaydedilmiştir: [Gözlenen olayın kısa kronolojik özeti].'},
+      {title:'3. İlk Müdahale ve Sağlık/Güvenlik Tedbiri',text:'Öğrenci(ler) güvenli alana alınmış; fiziksel yaralanma/tıbbi ihtiyaç kontrol edilerek [ilk yardım uygulandı / 112 Acil çağrıldı / sağlık müdahalesi gerekmedi] işlemi yapılmıştır.'},
+      {title:'4. Veli ve İdare Bilgilendirmesi',text:'Okul yönetimi derhâl bilgilendirilmiş; öğrencinin velisine saat [__:__] itibarıyla telefon/yüz yüze ulaşılarak durum hakkında nesnel bilgi verilmiş ve gerekli teslim/sevk süreci yürütülmüştür.'},
+      {title:'5. İzleme ve Yönlendirme Kararı',text:'Olayın tekrarı ve psikososyal etkilerini önlemek üzere [sınıf rehber öğretmeni takibi / PDR destek görüşmesi / disiplin süreci idareye devir] adımı planlanmıştır.'}
+    ],
+    signMode:'crisis_full'
+  },
+  ev_ziyareti_raporu:{
+    key:'ev_ziyareti_raporu',
+    code:'160.02.10',
+    title:'EV ZİYARETİ PLANI VE DEĞERLENDİRME RAPORU',
+    basis:'MEB RPD Hizmetleri Yönetmeliği Md. 21 · Okul-Aile İş Birliği ve Devamsızlık Önleme Esasları',
+    confidential:'GİZLİ / KİLİTLİ DOLAP — Yalnızca PDR Servisi ve Yetkili İdare',
+    showCode:true,
+    intro:'Bu rapor, sürekli devamsızlık, uyum güçlüğü, akademik destek ihtiyacı veya okul-aile iş birliğini güçlendirme amacıyla veli randevusu ve okul müdürlüğü onayıyla gerçekleştirilen ev ziyaretinin nesnel değerlendirmesini içerir.',
+    clauses:[
+      {title:'1. Ziyaretin Gerekçesi, Onayı ve Ekip Bilgisi',text:'Okul müdürlüğünün [__.__.202_] tarihli onayı ve velinin önceden bilgilendirilmesiyle [Sınıf Rehber Öğretmeni / Okul Psikolojik Danışmanı / Müdür Yardımcısı] katılımıyla ev ziyareti gerçekleştirilmiştir.'},
+      {title:'2. Ev ve Çalışma Ortamı Gözlemi (Damgalamasız)',text:'Öğrencinin günlük rutinleri, ders çalışma ortamı, uyku/ekran düzeni ve okula ulaşım koşulları ailenin mahremiyetine saygı gösterilerek değerlendirilmiştir.'},
+      {title:'3. Ailenin Güçlü Yönleri ve Destek Kaynakları',text:'Ailenin öğrencinin eğitimine yönelik koruyucu tutumları, sosyal destek ağı ve okul ile iş birliğine açık olduğu alanlar tespit edilmiştir.'},
+      {title:'4. Devamsızlık / Uyum İçin Ortak Eylem Planı',text:'Öğrencinin düzenli okula devamı ve akademik/duygusal uyumu için evde [sabah hazırlık rutini / çalışma saati] ve okulda [karşılama, DYK/BEP veya PDR takibi] adımları kararlaştırılmıştır.'},
+      {title:'5. Kurum Dışı Sosyal Destek / İzleme Takvimi',text:'Gerek görülmesi hâlinde sosyal destek/burs/SHM yönlendirmesi hakkında veli bilgilendirilmiş; [2–4 hafta] içinde okulda takip görüşmesi planlanmıştır.'}
+    ],
+    signMode:'counselor_principal'
+  },
+  veli_onam_gizlilik:{
+    key:'veli_onam_gizlilik',
+    code:'160.02.11',
+    title:'VELİ BİLGİLENDİRİLMİŞ ONAM VE GİZLİLİK TAAHHÜT FORMU',
+    basis:'MEB RPD Hizmetleri Yönetmeliği · MEB PDR Hizmetleri Etik Yönergesi · 6698 Sayılı KVKK',
+    confidential:'KİLİTLİ DOSYA — Psikolojik Danışman Sorumluluğunda Muhafaza Edilir',
+    showCode:true,
+    intro:'Bu form, öğrencinin okul rehberlik ve psikolojik danışma servisinden alacağı bireysel veya grup psikolojik danışma / psikoeğitim desteğinin amacı, gönüllülük esası, gizlilik ilkesi ve yasal istisnaları hakkında velinin aydınlatılarak yazılı onamının alınması için düzenlenmiştir.',
+    clauses:[
+      {title:'1. Hizmetin Amacı ve Kapsamı',text:'Okul psikolojik danışma hizmeti; öğrencinin duygusal, sosyal ve eğitsel gelişimini desteklemeyi amaçlar. Tıbbi tanı veya ilaç tedavisi yerine geçmez; gerektiğinde veli onamıyla uzman sağlık kuruluşuna yönlendirme yapılır.'},
+      {title:'2. Gizlilik İlkesi ve Kayıt Güvenliği (KVKK)',text:'Görüşmelerde paylaşılan kişisel bilgiler mesleki etik gereği gizli tutulur; ham görüşme notları öğretmenler odasında, açık klasörlerde veya yetkisiz kişilerle paylaşılmaz, kilitli PDR dolabında muhafaza edilir.'},
+      {title:'3. Gizliliğin Yasal İstisnaları (Açık Bilgilendirme)',text:'Öğrencinin kendisine veya başkasına ciddi zarar verme riski bulunması ya da ihmal/istismar şüphesi (TCK Md. 279) durumlarında çocuğun üstün yararı gereği gizlilik kırılarak ilgili resmî merciler ve/veya veli bilgilendirilir.'},
+      {title:'4. Gönüllülük ve Geri Çekme Hakkı',text:'Psikolojik danışma/psikoeğitim süreci gönüllülük esasına dayanır. Veli, sürecin herhangi bir aşamasında okul psikolojik danışmanıyla görüşerek bilgi alma veya onamını geri çekme hakkına sahiptir.'},
+      {title:'5. Veli Açık Onam Beyanı',text:'Yukarıdaki bilgilendirmeyi okudum, anladım. Velisi bulunduğum öğrencinin okul rehberlik servisince yürütülecek bireysel/grup psikolojik danışma ve destek çalışmalarına katılmasına ☐ ONAY VERİYORUM / ☐ ONAY VERMİYORUM.'}
+    ],
+    signMode:'counselor_parent'
+  },
+  risk_haritasi_psikoegitim:{
+    key:'risk_haritasi_psikoegitim',
+    code:'160.02.08',
+    title:'OKUL RİSK HARİTASI (KASIM RAM ÖZETİ) VE PSİKOEĞİTİM GRUP PLANI',
+    basis:'MEB Psikososyal Koruma, Önleme ve Kriz Müdahale Hizmetleri Yönergesi · RPD Yön. Md. 11–16',
+    confidential:'KURUM İÇİ GİZLİ — Öğrenci İsmi İçermeyen Toplulaştırılmış Veri',
+    showCode:false,
+    showPeriod:true,
+    intro:'Bu belge, her öğretim yılı Kasım ayında güncellenerek ilgili RAM/İlçe MEM’e iletilen Okul Risk Haritası toplulaştırılmış verileri ile risk alanlarına yönelik 4 oturumluk önleyici psikoeğitim grup çalışma planını bir arada sunar.',
+    clauses:[
+      {title:'1. Devamsızlık ve Okul Terki Riski (Toplulaştırılmış Veri)',text:'Sürekli/düzensiz devamsızlık riski taşıyan öğrenci sayısı: [__]. Erken uyarı adımları: ilk ders veli bilgilendirmesi, sınıf rehber öğretmeni takibi, gerekirse ev ziyareti ve SHM/5395 eşgüdümü.'},
+      {title:'2. Akran Zorbalığı, Şiddet ve Siber Risk Alanları',text:'Gözlenen/bildirilen akran çatışması ve dijital zorbalık yoğunluğu: [Düşük / Orta / Yüksek]. Önleyici eylem: sınıf içi empati-sınır etkinlikleri, nöbet alanları gözlemi ve veli dijital denge bülteni.'},
+      {title:'3. Akademik Kırılganlık, Sınav Kaygısı ve Özel Destek İhtiyacı',text:'BEP/kaynaştırma öğrenci sayısı: [__] · Yoğun sınav/performans kaygısı gözlenen grup: [__]. Eylem: KDF/BÖP takibi, DYK yönlendirmesi ve 4 oturumluk sınav kaygısı psikoeğitim grubu.'},
+      {title:'4. Göç, Yas/Kayıp, Ailevi veya Sosyoekonomik Kırılganlık',text:'Ek psikososyal destek ihtiyacı değerlendirilen öğrenci sayısı (isimsiz sayı): [__]. Eylem: damgalamadan okul içi aidiyet desteği, burs/sosyal yardım ve gerektiğinde RAM/ÇERSH müşavirliği.'},
+      {title:'5. 4 Oturumluk Önleyici Psikoeğitim Grup Çalışması Planı',text:'Oturum 1: Grup kuralları, gizlilik ve duygu farkındalığı (40 dk) · Oturum 2: Düşünce-duygu-davranış bağı ve beden sakinleştirme (40 dk) · Oturum 3: Sağlıklı sınır koyma, yardım isteme ve problem çözme (40 dk) · Oturum 4: Kişisel baş etme kartı ve değerlendirme (40 dk).'}
+    ],
+    signMode:'counselor_principal'
   }
 };
 

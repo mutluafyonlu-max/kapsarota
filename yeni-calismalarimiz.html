@@ -128,14 +128,13 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
 <body>
 <header>
   <nav aria-label="Ana menü">
-    <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
-    <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
-    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
-    <a href="yeni-calismalarimiz.html">15 Vaka</a>
-    <a href="danismanlik-tedbiri-formlari.html">5395 Tedbir</a>
-    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
-    <a href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
-    <a href="rehber-hakkimizda.html">Hakkımızda</a>
+    <a class="brand" href="index.html"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
+    <a href="bep-ve-ozel-egitim.html">BEP &amp; Özel Eğitim</a>
+    <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
+    <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
+    <a href="otomatik-bep-olusturucu.html">Otomatik BEP/ZEP</a>
+    <a href="standart-dosya-kodlari-160.html">160 Dosya Kodu</a>
+    <a href="rehberler.html">Kaynak Merkezi</a>
   </nav>
 </header>
 
@@ -149,10 +148,15 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
       <a class="button" href="#uyarlama">Uyarlama &amp; ZEP Sihirbazı</a>
       <a class="button" href="#takvim">Yıllık Takvim</a>
       <a class="button" href="#veliye-ne-desem">Veliye Ne Desem?</a>
-      <a class="button" href="#dosyalama">Sade Dosyalama</a>
-      <a class="button" href="#arsiv">Arşiv</a>
-      <a class="button" href="#guvenlik">Veri Güvenliği</a>
+      <a class="button" href="#kriz-sablonlari">Acil Risk / ÇERSH</a>
     </div>
+  </div>
+
+  <div id="ycTabs" role="tablist" aria-label="Bölüm sekmeleri" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px">
+    <button type="button" class="chip" data-yctab="vaka" aria-pressed="true">1. 15 Vakalık BEP &amp; Tedbir Bankası</button>
+    <button type="button" class="chip" data-yctab="uyarlama" aria-pressed="false">2. Uyarlama Sihirbazı &amp; Yıllık Takvim</button>
+    <button type="button" class="chip" data-yctab="veli" aria-pressed="false">3. “Veliye Ne Desem?” &amp; 160 Dosyalama</button>
+    <button type="button" class="chip" data-yctab="kriz" aria-pressed="false">4. Acil Risk / ÇERSH, Arşiv &amp; Güvenlik</button>
   </div>
 
   <!-- 01: GENISLETILMIS VAKA BANKASI -->
@@ -1043,6 +1047,35 @@ function renderVeli(key){
 }
 veliBtns.forEach(b=>b.addEventListener('click',()=>renderVeli(b.dataset.veli)));
 renderVeli('devamsizlik');
+
+const YCTAB_MAP={
+  vaka:['kutuphane'],
+  uyarlama:['uyarlama','takvim'],
+  veli:['veliye-ne-desem','dosyalama'],
+  kriz:['kriz-sablonlari','arsiv','guvenlik']
+};
+const ycBtns=Array.from(document.querySelectorAll('#ycTabs [data-yctab]'));
+function setYcTab(tab){
+  const active=YCTAB_MAP[tab]||YCTAB_MAP.vaka;
+  Object.values(YCTAB_MAP).flat().forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.hidden=!active.includes(id);
+  });
+  ycBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.yctab===tab?'true':'false'));
+}
+function syncYcHash(){
+  const h=location.hash.replace('#','');
+  if(!h) return setYcTab('vaka');
+  for(const [k,ids] of Object.entries(YCTAB_MAP)){ if(ids.includes(h)){setYcTab(k);return;} }
+  setYcTab('vaka');
+}
+ycBtns.forEach(b=>b.addEventListener('click',()=>setYcTab(b.dataset.yctab)));
+document.querySelectorAll('.hero-links a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+  const h=a.getAttribute('href').slice(1);
+  for(const [k,ids] of Object.entries(YCTAB_MAP)){ if(ids.includes(h)) setYcTab(k); }
+}));
+window.addEventListener('hashchange',syncYcHash);
+syncYcHash();
 })();
 </script>
 <script src="rotaai.js" defer></script>
