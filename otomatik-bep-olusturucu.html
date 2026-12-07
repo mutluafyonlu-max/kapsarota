@@ -869,7 +869,10 @@ document.getElementById('copyBep').addEventListener('click',()=>{
     }
   }catch(_){}
 
-  const fromKdf=new URLSearchParams(window.location.search).get('from')==='kdf';
+  const urlParams=new URLSearchParams(window.location.search);
+  const fromKdf=urlParams.get('from')==='kdf';
+  const forceZep=!fromKdf && (urlParams.get('type')||'').toLowerCase()==='zep';
+  const rawMod=urlParams.get('mod');
   const LEGACY_KDF_GRADE={'İlkokul':'3','Ortaokul':'5','Lise':'9'};
   const KDF_STATE_TO_SCORE={hayir:1, kismen:3, evet:5};
   let kdfData=null;
@@ -907,7 +910,7 @@ document.getElementById('copyBep').addEventListener('click',()=>{
   }
 
   (async()=>{
-    if(kdfData && (fromKdf || !savedDraft)){
+    if(kdfData && (fromKdf || (!savedDraft && !forceZep))){
       isRestoring=true;
       try{
         const codeEl=document.getElementById('bepCode');
@@ -959,6 +962,36 @@ document.getElementById('copyBep').addEventListener('click',()=>{
         saveDraftNow();
         if(typeof notify==='function') notify('KDF verileri, profil ve 1–5 puanlar Otomatik BEP formuna aktarıldı.');
       }
+    }else if(forceZep){
+      isRestoring=true;
+      try{
+        typeEl.value='ZEP';
+        diagEl.value='zep';
+        const envEl=document.getElementById('bepEnv');
+        if(envEl && Array.from(envEl.options).some(o=>o.value==='Bilim ve Sanat Merkezi (BİLSEM)')){
+          envEl.value='Bilim ve Sanat Merkezi (BİLSEM)';
+        }
+        if(typeof DIAG_PRESETS!=='undefined' && DIAG_PRESETS.zep){
+          if(supportSvcEl) supportSvcEl.value=DIAG_PRESETS.zep.support;
+          if(behavEl) behavEl.value=DIAG_PRESETS.zep.behav;
+        }
+        let preferredZepArea=undefined;
+        if(rawMod!==null && rawMod!==''){
+          const profData=await loadProfiles();
+          const zepMods=getProfileModulesForDiag(profData,'zep');
+          const modIdx=Number(rawMod);
+          if(Number.isInteger(modIdx) && modIdx>=0 && modIdx<zepMods.length){
+            preferredZepArea=zepMods[modIdx].name;
+          }else{
+            const match=zepMods.find(m=>m.name.toLocaleLowerCase('tr').includes(rawMod.toLocaleLowerCase('tr')));
+            if(match) preferredZepArea=match.name;
+          }
+        }
+        await syncGradeSubjects(true, preferredZepArea);
+      }finally{
+        isRestoring=false;
+      }
+      if(typeof notify==='function') notify('ZEP / BİLSEM modu açıldı — 5 üst düzey BİLSEM modülü ve tüm ZEP amaçları hazır.');
     }else if(savedDraft){
       await applyDraft(savedDraft, false);
     }else{
