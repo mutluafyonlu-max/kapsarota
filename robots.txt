@@ -1,5 +1,13 @@
+# KapsaRota – Google ve Arama Motoru Tarama Politikası
+# Tüm herkese açık araçlar, rehberler, 81 il sayfası ve render dosyaları (.js, .css, .json) taramaya açıktır.
+# Üye çalışma alanları ve noindex sayfalar <meta name="robots" content="noindex"> ile yönetilir.
+
 User-agent: *
-Disallow: /03_ESKI_PRIVATE_SURUMLER/
 Allow: /
+Disallow: /03_ESKI_PRIVATE_SURUMLER/
+Disallow: /admin.html
+Disallow: /sifre.html
+Disallow: /tedbir.html
+Disallow: /uygulama.html
 
 Sitemap: https://www.kapsarota.com/sitemap.xml

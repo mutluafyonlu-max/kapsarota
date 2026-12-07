@@ -1,0 +1,62 @@
+# KapsaRota – By MYS
+
+> Türkiye'de görev yapan öğretmenler, okul psikolojik danışmanları (PDR), özel eğitim öğretmenleri ve rehberlik servisleri için **üyeliksiz, tamamen yerel tarayıcıda çalışan** (KVKK uyumlu) ve **gerçek OOXML Word (.docx), Excel (.xlsx) ve A4 PDF** çıktısı üreten ücretsiz eğitim teknolojileri platformu.
+
+- Ana Sayfa: https://www.kapsarota.com/
+- Tam Site Haritası & 145 Sayfalık İndeks Dizini: https://www.kapsarota.com/site-haritasi.html
+- XML Sitemap: https://www.kapsarota.com/sitemap.xml
+- Kaynak Merkezi: https://www.kapsarota.com/rehberler.html
+- Gizlilik & KVKK Merkezi: https://www.kapsarota.com/veri-guvenligi.html
+
+## Temel Mimari & Mevzuat Uyumluluğu (2026–2027)
+- **Türkiye Yüzyılı Maarif Modeli (TYMM):** 21 kademe (Okul Öncesi, İlkokul 1–4, Ortaokul 5–8, Lise 9–12, MTAL Meslek Lisesi Alan/Dal dersleri dahil), gerçek TTKB öğrenme çıktısı kodları ve resmî tatil atlayan 36 haftalık planlama.
+- **Gerçek Ofis Çıktıları:** Microsoft Word güvenlik uyarısı vermeyen gerçek OOXML `.docx`, yerel `.xlsx` çizelge ve doğrudan A4 PDF yazdırma desteği.
+- **Yerel Veri Güvencesi (KVKK):** Üyeliksiz araçlar tamamen kullanıcının kendi tarayıcısında çalışır; sunucuya öğrenci verisi gönderilmez. İmzaya hazır çıktı için isteğe bağlı yalnızca RAM'de tutulan (sayfa yenilenince silinen) kimlik baskı modu sunulur.
+
+## 1. BEP, ZEP, MTAL, DEO ve Özel Eğitim Araçları
+- [Otomatik BEP & ZEP Oluşturucu (TYMM + MTAL + 50 Öğrenci Listesi)](https://www.kapsarota.com/otomatik-bep-olusturucu.html): 21 kademe, 17 tanı profili, 1–5 performans puanlaması, 8 evraklık tam BEP dosyası (.docx / .xlsx / A4 PDF).
+- [BEP Hazırlama Rehberi 2026–2027](https://www.kapsarota.com/bep-hazirlama-rehberi-2026.html): 7 adımlı MEB BEP uygulama kılavuzu, TYMM/MTAL geçişi ve ücretsiz BEP Kapak/Kurul tutanağı (.docx).
+- [ZEP & BİLSEM 5 Modül Dosyası Oluşturucu](https://www.kapsarota.com/zep-ozel-yetenekliler.html): Özel yetenekli öğrenciler için 5 üst düzey modül, 190 amaçlı ZEP & BİLSEM dosyası (.docx).
+- [2026–2027 TYMM Yıllık Plan ve Günlük Ders Planı Oluşturucu](https://www.kapsarota.com/tymm-yillik-ve-gunluk-plan.html): Tatil atlayan 36 haftalık ünitelendirilmiş yıllık plan ve 40+40 dk günlük ders planı (MTAL dahil, .docx / .xlsx).
+- [Destek Eğitim Odası (DEO) %40 Saat Hesaplayıcı ve Çizelge](https://www.kapsarota.com/destek-egitim-odasi-cizelgesi.html): MEB Md. 25 %40 üst sınır hesaplama, haftalık DEO programı ve aylık yoklama/ek ders çizelgesi (.docx / .xlsx).
+- [Kaba Değerlendirme Formu (KDF), BÖP ve DEO](https://www.kapsarota.com/kaba-degerlendirme-ve-bop.html): BEP öncesi KDF, tatil atlayan BÖP ve destek eğitim odası planları.
+- [RAM’a Öğrenci Yönlendirme Süreci ve Kriz/İhmal Protokolleri (TCK Md. 279)](https://www.kapsarota.com/ram-ogrenci-yonlendirme-sureci.html): 6 adımlı RAM yönlendirme akışı, Eğitsel Değerlendirme İsteği Formu, Veli Onam ve TCK Md. 279 bildirim tutanağı (.docx).
+- [Evde Eğitim ve Hastanede Eğitim Evrak Motoru](https://www.kapsarota.com/evde-ve-hastanede-egitim.html): MEB Özel Eğitim Yönetmeliği Md. 14–15 kapsamlı dilekçe, haftalık program ve izleme evrakları (.docx).
+- [BEP Sınavı Hazırlama & Uyarlama Karar Tutanağı](https://www.kapsarota.com/bep-sinavi-hazirlama.html)
+- [BEP Geliştirme Birimi 3 Dönem Toplantı Tutanakları](https://www.kapsarota.com/bep-toplanti-tutanaklari.html)
+- [BEP Dönem Sonu Değerlendirme Paketi](https://www.kapsarota.com/bep-donem-sonu-paketi.html)
+- [BEP Dosyası Örnekleri (8 Evraklık Denetim Listesi)](https://www.kapsarota.com/bep-dosyasi-ornekleri.html)
+- [BEP Hazırlama Programı (SMART UDA/KDA Yazıcı)](https://www.kapsarota.com/bep-hazirlama-programi.html)
+- [Özel Eğitim Sınıf İçi Uyarlama Matrisi](https://www.kapsarota.com/rehber-ozel-egitim.html)
+
+## 2. 5395 Danışmanlık & Eğitim Tedbiri Motorları
+- [5395 Danışmanlık Tedbiri Planı-3, Dönemlik UDR ve EK-1…EK-5 Form Motoru](https://www.kapsarota.com/danismanlik-tedbiri-formlari.html): 24 Nisan 2026 Tebliği uyumlu resmî Plan-3, 3 Aylık/Dönemlik UDR raporu, kapalı zarf üst yazısı ve EK-1…EK-5 (.docx / .xlsx).
+- [5395 Danışmanlık Tedbiri 48 Oturum Planı Motoru](https://www.kapsarota.com/danismanlik-tedbiri-oturum-planlari.html): 6 tema × 8 klinik derinlikli oturum planı, tekli/birleşik Word (.docx).
+- [5395 Eğitim Tedbiri 12 Haftalık İzleme ve Raporlama Motoru](https://www.kapsarota.com/rehber-egitim-tedbiri.html)
+- [5395 Eğitim Tedbiri Kararı Nedir? Mevzuat ve Görev Sınırları](https://www.kapsarota.com/egitim-tedbiri-karari-nedir.html)
+- [30 Vakalık BEP & 5395 Tedbir Bankası + Veliye Ne Desem?](https://www.kapsarota.com/yeni-calismalarimiz.html): 10 BEP, 12 Danışmanlık Tedbiri ve 8 Eğitim Tedbiri kurgusal vaka örneği.
+
+## 3. Okul PDR Servisi, Kurul Tutanakları ve Öğretmen Evrakları
+- [Zümre, ŞÖK, Veli Toplantısı, Öğretmenler Kurulu ve Sosyal Kulüp Motoru](https://www.kapsarota.com/zumre-ve-sok-tutanaklari.html)
+- [ŞÖK Toplantı Tutanağı Örneği 2026–2027](https://www.kapsarota.com/sok-toplanti-tutanagi-ornegi.html): 1. Dönem, 2. Dönem ve Sene Sonu ŞÖK tutanağı (İlkokul, Ortaokul, Lise, Özel Eğitim, .docx).
+- [Türkçe ve Matematik Zümre Öğretmenler Kurulu Tutanağı](https://www.kapsarota.com/turkce-matematik-zumre-tutanagi.html)
+- [e-Okul Karne Görüşü ve TYMM Gelişim Raporu Üreticisi](https://www.kapsarota.com/karne-gorusu-ve-gelisim-raporu.html): 4 kademe, 280 karakter kontrollü, 35 öğrenci toplu karne görüşü (.docx / .xlsx).
+- [RİBA Sonuç Analizi ve 10 Aylık Okul Yıllık RPD Programı](https://www.kapsarota.com/riba-analiz-ve-rpd-programi.html): Öğrenci/Veli/Öğretmen 3 paydaşlı RİBA analizi ve yerel hedefli RPD programı (.docx / .xlsx).
+- [2026–2027 Belirli Gün ve Haftalar Tören, Konuşma ve Pano Motoru](https://www.kapsarota.com/belirli-gun-ve-haftalar.html): 10 MEB resmî günü için sunucu metni, konuşma ve pano içeriği (.docx).
+- [MEB 160 Standart Dosya Kodları (2024 SSDP), Klasör Sırtlığı ve Teftiş Listesi](https://www.kapsarota.com/standart-dosya-kodlari-160.html)
+- [Kurum Antetli A4 Veli Broşürleri ve Sınıf Rehberlik Sunumları](https://www.kapsarota.com/veli-brosurleri-ve-sunumlar.html)
+- [Akran Zorbalığı Veli Broşürü (A4 .docx)](https://www.kapsarota.com/akran-zorbaligi-veli-brosuru.html)
+- [Sınav Kaygısı Veli Broşürü (A4 .docx)](https://www.kapsarota.com/sinav-kaygisi-veli-brosuru.html)
+- [Çok Dilli Veli Bilgilendirme Köprüsü (TR + AR/EN/FA/RU)](https://www.kapsarota.com/cok-dilli-veli-koprusu.html)
+- [Okul PDR Servisi Temel Evrakları (10 Hazır Word Formu)](https://www.kapsarota.com/rehber-pdr-dokumanlari.html)
+- [RPD Yürütme Komisyonu ve Disiplin PDR Görüşü (Md. 60 / Md. 192)](https://www.kapsarota.com/pdr-toplanti-ve-mevzuat.html)
+- [Sınıf Rehberlik Dosyası Oluşturucu (5 Evrak Tek Word)](https://www.kapsarota.com/sinif-rehberlik-dosyasi-evraklari.html)
+- [Okul PDR Kütüphanesi & Günün Seçkisi (116 Eser: 86 Kitap + 30 Film)](https://www.kapsarota.com/bugun-ne-okusam.html)
+
+## 4. Sınav, 600 Öğrencilik Deneme Analizi, Koçluk ve 81 İl Tercih Rehberi
+- [600 Öğrencilik Okul Deneme Analizi Aracı (PDF / Excel / CSV / Word)](https://www.kapsarota.com/deneme-analizi-araci.html)
+- [LGS & YKS Kişisel Çalışma Programı ve 35 Konu Takibi](https://www.kapsarota.com/calisma-programi-olustur.html)
+- [2027 LGS Haftalık Çalışma Programı ve Ara Tatil Planı](https://www.kapsarota.com/lgs-haftalik-calisma-programi.html)
+- [LGS & TYT Net Hesaplama ve Hata Analizi](https://www.kapsarota.com/lgs-net-hesaplama.html)
+- [LGS & YKS Tercih Sihirbazı (Ölü Tercih ve Baraj Kontrolü)](https://www.kapsarota.com/tercih-sihirbazi.html)
+- [81 İl Üniversite Taban Puanları ve Tercih Rehberi](https://www.kapsarota.com/iller.html)
