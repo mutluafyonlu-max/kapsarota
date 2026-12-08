@@ -1,0 +1,627 @@
+/* KapsaRota Öğrenci Koçluk Paneli — Çekirdek Veri, KVKK Maskeleme, Ders Programı & Tanısal Sınav Motoru */
+(function (global) {
+  'use strict';
+
+  const STORE_KEY = 'kapsarota_kocluk_kokpit_v1';
+  const DAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+
+  /**
+   * @typedef {Object} Student
+   * @property {string} id
+   * @property {string} code - Anonim öğrenci kodu (KVKK)
+   * @property {string} branch - Sınıf / Şube (ör. 8/A)
+   * @property {string} grade - Kademe (6,7,8,10,11,12)
+   * @property {string} target - Hedef okul/bölüm
+   * @property {Array<{date:string,label:string,net:number,score:number,bySubject:Object}>} trialHistory
+   * @property {Object<string, number>} outcomeMastery - outcomeCode -> % (0-100)
+   * @property {Array<{questionId:string,outcomeCode:string,subject:string,stem:string,wrongChoice:string,correctChoice:string,explanation:string,date:string,resolved:boolean}>} errorBook
+   * @property {Array<string>} spiralQueue - Sonraki haftaya aktarılan tekrar kazanım kodları
+   */
+
+  // === KVKK & PII SANITIZER (Client-Side Strict Masking) ===
+  function maskTcKimlik(text) {
+    return String(text == null ? '' : text)
+      .replace(/\b[1-9]\d{10}\b/g, '[TC-MASKELENDİ]')
+      .replace(/\b0?5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b/g, '[TEL-MASKELENDİ]')
+      .replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[EPOSTA-MASKELENDİ]');
+  }
+
+  function sanitizeStudentCode(raw, fallbackIdx) {
+    const cleaned = maskTcKimlik(raw).trim();
+    if (!cleaned || cleaned.includes('[TC-MASKELENDİ]')) {
+      return 'ÖĞR-' + String(fallbackIdx).padStart(3, '0');
+    }
+    return cleaned.slice(0, 36);
+  }
+
+  function normTr(s) {
+    return String(s || '')
+      .replace(/İ/g, 'i').replace(/I/g, 'i')
+      .toLocaleLowerCase('tr-TR')
+      .replace(/\u0307/g, '')
+      .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u')
+      .replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c');
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  function todayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function todayWeekdayIdx() {
+    const js = new Date().getDay(); // 0=Sun..6=Sat
+    return js === 0 ? 6 : js - 1;   // 0=Mon..6=Sun
+  }
+
+  // === CLIENT-SIDE MULTI-FORMAT PARSERS (XLSX / DOCX / CSV / TSV / PDF) ===
+  async function inflateBytes(u8, format) {
+    const ds = new DecompressionStream(format);
+    const w = ds.writable.getWriter();
+    w.write(u8);
+    w.close();
+    return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+  }
+
+  async function readZipEntries(ab) {
+    const u8 = new Uint8Array(ab);
+    const dv = new DataView(ab);
+    let eocd = -1;
+    for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error('Geçerli ZIP (XLSX/DOCX) yapısı bulunamadı.');
+    const cdSize = dv.getUint32(eocd + 12, true);
+    const cdOff = dv.getUint32(eocd + 16, true);
+    const dec = new TextDecoder('utf-8');
+    const files = {};
+    let ptr = cdOff;
+    while (ptr < cdOff + cdSize) {
+      if (dv.getUint32(ptr, true) !== 0x02014b50) break;
+      const compMethod = dv.getUint16(ptr + 10, true);
+      const compSize = dv.getUint32(ptr + 20, true);
+      const nameLen = dv.getUint16(ptr + 28, true);
+      const extraLen = dv.getUint16(ptr + 30, true);
+      const commLen = dv.getUint16(ptr + 32, true);
+      const lfhOff = dv.getUint32(ptr + 42, true);
+      const name = dec.decode(u8.subarray(ptr + 46, ptr + 46 + nameLen));
+      ptr += 46 + nameLen + extraLen + commLen;
+      if (name.endsWith('/')) continue;
+      const lNameLen = dv.getUint16(lfhOff + 26, true);
+      const lExtraLen = dv.getUint16(lfhOff + 28, true);
+      const dataStart = lfhOff + 30 + lNameLen + lExtraLen;
+      files[name] = { compMethod, raw: u8.subarray(dataStart, dataStart + compSize) };
+    }
+    return {
+      async text(path) {
+        const f = files[path];
+        if (!f) return null;
+        const out = f.compMethod === 8 ? await inflateBytes(f.raw, 'deflate-raw') : f.raw;
+        return new TextDecoder('utf-8').decode(out);
+      },
+      keys: () => Object.keys(files)
+    };
+  }
+
+  function decodeSmartText(ab) {
+    const u8 = new Uint8Array(ab);
+    let txt = new TextDecoder('utf-8', { fatal: false }).decode(u8);
+    if ((txt.match(/\uFFFD/g) || []).length > 0) {
+      try {
+        const tr = new TextDecoder('windows-1254', { fatal: false }).decode(u8);
+        if ((tr.match(/\uFFFD/g) || []).length <= (txt.match(/\uFFFD/g) || []).length) txt = tr;
+      } catch (_) {}
+    }
+    return txt.replace(/^\uFEFF/, '');
+  }
+
+  function parseDelimitedText(text) {
+    const lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return [];
+    const sample = lines.slice(0, 10).join('\n');
+    const c = { ';': (sample.match(/;/g) || []).length, '\t': (sample.match(/\t/g) || []).length, ',': (sample.match(/,/g) || []).length };
+    const sep = c['\t'] >= c[';'] && c['\t'] > 0 ? '\t' : (c[';'] > 0 ? ';' : ',');
+    return lines.map(line => line.split(sep).map(x => maskTcKimlik(x.replace(/^"|"$/g, '').trim()))).filter(r => r.length >= 2);
+  }
+
+  async function parseXlsxRows(ab) {
+    const zip = await readZipEntries(ab);
+    const ssXml = await zip.text('xl/sharedStrings.xml');
+    const shared = [];
+    if (ssXml) {
+      const doc = new DOMParser().parseFromString(ssXml, 'application/xml');
+      Array.from(doc.getElementsByTagName('si')).forEach(si => {
+        shared.push(Array.from(si.getElementsByTagName('t')).map(t => t.textContent || '').join(''));
+      });
+    }
+    const sheetPath = zip.keys().find(k => /^xl\/worksheets\/sheet1\.xml$/i.test(k)) || zip.keys().find(k => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k));
+    if (!sheetPath) throw new Error('Excel çalışma sayfası bulunamadı.');
+    const shXml = await zip.text(sheetPath);
+    const sdoc = new DOMParser().parseFromString(shXml, 'application/xml');
+    const colToIdx = ref => {
+      const m = /^([A-Z]+)/i.exec(ref || '');
+      if (!m) return -1;
+      let idx = 0;
+      for (const ch of m[1].toUpperCase()) idx = idx * 26 + (ch.charCodeAt(0) - 64);
+      return idx - 1;
+    };
+    const rows = [];
+    Array.from(sdoc.getElementsByTagName('row')).forEach(r => {
+      const arr = [];
+      Array.from(r.getElementsByTagName('c')).forEach(c => {
+        const idx = colToIdx(c.getAttribute('r'));
+        const t = c.getAttribute('t');
+        let val = '';
+        if (t === 's') {
+          const v = c.getElementsByTagName('v')[0];
+          val = v ? (shared[Number(v.textContent)] || '') : '';
+        } else if (t === 'inlineStr') {
+          val = Array.from(c.getElementsByTagName('t')).map(x => x.textContent || '').join('');
+        } else {
+          const v = c.getElementsByTagName('v')[0];
+          val = v ? v.textContent : '';
+        }
+        const pos = idx >= 0 ? idx : arr.length;
+        arr[pos] = maskTcKimlik(String(val).trim());
+      });
+      if (arr.some(Boolean)) rows.push(arr);
+    });
+    return rows;
+  }
+
+  async function parseDocxRows(ab) {
+    const zip = await readZipEntries(ab);
+    const xml = await zip.text('word/document.xml');
+    if (!xml) throw new Error('DOCX içeriği okunamadı.');
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    const rows = [];
+    Array.from(doc.getElementsByTagNameNS('*', 'tr')).forEach(tr => {
+      const cells = Array.from(tr.getElementsByTagNameNS('*', 'tc')).map(tc =>
+        maskTcKimlik(Array.from(tc.getElementsByTagNameNS('*', 't')).map(t => t.textContent || '').join('').trim())
+      );
+      if (cells.some(Boolean)) rows.push(cells);
+    });
+    return rows;
+  }
+
+  async function parsePdfRows(ab) {
+    const u8 = new Uint8Array(ab);
+    const latin = new TextDecoder('latin1').decode(u8);
+    const lines = [];
+    const extract = s => {
+      const re = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj/g;
+      let m, cur = '';
+      while ((m = re.exec(s)) !== null) {
+        const tok = m[1].replace(/\\([()\\])/g, '$1');
+        cur += tok + '  ';
+        if (cur.length > 90) { lines.push(cur.trim()); cur = ''; }
+      }
+      if (cur.trim()) lines.push(cur.trim());
+    };
+    extract(latin);
+    if (!lines.length) throw new Error('Taranmış (metin katmansız) PDF tespit edildi. Lütfen .xlsx veya .csv yükleyin.');
+    return parseDelimitedText(lines.join('\n'));
+  }
+
+  async function parseAnyTableFile(file) {
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    const ab = await file.arrayBuffer();
+    if (ext === 'xlsx') return parseXlsxRows(ab);
+    if (ext === 'docx') return parseDocxRows(ab);
+    if (ext === 'pdf') return parsePdfRows(ab);
+    if (ext === 'csv' || ext === 'tsv' || ext === 'txt') return parseDelimitedText(decodeSmartText(ab));
+    throw new Error(`Desteklenmeyen dosya türü (.${ext}). .xlsx, .csv, .tsv, .docx veya metin katmanlı .pdf seçin.`);
+  }
+
+  // === BULK EXAM IMPORT (MAPS TO STUDENTS + MASKS PII) ===
+  function mapRowsToBulkExam(rawRows, examLabel) {
+    if (!rawRows || rawRows.length < 2) return { imported: [], maskedCount: 0 };
+    const headers = rawRows[0].map(normTr);
+    const find = re => headers.findIndex(h => re.test(h));
+    const cCode = Math.max(0, find(/(kod|no$|ogrenci|rumuz|ad)/));
+    const cBranch = find(/(sube|sinif)/);
+    const cMat = find(/mat/);
+    const cTrk = find(/(turkce|edeb)/);
+    const cFen = find(/(fen|fizik)/);
+    const cSos = find(/(inkilap|sosyal|tarih)/);
+    const cNet = find(/(toplam|net|genel)/);
+    const cScore = find(/(puan|skor)/);
+    const cTc = find(/(tc|kimlik)/);
+
+    let maskedCount = 0;
+    const imported = [];
+    for (let i = 1; i < rawRows.length; i++) {
+      const r = rawRows[i];
+      if (!r || !r.some(Boolean)) continue;
+      if (cTc >= 0 && r[cTc]) maskedCount++;
+      const joinedRaw = r.join(' ');
+      if (joinedRaw.includes('[TC-MASKELENDİ]')) maskedCount++;
+
+      const code = sanitizeStudentCode(r[cCode], i);
+      if (/^(toplam|ortalama|sira)/i.test(normTr(code))) continue;
+      const branch = cBranch >= 0 && r[cBranch] ? String(r[cBranch]).trim() : '8/A';
+      const gm = /^(\d{1,2})/.exec(branch);
+      const grade = gm && ['6', '7', '8', '10', '11', '12'].includes(gm[1]) ? gm[1] : '8';
+      const num = idx => {
+        if (idx < 0 || r[idx] == null || r[idx] === '') return NaN;
+        const v = parseFloat(String(r[idx]).replace(',', '.').replace(/[^\d.-]/g, ''));
+        return isNaN(v) ? NaN : v;
+      };
+      const bySubject = {};
+      if (!isNaN(num(cMat))) bySubject['Matematik'] = num(cMat);
+      if (!isNaN(num(cTrk))) bySubject['Türkçe'] = num(cTrk);
+      if (!isNaN(num(cFen))) bySubject['Fen Bilimleri'] = num(cFen);
+      if (!isNaN(num(cSos))) bySubject['İnkılap Tarihi'] = num(cSos);
+
+      const sumSub = Object.values(bySubject).reduce((a, b) => a + b, 0);
+      const net = !isNaN(num(cNet)) ? Number(num(cNet).toFixed(2)) : Number((sumSub || 58).toFixed(2));
+      const score = !isNaN(num(cScore)) ? Math.round(num(cScore)) : Math.min(500, Math.round(220 + net * 3.1));
+
+      imported.push({
+        code,
+        branch,
+        grade,
+        trial: {
+          date: todayIso(),
+          label: examLabel || 'Toplu Kurum Denemesi',
+          net,
+          score,
+          bySubject
+        }
+      });
+    }
+    return { imported, maskedCount };
+  }
+
+  function generateBulk600SchoolStudents(baseOutcomes) {
+    const branches = ['8/A', '8/B', '8/C', '8/D', '8/E', '8/F', '7/A', '7/B', '7/C', '12/A', '12/B', '11/A'];
+    const targetsByGrade = {
+      '8': ['Fen Lisesi (%1–%3)', 'Proje Anadolu (%4–%10)', 'Nitelikli Anadolu'],
+      '7': ['Takdir & LGS Temeli', 'Teşekkür / Okul Başarısı'],
+      '12': ['Tıp / İlk 15.000 SAY', 'Mühendislik / İlk 50.000', 'Hukuk / PDR EA'],
+      '11': ['Yüksek OBP (90+) & TYT Temeli']
+    };
+    const out = [];
+    for (let i = 1; i <= 600; i++) {
+      const br = branches[(i - 1) % branches.length];
+      const gr = br.split('/')[0];
+      const seed = (i * 37) % 100;
+      const baseNet = Number((38 + (seed * 0.46)).toFixed(1));
+      const t1 = Number(Math.max(18, baseNet - 6.5 + ((i % 5) * 1.1)).toFixed(1));
+      const t2 = Number(Math.max(20, baseNet - 2.8 + ((i % 4) * 0.8)).toFixed(1));
+      const t3 = baseNet;
+      const matN = Number((Math.min(20, Math.max(3, t3 * 0.21 - ((i % 7) * 0.5)))).toFixed(1));
+      const fenN = Number((Math.min(20, Math.max(4, t3 * 0.23))).toFixed(1));
+      const trkN = Number((Math.min(20, Math.max(6, t3 * 0.25))).toFixed(1));
+      const inkN = Number((Math.min(10, Math.max(2, t3 * 0.11))).toFixed(1));
+
+      const mastery = {};
+      (baseOutcomes || []).filter(o => o.grade === gr).forEach((o, idx) => {
+        const m = Math.max(28, Math.min(96, Math.round(40 + ((seed + idx * 17) % 58))));
+        mastery[o.code] = m;
+      });
+
+      const tList = targetsByGrade[gr] || ['Okul Başarısı'];
+      out.push({
+        id: 'stu_600_' + i,
+        code: `${br.replace('/', '')}-${String(i).padStart(3, '0')}`,
+        branch: br,
+        grade: gr,
+        target: tList[i % tList.length],
+        trialHistory: [
+          { date: '2026-10-12', label: 'Deneme-1', net: t1, score: Math.min(500, Math.round(215 + t1 * 3.1)), bySubject: { Matematik: Math.max(2, matN - 1.5), Türkçe: trkN - 1, Fen: fenN - 1 } },
+          { date: '2026-11-09', label: 'Deneme-2', net: t2, score: Math.min(500, Math.round(215 + t2 * 3.1)), bySubject: { Matematik: Math.max(2, matN - 0.6), Türkçe: trkN - 0.5, Fen: fenN } },
+          { date: '2026-12-04', label: 'Deneme-3', net: t3, score: Math.min(500, Math.round(215 + t3 * 3.1)), bySubject: { Matematik: matN, Türkçe: trkN, Fen: fenN, 'İnkılap Tarihi': inkN } }
+        ],
+        outcomeMastery: mastery,
+        errorBook: [],
+        spiralQueue: Object.entries(mastery).filter(([, v]) => v < 55).map(([k]) => k).slice(0, 3)
+      });
+    }
+    return out;
+  }
+
+  // === SCHEDULE & DAILY RHYTHM ENGINE ===
+  function buildDailyRhythm(scheduleSlots, student, outcomes, dayIdx) {
+    const idx = typeof dayIdx === 'number' ? dayIdx : todayWeekdayIdx();
+    const todaySlots = (scheduleSlots || []).filter(s => Number(s.day) === idx);
+    const schoolSlots = todaySlots.filter(s => s.slotType === 'okul');
+    const etutSlots = todaySlots.filter(s => s.slotType === 'etut');
+    const selfSlots = todaySlots.filter(s => s.slotType === 'bireysel');
+
+    const spiralCodes = (student && Array.isArray(student.spiralQueue)) ? student.spiralQueue : [];
+    const spiralOutcome = outcomes.find(o => spiralCodes.includes(o.code))
+      || outcomes.find(o => o.grade === (student?.grade || '8') && (student?.outcomeMastery?.[o.code] ?? 100) < 60);
+
+    const tasks = [];
+    schoolSlots.forEach(sl => {
+      const oc = outcomes.find(o => o.code === sl.outcomeCode);
+      tasks.push({
+        id: 't_ok_' + sl.id,
+        kind: 'Aynı Gün Sıcak Tekrar',
+        subject: sl.subject,
+        outcomeCode: sl.outcomeCode || '',
+        title: `Okulda bugün ${sl.subject} (${sl.unit}) işlendi → 20 dk konu özeti + 15 soruluk kazanım testi`,
+        mins: 35,
+        detail: oc ? `${oc.code}: ${oc.title}` : sl.unit
+      });
+    });
+
+    if (spiralOutcome) {
+      tasks.push({
+        id: 't_spiral_' + spiralOutcome.code,
+        kind: 'Sarmal Tekrar (Önceki Hafta / Zayıf Kazanım)',
+        subject: spiralOutcome.subject,
+        outcomeCode: spiralOutcome.code,
+        title: `${spiralOutcome.subject} (${spiralOutcome.unit}) — 10 soruluk sarmal tekrar + Hata Defteri kontrolü`,
+        mins: 25,
+        detail: `${spiralOutcome.code}: ${spiralOutcome.title}`
+      });
+    }
+
+    if (!tasks.length) {
+      selfSlots.concat(etutSlots).forEach(sl => {
+        tasks.push({
+          id: 't_self_' + sl.id,
+          kind: sl.slotType === 'etut' ? 'Etüt / Kurs Hazırlığı' : 'Bireysel Odak Bloğu',
+          subject: sl.subject,
+          outcomeCode: sl.outcomeCode || '',
+          title: `${sl.subject} — ${sl.unit} (30 dk çalışma + yanlış analizi)`,
+          mins: 35,
+          detail: sl.time || ''
+        });
+      });
+    }
+
+    return { dayName: DAYS[idx], dayIdx: idx, todaySlots, schoolSlots, etutSlots, selfSlots, tasks };
+  }
+
+  function computeSubjectProgress(student, outcomes) {
+    const grade = student?.grade || '8';
+    const rel = outcomes.filter(o => o.grade === grade);
+    const bySubj = {};
+    rel.forEach(o => {
+      if (!bySubj[o.subject]) bySubj[o.subject] = { subject: o.subject, schoolSum: 0, stuSum: 0, count: 0, behindCount: 0, outcomes: [] };
+      const st = bySubj[o.subject];
+      const stuVal = student?.outcomeMastery?.[o.code] ?? 0;
+      const schVal = o.schoolProgress ?? 65;
+      st.schoolSum += schVal;
+      st.stuSum += stuVal;
+      st.count++;
+      if (stuVal + 10 < schVal) st.behindCount++;
+      const hasVal = student?.outcomeMastery && Object.prototype.hasOwnProperty.call(student.outcomeMastery, o.code);
+      st.outcomes.push({ ...o, studentPct: stuVal, status: classifyMastery(hasVal ? stuVal : null) });
+    });
+    return Object.values(bySubj).map(s => ({
+      ...s,
+      schoolPct: Math.round(s.schoolSum / Math.max(1, s.count)),
+      studentPct: Math.round(s.stuSum / Math.max(1, s.count))
+    }));
+  }
+
+  function classifyMastery(pct) {
+    if (pct === null || pct === undefined || Number.isNaN(Number(pct))) {
+      return { key: 'none', label: 'Değerlendirilmedi', cls: 'st-none' };
+    }
+    const n = Number(pct);
+    if (n >= 80) return { key: 'mastered', label: 'Uzmanlaştı', cls: 'st-ok' };
+    if (n >= 55) return { key: 'practice', label: 'Pekiştirmeli', cls: 'st-mid' };
+    return { key: 'critical', label: 'Kritik Eksik', cls: 'st-crit' };
+  }
+
+  // === DIAGNOSTIC EXAM ENGINE ===
+  function buildTargetedExam(allQuestions, opts) {
+    const { grade, outcomeCodes, difficultyMix, count } = opts;
+    let pool = allQuestions.filter(q => {
+      if (outcomeCodes && outcomeCodes.length && !outcomeCodes.includes(q.outcomeCode)) return false;
+      if (grade && !outcomeCodes?.length && q.grade !== grade) return false;
+      return true;
+    });
+    if (!pool.length) pool = allQuestions.filter(q => q.grade === grade);
+    if (!pool.length) pool = [...allQuestions];
+
+    if (difficultyMix && difficultyMix !== 'karma') {
+      const filtered = pool.filter(q => normTr(q.difficulty) === normTr(difficultyMix));
+      if (filtered.length) pool = filtered;
+    }
+
+    const desired = Math.min(Math.max(3, Number(count) || 6), pool.length);
+    return {
+      id: 'exam_' + Date.now(),
+      title: opts.title || `${grade}. Sınıf Kazanım Bazlı Tanısal Sınav`,
+      grade,
+      durationMins: Math.max(5, Number(opts.durationMins) || desired * 2),
+      createdAt: todayIso(),
+      questions: pool.slice(0, desired)
+    };
+  }
+
+  function evaluateExam(exam, answersMap, timeMapSec, outcomes) {
+    const byOutcome = {};
+    let correct = 0, wrong = 0, blank = 0, totalSec = 0;
+    const wrongItems = [];
+
+    exam.questions.forEach((q, idx) => {
+      const sel = answersMap[q.id];
+      const sec = Number(timeMapSec[q.id] || 45);
+      totalSec += sec;
+      if (!byOutcome[q.outcomeCode]) {
+        const oc = outcomes.find(o => o.code === q.outcomeCode);
+        byOutcome[q.outcomeCode] = {
+          code: q.outcomeCode,
+          subject: q.subject,
+          unit: oc ? oc.unit : q.subject,
+          title: oc ? oc.title : q.outcomeCode,
+          total: 0, correct: 0, wrong: 0, blank: 0, secSum: 0
+        };
+      }
+      const b = byOutcome[q.outcomeCode];
+      b.total++;
+      b.secSum += sec;
+
+      if (sel === undefined || sel === null || sel === -1) {
+        blank++;
+        b.blank++;
+        wrongItems.push({
+          questionId: q.id, outcomeCode: q.outcomeCode, subject: q.subject,
+          stem: q.stem, wrongChoice: 'Boş Bırakıldı', correctChoice: q.options[q.answer],
+          explanation: q.explanation, date: todayIso(), resolved: false
+        });
+      } else if (Number(sel) === Number(q.answer)) {
+        correct++;
+        b.correct++;
+      } else {
+        wrong++;
+        b.wrong++;
+        wrongItems.push({
+          questionId: q.id, outcomeCode: q.outcomeCode, subject: q.subject,
+          stem: q.stem, wrongChoice: q.options[sel] || 'Hatalı', correctChoice: q.options[q.answer],
+          explanation: q.explanation, date: todayIso(), resolved: false
+        });
+      }
+    });
+
+    const outcomeReport = Object.values(byOutcome).map(b => {
+      const pct = Math.round((b.correct / Math.max(1, b.total)) * 100);
+      return {
+        ...b,
+        pct,
+        avgSec: Math.round(b.secSum / Math.max(1, b.total)),
+        status: classifyMastery(pct)
+      };
+    }).sort((a, b) => a.pct - b.pct);
+
+    const net = Number((correct - wrong / 3).toFixed(2));
+    const overallPct = Math.round((correct / Math.max(1, exam.questions.length)) * 100);
+    const spiralToAdd = outcomeReport.filter(r => r.pct < 80).map(r => r.code);
+
+    return {
+      examId: exam.id,
+      title: exam.title,
+      date: todayIso(),
+      total: exam.questions.length,
+      correct, wrong, blank, net, overallPct,
+      totalSec,
+      avgSec: Math.round(totalSec / Math.max(1, exam.questions.length)),
+      outcomeReport,
+      wrongItems,
+      spiralToAdd
+    };
+  }
+
+  // === INITIAL DEFAULT STATE FACTORY ===
+  function createDefaultState(seedData) {
+    const outcomes = seedData.outcomes || [];
+    const defaultStu = {
+      id: 'stu_demo_1',
+      code: 'ÖĞR-8A-01',
+      branch: '8/A',
+      grade: '8',
+      target: 'Fen Lisesi (%1–%3 Dilim)',
+      trialHistory: [
+        { date: '2026-10-10', label: 'LGS Deneme-1', net: 64.3, score: 418, bySubject: { Matematik: 11.3, Türkçe: 16.0, 'Fen Bilimleri': 15.0, 'İnkılap Tarihi': 8.0 } },
+        { date: '2026-11-07', label: 'LGS Deneme-2', net: 69.7, score: 436, bySubject: { Matematik: 13.0, Türkçe: 17.0, 'Fen Bilimleri': 16.7, 'İnkılap Tarihi': 9.0 } },
+        { date: '2026-12-01', label: 'LGS Deneme-3', net: 74.0, score: 451, bySubject: { Matematik: 14.3, Türkçe: 17.7, 'Fen Bilimleri': 17.3, 'İnkılap Tarihi': 9.3 } }
+      ],
+      outcomeMastery: {
+        'MAT.8.1.2': 52,
+        'MAT.8.1.3': 45,
+        'MAT.8.2.1': 68,
+        'FB.8.2.1': 84,
+        'FB.8.3.1': 58,
+        'T.8.3.5': 88,
+        'T.8.4.2': 72,
+        'ITA.8.2.3': 90,
+        'ING.8.3.1': 76
+      },
+      errorBook: [
+        {
+          questionId: 'q_m8_3', outcomeCode: 'MAT.8.1.2', subject: 'Matematik',
+          stem: 'Bir bakteri kültüründe her 20 dakikada bakteri sayısı 2 katına çıkmaktadır. Başlangıçta 8⁴ adet bakteri bulunan ortamda 2 saat sonunda kaç bakteri olur?',
+          wrongChoice: 'A) 2¹⁶', correctChoice: 'B) 2¹⁸',
+          explanation: '2 saat = 120 dk = 6 dönem → 2⁶ ile çarpılır. 8⁴ = 2¹² olduğundan 2¹² × 2⁶ = 2¹⁸.',
+          date: '2026-12-03', resolved: false
+        }
+      ],
+      spiralQueue: ['MAT.8.1.2', 'MAT.8.1.3', 'FB.8.3.1']
+    };
+
+    const preset8 = (seedData.schedulePresets && seedData.schedulePresets['8'] || []).map((s, i) => ({
+      id: 'sl_' + (i + 1),
+      ...s
+    }));
+
+    return {
+      meta: {
+        gov: 'T.C. [İL / İLÇE] KAYMAKAMLIĞI',
+        school: '[OKUL / KURUM ADI] MÜDÜRLÜĞÜ',
+        coach: '[Eğitim Koçu / Okul Psikolojik Danışmanı]',
+        year: '2026–2027'
+      },
+      activeStudentId: defaultStu.id,
+      students: [defaultStu],
+      schedulesByStudent: { [defaultStu.id]: preset8 },
+      studyLogsByStudent: {
+        [defaultStu.id]: [
+          { id: 'log_1', date: '2026-12-06', subject: 'Matematik', questions: 30, correct: 23, wrong: 5, blank: 2, mins: 45, note: 'Üslü ifadelerde bilimsel gösterim hızlandı; negatif üste 2 işlem hatası.' },
+          { id: 'log_2', date: '2026-12-07', subject: 'Fen Bilimleri', questions: 25, correct: 21, wrong: 3, blank: 1, mins: 40, note: 'DNA eşlenmesi tamamlandı; basınç grafik soruları tekrar edilecek.' }
+        ]
+      },
+      coachingNotesByStudent: {
+        [defaultStu.id]: [
+          { id: 'cn_1', date: '2026-12-05', nextMeeting: '2026-12-12', decision: 'Matematik üslü & kareköklü ifadelerde her gün 15 yeni nesil soru + 2 dk turlama kuralı uygulanacak.', parentNote: 'Veli ile akşam 19.30–21.00 ekransız çalışma ortamı konusunda mutabık kalındı.' }
+        ]
+      },
+      customOutcomes: [],
+      customQuestions: [],
+      webResources: [],
+      lastExamResultByStudent: {}
+    };
+  }
+
+  function loadState(seedData) {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.students) && parsed.students.length) {
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return createDefaultState(seedData);
+  }
+
+  function saveState(st) {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(st));
+    } catch (_) {}
+  }
+
+  global.KR_KOCLUK_CORE = {
+    DAYS,
+    STORE_KEY,
+    maskTcKimlik,
+    sanitizeStudentCode,
+    normTr,
+    escHtml,
+    todayIso,
+    todayWeekdayIdx,
+    parseAnyTableFile,
+    mapRowsToBulkExam,
+    generateBulk600SchoolStudents,
+    buildDailyRhythm,
+    computeSubjectProgress,
+    classifyMastery,
+    buildTargetedExam,
+    evaluateExam,
+    createDefaultState,
+    loadState,
+    saveState
+  };
+})(window);

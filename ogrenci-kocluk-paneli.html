@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Öğrenci Koçluk Paneli: Haftalık Ders Programı, Kazanım Sınavı &amp; Analitik Kokpit | KapsaRota</title>
+<meta name="description" content="Güncel haftalık ders programına bağlı günlük koçluk takibi, internet destekli MEB TYMM kazanım ve kaynak tarayıcısı, konu-kazanım bazlı sınav motoru, 600 öğrencilik toplu deneme analizi ve A4 rapor çıktıları.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.kapsarota.com/ogrenci-kocluk-paneli.html">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#761c4c">
+<link rel="icon" href="logo.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="KapsaRota">
+<meta property="og:title" content="Profesyonel Öğrenci Koçluk Paneli &amp; Kazanım Bazlı Analitik Kokpit | KapsaRota">
+<meta property="og:description" content="Ders programına entegre günlük tekrar ritmi, internet destekli MEB TYMM kazanım tarayıcı, tanısal sınav motoru, 600 öğrencilik toplu deneme dağıtımı ve A4 Word (.docx) / PDF karneler.">
+<meta property="og:url" content="https://www.kapsarota.com/ogrenci-kocluk-paneli.html">
+<meta property="og:image" content="https://www.kapsarota.com/logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KapsaRota Öğrenci Koçluk Paneli ve Kazanım Analitik Kokpiti",
+  "description": "Haftalık ders programına bağlı günlük takip, internet destekli MEB TYMM kazanım/kaynak tarayıcı, konu-kazanım bazlı sınav motoru, 600 öğrencilik toplu deneme dağıtımı ve kurumsal A4 raporlama.",
+  "url": "https://www.kapsarota.com/ogrenci-kocluk-paneli.html",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "tr-TR",
+  "dateModified": "2026-12-08",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"},
+  "isPartOf": {"@type": "WebSite", "name": "KapsaRota", "url": "https://www.kapsarota.com/"}
+}
+</script>
+<style>
+:root{
+  --plum:#481332;--wine:#761c4c;--wine2:#5d153c;--rose:#f8ecf3;--bg:#f7f3f6;
+  --card:#ffffff;--ink:#231929;--muted:#5c5163;--line:#e6d8e1;
+  --ok:#15803d;--ok-bg:#dcfce7;--mid:#b45309;--mid-bg:#fef3c7;--crit:#b91c1c;--crit-bg:#fee2e2;
+  --blue:#1d4ed8;--blue-bg:#dbeafe;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.8px/1.58 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--wine);text-decoration:none}
+a:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+
+/* Header */
+header.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18.5px;color:var(--plum);text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:8px}
+.brand small{display:block;font-size:9.5px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.navlinks{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.navlinks a{font-size:13.8px;font-weight:650;color:#3d2b3c;padding:5px 8px;border-radius:8px}
+.navlinks a.current,.navlinks a:hover{background:var(--rose);color:var(--plum);text-decoration:none}
+.menu-btn{display:none;background:var(--rose);color:var(--plum);border:1px solid var(--line);border-radius:9px;padding:7px 11px;font-weight:750;cursor:pointer}
+
+/* Hero */
+.hero{background:linear-gradient(125deg,#1d2d50 0%,#481332 58%,#761c4c 100%);color:#fff;padding:24px 0 22px}
+.crumb{font-size:12.4px;color:#eed7e6;margin-bottom:6px}
+.crumb a{color:#fff;text-decoration:underline}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,3.2vw,32px);line-height:1.18}
+.hero p{margin:0;max-width:86ch;color:#f5e7f0;font-size:14.4px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.badge{background:#ffffff24;border:1px solid #ffffff42;color:#fff;border-radius:999px;padding:4px 10px;font-size:11.8px;font-weight:700}
+
+/* Active Student Bar */
+.stu-bar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 14px rgba(72,19,50,.05)}
+.stu-bar-left{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 380px}
+.stu-bar select,.stu-bar input{padding:7px 10px;border:1px solid #d5bfd0;border-radius:9px;font:inherit;font-size:13.4px;color:var(--ink);background:#fff;max-width:100%}
+.stu-bar-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Tabs */
+.tabs-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.k-tab-btn{padding:9px 13px;border-radius:11px;border:1px solid #d8c2d0;background:#fff;color:#4a394f;font:750 13.4px inherit;cursor:pointer;transition:all .14s}
+.k-tab-btn:hover{border-color:var(--wine);color:var(--plum);background:#fdf5fa}
+.k-tab-btn.active{background:var(--wine);border-color:var(--wine);color:#fff;box-shadow:0 4px 12px rgba(118,28,76,.22)}
+
+/* Cards & Grids */
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 3px 12px rgba(72,19,50,.04)}
+.panel h2{margin:0 0 6px;font-size:18.5px;color:var(--plum)}
+.panel h3{margin:0 0 8px;font-size:15.6px;color:var(--plum)}
+.sub{margin:0 0 12px;color:var(--muted);font-size:13.4px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 15px}
+.kpi span{display:block;font-size:12px;font-weight:750;color:var(--muted)}
+.kpi strong{display:block;font-size:25px;color:var(--plum);margin:3px 0}
+.kpi small{font-size:11.8px;color:var(--muted);font-weight:650}
+.kpi.k-ok strong{color:var(--ok)}
+.kpi.k-crit strong{color:var(--crit)}
+
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.field{display:grid;gap:4px;min-width:0}
+.field label{font-size:12.2px;font-weight:750;color:var(--plum)}
+.field input,.field select,.field textarea{width:100%;min-width:0;max-width:100%;padding:8px 10px;border:1px solid #d5bfd0;border-radius:9px;font:inherit;font-size:13.5px;background:#fff;color:var(--ink)}
+
+/* Buttons */
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn-pri,.btn-sec,.mini-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;font:750 13.2px inherit;cursor:pointer;text-decoration:none;border:1px solid transparent}
+.btn-pri{background:var(--wine);color:#fff;padding:8px 14px}
+.btn-pri:hover{background:var(--plum)}
+.btn-sec{background:#fff;color:var(--plum);border-color:#d5bfd0;padding:8px 13px}
+.btn-sec:hover{background:var(--rose)}
+.mini-btn{background:#fff;color:var(--plum);border-color:#d5bfd0;padding:5px 10px;font-size:12.2px}
+.mini-btn:hover{background:var(--rose);border-color:var(--wine)}
+.mini-btn.active{background:var(--wine);color:#fff;border-color:var(--wine)}
+
+/* Countdown & Pills */
+.cd-strip{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px}
+.cd-pill{background:#fdf7fb;border:1px solid #e3cad9;border-radius:11px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.cd-pill.target{background:#eff6ff;border-color:#bfdbfe}
+.cd-pill strong{font-size:12px;color:var(--plum)}
+.cd-pill span{font-size:13.4px;font-weight:800;color:var(--ink)}
+.pill-mini{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--rose);color:var(--plum);font-size:11.4px;font-weight:750}
+.pill-mini.live{background:#dbeafe;color:#1e40af}
+.pill-big{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--wine);color:#fff;font-size:14px;font-weight:800}
+.muted-sm{font-size:12.6px;color:var(--muted);margin:0}
+
+/* Charts & Heatmap */
+.svg-wrap svg{width:100%;height:auto;display:block}
+.hm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:8px}
+.hm-cell{border-radius:11px;padding:10px 11px;border:1px solid transparent}
+.hm-cell.st-ok{background:var(--ok-bg);border-color:#86efac;color:#14532d}
+.hm-cell.st-mid{background:var(--mid-bg);border-color:#fcd34d;color:#78350f}
+.hm-cell.st-crit{background:var(--crit-bg);border-color:#fca5a5;color:#7f1d1d}
+.hm-cell.st-none{background:#f3eff2;border-color:#ded3db;color:#5c5163}
+.hm-top{display:flex;justify-content:space-between;font-size:12.5px}
+.hm-unit{font-size:12.3px;font-weight:700;margin:3px 0}
+.hm-st{font-size:11.2px;font-weight:800;opacity:.9}
+
+/* Dual Progress Bars */
+.prog-row{margin-bottom:10px}
+.prog-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12.8px;margin-bottom:4px}
+.gap-warn{color:var(--crit);font-weight:800}
+.gap-ok{color:var(--ok);font-weight:800}
+.dual-bar{position:relative;height:14px;background:#efe6ec;border-radius:999px;overflow:hidden}
+.bar-school{position:absolute;top:0;left:0;height:100%;background:#c4b5fd;opacity:.85}
+.bar-stu{position:absolute;top:3px;left:0;height:8px;background:var(--wine);border-radius:999px}
+
+/* Weekly Timetable */
+.day-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.day-pill{padding:5px 11px;border-radius:999px;border:1px solid #d5bfd0;background:#fff;color:var(--plum);font:750 12.4px inherit;cursor:pointer}
+.day-pill.active{background:var(--wine);border-color:var(--wine);color:#fff}
+.task-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.task-card{background:#fdf9fc;border:1px solid #e5d2de;border-left:4px solid var(--wine);border-radius:11px;padding:11px 12px;display:grid;gap:4px}
+.task-card strong{font-size:13.4px;color:var(--ink)}
+.task-card small{font-size:12px;color:var(--muted)}
+.wk-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:10px}
+.wk-col{background:#faf6f9;border:1px solid var(--line);border-radius:11px;padding:8px;min-height:160px;display:flex;flex-direction:column;gap:6px}
+.wk-col.dragover{border-color:var(--wine);background:#f7e6f0}
+.wk-col-head{display:flex;justify-content:space-between;font-size:12px;color:var(--plum);border-bottom:1px solid var(--line);padding-bottom:4px}
+.wk-slots{display:grid;gap:6px}
+.wk-slot{position:relative;background:#fff;border:1px solid #dfd0da;border-left:3.5px solid var(--wine);border-radius:8px;padding:6px 20px 6px 8px;cursor:grab;font-size:12px}
+.wk-slot.st-etut{border-left-color:#1d4ed8}
+.wk-slot.st-bireysel{border-left-color:#15803d}
+.wk-slot-top{display:flex;justify-content:space-between;gap:4px;font-size:10.5px;color:var(--muted);margin-bottom:2px}
+.wk-slot strong{display:block;font-size:12.2px;color:var(--ink)}
+.wk-slot small{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+.wk-del{position:absolute;top:3px;right:4px;border:0;background:transparent;color:#9a7d90;font-size:15px;cursor:pointer;padding:0 3px;line-height:1}
+.wk-del:hover{color:var(--crit)}
+.wk-empty{font-size:11.5px;color:#8e7c89;text-align:center;padding:18px 4px}
+
+/* Pomodoro & Logs */
+.pomo-box{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#faf4f8;border:1px solid #e2cdd9;border-radius:11px;padding:10px 13px;margin-bottom:10px}
+.pomo-clock{font-size:24px;font-weight:800;color:var(--plum);font-variant-numeric:tabular-nums;min-width:74px}
+.log-row,.note-card{border-top:1px solid var(--line);padding:9px 0}
+.note-card:first-child,.log-row:first-child{border-top:0;padding-top:0}
+.note-card-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.note-card p{margin:3px 0;font-size:13.2px}
+
+/* Web Scanner */
+.status-banner{padding:10px 13px;border-radius:10px;font-size:13.2px;font-weight:650;margin:10px 0}
+.status-banner.ok{background:var(--ok-bg);color:#14532d;border:1px solid #86efac}
+.status-banner.warn{background:var(--mid-bg);color:#78350f;border:1px solid #fcd34d}
+.web-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:11px;margin-top:10px}
+.web-res-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:6px}
+.web-res-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.web-res-card h4{margin:0;font-size:14.4px;color:var(--plum)}
+.web-res-card p{margin:0;font-size:12.8px;color:#3d2f45}
+.web-res-meta{font-size:11.8px;color:var(--muted)}
+.approve-box{margin-top:12px;border:2px solid var(--wine);border-radius:13px;padding:14px;background:#fff9fc}
+
+/* Exam Runner & Diagnostic */
+.oc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:7px;margin:10px 0}
+.oc-check{display:flex;gap:8px;align-items:flex-start;background:#faf6f9;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12.6px;cursor:pointer}
+.tag-wk{background:#dbeafe;color:#1e40af;font-style:normal;font-weight:800;font-size:10.6px;padding:1px 6px;border-radius:999px}
+.tag-weak{background:var(--crit-bg);color:var(--crit);font-style:normal;font-weight:800;font-size:10.6px;padding:1px 6px;border-radius:999px}
+.exam-runner{border:2px solid var(--plum);border-radius:14px;padding:16px;background:#fff;margin:12px 0}
+.exam-run-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.exam-clock-wrap{font-size:16px;color:var(--crit);font-variant-numeric:tabular-nums}
+.exam-q-stem{font-size:15.2px;font-weight:700;color:var(--ink);margin-bottom:11px}
+.exam-opts{display:grid;gap:8px}
+.exam-opt{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1.5px solid #dcc7d5;border-radius:10px;cursor:pointer;font-size:13.8px}
+.exam-opt.chosen{background:var(--rose);border-color:var(--wine);font-weight:700}
+.diag-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.st-pill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:11.6px;font-weight:800}
+.st-pill.st-ok{background:var(--ok-bg);color:#14532d}
+.st-pill.st-mid{background:var(--mid-bg);color:#78350f}
+.st-pill.st-crit{background:var(--crit-bg);color:#7f1d1d}
+.err-card{background:#fff8f8;border:1px solid #f5c6c6;border-radius:11px;padding:10px 12px;margin-bottom:8px}
+.err-card.resolved{background:#f3fbf5;border-color:#b7e4c7;opacity:.82}
+.err-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.err-card p{margin:4px 0;font-size:13.2px;font-weight:650}
+
+/* Tables */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.k-tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
+table.k-tbl th,table.k-tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.k-tbl th{background:#f7eef3;color:var(--plum);font-weight:750}
+table.k-tbl tr.active-row{background:#fdf2f8}
+
+/* A4 Preview */
+.a4-stage{border:1px solid #cbbbc6;border-top:6px solid var(--wine);border-radius:10px;background:#fff;padding:24px;margin-top:12px;font-size:13.4px;line-height:1.5}
+.a4-stage table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.6px}
+.a4-stage th,.a4-stage td{border:1px solid #998595;padding:5px 7px;text-align:left;vertical-align:top}
+.a4-stage th{background:#f6edf3;color:var(--plum)}
+
+.toast{position:fixed;right:16px;bottom:20px;z-index:80;background:var(--plum);color:#fff;padding:10px 15px;border-radius:11px;font-size:13.6px;font-weight:650;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+footer{background:#2c1828;color:#f5e6f0;padding:22px 0;margin-top:34px;font-size:13.4px}
+footer a{color:#fff;text-decoration:underline}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:1020px){
+  .wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .two-col{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .menu-btn{display:inline-flex}
+  .navlinks{display:none;width:100%;flex-direction:column;align-items:flex-start;border-top:1px solid var(--line);padding-top:8px}
+  .navlinks.open{display:flex}
+  .wk-grid{grid-template-columns:1fr}
+  .wrap{padding:0 13px}
+  .panel{padding:14px}
+  .a4-stage{padding:14px}
+}
+@media print{
+  header.topbar,.hero,.stu-bar,.tabs-bar,.no-print,footer,.toast{display:none!important}
+  body{background:#fff}
+  .panel{border:0;box-shadow:none;padding:0;margin:0}
+  .a4-stage{border:0;padding:0;margin:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar no-print">
+  <div class="wrap nav">
+    <a class="brand" href="./"><img src="logo.png" alt="KapsaRota" width="34" height="34"><span>KapsaRota<small>BY MYS · KOÇLUK</small></span></a>
+    <button type="button" class="menu-btn" id="krMenuBtn" aria-expanded="false" aria-controls="krMainNav">Menü ▾</button>
+    <nav class="navlinks" id="krMainNav" aria-label="Ana menü">
+      <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
+      <a href="ogrenci-kocluk-paneli.html" class="current" aria-current="page">Öğrenci Koçluk Paneli</a>
+      <a href="calisma-programi-olustur.html">Çalışma Programı</a>
+      <a href="deneme-analizi-araci.html">Deneme Analizi</a>
+      <a href="risk-haritasi-analizi.html">Risk Haritası</a>
+      <a href="panel.html">Panel</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero no-print">
+  <div class="wrap">
+    <div class="crumb"><a href="./">Ana Sayfa</a> › <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a> › Öğrenci Koçluk Paneli</div>
+    <h1>Profesyonel Öğrenci Koçluk Paneli ve Kazanım Analitik Kokpiti</h1>
+    <p>Güncel haftalık ders programına entegre günlük tekrar akışı, internet destekli 2026–2027 MEB TYMM kazanım ve kaynak tarayıcısı, konu-kazanım bazlı tanısal sınav motoru, 600+ öğrencilik toplu deneme dağıtımı ve A4 kurumsal raporlar tek kokpitte.</p>
+    <div class="badges">
+      <span class="badge">🔒 KVKK T.C. Kimlik Maskeleme · %100 Yerel</span>
+      <span class="badge">📅 Ders Programı ↔ Günlük Tekrar &amp; Pomodoro</span>
+      <span class="badge">🌐 İnternet Destekli TYMM Kazanım Tarayıcı</span>
+      <span class="badge">🎯 Kazanım Sınavı + Hata Defteri + 600 Öğrenci</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- AKTİF ÖĞRENCİ SEÇİCİ VE KURUM ANTETİ -->
+  <div class="stu-bar no-print">
+    <div class="stu-bar-left">
+      <strong style="color:var(--plum);font-size:13.2px">Aktif Öğrenci:</strong>
+      <input type="search" id="stuQuickFilter" placeholder="Kod / şube ara…" aria-label="Öğrenci ara" style="width:140px">
+      <select id="activeStudentSelect" aria-label="Aktif öğrenci seç" style="min-width:220px;flex:1"></select>
+      <span class="pill-mini" id="stuPoolBadge">1 Öğrenci Havuzda</span>
+    </div>
+    <div class="stu-bar-right">
+      <input type="text" id="metaSchool" placeholder="Kurum Adı" aria-label="Kurum Adı" style="width:185px">
+      <input type="text" id="metaCoach" placeholder="Koç / PDR Adı" aria-label="Koç Adı" style="width:160px">
+      <input type="text" id="metaYear" value="2026–2027" aria-label="Öğretim Yılı" style="width:94px">
+      <button type="button" class="mini-btn" id="resetAllKoclukBtn">↺ Sıfırla</button>
+    </div>
+  </div>
+
+  <!-- 6 MODÜLLÜ KOKPİT SEKMELERİ -->
+  <div class="tabs-bar no-print" role="tablist" aria-label="Koçluk Paneli Modülleri">
+    <button type="button" class="k-tab-btn active" role="tab" aria-selected="true" data-tab="kokpit">1. Kokpit &amp; Analitik</button>
+    <button type="button" class="k-tab-btn" role="tab" aria-selected="false" data-tab="program">2. Haftalık Program &amp; Günlük Ritim</button>
+    <button type="button" class="k-tab-btn" role="tab" aria-selected="false" data-tab="tarayici">3. İnternet Kazanım Tarayıcı</button>
+    <button type="button" class="k-tab-btn" role="tab" aria-selected="false" data-tab="sinav">4. Kazanım Sınavı &amp; Hata Defteri</button>
+    <button type="button" class="k-tab-btn" role="tab" aria-selected="false" data-tab="toplu">5. Toplu Deneme (600+ Öğrenci)</button>
+    <button type="button" class="k-tab-btn" role="tab" aria-selected="false" data-tab="rapor">6. A4 Raporlar (.docx / PDF)</button>
+  </div>
+
+  <!-- TAB 1: KOKPİT & ANALİTİK -->
+  <section id="pane_kokpit" class="k-pane">
+    <div class="cd-strip" id="countdownStrip"></div>
+    <div class="kpi-grid">
+      <div class="kpi"><span>Haftalık Program Uyumu</span><strong id="kpiCompliance">%0</strong><small id="kpiComplianceSub">—</small></div>
+      <div class="kpi k-ok"><span>Son Deneme Neti</span><strong id="kpiLastNet">0.0</strong><small id="kpiNetDelta">—</small></div>
+      <div class="kpi"><span>Kazanım Uzmanlığı</span><strong id="kpiMastery">0 / 0</strong><small id="kpiMasterySub">—</small></div>
+      <div class="kpi k-crit"><span>Açık Hata Defteri</span><strong id="kpiErrors">0</strong><small id="kpiErrorsSub">—</small></div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2>Net Artış Trendi Grafiği</h2>
+        <p class="sub">Kurum toplu denemeleri ve bireysel sınavlardan otomatik güncellenir.</p>
+        <div class="svg-wrap" id="chartNetTrend"></div>
+      </div>
+      <div class="panel">
+        <h2>Ders Bazlı Müfredat vs. Öğrenci Tamamlama</h2>
+        <p class="sub">Mor arka çubuk okul müfredatını, bordo ön çubuk öğrencinin tamamlama yüzdesini gösterir.</p>
+        <div id="kokpitProgressList"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Ders &amp; Kazanım Isı Haritası (Heatmap)</h2>
+      <p class="sub">Yeşil: Uzmanlaştı (≥%80) · Sarı: Pekiştirmeli (%55–79) · Kırmızı: Kritik Eksik (&lt;%55).</p>
+      <div class="hm-grid" id="heatmapGrid"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Koçluk Görüşme Takvimi, Kararlar ve Veli Bilgilendirme Notları</h2>
+      <div class="form-grid" style="margin-bottom:10px">
+        <div class="field"><label for="cnNextDate">Sonraki Görüşme Tarihi</label><input type="date" id="cnNextDate"></div>
+        <div class="field" style="grid-column:span 2"><label for="cnDecision">Alınan Somut Koçluk Kararı</label><input type="text" id="cnDecision" placeholder="Örn: Matematik Kareköklü İfadeler için günde 15 soru + 2 dk turlama"></div>
+        <div class="field" style="grid-column:span 2"><label for="cnParentNote">Veli / Öğrenci Bilgilendirme Notu (KVKK: T.C. Kimlik girmeyin)</label><input type="text" id="cnParentNote" placeholder="Örn: Akşam 19.30–21.00 ekransız çalışma ortamı kararlaştırıldı."></div>
+      </div>
+      <button type="button" class="btn-pri" id="addCoachNoteBtn" style="margin-bottom:12px">+ Görüşme Kararını Kaydet</button>
+      <div id="coachNotesList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: HAFTALIK DERS PROGRAMI & GÜNLÜK RİTİM -->
+  <section id="pane_program" class="k-pane" hidden>
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+        <div>
+          <h2 id="dailyRhythmTitle">Günlük Otomatik Koçluk Akışı</h2>
+          <p class="sub" style="margin-bottom:0">O gün okulda işlenen derslere göre akşam tekrarı + zayıf kazanımdan sarmal tekrar otomatik oluşturulur.</p>
+        </div>
+        <div class="day-pills" id="rhythmDayPills"></div>
+      </div>
+      <div class="task-list" id="dailyTasksList"></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <div>
+          <h2>Dinamik Haftalık Ders Programı (Sürükle-Bırak + Excel/CSV)</h2>
+          <p class="sub" style="margin-bottom:0">Kartları günler arasında sürükleyip bırakabilir, yeni ders bloğu ekleyebilir veya Excel/CSV dosyasından aktarabilirsiniz.</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="mini-btn" id="loadPresetSchedBtn">Örnek Şablonu Yükle</button>
+          <label class="mini-btn" for="schedImportFile" style="margin:0">📥 Excel/CSV İçe Aktar</label>
+          <input type="file" id="schedImportFile" accept=".xlsx,.csv,.tsv" style="display:none">
+          <button type="button" class="mini-btn" id="schedExportXlsxBtn">📤 Programı Excel (.xlsx) İndir</button>
+        </div>
+      </div>
+
+      <div class="form-grid" style="background:#faf6f9;padding:11px;border-radius:11px;border:1px solid var(--line);margin-bottom:10px">
+        <div class="field"><label for="slotDay">Gün</label>
+          <select id="slotDay">
+            <option value="0">Pazartesi</option><option value="1">Salı</option><option value="2">Çarşamba</option>
+            <option value="3">Perşembe</option><option value="4">Cuma</option><option value="5">Cumartesi</option><option value="6">Pazar</option>
+          </select>
+        </div>
+        <div class="field"><label for="slotTime">Saat Aralığı</label><input type="text" id="slotTime" value="17:30–18:30"></div>
+        <div class="field"><label for="slotType">Blok Türü</label>
+          <select id="slotType"><option value="okul">Okul Dersi</option><option value="etut">Etüt / Kurs</option><option value="bireysel">Bireysel Çalışma</option></select>
+        </div>
+        <div class="field"><label for="slotSubject">Ders Adı</label><input type="text" id="slotSubject" value="Matematik"></div>
+        <div class="field"><label for="slotUnit">Bu Hafta İşlenen Ünite / Konu</label><input type="text" id="slotUnit" placeholder="Örn: Üslü İfadeler"></div>
+        <div class="field"><label for="slotOutcome">Kazanım Kodu</label><select id="slotOutcome"></select></div>
+      </div>
+      <button type="button" class="btn-pri" id="addSlotBtn">+ Ders Programına Blok Ekle</button>
+
+      <div class="wk-grid" id="weeklyGrid"></div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Günlük Check-in &amp; Pomodoro / Kronometre</h3>
+        <div class="pomo-box">
+          <span class="pomo-clock" id="pomoClock">25:00</span>
+          <select id="pomoModeSel" aria-label="Zamanlayıcı modu" style="padding:6px 8px;border:1px solid #d5bfd0;border-radius:8px;font:inherit;font-size:12.6px">
+            <option value="pomo">Pomodoro (25 dk)</option>
+            <option value="stopwatch">Kronometre (Artan)</option>
+          </select>
+          <button type="button" class="mini-btn" id="pomoStartBtn">▶ Başlat</button>
+          <button type="button" class="mini-btn" id="pomoResetBtn">↺ Sıfırla</button>
+        </div>
+        <div class="form-grid" style="margin-bottom:10px">
+          <div class="field"><label for="ciSubject">Ders</label><input type="text" id="ciSubject" value="Matematik"></div>
+          <div class="field"><label for="ciMins">Süre (dk)</label><input type="number" id="ciMins" value="40" min="5" max="300"></div>
+          <div class="field"><label for="ciCorrect">Doğru</label><input type="number" id="ciCorrect" value="16" min="0"></div>
+          <div class="field"><label for="ciWrong">Yanlış</label><input type="number" id="ciWrong" value="3" min="0"></div>
+          <div class="field"><label for="ciBlank">Boş</label><input type="number" id="ciBlank" value="1" min="0"></div>
+          <div class="field" style="grid-column:1/-1"><label for="ciNote">Koç İçin Geri Bildirim Notu</label><input type="text" id="ciNote" placeholder="Örn: Negatif üs işaret dönüşümünde 2 hata yaptım."></div>
+        </div>
+        <button type="button" class="btn-pri" id="saveCheckinBtn">✓ Günlük Check-in Kaydet</button>
+      </div>
+      <div class="panel">
+        <h3>Ders Bazlı İlerleme &amp; Son Check-in Kayıtları</h3>
+        <div id="schedProgressList" style="margin-bottom:12px"></div>
+        <h3 style="margin-top:10px">Son Çalışma Kayıtları</h3>
+        <div id="studyLogsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: İNTERNET DESTEKLİ KAZANIM & KAYNAK TARAYICI -->
+  <section id="pane_tarayici" class="k-pane" hidden>
+    <div class="panel">
+      <h2>İnternet Destekli Güncel Kazanım, Kaynak ve Soru Tarayıcısı</h2>
+      <p class="sub">Seçilen kademe, ders ve haftalık konuya göre canlı açık kaynak web servisleri + güncel 2026–2027 MEB TYMM / ODSGM / EBA / ÖSYM kataloğunu tarar. Ağ kısıtı/çevrimdışı durumda güvenli yerel fallback devrededir; <strong>KVKK gereği dış sorgulara kesinlikle öğrenci verisi gönderilmez.</strong></p>
+
+      <div style="margin-bottom:10px">
+        <span class="muted-sm" style="display:block;margin-bottom:5px;font-weight:700">Haftalık Ders Programından Hızlı Konu Seç:</span>
+        <div class="btn-row" id="webQuickTopics"></div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:10px">
+        <div class="field"><label for="webGrade">Sınıf Kademesi</label>
+          <select id="webGrade">
+            <option value="6">6. Sınıf</option><option value="7">7. Sınıf</option>
+            <option value="8" selected>8. Sınıf (LGS)</option><option value="10">10. Sınıf</option>
+            <option value="11">11. Sınıf</option><option value="12">12. Sınıf (YKS)</option>
+            <option value="all">Tüm Kademeler</option>
+          </select>
+        </div>
+        <div class="field"><label for="webSubject">Ders</label><input type="text" id="webSubject" placeholder="Örn: Matematik, Fen Bilimleri"></div>
+        <div class="field" style="grid-column:span 2"><label for="webQuery">Aranacak Konu / Kazanım Anahtar Kelimesi</label><input type="text" id="webQuery" placeholder="Örn: Üslü İfadeler, DNA ve Genetik Kod, Logaritma"></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-pri" id="webScanBtn">🌐 İnternette &amp; MEB Kataloğunda Tara</button>
+        <span class="muted-sm" id="poolSummaryText"></span>
+      </div>
+
+      <div id="webScanNotice" class="status-banner" hidden></div>
+      <div class="web-grid" id="webResultsGrid"></div>
+
+      <!-- KOÇ ONAY VE HAVUZ DÜZENLEYİCİ -->
+      <div id="approveModal" class="approve-box" hidden>
+        <h3>✏️ Koç Onayı — Kazanım &amp; Soru Taslağını Düzenle ve Havuza Kaydet</h3>
+        <p class="muted-sm" id="apSourceMeta" style="margin-bottom:10px"></p>
+        <div class="form-grid" style="margin-bottom:10px">
+          <div class="field"><label for="apCode">Kazanım Kodu</label><input type="text" id="apCode"></div>
+          <div class="field"><label for="apSubject">Ders</label><input type="text" id="apSubject"></div>
+          <div class="field"><label for="apDifficulty">Zorluk Etiketi</label>
+            <select id="apDifficulty"><option value="Kolay">Kolay</option><option value="Orta" selected>Orta</option><option value="Zor">Zor</option></select>
+          </div>
+          <div class="field"><label for="apAnswer">Doğru Şık</label>
+            <select id="apAnswer"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+          </div>
+          <div class="field" style="grid-column:1/-1"><label for="apStem">Soru Kökü</label><textarea id="apStem" rows="2"></textarea></div>
+          <div class="field"><label for="apOptA">A Şıkkı</label><input type="text" id="apOptA"></div>
+          <div class="field"><label for="apOptB">B Şıkkı</label><input type="text" id="apOptB"></div>
+          <div class="field"><label for="apOptC">C Şıkkı</label><input type="text" id="apOptC"></div>
+          <div class="field"><label for="apOptD">D Şıkkı</label><input type="text" id="apOptD"></div>
+          <div class="field" style="grid-column:1/-1"><label for="apExplanation">Çözüm / Kazanım Açıklaması</label><textarea id="apExplanation" rows="2"></textarea></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-pri" id="apSavePoolBtn">✓ Onayla ve Kurum Havuzuna Kaydet</button>
+          <button type="button" class="btn-sec" id="apCancelBtn">Vazgeç</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Kurum / Koç Onaylı Özel Soru Havuzu</h3>
+      <div id="approvedPoolList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: KAZANIM BAZLI SINAV MOTORU & TANISAL KARNE -->
+  <section id="pane_sinav" class="k-pane" hidden>
+    <div class="panel">
+      <h2>Hedefli Konu &amp; Kazanım Bazlı Sınav Oluşturucu</h2>
+      <p class="sub">Haftalık ders programındaki aktif kazanımlar otomatik seçili gelir; zorluk ve süre ayarlayıp dijital sınavı başlatabilir veya A4 optikli test kağıdı alabilirsiniz.</p>
+
+      <div class="oc-grid" id="examOutcomeChecks"></div>
+
+      <div class="form-grid" style="margin:10px 0">
+        <div class="field"><label for="examQCount">Soru Sayısı</label><input type="number" id="examQCount" value="6" min="3" max="20"></div>
+        <div class="field"><label for="examDiffMix">Zorluk Dağılımı</label>
+          <select id="examDiffMix"><option value="karma">Karma (Kolay + Orta + Zor)</option><option value="Kolay">Kolay</option><option value="Orta">Orta</option><option value="Zor">Zor</option></select>
+        </div>
+        <div class="field"><label for="examDurMins">Sınav Süresi (dk)</label><input type="number" id="examDurMins" value="12" min="5" max="90"></div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn-pri" id="buildExamBtn">▶ Dijital Kazanım Sınavını Başlat</button>
+        <button type="button" class="btn-sec" id="printExamBtn">🖨️ A4 Yazdırılabilir Test &amp; Optik Form</button>
+      </div>
+
+      <div id="examRunnerBox" class="exam-runner" hidden></div>
+    </div>
+
+    <div class="panel">
+      <h2>Kazanım Bazlı Tanısal Sınav Karnesi</h2>
+      <div id="diagnosticResultBox"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Öğrenci Hata Defteri (Otomatik Aktarım)</h2>
+      <p class="sub">Yanlış ve boş bırakılan sorular çözümleriyle buraya, ilgili kazanımlar ise bir sonraki haftanın sarmal tekrar kutusuna otomatik işlenir.</p>
+      <div id="errorBookList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: TOPLU DENEME YÜKLEME (500-600+ ÖĞRENCİ) -->
+  <section id="pane_toplu" class="k-pane" hidden>
+    <div class="panel">
+      <h2>Toplu Okul / Kurum Deneme Yükleme ve Bireysel Öğrenci Dağıtımı (500–600+ Öğrenci)</h2>
+      <p class="sub">Excel (<code>.xlsx</code>), CSV/TSV, Word (<code>.docx</code>) veya metin katmanlı PDF kurum deneme listelerini yükleyin; varsa 11 haneli T.C. Kimlik sütunları tarayıcıda otomatik maskelenir ve her öğrencinin kendi kokpitine net trendi olarak dağıtılır.</p>
+
+      <div class="btn-row" style="margin-bottom:10px">
+        <label class="btn-pri" for="bulkFileInput" style="margin:0">📤 Kurum Denemesi Yükle (.xlsx / .csv / .docx / .pdf)</label>
+        <input type="file" id="bulkFileInput" accept=".xlsx,.csv,.tsv,.docx,.pdf" style="display:none">
+        <button type="button" class="btn-sec" id="load600Btn">🏫 600 Öğrencilik Örnek Okul Denemesi Yükle</button>
+      </div>
+      <div id="bulkUploadStatus" class="status-banner" hidden></div>
+
+      <div class="form-grid" style="margin:10px 0">
+        <div class="field"><label for="bulkSearch">Öğrenci Kodu / Hedef Ara</label><input type="search" id="bulkSearch" placeholder="Örn: 8A-001, Fen Lisesi…"></div>
+        <div class="field"><label for="bulkBranchFilter">Şube Filtresi</label><select id="bulkBranchFilter"><option value="all">Tüm Şubeler</option></select></div>
+      </div>
+      <p class="muted-sm" id="bulkStatLine" style="margin-bottom:8px;font-weight:700"></p>
+
+      <div class="table-wrap">
+        <table class="k-tbl">
+          <thead>
+            <tr><th>#</th><th>Anonim Kod</th><th>Şube</th><th>Hedef</th><th>Son Net</th><th>Değişim</th><th>Öncelikli Kazanım</th><th>İşlem</th></tr>
+          </thead>
+          <tbody id="bulkTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row" style="margin-top:10px;justify-content:space-between">
+        <span class="muted-sm" id="bulkPageInfo">Sayfa 1 / 1</span>
+        <div class="btn-row">
+          <button type="button" class="mini-btn" id="bulkPrevBtn">← Önceki 50</button>
+          <button type="button" class="mini-btn" id="bulkNextBtn">Sonraki 50 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: A4 KURUMSAL RAPORLAR & YAZDIR -->
+  <section id="pane_rapor" class="k-pane" hidden>
+    <div class="panel">
+      <div class="no-print" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px">
+        <div class="btn-row">
+          <button type="button" class="mini-btn a4-mode-btn active" data-a4="schedule">1. Haftalık Ders Programı (A4)</button>
+          <button type="button" class="mini-btn a4-mode-btn" data-a4="diagnostic">2. Kazanım Analiz Karnesi (A4)</button>
+          <button type="button" class="mini-btn a4-mode-btn" data-a4="test">3. Kişiye Özel Test &amp; Optik (A4)</button>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-pri" id="dlA4DocxBtn">📄 A4 Word (.docx) İndir</button>
+          <button type="button" class="btn-sec" id="printA4Btn">🖨️ Yazdır / A4 PDF</button>
+        </div>
+      </div>
+      <div class="a4-stage" id="a4PreviewStage"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
+
+<footer class="no-print">
+  <div class="wrap foot">
+    <span><strong>KapsaRota – By MYS</strong> · Öğrenci Koçluk Paneli ve Kazanım Analitik Kokpiti</span>
+    <span><a href="./">Ana Sayfa</a> · <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a> · <a href="calisma-programi-olustur.html">Çalışma Programı</a> · <a href="risk-haritasi-analizi.html">Risk Haritası</a> · <a href="veri-guvenligi.html">KVKK &amp; Gizlilik</a></span>
+  </div>
+</footer>
+
+<script src="kr-docx.js"></script>
+<script src="kr-xlsx.js"></script>
+<script src="kr-kocluk-core.js"></script>
+<script src="kr-kocluk-web.js"></script>
+<script src="kr-kocluk-ui.js"></script>
+<script>
+(() => {
+  const b = document.getElementById('krMenuBtn'), n = document.getElementById('krMainNav');
+  if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+})();
+</script>
+<script defer src="kr-pwa.js"></script>
+<script defer src="rotaai.js"></script>
+</body>
+</html>

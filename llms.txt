@@ -55,6 +55,7 @@
 - [Okul PDR Kütüphanesi & Günün Seçkisi (116 Eser: 86 Kitap + 30 Film)](https://www.kapsarota.com/bugun-ne-okusam.html)
 
 ## 4. Sınav, 600 Öğrencilik Deneme Analizi, Koçluk ve 81 İl Tercih Rehberi
+- [Profesyonel Öğrenci Koçluk Paneli (Haftalık Ders Programı, Kazanım Tarayıcı, Sınav & 600 Öğrenci)](https://www.kapsarota.com/ogrenci-kocluk-paneli.html): Haftalık ders programı entegreli günlük ritim, internet destekli güncel TYMM/MEB kazanım ve soru tarayıcı, tanısal kazanım sınavı + Hata Defteri, 600 öğrencilik KVKK maskelemeli toplu deneme aktarımı ve A4 .docx/PDF raporlar.
 - [600 Öğrencilik Okul Deneme Analizi Aracı (PDF / Excel / CSV / Word)](https://www.kapsarota.com/deneme-analizi-araci.html)
 - [LGS & YKS Kişisel Çalışma Programı ve 35 Konu Takibi](https://www.kapsarota.com/calisma-programi-olustur.html)
 - [2027 LGS Haftalık Çalışma Programı ve Ara Tatil Planı](https://www.kapsarota.com/lgs-haftalik-calisma-programi.html)
