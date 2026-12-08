@@ -189,6 +189,28 @@ footer a{color:#fff;text-decoration:underline}
   .wrap{padding:0 14px}
   .panel-card{padding:15px}
 }
+.redflag-pill{display:inline-flex;align-items:center;gap:4px;background:#7f1d1d;color:#fff;border-radius:999px;padding:3px 9px;font-size:11.2px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+.bridge-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:11px 13px;background:#faf2f7;border:1px solid #e3c8d8;border-radius:11px;margin-bottom:14px}
+.bridge-strip strong{font-size:12.6px;color:var(--plum);margin-right:4px}
+.bridge-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:8px;font-size:12.6px;font-weight:750;background:#fff;border:1px solid #d4b2c6;color:var(--plum);text-decoration:none}
+.bridge-btn:hover{background:var(--rose);border-color:var(--wine);text-decoration:none}
+.bridge-btn.primary{background:var(--wine);border-color:var(--wine);color:#fff}
+.bridge-btn.primary:hover{background:var(--plum)}
+.bridge-btn.crisis{background:#991b1b;border-color:#991b1b;color:#fff}
+.bridge-btn.crisis:hover{background:#7f1d1d}
+.branch-action-wrap{margin-top:16px;padding-top:14px;border-top:1px dashed #e2cdd9}
+.branch-action-wrap h3{font-size:15.5px;color:var(--plum);margin:0 0 4px}
+.branch-action-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:11px;margin-top:10px}
+.branch-card{background:#fdf9fb;border:1px solid #e6d5e0;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.branch-card.urgent{background:#fff8f8;border-color:#f3c4c4}
+.branch-card:hover{border-color:var(--wine);box-shadow:0 4px 12px rgba(72,19,50,.08)}
+.branch-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.branch-card-head strong{font-size:15px;color:var(--plum)}
+.branch-card-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);font-weight:700}
+.branch-card-plan{font-size:12.8px;color:var(--ink);line-height:1.48;margin:0}
+.branch-card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:4px}
+.branch-filter-btn{min-height:30px;padding:4px 10px;font-size:12px;border-radius:8px;background:#fff;border:1px solid #d4b2c6;color:var(--plum);font-weight:750;cursor:pointer}
+.branch-filter-btn:hover{background:var(--wine);border-color:var(--wine);color:#fff}
 @media print{
   header.topbar,.hero,.no-print,footer{display:none!important}
   body{background:#fff}
@@ -215,12 +237,12 @@ footer a{color:#fff;text-decoration:underline}
   <div class="wrap">
     <div class="crumb"><a href="./">Ana Sayfa</a> › <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a> › Sınıf &amp; Okul Risk Haritası Analizi</div>
     <h1>Sınıf &amp; Okul Risk Haritası Analizi, Risk Sıralaması ve Öğrenci Bazlı PDR Çalışma Planı</h1>
-    <p>Sınıf veya okul düzeyindeki risk haritası dosyalarını (<code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, <code>.tsv</code>, <code>.docx</code>, <code>.doc</code>, <code>.pdf</code>) tarayıcınızda yerel olarak ayrıştırın; öğrencileri en riskliden en risksize sıralayın, grafiklerle izleyin ve her öğrenci için sıfır klişeli, somut 4 haftalık PDR çalışma planını kurum antetli A4 Word (<code>.docx</code>) olarak indirin.</p>
+    <p>Sınıf veya çok sekmeli okul risk haritası dosyalarını (<code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, <code>.tsv</code>, <code>.docx</code>, <code>.doc</code>, <code>.pdf</code>) tarayıcınızda yerel olarak ayrıştırın; sınıf/şube ve öğrenci bazlı riskleri en riskliden en risksize sıralayın, grafiklerle izleyin ve her öğrenci için sıfır klişeli, somut 4 haftalık PDR çalışma planını kurum antetli A4 Word (<code>.docx</code>) olarak indirin.</p>
     <div class="badges">
       <span class="badge">%100 Tarayıcıda Yerel (KVKK)</span>
-      <span class="badge">En Riskliden En Risksize Sıralama</span>
-      <span class="badge">3 Etkileşimli SVG Grafik</span>
-      <span class="badge">2 A4 Word (.docx) + PDF Çıktısı</span>
+      <span class="badge">Kırmızı Bayrak Kriz Önceliği (95+)</span>
+      <span class="badge">Sınıf &amp; Çok Sekmeli Okul .xlsx Şablonu</span>
+      <span class="badge">2 A4 Word (.docx) + .xlsx + PDF</span>
     </div>
   </div>
 </section>
@@ -231,7 +253,7 @@ footer a{color:#fff;text-decoration:underline}
     <div class="sec-eyebrow">1. Adım · Kurum Anteti ve KVKK Taslak Ayarları</div>
     <h2 id="secMetaTitle">Okul Bilgileri ve Gizlilik Çerçevesi</h2>
     <div class="kvkk-box">
-      <strong>KVKK &amp; Mahremiyet Güvencesi:</strong> Yüklediğiniz risk haritası dosyaları ve oluşturulan çalışma planları <strong>sunucuya kesinlikle gönderilmez</strong>; tüm ayrıştırma, grafik ve Word üretimi yalnızca kendi tarayıcınızda çalışır. Taslaklar yerel olarak <code>localStorage</code>’da korunur. Resmî gizlilik için gerçek ad-soyad yerine anonim kod (ör. <code>ÖĞR-01</code>, <code>8A-04</code>) kullanmanız önerilir.
+      <strong>KVKK &amp; Mahremiyet Güvencesi:</strong> Yüklediğiniz risk haritası dosyaları ve oluşturulan çalışma planları <strong>sunucuya kesinlikle gönderilmez</strong>; tüm ayrıştırma, grafik ve Word/Excel üretimi yalnızca kendi tarayıcınızda çalışır. Taslaklar yerel olarak <code>localStorage</code>’da korunur. Resmî gizlilik için gerçek ad-soyad yerine anonim kod (ör. <code>ÖĞR-01</code>, <code>8A-04</code>) kullanmanız önerilir.
     </div>
     <div class="form-grid">
       <div class="field"><label for="metaGov">İl / İlçe (Antet)</label><input id="metaGov" value="T.C. [İL / İLÇE] KAYMAKAMLIĞI"></div>
@@ -254,16 +276,18 @@ footer a{color:#fff;text-decoration:underline}
   <section class="panel-card no-print" aria-labelledby="secUploadTitle">
     <div class="sec-eyebrow">2. Adım · Sınıf / Okul Risk Haritası Yükleme ve Ayrıştırma</div>
     <h2 id="secUploadTitle">Risk Haritası Dosyasını Yükleyin veya Örnek Veriyle Başlayın</h2>
-    <p class="sub">MEB Okul Risk Haritası Excel/CSV çizelgeleri, sınıf listeleri, Word tabloları veya metin katmanlı PDF’ler otomatik tanınır. Risk puanı sütunu yoksa işaretli risk faktörlerinden (<code>1/0</code>, <code>Var/Yok</code>, <code>X</code> veya metin listesi) 0–100 arası ağırlıklı risk skoru otomatik hesaplanır.</p>
+    <p class="sub">Tek sınıf veya <strong>çok sekmeli Okul Risk Haritası</strong> (<code>5-A</code>, <code>6-A</code>, <code>7-A</code>, <code>8-A</code> gibi) Excel/CSV çizelgeleri, Word tabloları ve metin katmanlı PDF’ler otomatik tanınır; tüm şube sekmeleri tek seferde birleştirilir. <strong>İhmal, istismar, kendine zarar veya akut kriz</strong> tespit edilen kayıtlar otomatik <strong>95+ Kırmızı Bayrak</strong> önceliğine kilitlenir.</p>
 
     <div class="dropzone" id="riskDropzone" tabindex="0" role="button" aria-label="Risk haritası dosyası yükle">
       <strong>Dosyayı buraya sürükleyip bırakın veya seçin</strong>
-      <p>Desteklenen biçimler: <code>.xlsx</code>, <code>.xls</code>, <code>.csv</code>, <code>.tsv</code>, <code>.docx</code>, <code>.doc</code>, <code>.pdf</code> (Taranmış metin katmansız PDF’lerde uyarı verilir)</p>
+      <p>Desteklenen biçimler: <code>.xlsx</code> (tek veya çok sekmeli okul dosyası), <code>.xls</code>, <code>.csv</code>, <code>.tsv</code>, <code>.docx</code>, <code>.doc</code>, <code>.pdf</code> (Taranmış metin katmansız PDF’lerde uyarı verilir)</p>
       <div class="btn-row" style="justify-content:center">
         <label class="btn" for="riskFileInput" style="margin:0">Dosya Seç (.xlsx / .csv / .docx / .pdf)</label>
         <input type="file" id="riskFileInput" accept=".xlsx,.xls,.csv,.tsv,.docx,.doc,.pdf" style="display:none">
-        <button type="button" class="emerald" id="loadSampleBtn">Örnek Sınıf/Okul Risk Haritası Verisi Yükle (24 Öğrenci)</button>
-        <button type="button" class="sec" id="resetRiskBtn">Veriyi &amp; Taslağı Temizle</button>
+        <button type="button" class="emerald" id="loadSampleBtn">Örnek Risk Haritası Yükle (24 Öğrenci)</button>
+        <button type="button" class="sec" id="dlTemplateXlsxBtn">Boş Sınıf Şablonu (.xlsx)</button>
+        <button type="button" class="sec" id="dlSchoolTemplateXlsxBtn">Boş Okul Risk Haritası Şablonu (.xlsx)</button>
+        <button type="button" class="sec" id="resetRiskBtn">Temizle</button>
       </div>
     </div>
     <div id="parseStatus" class="status-msg" role="status" aria-live="polite"></div>
@@ -286,6 +310,10 @@ footer a{color:#fff;text-decoration:underline}
           </div>
           <div class="field" style="grid-column:span 2"><label for="mFactors">Gözlenen Risk Faktörleri / Kısa Gözlem (virgülle ayırın)</label><input id="mFactors" placeholder="Örn: 9 gün özürsüz devamsızlık, ilk derse geç kalma, aileyle iletişim kopukluğu"></div>
         </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.2px;font-weight:700;color:#991b1b;margin-bottom:10px;cursor:pointer">
+          <input type="checkbox" id="mRedFlag" style="width:16px;height:16px">
+          <span>🚩 Kırmızı Bayrak (Akut kriz, ihmal, istismar veya kendine zarar şüphesi — otomatik 95+ acil öncelik)</span>
+        </label>
         <button type="button" id="addManualBtn">Öğrenciyi Listeye Ekle ve Yeniden Sırala</button>
       </div>
     </details>
@@ -301,9 +329,9 @@ footer a{color:#fff;text-decoration:underline}
     </div>
 
     <section class="panel-card" aria-labelledby="secChartsTitle">
-      <div class="sec-eyebrow">3. Adım · Görsel Risk Analizi Grafikleri</div>
+      <div class="sec-eyebrow">3. Adım · Görsel Risk Analizi Grafikleri ve Sınıf Bazlı Müdahale Özeti</div>
       <h2 id="secChartsTitle">Okul, Şube ve Öğrenci Bazlı Risk Dağılımı</h2>
-      <p class="sub">Grafikler ekran genişliğine göre ölçeklenir (yatay taşma üretmez). En yüksek riskli öğrenci çubuklarına tıklayarak doğrudan o öğrencinin çalışma planına geçebilirsiniz.</p>
+      <p class="sub">Grafikler ekran genişliğine göre ölçeklenir (yatay taşma üretmez). En yüksek riskli öğrenci çubuklarına tıklayarak doğrudan o öğrencinin çalışma planına, aşağıdaki şube kartlarına tıklayarak o sınıfın öğrenci listesine geçebilirsiniz.</p>
       <div class="charts-grid">
         <div class="chart-box">
           <h3>Risk Seviyesi Dağılımı (Yüksek / Orta / Düşük)</h3>
@@ -321,6 +349,12 @@ footer a{color:#fff;text-decoration:underline}
           <div class="svg-wrap" id="chartTop"></div>
         </div>
       </div>
+
+      <div class="branch-action-wrap" id="branchActionWrap">
+        <h3>Sınıf / Şube Bazlı Baskın Risk ve Öncelikli Müdahale Önerileri</h3>
+        <p class="sub" style="margin-bottom:0">Okul risk haritası yüklendiğinde her şubenin baskın risk alanı otomatik saptanır; <strong>Bu Şubeyi İncele</strong> ile sadece o sınıfın öğrencilerini filtreleyebilirsiniz.</p>
+        <div class="branch-action-grid" id="branchActionGrid"></div>
+      </div>
     </section>
 
     <!-- 4. EN RİSKLİDEN EN RİSKSİZE SIRALAMA TABLOSU -->
@@ -333,6 +367,7 @@ footer a{color:#fff;text-decoration:underline}
         </div>
         <div class="btn-row no-print">
           <button type="button" id="dlSchoolWordBtn">Okul/Sınıf Risk Analizi &amp; Özet Planı A4 Word (.docx)</button>
+          <button type="button" class="emerald" id="dlSchoolXlsxBtn">Sıralı Listeyi Excel (.xlsx) İndir</button>
           <button type="button" class="sec" id="printSummaryBtn">Yazdır / PDF</button>
         </div>
       </div>
@@ -395,6 +430,8 @@ footer a{color:#fff;text-decoration:underline}
         </div>
       </div>
 
+      <div class="bridge-strip no-print" id="planBridge" aria-label="İlgili KapsaRota modüllerine 1-tık geçiş"></div>
+
       <div class="plan-grid">
         <div class="plan-box">
           <h4>1. Öncelikli Risk Alanı &amp; Kısa Klinik / PDR Değerlendirmesi</h4>
@@ -440,6 +477,7 @@ footer a{color:#fff;text-decoration:underline}
 </footer>
 
 <script src="kr-docx.js"></script>
+<script src="kr-xlsx.js"></script>
 <script>
 (() => {
   'use strict';
@@ -516,6 +554,23 @@ footer a{color:#fff;text-decoration:underline}
       if (d.keywords.some(kw => n.includes(kw))) hits.push(k);
     }
     return hits;
+  }
+
+  const RED_FLAG_KEYWORDS = [
+    'ihmal', 'istismar', 'kendine zarar', 'intihar', 'cinsel',
+    'fiziksel siddet', 'evden kac', 'tck 279', 'alo 183',
+    'akut kriz', 'kirmizi bayrak', 'cocuk isciligi', 'hayati tehlike'
+  ];
+
+  function detectRedFlag(text) {
+    const n = normTr(text);
+    return RED_FLAG_KEYWORDS.some(kw => n.includes(kw));
+  }
+
+  function compareRiskDesc(a, b) {
+    return (b.redFlag ? 1 : 0) - (a.redFlag ? 1 : 0)
+      || b.score - a.score
+      || String(a.code || '').localeCompare(String(b.code || ''), 'tr');
   }
 
   // State
@@ -599,19 +654,7 @@ footer a{color:#fff;text-decoration:underline}
     return txt.replace(/^\uFEFF/, '');
   }
 
-  async function parseXlsx(ab) {
-    const zip = await readZipEntries(ab);
-    const ssXml = await zip.text('xl/sharedStrings.xml');
-    const shared = [];
-    if (ssXml) {
-      const doc = new DOMParser().parseFromString(ssXml, 'application/xml');
-      Array.from(doc.getElementsByTagName('si')).forEach(si => {
-        shared.push(Array.from(si.getElementsByTagName('t')).map(t => t.textContent || '').join(''));
-      });
-    }
-    const sheetPath = zip.keys().find(k => /^xl\/worksheets\/sheet1\.xml$/i.test(k)) || zip.keys().find(k => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k));
-    if (!sheetPath) throw new Error('Excel çalışma sayfası bulunamadı.');
-    const shXml = await zip.text(sheetPath);
+  function parseSheetXmlRows(shXml, shared) {
     const sdoc = new DOMParser().parseFromString(shXml, 'application/xml');
     const colToIdx = ref => {
       const m = /^([A-Z]+)/i.exec(ref || '');
@@ -648,6 +691,78 @@ footer a{color:#fff;text-decoration:underline}
       for (let i = 0; i < Math.max(r.length, maxCols); i++) out.push(r[i] || '');
       return out;
     });
+  }
+
+  function inferBranchFromSheetName(sheetName) {
+    const raw = String(sheetName || '').trim();
+    const m = /^(\d{1,2})\s*[-_\/.\s]?\s*([A-ZÇĞİÖŞÜ])$/i.exec(raw);
+    if (m) return `${m[1]}/${m[2].toUpperCase()}`;
+    return '';
+  }
+
+  async function parseXlsxSheets(ab) {
+    const zip = await readZipEntries(ab);
+    const ssXml = await zip.text('xl/sharedStrings.xml');
+    const shared = [];
+    if (ssXml) {
+      const doc = new DOMParser().parseFromString(ssXml, 'application/xml');
+      Array.from(doc.getElementsByTagName('si')).forEach(si => {
+        shared.push(Array.from(si.getElementsByTagName('t')).map(t => t.textContent || '').join(''));
+      });
+    }
+
+    const relMap = {};
+    const relsXml = await zip.text('xl/_rels/workbook.xml.rels');
+    if (relsXml) {
+      const rdoc = new DOMParser().parseFromString(relsXml, 'application/xml');
+      Array.from(rdoc.getElementsByTagName('Relationship')).forEach(rel => {
+        const id = rel.getAttribute('Id');
+        let target = (rel.getAttribute('Target') || '').replace(/^\/+/, '');
+        if (id && target) {
+          if (!target.startsWith('xl/')) target = 'xl/' + target.replace(/^(\.\.\/)+/, '');
+          relMap[id] = target;
+        }
+      });
+    }
+
+    let sheetDefs = [];
+    const wbXml = await zip.text('xl/workbook.xml');
+    if (wbXml) {
+      const wdoc = new DOMParser().parseFromString(wbXml, 'application/xml');
+      Array.from(wdoc.getElementsByTagName('sheet')).forEach((sh, i) => {
+        const name = sh.getAttribute('name') || `Sayfa ${i + 1}`;
+        const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+        const path = (rid && relMap[rid]) || `xl/worksheets/sheet${i + 1}.xml`;
+        sheetDefs.push({ name, path });
+      });
+    }
+
+    if (!sheetDefs.length) {
+      sheetDefs = zip.keys()
+        .filter(k => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k))
+        .sort((a, b) => {
+          const na = parseInt((a.match(/sheet(\d+)/i) || [0, 0])[1], 10);
+          const nb = parseInt((b.match(/sheet(\d+)/i) || [0, 0])[1], 10);
+          return na - nb;
+        })
+        .map((path, i) => ({ name: `Sayfa ${i + 1}`, path }));
+    }
+    if (!sheetDefs.length) throw new Error('Excel çalışma sayfası bulunamadı.');
+
+    const isGuideName = nm => /(kullanim|kilavuz|kvkk|aciklama|talimat|sube_ozet|ozet|grafik)/i.test(normTr(nm));
+    const dataDefs = sheetDefs.filter(d => !isGuideName(d.name));
+    const activeDefs = dataDefs.length ? dataDefs : sheetDefs;
+
+    const results = [];
+    for (const def of activeDefs) {
+      const shXml = await zip.text(def.path);
+      if (!shXml) continue;
+      const rows = parseSheetXmlRows(shXml, shared);
+      if (rows.length >= 2) {
+        results.push({ sheetName: def.name, defaultBranch: inferBranchFromSheetName(def.name), rows });
+      }
+    }
+    return results;
   }
 
   async function parseDocx(ab) {
@@ -791,7 +906,7 @@ footer a{color:#fff;text-decoration:underline}
     return !isNaN(num) && num > 0;
   }
 
-  function rowsToStudents(rawRows) {
+  function rowsToStudents(rawRows, defaultBranch = '', idPrefix = '') {
     if (!rawRows || rawRows.length < 2) return [];
     // Find header row in first 6 rows
     let hIdx = 0;
@@ -812,17 +927,18 @@ footer a{color:#fff;text-decoration:underline}
     let colScore = findCol(/(risk\s*puan|skor|toplam\s*puan|risk\s*skor|^puan$|^skor$)/);
     let colLevel = findCol(/(seviye|duzey|risk\s*durum)/);
     let colFactors = findCol(/(faktor|risk\s*alan|aciklama|not|neden|kategori)/);
+    let colRedFlag = findCol(/(kirmizi\s*bayrak|acil\s*kriz|ihmal.*istismar|tck\s*279)/);
 
     if (colCode < 0 && colName >= 0) colCode = colName;
     if (colCode < 0) colCode = 0;
-    if (colBranch < 0) colBranch = headers.length > 1 ? 1 : -1;
+    if (colBranch < 0 && !defaultBranch) colBranch = headers.length > 1 ? 1 : -1;
 
     // Identify binary/indicator columns (like MEB risk map columns)
-    const knownMetaCols = new Set([colCode, colName, colBranch, colScore, colLevel, colFactors].filter(x => x >= 0));
+    const knownMetaCols = new Set([colCode, colName, colBranch, colScore, colLevel, colFactors, colRedFlag].filter(x => x >= 0));
     const flagCols = [];
     headers.forEach((h, idx) => {
       if (!knownMetaCols.has(idx) && h.length >= 3 && !/^sira$/i.test(hNorm[idx])) {
-        flagCols.push({ idx, label: h, domains: detectDomainsFromText(h) });
+        flagCols.push({ idx, label: h, domains: detectDomainsFromText(h), isRedFlag: detectRedFlag(h) });
       }
     });
 
@@ -835,13 +951,16 @@ footer a{color:#fff;text-decoration:underline}
       const displayCode = rawName && rawCode ? `${rawCode} (${rawName})` : (rawCode || rawName || `ÖĞR-${String(parsed.length + 1).padStart(2, '0')}`);
       if (/^(toplam|ortalama|genel|sira|ogrenci)/i.test(normTr(displayCode))) continue;
 
-      const branch = colBranch >= 0 ? ((row[colBranch] || '').trim() || 'Belirtilmedi') : 'Genel';
+      const rawBranch = colBranch >= 0 ? (row[colBranch] || '').trim() : '';
+      const branch = rawBranch || defaultBranch || 'Genel';
       const factors = [];
       const domainScores = { devamsizlik: 0, akran: 0, akademik: 0, duygu_davranis: 0, aile_erisim: 0 };
+      let redFlag = colRedFlag >= 0 && isPositiveFlag(row[colRedFlag]);
 
       if (colFactors >= 0 && row[colFactors]) {
         row[colFactors].split(/[;,\/•]+/).map(x => x.trim()).filter(Boolean).forEach(ft => {
           factors.push(ft);
+          if (detectRedFlag(ft)) redFlag = true;
           const hits = detectDomainsFromText(ft);
           hits.forEach(dk => { domainScores[dk] += DOMAINS[dk].weight; });
         });
@@ -850,6 +969,7 @@ footer a{color:#fff;text-decoration:underline}
       flagCols.forEach(fc => {
         if (isPositiveFlag(row[fc.idx])) {
           factors.push(fc.label);
+          if (fc.isRedFlag) redFlag = true;
           const doms = fc.domains.length ? fc.domains : ['aile_erisim'];
           doms.forEach(dk => { domainScores[dk] += DOMAINS[dk].weight; });
         }
@@ -874,16 +994,24 @@ footer a{color:#fff;text-decoration:underline}
         else score = 20;
       }
 
+      if (redFlag) {
+        score = Math.max(score, 95);
+        if (!factors.some(f => detectRedFlag(f))) {
+          factors.unshift('Kırmızı Bayrak · Akut Kriz / İhmal-İstismar Değerlendirmesi');
+        }
+      }
+
       // Determine primary & secondary domains
       const rankedDomains = Object.entries(domainScores).sort((a, b) => b[1] - a[1]);
-      const primary = rankedDomains[0][1] > 0 ? rankedDomains[0][0] : (detectDomainsFromText(row.join(' '))[0] || 'akademik');
+      const primary = rankedDomains[0][1] > 0 ? rankedDomains[0][0] : (detectDomainsFromText(row.join(' '))[0] || (redFlag ? 'aile_erisim' : 'akademik'));
       const secondary = rankedDomains[1][1] > 0 ? rankedDomains[1][0] : null;
 
       parsed.push({
-        id: 'stu_' + (parsed.length + 1) + '_' + normTr(displayCode).replace(/[^a-z0-9]/g, '').slice(0, 12),
+        id: 'stu_' + (idPrefix ? idPrefix + '_' : '') + (parsed.length + 1) + '_' + normTr(displayCode).replace(/[^a-z0-9]/g, '').slice(0, 12),
         code: displayCode,
         branch,
         score: Math.min(100, Math.max(0, Math.round(score))),
+        redFlag,
         primary,
         secondary,
         factors: factors.length ? [...new Set(factors)] : [DOMAINS[primary].label]
@@ -898,7 +1026,8 @@ footer a{color:#fff;text-decoration:underline}
     try {
       const ab = await file.arrayBuffer();
       const u8 = new Uint8Array(ab);
-      let rows = [];
+      let parsed = [];
+      let mergedSheets = 0;
 
       if (ext === 'pdf') {
         const res = await parsePdf(ab);
@@ -910,45 +1039,63 @@ footer a{color:#fff;text-decoration:underline}
           showStatus('Uyarı: Bu PDF özel yazı tipi (CID/gömülü) kodlaması kullandığından karakterler okunamadı. Lütfen Excel (.xlsx) veya CSV olarak yükleyin.', 'warn');
           return;
         }
-        rows = res.rows;
+        parsed = rowsToStudents(res.rows);
       } else if (ext === 'xlsx') {
-        rows = await parseXlsx(ab);
+        const sheets = await parseXlsxSheets(ab);
+        sheets.forEach((sh, idx) => {
+          const stuList = rowsToStudents(sh.rows, sh.defaultBranch, 's' + (idx + 1));
+          if (stuList.length) {
+            mergedSheets++;
+            parsed.push(...stuList);
+          }
+        });
       } else if (ext === 'docx') {
-        rows = await parseDocx(ab);
+        parsed = rowsToStudents(await parseDocx(ab));
       } else if (ext === 'xls' || ext === 'doc') {
         if (isOle2Binary(u8)) {
           showStatus(`Uyarı: "${file.name}" eski ikili (.${ext}) biçiminde. Tarayıcı güvenliği için dosyayı Excel/Word içinde "Farklı Kaydet → .xlsx / .docx / .csv" olarak kaydedip tekrar yükleyin.`, 'warn');
           return;
         }
         const txt = decodeSmartText(ab);
-        rows = /<table/i.test(txt) ? parseHtmlTable(txt) : parseDelimitedText(txt);
+        parsed = rowsToStudents(/<table/i.test(txt) ? parseHtmlTable(txt) : parseDelimitedText(txt));
       } else if (ext === 'csv' || ext === 'tsv' || ext === 'txt') {
-        rows = parseDelimitedText(decodeSmartText(ab));
+        parsed = rowsToStudents(parseDelimitedText(decodeSmartText(ab)));
       } else {
         showStatus('Desteklenmeyen dosya uzantısı. Lütfen .xlsx, .xls, .csv, .tsv, .docx, .doc veya .pdf dosyası seçin.', 'err');
         return;
       }
 
-      const parsed = rowsToStudents(rows);
       if (!parsed.length) {
         showStatus(`"${file.name}" okundu ancak öğrenci risk satırı eşleştirilemedi. Dosyada en az "Öğrenci Kodu / Adı", "Şube" ve "Risk Puanı" veya risk faktörü sütunları bulunduğundan emin olun.`, 'warn');
         return;
       }
 
       students = parsed;
+      resetFilters();
       sortAndSelectTop();
       saveDraft();
       renderAll();
-      showStatus(`✓ "${file.name}" başarıyla ayrıştırıldı: ${students.length} öğrenci en riskliden en risksize sıralandı.`, 'ok');
+      const rfCount = students.filter(s => s.redFlag).length;
+      const brCount = new Set(students.map(s => s.branch)).size;
+      const sheetNote = mergedSheets > 1 ? `${mergedSheets} şube sekmesinden (${brCount} şube) ` : (brCount > 1 ? `${brCount} şubeden ` : '');
+      showStatus(`✓ "${file.name}" başarıyla ayrıştırıldı: ${sheetNote}${students.length} öğrenci en riskliden en risksize sıralandı${rfCount ? ` (${rfCount} Kırmızı Bayrak acil öncelik kilitli)` : ''}.`, 'ok');
     } catch (err) {
       showStatus('Dosya ayrıştırma hatası: ' + (err && err.message ? err.message : String(err)), 'err');
     }
   }
 
+  function resetFilters() {
+    if ($('fSearch')) $('fSearch').value = '';
+    if ($('fBranch')) $('fBranch').value = 'all';
+    if ($('fLevel')) $('fLevel').value = 'all';
+    if ($('fDomain')) $('fDomain').value = 'all';
+    if ($('fSort')) $('fSort').value = 'score_desc';
+  }
+
   // === REALISTIC 24-STUDENT SAMPLE DATA ===
   function loadSampleData() {
     const sample = [
-      { code: 'ÖĞR-01', branch: '8/A', score: 94, primary: 'devamsizlik', secondary: 'aile_erisim', factors: ['14 gün özürsüz devamsızlık', 'Okul terk riski', 'Aile içi iletişim kopukluğu', 'Ekonomik erişim güçlüğü'] },
+      { code: 'ÖĞR-01', branch: '8/A', score: 96, redFlag: true, primary: 'devamsizlik', secondary: 'aile_erisim', factors: ['İhmal şüphesi · 14 gün özürsüz devamsızlık', 'Okul terk riski', 'Aile içi iletişim kopukluğu', 'Ekonomik erişim güçlüğü'] },
       { code: 'ÖĞR-02', branch: '7/A', score: 89, primary: 'akran', secondary: 'duygu_davranis', factors: ['Sürekli akran zorbalığına maruz kalma', 'Teneffüslerde yoğun kaygı ve kaçınma', 'Siber zorbalık bildirimi'] },
       { code: 'ÖĞR-03', branch: '8/B', score: 85, primary: 'duygu_davranis', secondary: 'akran', factors: ['Ani öfke patlamaları', '2 kez disiplin uyarısı', 'Akran çatışması ve dürtü kontrol güçlüğü'] },
       { code: 'ÖĞR-04', branch: '6/B', score: 81, primary: 'aile_erisim', secondary: 'devamsizlik', factors: ['Parçalanmış aile ve bakım veren değişikliği', 'Mevsimlik çalışma kaynaklı devamsızlık', 'Ulaşım ve ders materyali eksikliği'] },
@@ -973,15 +1120,21 @@ footer a{color:#fff;text-decoration:underline}
       { code: 'ÖĞR-23', branch: '6/B', score: 16, primary: 'aile_erisim', secondary: null, factors: ['Tek ebeveynli aile · düzenli iletişim mevcut', 'Koruyucu izleme'] },
       { code: 'ÖĞR-24', branch: '8/A', score: 14, primary: 'akademik', secondary: null, factors: ['Hedef belirleme ve çalışma düzeni pekiştirme', 'Düşük risk · rutin rehberlik'] }
     ];
-    students = sample.map((s, i) => ({ id: 'sample_' + (i + 1), ...s }));
+    students = sample.map((s, i) => ({
+      id: 'sample_' + (i + 1),
+      ...s,
+      redFlag: Boolean(s.redFlag || detectRedFlag((s.factors || []).join(' ')))
+    }));
+    resetFilters();
     sortAndSelectTop();
     saveDraft();
     renderAll();
-    showStatus('✓ Örnek sınıf/okul risk haritası yüklendi: 5 şubeden 24 öğrenci en riskliden en risksize sıralandı.', 'ok');
+    const rfCount = students.filter(s => s.redFlag).length;
+    showStatus(`✓ Örnek sınıf/okul risk haritası yüklendi: 5 şubeden 24 öğrenci en riskliden en risksize sıralandı (${rfCount} Kırmızı Bayrak acil öncelik kilitli).`, 'ok');
   }
 
   function sortAndSelectTop() {
-    students.sort((a, b) => b.score - a.score);
+    students.sort(compareRiskDesc);
     if (!students.some(s => s.id === selectedId)) {
       selectedId = students.length ? students[0].id : null;
     }
@@ -1086,6 +1239,9 @@ footer a{color:#fff;text-decoration:underline}
     if (!isHigh && !isMid) {
       imm[3] = `Düşük risk profili (${s.score}/100): Kurum dışı resmi sevk gerekmez; sınıf rehber öğretmeniyle ayda 1 koruyucu gözlem kontrolü yeterlidir.`;
     }
+    if (s.redFlag) {
+      imm.unshift(`ACİL KRİZ & TCK MD. 279 / ALO 183 BİLDİRİM EŞİĞİ: ${s.code} kaydında akut kriz, ihmal, istismar veya kendine zarar göstergesi tespit edilmiştir. Aynı gün okul müdürüyle gizli kriz değerlendirmesi yapın; şüphe doğrulanırsa TCK Md. 279 gereği derhâl Alo 183 / Emniyet Çocuk Şube / Cumhuriyet Başsavcılığı bildirimini ve RAM Kriz Müdahale desteğini başlatın (öğrenciyi sorgulamadan, yalnızca beyanını kaydederek).`);
+    }
 
     const weeks = weeksByDomain[s.primary];
     const legal = `Gizlilik / KVKK & Mesleki Sınır Notu: Bu çalışma planı MEB Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği ve PDR Etik İlkeleri doğrultusunda hazırlanmıştır. Öğrenciye ait risk kayıtları ve görüşme notları 2024 SSDP 160.02.11 kodu kapsamında kilitli dolapta saklanır; yalnızca öğrencinin yüksek yararı gerektirdiğinde sınıf rehber öğretmeni/idare ile "işe yarayan eğitsel önlem" düzeyinde paylaşılır. İhmal, istismar veya hayati tehlike şüphesinde gizlilik ilkesi TCK Md. 279 gereği bildirim yükümlülüğüyle sınırlıdır. Bu belge tıbbi/psikiyatrik tanı yerine geçmez.`;
@@ -1094,7 +1250,7 @@ footer a{color:#fff;text-decoration:underline}
       level: lvl,
       primaryLabel: prim.label,
       secondaryLabel: sec ? sec.label : null,
-      clinical: clinicalMap[s.primary],
+      clinical: (s.redFlag ? '[🚩 KIRMIZI BAYRAK — ACİL ÖNCELİK] ' : '') + clinicalMap[s.primary],
       immediate: imm,
       weeks,
       legal
@@ -1163,7 +1319,7 @@ footer a{color:#fff;text-decoration:underline}
       </svg>`;
 
     // 3. Top 10 Highest-Risk Students Comparative Horizontal Bar Chart (clickable)
-    const top10 = [...students].sort((a, b) => b.score - a.score).slice(0, 10);
+    const top10 = [...students].sort(compareRiskDesc).slice(0, 10);
     const tRowH = 32, tH = 22 + top10.length * tRowH;
     $('chartTop').innerHTML = `
       <svg viewBox="0 0 920 ${tH}" role="img" aria-label="En yüksek riskli öğrenciler karşılaştırmalı grafiği">
@@ -1172,14 +1328,16 @@ footer a{color:#fff;text-decoration:underline}
           const lvl = classifyLevel(s.score);
           const barW = Math.max(12, Math.round(s.score * 5.2));
           const isSel = s.id === selectedId;
+          const barColor = s.redFlag ? '#991b1b' : lvl.color;
+          const prefix = s.redFlag ? '🚩 ' : '';
           return `
             <g class="top-bar-row" data-sid="${esc(s.id)}" style="cursor:pointer">
               <rect x="0" y="${y}" width="920" height="28" rx="7" fill="${isSel ? '#f9e6f0' : 'transparent'}"/>
-              <text x="10" y="${y + 19}" font-size="13" font-weight="800" fill="#481332">#${i + 1} ${esc(s.code.slice(0, 16))} (${esc(s.branch.slice(0, 8))})</text>
-              <rect x="225" y="${y + 7}" width="520" height="14" rx="5" fill="#f1e7ee"/>
-              <rect x="225" y="${y + 7}" width="${barW}" height="14" rx="5" fill="${lvl.color}"/>
-              <text x="755" y="${y + 19}" font-size="13" font-weight="800" fill="${lvl.color}">${s.score}/100</text>
-              <text x="910" y="${y + 19}" text-anchor="end" font-size="11.5" font-weight="700" fill="#5c5161">${esc(DOMAINS[s.primary].short)}</text>
+              <text x="10" y="${y + 19}" font-size="13" font-weight="800" fill="${s.redFlag ? '#991b1b' : '#481332'}">${prefix}#${i + 1} ${esc(s.code.slice(0, 15))} (${esc(s.branch.slice(0, 8))})</text>
+              <rect x="235" y="${y + 7}" width="510" height="14" rx="5" fill="#f1e7ee"/>
+              <rect x="235" y="${y + 7}" width="${Math.min(510, barW)}" height="14" rx="5" fill="${barColor}"/>
+              <text x="755" y="${y + 19}" font-size="13" font-weight="800" fill="${barColor}">${s.score}/100</text>
+              <text x="910" y="${y + 19}" text-anchor="end" font-size="11.5" font-weight="700" fill="${s.redFlag ? '#991b1b' : '#5c5161'}">${s.redFlag ? 'ACİL KRİZ · ' : ''}${esc(DOMAINS[s.primary].short)}</text>
             </g>`;
         }).join('')}
       </svg>`;
@@ -1214,15 +1372,15 @@ footer a{color:#fff;text-decoration:underline}
       if (lv !== 'all' && lKey !== lv) return false;
       if (dm !== 'all' && s.primary !== dm && s.secondary !== dm) return false;
       if (q) {
-        const hay = normTr([s.code, s.branch, DOMAINS[s.primary].label, s.factors.join(' ')].join(' '));
+        const hay = normTr([s.code, s.branch, DOMAINS[s.primary].label, s.factors.join(' '), s.redFlag ? 'kirmizi bayrak acil kriz' : ''].join(' '));
         if (!hay.includes(q)) return false;
       }
       return true;
     });
 
-    if (srt === 'score_desc') list.sort((a, b) => b.score - a.score);
+    if (srt === 'score_desc') list.sort(compareRiskDesc);
     else if (srt === 'score_asc') list.sort((a, b) => a.score - b.score);
-    else if (srt === 'branch_asc') list.sort((a, b) => a.branch.localeCompare(b.branch, 'tr') || b.score - a.score);
+    else if (srt === 'branch_asc') list.sort((a, b) => a.branch.localeCompare(b.branch, 'tr') || compareRiskDesc(a, b));
     else if (srt === 'code_asc') list.sort((a, b) => a.code.localeCompare(b.code, 'tr'));
     return list;
   }
@@ -1248,7 +1406,10 @@ footer a{color:#fff;text-decoration:underline}
             <div class="score-track"><div class="score-fill" style="width:${s.score}%;background:${lvl.color}"></div></div>
           </div>
         </td>
-        <td><span class="lvl-pill ${lvl.cls}">${lvl.label}</span></td>
+        <td>
+          <span class="lvl-pill ${lvl.cls}">${lvl.label}</span>
+          ${s.redFlag ? '<div style="margin-top:4px"><span class="redflag-pill">🚩 KIRMIZI BAYRAK</span></div>' : ''}
+        </td>
         <td>
           <strong style="display:block;font-size:12.5px;color:#481332;margin-bottom:2px">${esc(DOMAINS[s.primary].short)}</strong>
           ${s.factors.slice(0, 3).map(f => `<span class="factor-chip">${esc(f)}</span>`).join('')}
@@ -1267,6 +1428,39 @@ footer a{color:#fff;text-decoration:underline}
     });
   }
 
+  function buildBridgeLinks(s) {
+    const isHigh = s.score >= 65 || s.redFlag;
+    const isAkad = s.primary === 'akademik' || s.secondary === 'akademik';
+    const isAile = s.primary === 'aile_erisim' || s.secondary === 'aile_erisim';
+    const links = [];
+
+    if (s.redFlag) {
+      links.push({ href: 'ram-ogrenci-yonlendirme-sureci.html', label: '🚩 ACİL: RAM Kriz & TCK Md. 279 Protokolü →', cls: 'crisis' });
+    }
+    if (isHigh) {
+      links.push({ href: 'danismanlik-tedbiri-formlari.html', label: '5395 Danışmanlık Tedbiri (Plan-3 & UDR) →', cls: s.redFlag ? 'primary' : 'primary' });
+    }
+    if (isAkad) {
+      links.push({ href: 'otomatik-bep-olusturucu.html', label: 'BEP / ZEP Otomatik Plan Hazırla →', cls: 'primary' });
+      links.push({ href: 'destek-egitim-odasi-cizelgesi.html', label: '%40 Destek Eğitim Odası (DEO) Çizelgesi →', cls: '' });
+    }
+    if (!s.redFlag) {
+      links.push({ href: 'ram-ogrenci-yonlendirme-sureci.html', label: 'RAM Eğitsel Yönlendirme & Kaba Değerlendirme →', cls: isAkad ? '' : (isHigh ? 'primary' : '') });
+    }
+    if (isAile || normTr(s.factors.join(' ')).includes('dil')) {
+      links.push({ href: 'cok-dilli-veli-koprusu.html', label: 'Çok Dilli Veli Köprüsü (Arapça/İngilizce/Rusça) →', cls: 'primary' });
+    } else {
+      links.push({ href: 'cok-dilli-veli-koprusu.html', label: 'Çok Dilli Veli Köprüsü →', cls: '' });
+    }
+    if (!isHigh) {
+      links.push({ href: 'danismanlik-tedbiri-formlari.html', label: '5395 & Rehberlik Formları →', cls: '' });
+    }
+    if (!isAkad) {
+      links.push({ href: 'otomatik-bep-olusturucu.html', label: 'BEP / ZEP Oluşturucu →', cls: '' });
+    }
+    return links.slice(0, 5);
+  }
+
   function renderStudentPlan() {
     const s = students.find(x => x.id === selectedId) || students[0];
     if (!s) return;
@@ -1274,13 +1468,22 @@ footer a{color:#fff;text-decoration:underline}
     const plan = buildStudentPlan(s);
     $('secPlanTitle').textContent = `${s.code} (${s.branch}) — Bireysel PDR Çalışma Planı`;
     $('planMetaBadges').innerHTML = `
+      ${s.redFlag ? '<span class="redflag-pill">🚩 KIRMIZI BAYRAK · ACİL ÖNCELİK</span>' : ''}
       <span class="lvl-pill ${plan.level.cls}">Risk Skoru: ${s.score}/100 · ${plan.level.label}</span>
       <span class="factor-chip">Öncelikli Alan: ${esc(plan.primaryLabel)}</span>
       ${plan.secondaryLabel ? `<span class="factor-chip">İkincil Alan: ${esc(plan.secondaryLabel)}</span>` : ''}
     `;
+
+    const bridgeEl = $('planBridge');
+    if (bridgeEl) {
+      const bLinks = buildBridgeLinks(s);
+      bridgeEl.innerHTML = `<span class="b-lbl">1-Tık KapsaRota Modül Köprüsü:</span>` +
+        bLinks.map(l => `<a class="bridge-btn ${l.cls}" href="${l.href}">${esc(l.label)}</a>`).join('');
+    }
+
     $('planClinical').textContent = plan.clinical;
     $('planFactorTags').innerHTML = s.factors.map(f => `<span class="factor-chip">• ${esc(f)}</span>`).join('');
-    $('planImmediate').innerHTML = plan.immediate.map(step => `<li>${esc(step)}</li>`).join('');
+    $('planImmediate').innerHTML = plan.immediate.map((step, i) => `<li${s.redFlag && i === 0 ? ' style="color:#991b1b;font-weight:750"' : ''}>${esc(step)}</li>`).join('');
     $('planWeeksBody').innerHTML = plan.weeks.map(w => `
       <tr>
         <td><strong>${esc(w[0])}</strong></td>
@@ -1293,6 +1496,74 @@ footer a{color:#fff;text-decoration:underline}
     $('planLegalNote').textContent = plan.legal;
   }
 
+  const BRANCH_INTERVENTIONS = {
+    devamsizlik: 'Şube çapında 1. ders yoklama–veli kısa arama akışı (09.15) ve sınıf rehber öğretmeniyle devam takibi oturumu başlatın.',
+    akran: 'Sınıf oturma düzeni revizyonu, yapılandırılmış akran iş birliği etkinliği ve teneffüs nöbetçi gözetim haritası uygulayın.',
+    akademik: 'Branş öğretmenleriyle KDF eksiklik taraması, 2 adımlı yönerge uyarlaması ve DYK/etüt yönlendirme listesi oluşturun.',
+    duygu_davranis: 'Sınıf içi 2 dk Mola Kartı + 4-4-6 nefes/öfke düzenleme oturumu ve 5 günlük ABC gözlem çizelgesi başlatın.',
+    aile_erisim: 'Şube veli erişim haritası çıkarın; çok dilli duyuru, OAB materyal/ulaşım desteği ve planlı veli görüşmeleri kurun.'
+  };
+
+  function renderBranchCards() {
+    const grid = $('branchActionGrid');
+    if (!grid) return;
+    const byBranch = {};
+    students.forEach(s => {
+      if (!byBranch[s.branch]) byBranch[s.branch] = { sum: 0, count: 0, hi: 0, rf: 0, domains: {} };
+      const b = byBranch[s.branch];
+      b.sum += s.score;
+      b.count++;
+      if (s.score >= 65) b.hi++;
+      if (s.redFlag) b.rf++;
+      b.domains[s.primary] = (b.domains[s.primary] || 0) + (s.score >= 65 ? 2 : 1);
+    });
+    const list = Object.entries(byBranch)
+      .map(([branch, v]) => {
+        const domKey = Object.entries(v.domains).sort((a, b) => b[1] - a[1])[0]?.[0] || 'akademik';
+        return { branch, avg: Math.round(v.sum / v.count), count: v.count, hi: v.hi, rf: v.rf, domKey };
+      })
+      .sort((a, b) => b.rf - a.rf || b.hi - a.hi || b.avg - a.avg);
+
+    grid.innerHTML = list.map(b => {
+      const isUrgent = b.rf > 0 || b.hi >= 2 || b.avg >= 60;
+      const lvl = classifyLevel(b.avg);
+      return `<article class="branch-card${isUrgent ? ' urgent' : ''}">
+        <div class="branch-card-head">
+          <strong>${esc(b.branch)} Şubesi</strong>
+          <span class="lvl-pill ${lvl.cls}">Ort. ${b.avg}/100</span>
+        </div>
+        <div class="branch-card-meta">
+          <span>${b.count} öğrenci</span>
+          <span>· Yüksek Risk: ${b.hi}</span>
+          ${b.rf ? `<span class="redflag-pill">🚩 ${b.rf} Kırmızı Bayrak</span>` : ''}
+        </div>
+        <p class="branch-card-plan"><strong>Baskın Alan (${esc(DOMAINS[b.domKey].short)}):</strong> ${esc(BRANCH_INTERVENTIONS[b.domKey])}</p>
+        <div class="branch-card-foot">
+          <span style="font-size:11.6px;font-weight:750;color:${isUrgent ? '#991b1b' : '#5c5161'}">${b.rf > 0 ? 'ACİL Kriz & Şube Müdahalesi' : (isUrgent ? 'Öncelikli Şube Destek Planı' : 'Rutin Önleyici İzleme')}</span>
+          <button type="button" class="branch-filter-btn no-print" data-branch="${esc(b.branch)}">Bu Şubeyi İncele →</button>
+        </div>
+      </article>`;
+    }).join('');
+
+    grid.querySelectorAll('.branch-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const br = btn.dataset.branch;
+        $('fBranch').value = br;
+        $('fLevel').value = 'all';
+        $('fDomain').value = 'all';
+        renderTable();
+        const filtered = getFilteredSorted();
+        if (filtered.length) {
+          selectedId = filtered[0].id;
+          renderTable();
+          renderCharts();
+          renderStudentPlan();
+        }
+        $('secRankTitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
   function renderAll() {
     if (!students.length) {
       $('analyticsArea').hidden = true;
@@ -1301,6 +1572,7 @@ footer a{color:#fff;text-decoration:underline}
     $('analyticsArea').hidden = false;
     const total = students.length;
     const hi = students.filter(s => s.score >= 65).length;
+    const rfCount = students.filter(s => s.redFlag).length;
     const mid = students.filter(s => s.score >= 35 && s.score < 65).length;
     const lo = total - hi - mid;
     const avg = Math.round(students.reduce((a, b) => a + b.score, 0) / total);
@@ -1309,7 +1581,7 @@ footer a{color:#fff;text-decoration:underline}
     $('kpiTotal').textContent = total;
     $('kpiBranches').textContent = `${branchCount} şube / grup`;
     $('kpiHigh').textContent = hi;
-    $('kpiHighPct').textContent = `%${Math.round(hi * 100 / total)} · Acil öncelik`;
+    $('kpiHighPct').textContent = `%${Math.round(hi * 100 / total)} · ${rfCount ? `${rfCount} Kırmızı Bayrak` : 'Acil öncelik'}`;
     $('kpiMid').textContent = mid;
     $('kpiMidPct').textContent = `%${Math.round(mid * 100 / total)} · Düzenli izleme`;
     $('kpiAvg').textContent = `${avg}/100`;
@@ -1317,6 +1589,7 @@ footer a{color:#fff;text-decoration:underline}
 
     populateBranchFilter();
     renderCharts();
+    renderBranchCards();
     renderTable();
     renderStudentPlan();
   }
@@ -1345,9 +1618,10 @@ footer a{color:#fff;text-decoration:underline}
         <h1 style="margin:6px 0 2px;font-size:14pt;color:#481332">ÖĞRENCİ BAZLI RİSK ANALİZİ VE PDR ÇALIŞMA PLANI</h1>
         <p style="margin:0;font-size:9.5pt;color:#555">${esc(m.year)} Eğitim-Öğretim Yılı · ${esc(m.term)} · Dosya Kodu: 160.02.11 (GİZLİ) · Tarih: ${esc(m.today)}</p>
       </div>
+      ${s.redFlag ? '<p style="background:#fee2e2;color:#991b1b;padding:8px 10px;border:1px solid #fca5a5;font-weight:700">🚩 KIRMIZI BAYRAK (ACİL ÖNCELİK): Bu kayıtta ihmal, istismar, kendine zarar veya akut kriz göstergesi mevcuttur. Aynı gün okul müdürüyle gizli kriz değerlendirmesi ve TCK Md. 279 / Alo 183 eşik kontrolü zorunludur.</p>' : ''}
       <table>
         <tr><th>Öğrenci Kodu (Anonim)</th><td>${esc(s.code)}</td><th>Sınıf / Şube</th><td>${esc(s.branch)}</td></tr>
-        <tr><th>Risk Skoru &amp; Seviyesi</th><td><strong>${s.score}/100 (${esc(plan.level.label)})</strong></td><th>Öncelikli Risk Alanı</th><td>${esc(plan.primaryLabel)}${plan.secondaryLabel ? ' + ' + esc(plan.secondaryLabel) : ''}</td></tr>
+        <tr><th>Risk Skoru &amp; Seviyesi</th><td><strong>${s.score}/100 (${esc(plan.level.label)})${s.redFlag ? ' · 🚩 KIRMIZI BAYRAK' : ''}</strong></td><th>Öncelikli Risk Alanı</th><td>${esc(plan.primaryLabel)}${plan.secondaryLabel ? ' + ' + esc(plan.secondaryLabel) : ''}</td></tr>
         <tr><th>Tespit Edilen Faktörler</th><td colspan="3">${esc(s.factors.join(' • '))}</td></tr>
       </table>
       <h2>1. Kısa Klinik / PDR Değerlendirmesi</h2>
@@ -1373,21 +1647,23 @@ footer a{color:#fff;text-decoration:underline}
 
   function buildSchoolWordHtml() {
     const m = getMeta();
-    const ranked = [...students].sort((a, b) => b.score - a.score);
+    const ranked = [...students].sort(compareRiskDesc);
     const total = ranked.length;
     const hi = ranked.filter(s => s.score >= 65).length;
+    const rfCount = ranked.filter(s => s.redFlag).length;
     const mid = ranked.filter(s => s.score >= 35 && s.score < 65).length;
     const lo = total - hi - mid;
     const avg = Math.round(ranked.reduce((a, b) => a + b.score, 0) / Math.max(1, total));
 
     const byBranch = {};
     ranked.forEach(s => {
-      if (!byBranch[s.branch]) byBranch[s.branch] = { sum: 0, count: 0, hi: 0 };
+      if (!byBranch[s.branch]) byBranch[s.branch] = { sum: 0, count: 0, hi: 0, rf: 0 };
       byBranch[s.branch].sum += s.score; byBranch[s.branch].count++;
       if (s.score >= 65) byBranch[s.branch].hi++;
+      if (s.redFlag) byBranch[s.branch].rf++;
     });
     const bRows = Object.entries(byBranch)
-      .map(([br, v]) => ({ br, avg: Math.round(v.sum / v.count), count: v.count, hi: v.hi }))
+      .map(([br, v]) => ({ br, avg: Math.round(v.sum / v.count), count: v.count, hi: v.hi, rf: v.rf }))
       .sort((a, b) => b.avg - a.avg);
 
     return `
@@ -1399,13 +1675,13 @@ footer a{color:#fff;text-decoration:underline}
       </div>
       <h2>1. Okul Geneli Risk Dağılım Özeti</h2>
       <table>
-        <tr><th>Toplam Analiz Edilen</th><th>Yüksek / Kritik Risk (≥65)</th><th>Orta Risk (35–64)</th><th>Düşük Risk (&lt;35)</th><th>Ortalama Risk Skoru</th></tr>
-        <tr><td><strong>${total} Öğrenci</strong></td><td><strong>${hi} (%${Math.round(hi * 100 / Math.max(1, total))})</strong></td><td>${mid} (%${Math.round(mid * 100 / Math.max(1, total))})</td><td>${lo} (%${Math.round(lo * 100 / Math.max(1, total))})</td><td><strong>${avg} / 100</strong></td></tr>
+        <tr><th>Toplam Analiz Edilen</th><th>Yüksek / Kritik Risk (≥65)</th><th>Kırmızı Bayrak (Acil)</th><th>Orta Risk (35–64)</th><th>Düşük Risk (&lt;35)</th><th>Ortalama Risk Skoru</th></tr>
+        <tr><td><strong>${total} Öğrenci</strong></td><td><strong>${hi} (%${Math.round(hi * 100 / Math.max(1, total))})</strong></td><td><strong>${rfCount}</strong></td><td>${mid} (%${Math.round(mid * 100 / Math.max(1, total))})</td><td>${lo} (%${Math.round(lo * 100 / Math.max(1, total))})</td><td><strong>${avg} / 100</strong></td></tr>
       </table>
       <h2>2. Şube Bazlı Ortalama Risk ve Yüksek Risk Yoğunluğu</h2>
       <table>
-        <thead><tr><th>Şube</th><th>Öğrenci Sayısı</th><th>Ortalama Risk Skoru</th><th>Yüksek Riskli Öğrenci</th><th>Öncelik Durumu</th></tr></thead>
-        <tbody>${bRows.map(b => `<tr><td><strong>${esc(b.br)}</strong></td><td>${b.count}</td><td>${b.avg}/100</td><td>${b.hi}</td><td>${b.hi >= 2 || b.avg >= 60 ? 'Acil Şube Destek Planı' : (b.hi === 1 ? 'Bireysel Öncelikli İzleme' : 'Rutin Önleyici İzleme')}</td></tr>`).join('')}</tbody>
+        <thead><tr><th>Şube</th><th>Öğrenci Sayısı</th><th>Ortalama Risk Skoru</th><th>Yüksek Riskli</th><th>Kırmızı Bayrak</th><th>Öncelik Durumu</th></tr></thead>
+        <tbody>${bRows.map(b => `<tr><td><strong>${esc(b.br)}</strong></td><td>${b.count}</td><td>${b.avg}/100</td><td>${b.hi}</td><td>${b.rf}</td><td>${b.rf > 0 ? 'ACİL Kriz & Şube Desteği' : (b.hi >= 2 || b.avg >= 60 ? 'Acil Şube Destek Planı' : (b.hi === 1 ? 'Bireysel Öncelikli İzleme' : 'Rutin Önleyici İzleme'))}</td></tr>`).join('')}</tbody>
       </table>
       <h2>3. En Riskliden En Risksize Sıralı Öğrenci Listesi ve Somut İlk Müdahale Özeti</h2>
       <table>
@@ -1417,7 +1693,7 @@ footer a{color:#fff;text-decoration:underline}
             <td><strong>${esc(s.code)}</strong></td>
             <td>${esc(s.branch)}</td>
             <td><strong>${s.score}</strong></td>
-            <td>${esc(pl.level.label)}</td>
+            <td>${s.redFlag ? '🚩 KIRMIZI BAYRAK · ' : ''}${esc(pl.level.label)}</td>
             <td>${esc(DOMAINS[s.primary].short)}: ${esc(s.factors.slice(0, 2).join(', '))}</td>
             <td>${esc(pl.immediate[0])}</td>
           </tr>`;
@@ -1442,6 +1718,176 @@ footer a{color:#fff;text-decoration:underline}
       const a = document.createElement('a'); a.href = u; a.download = filename; a.click();
       setTimeout(() => URL.revokeObjectURL(u), 1000);
     }
+  }
+
+  function downloadBlankTemplateXlsx() {
+    if (!window.KR_XLSX || typeof window.KR_XLSX.downloadWorkbook !== 'function') {
+      showStatus('Excel dışa aktarma motoru (kr-xlsx.js) yüklenemedi. Sayfayı yenileyip tekrar deneyin.', 'err');
+      return;
+    }
+    const headers = [
+      'Anonim Kod / Öğrenci No',
+      'Sınıf / Şube',
+      'Risk Puanı (0-100, Boşsa Otomatik)',
+      'Devamsızlık (1/0)',
+      'Akran İlişkileri / Zorbalık (1/0)',
+      'Akademik Kopukluk / Öğrenme Güçlüğü (1/0)',
+      'Duygu / Davranış / Öfke-Kaygı (1/0)',
+      'Aile / Sosyoekonomik / Dil Erişimi (1/0)',
+      'Kırmızı Bayrak (İhmal/İstismar/Kriz: 1/0)',
+      'Gözlenen Risk Faktörleri / Kısa Not'
+    ];
+    const rows = [
+      headers,
+      ['ÖĞR-01', '8/A', '', 1, 0, 1, 0, 1, 1, 'İhmal şüphesi, 12 gün özürsüz devamsızlık, aile içi iletişim kopukluğu'],
+      ['ÖĞR-02', '7/B', '', 0, 1, 0, 1, 0, 0, 'Teneffüslerde akran zorbalığına maruz kalma, yoğun kaygı'],
+      ['ÖĞR-03', '6/A', 48, 0, 0, 1, 0, 0, 0, 'Matematik-Türkçe temel beceri açığı, ödev düzeni aksaması']
+    ];
+    for (let i = 0; i < 15; i++) {
+      rows.push(['', '', '', '', '', '', '', '', '', '']);
+    }
+
+    const guideRows = [
+      ['KapsaRota — MEB Sınıf & Okul Risk Haritası Şablonu Kullanım ve KVKK Kılavuzu', ''],
+      ['1. Anonimleştirme (KVKK)', 'Öğrenci ad-soyad ve T.C. kimlik numarası yerine yalnızca ÖĞR-01, 8A-04 gibi anonim kodlar veya okul numarası kullanınız.'],
+      ['2. Otomatik Skorlama', '"Risk Puanı" sütununu boş bırakırsanız ilgili risk sütunlarına 1 (veya Var/X) yazmanız yeterlidir; KapsaRota ağırlıklı 0–100 skoru otomatik hesaplar.'],
+      ['3. Kırmızı Bayrak Kilidi', 'İhmal, istismar, kendine zarar, intihar veya akut kriz şüphesinde "Kırmızı Bayrak" sütununa 1 yazınız. Kayıt otomatik 95+ acil önceliğe kilitlenir ve TCK Md. 279 / Alo 183 protokolünü tetikler.'],
+      ['4. Geri Yükleme', 'Doldurduğunuz bu .xlsx dosyasını doğrudan KapsaRota Risk Haritası Analizi sayfasına sürükleyip bırakın; veriler sunucuya gönderilmez, %100 tarayıcınızda işlenir.'],
+      ['5. Standart Dosya Kodu', '2024 MEB Standart Dosya Planı 160.02.11 (GİZLİ) — Kilitli rehberlik servisi dolabında saklanır.']
+    ];
+
+    window.KR_XLSX.downloadWorkbook('KapsaRota-Bos-Sinif-Risk-Haritasi-Sablonu.xlsx', [
+      { name: 'Sinif_Risk_Haritasi', rows, colWidths: [22, 14, 24, 16, 22, 24, 22, 24, 24, 44] },
+      { name: 'Kullanim_ve_KVKK', rows: guideRows, colWidths: [28, 72] }
+    ]);
+    showStatus('✓ Boş Sınıf Risk Haritası Excel şablonu (.xlsx) indirildi. Doldurup doğrudan bu alana geri yükleyebilirsiniz.', 'ok');
+  }
+
+  function downloadSchoolTemplateXlsx() {
+    if (!window.KR_XLSX || typeof window.KR_XLSX.downloadWorkbook !== 'function') {
+      showStatus('Excel dışa aktarma motoru (kr-xlsx.js) yüklenemedi. Sayfayı yenileyip tekrar deneyin.', 'err');
+      return;
+    }
+    const headers = [
+      'Anonim Kod / Öğrenci No',
+      'Sınıf / Şube',
+      'Risk Puanı (0-100, Boşsa Otomatik)',
+      'Devamsızlık (1/0)',
+      'Akran İlişkileri / Zorbalık (1/0)',
+      'Akademik Kopukluk / Öğrenme Güçlüğü (1/0)',
+      'Duygu / Davranış / Öfke-Kaygı (1/0)',
+      'Aile / Sosyoekonomik / Dil Erişimi (1/0)',
+      'Kırmızı Bayrak (İhmal/İstismar/Kriz: 1/0)',
+      'Gözlenen Risk Faktörleri / Kısa Not'
+    ];
+    const colWidths = [22, 14, 24, 16, 22, 24, 22, 24, 24, 44];
+    const makeClassSheet = (sheetName, sampleRows) => {
+      const rows = [headers, ...sampleRows];
+      for (let i = 0; i < 15; i++) rows.push(['', '', '', '', '', '', '', '', '', '']);
+      return { name: sheetName, rows, colWidths };
+    };
+
+    const sheets = [
+      makeClassSheet('5-A', [
+        ['5A-01', '5/A', '', 0, 1, 0, 1, 0, 0, 'Yeni nakil öğrenci, teneffüslerde dışlanma ve yoğun kaygı'],
+        ['5A-02', '5/A', '', 0, 0, 1, 0, 1, 0, 'Dil bariyeri, veli duyurularına erişim güçlüğü, temel okuma açığı']
+      ]),
+      makeClassSheet('6-A', [
+        ['6A-01', '6/A', '', 1, 0, 1, 0, 1, 0, 'Mevsimlik aile hareketliliği, 8 gün devamsızlık, ders materyali eksikliği'],
+        ['6A-02', '6/A', 44, 0, 0, 1, 0, 0, 0, 'Matematik-Türkçe temel beceri açığı, ödev düzeni aksaması']
+      ]),
+      makeClassSheet('7-A', [
+        ['7A-01', '7/A', '', 0, 1, 0, 1, 0, 0, 'Siber zorbalık bildirimi, teneffüs kaçınması ve ani öfke tepkisi'],
+        ['7A-02', '7/A', '', 1, 0, 1, 0, 0, 0, 'İlk 2 derse düzenli geç kalma, 9 gün özürsüz devamsızlık']
+      ]),
+      makeClassSheet('8-A', [
+        ['8A-01', '8/A', '', 1, 0, 1, 0, 1, 1, 'İhmal şüphesi, 14 gün özürsüz devamsızlık, aile içi iletişim kopukluğu'],
+        ['8A-02', '8/A', '', 0, 0, 1, 1, 0, 0, 'Yoğun sınav kaygısı, dersten kaçınma, 3 temel dersten başarısızlık']
+      ]),
+      {
+        name: 'Kullanim_ve_KVKK',
+        colWidths: [28, 74],
+        rows: [
+          ['KapsaRota — Çok Sekmeli Okul Risk Haritası Şablonu (MEB / KVKK Kılavuzu)', ''],
+          ['1. Çok Sekmeli Okul Yapısı', '5-A, 6-A, 7-A, 8-A sekmelerini çoğaltarak okulunuzdaki tüm şubeleri tek dosyada toplayabilirsiniz (örn. 5-B, 9-A, 11-C).'],
+          ['2. Tek Tıkla Okul + Şube + Öğrenci Analizi', 'Bu dosyayı KapsaRota Risk Haritası Analizi alanına bıraktığınızda tüm şube sekmeleri tek seferde birleştirilir; hem şube bazlı baskın risk/müdahale kartları hem de öğrenci bazlı 4 haftalık çalışma planları otomatik oluşur.'],
+          ['3. Anonimleştirme (KVKK)', 'Ad-soyad ve T.C. kimlik numarası yerine yalnızca 8A-01, ÖĞR-12 gibi anonim kodlar kullanınız. Veriler sunucuya gönderilmez, %100 tarayıcınızda işlenir.'],
+          ['4. Kırmızı Bayrak Kilidi', 'İhmal, istismar, kendine zarar, intihar veya akut kriz şüphesinde "Kırmızı Bayrak" sütununa 1 yazınız; kayıt otomatik 95+ acil önceliğe ve TCK Md. 279 / Alo 183 protokolüne kilitlenir.'],
+          ['5. Standart Dosya Kodu', '2024 MEB Standart Dosya Planı 160.02.11 (GİZLİ) — Kilitli rehberlik dolabında muhafaza edilir.']
+        ]
+      }
+    ];
+
+    window.KR_XLSX.downloadWorkbook('KapsaRota-Bos-Okul-Risk-Haritasi-Sablonu.xlsx', sheets);
+    showStatus('✓ Çok sekmeli Boş Okul Risk Haritası Şablonu (.xlsx) indirildi (5-A, 6-A, 7-A, 8-A + Kılavuz). Doldurup doğrudan buraya yükleyerek tüm okulun şube ve öğrenci analizini çıkarabilirsiniz.', 'ok');
+  }
+
+  function downloadSchoolXlsx() {
+    if (!students.length) return;
+    if (!window.KR_XLSX || typeof window.KR_XLSX.downloadWorkbook !== 'function') {
+      showStatus('Excel dışa aktarma motoru (kr-xlsx.js) yüklenemedi. Sayfayı yenileyip tekrar deneyin.', 'err');
+      return;
+    }
+    const m = getMeta();
+    const ranked = [...students].sort(compareRiskDesc);
+
+    const listRows = [[
+      'Sıra', 'Anonim Kod', 'Sınıf / Şube', 'Risk Skoru', 'Risk Seviyesi',
+      'Kırmızı Bayrak', 'Öncelikli Risk Alanı', 'İkincil Risk Alanı',
+      'Gözlenen Risk Faktörleri', 'İlk 48 Saat / Öncelikli Somut Adım', 'PDR Ek Notu'
+    ]];
+    ranked.forEach((s, i) => {
+      const pl = buildStudentPlan(s);
+      listRows.push([
+        i + 1,
+        s.code,
+        s.branch,
+        s.score,
+        pl.level.label,
+        s.redFlag ? 'EVET (ACİL KRİZ)' : 'Hayır',
+        DOMAINS[s.primary].label,
+        s.secondary ? DOMAINS[s.secondary].label : '-',
+        s.factors.join('; '),
+        pl.immediate[0],
+        (customNotes[s.id] || '').trim()
+      ]);
+    });
+
+    const byBranch = {};
+    ranked.forEach(s => {
+      if (!byBranch[s.branch]) byBranch[s.branch] = { sum: 0, count: 0, hi: 0, mid: 0, lo: 0, rf: 0 };
+      byBranch[s.branch].sum += s.score;
+      byBranch[s.branch].count++;
+      if (s.score >= 65) byBranch[s.branch].hi++;
+      else if (s.score >= 35) byBranch[s.branch].mid++;
+      else byBranch[s.branch].lo++;
+      if (s.redFlag) byBranch[s.branch].rf++;
+    });
+
+    const branchRows = [
+      ['Kurum', m.school, 'Öğretim Yılı', m.year, 'Dönem', m.term, 'Tarih', m.today],
+      ['Şube', 'Öğrenci Sayısı', 'Ortalama Risk Skoru', 'Yüksek / Kritik (≥65)', 'Kırmızı Bayrak', 'Orta Risk (35–64)', 'Düşük Risk (<35)', 'Öncelik Durumu']
+    ];
+    Object.entries(byBranch)
+      .map(([br, v]) => ({ br, avg: Math.round(v.sum / v.count), ...v }))
+      .sort((a, b) => b.avg - a.avg)
+      .forEach(b => {
+        branchRows.push([
+          b.br,
+          b.count,
+          b.avg,
+          b.hi,
+          b.rf,
+          b.mid,
+          b.lo,
+          b.rf > 0 ? 'ACİL Kriz & Şube Desteği' : (b.hi >= 2 || b.avg >= 60 ? 'Acil Şube Destek Planı' : (b.hi === 1 ? 'Bireysel Öncelikli İzleme' : 'Rutin Önleyici İzleme'))
+        ]);
+      });
+
+    window.KR_XLSX.downloadWorkbook('KapsaRota-Sirali-Risk-Haritasi-Analizi.xlsx', [
+      { name: 'Sirali_Risk_Listesi', rows: listRows, colWidths: [7, 16, 12, 11, 18, 18, 26, 22, 38, 48, 28] },
+      { name: 'Sube_Ozeti', rows: branchRows, colWidths: [16, 16, 18, 20, 16, 18, 16, 28] }
+    ]);
   }
 
   // === LOCALSTORAGE DRAFT PERSISTENCE ===
@@ -1474,7 +1920,10 @@ footer a{color:#fff;text-decoration:underline}
         if (d.meta.principal) $('metaPrincipal').value = d.meta.principal;
       }
       if (Array.isArray(d.students) && d.students.length) {
-        students = d.students;
+        students = d.students.map(s => {
+          const rf = Boolean(s.redFlag || detectRedFlag((s.factors || []).join(' ')));
+          return { ...s, redFlag: rf, score: rf ? Math.max(95, Number(s.score) || 95) : (Number(s.score) || 0) };
+        });
         selectedId = d.selectedId || students[0].id;
         customNotes = d.customNotes || {};
         return true;
@@ -1503,6 +1952,8 @@ footer a{color:#fff;text-decoration:underline}
   });
 
   $('loadSampleBtn').addEventListener('click', loadSampleData);
+  $('dlTemplateXlsxBtn').addEventListener('click', downloadBlankTemplateXlsx);
+  $('dlSchoolTemplateXlsxBtn').addEventListener('click', downloadSchoolTemplateXlsx);
   $('resetRiskBtn').addEventListener('click', () => {
     students = []; selectedId = null; customNotes = {};
     try { localStorage.removeItem(DRAFT_KEY); } catch (_) {}
@@ -1516,18 +1967,26 @@ footer a{color:#fff;text-decoration:underline}
     const primary = $('mPrimary').value;
     const rawF = $('mFactors').value.trim();
     const factors = rawF ? rawF.split(/[;,]+/).map(x => x.trim()).filter(Boolean) : [DOMAINS[primary].label];
+    const redFlag = Boolean(($('mRedFlag') && $('mRedFlag').checked) || detectRedFlag(rawF));
     let score = parseInt($('mScore').value, 10);
     if (isNaN(score)) score = Math.min(95, 25 + factors.length * 18);
     score = Math.min(100, Math.max(0, score));
+    if (redFlag) {
+      score = Math.max(score, 95);
+      if (!factors.some(f => detectRedFlag(f))) {
+        factors.unshift('Kırmızı Bayrak · Akut Kriz / İhmal-İstismar Değerlendirmesi');
+      }
+    }
     const hits = detectDomainsFromText(rawF).filter(k => k !== primary);
-    const stu = { id: 'man_' + Date.now(), code, branch, score, primary, secondary: hits[0] || null, factors };
+    const stu = { id: 'man_' + Date.now(), code, branch, score, redFlag, primary, secondary: hits[0] || null, factors };
     students.push(stu);
     selectedId = stu.id;
     sortAndSelectTop();
     saveDraft();
     renderAll();
     $('mCode').value = ''; $('mBranch').value = ''; $('mScore').value = ''; $('mFactors').value = '';
-    showStatus(`✓ ${code} (${branch} · Skor ${score}) eklendi ve en riskliden en risksize sıralandı.`, 'ok');
+    if ($('mRedFlag')) $('mRedFlag').checked = false;
+    showStatus(`✓ ${code} (${branch} · Skor ${score}${redFlag ? ' · 🚩 KIRMIZI BAYRAK' : ''}) eklendi ve en riskliden en risksize sıralandı.`, 'ok');
   });
 
   ['fSearch', 'fBranch', 'fLevel', 'fDomain', 'fSort'].forEach(id => {
@@ -1552,6 +2011,8 @@ footer a{color:#fff;text-decoration:underline}
     if (!students.length) return;
     downloadDocxSafe('KapsaRota-Okul-Sinif-Risk-Haritasi-Analizi.docx', 'Okul ve Sınıf Risk Haritası Analizi', buildSchoolWordHtml());
   });
+
+  $('dlSchoolXlsxBtn').addEventListener('click', downloadSchoolXlsx);
 
   $('printStudentBtn').addEventListener('click', () => {
     const s = students.find(x => x.id === selectedId);
