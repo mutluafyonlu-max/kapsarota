@@ -69,9 +69,9 @@ header.topbar{background:#fff;border-bottom:1px solid var(--line);position:stick
 
 /* Active Student Bar */
 .stu-bar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 4px 14px rgba(72,19,50,.05)}
-.stu-bar-left{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 380px}
-.stu-bar select,.stu-bar input{padding:7px 10px;border:1px solid #d5bfd0;border-radius:9px;font:inherit;font-size:13.4px;color:var(--ink);background:#fff;max-width:100%}
-.stu-bar-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stu-bar-left{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 320px;min-width:0;max-width:100%}
+.stu-bar select,.stu-bar input{padding:7px 10px;border:1px solid #d5bfd0;border-radius:9px;font:inherit;font-size:13.4px;color:var(--ink);background:#fff;max-width:100%;min-width:0}
+.stu-bar-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%}
 
 /* Tabs */
 .tabs-bar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
@@ -266,10 +266,10 @@ footer a{color:#fff;text-decoration:underline}
   <div class="wrap">
     <div class="crumb"><a href="./">Ana Sayfa</a> › <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a> › Öğrenci Koçluk Paneli</div>
     <h1>Profesyonel Öğrenci Koçluk Paneli ve Kazanım Analitik Kokpiti</h1>
-    <p>Güncel haftalık ders programına entegre günlük tekrar akışı, internet destekli 2026–2027 MEB TYMM kazanım ve kaynak tarayıcısı, konu-kazanım bazlı tanısal sınav motoru, 600+ öğrencilik toplu deneme dağıtımı ve A4 kurumsal raporlar tek kokpitte.</p>
+    <p><strong>Ara Sınıflar (İlkokul 3–4, Ortaokul 5–7, Lise 9–11 · Okul Başarısı &amp; Yazılı Hazırlığı)</strong> ile <strong>8. Sınıf LGS</strong> ve <strong>12. Sınıf YKS</strong> için haftalık ders programına entegre günlük tekrar akışı, internet destekli 2026–2027 MEB TYMM kazanım tarayıcısı, tanısal sınav motoru, 600+ öğrencilik toplu analiz ve A4 raporlar tek kokpitte.</p>
     <div class="badges">
       <span class="badge">🔒 KVKK T.C. Kimlik Maskeleme · %100 Yerel</span>
-      <span class="badge">📅 Ders Programı ↔ Günlük Tekrar &amp; Pomodoro</span>
+      <span class="badge">🏫 Ara Sınıflar (3–7, 9–11 · Okul Başarısı) + LGS &amp; YKS</span>
       <span class="badge">🌐 İnternet Destekli TYMM Kazanım Tarayıcı</span>
       <span class="badge">🎯 Kazanım Sınavı + Hata Defteri + 600 Öğrenci</span>
     </div>
@@ -281,15 +281,59 @@ footer a{color:#fff;text-decoration:underline}
   <div class="stu-bar no-print">
     <div class="stu-bar-left">
       <strong style="color:var(--plum);font-size:13.2px">Aktif Öğrenci:</strong>
-      <input type="search" id="stuQuickFilter" placeholder="Kod / şube ara…" aria-label="Öğrenci ara" style="width:140px">
-      <select id="activeStudentSelect" aria-label="Aktif öğrenci seç" style="min-width:220px;flex:1"></select>
-      <span class="pill-mini" id="stuPoolBadge">1 Öğrenci Havuzda</span>
+      <input type="search" id="stuQuickFilter" placeholder="Kod / şube ara…" aria-label="Öğrenci ara" style="width:130px">
+      <select id="activeStudentSelect" aria-label="Aktif öğrenci seç" style="min-width:0;flex:1 1 200px;width:100%"></select>
+      <button type="button" class="mini-btn" id="toggleNewStuBtn" style="border-color:var(--wine);color:var(--wine)">+ Yeni Öğrenci / Ara Sınıf</button>
+      <span class="pill-mini" id="stuPoolBadge">5 Öğrenci Havuzda</span>
     </div>
     <div class="stu-bar-right">
       <input type="text" id="metaSchool" placeholder="Kurum Adı" aria-label="Kurum Adı" style="width:185px">
       <input type="text" id="metaCoach" placeholder="Koç / PDR Adı" aria-label="Koç Adı" style="width:160px">
       <input type="text" id="metaYear" value="2026–2027" aria-label="Öğretim Yılı" style="width:94px">
       <button type="button" class="mini-btn" id="resetAllKoclukBtn">↺ Sıfırla</button>
+    </div>
+  </div>
+
+  <!-- YENİ ÖĞRENCİ / ARA SINIF EKLEME ÇEKMECESİ -->
+  <div class="panel no-print" id="newStuDrawer" hidden style="border:2px solid var(--wine);background:#fff9fc">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+      <div>
+        <h3 style="margin:0;color:var(--wine)">➕ Yeni Öğrenci Ekle (İlkokul · Ortaokul · Lise Ara Sınıflar &amp; LGS/YKS)</h3>
+        <p class="muted-sm" style="margin:2px 0 0">Kademe seçtiğinizde o sınıfın 2026–2027 MEB TYMM kazanımları ve hazır haftalık ders programı şablonu otomatik atanır. KVKK gereği anonim kod kullanın.</p>
+      </div>
+      <button type="button" class="mini-btn" id="closeNewStuBtn">✕ Kapat</button>
+    </div>
+    <div class="form-grid" style="margin-bottom:10px">
+      <div class="field"><label for="nsGrade">Sınıf Kademesi</label>
+        <select id="nsGrade">
+          <optgroup label="İlkokul Ara Sınıflar (Okul Başarısı)">
+            <option value="3">3. Sınıf (İlkokul · Okul Başarısı)</option>
+            <option value="4">4. Sınıf (İlkokul · Okul Başarısı)</option>
+          </optgroup>
+          <optgroup label="Ortaokul Ara Sınıflar (Okul Başarısı &amp; Yazılı)">
+            <option value="5" selected>5. Sınıf (Ortaokul · TYMM Yeni Müfredat)</option>
+            <option value="6">6. Sınıf (Ortaokul · Okul Başarısı)</option>
+            <option value="7">7. Sınıf (Ortaokul · LGS Temeli)</option>
+          </optgroup>
+          <optgroup label="LGS Hazırlık">
+            <option value="8">8. Sınıf (LGS Hazırlık)</option>
+          </optgroup>
+          <optgroup label="Lise Ara Sınıflar (Okul Başarısı &amp; OBP)">
+            <option value="9">9. Sınıf (Lise · TYMM &amp; OBP)</option>
+            <option value="10">10. Sınıf (Lise · Okul Başarısı &amp; OBP)</option>
+            <option value="11">11. Sınıf (Lise · OBP &amp; TYT/AYT Temeli)</option>
+          </optgroup>
+          <optgroup label="YKS Hazırlık">
+            <option value="12">12. Sınıf (YKS · TYT &amp; AYT)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field"><label for="nsCode">Anonim Öğrenci Kodu</label><input type="text" id="nsCode" value="ÖĞR-5A-01" placeholder="Örn: ÖĞR-5A-01"></div>
+      <div class="field"><label for="nsBranch">Şube</label><input type="text" id="nsBranch" value="5/A" placeholder="Örn: 5/A"></div>
+      <div class="field" style="grid-column:span 2"><label for="nsTarget">Koçluk Hedefi</label><input type="text" id="nsTarget" value="Okul Başarısı, Takdir &amp; MEB Ortak Yazılı (85+)"></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-pri" id="nsCreateBtn">✓ Öğrenciyi Ekle ve Hazır Programını Yükle</button>
     </div>
   </div>
 
@@ -308,15 +352,15 @@ footer a{color:#fff;text-decoration:underline}
     <div class="cd-strip" id="countdownStrip"></div>
     <div class="kpi-grid">
       <div class="kpi"><span>Haftalık Program Uyumu</span><strong id="kpiCompliance">%0</strong><small id="kpiComplianceSub">—</small></div>
-      <div class="kpi k-ok"><span>Son Deneme Neti</span><strong id="kpiLastNet">0.0</strong><small id="kpiNetDelta">—</small></div>
+      <div class="kpi k-ok"><span id="kpiLastNetLabel">Son Deneme Neti</span><strong id="kpiLastNet">0.0</strong><small id="kpiNetDelta">—</small></div>
       <div class="kpi"><span>Kazanım Uzmanlığı</span><strong id="kpiMastery">0 / 0</strong><small id="kpiMasterySub">—</small></div>
       <div class="kpi k-crit"><span>Açık Hata Defteri</span><strong id="kpiErrors">0</strong><small id="kpiErrorsSub">—</small></div>
     </div>
 
     <div class="two-col">
       <div class="panel">
-        <h2>Net Artış Trendi Grafiği</h2>
-        <p class="sub">Kurum toplu denemeleri ve bireysel sınavlardan otomatik güncellenir.</p>
+        <h2 id="chartTrendTitle">Net Artış Trendi Grafiği</h2>
+        <p class="sub" id="chartTrendSub">Kurum toplu denemeleri ve bireysel sınavlardan otomatik güncellenir.</p>
         <div class="svg-wrap" id="chartNetTrend"></div>
       </div>
       <div class="panel">
@@ -436,10 +480,23 @@ footer a{color:#fff;text-decoration:underline}
       <div class="form-grid" style="margin-bottom:10px">
         <div class="field"><label for="webGrade">Sınıf Kademesi</label>
           <select id="webGrade">
-            <option value="6">6. Sınıf</option><option value="7">7. Sınıf</option>
-            <option value="8" selected>8. Sınıf (LGS)</option><option value="10">10. Sınıf</option>
-            <option value="11">11. Sınıf</option><option value="12">12. Sınıf (YKS)</option>
-            <option value="all">Tüm Kademeler</option>
+            <optgroup label="İlkokul Ara Sınıflar">
+              <option value="3">3. Sınıf (İlkokul)</option>
+              <option value="4">4. Sınıf (İlkokul)</option>
+            </optgroup>
+            <optgroup label="Ortaokul Ara Sınıflar &amp; LGS">
+              <option value="5">5. Sınıf (TYMM)</option>
+              <option value="6">6. Sınıf</option>
+              <option value="7">7. Sınıf</option>
+              <option value="8" selected>8. Sınıf (LGS)</option>
+            </optgroup>
+            <optgroup label="Lise Ara Sınıflar &amp; YKS">
+              <option value="9">9. Sınıf (TYMM)</option>
+              <option value="10">10. Sınıf</option>
+              <option value="11">11. Sınıf</option>
+              <option value="12">12. Sınıf (YKS)</option>
+            </optgroup>
+            <option value="all">Tüm Kademeler (3–12)</option>
           </select>
         </div>
         <div class="field"><label for="webSubject">Ders</label><input type="text" id="webSubject" placeholder="Örn: Matematik, Fen Bilimleri"></div>

@@ -89,9 +89,10 @@
     }
     const limited = pool.slice(0, 120);
     if (stu && !limited.some(x => x.id === stu.id)) limited.unshift(stu);
-    sel.innerHTML = limited.map(s =>
-      `<option value="${C.escHtml(s.id)}"${s.id === stu.id ? ' selected' : ''}>${C.escHtml(s.code)} (${C.escHtml(s.branch)}) · ${C.escHtml(s.target)}</option>`
-    ).join('');
+    sel.innerHTML = limited.map(s => {
+      const tag = C.isIlkokul(s.grade) ? 'İlkokul' : C.isAraSinif(s.grade) ? 'Ara Sınıf' : (s.grade === '8' ? 'LGS' : 'YKS');
+      return `<option value="${C.escHtml(s.id)}"${s.id === stu.id ? ' selected' : ''}>[${tag}] ${C.escHtml(s.code)} (${C.escHtml(s.branch)}) · ${C.escHtml(s.target)}</option>`;
+    }).join('');
     if ($('stuPoolBadge')) {
       $('stuPoolBadge').textContent = `${STATE.students.length} Öğrenci Havuzda`;
     }
@@ -128,6 +129,8 @@
   // === TAB 1: KOKPİT & ANALİTİK ===
   function renderKokpit() {
     const stu = getActiveStudent();
+    const ara = C.isAraSinif(stu.grade);
+    const ilkokul = C.isIlkokul(stu.grade);
     const outcomes = getAllOutcomes();
     const sched = getStudentSchedule(stu);
     const logs = getStudentLogs(stu);
@@ -147,27 +150,47 @@
 
     $('kpiCompliance').textContent = `%${logCompliance}`;
     $('kpiComplianceSub').textContent = `${sched.length} haftalık slot · ${logs.length} check-in`;
-    $('kpiLastNet').textContent = lastNet.toFixed(1);
-    $('kpiNetDelta').textContent = `${delta >= 0 ? '+' : ''}${delta} net değişim · ${hist.length} deneme`;
+    if ($('kpiLastNetLabel')) {
+      $('kpiLastNetLabel').textContent = ara ? 'Son Yazılı / Tarama Ort.' : 'Son Deneme Neti';
+    }
+    $('kpiLastNet').textContent = ara ? `${lastNet.toFixed(1)}` : lastNet.toFixed(1);
+    $('kpiNetDelta').textContent = ara
+      ? `${delta >= 0 ? '+' : ''}${delta} puan değişim · ${hist.length} yazılı/tarama`
+      : `${delta >= 0 ? '+' : ''}${delta} net değişim · ${hist.length} deneme`;
     $('kpiMastery').textContent = `${masteredCnt} / ${totalGradeOut}`;
     $('kpiMasterySub').textContent = `Uzmanlaşılan kazanım (≥%80)`;
     $('kpiErrors').textContent = openErrors;
     $('kpiErrorsSub').textContent = `${(stu.spiralQueue || []).length} sarmal tekrar kuyruğunda`;
 
-    // Countdown (2027 LGS & YKS approximate dates)
+    if ($('chartTrendTitle')) {
+      $('chartTrendTitle').textContent = ara ? 'Yazılı & Okul Başarısı Gelişim Grafiği (0–100)' : 'Net Artış Trendi Grafiği';
+      $('chartTrendSub').textContent = ara
+        ? 'Ara sınıf yazılı notları, ünite taramaları ve kazanım testlerinden otomatik güncellenir.'
+        : 'Kurum toplu denemeleri ve bireysel sınavlardan otomatik güncellenir.';
+    }
+
+    // Countdown (Ara sınıflarda MEB Ortak Yazılı & Karne; 8/12'de LGS & YKS)
     const now = new Date();
     const lgsDate = new Date('2027-06-13T09:30:00');
     const yksDate = new Date('2027-06-19T10:15:00');
+    const yaziliDate = new Date('2026-12-28T09:00:00');
+    const karneDate = new Date('2027-01-15T10:00:00');
     const daysTo = d => Math.max(0, Math.ceil((d - now) / 86400000));
-    $('countdownStrip').innerHTML = `
-      <div class="cd-pill"><strong>LGS 2027</strong><span>${daysTo(lgsDate)} gün kaldı</span></div>
-      <div class="cd-pill"><strong>YKS (TYT–AYT) 2027</strong><span>${daysTo(yksDate)} gün kaldı</span></div>
-      <div class="cd-pill target"><strong>Aktif Öğrenci Hedefi</strong><span>${C.escHtml(stu.code)} (${C.escHtml(stu.branch)}) · ${C.escHtml(stu.target)}</span></div>
-    `;
+    $('countdownStrip').innerHTML = ara
+      ? `
+        <div class="cd-pill"><strong>MEB 1. Dönem 2. Ortak Yazılılar</strong><span>${daysTo(yaziliDate)} gün kaldı</span></div>
+        <div class="cd-pill"><strong>1. Dönem Karne Günü</strong><span>${daysTo(karneDate)} gün kaldı</span></div>
+        <div class="cd-pill target"><strong>${ilkokul ? 'İlkokul Ara Sınıf Odağı' : 'Ara Sınıf Okul Başarısı Odağı'}</strong><span>${C.escHtml(stu.code)} (${C.escHtml(stu.branch)}) · ${C.escHtml(stu.target)}</span></div>
+      `
+      : `
+        <div class="cd-pill"><strong>LGS 2027</strong><span>${daysTo(lgsDate)} gün kaldı</span></div>
+        <div class="cd-pill"><strong>YKS (TYT–AYT) 2027</strong><span>${daysTo(yksDate)} gün kaldı</span></div>
+        <div class="cd-pill target"><strong>Aktif Öğrenci Hedefi</strong><span>${C.escHtml(stu.code)} (${C.escHtml(stu.branch)}) · ${C.escHtml(stu.target)}</span></div>
+      `;
 
-    // SVG Net Trend Line Chart
+    // SVG Net / Yazılı Trend Line Chart
     const pts = hist.length ? hist : [{ label: 'Başlangıç', net: 0 }];
-    const maxNet = Math.max(85, ...pts.map(p => p.net + 8));
+    const maxNet = ara ? 100 : Math.max(85, ...pts.map(p => p.net + 8));
     const W_SVG = 460, H_SVG = 190, padL = 42, padR = 20, padT = 22, padB = 34;
     const plotW = W_SVG - padL - padR, plotH = H_SVG - padT - padB;
     const coords = pts.map((p, i) => {
@@ -1084,7 +1107,7 @@
       renderStudentSwitcher();
       renderBulkTab();
       $('bulkUploadStatus').className = 'status-banner ok';
-      $('bulkUploadStatus').textContent = '✓ 600 öğrencilik örnek okul deneme verisi yüklendi (12 şube · 3 deneme trendi + kazanım matrisi). Sayfalama ile sıfır donma!';
+      $('bulkUploadStatus').textContent = '✓ 600 öğrencilik örnek okul verisi yüklendi (İlkokul 4, Ortaokul 5–8, Lise 9–12 dahil 15 şube · 3 yazılı/deneme trendi). Sayfalama ile sıfır donma!';
       $('bulkUploadStatus').hidden = false;
     });
 
@@ -1102,7 +1125,7 @@
             existing = {
               id: 'imp_stu_' + Date.now() + '_' + idx,
               code: item.code, branch: item.branch, grade: item.grade,
-              target: item.grade === '8' ? 'LGS Hedefi' : 'Okul Başarısı / YKS',
+              target: C.defaultTargetForGrade(item.grade),
               trialHistory: [], outcomeMastery: {}, errorBook: [], spiralQueue: []
             };
             STATE.students.push(existing);
@@ -1115,7 +1138,7 @@
         renderStudentSwitcher();
         renderBulkTab();
         $('bulkUploadStatus').className = 'status-banner ok';
-        $('bulkUploadStatus').textContent = `✓ "${f.name}" ayrıştırıldı: ${imported.length} öğrenci deneme trendine işlendi.${maskedCount ? ` (KVKK: ${maskedCount} T.C. Kimlik/kişisel alan istemcide maskelendi)` : ''}`;
+        $('bulkUploadStatus').textContent = `✓ "${f.name}" ayrıştırıldı: ${imported.length} öğrenci deneme/yazılı trendine işlendi.${maskedCount ? ` (KVKK: ${maskedCount} T.C. Kimlik/kişisel alan istemcide maskelendi)` : ''}`;
         $('bulkUploadStatus').hidden = false;
       } catch (err) {
         $('bulkUploadStatus').className = 'status-banner warn';
@@ -1128,6 +1151,62 @@
     $('bulkBranchFilter').addEventListener('change', () => { bulkPage = 1; renderBulkTab(); });
     $('bulkPrevBtn').addEventListener('click', () => { if (bulkPage > 1) { bulkPage--; renderBulkTab(); } });
     $('bulkNextBtn').addEventListener('click', () => { bulkPage++; renderBulkTab(); });
+
+    // Yeni Öğrenci / Ara Sınıf Ekleme Çekmecesi
+    const toggleNewDrawer = show => {
+      const dr = $('newStuDrawer');
+      if (!dr) return;
+      dr.hidden = typeof show === 'boolean' ? !show : !dr.hidden;
+    };
+    if ($('toggleNewStuBtn')) $('toggleNewStuBtn').addEventListener('click', () => toggleNewDrawer());
+    if ($('closeNewStuBtn')) $('closeNewStuBtn').addEventListener('click', () => toggleNewDrawer(false));
+    if ($('nsGrade')) {
+      $('nsGrade').addEventListener('change', () => {
+        const g = $('nsGrade').value;
+        const cnt = STATE.students.filter(s => s.grade === g).length + 1;
+        if ($('nsCode')) $('nsCode').value = `ÖĞR-${g}A-${String(cnt).padStart(2, '0')}`;
+        if ($('nsBranch')) $('nsBranch').value = `${g}/A`;
+        if ($('nsTarget')) $('nsTarget').value = C.defaultTargetForGrade(g);
+      });
+    }
+    if ($('nsCreateBtn')) {
+      $('nsCreateBtn').addEventListener('click', () => {
+        const g = ($('nsGrade')?.value || '5').trim();
+        const rawCode = C.maskTcKimlik($('nsCode')?.value || '').trim();
+        const code = C.sanitizeStudentCode(rawCode || `ÖĞR-${g}A-01`, STATE.students.length + 1);
+        const branch = C.maskTcKimlik(($('nsBranch')?.value || `${g}/A`).trim()) || `${g}/A`;
+        const target = C.maskTcKimlik(($('nsTarget')?.value || C.defaultTargetForGrade(g)).trim()) || C.defaultTargetForGrade(g);
+        const ara = C.isAraSinif(g);
+        const id = 'stu_new_' + Date.now();
+        const gradeOuts = getAllOutcomes().filter(o => o.grade === g);
+        const mastery = {};
+        gradeOuts.forEach((o, i) => { mastery[o.code] = i === 0 ? 52 : (i === 1 ? 74 : 84); });
+        const newStu = {
+          id,
+          code,
+          branch,
+          grade: g,
+          target,
+          trialHistory: [
+            { date: C.todayIso(), label: ara ? '1. Yazılı / Tarama' : 'Başlangıç Denemesi', net: ara ? 78.0 : 58.0, score: ara ? 78 : 395, bySubject: {} }
+          ],
+          outcomeMastery: mastery,
+          errorBook: [],
+          spiralQueue: gradeOuts.length ? [gradeOuts[0].code] : []
+        };
+        STATE.students.unshift(newStu);
+        STATE.activeStudentId = id;
+        const preset = (SEED.schedulePresets && (SEED.schedulePresets[g] || SEED.schedulePresets['8'])) || [];
+        STATE.schedulesByStudent[id] = preset.map((s, i) => ({ id: `${id}_sl_${i + 1}`, ...s }));
+        STATE.studyLogsByStudent[id] = [];
+        STATE.coachingNotesByStudent[id] = [];
+        persist();
+        toggleNewDrawer(false);
+        activeExam = null;
+        renderActiveTab();
+        toast(`${code} (${g}. sınıf${ara ? ' · Ara Sınıf' : ''}) hazır haftalık programıyla eklendi.`);
+      });
+    }
 
     // Tab 6: A4 Reports
     document.querySelectorAll('.a4-mode-btn').forEach(b => {

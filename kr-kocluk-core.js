@@ -246,7 +246,7 @@
       if (/^(toplam|ortalama|sira)/i.test(normTr(code))) continue;
       const branch = cBranch >= 0 && r[cBranch] ? String(r[cBranch]).trim() : '8/A';
       const gm = /^(\d{1,2})/.exec(branch);
-      const grade = gm && ['6', '7', '8', '10', '11', '12'].includes(gm[1]) ? gm[1] : '8';
+      const grade = gm && ALL_GRADES.includes(gm[1]) ? gm[1] : '8';
       const num = idx => {
         if (idx < 0 || r[idx] == null || r[idx] === '') return NaN;
         const v = parseFloat(String(r[idx]).replace(',', '.').replace(/[^\d.-]/g, ''));
@@ -260,7 +260,7 @@
 
       const sumSub = Object.values(bySubject).reduce((a, b) => a + b, 0);
       const net = !isNaN(num(cNet)) ? Number(num(cNet).toFixed(2)) : Number((sumSub || 58).toFixed(2));
-      const score = !isNaN(num(cScore)) ? Math.round(num(cScore)) : Math.min(500, Math.round(220 + net * 3.1));
+      const score = !isNaN(num(cScore)) ? Math.round(num(cScore)) : (isAraSinif(grade) ? Math.min(100, Math.round(net)) : Math.min(500, Math.round(220 + net * 3.1)));
 
       imported.push({
         code,
@@ -268,7 +268,7 @@
         grade,
         trial: {
           date: todayIso(),
-          label: examLabel || 'Toplu Kurum Denemesi',
+          label: examLabel || (isAraSinif(grade) ? 'Toplu Okul Yazılı / Taraması' : 'Toplu Kurum Denemesi'),
           net,
           score,
           bySubject
@@ -278,22 +278,48 @@
     return { imported, maskedCount };
   }
 
+  const ALL_GRADES = ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+  function isAraSinif(grade) {
+    return ['3', '4', '5', '6', '7', '9', '10', '11'].includes(String(grade || ''));
+  }
+  function isIlkokul(grade) {
+    return ['3', '4'].includes(String(grade || ''));
+  }
+  function defaultTargetForGrade(grade) {
+    const g = String(grade || '8');
+    if (g === '3' || g === '4') return 'Okul Başarısı, Düzenli Okuma & 4 İşlem Temeli';
+    if (g === '5' || g === '6') return 'Okul Başarısı, Takdir & MEB Ortak Yazılı (85+)';
+    if (g === '7') return 'Okul Başarısı (90+) & LGS Temel Kazanımları';
+    if (g === '8') return 'Fen Lisesi / Proje Anadolu (LGS Hedefi)';
+    if (g === '9' || g === '10') return 'Okul Başarısı, Yüksek OBP (88+) & Yazılı Hazırlığı';
+    if (g === '11') return 'Yüksek OBP (90+) & TYT/AYT Temeli';
+    return 'YKS Hedefi (TYT–AYT İlk 50.000)';
+  }
+
   function generateBulk600SchoolStudents(baseOutcomes) {
-    const branches = ['8/A', '8/B', '8/C', '8/D', '8/E', '8/F', '7/A', '7/B', '7/C', '12/A', '12/B', '11/A'];
+    const branches = ['4/A', '5/A', '6/A', '7/A', '7/B', '8/A', '8/B', '8/C', '8/D', '9/A', '10/A', '11/A', '12/A', '12/B', '8/E'];
     const targetsByGrade = {
+      '4': ['İlkokul Okul Başarısı & Okuma Alışkanlığı'],
+      '5': ['Ortaokul Okul Başarısı & TYMM Temeli'],
+      '6': ['Takdir & MEB Ortak Yazılı (85+)'],
+      '7': ['Takdir (90+) & LGS Temeli', 'Okul Başarısı & Yazılı Yükseltme'],
       '8': ['Fen Lisesi (%1–%3)', 'Proje Anadolu (%4–%10)', 'Nitelikli Anadolu'],
-      '7': ['Takdir & LGS Temeli', 'Teşekkür / Okul Başarısı'],
-      '12': ['Tıp / İlk 15.000 SAY', 'Mühendislik / İlk 50.000', 'Hukuk / PDR EA'],
-      '11': ['Yüksek OBP (90+) & TYT Temeli']
+      '9': ['Lise Uyum, TYMM & Yüksek OBP (85+)'],
+      '10': ['Okul Başarısı & OBP (88+)'],
+      '11': ['Yüksek OBP (90+) & TYT Temeli'],
+      '12': ['Tıp / İlk 15.000 SAY', 'Mühendislik / İlk 50.000', 'Hukuk / PDR EA']
     };
     const out = [];
     for (let i = 1; i <= 600; i++) {
       const br = branches[(i - 1) % branches.length];
       const gr = br.split('/')[0];
+      const ara = isAraSinif(gr);
       const seed = (i * 37) % 100;
-      const baseNet = Number((38 + (seed * 0.46)).toFixed(1));
-      const t1 = Number(Math.max(18, baseNet - 6.5 + ((i % 5) * 1.1)).toFixed(1));
-      const t2 = Number(Math.max(20, baseNet - 2.8 + ((i % 4) * 0.8)).toFixed(1));
+      const baseNet = ara
+        ? Number((56 + (seed * 0.40)).toFixed(1))
+        : Number((38 + (seed * 0.46)).toFixed(1));
+      const t1 = Number(Math.max(ara ? 40 : 18, baseNet - 6.5 + ((i % 5) * 1.1)).toFixed(1));
+      const t2 = Number(Math.max(ara ? 44 : 20, baseNet - 2.8 + ((i % 4) * 0.8)).toFixed(1));
       const t3 = baseNet;
       const matN = Number((Math.min(20, Math.max(3, t3 * 0.21 - ((i % 7) * 0.5)))).toFixed(1));
       const fenN = Number((Math.min(20, Math.max(4, t3 * 0.23))).toFixed(1));
@@ -306,7 +332,7 @@
         mastery[o.code] = m;
       });
 
-      const tList = targetsByGrade[gr] || ['Okul Başarısı'];
+      const tList = targetsByGrade[gr] || [defaultTargetForGrade(gr)];
       out.push({
         id: 'stu_600_' + i,
         code: `${br.replace('/', '')}-${String(i).padStart(3, '0')}`,
@@ -314,9 +340,9 @@
         grade: gr,
         target: tList[i % tList.length],
         trialHistory: [
-          { date: '2026-10-12', label: 'Deneme-1', net: t1, score: Math.min(500, Math.round(215 + t1 * 3.1)), bySubject: { Matematik: Math.max(2, matN - 1.5), Türkçe: trkN - 1, Fen: fenN - 1 } },
-          { date: '2026-11-09', label: 'Deneme-2', net: t2, score: Math.min(500, Math.round(215 + t2 * 3.1)), bySubject: { Matematik: Math.max(2, matN - 0.6), Türkçe: trkN - 0.5, Fen: fenN } },
-          { date: '2026-12-04', label: 'Deneme-3', net: t3, score: Math.min(500, Math.round(215 + t3 * 3.1)), bySubject: { Matematik: matN, Türkçe: trkN, Fen: fenN, 'İnkılap Tarihi': inkN } }
+          { date: '2026-10-12', label: ara ? '1. Yazılı/Tarama' : 'Deneme-1', net: t1, score: ara ? Math.round(t1) : Math.min(500, Math.round(215 + t1 * 3.1)), bySubject: { Matematik: Math.max(2, matN - 1.5), Türkçe: trkN - 1, Fen: fenN - 1 } },
+          { date: '2026-11-09', label: ara ? '2. Yazılı/Tarama' : 'Deneme-2', net: t2, score: ara ? Math.round(t2) : Math.min(500, Math.round(215 + t2 * 3.1)), bySubject: { Matematik: Math.max(2, matN - 0.6), Türkçe: trkN - 0.5, Fen: fenN } },
+          { date: '2026-12-04', label: ara ? '3. Tarama Ort.' : 'Deneme-3', net: t3, score: ara ? Math.round(t3) : Math.min(500, Math.round(215 + t3 * 3.1)), bySubject: { Matematik: matN, Türkçe: trkN, Fen: fenN, 'İnkılap Tarihi': inkN } }
         ],
         outcomeMastery: mastery,
         errorBook: [],
@@ -329,6 +355,9 @@
   // === SCHEDULE & DAILY RHYTHM ENGINE ===
   function buildDailyRhythm(scheduleSlots, student, outcomes, dayIdx) {
     const idx = typeof dayIdx === 'number' ? dayIdx : todayWeekdayIdx();
+    const gr = String(student?.grade || '8');
+    const ilkokul = isIlkokul(gr);
+    const ara = isAraSinif(gr);
     const todaySlots = (scheduleSlots || []).filter(s => Number(s.day) === idx);
     const schoolSlots = todaySlots.filter(s => s.slotType === 'okul');
     const etutSlots = todaySlots.filter(s => s.slotType === 'etut');
@@ -336,30 +365,49 @@
 
     const spiralCodes = (student && Array.isArray(student.spiralQueue)) ? student.spiralQueue : [];
     const spiralOutcome = outcomes.find(o => spiralCodes.includes(o.code))
-      || outcomes.find(o => o.grade === (student?.grade || '8') && (student?.outcomeMastery?.[o.code] ?? 100) < 60);
+      || outcomes.find(o => o.grade === gr && (student?.outcomeMastery?.[o.code] ?? 100) < 60);
 
     const tasks = [];
     schoolSlots.forEach(sl => {
       const oc = outcomes.find(o => o.code === sl.outcomeCode);
+      const taskTitle = ilkokul
+        ? `Okulda bugün ${sl.subject} (${sl.unit}) işlendi → 15 dk renkli defter özeti + 8–10 pekiştirme sorusu`
+        : ara
+          ? `Okulda bugün ${sl.subject} (${sl.unit}) işlendi → 20 dk defter tekrarı + 12 soruluk yazılı hazırlık testi`
+          : `Okulda bugün ${sl.subject} (${sl.unit}) işlendi → 20 dk konu özeti + 15 soruluk kazanım testi`;
       tasks.push({
         id: 't_ok_' + sl.id,
-        kind: 'Aynı Gün Sıcak Tekrar',
+        kind: ara ? 'Okul Başarısı · Aynı Gün Tekrar' : 'Aynı Gün Sıcak Tekrar',
         subject: sl.subject,
         outcomeCode: sl.outcomeCode || '',
-        title: `Okulda bugün ${sl.subject} (${sl.unit}) işlendi → 20 dk konu özeti + 15 soruluk kazanım testi`,
-        mins: 35,
+        title: taskTitle,
+        mins: ilkokul ? 25 : 35,
         detail: oc ? `${oc.code}: ${oc.title}` : sl.unit
       });
     });
 
+    if (ilkokul) {
+      tasks.push({
+        id: 't_read_ilkokul',
+        kind: 'Günlük Okuma Rutini (İlkokul)',
+        subject: 'Türkçe',
+        outcomeCode: gr === '3' ? 'T.3.3.1' : 'T.4.3.2',
+        title: '20 dk sesli/sessiz kitap okuma + okuduğunu 3 cümleyle sözlü/yazılı özetleme',
+        mins: 20,
+        detail: 'Okuduğunu anlama ve kelime dağarcığı gelişimi tüm ders başarısının temelidir.'
+      });
+    }
+
     if (spiralOutcome) {
       tasks.push({
         id: 't_spiral_' + spiralOutcome.code,
-        kind: 'Sarmal Tekrar (Önceki Hafta / Zayıf Kazanım)',
+        kind: ara ? 'Yazılı Öncesi Eksik Kapatma (Sarmal)' : 'Sarmal Tekrar (Önceki Hafta / Zayıf Kazanım)',
         subject: spiralOutcome.subject,
         outcomeCode: spiralOutcome.code,
-        title: `${spiralOutcome.subject} (${spiralOutcome.unit}) — 10 soruluk sarmal tekrar + Hata Defteri kontrolü`,
-        mins: 25,
+        title: ilkokul
+          ? `${spiralOutcome.subject} (${spiralOutcome.unit}) — 6 soruluk pekiştirme + yanlışları birlikte inceleme`
+          : `${spiralOutcome.subject} (${spiralOutcome.unit}) — 10 soruluk sarmal tekrar + Hata Defteri kontrolü`,
+        mins: ilkokul ? 15 : 25,
         detail: `${spiralOutcome.code}: ${spiralOutcome.title}`
       });
     }
@@ -371,8 +419,8 @@
           kind: sl.slotType === 'etut' ? 'Etüt / Kurs Hazırlığı' : 'Bireysel Odak Bloğu',
           subject: sl.subject,
           outcomeCode: sl.outcomeCode || '',
-          title: `${sl.subject} — ${sl.unit} (30 dk çalışma + yanlış analizi)`,
-          mins: 35,
+          title: `${sl.subject} — ${sl.unit} (${ilkokul ? '20 dk' : '30 dk'} çalışma + yanlış analizi)`,
+          mins: ilkokul ? 25 : 35,
           detail: sl.time || ''
         });
       });
@@ -551,10 +599,74 @@
       spiralQueue: ['MAT.8.1.2', 'MAT.8.1.3', 'FB.8.3.1']
     };
 
-    const preset8 = (seedData.schedulePresets && seedData.schedulePresets['8'] || []).map((s, i) => ({
-      id: 'sl_' + (i + 1),
+    const presetFor = (gr, prefix) => ((seedData.schedulePresets && (seedData.schedulePresets[gr] || seedData.schedulePresets['8'])) || []).map((s, i) => ({
+      id: `${prefix}_${i + 1}`,
       ...s
     }));
+
+    const stu4 = {
+      id: 'stu_demo_4',
+      code: 'ÖĞR-4B-01',
+      branch: '4/B',
+      grade: '4',
+      target: 'İlkokul Okul Başarısı, Düzenli Okuma & 4 İşlem Temeli',
+      trialHistory: [
+        { date: '2026-10-18', label: '1. Dönem Tarama', net: 78.0, score: 78, bySubject: { Matematik: 75, Türkçe: 82, 'Fen Bilimleri': 77 } },
+        { date: '2026-11-15', label: '1. Yazılı Ort.', net: 84.5, score: 85, bySubject: { Matematik: 82, Türkçe: 88, 'Fen Bilimleri': 84 } },
+        { date: '2026-12-02', label: '2. Tarama Ort.', net: 89.0, score: 89, bySubject: { Matematik: 86, Türkçe: 92, 'Fen Bilimleri': 89 } }
+      ],
+      outcomeMastery: { 'MAT.4.1.4': 64, 'T.4.3.2': 86, 'FB.4.2.1': 78 },
+      errorBook: [],
+      spiralQueue: ['MAT.4.1.4']
+    };
+
+    const stu6 = {
+      id: 'stu_demo_6',
+      code: 'ÖĞR-6A-01',
+      branch: '6/A',
+      grade: '6',
+      target: 'Ortaokul Ara Sınıf · Takdir & MEB Ortak Yazılı (85+)',
+      trialHistory: [
+        { date: '2026-10-20', label: '1. Ortak Yazılı', net: 74.0, score: 74, bySubject: { Matematik: 68, Türkçe: 80, 'Fen Bilimleri': 74 } },
+        { date: '2026-11-18', label: 'Kazanım Tarama', net: 81.0, score: 81, bySubject: { Matematik: 76, Türkçe: 85, 'Fen Bilimleri': 82 } },
+        { date: '2026-12-03', label: '2. Yazılı Hazırlık', net: 86.0, score: 86, bySubject: { Matematik: 82, Türkçe: 89, 'Fen Bilimleri': 87 } }
+      ],
+      outcomeMastery: { 'MAT.6.1.2': 58, 'T.6.3.1': 84, 'FB.6.2.1': 76 },
+      errorBook: [],
+      spiralQueue: ['MAT.6.1.2']
+    };
+
+    const stu9 = {
+      id: 'stu_demo_9',
+      code: 'ÖĞR-9C-01',
+      branch: '9/C',
+      grade: '9',
+      target: 'Lise Ara Sınıf · TYMM Uyum & Yüksek OBP (88+)',
+      trialHistory: [
+        { date: '2026-10-25', label: '1. Yazılı Ort.', net: 72.5, score: 73, bySubject: { Matematik: 66, Fizik: 70, 'Türk Dili ve Edebiyatı': 82 } },
+        { date: '2026-11-22', label: 'Ünite Taraması', net: 79.0, score: 79, bySubject: { Matematik: 74, Fizik: 78, 'Türk Dili ve Edebiyatı': 85 } },
+        { date: '2026-12-05', label: '2. Yazılı Provası', net: 84.0, score: 84, bySubject: { Matematik: 80, Fizik: 82, 'Türk Dili ve Edebiyatı': 90 } }
+      ],
+      outcomeMastery: { 'MAT.9.1.1': 62, 'EDE.9.1.1': 86, 'FIZ.9.2.1': 54 },
+      errorBook: [],
+      spiralQueue: ['FIZ.9.2.1', 'MAT.9.1.1']
+    };
+
+    const stu12 = {
+      id: 'stu_demo_12',
+      code: 'ÖĞR-12A-01',
+      branch: '12/A',
+      grade: '12',
+      target: 'YKS Sayısal · İlk 25.000 (Mühendislik / Tıp)',
+      trialHistory: [
+        { date: '2026-10-14', label: 'TYT Deneme-1', net: 76.5, score: 402, bySubject: { 'TYT/AYT Matematik': 24.5, 'TYT Türkçe': 30.0, 'AYT Fizik': 9.0 } },
+        { date: '2026-11-11', label: 'TYT Deneme-2', net: 83.0, score: 425, bySubject: { 'TYT/AYT Matematik': 27.5, 'TYT Türkçe': 32.0, 'AYT Fizik': 10.5 } },
+        { date: '2026-12-04', label: 'TYT Deneme-3', net: 88.2, score: 444, bySubject: { 'TYT/AYT Matematik': 29.8, 'TYT Türkçe': 33.5, 'AYT Fizik': 11.4 } }
+      ],
+      outcomeMastery: { 'MAT.12.1.1': 68, 'TRK.12.1.1': 84, 'FIZ.12.2.1': 56 },
+      errorBook: [],
+      spiralQueue: ['FIZ.12.2.1']
+    };
 
     return {
       meta: {
@@ -564,17 +676,41 @@
         year: '2026–2027'
       },
       activeStudentId: defaultStu.id,
-      students: [defaultStu],
-      schedulesByStudent: { [defaultStu.id]: preset8 },
+      students: [defaultStu, stu4, stu6, stu9, stu12],
+      schedulesByStudent: {
+        [defaultStu.id]: presetFor('8', 'sl8'),
+        [stu4.id]: presetFor('4', 'sl4'),
+        [stu6.id]: presetFor('6', 'sl6'),
+        [stu9.id]: presetFor('9', 'sl9'),
+        [stu12.id]: presetFor('12', 'sl12')
+      },
       studyLogsByStudent: {
         [defaultStu.id]: [
           { id: 'log_1', date: '2026-12-06', subject: 'Matematik', questions: 30, correct: 23, wrong: 5, blank: 2, mins: 45, note: 'Üslü ifadelerde bilimsel gösterim hızlandı; negatif üste 2 işlem hatası.' },
           { id: 'log_2', date: '2026-12-07', subject: 'Fen Bilimleri', questions: 25, correct: 21, wrong: 3, blank: 1, mins: 40, note: 'DNA eşlenmesi tamamlandı; basınç grafik soruları tekrar edilecek.' }
+        ],
+        [stu4.id]: [
+          { id: 'log_4_1', date: '2026-12-07', subject: 'Türkçe', questions: 10, correct: 9, wrong: 1, blank: 0, mins: 25, note: '20 dk kitap okuma + 5N1K özeti veli eşliğinde tamamlandı.' }
+        ],
+        [stu6.id]: [
+          { id: 'log_6_1', date: '2026-12-07', subject: 'Matematik', questions: 15, correct: 12, wrong: 2, blank: 1, mins: 30, note: 'Bölünebilme kuralları defter tekrarı yapıldı; 9 ile bölünebilme pekiştirilecek.' }
+        ],
+        [stu9.id]: [
+          { id: 'log_9_1', date: '2026-12-07', subject: 'Fizik', questions: 15, correct: 11, wrong: 3, blank: 1, mins: 35, note: 'Hız-sürat farkı ve grafik yorumlama yazılı hazırlığı yapıldı.' }
         ]
       },
       coachingNotesByStudent: {
         [defaultStu.id]: [
           { id: 'cn_1', date: '2026-12-05', nextMeeting: '2026-12-12', decision: 'Matematik üslü & kareköklü ifadelerde her gün 15 yeni nesil soru + 2 dk turlama kuralı uygulanacak.', parentNote: 'Veli ile akşam 19.30–21.00 ekransız çalışma ortamı konusunda mutabık kalındı.' }
+        ],
+        [stu4.id]: [
+          { id: 'cn_4_1', date: '2026-12-06', nextMeeting: '2026-12-13', decision: 'Her akşam 20 dk sesli/sessiz kitap okuma ve 10 kesir problemi ile düzenli çalışma alışkanlığı desteklenecek.', parentNote: 'Veli ödev sürecinde yalnızca kontrol rolünde kalacak, kıyaslama yapılmayacak.' }
+        ],
+        [stu6.id]: [
+          { id: 'cn_6_1', date: '2026-12-06', nextMeeting: '2026-12-13', decision: 'MEB ortak yazılısı öncesi okulda işlenen dersin aynı gün 20 dk defter tekrarı yapılacak.', parentNote: 'Hafta içi 45 dk düzenli tekrar + hafta sonu 1 konu tarama testi hedefleniyor.' }
+        ],
+        [stu9.id]: [
+          { id: 'cn_9_1', date: '2026-12-06', nextMeeting: '2026-12-13', decision: '9. sınıf OBP hedefi (88+) için Fizik ve Matematik yazılı öncesi kazanım testleri çözülecek.', parentNote: 'Lise uyum ve düzenli not tutma alışkanlığı veli ile paylaşıldı.' }
         ]
       },
       customOutcomes: [],
@@ -605,7 +741,11 @@
 
   global.KR_KOCLUK_CORE = {
     DAYS,
+    ALL_GRADES,
     STORE_KEY,
+    isAraSinif,
+    isIlkokul,
+    defaultTargetForGrade,
     maskTcKimlik,
     sanitizeStudentCode,
     normTr,

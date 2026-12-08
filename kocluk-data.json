@@ -2,12 +2,66 @@
   "version": "2026.12",
   "updatedAt": "2026-12-08",
   "grades": [
-    { "id": "6", "label": "6. Sınıf (Ortaokul Ara Sınıf)", "examType": "OKUL" },
-    { "id": "7", "label": "7. Sınıf (Ortaokul Ara Sınıf)", "examType": "OKUL" },
-    { "id": "8", "label": "8. Sınıf (LGS Hazırlık)", "examType": "LGS" },
-    { "id": "10", "label": "10. Sınıf (Lise Ara Sınıf)", "examType": "OKUL" },
-    { "id": "11", "label": "11. Sınıf (Lise · TYT/AYT Temeli)", "examType": "YKS" },
-    { "id": "12", "label": "12. Sınıf (TYT & AYT Hazırlık)", "examType": "YKS" }
+    {
+      "id": "3",
+      "label": "3. Sınıf (İlkokul Ara Sınıf · Okul Başarısı)",
+      "examType": "OKUL",
+      "band": "ilkokul"
+    },
+    {
+      "id": "4",
+      "label": "4. Sınıf (İlkokul Ara Sınıf · Okul Başarısı)",
+      "examType": "OKUL",
+      "band": "ilkokul"
+    },
+    {
+      "id": "5",
+      "label": "5. Sınıf (Ortaokul Ara Sınıf · TYMM)",
+      "examType": "OKUL",
+      "band": "ortaokul"
+    },
+    {
+      "id": "6",
+      "label": "6. Sınıf (Ortaokul Ara Sınıf · Okul Başarısı)",
+      "examType": "OKUL",
+      "band": "ortaokul"
+    },
+    {
+      "id": "7",
+      "label": "7. Sınıf (Ortaokul Ara Sınıf · LGS Temeli)",
+      "examType": "OKUL",
+      "band": "ortaokul"
+    },
+    {
+      "id": "8",
+      "label": "8. Sınıf (LGS Hazırlık)",
+      "examType": "LGS",
+      "band": "lgs"
+    },
+    {
+      "id": "9",
+      "label": "9. Sınıf (Lise Ara Sınıf · TYMM & OBP)",
+      "examType": "OKUL",
+      "band": "lise"
+    },
+    {
+      "id": "10",
+      "label": "10. Sınıf (Lise Ara Sınıf · Okul Başarısı & OBP)",
+      "examType": "OKUL",
+      "band": "lise"
+    },
+    {
+      "id": "11",
+      "label": "11. Sınıf (Lise Ara Sınıf · OBP & TYT Temeli)",
+      "examType": "OKUL",
+      "band": "lise"
+    },
+    {
+      "id": "12",
+      "label": "12. Sınıf (YKS · TYT & AYT Hazırlık)",
+      "examType": "YKS",
+      "band": "yks"
+    }
   ],
   "officialSources": [
     {
@@ -273,6 +327,240 @@
       "sourceUrl": "https://www.osym.gov.tr/",
       "updatedAt": "2026-06-25",
       "summary": "v = ω·r ve F_m = m·v²/r. Düşey düzlemde tepki kuvveti en alt noktada maksimum, en üst noktada minimum olur."
+    },
+    {
+      "code": "MAT.3.1.2",
+      "grade": "3",
+      "subject": "Matematik",
+      "unit": "Doğal Sayılar ve Dört İşlem",
+      "title": "Üç basamaklı doğal sayılarla toplama, çıkarma ve çarpma gerektiren günlük hayat problemlerini çözer.",
+      "schoolWeek": 5,
+      "schoolProgress": 75,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "Problem çözerken önce verilenler ve istenen belirlenir; işlem sırası adım adım yazılır ve sonuç tahminle kontrol edilir."
+    },
+    {
+      "code": "T.3.3.1",
+      "grade": "3",
+      "subject": "Türkçe",
+      "unit": "Okuduğunu Anlama ve Ana Fikir",
+      "title": "Okuduğu hikâye ve bilgilendirici metinlerde 5N1K sorularını yanıtlar ve ana fikri belirler.",
+      "schoolWeek": 6,
+      "schoolProgress": 80,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "Kim, ne, nerede, ne zaman, nasıl ve niçin sorularının cevapları metin içinden kanıtlanarak bulunur; ana fikir metnin verdiği temel derstir."
+    },
+    {
+      "code": "FB.3.2.1",
+      "grade": "3",
+      "subject": "Fen Bilimleri",
+      "unit": "Beş Duyumuz ve Maddeyi Tanıyalım",
+      "title": "Duyu organlarının temel görevlerini ve maddelerin niteleyici özelliklerini (sertlik, esneklik, pürüzlülük) ayırt eder.",
+      "schoolWeek": 7,
+      "schoolProgress": 70,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "Göz, kulak, burun, dil ve deri çevremizi algılamamızı sağlar; sünger esnek, cam kırılgan, taş sert maddeye örnektir."
+    },
+    {
+      "code": "MAT.4.1.4",
+      "grade": "4",
+      "subject": "Matematik",
+      "unit": "Kesirler ve Doğal Sayılarla İşlemler",
+      "title": "Basit, bileşik ve tam sayılı kesirleri modeller; paydaları eşit kesirlerle toplama-çıkarma yapar.",
+      "schoolWeek": 8,
+      "schoolProgress": 70,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "Basit kesirlerde pay paydadan küçüktür (3/5). Paydaları eşit kesirler toplanırken paylar toplanır, ortak payda aynen yazılır."
+    },
+    {
+      "code": "T.4.3.2",
+      "grade": "4",
+      "subject": "Türkçe",
+      "unit": "Paragrafta Anlam ve Noktalama",
+      "title": "Metinde sebep-sonuç ve karşılaştırma cümlelerini ayırt eder; noktalama işaretlerini doğru kullanır.",
+      "schoolWeek": 7,
+      "schoolProgress": 75,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "'Çünkü, bu yüzden, için' ifadeleri çoğu kez sebep-sonuç ilişkisi kurar; eş görevli sözcükler virgülle ayrılır."
+    },
+    {
+      "code": "FB.4.2.1",
+      "grade": "4",
+      "subject": "Fen Bilimleri",
+      "unit": "Besinlerimiz ve Kuvvetin Etkileri",
+      "title": "Besin içeriklerinin (karbonhidrat, protein, vitamin) görevlerini ve mıknatısın çekme-itme kuvvetini açıklar.",
+      "schoolWeek": 6,
+      "schoolProgress": 75,
+      "sourceId": "src_odsgm",
+      "sourceUrl": "https://odsgm.meb.gov.tr/",
+      "updatedAt": "2026-10-15",
+      "summary": "Karbonhidratlar temel enerji, proteinler yapıcı-onarıcı, vitaminler düzenleyicidir. Mıknatısta aynı kutuplar birbirini iter, zıt kutuplar çeker."
+    },
+    {
+      "code": "MAT.5.1.1",
+      "grade": "5",
+      "subject": "Matematik",
+      "unit": "Doğal Sayılar ve Kesirler (TYMM)",
+      "title": "Çok basamaklı doğal sayıları okur, bölüklerini ayırır ve denk kesirler ile ondalık gösterim ilişkisi kurar.",
+      "schoolWeek": 6,
+      "schoolProgress": 75,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "Birler, binler ve milyonlar bölüğü üçerli gruplanır. Pay ve payda aynı sıfırdan farklı sayıyla çarpılırsa denk kesir elde edilir."
+    },
+    {
+      "code": "T.5.3.2",
+      "grade": "5",
+      "subject": "Türkçe",
+      "unit": "Söz Varlığı ve Metin Anlama (TYMM)",
+      "title": "Gerçek, mecaz ve terim anlamlı sözcükleri bağlamdan çıkarır; metnin konusunu ve ana fikrini belirler.",
+      "schoolWeek": 7,
+      "schoolProgress": 75,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "Sözcüğün cümlede kazandığı anlam bağlama göre belirlenir; mecaz anlam sözcüğün temel anlamından tamamen uzaklaşmasıdır."
+    },
+    {
+      "code": "FB.5.1.1",
+      "grade": "5",
+      "subject": "Fen Bilimleri",
+      "unit": "Gökyüzündeki Komşularımız ve Kuvvet",
+      "title": "Güneş, Dünya ve Ay'ın hareketlerini karşılaştırır; kuvveti dinamometre ile Newton (N) biriminde ölçer.",
+      "schoolWeek": 5,
+      "schoolProgress": 80,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "Ay, Dünya etrafında dolanırken aynı sürede kendi ekseni etrafında da döndüğü için Dünya'dan hep aynı yüzü görülür."
+    },
+    {
+      "code": "T.6.3.1",
+      "grade": "6",
+      "subject": "Türkçe",
+      "unit": "Sözcük Yapısı ve Cümlede Anlam",
+      "title": "Yapım ve çekim eklerinin işlevini ayırt eder; öznel ve nesnel yargıları metin üzerinden belirler.",
+      "schoolWeek": 6,
+      "schoolProgress": 75,
+      "sourceId": "src_odsgm",
+      "sourceUrl": "https://odsgm.meb.gov.tr/",
+      "updatedAt": "2026-10-15",
+      "summary": "Yapım eki sözcüğün anlamını değiştirir (göz → gözlük); çekim eki yalnızca cümle içi görev ve zaman/kişi bağı kurar."
+    },
+    {
+      "code": "FB.6.2.1",
+      "grade": "6",
+      "subject": "Fen Bilimleri",
+      "unit": "Vücudumuzdaki Sistemler ve Kuvvet",
+      "title": "Sindirim ve dolaşım sistemlerinin organlarını eşleştirir; bileşke kuvvet ve sabit süratli hareketi hesaplar.",
+      "schoolWeek": 8,
+      "schoolProgress": 70,
+      "sourceId": "src_odsgm",
+      "sourceUrl": "https://odsgm.meb.gov.tr/",
+      "updatedAt": "2026-10-15",
+      "summary": "Aynı yönlü kuvvetler toplanır, zıt yönlü kuvvetler çıkarılır; bileşke kuvvet sıfırsa cisim dengelenmiş kuvvet etkisindedir."
+    },
+    {
+      "code": "T.7.3.1",
+      "grade": "7",
+      "subject": "Türkçe",
+      "unit": "Fiillerde Kip, Anlam Kayması ve Paragraf",
+      "title": "Haber ve dilek kiplerini ayırt eder; paragrafta anlatım biçimleri ve düşünceyi geliştirme yollarını belirler.",
+      "schoolWeek": 7,
+      "schoolProgress": 70,
+      "sourceId": "src_odsgm",
+      "sourceUrl": "https://odsgm.meb.gov.tr/",
+      "updatedAt": "2026-10-15",
+      "summary": "Haber kipleri zaman bildirir (-yor, -di, -miş, -ecek, -r); dilek kipleri tasarı bildirir (-meli, -se, -e, emir)."
+    },
+    {
+      "code": "MAT.9.1.1",
+      "grade": "9",
+      "subject": "Matematik",
+      "unit": "Gerçek Sayılar, Kümeler ve Denklemler (TYMM)",
+      "title": "Gerçek sayı aralıklarını, üslü-köklü ifadeleri ve birinci dereceden denklem/eşitsizlik sistemlerini çözer.",
+      "schoolWeek": 6,
+      "schoolProgress": 75,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "Eşitsizliğin her iki yanı negatif bir sayıyla çarpılır veya bölünürse eşitsizlik yön değiştirir; mutlak değer uzaklık belirtir."
+    },
+    {
+      "code": "EDE.9.1.1",
+      "grade": "9",
+      "subject": "Türk Dili ve Edebiyatı",
+      "unit": "Edebiyata Giriş, Hikâye ve Şiir (TYMM)",
+      "title": "Hikâyenin yapı unsurlarını (olay, kişi, zaman, mekân) ve şiirde ahenk unsurlarını (redif, kafiye, ölçü) çözümler.",
+      "schoolWeek": 7,
+      "schoolProgress": 70,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "Redif yazılış ve görevce aynı ek/kelimelerdir; kafiye ise rediften önce gelen ses benzerliğidir."
+    },
+    {
+      "code": "FIZ.9.2.1",
+      "grade": "9",
+      "subject": "Fizik",
+      "unit": "Fizik Bilimi, Kuvvet ve Hareket (TYMM)",
+      "title": "Temel ve türetilmiş büyüklükleri sınıflandırır; yer değiştirme, sürat ve hız kavramlarını grafiklerle ilişkilendirir.",
+      "schoolWeek": 6,
+      "schoolProgress": 70,
+      "sourceId": "src_tymm",
+      "sourceUrl": "https://tymm.meb.gov.tr/",
+      "updatedAt": "2026-09-01",
+      "summary": "KISAMUZ (Kütle, Işık şiddeti, Sıcaklık, Akım, Madde miktarı, Uzunluk, Zaman) temel büyüklüklerdir; hız vektörel, sürat skalerdir."
+    },
+    {
+      "code": "EDE.10.2.1",
+      "grade": "10",
+      "subject": "Türk Dili ve Edebiyatı",
+      "unit": "Destan, Roman ve Fiilimsiler",
+      "title": "Türk edebiyatında doğal-yapay destan özelliklerini ve cümlede fiilimsi türlerini metinler üzerinden analiz eder.",
+      "schoolWeek": 8,
+      "schoolProgress": 68,
+      "sourceId": "src_eba",
+      "sourceUrl": "https://mebi.eba.gov.tr/",
+      "updatedAt": "2026-11-10",
+      "summary": "Doğal destanlar anonim olup doğuş-yayılış-derleme aşamalarından geçer; yapay destanların şairi bellidir."
+    },
+    {
+      "code": "FIZ.11.1.1",
+      "grade": "11",
+      "subject": "Fizik",
+      "unit": "Vektörler, Bağıl Hareket ve Newton Yasaları",
+      "title": "Dik bileşenlerine ayırma yöntemiyle bileşke vektörü ve hareketli gözlemciye göre bağıl hızı hesaplar.",
+      "schoolWeek": 5,
+      "schoolProgress": 72,
+      "sourceId": "src_eba",
+      "sourceUrl": "https://mebi.eba.gov.tr/",
+      "updatedAt": "2026-11-10",
+      "summary": "v_bağıl = v_gözlenen − v_gözlemci vektörel çıkarma işlemiyle bulunur; aynı yönde giden araçlarda hız büyüklükleri farkı alınır."
+    },
+    {
+      "code": "KIM.11.1.1",
+      "grade": "11",
+      "subject": "Kimya",
+      "unit": "Modern Atom Teorisi ve Periyodik Özellikler",
+      "title": "Kuantum sayıları ve elektron diziliminden yararlanarak elementin periyot, grup ve yükseltgenme basamağını belirler.",
+      "schoolWeek": 6,
+      "schoolProgress": 70,
+      "sourceId": "src_eba",
+      "sourceUrl": "https://mebi.eba.gov.tr/",
+      "updatedAt": "2026-11-10",
+      "summary": "Aufbau ilkesine göre elektronlar en düşük enerjili orbitalden (1s, 2s, 2p, 3s...) başlayarak yerleşir; s ve p ile bitenler A grubudur."
     }
   ],
   "questions": [
@@ -283,7 +571,12 @@
       "outcomeCode": "MAT.8.1.2",
       "difficulty": "Kolay",
       "stem": "2⁻³ × 4² işleminin sonucu aşağıdakilerden hangisidir?",
-      "options": ["A) 1/2", "B) 2", "C) 4", "D) 8"],
+      "options": [
+        "A) 1/2",
+        "B) 2",
+        "C) 4",
+        "D) 8"
+      ],
       "answer": 1,
       "explanation": "4² = (2²)² = 2⁴ olur. 2⁻³ × 2⁴ = 2^(−3+4) = 2¹ = 2 bulunur.",
       "sourceName": "MEB ODSGM Mantığı · KapsaRota Havuzu",
@@ -296,7 +589,12 @@
       "outcomeCode": "MAT.8.1.2",
       "difficulty": "Orta",
       "stem": "0,000045 sayısının bilimsel gösterimi a × 10ⁿ olduğuna göre a + n toplamı kaçtır?",
-      "options": ["A) -0,5", "B) 0,5", "C) 9,5", "D) -1,5"],
+      "options": [
+        "A) -0,5",
+        "B) 0,5",
+        "C) 9,5",
+        "D) -1,5"
+      ],
       "answer": 0,
       "explanation": "0,000045 = 4,5 × 10⁻⁵ olduğundan a = 4,5 ve n = -5'tir. a + n = 4,5 + (-5) = -0,5 olur.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -309,7 +607,12 @@
       "outcomeCode": "MAT.8.1.2",
       "difficulty": "Zor",
       "stem": "Bir bakteri kültüründe her 20 dakikada bakteri sayısı 2 katına çıkmaktadır. Başlangıçta 8⁴ adet bakteri bulunan ortamda 2 saat sonunda kaç bakteri olur?",
-      "options": ["A) 2¹⁶", "B) 2¹⁸", "C) 2²⁰", "D) 2²⁴"],
+      "options": [
+        "A) 2¹⁶",
+        "B) 2¹⁸",
+        "C) 2²⁰",
+        "D) 2²⁴"
+      ],
       "answer": 1,
       "explanation": "2 saat = 120 dk olduğundan 120 / 20 = 6 kez ikiye katlanır (×2⁶). Başlangıç 8⁴ = (2³)⁴ = 2¹². Sonuç 2¹² × 2⁶ = 2¹⁸.",
       "sourceName": "LGS Yeni Nesil · KapsaRota Havuzu",
@@ -322,7 +625,12 @@
       "outcomeCode": "MAT.8.1.3",
       "difficulty": "Kolay",
       "stem": "√72 + √18 − √50 işleminin sonucu kaçtır?",
-      "options": ["A) 2√2", "B) 4√2", "C) 6√2", "D) 8√2"],
+      "options": [
+        "A) 2√2",
+        "B) 4√2",
+        "C) 6√2",
+        "D) 8√2"
+      ],
       "answer": 1,
       "explanation": "√72 = 6√2, √18 = 3√2, √50 = 5√2. (6 + 3 − 5)√2 = 4√2.",
       "sourceName": "MEB ODSGM · KapsaRota Havuzu",
@@ -335,7 +643,12 @@
       "outcomeCode": "MAT.8.1.3",
       "difficulty": "Orta",
       "stem": "Alanı 110 cm² olan kare şeklindeki bir kartonun bir kenar uzunluğu hangi iki ardışık doğal sayı arasındadır?",
-      "options": ["A) 9 ile 10", "B) 10 ile 11", "C) 11 ile 12", "D) 12 ile 13"],
+      "options": [
+        "A) 9 ile 10",
+        "B) 10 ile 11",
+        "C) 11 ile 12",
+        "D) 12 ile 13"
+      ],
       "answer": 1,
       "explanation": "Bir kenar √110 cm'dir. √100 = 10 ve √121 = 11 olduğundan 10 ile 11 arasındadır.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -348,7 +661,12 @@
       "outcomeCode": "MAT.8.2.1",
       "difficulty": "Orta",
       "stem": "İçinde 5 mavi, 4 kırmızı ve 3 sarı özdeş top bulunan torbadan rastgele çekilen bir topun kırmızı olmama olasılığı kaçtır?",
-      "options": ["A) 1/3", "B) 1/2", "C) 2/3", "D) 3/4"],
+      "options": [
+        "A) 1/3",
+        "B) 1/2",
+        "C) 2/3",
+        "D) 3/4"
+      ],
       "answer": 2,
       "explanation": "Toplam 12 top vardır. Kırmızı olmayanlar 5 + 3 = 8 tanedir. Olasılık 8/12 = 2/3.",
       "sourceName": "MEB ODSGM · KapsaRota Havuzu",
@@ -361,7 +679,12 @@
       "outcomeCode": "FB.8.2.1",
       "difficulty": "Kolay",
       "stem": "DNA'nın kendini eşlemesi sırasında bir zincirdeki A-T-G-C-A-G diziliminin karşısına gelecek yeni zincir dizilimi hangisidir?",
-      "options": ["A) T-A-C-G-T-C", "B) A-T-G-C-A-G", "C) T-A-G-C-T-G", "D) C-G-T-A-C-T"],
+      "options": [
+        "A) T-A-C-G-T-C",
+        "B) A-T-G-C-A-G",
+        "C) T-A-G-C-T-G",
+        "D) C-G-T-A-C-T"
+      ],
       "answer": 0,
       "explanation": "DNA eşlenmesinde Adenin (A) karşısına Timin (T), Guanin (G) karşısına Sitozin (C) gelir: T-A-C-G-T-C.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -374,7 +697,12 @@
       "outcomeCode": "FB.8.2.1",
       "difficulty": "Orta",
       "stem": "Çuha çiçeğinin 15–25 °C'de kırmızı, 30–35 °C'de beyaz çiçek açması hangi biyolojik kavrama örnektir?",
-      "options": ["A) Kalıtsal Mutasyon", "B) Modifikasyon", "C) Doğal Seçilim", "D) Varyasyon"],
+      "options": [
+        "A) Kalıtsal Mutasyon",
+        "B) Modifikasyon",
+        "C) Doğal Seçilim",
+        "D) Varyasyon"
+      ],
       "answer": 1,
       "explanation": "Çevre sıcaklığına bağlı olarak genlerin yapısının değil işleyişinin geçici değişmesi modifikasyondur ve kalıtsal değildir.",
       "sourceName": "MEB ODSGM · KapsaRota Havuzu",
@@ -387,7 +715,12 @@
       "outcomeCode": "FB.8.3.1",
       "difficulty": "Orta",
       "stem": "Aynı derinlikte su (d=1 g/cm³) ve zeytinyağı (d=0,9 g/cm³) bulunan özdeş kapların tabanlarındaki sıvı basınçları karşılaştırıldığında hangisi doğrudur?",
-      "options": ["A) Zeytinyağı kabında basınç daha büyüktür.", "B) Her iki kapta basınç eşittir.", "C) Su kabında yoğunluk fazla olduğu için basınç daha büyüktür.", "D) Basınç yalnız kabın genişliğine bağlıdır."],
+      "options": [
+        "A) Zeytinyağı kabında basınç daha büyüktür.",
+        "B) Her iki kapta basınç eşittir.",
+        "C) Su kabında yoğunluk fazla olduğu için basınç daha büyüktür.",
+        "D) Basınç yalnız kabın genişliğine bağlıdır."
+      ],
       "answer": 2,
       "explanation": "P_sıvı = h·d·g. Derinlikler (h) eşit olduğundan yoğunluğu (d) büyük olan suyun basıncı daha fazladır.",
       "sourceName": "MEB ODSGM · KapsaRota Havuzu",
@@ -400,7 +733,12 @@
       "outcomeCode": "T.8.3.5",
       "difficulty": "Orta",
       "stem": "'Bir araştırmacı, yalnızca ilk denemesinde başarısız olduğu için yöntemini terk ederse verinin fısıldadığı asıl örüntüyü kaçırır; sabırlı hata analizi keşfin yarısıdır.' Bu cümleden kesin olarak çıkarılabilecek yargı hangisidir?",
-      "options": ["A) Her araştırma mutlaka ilk denemede başarısız olur.", "B) Hataları sistemli biçimde incelemek bilimsel ilerlemede önemli yer tutar.", "C) Araştırmacılar yöntemlerini hiçbir koşulda değiştirmemelidir.", "D) Yalnızca fen bilimlerinde deney yapılır."],
+      "options": [
+        "A) Her araştırma mutlaka ilk denemede başarısız olur.",
+        "B) Hataları sistemli biçimde incelemek bilimsel ilerlemede önemli yer tutar.",
+        "C) Araştırmacılar yöntemlerini hiçbir koşulda değiştirmemelidir.",
+        "D) Yalnızca fen bilimlerinde deney yapılır."
+      ],
       "answer": 1,
       "explanation": "Metin, hataların sabırla analiz edilmesinin keşif sürecinde belirleyici olduğunu doğrudan vurgular; diğer şıklar metni aşan genellemeler içerir.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -413,7 +751,12 @@
       "outcomeCode": "T.8.4.2",
       "difficulty": "Orta",
       "stem": "'Sabah erkenden kütüphaneye gelen öğrenciler, sessizce kitaplarını okumaya başladı.' cümlesinde hangi fiilimsi türleri sırasıyla yer almaktadır?",
-      "options": ["A) Zarf-fiil, Sıfat-fiil", "B) Sıfat-fiil, İsim-fiil", "C) İsim-fiil, Zarf-fiil", "D) Sıfat-fiil, Zarf-fiil"],
+      "options": [
+        "A) Zarf-fiil, Sıfat-fiil",
+        "B) Sıfat-fiil, İsim-fiil",
+        "C) İsim-fiil, Zarf-fiil",
+        "D) Sıfat-fiil, Zarf-fiil"
+      ],
       "answer": 1,
       "explanation": "'gel-en' sıfat-fiil (-en), 'oku-ma-ya' isim-fiil (-ma) ekini almıştır.",
       "sourceName": "MEB EBA · KapsaRota Havuzu",
@@ -426,7 +769,12 @@
       "outcomeCode": "ITA.8.2.3",
       "difficulty": "Kolay",
       "stem": "Amasya Genelgesi'ndeki 'Milletin bağımsızlığını yine milletin azim ve kararı kurtaracaktır.' maddesi Kurtuluş Savaşı'nın hangi yönünü doğrudan ifade eder?",
-      "options": ["A) Yalnızca diplomatik destek beklendiğini", "B) Mücadelenin yöntemini ve millî egemenlik ilkesini", "C) Manda ve himayenin kabul edildiğini", "D) Bölgesel savunma ile yetinileceğini"],
+      "options": [
+        "A) Yalnızca diplomatik destek beklendiğini",
+        "B) Mücadelenin yöntemini ve millî egemenlik ilkesini",
+        "C) Manda ve himayenin kabul edildiğini",
+        "D) Bölgesel savunma ile yetinileceğini"
+      ],
       "answer": 1,
       "explanation": "Bu madde hem kurtuluşun yöntemini hem de üstü kapalı olarak millî egemenliğe dayalı yeni düzeni işaret eder.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -439,7 +787,12 @@
       "outcomeCode": "ING.8.3.1",
       "difficulty": "Kolay",
       "stem": "Which connector correctly completes the recipe step? '_____, wash the tomatoes. Next, chop them into small cubes.'",
-      "options": ["A) Finally", "B) First", "C) After that", "D) Lastly"],
+      "options": [
+        "A) Finally",
+        "B) First",
+        "C) After that",
+        "D) Lastly"
+      ],
       "answer": 1,
       "explanation": "Tarif akışının başlangıç adımı 'First' (İlk olarak) bağlacıyla başlar.",
       "sourceName": "MEB EBA · KapsaRota Havuzu",
@@ -452,7 +805,12 @@
       "outcomeCode": "MAT.7.2.1",
       "difficulty": "Orta",
       "stem": "(3x − 4) − (x − 7) cebirsel ifadesinin en sade biçimi hangisidir?",
-      "options": ["A) 2x − 11", "B) 2x + 3", "C) 4x − 11", "D) 2x − 3"],
+      "options": [
+        "A) 2x − 11",
+        "B) 2x + 3",
+        "C) 4x − 11",
+        "D) 2x − 3"
+      ],
       "answer": 1,
       "explanation": "Eksi işareti parantez içine dağılır: 3x − 4 − x + 7 = 2x + 3.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -465,7 +823,12 @@
       "outcomeCode": "FB.7.2.2",
       "difficulty": "Kolay",
       "stem": "Aşağıdakilerden hangisi yalnızca mayoz bölünmeye özgü bir özelliktir?",
-      "options": ["A) DNA'nın kendini eşlemesi", "B) Parça değişimi (krossing-over) ile genetik çeşitlilik sağlanması", "C) Vücut hücrelerinin onarılması", "D) Kromozom sayısının sabit kalması"],
+      "options": [
+        "A) DNA'nın kendini eşlemesi",
+        "B) Parça değişimi (krossing-over) ile genetik çeşitlilik sağlanması",
+        "C) Vücut hücrelerinin onarılması",
+        "D) Kromozom sayısının sabit kalması"
+      ],
       "answer": 1,
       "explanation": "Homolog kromozomlar arası parça değişimi ve kromozom sayısının yarıya inmesi mayoz bölünmeye özgüdür.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -478,7 +841,12 @@
       "outcomeCode": "MAT.6.1.2",
       "difficulty": "Kolay",
       "stem": "42A üç basamaklı sayısı hem 2 hem de 3 ile kalansız bölünebildiğine göre A'nın alabileceği en büyük rakam kaçtır?",
-      "options": ["A) 0", "B) 4", "C) 6", "D) 8"],
+      "options": [
+        "A) 0",
+        "B) 4",
+        "C) 6",
+        "D) 8"
+      ],
       "answer": 2,
       "explanation": "2 ile bölünmesi için A çift (0,2,4,6,8); 3 ile bölünmesi için 4+2+A = 6+A üçüncü katı olmalı → A ∈ {0,6}. En büyük değer 6.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -491,7 +859,12 @@
       "outcomeCode": "MAT.10.2.1",
       "difficulty": "Orta",
       "stem": "f(x) = 3x − 5 fonksiyonu için f(2a + 1) = 13 olduğuna göre a kaçtır?",
-      "options": ["A) 2", "B) 2,5", "C) 3", "D) 4"],
+      "options": [
+        "A) 2",
+        "B) 2,5",
+        "C) 3",
+        "D) 4"
+      ],
       "answer": 1,
       "explanation": "3(2a + 1) − 5 = 13 → 6a − 2 = 13 → 6a = 15 → a = 2,5.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -504,7 +877,12 @@
       "outcomeCode": "FIZ.10.1.2",
       "difficulty": "Orta",
       "stem": "6 Ω ve 3 Ω dirençler paralel bağlanarak 12 V'luk üretece bağlandığında ana koldan geçen akım kaç amperdir?",
-      "options": ["A) 2 A", "B) 4 A", "C) 6 A", "D) 9 A"],
+      "options": [
+        "A) 2 A",
+        "B) 4 A",
+        "C) 6 A",
+        "D) 9 A"
+      ],
       "answer": 2,
       "explanation": "Reş = (6×3)/(6+3) = 2 Ω. Ohm Yasası'ndan I = V/Reş = 12/2 = 6 A.",
       "sourceName": "MEB TYMM · KapsaRota Havuzu",
@@ -517,7 +895,12 @@
       "outcomeCode": "MAT.11.1.2",
       "difficulty": "Orta",
       "stem": "0 < x < π/2 ve sin x = 3/5 olduğuna göre tan x değeri kaçtır?",
-      "options": ["A) 3/4", "B) 4/3", "C) 4/5", "D) 5/4"],
+      "options": [
+        "A) 3/4",
+        "B) 4/3",
+        "C) 4/5",
+        "D) 5/4"
+      ],
       "answer": 0,
       "explanation": "3-4-5 dik üçgeninde cos x = 4/5 (1. bölgede pozitif), dolayısıyla tan x = sin x / cos x = 3/4.",
       "sourceName": "ÖSYM Mantığı · KapsaRota Havuzu",
@@ -530,7 +913,12 @@
       "outcomeCode": "MAT.12.1.1",
       "difficulty": "Orta",
       "stem": "log₂(x − 3) = 4 denklemini sağlayan x değeri kaçtır?",
-      "options": ["A) 11", "B) 13", "C) 16", "D) 19"],
+      "options": [
+        "A) 11",
+        "B) 13",
+        "C) 16",
+        "D) 19"
+      ],
       "answer": 3,
       "explanation": "x − 3 = 2⁴ = 16 → x = 19 (x − 3 = 16 > 0 tanım şartını sağlar).",
       "sourceName": "ÖSYM AYT · KapsaRota Havuzu",
@@ -543,7 +931,12 @@
       "outcomeCode": "TRK.12.1.1",
       "difficulty": "Orta",
       "stem": "(I) Süreli deneme sınavları yalnızca bilgi düzeyini değil zaman yönetimini de ölçer. (II) İlk turda zor sorularla inatlaşan öğrenciler kolay soruları görmeden süreyi bitirir. (III) Kırtasiye fiyatlarındaki mevsimsel değişim kitap satışlarını etkiler. (IV) Bu yüzden turlama tekniği net artışında doğrudan belirleyicidir. Numaralanmış cümlelerden hangisi düşüncenin akışını bozmaktadır?",
-      "options": ["A) I", "B) II", "C) III", "D) IV"],
+      "options": [
+        "A) I",
+        "B) II",
+        "C) III",
+        "D) IV"
+      ],
       "answer": 2,
       "explanation": "I, II ve IV deneme sınavında zaman yönetimi ve turlama tekniğini işlerken III numaralı cümle ilgisiz biçimde kırtasiye fiyatlarından söz ederek akışı bozar.",
       "sourceName": "ÖSYM TYT · KapsaRota Havuzu",
@@ -556,38 +949,1026 @@
       "outcomeCode": "FIZ.12.2.1",
       "difficulty": "Zor",
       "stem": "Yarıçapı 2 m olan çembersel yörüngede 4 rad/s açısal hızla dönen 3 kg kütleli cisme etki eden merkezcil kuvvet kaç Newton'dur?",
-      "options": ["A) 24 N", "B) 48 N", "C) 96 N", "D) 128 N"],
+      "options": [
+        "A) 24 N",
+        "B) 48 N",
+        "C) 96 N",
+        "D) 128 N"
+      ],
       "answer": 2,
       "explanation": "F_m = m·ω²·r = 3 × 4² × 2 = 3 × 16 × 2 = 96 N.",
       "sourceName": "ÖSYM AYT · KapsaRota Havuzu",
       "sourceUrl": "https://www.osym.gov.tr/"
+    },
+    {
+      "id": "q_m3_1",
+      "grade": "3",
+      "subject": "Matematik",
+      "outcomeCode": "MAT.3.1.2",
+      "difficulty": "Kolay",
+      "stem": "Bir okul kütüphanesinde 245 hikâye kitabı, hikâye kitaplarından 68 fazla masal kitabı vardır. Kütüphanede toplam kaç kitap vardır?",
+      "options": [
+        "A) 313",
+        "B) 548",
+        "C) 558",
+        "D) 626"
+      ],
+      "answer": 2,
+      "explanation": "Masal kitabı: 245 + 68 = 313. Toplam kitap: 245 + 313 = 558.",
+      "sourceName": "MEB TYMM · İlkokul 3. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_t3_1",
+      "grade": "3",
+      "subject": "Türkçe",
+      "outcomeCode": "T.3.3.1",
+      "difficulty": "Kolay",
+      "stem": "'Ece her akşam yatmadan önce 15 dakika kitap okuduğu için hem okuma hızı arttı hem de yeni kelimeler öğrendi.' Bu cümlede 'niçin' sorusunun cevabı nedir?",
+      "options": [
+        "A) Yatmadan önce",
+        "B) Her akşam 15 dakika kitap okuduğu için",
+        "C) Ece",
+        "D) Yeni kelimeler"
+      ],
+      "answer": 1,
+      "explanation": "Sonucun (okuma hızının artması) sebebi 'her akşam 15 dakika kitap okuduğu için' ifadesidir.",
+      "sourceName": "MEB TYMM · İlkokul 3. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_f3_1",
+      "grade": "3",
+      "subject": "Fen Bilimleri",
+      "outcomeCode": "FB.3.2.1",
+      "difficulty": "Kolay",
+      "stem": "Aşağıdaki maddelerden hangisi kuvvet uygulandığında şekil değiştirip kuvvet kalkınca eski hâline dönebilen esnek bir maddedir?",
+      "options": [
+        "A) Cam bardak",
+        "B) Paket lastiği",
+        "C) Oyun hamuru",
+        "D) Tahta kaşık"
+      ],
+      "answer": 1,
+      "explanation": "Paket lastiği ve sünger esnek maddelerdir; oyun hamuru ise eski hâline dönmediği için esnek değildir.",
+      "sourceName": "MEB TYMM · İlkokul 3. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_m4_1",
+      "grade": "4",
+      "subject": "Matematik",
+      "outcomeCode": "MAT.4.1.4",
+      "difficulty": "Orta",
+      "stem": "Zeynep bir kitabın 1. gün 3/10'unu, 2. gün 4/10'unu okumuştur. Kitabın bitmesi için kaçta kaçı kalmıştır?",
+      "options": [
+        "A) 2/10",
+        "B) 3/10",
+        "C) 5/10",
+        "D) 7/10"
+      ],
+      "answer": 1,
+      "explanation": "Okunan kısım: 3/10 + 4/10 = 7/10. Tamamı 10/10 olduğuna göre kalan: 10/10 - 7/10 = 3/10.",
+      "sourceName": "MEB TYMM · İlkokul 4. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_t4_1",
+      "grade": "4",
+      "subject": "Türkçe",
+      "outcomeCode": "T.4.3.2",
+      "difficulty": "Kolay",
+      "stem": "Aşağıdaki cümlelerin hangisinde sebep-sonuç ilişkisi vardır?",
+      "options": [
+        "A) Yarın sabah erken kalkıp yürüyüş yapacağım.",
+        "B) Yağmur şiddetli yağdığı için okul bahçesindeki tören salona alındı.",
+        "C) Bu kitap diğer kitaptan daha sürükleyici.",
+        "D) Masada defter, kalem ve silgi duruyordu."
+      ],
+      "answer": 1,
+      "explanation": "Törenin salona alınmasının (sonuç) nedeni yağmurun şiddetli yağmasıdır (sebep).",
+      "sourceName": "MEB TYMM · İlkokul 4. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_f4_1",
+      "grade": "4",
+      "subject": "Fen Bilimleri",
+      "outcomeCode": "FB.4.2.1",
+      "difficulty": "Orta",
+      "stem": "İki çubuk mıknatısın N kutupları birbirine yaklaştırıldığında hangi etkileşim gözlenir?",
+      "options": [
+        "A) Birbirini çekerler.",
+        "B) Birbirini iterler.",
+        "C) Hiçbir kuvvet oluşmaz.",
+        "D) Sadece biri diğerini çeker."
+      ],
+      "answer": 1,
+      "explanation": "Mıknatıslarda aynı kutuplar (N–N veya S–S) birbirini iter; zıt kutuplar (N–S) birbirini çeker.",
+      "sourceName": "MEB ODSGM · 4. Sınıf Havuzu",
+      "sourceUrl": "https://odsgm.meb.gov.tr/"
+    },
+    {
+      "id": "q_m5_1",
+      "grade": "5",
+      "subject": "Matematik",
+      "outcomeCode": "MAT.5.1.1",
+      "difficulty": "Orta",
+      "stem": "3/4 kesrine denk olan ve paydası 20 olan kesrin payı kaçtır?",
+      "options": [
+        "A) 12",
+        "B) 14",
+        "C) 15",
+        "D) 16"
+      ],
+      "answer": 2,
+      "explanation": "Payda 4'ten 20'ye 5 ile genişletilmiştir; pay da 3 × 5 = 15 olur (15/20).",
+      "sourceName": "MEB TYMM · 5. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_t5_1",
+      "grade": "5",
+      "subject": "Türkçe",
+      "outcomeCode": "T.5.3.2",
+      "difficulty": "Orta",
+      "stem": "Aşağıdaki cümlelerin hangisinde altı çizili sözcük (keskin) MECAZ anlamda kullanılmıştır?",
+      "options": [
+        "A) Mutfaktaki keskin bıçakla ekmeği dilimledi.",
+        "B) Keskin bir virajdan sonra kasaba göründü.",
+        "C) Arkadaşının keskin sözleri herkesi çok üzdü.",
+        "D) Makasın ucu oldukça keskindi."
+      ],
+      "answer": 2,
+      "explanation": "'Keskin sözler' ifadesinde keskin kelimesi kırıcı/sert anlamında mecaz olarak kullanılmıştır.",
+      "sourceName": "MEB TYMM · 5. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_f5_1",
+      "grade": "5",
+      "subject": "Fen Bilimleri",
+      "outcomeCode": "FB.5.1.1",
+      "difficulty": "Orta",
+      "stem": "Özdeş bölmeli bir dinamometre 15 N'luk cisim asıldığında 3 bölme uzuyorsa, aynı dinamometreye 25 N'luk cisim asıldığında kaç bölme uzar?",
+      "options": [
+        "A) 4",
+        "B) 5",
+        "C) 6",
+        "D) 8"
+      ],
+      "answer": 1,
+      "explanation": "Her 1 bölme 15 / 3 = 5 N'a karşılık gelir. 25 N için 25 / 5 = 5 bölme uzar.",
+      "sourceName": "MEB TYMM · 5. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_t6_1",
+      "grade": "6",
+      "subject": "Türkçe",
+      "outcomeCode": "T.6.3.1",
+      "difficulty": "Orta",
+      "stem": "Aşağıdaki sözcüklerden hangisi yapım eki alarak yeni bir anlam kazanmıştır?",
+      "options": [
+        "A) kitaplar",
+        "B) evimiz",
+        "C) tuzluk",
+        "D) masada"
+      ],
+      "answer": 2,
+      "explanation": "'-luk' yapım ekidir; tuz (madde) sözcüğünden tuzluk (kap) türetilmiştir. Diğerleri çekim ekidir.",
+      "sourceName": "MEB ODSGM · 6. Sınıf Havuzu",
+      "sourceUrl": "https://odsgm.meb.gov.tr/"
+    },
+    {
+      "id": "q_f6_1",
+      "grade": "6",
+      "subject": "Fen Bilimleri",
+      "outcomeCode": "FB.6.2.1",
+      "difficulty": "Orta",
+      "stem": "Bir cisme doğu yönünde 18 N ve 7 N, batı yönünde ise 10 N kuvvet etki etmektedir. Bileşke kuvvetin büyüklüğü ve yönü nedir?",
+      "options": [
+        "A) 15 N Doğu",
+        "B) 15 N Batı",
+        "C) 35 N Doğu",
+        "D) 11 N Doğu"
+      ],
+      "answer": 0,
+      "explanation": "Doğu toplamı = 18 + 7 = 25 N. Zıt yönlü 10 N çıkarılırsa R = 25 - 10 = 15 N Doğu yönünde olur.",
+      "sourceName": "MEB ODSGM · 6. Sınıf Havuzu",
+      "sourceUrl": "https://odsgm.meb.gov.tr/"
+    },
+    {
+      "id": "q_t7_1",
+      "grade": "7",
+      "subject": "Türkçe",
+      "outcomeCode": "T.7.3.1",
+      "difficulty": "Orta",
+      "stem": "'Her hafta düzenli olarak deneme analizi yapmalısın.' cümlesindeki çekimli fiilin kipi aşağıdakilerden hangisidir?",
+      "options": [
+        "A) Şimdiki zaman",
+        "B) Gereklilik kipi",
+        "C) İstek kipi",
+        "D) Geniş zaman"
+      ],
+      "answer": 1,
+      "explanation": "'-malı/-meli' eki dilek kiplerinden gereklilik kipini bildirir.",
+      "sourceName": "MEB ODSGM · 7. Sınıf Havuzu",
+      "sourceUrl": "https://odsgm.meb.gov.tr/"
+    },
+    {
+      "id": "q_m9_1",
+      "grade": "9",
+      "subject": "Matematik",
+      "outcomeCode": "MAT.9.1.1",
+      "difficulty": "Orta",
+      "stem": "-2x + 5 ≤ 13 eşitsizliğini sağlayan en küçük x tam sayısı kaçtır?",
+      "options": [
+        "A) -5",
+        "B) -4",
+        "C) -3",
+        "D) 4"
+      ],
+      "answer": 1,
+      "explanation": "-2x ≤ 8 → her iki taraf -2'ye bölünürken eşitsizlik yön değiştirir: x ≥ -4. En küçük tam sayı -4'tür.",
+      "sourceName": "MEB TYMM · 9. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_e9_1",
+      "grade": "9",
+      "subject": "Türk Dili ve Edebiyatı",
+      "outcomeCode": "EDE.9.1.1",
+      "difficulty": "Orta",
+      "stem": "Bir şiirde dize sonlarında yazılışları, okunuşları ve görevleri tamamen aynı olan ek veya sözcüklere ne ad verilir?",
+      "options": [
+        "A) Yarım kafiye",
+        "B) Tunç kafiye",
+        "C) Redif",
+        "D) Cinaslı kafiye"
+      ],
+      "answer": 2,
+      "explanation": "Görev ve anlamca özdeş tekrar eden ek/sözcükler rediftir; kafiye rediften önceki ses benzerliğidir.",
+      "sourceName": "MEB TYMM · 9. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_f9_1",
+      "grade": "9",
+      "subject": "Fizik",
+      "outcomeCode": "FIZ.9.2.1",
+      "difficulty": "Orta",
+      "stem": "Aşağıdaki fiziksel büyüklüklerden hangisi hem TEMEL hem de SKALER bir büyüklüktür?",
+      "options": [
+        "A) Kuvvet",
+        "B) Hız",
+        "C) Sıcaklık",
+        "D) İvme"
+      ],
+      "answer": 2,
+      "explanation": "Sıcaklık (SI birimi Kelvin) KISAMUZ temel büyüklüklerinden biridir ve yönsüz (skaler) büyüklüktür.",
+      "sourceName": "MEB TYMM · 9. Sınıf Havuzu",
+      "sourceUrl": "https://tymm.meb.gov.tr/"
+    },
+    {
+      "id": "q_e10_1",
+      "grade": "10",
+      "subject": "Türk Dili ve Edebiyatı",
+      "outcomeCode": "EDE.10.2.1",
+      "difficulty": "Orta",
+      "stem": "Aşağıdakilerden hangisi İslamiyet öncesi Türk edebiyatına ait DOĞAL destanlardan biridir?",
+      "options": [
+        "A) Üç Şehitler Destanı",
+        "B) Oğuz Kağan Destanı",
+        "C) Kuvayı Milliye Destanı",
+        "D) Kurtarılmış Kudüs"
+      ],
+      "answer": 1,
+      "explanation": "Oğuz Kağan Destanı Hun dönemine ait anonim (doğal) Türk destanıdır; diğerleri şairi belli yapay destanlardır.",
+      "sourceName": "MEB EBA/MEBİ · 10. Sınıf Havuzu",
+      "sourceUrl": "https://mebi.eba.gov.tr/"
+    },
+    {
+      "id": "q_f11_1",
+      "grade": "11",
+      "subject": "Fizik",
+      "outcomeCode": "FIZ.11.1.1",
+      "difficulty": "Orta",
+      "stem": "Doğrusal yolda aynı yönde 25 m/s hızla giden K aracındaki gözlemci, 15 m/s hızla giden L aracını hangi hızla ve yönde gidiyor görür?",
+      "options": [
+        "A) Aynı yönde 40 m/s",
+        "B) Zıt yönde 10 m/s",
+        "C) Aynı yönde 10 m/s",
+        "D) Duruyor (0 m/s)"
+      ],
+      "answer": 1,
+      "explanation": "v_bağıl = v_L - v_K = 15 - 25 = -10 m/s → K aracındaki gözlemci L'yi hareket yönüne zıt yönde 10 m/s görür.",
+      "sourceName": "MEB EBA/MEBİ · 11. Sınıf Havuzu",
+      "sourceUrl": "https://mebi.eba.gov.tr/"
+    },
+    {
+      "id": "q_k11_1",
+      "grade": "11",
+      "subject": "Kimya",
+      "outcomeCode": "KIM.11.1.1",
+      "difficulty": "Orta",
+      "stem": "Temel hâl elektron dizilimi 1s² 2s² 2p⁶ 3s² 3p³ şeklinde olan nötr X elementinin periyodik sistemdeki yeri neresidir?",
+      "options": [
+        "A) 3. periyot 3A grubu",
+        "B) 3. periyot 5A grubu",
+        "C) 2. periyot 5A grubu",
+        "D) 3. periyot 5B grubu"
+      ],
+      "answer": 1,
+      "explanation": "En büyük baş kuantum sayısı 3 (3. periyot); değerlik elektronları 3s² 3p³ = 5 elektron ve p ile bittiği için 5A grubudur.",
+      "sourceName": "MEB EBA/MEBİ · 11. Sınıf Havuzu",
+      "sourceUrl": "https://mebi.eba.gov.tr/"
     }
   ],
   "schedulePresets": {
     "8": [
-      { "day": 0, "time": "08:30–10:00", "subject": "Matematik", "unit": "Üslü İfadeler", "outcomeCode": "MAT.8.1.2", "slotType": "okul" },
-      { "day": 0, "time": "10:15–11:45", "subject": "Türkçe", "unit": "Paragrafta Anlam ve Sözel Mantık", "outcomeCode": "T.8.3.5", "slotType": "okul" },
-      { "day": 0, "time": "17:30–18:30", "subject": "Matematik", "unit": "Üslü İfadeler · 15 Soru Tekrar", "outcomeCode": "MAT.8.1.2", "slotType": "bireysel" },
-      { "day": 1, "time": "08:30–10:00", "subject": "Fen Bilimleri", "unit": "DNA ve Genetik Kod", "outcomeCode": "FB.8.2.1", "slotType": "okul" },
-      { "day": 1, "time": "10:15–11:45", "subject": "Matematik", "unit": "Kareköklü İfadeler", "outcomeCode": "MAT.8.1.3", "slotType": "okul" },
-      { "day": 1, "time": "16:30–18:00", "subject": "Fen Bilimleri", "unit": "DNA Çaprazlama Etüdü", "outcomeCode": "FB.8.2.1", "slotType": "etut" },
-      { "day": 2, "time": "08:30–10:00", "subject": "Türkçe", "unit": "Fiilimsiler ve Cümlenin Ögeleri", "outcomeCode": "T.8.4.2", "slotType": "okul" },
-      { "day": 2, "time": "10:15–11:45", "subject": "İnkılap Tarihi", "unit": "Millî Uyanış", "outcomeCode": "ITA.8.2.3", "slotType": "okul" },
-      { "day": 2, "time": "17:30–18:45", "subject": "Matematik", "unit": "Kareköklü İfadeler · Sarmal Tekrar", "outcomeCode": "MAT.8.1.3", "slotType": "bireysel" },
-      { "day": 3, "time": "08:30–10:00", "subject": "Fen Bilimleri", "unit": "Basınç", "outcomeCode": "FB.8.3.1", "slotType": "okul" },
-      { "day": 3, "time": "10:15–11:45", "subject": "İngilizce", "unit": "In the Kitchen & Teen Life", "outcomeCode": "ING.8.3.1", "slotType": "okul" },
-      { "day": 3, "time": "17:30–18:45", "subject": "Fen Bilimleri", "unit": "Basınç Deney Yorumlama", "outcomeCode": "FB.8.3.1", "slotType": "bireysel" },
-      { "day": 4, "time": "08:30–10:00", "subject": "Matematik", "unit": "Veri Analizi ve Olasılık", "outcomeCode": "MAT.8.2.1", "slotType": "okul" },
-      { "day": 4, "time": "15:30–17:00", "subject": "Türkçe", "unit": "Süreli Paragraf Etüdü", "outcomeCode": "T.8.3.5", "slotType": "etut" },
-      { "day": 5, "time": "10:00–12:00", "subject": "Matematik", "unit": "Haftalık LGS Kazanım Denemesi + Analiz", "outcomeCode": "MAT.8.1.2", "slotType": "bireysel" }
+      {
+        "day": 0,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Üslü İfadeler",
+        "outcomeCode": "MAT.8.1.2",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "10:15–11:45",
+        "subject": "Türkçe",
+        "unit": "Paragrafta Anlam ve Sözel Mantık",
+        "outcomeCode": "T.8.3.5",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "17:30–18:30",
+        "subject": "Matematik",
+        "unit": "Üslü İfadeler · 15 Soru Tekrar",
+        "outcomeCode": "MAT.8.1.2",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 1,
+        "time": "08:30–10:00",
+        "subject": "Fen Bilimleri",
+        "unit": "DNA ve Genetik Kod",
+        "outcomeCode": "FB.8.2.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 1,
+        "time": "10:15–11:45",
+        "subject": "Matematik",
+        "unit": "Kareköklü İfadeler",
+        "outcomeCode": "MAT.8.1.3",
+        "slotType": "okul"
+      },
+      {
+        "day": 1,
+        "time": "16:30–18:00",
+        "subject": "Fen Bilimleri",
+        "unit": "DNA Çaprazlama Etüdü",
+        "outcomeCode": "FB.8.2.1",
+        "slotType": "etut"
+      },
+      {
+        "day": 2,
+        "time": "08:30–10:00",
+        "subject": "Türkçe",
+        "unit": "Fiilimsiler ve Cümlenin Ögeleri",
+        "outcomeCode": "T.8.4.2",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "10:15–11:45",
+        "subject": "İnkılap Tarihi",
+        "unit": "Millî Uyanış",
+        "outcomeCode": "ITA.8.2.3",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "17:30–18:45",
+        "subject": "Matematik",
+        "unit": "Kareköklü İfadeler · Sarmal Tekrar",
+        "outcomeCode": "MAT.8.1.3",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 3,
+        "time": "08:30–10:00",
+        "subject": "Fen Bilimleri",
+        "unit": "Basınç",
+        "outcomeCode": "FB.8.3.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 3,
+        "time": "10:15–11:45",
+        "subject": "İngilizce",
+        "unit": "In the Kitchen & Teen Life",
+        "outcomeCode": "ING.8.3.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 3,
+        "time": "17:30–18:45",
+        "subject": "Fen Bilimleri",
+        "unit": "Basınç Deney Yorumlama",
+        "outcomeCode": "FB.8.3.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 4,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Veri Analizi ve Olasılık",
+        "outcomeCode": "MAT.8.2.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 4,
+        "time": "15:30–17:00",
+        "subject": "Türkçe",
+        "unit": "Süreli Paragraf Etüdü",
+        "outcomeCode": "T.8.3.5",
+        "slotType": "etut"
+      },
+      {
+        "day": 5,
+        "time": "10:00–12:00",
+        "subject": "Matematik",
+        "unit": "Haftalık LGS Kazanım Denemesi + Analiz",
+        "outcomeCode": "MAT.8.1.2",
+        "slotType": "bireysel"
+      }
     ],
     "12": [
-      { "day": 0, "time": "08:30–10:15", "subject": "TYT/AYT Matematik", "unit": "Logaritma ve Problemler", "outcomeCode": "MAT.12.1.1", "slotType": "okul" },
-      { "day": 0, "time": "10:30–12:00", "subject": "TYT Türkçe", "unit": "Paragrafta Yapı ve Anlam Akışı", "outcomeCode": "TRK.12.1.1", "slotType": "okul" },
-      { "day": 1, "time": "08:30–10:15", "subject": "AYT Fizik", "unit": "Çembersel Hareket", "outcomeCode": "FIZ.12.2.1", "slotType": "okul" },
-      { "day": 2, "time": "17:00–19:00", "subject": "TYT/AYT Matematik", "unit": "Süreli Problem + Logaritma Tekrarı", "outcomeCode": "MAT.12.1.1", "slotType": "bireysel" },
-      { "day": 3, "time": "16:30–18:30", "subject": "AYT Fizik", "unit": "Kuvvet & Çembersel Hareket Etüdü", "outcomeCode": "FIZ.12.2.1", "slotType": "etut" },
-      { "day": 5, "time": "10:00–13:00", "subject": "TYT/AYT Matematik", "unit": "Haftalık TYT/AYT Deneme + Hata Defteri", "outcomeCode": "MAT.12.1.1", "slotType": "bireysel" }
+      {
+        "day": 0,
+        "time": "08:30–10:15",
+        "subject": "TYT/AYT Matematik",
+        "unit": "Logaritma ve Problemler",
+        "outcomeCode": "MAT.12.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "10:30–12:00",
+        "subject": "TYT Türkçe",
+        "unit": "Paragrafta Yapı ve Anlam Akışı",
+        "outcomeCode": "TRK.12.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 1,
+        "time": "08:30–10:15",
+        "subject": "AYT Fizik",
+        "unit": "Çembersel Hareket",
+        "outcomeCode": "FIZ.12.2.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "17:00–19:00",
+        "subject": "TYT/AYT Matematik",
+        "unit": "Süreli Problem + Logaritma Tekrarı",
+        "outcomeCode": "MAT.12.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 3,
+        "time": "16:30–18:30",
+        "subject": "AYT Fizik",
+        "unit": "Kuvvet & Çembersel Hareket Etüdü",
+        "outcomeCode": "FIZ.12.2.1",
+        "slotType": "etut"
+      },
+      {
+        "day": 5,
+        "time": "10:00–13:00",
+        "subject": "TYT/AYT Matematik",
+        "unit": "Haftalık TYT/AYT Deneme + Hata Defteri",
+        "outcomeCode": "MAT.12.1.1",
+        "slotType": "bireysel"
+      }
+    ],
+    "3": [
+      {
+        "day": 0,
+        "time": "09:00–10:30",
+        "subject": "Matematik",
+        "unit": "Doğal Sayılar ve Dört İşlem",
+        "outcomeCode": "MAT.3.1.2",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "16:30–17:00",
+        "subject": "Türkçe",
+        "unit": "20 dk Sesli Kitap Okuma + 5N1K",
+        "outcomeCode": "T.3.3.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 1,
+        "time": "09:00–10:30",
+        "subject": "Türkçe",
+        "unit": "Okuduğunu Anlama ve Ana Fikir",
+        "outcomeCode": "T.3.3.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 1,
+        "time": "16:30–17:05",
+        "subject": "Matematik",
+        "unit": "Günlük 8 Problem Pekiştirme",
+        "outcomeCode": "MAT.3.1.2",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 2,
+        "time": "09:00–10:30",
+        "subject": "Fen Bilimleri",
+        "unit": "Beş Duyumuz ve Maddeyi Tanıyalım",
+        "outcomeCode": "FB.3.2.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 3,
+        "time": "16:30–17:00",
+        "subject": "Fen Bilimleri",
+        "unit": "Resimli Özet & Deney Defteri",
+        "outcomeCode": "FB.3.2.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 4,
+        "time": "09:00–10:30",
+        "subject": "Matematik",
+        "unit": "Haftalık Problem Tekrarı",
+        "outcomeCode": "MAT.3.1.2",
+        "slotType": "okul"
+      },
+      {
+        "day": 5,
+        "time": "10:30–11:15",
+        "subject": "Türkçe",
+        "unit": "Hafta Sonu Okuma & Mini Tarama",
+        "outcomeCode": "T.3.3.1",
+        "slotType": "bireysel"
+      }
+    ],
+    "4": [
+      {
+        "day": 0,
+        "time": "09:00–10:30",
+        "subject": "Matematik",
+        "unit": "Kesirler ve Doğal Sayılarla İşlemler",
+        "outcomeCode": "MAT.4.1.4",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "17:00–17:40",
+        "subject": "Matematik",
+        "unit": "Kesirler Defter Tekrarı + 10 Soru",
+        "outcomeCode": "MAT.4.1.4",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 1,
+        "time": "09:00–10:30",
+        "subject": "Türkçe",
+        "unit": "Paragrafta Anlam ve Noktalama",
+        "outcomeCode": "T.4.3.2",
+        "slotType": "okul"
+      },
+      {
+        "day": 1,
+        "time": "17:00–17:35",
+        "subject": "Türkçe",
+        "unit": "20 dk Kitap Okuma + 1 Paragraf Testi",
+        "outcomeCode": "T.4.3.2",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 2,
+        "time": "09:00–10:30",
+        "subject": "Fen Bilimleri",
+        "unit": "Besinlerimiz ve Kuvvetin Etkileri",
+        "outcomeCode": "FB.4.2.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 3,
+        "time": "17:00–17:40",
+        "subject": "Fen Bilimleri",
+        "unit": "Yazılıya Hazırlık Kavram Kartları",
+        "outcomeCode": "FB.4.2.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 4,
+        "time": "09:00–10:30",
+        "subject": "Matematik",
+        "unit": "Kesir Problemleri Uygulama",
+        "outcomeCode": "MAT.4.1.4",
+        "slotType": "okul"
+      },
+      {
+        "day": 5,
+        "time": "10:30–11:30",
+        "subject": "Matematik",
+        "unit": "Haftalık Okul Başarısı Kazanım Taraması",
+        "outcomeCode": "MAT.4.1.4",
+        "slotType": "bireysel"
+      }
+    ],
+    "5": [
+      {
+        "day": 0,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Doğal Sayılar ve Kesirler (TYMM)",
+        "outcomeCode": "MAT.5.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "17:15–18:00",
+        "subject": "Matematik",
+        "unit": "Aynı Gün Defter Tekrarı + 12 Soru",
+        "outcomeCode": "MAT.5.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 1,
+        "time": "08:30–10:00",
+        "subject": "Türkçe",
+        "unit": "Söz Varlığı ve Metin Anlama (TYMM)",
+        "outcomeCode": "T.5.3.2",
+        "slotType": "okul"
+      },
+      {
+        "day": 1,
+        "time": "17:15–18:00",
+        "subject": "Türkçe",
+        "unit": "25 dk Kitap + Sözcükte Anlam Testi",
+        "outcomeCode": "T.5.3.2",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 2,
+        "time": "08:30–10:00",
+        "subject": "Fen Bilimleri",
+        "unit": "Gökyüzündeki Komşularımız ve Kuvvet",
+        "outcomeCode": "FB.5.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 3,
+        "time": "17:15–18:00",
+        "subject": "Fen Bilimleri",
+        "unit": "Dinamometre & Yazılı Hazırlık Tekrarı",
+        "outcomeCode": "FB.5.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 4,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Denk Kesirler Uygulama",
+        "outcomeCode": "MAT.5.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 5,
+        "time": "10:30–11:45",
+        "subject": "Matematik",
+        "unit": "Haftalık MEB Ortak Yazılı Provası",
+        "outcomeCode": "MAT.5.1.1",
+        "slotType": "bireysel"
+      }
+    ],
+    "6": [
+      {
+        "day": 0,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Çarpanlar, Katlar ve Bölünebilme",
+        "outcomeCode": "MAT.6.1.2",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "17:30–18:15",
+        "subject": "Matematik",
+        "unit": "Bölünebilme Kuralları + 15 Soru",
+        "outcomeCode": "MAT.6.1.2",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 1,
+        "time": "08:30–10:00",
+        "subject": "Türkçe",
+        "unit": "Sözcük Yapısı ve Cümlede Anlam",
+        "outcomeCode": "T.6.3.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "08:30–10:00",
+        "subject": "Fen Bilimleri",
+        "unit": "Vücudumuzdaki Sistemler ve Kuvvet",
+        "outcomeCode": "FB.6.2.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "17:30–18:15",
+        "subject": "Fen Bilimleri",
+        "unit": "Bileşke Kuvvet Yazılı Tekrarı",
+        "outcomeCode": "FB.6.2.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 3,
+        "time": "16:30–17:30",
+        "subject": "Türkçe",
+        "unit": "Yapım/Çekim Eki Etüdü",
+        "outcomeCode": "T.6.3.1",
+        "slotType": "etut"
+      },
+      {
+        "day": 4,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Asal Çarpanlar Uygulaması",
+        "outcomeCode": "MAT.6.1.2",
+        "slotType": "okul"
+      },
+      {
+        "day": 5,
+        "time": "10:30–12:00",
+        "subject": "Matematik",
+        "unit": "Haftalık Yazılı & Kazanım Taraması",
+        "outcomeCode": "MAT.6.1.2",
+        "slotType": "bireysel"
+      }
+    ],
+    "7": [
+      {
+        "day": 0,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Tam Sayılarla İşlemler",
+        "outcomeCode": "MAT.7.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "17:30–18:20",
+        "subject": "Matematik",
+        "unit": "Tam Sayı İşaret Kuralları + 15 Soru",
+        "outcomeCode": "MAT.7.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 1,
+        "time": "08:30–10:00",
+        "subject": "Fen Bilimleri",
+        "unit": "Hücre ve Bölünmeler",
+        "outcomeCode": "FB.7.2.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "08:30–10:00",
+        "subject": "Türkçe",
+        "unit": "Fiillerde Kip ve Paragraf",
+        "outcomeCode": "T.7.3.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "17:30–18:20",
+        "subject": "Fen Bilimleri",
+        "unit": "Mitoz–Mayoz Karşılaştırma Tablosu",
+        "outcomeCode": "FB.7.2.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 3,
+        "time": "16:30–17:45",
+        "subject": "Matematik",
+        "unit": "LGS Temeli Yeni Nesil Problem Etüdü",
+        "outcomeCode": "MAT.7.1.1",
+        "slotType": "etut"
+      },
+      {
+        "day": 4,
+        "time": "17:30–18:15",
+        "subject": "Türkçe",
+        "unit": "Fiil Kipleri + 15 Paragraf Sorusu",
+        "outcomeCode": "T.7.3.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 5,
+        "time": "10:00–11:30",
+        "subject": "Matematik",
+        "unit": "Haftalık Okul Başarısı & Kazanım Taraması",
+        "outcomeCode": "MAT.7.1.1",
+        "slotType": "bireysel"
+      }
+    ],
+    "9": [
+      {
+        "day": 0,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Gerçek Sayılar, Kümeler ve Denklemler (TYMM)",
+        "outcomeCode": "MAT.9.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "17:30–18:30",
+        "subject": "Matematik",
+        "unit": "Eşitsizlik & Denklem OBP Tekrarı",
+        "outcomeCode": "MAT.9.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 1,
+        "time": "08:30–10:00",
+        "subject": "Fizik",
+        "unit": "Fizik Bilimi, Kuvvet ve Hareket (TYMM)",
+        "outcomeCode": "FIZ.9.2.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "08:30–10:00",
+        "subject": "Türk Dili ve Edebiyatı",
+        "unit": "Edebiyata Giriş, Hikâye ve Şiir",
+        "outcomeCode": "EDE.9.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "17:30–18:30",
+        "subject": "Fizik",
+        "unit": "Temel Büyüklükler & Hız-Sürat Yazılı Hazırlığı",
+        "outcomeCode": "FIZ.9.2.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 3,
+        "time": "17:30–18:20",
+        "subject": "Türk Dili ve Edebiyatı",
+        "unit": "Şiirde Ahenk (Redif-Kafiye) Uygulaması",
+        "outcomeCode": "EDE.9.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 4,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Birinci Dereceden Denklemler",
+        "outcomeCode": "MAT.9.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 5,
+        "time": "10:30–12:00",
+        "subject": "Matematik",
+        "unit": "Haftalık OBP & Yazılı Kazanım Taraması",
+        "outcomeCode": "MAT.9.1.1",
+        "slotType": "bireysel"
+      }
+    ],
+    "10": [
+      {
+        "day": 0,
+        "time": "08:30–10:00",
+        "subject": "Matematik",
+        "unit": "Fonksiyonlar",
+        "outcomeCode": "MAT.10.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "17:30–18:30",
+        "subject": "Matematik",
+        "unit": "Fonksiyon Grafiği & Değer Bulma (15 Soru)",
+        "outcomeCode": "MAT.10.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 1,
+        "time": "08:30–10:00",
+        "subject": "Kimya",
+        "unit": "Kimyanın Temel Kanunları ve Mol",
+        "outcomeCode": "KIM.10.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "08:30–10:00",
+        "subject": "Türk Dili ve Edebiyatı",
+        "unit": "Destan, Roman ve Fiilimsiler",
+        "outcomeCode": "EDE.10.2.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "17:30–18:30",
+        "subject": "Kimya",
+        "unit": "Mol Kavramı Yazılı Soruları",
+        "outcomeCode": "KIM.10.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 3,
+        "time": "17:30–18:20",
+        "subject": "Türk Dili ve Edebiyatı",
+        "unit": "Destan & Fiilimsi Tekrarı",
+        "outcomeCode": "EDE.10.2.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 5,
+        "time": "10:30–12:00",
+        "subject": "Matematik",
+        "unit": "Haftalık OBP Yazılı Taraması",
+        "outcomeCode": "MAT.10.1.1",
+        "slotType": "bireysel"
+      }
+    ],
+    "11": [
+      {
+        "day": 0,
+        "time": "08:30–10:15",
+        "subject": "Matematik",
+        "unit": "Trigonometri",
+        "outcomeCode": "MAT.11.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 0,
+        "time": "17:30–18:45",
+        "subject": "Matematik",
+        "unit": "Birim Çember & Özdeşlikler + 20 Soru",
+        "outcomeCode": "MAT.11.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 1,
+        "time": "08:30–10:15",
+        "subject": "Fizik",
+        "unit": "Vektörler ve Bağıl Hareket",
+        "outcomeCode": "FIZ.11.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "08:30–10:15",
+        "subject": "Kimya",
+        "unit": "Modern Atom Teorisi",
+        "outcomeCode": "KIM.11.1.1",
+        "slotType": "okul"
+      },
+      {
+        "day": 2,
+        "time": "17:30–18:30",
+        "subject": "Fizik",
+        "unit": "Bağıl Hareket Yazılı + AYT Temeli",
+        "outcomeCode": "FIZ.11.1.1",
+        "slotType": "bireysel"
+      },
+      {
+        "day": 3,
+        "time": "16:30–18:00",
+        "subject": "Kimya",
+        "unit": "Elektron Dizilimi & Periyodik Özellik Etüdü",
+        "outcomeCode": "KIM.11.1.1",
+        "slotType": "etut"
+      },
+      {
+        "day": 5,
+        "time": "10:00–12:00",
+        "subject": "Matematik",
+        "unit": "11. Sınıf OBP + TYT Temel Taraması",
+        "outcomeCode": "MAT.11.1.1",
+        "slotType": "bireysel"
+      }
     ]
   }
 }
