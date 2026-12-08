@@ -121,6 +121,39 @@ p{max-width:78ch;margin:0 0 10px;color:#493d50}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:11px;margin-top:12px}
 label.field{display:grid;gap:4px;font-size:12.6px;font-weight:750;color:#481332;min-width:0}
 label.field input,label.field select{width:100%;min-width:0;max-width:100%;padding:8px 11px;border:1px solid #d7c3d0;border-radius:9px;font:14px inherit;color:#261d2b;background:#fff}
+/* Smart Coaching Panels (Yazılı Notları + Okul Ders Programı + Hedef Tempo) */
+.smart-panel{margin-top:14px;border:1px solid #e2d1dc;border-radius:14px;background:#fdfafc;padding:14px 16px}
+.smart-panel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.smart-panel-head h3{margin:0;font-size:15.5px;color:#481332}
+.smart-panel-sub{font-size:13px;color:#5a4d60;margin:0 0 10px;max-width:none}
+.mini-actions{display:flex;flex-wrap:wrap;gap:6px}
+.mini-btn{padding:5px 10px;border-radius:8px;border:1px solid #d5bfd0;background:#fff;color:#481332;font:700 12.2px inherit;cursor:pointer}
+.mini-btn:hover{background:#f7ebf2;border-color:#761c4c}
+.grades-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:9px}
+.grade-card{background:#fff;border:1px solid #e7d9e3;border-radius:11px;padding:9px 10px;display:grid;gap:5px}
+.grade-card label{font-size:12.4px;font-weight:800;color:#261d2b}
+.grade-card input{width:100%;padding:6px 8px;border:1px solid #d7c3d0;border-radius:8px;font:700 14px inherit;color:#261d2b}
+.grade-tag{font-size:11.3px;font-weight:800;padding:2px 7px;border-radius:999px;justify-self:start}
+.grade-tag.crit{background:#fee2e2;color:#991b1b}
+.grade-tag.warn{background:#fef3c7;color:#92400e}
+.grade-tag.mid{background:#e0f2fe;color:#075985}
+.grade-tag.ok{background:#dcfce7;color:#166534}
+.grade-tag.empty{background:#f3edf2;color:#64556a}
+.school-sched-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,182px),1fr));gap:9px}
+.day-col{background:#fff;border:1px solid #e7d9e3;border-radius:11px;padding:9px 10px}
+.day-col-title{font-size:12.8px;font-weight:800;color:#481332;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.day-chips{display:flex;flex-wrap:wrap;gap:5px}
+.subj-chip{padding:4px 8px;border-radius:999px;border:1px solid #d7c3d0;background:#fff;color:#4a3d50;font:700 11.7px inherit;cursor:pointer;transition:all .12s}
+.subj-chip:hover{border-color:#761c4c;background:#faf0f6}
+.subj-chip.active{background:#761c4c;border-color:#761c4c;color:#fff}
+.target-banner{margin-top:14px;border-radius:13px;padding:13px 16px;border:1.5px solid #d7c3d0;background:#faf4f8;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.target-banner.warn{background:#fff7ed;border-color:#fdba74;color:#7c2d12}
+.target-banner.ok{background:#f0fdf4;border-color:#86efac;color:#14532d}
+.target-banner.high{background:#eff6ff;border-color:#93c5fd;color:#1e3a8a}
+.target-banner-text{font-size:13.4px;line-height:1.48;flex:1 1 280px}
+.target-banner-text strong{display:block;font-size:14.2px;margin-bottom:2px}
+.deneme-tips{margin:8px 0 0;padding-left:18px;display:grid;gap:5px}
+.deneme-tips li{font-size:13.2px;line-height:1.48}
 /* Topic Tracker */
 .topic-stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .t-pill{font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px;background:#f5edf3;color:#481332}
@@ -157,7 +190,7 @@ details.faq-item summary{font-weight:750;color:#261d2b;cursor:pointer;font-size:
 details.faq-item p{margin:9px 0 0;font-size:14.2px;color:#493d50;max-width:none}
 .toast{position:fixed;right:18px;bottom:84px;z-index:60;background:#481332;color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;font-weight:600;box-shadow:0 8px 24px #0003}
 footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#fff;font-size:14px}
-@media(max-width:768px){header{position:static}section,[id]{scroll-margin-top:16px}section{padding:16px}.a4-preview{padding:15px}}
+@media(max-width:768px){header{position:static}section,[id]{scroll-margin-top:16px}section{padding:16px}.a4-preview{padding:15px}.smart-panel{padding:12px}}
 @media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}section{border:0;padding:0;margin:0;box-shadow:none}.a4-preview{border:0;box-shadow:none;padding:0;margin:0}}
 </style>
 </head>
@@ -177,28 +210,28 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 
 <main id="icerik">
   <div class="hero no-print">
-    <div class="eyebrow">KapsaRota · Öğrenci &amp; Koçluk Çalışma Merkezi · 2026–2027</div>
-    <h1>Kişisel Haftalık Çalışma Planı ve Entegre LGS Konu Takibi</h1>
-    <p>LGS, TYT ve AYT için gün gün (Pazartesi–Pazar) <strong>konu tekrarı, bağımsız soru çözümü, yanlış analizi ve mola/dinlenme dengesiyle</strong> somut bloklar oluşturun. LGS konu takibinde işaretlenen eksik konular otomatik olarak haftalık plana ve koçluk önerisine yansır.</p>
+    <div class="eyebrow">KapsaRota · Akıllı Öğrenci &amp; Koçluk Çalışma Merkezi · 2026–2027</div>
+    <h1>Okul Programına, Yazılı Notlarına ve Hedef Lise / Üniversiteye Göre Kişisel Çalışma Planı</h1>
+    <p>Öğrencinin <strong>haftalık okul ders programını</strong>, <strong>yazılı notlarını</strong> ve <strong>kazanmak istediği lise / üniversite hedefini</strong> girin; motor zayıf derslere otomatik yoğunluk versin, okulda işlenen dersleri aynı gün tekrara alsın, hedefe göre minimum çalışma temposunu hesaplasın ve <strong>denemelerde dikkat edilmesi gereken kritik noktaları</strong> A4 Word (<code>.docx</code>) çıktısına işlesin.</p>
     <div class="hero-badges">
       <span class="hero-badge">🔒 %100 Tarayıcınızda · localStorage Korumalı</span>
-      <span class="hero-badge">🎯 LGS · TYT · AYT (Sayısal / EA / Sözel)</span>
-      <span class="hero-badge">🔗 35 Konuluk LGS Takibi ↔ Otomatik Plan</span>
-      <span class="hero-badge">📄 Haftalık Plan + Gelişim Föyü (.docx)</span>
+      <span class="hero-badge">🏫 Okul Ders Programı ↔ Aynı Gün Tekrar</span>
+      <span class="hero-badge">📊 Yazılı Notuna Göre Otomatik Öncelik</span>
+      <span class="hero-badge">🎯 Hedef Lise / Üniversite Tempo &amp; Deneme Rehberi</span>
     </div>
     <div class="hero-links">
-      <a href="#plan-motoru">Haftalık Çalışma Planı</a>
-      <a href="#lgs-konu-takibi">Entegre LGS Konu Takibi (35 Konu)</a>
-      <a href="#ilgili-kocluk">Deneme &amp; Net Araçları</a>
-      <a href="#sss">Sık Sorulanlar</a>
+      <a href="#plan-motoru">Akıllı Çalışma Planı</a>
+      <a href="#yazili-panel">Yazılı Notları</a>
+      <a href="#okul-program-panel">Okul Ders Programı</a>
+      <a href="#lgs-konu-takibi">LGS Konu Takibi (35 Konu)</a>
     </div>
   </div>
 
   <!-- BÖLÜM 1: KURUM/ÖĞRENCİ BİLGİLERİ & HAFTALIK PLAN MOTORU -->
   <section id="plan-motoru" aria-labelledby="planBaslik">
     <div class="no-print">
-      <div class="eyebrow" style="color:#761c4c">1. Bölüm · Kurum / Öğrenci Anteti ve Sınav Yoğunluk Ayarları</div>
-      <h2 id="planBaslik">Pazartesi–Pazar Somut Çalışma Bloklarını Oluşturun</h2>
+      <div class="eyebrow" style="color:#761c4c">1. Bölüm · Hedef Lise / Üniversite, Kurum Anteti ve Tempo Ayarları</div>
+      <h2 id="planBaslik">Pazartesi–Pazar Akıllı Çalışma Bloklarını Oluşturun</h2>
       <div class="form-grid">
         <label class="field">Okul / Kurum Adı (A4 Antet)
           <input type="text" id="cSchool" value="[OKUL / KURUM ADI] MÜDÜRLÜĞÜ" maxlength="90">
@@ -224,6 +257,12 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
             <option value="AYT_SOZ">AYT Sözel (TYT + AYT)</option>
           </select>
         </label>
+        <label class="field">Hedef Lise / Üniversite Kademesi
+          <select id="cTarget"></select>
+        </label>
+        <label class="field">Hayalindeki Lise / Üniversite-Bölüm (İsteğe bağlı)
+          <input type="text" id="cTargetName" placeholder="Örn: Fen Lisesi / İTÜ Bilgisayar / Ankara Hukuk" maxlength="70">
+        </label>
         <label class="field">Haftalık Çalışma Günü
           <select id="cDays">
             <option value="3">3 Gün (4 Gün Dinlenme/Hafif)</option>
@@ -239,16 +278,47 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
             <option value="120">120 dk (3 × 35 dk + 15 dk Analiz)</option>
             <option value="150" selected>150 dk (3 × 40 dk + 30 dk Analiz)</option>
             <option value="180">180 dk (4 × 40 dk + 20 dk Analiz)</option>
+            <option value="210">210 dk (4 × 45 dk + 30 dk Analiz)</option>
             <option value="240">240 dk (5 × 40 dk + 40 dk Analiz)</option>
           </select>
         </label>
-        <label class="field">1. Öncelikli (En Zayıf) Ders
+        <label class="field">1. Öncelikli Ders (Yazılı girilmezse kullanılır)
           <select id="cPri1"></select>
         </label>
-        <label class="field">2. Öncelikli Ders
+        <label class="field">2. Öncelikli Ders (Yazılı girilmezse kullanılır)
           <select id="cPri2"></select>
         </label>
       </div>
+
+      <!-- YAZILI NOTLARI İLE OTOMATİK AĞIRLIKLANDIRMA -->
+      <div class="smart-panel" id="yazili-panel">
+        <div class="smart-panel-head">
+          <h3>📊 Son Yazılı Notları (0–100) — Zayıf Derslere Otomatik Yoğunluk</h3>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn" id="fillSampleGradesBtn">Örnek Yazılı Notları Doldur</button>
+            <button type="button" class="mini-btn" id="clearGradesBtn">Notları Temizle</button>
+          </div>
+        </div>
+        <p class="smart-panel-sub">Not girilen derslerde <strong>&lt;60 Kritik (×3 ağırlık)</strong>, <strong>60–74 Destek Gerekli (×2)</strong>, <strong>75–84 Geliştir (×1.3)</strong> ve <strong>85+ Koruma</strong> katsayısı uygulanır; haftalık bloklar ve deneme tavsiyeleri otomatik buna göre şekillenir.</p>
+        <div class="grades-grid" id="gradesGrid"></div>
+        <p id="gradesAutoSummary" style="margin:9px 0 0;font-size:12.8px;font-weight:700;color:#481332;max-width:none"></p>
+      </div>
+
+      <!-- HAFTALIK OKUL DERS PROGRAMI SENKRONİZASYONU -->
+      <div class="smart-panel" id="okul-program-panel">
+        <div class="smart-panel-head">
+          <h3>🏫 Haftalık Okul Ders Programı (Pazartesi–Cuma) — Aynı Gün Tekrar Motoru</h3>
+          <div class="mini-actions">
+            <button type="button" class="mini-btn" id="loadDefaultSchedBtn">MEB Örnek Okul Programı</button>
+            <button type="button" class="mini-btn" id="clearSchedBtn">Seçimleri Temizle</button>
+          </div>
+        </div>
+        <p class="smart-panel-sub">Öğrencinin okulda o gün gördüğü dersleri işaretleyin. Plan motoru her akşam <strong>1. bloğu o gün okulda işlenen en öncelikli derse</strong> ayırır (48 saat unutmadan sıcak tekrar).</p>
+        <div class="school-sched-grid" id="schoolScheduleGrid"></div>
+      </div>
+
+      <!-- CANLI HEDEF TEMPO DEĞERLENDİRMESİ -->
+      <div class="target-banner" id="targetBanner" aria-live="polite"></div>
 
       <div class="actions">
         <button type="button" class="btn primary" id="dlPlanWord">📄 Haftalık Programı A4 Word (.docx) İndir</button>
@@ -330,6 +400,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <footer class="no-print">KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="sinav-ve-kocluk.html">Sınav ve Koçluk</a> · <a href="deneme-analizi-araci.html">Deneme Analizi</a> · <a href="veri-guvenligi.html">Gizlilik</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
+<script src="kr-docx.js"></script>
 <script>
 (function(){'use strict';
 
@@ -341,6 +412,120 @@ const EXAM_SUBJECTS = {
   AYT_SOZ:['AYT Edebiyat','AYT Tarih','AYT Coğrafya','AYT Felsefe / Din','TYT Türkçe','TYT Sosyal']
 };
 
+const EXAM_TARGETS = {
+  LGS: [
+    { id:'lgs_fen', label:'Fen Lisesi / Üst Proje (%1–%3 Dilim)', recDays:6, recMins:180, recQ:110, recDeneme:'Haftada 1 genel + 2 branş (Mat/Fen) denemesi', targetNet:'78–86 / 90 net',
+      coreTip:'LGS’de Matematik, Türkçe ve Fen katsayısı 4’tür (%85+ etki). %1–%3 dilim için Matematik’te 16+ net ve Fen’de 18+ net bandı şarttır; ilk turda 2 dakikayı aşan yeni nesil soruyu işaretleyip turlama yap.' },
+    { id:'lgs_proje', label:'Proje Anadolu Lisesi (%4–%10 Dilim)', recDays:6, recMins:150, recQ:85, recDeneme:'Haftada 1 genel + 1 branş denemesi', targetNet:'68–77 / 90 net',
+      coreTip:'Proje Anadolu bandında Türkçe paragraf hızı ve Fen neti puanı sırtlar; Matematik’te yapabildiğin 12–15 temel+orta yeni nesil soruyu hatasız çıkarmak yanlışla net kaybetmekten çok daha kritiktir.' },
+    { id:'lgs_nitelikli', label:'Nitelikli Anadolu / Sosyal Bilimler (%11–%20)', recDays:5, recMins:120, recQ:65, recDeneme:'2 haftada 1 genel + haftada 1 branş denemesi', targetNet:'55–67 / 90 net',
+      coreTip:'Sözel bölümde (Türkçe + İnkılap + Din + İngilizce) 40+ net güvenliği oluşturmadan sayısalda riske girme; bilmediğin soruyu boş bırakmak (3 yanlış 1 doğru kuralı) netini doğrudan korur.' },
+    { id:'lgs_obp', label:'Yerel Yerleştirme / OBP & Yazılı Güçlendirme', recDays:5, recMins:90, recQ:45, recDeneme:'Haftalık yazılı provası + kazanım kavrama testi', targetNet:'Yazılı ortalaması ≥ 85 (OBP)',
+      coreTip:'Yerel yerleştirmede 6–7–8. sınıf OBP ortalaması belirleyicidir. Önceliğin yazılı notu 70 altındaki dersleri okulda işlendiği gün tekrar ederek 85+ bandına çekmektir.' }
+  ],
+  TYT: [
+    { id:'tyt_top', label:'Yüksek TYT / İlk 50.000 Temeli (90+ Net)', recDays:6, recMins:180, recQ:120, recDeneme:'Haftada 1 TYT genel + 3 Türkçe/Mat branş', targetNet:'90–105 / 120 net',
+      coreTip:'TYT 165 dakikalık bir süre yönetim sınavıdır: Türkçe’yi 42–45 dakikada bitirip Matematiğe en az 65 dakika ayırmadan 90+ net sürdürülemez.' },
+    { id:'tyt_mid', label:'Güçlü TYT / Sağlık & Teknik Önlisans (65–85 Net)', recDays:5, recMins:150, recQ:85, recDeneme:'Haftada 1 TYT genel deneme', targetNet:'65–85 / 120 net',
+      coreTip:'TYT Türkçe + Sosyal’den 45+ net tabanı kurup Matematik’te İlk 12 Konu ve Problem rutinini sabitlemek en hızlı net artışını verir.' },
+    { id:'tyt_base', label:'TYT Temel Kurma / 2 Yıllık Programlar (45–64 Net)', recDays:5, recMins:120, recQ:60, recDeneme:'2 haftada 1 TYT genel + günlük 20 paragraf', targetNet:'45–64 / 120 net',
+      coreTip:'Denemede zor geometri/olasılık sorularında takılmak yerine ilk 45 dakikada garantili paragraf, sosyal ve temel işlem sorularını toplayarak başla.' }
+  ],
+  AYT_SAY: [
+    { id:'say_tip', label:'Tıp / Diş / Üst Mühendislik (İlk 15.000 SAY)', recDays:6, recMins:240, recQ:140, recDeneme:'Haftada 1 TYT + 1 AYT genel + 2 AYT branş', targetNet:'TYT 95+ · AYT 68–76 / 80 net',
+      coreTip:'Yerleştirme puanının %60’ı AYT’den gelir: Haftalık çalışmanın en az %60’ını AYT Matematik (Limit-Türev-İntegral) ve AYT Fen’e ayır; denemelerde 1 dikkat hatası 1.500+ sıralama oynatır.' },
+    { id:'say_muh', label:'Mühendislik / Mimarlık / Eczacılık (İlk 50.000 SAY)', recDays:6, recMins:210, recQ:115, recDeneme:'Haftada 1 TYT + 1 AYT genel deneme', targetNet:'TYT 82+ · AYT 55–65 / 80 net',
+      coreTip:'AYT Matematik’te 28+ net ve AYT Kimya–Biyoloji’de yüksek doğruluk oranı ilk 50.000’in anahtarıdır; Fizik’te yorum+formül bağını fasikül tekrarlarıyla kapat.' },
+    { id:'say_fen', label:'Hemşirelik / Mühendislik / Fen (İlk 120.000 SAY)', recDays:6, recMins:150, recQ:85, recDeneme:'2 haftada 1 tam TYT+AYT provası', targetNet:'TYT 68+ · AYT 40–52 / 80 net',
+      coreTip:'Her konuya yüzeysel bakmak yerine AYT’de en çok soru çıkan yüksek getirili üniteleri (Fonksiyon, Parabol, Organik Kimya, Sistemler) tam bitirip deneme analizine taşı.' }
+  ],
+  AYT_EA: [
+    { id:'ea_hukuk', label:'Top Hukuk / İşletme-İktisat (İlk 20.000 EA)', recDays:6, recMins:210, recQ:125, recDeneme:'Haftada 1 TYT + 1 AYT EA + 2 AYT Mat branş', targetNet:'TYT 85+ · AYT 60–70 / 80 net',
+      coreTip:'Eşit Ağırlık’ta ilk 20.000’i Edebiyat değil AYT Matematik belirler! Edebiyat-Tarih-Coğrafya’da 32+ net korurken AYT Matematik’i 28+ nete taşımak zorunludur.' },
+    { id:'ea_pdr', label:'PDR / Psikoloji / Hukuk (İlk 60.000 EA)', recDays:6, recMins:180, recQ:100, recDeneme:'Haftada 1 TYT + 1 AYT EA denemesi', targetNet:'TYT 72+ · AYT 48–58 / 80 net',
+      coreTip:'AYT Edebiyat (24 soru) ve Coğrafya-1 (6 soru) hızlı net kazanılan alanlardır; her gün 20 dk eser-yazar/dönem tekrarı yapıp AYT Matematik’te en az 18–22 net hedefle.' },
+    { id:'ea_genel', label:'Sınıf Öğretmenliği / İİBF / YBS (İlk 150.000 EA)', recDays:5, recMins:150, recQ:75, recDeneme:'2 haftada 1 tam TYT+AYT EA denemesi', targetNet:'TYT 60+ · AYT 35–46 / 80 net',
+      coreTip:'TYT Türkçe + AYT Edebiyat-Tarih-Coğrafya netlerini 55+ toplamda sabitle; AYT Matematik’te Polinom, 2. Dereceden Denklem, Fonksiyon ve Logaritma gibi yüksek getirili konulara odaklan.' }
+  ],
+  AYT_SOZ: [
+    { id:'soz_top', label:'Özel Eğitim / Türkçe Öğrt. / Medya (İlk 10.000 SÖZ)', recDays:6, recMins:180, recQ:115, recDeneme:'Haftada 1 TYT + 1 AYT Sözel + günlük 25 paragraf', targetNet:'TYT 72+ · AYT 62–72 / 80 net',
+      coreTip:'İlk 10.000 Sözel’de 1–2 dikkatsizlik yanlışı büyük sıralama farkı yaratır; AYT Edebiyat + Tarih-1/2 + Coğrafya’da kronoloji ve kavram haritası tekrarı ile boş bırakma disiplinini koru.' },
+    { id:'soz_ogr', label:'Okul Öncesi / Sosyal Bilgiler / İlahiyat (İlk 50.000 SÖZ)', recDays:5, recMins:150, recQ:85, recDeneme:'Haftada 1 branş + 2 haftada 1 genel deneme', targetNet:'TYT 58+ · AYT 48–60 / 80 net',
+      coreTip:'Sözel denemelerde metin uzunluğundan yorulup son 20 soruda (Felsefe/Din/Coğrafya-2) hızlanma hatası yapılır; sınavı 20’şer soruluk nefes molalarıyla yönet.' }
+  ]
+};
+
+const DEFAULT_SCHEDULES = {
+  LGS: [
+    ['Matematik','Türkçe','İnkılap Tarihi'],
+    ['Fen Bilimleri','Matematik','İngilizce'],
+    ['Türkçe','Fen Bilimleri','Din Kültürü'],
+    ['Matematik','İngilizce','İnkılap Tarihi'],
+    ['Fen Bilimleri','Türkçe','Matematik']
+  ],
+  TYT: [
+    ['TYT Matematik','TYT Türkçe','TYT Sosyal Bilimler'],
+    ['TYT Fen Bilimleri','Geometri / Problem','TYT Türkçe'],
+    ['TYT Matematik','TYT Fen Bilimleri','TYT Sosyal Bilimler'],
+    ['TYT Türkçe','Geometri / Problem','TYT Matematik'],
+    ['TYT Fen Bilimleri','TYT Matematik','TYT Türkçe']
+  ],
+  AYT_SAY: [
+    ['AYT Matematik','AYT Fizik','TYT Türkçe'],
+    ['AYT Kimya','AYT Biyoloji','TYT Matematik'],
+    ['AYT Matematik','AYT Fizik','AYT Kimya'],
+    ['AYT Biyoloji','AYT Matematik','TYT Matematik'],
+    ['AYT Fizik','AYT Kimya','TYT Türkçe']
+  ],
+  AYT_EA: [
+    ['AYT Matematik','AYT Edebiyat','TYT Türkçe'],
+    ['AYT Tarih-1','AYT Coğrafya-1','TYT Matematik'],
+    ['AYT Matematik','AYT Edebiyat','AYT Tarih-1'],
+    ['AYT Coğrafya-1','AYT Matematik','TYT Türkçe'],
+    ['AYT Edebiyat','AYT Matematik','TYT Matematik']
+  ],
+  AYT_SOZ: [
+    ['AYT Edebiyat','AYT Tarih','TYT Türkçe'],
+    ['AYT Coğrafya','AYT Felsefe / Din','TYT Sosyal'],
+    ['AYT Edebiyat','AYT Tarih','AYT Coğrafya'],
+    ['AYT Felsefe / Din','TYT Türkçe','AYT Edebiyat'],
+    ['AYT Tarih','AYT Coğrafya','TYT Sosyal']
+  ]
+};
+
+const SAMPLE_GRADES = {
+  LGS: {'Matematik':54,'Türkçe':82,'Fen Bilimleri':66,'İnkılap Tarihi':78,'Din Kültürü':90,'İngilizce':62},
+  TYT: {'TYT Matematik':56,'TYT Türkçe':78,'TYT Fen Bilimleri':64,'TYT Sosyal Bilimler':84,'Geometri / Problem':52},
+  AYT_SAY: {'AYT Matematik':58,'AYT Fizik':52,'AYT Kimya':72,'AYT Biyoloji':76,'TYT Matematik':68,'TYT Türkçe':82},
+  AYT_EA: {'AYT Matematik':55,'AYT Edebiyat':79,'AYT Tarih-1':72,'AYT Coğrafya-1':84,'TYT Matematik':64,'TYT Türkçe':81},
+  AYT_SOZ: {'AYT Edebiyat':68,'AYT Tarih':58,'AYT Coğrafya':74,'AYT Felsefe / Din':82,'TYT Türkçe':76,'TYT Sosyal':80}
+};
+
+const SUBJECT_EXAM_TIPS = {
+  'Matematik': 'Denemede 2 dakikayı aşan yeni nesil soruda inatlaşma, yanına yıldız koyup geç; ikinci turda taze gözle dön ve her yanlışın işlem mi kavram mı olduğunu Hata Defterine işle.',
+  'Türkçe': 'Paragrafta önce soru kökünü oku, olumsuz ifadelerin altını çiz; 1 soruya 1,5 dk üst sınır koy ve şıklarda kendi yorumunu değil metnin sınırını ara.',
+  'Fen Bilimleri': 'Deney ve tablo sorularında şıklara inmeden önce bağımsız–bağımlı–kontrol edilen değişkeni 5 saniyede yanına yaz; kavram yanılgılarını tek sayfalık özet karta çıkar.',
+  'İnkılap Tarihi': 'Kronoloji sırasını ve kavram eşleştirmelerini (genelge–kongre–antlaşma) karıştırmamak için soru kökündeki "yalnızca bu metne göre" uyarısına dikkat et.',
+  'İngilizce': 'Soru kökündeki "NOT / EXCEPT" ifadelerini daire içine al; her akşam 10 ünite kelimesini eş anlamlısıyla tekrar etmeden soruya geçme.',
+  'Din Kültürü': 'Ayet–hadis ve kavram (kader/kaza, zekât/sadaka, tevekkül) sorularında anahtar kelimeyi çiz; yüzeysel hızlı okuma kaynaklı dikkat hatalarını sıfırla.',
+  'TYT Matematik': 'İlk 12 konu + Problem sorularını süreli (20 soru / 25 dk) çöz; işlem basamaklarını zihinden atlamak yerine kısa satırla yaz.',
+  'TYT Türkçe': 'Dil bilgisi (yazım–noktalama–ses) sorularını hızlı geçip paragrafa süre biriktir; günlük 20 süreli paragraf rutinini aksatma.',
+  'TYT Fen Bilimleri': 'En yüksek net/süre oranına sahip branştır; her hafta 1 TYT Fen branş denemesiyle unutulan kavramları taze tut.',
+  'TYT Sosyal Bilimler': 'Harita (Coğrafya) ve kavram (Felsefe/Din) sorularını ezber yerine deneme yanlış defterinden tekrar et.',
+  'Geometri / Problem': 'Geometride şeklin üzerine verilmeyen tüm eşitlik/açıları kurşun kalemle işle; her gün en az 10 problem + 10 geometri çözerek görsel refleks kazan.',
+  'AYT Matematik': 'AYT sıralamasının en güçlü kaldıraç dersidir; konu bitiminde doğrudan tek kaynak yerine 2 farklı seviyeden karma test çözmeden sonraki üniteye geçme.',
+  'AYT Fizik': 'Formül ezberi yerine vektör, grafik eğimi/alanı ve yorum sorularına odaklan; yazılı notu düşük ünitelerde çözümlü örnekleri kapatıp kendin tekrar çöz.',
+  'AYT Kimya': 'Denge, Elektrokimya ve Organik Kimya’da işlem+tepkime basamaklarını düzenli yaz; haftada 1 AYT Kimya branş denemesiyle hızlan.',
+  'AYT Biyoloji': 'Sistemler ve Genetik’te kavramları şema/akış diyagramıyla tekrar et; 48 saat tekrar yapılmayan biyoloji bilgisi hızla karışır.',
+  'AYT Edebiyat': 'Dönem–sanatçı–eser–tür 4’lüsünü her gün 15 dk aktif hatırlama kartlarıyla tekrar et; denemede bilmediğin eserde tahmin yürütüp net kaybetme.',
+  'AYT Tarih-1': 'Neden–sonuç zincirini ve harita bilgisini birlikte çalış; bilgi sorularında emin olmadığın şıkkı elemeden işaretleme.',
+  'AYT Tarih': 'Kronolojik kırılma noktalarını (İslamiyet Öncesi–Osmanlı–İnkılap) haftalık zaman şeridiyle pekiştir.',
+  'AYT Coğrafya-1': 'Türkiye ve Dünya dilsiz harita çalışmalarıyla iklim, nüfus ve ekonomi sorularında tam isabet hedefle.',
+  'AYT Coğrafya': 'Harita okuma ve tablo yorum sorularında soru kökündeki "kesinlikle / yalnızca" kelimelerine dikkat et.',
+  'AYT Felsefe / Din': 'Kavram tanımları ve filozof–akım eşleştirmelerini 1 sayfalık özet tablodan haftada 2 kez gözden geçir.',
+  'TYT Sosyal': 'Deneme sonunda yanlış çıkan kavramı anında 2 satırlık nota çevir; 3 haftada net tabanın kalıcı yükselir.'
+};
+
 const LGS_TOPICS = [
   {subj:'Türkçe', items:['Sözcükte ve cümlede anlam','Paragrafta anlam','Metin türleri','Fiilimsiler','Yazım ve noktalama','Görsel, grafik ve tablo yorumlama']},
   {subj:'Matematik', items:['Çarpanlar ve katlar','Üslü ifadeler','Kareköklü ifadeler','Veri analizi ve olasılık','Cebirsel ifadeler ve özdeşlikler','Doğrusal denklemler ve eşitsizlikler','Üçgenler ve geometrik cisimler']},
@@ -350,8 +535,10 @@ const LGS_TOPICS = [
   {subj:'İngilizce', items:['Friendship / Teen Life','In the Kitchen / On the Phone','The Internet / Adventures','Tourism / Chores','Science / Natural Forces']}
 ];
 
-const PLAN_KEY='kapsarota_calisma_plani_v1';
-const TOPIC_KEY='kr_lgs_studio_v1'; // synced with uygulama-kutuphanesi.html#lgs-konu!
+const WEEKDAYS = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
+const PLAN_KEY='kapsarota_calisma_plani_v2';
+const LEGACY_KEY='kapsarota_calisma_plani_v1';
+const TOPIC_KEY='kr_lgs_studio_v1';
 
 const DEFAULTS={
   cSchool:'[OKUL / KURUM ADI] MÜDÜRLÜĞÜ',
@@ -360,6 +547,8 @@ const DEFAULTS={
   cBranch:'8/A',
   cCoach:'[Eğitim Koçu / Psikolojik Danışman]',
   cExam:'LGS',
+  cTarget:'lgs_fen',
+  cTargetName:'',
   cDays:'6',
   cMins:'150'
 };
@@ -368,47 +557,55 @@ const els={
   preview:document.getElementById('planPreview'),
   topicStats:document.getElementById('topicStats'),
   topicContainer:document.getElementById('topicContainer'),
+  gradesGrid:document.getElementById('gradesGrid'),
+  gradesAutoSummary:document.getElementById('gradesAutoSummary'),
+  schoolScheduleGrid:document.getElementById('schoolScheduleGrid'),
+  targetBanner:document.getElementById('targetBanner'),
   cPri1:document.getElementById('cPri1'),
   cPri2:document.getElementById('cPri2'),
   toast:document.getElementById('krToast')
 };
 Object.keys(DEFAULTS).forEach(k=>{els[k]=document.getElementById(k);});
 
-let topicState={}; // key "si-ti": "0"|"1"|"2"|"3" (0=Başlamadım, 1=Devam Ediyor, 2=Tekrar Gerekli, 3=Tamamlandı)
+let topicState={};
+let gradesByExam={};      // { LGS: { Matematik: 54, ... }, ... }
+let scheduleByExam={};    // { LGS: [[...], [...], [...], [...], [...]], ... }
 let toastTimer;
 
 function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
-function notify(m){els.toast.textContent=m;els.toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{els.toast.hidden=true;},2600);}
+function notify(m){els.toast.textContent=m;els.toast.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{els.toast.hidden=true;},2800);}
 
-function loadAll(){
-  try{
-    const p=JSON.parse(localStorage.getItem(PLAN_KEY)||'{}');
-    Object.keys(DEFAULTS).forEach(k=>{if(typeof p[k]==='string') els[k].value=p[k];});
-    populatePriorities(p.cPri1,p.cPri2);
-  }catch(_){populatePriorities();}
-  try{
-    const t=JSON.parse(localStorage.getItem(TOPIC_KEY)||'{}');
-    if(t&&typeof t==='object') topicState=t;
-  }catch(_){topicState={};}
+function getExamGrades(exam){
+  if(!gradesByExam[exam]) gradesByExam[exam]={};
+  return gradesByExam[exam];
+}
 
-  // URL prefill from deneme-analizi-araci.html or lgs-net-hesaplama.html
-  const sp=new URLSearchParams(location.search);
-  if(sp.get('code')) els.cStudent.value=sp.get('code');
-  if(sp.get('weak')){
-    const w=sp.get('weak').toLocaleLowerCase('tr');
-    const match=Array.from(els.cPri1.options).find(o=>o.value.toLocaleLowerCase('tr').includes(w.slice(0,5)));
-    if(match) els.cPri1.value=match.value;
+function getExamSchedule(exam){
+  if(!Array.isArray(scheduleByExam[exam]) || scheduleByExam[exam].length!==5){
+    scheduleByExam[exam]=(DEFAULT_SCHEDULES[exam]||DEFAULT_SCHEDULES.LGS).map(day=>[...day]);
   }
+  return scheduleByExam[exam];
 }
 
-function savePlan(){
-  try{
-    const d={cPri1:els.cPri1.value,cPri2:els.cPri2.value};
-    Object.keys(DEFAULTS).forEach(k=>{d[k]=els[k].value;});
-    localStorage.setItem(PLAN_KEY,JSON.stringify(d));
-  }catch(_){}
+function gradeBand(val){
+  if(val===null||val===undefined||val===''||isNaN(Number(val))) return {cls:'empty',label:'Not girilmedi',weight:1.0};
+  const n=Math.max(0,Math.min(100,Number(val)));
+  if(n<60) return {cls:'crit',label:'Kritik Öncelik (×3)',weight:3.0};
+  if(n<75) return {cls:'warn',label:'Destek Gerekli (×2)',weight:2.0};
+  if(n<85) return {cls:'mid',label:'Geliştir / Hızlan (×1.3)',weight:1.3};
+  return {cls:'ok',label:'Koruma / Deneme (×1)',weight:1.0};
 }
-function saveTopics(){try{localStorage.setItem(TOPIC_KEY,JSON.stringify(topicState));}catch(_){}}
+
+function getSelectedTarget(){
+  const list=EXAM_TARGETS[els.cExam.value]||EXAM_TARGETS.LGS;
+  return list.find(t=>t.id===els.cTarget.value)||list[0];
+}
+
+function populateTargets(keepId){
+  const list=EXAM_TARGETS[els.cExam.value]||EXAM_TARGETS.LGS;
+  els.cTarget.innerHTML=list.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.label)+'</option>').join('');
+  els.cTarget.value=(keepId&&list.some(t=>t.id===keepId))?keepId:list[0].id;
+}
 
 function populatePriorities(keep1, keep2){
   const list=EXAM_SUBJECTS[els.cExam.value]||EXAM_SUBJECTS.LGS;
@@ -416,6 +613,206 @@ function populatePriorities(keep1, keep2){
   els.cPri2.innerHTML=list.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
   els.cPri1.value=keep1&&list.includes(keep1)?keep1:list[0];
   els.cPri2.value=keep2&&list.includes(keep2)?keep2:(list[1]||list[0]);
+}
+
+function computeSubjectPriorities(){
+  const exam=els.cExam.value;
+  const subs=EXAM_SUBJECTS[exam]||EXAM_SUBJECTS.LGS;
+  const gMap=getExamGrades(exam);
+  const entered=subs.filter(s=>gMap[s]!==undefined&&gMap[s]!==''&&!isNaN(Number(gMap[s])));
+  const hasGrades=entered.length>0;
+
+  const items=subs.map((subj,idx)=>{
+    const raw=gMap[subj];
+    const hasNum=raw!==undefined&&raw!==''&&!isNaN(Number(raw));
+    const grade=hasNum?Math.max(0,Math.min(100,Math.round(Number(raw)))):null;
+    let band=gradeBand(grade);
+    let weight=band.weight;
+    if(!hasGrades){
+      if(subj===els.cPri1.value) weight=2.8;
+      else if(subj===els.cPri2.value) weight=2.0;
+      else weight=1.0;
+    }
+    return {subj, grade, band, weight, idx};
+  });
+
+  const totalW=items.reduce((a,b)=>a+b.weight,0)||1;
+  items.forEach(it=>{it.share=Math.round((it.weight/totalW)*100);});
+
+  const ranked=[...items].sort((a,b)=>{
+    if(b.weight!==a.weight) return b.weight-a.weight;
+    if(a.grade!==null && b.grade!==null && a.grade!==b.grade) return a.grade-b.grade;
+    if(a.grade!==null && b.grade===null) return -1;
+    if(a.grade===null && b.grade!==null) return 1;
+    return a.idx-b.idx;
+  });
+
+  const avgGrade=hasGrades?Math.round(entered.reduce((acc,s)=>acc+Number(gMap[s]),0)/entered.length):null;
+  const critical=ranked.filter(x=>x.grade!==null&&x.grade<60);
+  const support=ranked.filter(x=>x.grade!==null&&x.grade>=60&&x.grade<75);
+
+  return {hasGrades, items, ranked, avgGrade, critical, support, top1:ranked[0]?.subj||subs[0], top2:ranked[1]?.subj||subs[1]||subs[0]};
+}
+
+function renderGradesPanel(){
+  const exam=els.cExam.value;
+  const subs=EXAM_SUBJECTS[exam]||EXAM_SUBJECTS.LGS;
+  const gMap=getExamGrades(exam);
+
+  els.gradesGrid.innerHTML=subs.map((subj,idx)=>{
+    const val=gMap[subj]!==undefined&&gMap[subj]!==''?gMap[subj]:'';
+    const b=gradeBand(val);
+    return '<div class="grade-card">'+
+      '<label for="gr_'+idx+'">'+esc(subj)+'</label>'+
+      '<input id="gr_'+idx+'" type="number" min="0" max="100" placeholder="0–100" data-subj="'+esc(subj)+'" value="'+esc(val)+'">'+
+      '<span class="grade-tag '+b.cls+'" id="grt_'+idx+'">'+esc(b.label)+'</span>'+
+    '</div>';
+  }).join('');
+
+  els.gradesGrid.querySelectorAll('input[data-subj]').forEach((inp,idx)=>{
+    inp.addEventListener('input',()=>{
+      const subj=inp.dataset.subj;
+      const v=inp.value.trim();
+      if(v===''){ delete gMap[subj]; }
+      else {
+        const n=Math.max(0,Math.min(100,parseInt(v,10)||0));
+        gMap[subj]=n;
+      }
+      const b=gradeBand(gMap[subj]);
+      const tag=document.getElementById('grt_'+idx);
+      if(tag){ tag.className='grade-tag '+b.cls; tag.textContent=b.label; }
+      const pr=computeSubjectPriorities();
+      if(pr.hasGrades){
+        if(Array.from(els.cPri1.options).some(o=>o.value===pr.top1)) els.cPri1.value=pr.top1;
+        if(Array.from(els.cPri2.options).some(o=>o.value===pr.top2)) els.cPri2.value=pr.top2;
+      }
+      updateGradesSummary(pr);
+      savePlan();
+      renderPlanPreview();
+    });
+  });
+
+  updateGradesSummary(computeSubjectPriorities());
+}
+
+function updateGradesSummary(pr){
+  if(!pr.hasGrades){
+    els.gradesAutoSummary.textContent='Yazılı notu girilmedi — manuel seçilen 1. ve 2. öncelikli dersler kullanılıyor. Not girdikçe ağırlıklar otomatik güncellenir.';
+    return;
+  }
+  const topStr=pr.ranked.slice(0,3).map(x=>x.subj+(x.grade!==null?' ('+x.grade+' · %'+x.share+')':' (%'+x.share+')')).join(' › ');
+  els.gradesAutoSummary.textContent='Yazılı Ortalaması: '+pr.avgGrade+'/100 · Otomatik Yoğunluk Sırası: '+topStr;
+}
+
+function renderSchoolSchedule(){
+  const exam=els.cExam.value;
+  const subs=EXAM_SUBJECTS[exam]||EXAM_SUBJECTS.LGS;
+  const sched=getExamSchedule(exam);
+
+  els.schoolScheduleGrid.innerHTML=WEEKDAYS.map((day,dIdx)=>{
+    const selected=sched[dIdx]||[];
+    return '<div class="day-col">'+
+      '<div class="day-col-title"><span>'+day+'</span><span style="font-size:11.5px;color:#761c4c">'+selected.length+' ders</span></div>'+
+      '<div class="day-chips">'+
+        subs.map(s=>{
+          const act=selected.includes(s)?' active':'';
+          return '<button type="button" class="subj-chip'+act+'" data-day="'+dIdx+'" data-subj="'+esc(s)+'" aria-pressed="'+(act?'true':'false')+'">'+esc(s)+'</button>';
+        }).join('')+
+      '</div>'+
+    '</div>';
+  }).join('');
+
+  els.schoolScheduleGrid.querySelectorAll('.subj-chip').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const dIdx=Number(btn.dataset.day);
+      const subj=btn.dataset.subj;
+      const schedArr=getExamSchedule(els.cExam.value);
+      const list=schedArr[dIdx];
+      const pos=list.indexOf(subj);
+      if(pos>=0) list.splice(pos,1);
+      else list.push(subj);
+      renderSchoolSchedule();
+      savePlan();
+      renderPlanPreview();
+    });
+  });
+}
+
+function buildTempoAnalysis(pr){
+  const target=getSelectedTarget();
+  const targetName=els.cTargetName.value.trim();
+  const daysNum=Number(els.cDays.value);
+  const mins=Number(els.cMins.value);
+  const curWeekly=daysNum*mins;
+  let recMins=target.recMins;
+  let recDays=target.recDays;
+  // If critical written grades exist (<60), raise floor gently by +30 min (capped at 240)
+  if(pr.critical.length>=2 && recMins<210) recMins=Math.min(240,recMins+30);
+  const recWeekly=recDays*recMins;
+  const diff=recWeekly-curWeekly;
+  const estDailyQ=Math.round((mins/150)*85);
+  const targetFull=targetName?(targetName+' ('+target.label+')'):target.label;
+
+  let statusCls='ok', headline='', detail='';
+  if(curWeekly < recWeekly*0.88){
+    statusCls='warn';
+    headline='⚠️ Hedef Tempo Uyarısı: Haftalık süren bu hedefin '+diff+' dk altında!';
+    detail=targetFull+' hedefi için önerilen alt sınır '+recDays+' gün × '+recMins+' dk = '+recWeekly+' dk/hafta (~'+target.recQ+' soru/gün · '+target.recDeneme+'). Mevcut planın '+curWeekly+' dk/hafta (~'+estDailyQ+' soru/gün).';
+  } else if(curWeekly > recWeekly*1.25){
+    statusCls='high';
+    headline='💡 Hedef Üstü Tempo — Tükenmişlik Koruması Uygula';
+    detail=targetFull+' için mevcut haftalık süren ('+curWeekly+' dk) önerilen tabanın ('+recWeekly+' dk) üzerinde. Verim düşmemesi için her 40 dk blokta ekransız 10 dk mola ve haftada 1 tam dinlenme gününü kesin koru.';
+  } else {
+    statusCls='ok';
+    headline='✅ Hedefle Uyumlu Tempo ('+curWeekly+' dk/hafta)';
+    detail=targetFull+' için haftalık süren dengeli (Hedef net bandı: '+target.targetNet+' · '+target.recDeneme+'). Farkı düzenli yanlış defteri ve süreli deneme analizi belirleyecek.';
+  }
+
+  return {target, targetName, targetFull, curWeekly, recWeekly, recDays, recMins, diff, estDailyQ, statusCls, headline, detail};
+}
+
+function renderTargetBanner(ta){
+  const showApply=ta.statusCls==='warn';
+  els.targetBanner.className='target-banner '+ta.statusCls;
+  els.targetBanner.innerHTML=
+    '<div class="target-banner-text"><strong>'+esc(ta.headline)+'</strong>'+esc(ta.detail)+'</div>'+
+    (showApply?'<button type="button" class="btn primary" id="applyRecTempoBtn" style="white-space:nowrap">⚡ Hedef Tempoya Uyarla ('+ta.recDays+' gün × '+ta.recMins+' dk)</button>':'');
+
+  const btn=document.getElementById('applyRecTempoBtn');
+  if(btn){
+    btn.addEventListener('click',()=>{
+      els.cDays.value=String(ta.recDays);
+      els.cMins.value=String(ta.recMins);
+      savePlan();
+      renderPlanPreview();
+      notify('Çalışma temposu hedefe uyarlandı: '+ta.recDays+' gün × '+ta.recMins+' dk.');
+    });
+  }
+}
+
+function buildDenemeTips(pr, ta){
+  const tips=[];
+  tips.push('<strong>Hedef Kademesi Stratejisi ('+esc(ta.target.targetNet)+'):</strong> '+esc(ta.target.coreTip));
+
+  // Add top 2 weak/priority subject concrete exam traps
+  const focusSubjects=(pr.critical.length||pr.support.length)
+    ?[...pr.critical,...pr.support].slice(0,2)
+    :pr.ranked.slice(0,2);
+
+  focusSubjects.forEach(item=>{
+    const tip=SUBJECT_EXAM_TIPS[item.subj];
+    if(tip){
+      const gNote=item.grade!==null?' (Yazılı: '+item.grade+')':' (Öncelikli)';
+      tips.push('<strong>'+esc(item.subj)+gNote+' Deneme Kuralı:</strong> '+esc(tip));
+    }
+  });
+
+  if(pr.hasGrades && pr.avgGrade<70){
+    tips.push('<strong>Yazılı–Deneme Dengesi (Ort. '+pr.avgGrade+'):</strong> Konu temeli oturmadan haftada 2’den fazla genel deneme çözme; önce okulda işlenen dersin aynı akşam 20 dk sıcak tekrarını ve kazanım testini tamamla.');
+  } else {
+    tips.push('<strong>Süre &amp; Yanlış Defteri Kuralı ('+esc(ta.target.recDeneme)+'):</strong> Her denemeden sonra yanlışları <em>Konu Eksiği / İşlem Hatası / Dikkat / Süre</em> diye 4’e ayır; aynı konudan 2 deneme üst üste yanlış gelirse o konuyu sonraki haftanın 1. bloğuna sabitle.');
+  }
+  return tips;
 }
 
 function getMissingTopics(){
@@ -474,65 +871,139 @@ function buildWeeklyPlanHtml(){
   const examLabel=els.cExam.options[els.cExam.selectedIndex].text;
   const daysNum=Number(els.cDays.value);
   const mins=Number(els.cMins.value);
-  const p1=els.cPri1.value, p2=els.cPri2.value;
-  const subs=EXAM_SUBJECTS[exam];
-  const others=subs.filter(s=>s!==p1&&s!==p2);
+
+  const pr=computeSubjectPriorities();
+  const ta=buildTempoAnalysis(pr);
+  const denemeTips=buildDenemeTips(pr,ta);
+  const sched=getExamSchedule(exam);
   const st=getMissingTopics();
-  const focusQueue=[...st.rev,...st.prog]; // Priority topics from tracker
+  const focusQueue=[...st.rev,...st.prog];
 
   const dayNames=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
   const reviewMins=Math.max(15,Math.round(mins*0.18));
   const blk1Mins=Math.round((mins-reviewMins)*0.48);
   const blk2Mins=mins-reviewMins-blk1Mins;
 
+  const weightBySubj={};
+  const gradeBySubj={};
+  pr.items.forEach(it=>{weightBySubj[it.subj]=it.weight; gradeBySubj[it.subj]=it.grade;});
+
+  const qCountFor=(subj,baseQ)=>{
+    const w=weightBySubj[subj]||1;
+    if(w>=3) return baseQ+10;
+    if(w>=2) return baseQ+5;
+    return baseQ;
+  };
+
+  const gradeBadgeText=(subj)=>{
+    const g=gradeBySubj[subj];
+    if(g===null||g===undefined) return '';
+    if(g<60) return ' [Yazılı: '+g+' · Kritik]';
+    if(g<75) return ' [Yazılı: '+g+' · Destek]';
+    return ' [Yazılı: '+g+']';
+  };
+
   let qIdx=0;
-  const nextTopicNote=(fallbackSubj)=>{
+  const topicDetailFor=(subj)=>{
     if(exam==='LGS'&&focusQueue.length){
-      const it=focusQueue[qIdx%focusQueue.length]; qIdx++;
-      return '<strong>'+esc(it.subj)+': '+esc(it.name)+'</strong> (Konu Tekrarı + 15 soru)';
+      const match=focusQueue.find(x=>x.subj===subj);
+      if(match){
+        focusQueue.splice(focusQueue.indexOf(match),1);
+        return ' — Eksik Konu: <em>'+esc(match.name)+'</em>';
+      }
+      const fallback=focusQueue[qIdx%focusQueue.length]; qIdx++;
+      if(fallback && fallback.subj===subj) return ' — Konu: <em>'+esc(fallback.name)+'</em>';
     }
-    return '<strong>'+esc(fallbackSubj)+'</strong> — Konu Tekrarı + 20 Bağımsız Soru';
+    return '';
+  };
+
+  const baseQ=Math.max(15,Math.round((blk2Mins/40)*20));
+  const usedCount={};
+  pr.items.forEach(it=>{usedCount[it.subj]=0;});
+
+  const pickNextWeighted=(excludeSet, preferList)=>{
+    const pool=pr.ranked.filter(x=>!excludeSet.has(x.subj));
+    if(preferList && preferList.length){
+      const prefPool=pool.filter(x=>preferList.includes(x.subj));
+      if(prefPool.length){
+        prefPool.sort((a,b)=>(b.weight/(1+usedCount[b.subj]))-(a.weight/(1+usedCount[a.subj])));
+        return prefPool[0].subj;
+      }
+    }
+    const candidates=pool.length?pool:pr.ranked;
+    candidates.sort((a,b)=>(b.weight/(1+usedCount[b.subj]))-(a.weight/(1+usedCount[a.subj])));
+    return candidates[0].subj;
   };
 
   const rows=dayNames.map((day,i)=>{
     if(i>=daysNum){
       return '<tr><th>'+day+'</th><td colspan="3"><strong>Dinlenme &amp; Sosyal Denge Günü</strong> — Uyku düzenini koru (8 saat); isteğe bağlı 15 dk haftalık hedef gözden geçirme.</td><td>—</td><td>☐</td></tr>';
     }
-    const secSubj=others.length?others[i%others.length]:p2;
     let b1, b2, b3;
     if(i===5){
-      b1='<strong>Genel / Branş Deneme Provası</strong> (Gerçek sınav saatinde, süreli)';
-      b2=nextTopicNote(p1)+' — Eksik Kapatma';
-      b3='Deneme Yanlış Analizi (Konu / Dikkat / Süre ayrımı · '+reviewMins+' dk)';
+      const topWeak=pr.top1;
+      b1='<strong>Süreli Deneme Provası</strong> ('+esc(ta.target.recDeneme)+')';
+      b2='<strong>'+esc(topWeak)+gradeBadgeText(topWeak)+'</strong>'+topicDetailFor(topWeak)+' — '+qCountFor(topWeak,baseQ)+' Soru Eksik Kapatma ('+blk2Mins+' dk)';
+      b3='Deneme Yanlış Analizi (Konu / İşlem / Dikkat / Süre ayrımı · '+reviewMins+' dk)';
     }else if(i===6){
-      b1=nextTopicNote(p2)+' — Haftalık Hafif Tekrar';
-      b2='<strong>Yanlış Defteri Tekrar Çözümü</strong> (Hafta içi hatalı 15 soru)';
-      b3='Gelecek Hafta 2 Ana Hedef Belirleme + Dinlenme ('+reviewMins+' dk)';
+      const top2=pr.top2;
+      b1='<strong>'+esc(top2)+gradeBadgeText(top2)+'</strong>'+topicDetailFor(top2)+' — Haftalık Hafif Tekrar ('+blk1Mins+' dk)';
+      b2='<strong>Yanlış Defteri Tekrar Çözümü</strong> (Hafta içi hatalı 15–20 soruyu kapatarak yeniden çöz · '+blk2Mins+' dk)';
+      b3='Pazartesi Okul Derslerine 15 dk Ön Hazırlık + Dinlenme ('+reviewMins+' dk)';
     }else{
-      const mainS=(i%2===0)?p1:p2;
-      const sideS=(i%2===0)?p2:secSubj;
-      b1=nextTopicNote(mainS)+' ('+blk1Mins+' dk + 10 dk mola)';
-      b2='<strong>'+esc(sideS)+'</strong> — Süreli Soru Çözümü + Yeni Nesil Pratik ('+blk2Mins+' dk + 10 dk mola)';
-      b3='Yanlış Analizi &amp; Hata Defteri Kaydı ('+reviewMins+' dk)';
+      const todaySchool=sched[i]||[];
+      const tomorrowSchool=sched[i+1]||[];
+      // Block 1: Same-day review of highest-priority subject taught at school TODAY
+      const mainS=todaySchool.length
+        ? pickNextWeighted(new Set(), todaySchool)
+        : pickNextWeighted(new Set(), null);
+      usedCount[mainS]=(usedCount[mainS]||0)+1;
+
+      // Block 2: High-need weak subject or second school-day/tomorrow prep subject
+      const sidePrefer=(i%2===0)?null:(tomorrowSchool.length?tomorrowSchool:todaySchool);
+      const sideS=pickNextWeighted(new Set([mainS]), sidePrefer);
+      usedCount[sideS]=(usedCount[sideS]||0)+1;
+
+      const schoolTag1=todaySchool.includes(mainS)?'🏫 Okul Günü Tekrarı: ':'🎯 Öncelikli Blok: ';
+      const schoolTag2=todaySchool.includes(sideS)?'🏫 Okul Pekiştirme: ':(tomorrowSchool.includes(sideS)?'📚 Yarın Okulda: ':'⚡ Ağırlıklı Takviye: ');
+
+      b1=schoolTag1+'<strong>'+esc(mainS)+gradeBadgeText(mainS)+'</strong>'+topicDetailFor(mainS)+' — 20 dk sıcak tekrar + '+qCountFor(mainS,Math.max(12,baseQ-5))+' soru ('+blk1Mins+' dk + 10 dk mola)';
+      b2=schoolTag2+'<strong>'+esc(sideS)+gradeBadgeText(sideS)+'</strong>'+topicDetailFor(sideS)+' — '+qCountFor(sideS,baseQ)+' süreli soru çözümü ('+blk2Mins+' dk + 10 dk mola)';
+      b3='Yanlış Analizi &amp; Hata Defteri Kaydı ('+esc(mainS)+' + '+esc(sideS)+' · '+reviewMins+' dk)';
     }
     return '<tr><th>'+day+'</th><td>'+b1+'</td><td>'+b2+'</td><td>'+b3+'</td><td><strong>'+mins+' dk</strong></td><td>☐</td></tr>';
   }).join('');
 
-  const missingSummary=exam==='LGS'&&st.rev.length
-    ?'<strong>Otomatik Eklenen “Tekrar Gerekli” LGS Konuları ('+st.rev.length+'):</strong> '+st.rev.slice(0,8).map(x=>esc(x.subj+' – '+x.name)).join(' · ')+(st.rev.length>8?' …':'')
-    :exam==='LGS'&&st.prog.length
-    ?'<strong>Plana Yansıtılan “Devam Ediyor” LGS Konuları ('+st.prog.length+'):</strong> '+st.prog.slice(0,8).map(x=>esc(x.subj+' – '+x.name)).join(' · ')
-    :'<strong>Koçluk Önceliği:</strong> '+esc(p1)+' ve '+esc(p2)+' derslerine haftalık blok ağırlığı verildi. Aşağıdaki 35 başlıklı LGS Konu Takibinden eksik konuları işaretlediğinizde doğrudan bloklara yerleşir.';
+  const gradeSummaryRow=pr.hasGrades
+    ? pr.ranked.map(x=>esc(x.subj)+' ('+(x.grade!==null?x.grade:'—')+' · %'+x.share+')').join(' · ')
+    : '<strong>'+esc(pr.top1)+'</strong> · '+esc(pr.top2)+' (Yazılı notu girilmedi)';
 
-  return '<div class="a4-header"><p>T.C. MİLLÎ EĞİTİM BAKANLIĞI<br>'+school+'</p><h3>'+esc(examLabel)+' HAFTALIK ÇALIŞMA PROGRAMI</h3></div>'+
+  const schoolDaysLine=WEEKDAYS.map((d,idx)=>{
+    const list=sched[idx]||[];
+    return '<strong>'+d.slice(0,3)+':</strong> '+(list.length?esc(list.join(', ')):'—');
+  }).join(' &nbsp;|&nbsp; ');
+
+  const missingSummary=exam==='LGS'&&st.rev.length
+    ?'<br><strong>Otomatik Eklenen “Tekrar Gerekli” LGS Konuları ('+st.rev.length+'):</strong> '+st.rev.slice(0,8).map(x=>esc(x.subj+' – '+x.name)).join(' · ')+(st.rev.length>8?' …':'')
+    :'';
+
+  return '<div class="a4-header"><p>T.C. MİLLÎ EĞİTİM BAKANLIĞI<br>'+school+'</p><h3>'+esc(examLabel)+' KİŞİSEL ÇALIŞMA PROGRAMI VE KOÇLUK REÇETESİ</h3></div>'+
     '<div class="table-scroll"><table class="a4-table" style="min-width:480px"><tbody>'+
     '<tr><th style="width:22%">Öğrenci / Kod</th><td><strong>'+student+'</strong> ('+branch+')</td><th style="width:22%">Dönem / Hafta</th><td>'+year+'</td></tr>'+
-    '<tr><th>Haftalık Net Hedef</th><td>'+daysNum+' gün × '+mins+' dk = <strong>'+(daysNum*mins)+' dk</strong></td><th>Öncelikli Dersler</th><td><strong>'+esc(p1)+'</strong> · '+esc(p2)+'</td></tr>'+
+    '<tr><th>Hedef Lise / Üniversite</th><td><strong>'+esc(ta.targetFull)+'</strong><br><span style="font-size:12px;color:#5a4d60">Hedef Net Bandı: '+esc(ta.target.targetNet)+'</span></td><th>Haftalık Net Tempo</th><td><strong>'+daysNum+' gün × '+mins+' dk = '+ta.curWeekly+' dk</strong><br><span style="font-size:12px;color:#5a4d60">Önerilen: '+ta.recDays+' gün × '+ta.recMins+' dk ('+ta.recWeekly+' dk)</span></td></tr>'+
+    '<tr><th>Yazılı Notu &amp; Ağırlık</th><td colspan="3">'+gradeSummaryRow+'</td></tr>'+
+    '<tr><th>Okul Ders Programı</th><td colspan="3" style="font-size:12.2px">'+schoolDaysLine+'</td></tr>'+
     '</tbody></table></div>'+
-    '<div class="table-scroll"><table class="a4-table"><thead><tr><th style="width:12%">Gün</th><th style="width:31%">1. Blok (Konu Tekrarı)</th><th style="width:29%">2. Blok (Soru Çözümü)</th><th style="width:18%">3. Blok (Yanlış Analizi)</th><th style="width:6%">Net</th><th style="width:4%">✓</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
-    '<div class="coach-box">'+missingSummary+'<br><strong>Mola &amp; Sürdürülebilirlik Kuralı:</strong> Her 35–40 dakikalık odak blokunun ardından ekransız 10 dk mola verin; haftalık blokların %80’ini tamamlamak hedef başarı ölçütüdür.</div>'+
+    '<div class="table-scroll"><table class="a4-table"><thead><tr><th style="width:11%">Gün</th><th style="width:33%">1. Blok (Okul Günü Tekrarı / Konu)</th><th style="width:31%">2. Blok (Süreli Soru &amp; Zayıf Ders)</th><th style="width:16%">3. Blok (Analiz)</th><th style="width:5%">Net</th><th style="width:4%">✓</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="coach-box">'+
+      '<strong>🎯 Hedef Tempo Değerlendirmesi:</strong> '+esc(ta.headline)+' — '+esc(ta.detail)+
+      '<br><strong style="display:inline-block;margin-top:6px">⚠️ Denemelerde Bunlara Dikkat Et (Sana Özel Kritik Noktalar):</strong>'+
+      '<ul class="deneme-tips">'+denemeTips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
+      missingSummary+
+      '<br><strong>Mola &amp; Sürdürülebilirlik Kuralı:</strong> Her 35–45 dakikalık odak blokunun ardından ekransız 10 dk mola ver; haftalık blokların en az %80’ini tamamlamak kalıcı gelişim ölçütüdür.'+
+    '</div>'+
     '<div class="table-scroll"><table class="a4-table" style="min-width:420px;margin-top:10px"><thead><tr><th style="text-align:center">Hazırlayan Koç / Öğretmen</th><th style="text-align:center">Öğrenci Onayı</th><th style="text-align:center">Veli Bilgilendirme</th></tr></thead><tbody><tr><td style="height:36px;text-align:center">'+coach+'</td><td style="height:36px;text-align:center">'+student+'</td><td style="height:36px;text-align:center">İmza</td></tr></tbody></table></div>'+
-    '<div class="a4-foot">KapsaRota Öğrenci &amp; Koçluk Çalışma Merkezi · %100 tarayıcınızda yerel olarak oluşturulmuştur (KVKK uyumlu).</div>';
+    '<div class="a4-foot">KapsaRota Akıllı Öğrenci &amp; Koçluk Çalışma Merkezi · Okul programı, yazılı notları ve hedef kademesine göre %100 yerel olarak üretilmiştir (KVKK uyumlu).</div>';
 }
 
 function buildTopicSheetHtml(){
@@ -559,44 +1030,149 @@ function buildTopicSheetHtml(){
 }
 
 function downloadWord(filename, title, bodyHtml){
+  const safeName=filename.replace(/\.doc$/i,'.docx');
+  if(window.KR_DOCX && typeof window.KR_DOCX.downloadHtmlAsDocx==='function'){
+    window.KR_DOCX.downloadHtmlAsDocx(safeName, title, bodyHtml);
+    return;
+  }
   const wordHtml='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4;margin:1.4cm 1.4cm}body{font-family:Calibri,Arial,sans-serif;font-size:9.8pt;line-height:1.42;color:#111}.a4-header{text-align:center;border-bottom:1.5pt solid #222;padding-bottom:6pt;margin-bottom:8pt}.a4-header p{margin:0;font-weight:bold;font-size:10.6pt}.a4-header h3{margin:5pt 0 0;font-size:11.6pt;color:#481332}table{width:100%;border-collapse:collapse;margin:7pt 0;font-size:9pt}th,td{border:1pt solid #888;padding:4pt 5.5pt;text-align:left;vertical-align:top}th{background:#f5ecf1;color:#481332}.coach-box{border:1pt solid #bbb;background:#faf5f8;padding:6pt 8pt;margin:7pt 0}.a4-foot{margin-top:8pt;padding-top:5pt;border-top:1pt solid #999;font-size:8.3pt;color:#555}</style></head><body>'+bodyHtml+'<\/body><\/html>';
   const url=URL.createObjectURL(new Blob(['\ufeff',wordHtml],{type:'application/msword;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download=filename;
+  const a=document.createElement('a');a.href=url;a.download=safeName;
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 
 function renderPlanPreview(){
+  const pr=computeSubjectPriorities();
+  const ta=buildTempoAnalysis(pr);
+  renderTargetBanner(ta);
   els.preview.innerHTML=buildWeeklyPlanHtml();
 }
 
-els.cExam.addEventListener('change',()=>{populatePriorities();renderPlanPreview();savePlan();});
-[els.cSchool,els.cYear,els.cStudent,els.cBranch,els.cCoach,els.cDays,els.cMins,els.cPri1,els.cPri2].forEach(el=>{
+function savePlan(){
+  try{
+    const d={
+      cPri1:els.cPri1.value,
+      cPri2:els.cPri2.value,
+      gradesByExam,
+      scheduleByExam
+    };
+    Object.keys(DEFAULTS).forEach(k=>{d[k]=els[k].value;});
+    localStorage.setItem(PLAN_KEY,JSON.stringify(d));
+  }catch(_){}
+}
+function saveTopics(){try{localStorage.setItem(TOPIC_KEY,JSON.stringify(topicState));}catch(_){}}
+
+function loadAll(){
+  let p={};
+  try{
+    p=JSON.parse(localStorage.getItem(PLAN_KEY)||localStorage.getItem(LEGACY_KEY)||'{}');
+  }catch(_){p={};}
+  Object.keys(DEFAULTS).forEach(k=>{
+    if(k!=='cTarget' && typeof p[k]==='string') els[k].value=p[k];
+  });
+  populateTargets(p.cTarget);
+  populatePriorities(p.cPri1,p.cPri2);
+  if(p.gradesByExam && typeof p.gradesByExam==='object') gradesByExam=p.gradesByExam;
+  if(p.scheduleByExam && typeof p.scheduleByExam==='object') scheduleByExam=p.scheduleByExam;
+
+  try{
+    const t=JSON.parse(localStorage.getItem(TOPIC_KEY)||'{}');
+    if(t&&typeof t==='object') topicState=t;
+  }catch(_){topicState={};}
+
+  // URL prefill from deneme-analizi-araci.html or lgs-net-hesaplama.html
+  const sp=new URLSearchParams(location.search);
+  if(sp.get('code')) els.cStudent.value=sp.get('code');
+  if(sp.get('weak')){
+    const w=sp.get('weak').toLocaleLowerCase('tr');
+    const match=Array.from(els.cPri1.options).find(o=>o.value.toLocaleLowerCase('tr').includes(w.slice(0,5)));
+    if(match) els.cPri1.value=match.value;
+  }
+}
+
+els.cExam.addEventListener('change',()=>{
+  populateTargets();
+  populatePriorities();
+  renderGradesPanel();
+  renderSchoolSchedule();
+  renderPlanPreview();
+  savePlan();
+});
+
+[els.cSchool,els.cYear,els.cStudent,els.cBranch,els.cCoach,els.cTarget,els.cTargetName,els.cDays,els.cMins,els.cPri1,els.cPri2].forEach(el=>{
   el.addEventListener('input',()=>{renderPlanPreview();savePlan();});
   el.addEventListener('change',()=>{renderPlanPreview();savePlan();});
 });
+
+document.getElementById('fillSampleGradesBtn').addEventListener('click',()=>{
+  const exam=els.cExam.value;
+  gradesByExam[exam]={...(SAMPLE_GRADES[exam]||SAMPLE_GRADES.LGS)};
+  renderGradesPanel();
+  const pr=computeSubjectPriorities();
+  if(pr.hasGrades){
+    els.cPri1.value=pr.top1;
+    els.cPri2.value=pr.top2;
+  }
+  savePlan();
+  renderPlanPreview();
+  notify('Örnek yazılı notları yüklendi — zayıf dersler otomatik önceliklendirildi.');
+});
+
+document.getElementById('clearGradesBtn').addEventListener('click',()=>{
+  gradesByExam[els.cExam.value]={};
+  renderGradesPanel();
+  savePlan();
+  renderPlanPreview();
+  notify('Yazılı notları temizlendi.');
+});
+
+document.getElementById('loadDefaultSchedBtn').addEventListener('click',()=>{
+  const exam=els.cExam.value;
+  scheduleByExam[exam]=(DEFAULT_SCHEDULES[exam]||DEFAULT_SCHEDULES.LGS).map(day=>[...day]);
+  renderSchoolSchedule();
+  savePlan();
+  renderPlanPreview();
+  notify('MEB örnek haftalık okul ders programı yüklendi.');
+});
+
+document.getElementById('clearSchedBtn').addEventListener('click',()=>{
+  scheduleByExam[els.cExam.value]=[[],[],[],[],[]];
+  renderSchoolSchedule();
+  savePlan();
+  renderPlanPreview();
+  notify('Okul ders programı seçimleri temizlendi.');
+});
+
 document.getElementById('dlPlanWord').addEventListener('click',()=>{
-  downloadWord('KapsaRota-Haftalik-Calisma-Programi.doc','Haftalık Çalışma Programı',buildWeeklyPlanHtml());
+  downloadWord('KapsaRota-Haftalik-Calisma-Programi.docx','Haftalık Çalışma Programı ve Koçluk Reçetesi',buildWeeklyPlanHtml());
   notify('Haftalık çalışma programı A4 Word (.docx) olarak indirildi.');
 });
 document.getElementById('dlTopicWord').addEventListener('click',()=>{
-  downloadWord('KapsaRota-LGS-Konu-Takibi-Gelisim-Foyu.doc','LGS Konu Takibi ve Gelişim Föyü',buildTopicSheetHtml());
+  downloadWord('KapsaRota-LGS-Konu-Takibi-Gelisim-Foyu.docx','LGS Konu Takibi ve Gelişim Föyü',buildTopicSheetHtml());
   notify('Konu takibi ve gelişim föyü A4 Word (.docx) olarak indirildi.');
 });
 document.getElementById('printPlanBtn').addEventListener('click',()=>window.print());
 document.getElementById('resetPlanBtn').addEventListener('click',()=>{
-  try{localStorage.removeItem(PLAN_KEY);}catch(_){}
-  Object.keys(DEFAULTS).forEach(k=>{els[k].value=DEFAULTS[k];});
-  populatePriorities();renderPlanPreview();
-  notify('Program ayarları sıfırlandı.');
+  try{localStorage.removeItem(PLAN_KEY);localStorage.removeItem(LEGACY_KEY);}catch(_){}
+  gradesByExam={};
+  scheduleByExam={};
+  Object.keys(DEFAULTS).forEach(k=>{if(k!=='cTarget') els[k].value=DEFAULTS[k];});
+  populateTargets();
+  populatePriorities();
+  renderGradesPanel();
+  renderSchoolSchedule();
+  renderPlanPreview();
+  notify('Tüm program, yazılı notları ve okul dersi ayarları sıfırlandı.');
 });
 
 loadAll();
+renderGradesPanel();
+renderSchoolSchedule();
 renderTopicTracker();
 renderPlanPreview();
 })();
 </script>
 <script src="rotaai.js" defer></script>
-<script src="kr-docx.js" defer></script>
 </body>
 </html>
