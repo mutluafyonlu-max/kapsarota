@@ -21,6 +21,7 @@ const PRECACHE_URLS = [
   '/riba-analiz-ve-rpd-programi.html',
   '/sok-toplanti-tutanagi-ornegi.html',
   '/zumre-ve-sok-tutanaklari.html',
+  '/risk-haritasi-analizi.html',
   '/site-haritasi.html',
   '/veri-guvenligi.html'
 ];
