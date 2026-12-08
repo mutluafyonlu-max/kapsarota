@@ -1432,13 +1432,24 @@ footer a{color:#fff;text-decoration:underline}
     const isHigh = s.score >= 65 || s.redFlag;
     const isAkad = s.primary === 'akademik' || s.secondary === 'akademik';
     const isAile = s.primary === 'aile_erisim' || s.secondary === 'aile_erisim';
+    const fNorm = normTr(s.factors.join(' '));
+    const isExamStress = /(sinav|lgs|yks|deneme|ders|odev|okuma|matematik|turkce)/.test(fNorm);
+    const weakSubj = fNorm.includes('matematik') ? 'Matematik'
+      : (fNorm.includes('turkce') || fNorm.includes('okuma')) ? 'Türkçe'
+      : fNorm.includes('fen') ? 'Fen Bilimleri'
+      : fNorm.includes('ingiliz') ? 'İngilizce'
+      : 'Matematik';
+    const studyHref = `calisma-programi-olustur.html?code=${encodeURIComponent(s.code)}&branch=${encodeURIComponent(s.branch)}&weak=${encodeURIComponent(weakSubj)}`;
     const links = [];
 
     if (s.redFlag) {
       links.push({ href: 'ram-ogrenci-yonlendirme-sureci.html', label: '🚩 ACİL: RAM Kriz & TCK Md. 279 Protokolü →', cls: 'crisis' });
     }
     if (isHigh) {
-      links.push({ href: 'danismanlik-tedbiri-formlari.html', label: '5395 Danışmanlık Tedbiri (Plan-3 & UDR) →', cls: s.redFlag ? 'primary' : 'primary' });
+      links.push({ href: 'danismanlik-tedbiri-formlari.html', label: '5395 Danışmanlık Tedbiri (Plan-3 & UDR) →', cls: 'primary' });
+    }
+    if (isAkad || isExamStress) {
+      links.push({ href: studyHref, label: '📅 Kişisel Ders Çalışma Programı Oluştur →', cls: 'primary' });
     }
     if (isAkad) {
       links.push({ href: 'otomatik-bep-olusturucu.html', label: 'BEP / ZEP Otomatik Plan Hazırla →', cls: 'primary' });
@@ -1447,16 +1458,16 @@ footer a{color:#fff;text-decoration:underline}
     if (!s.redFlag) {
       links.push({ href: 'ram-ogrenci-yonlendirme-sureci.html', label: 'RAM Eğitsel Yönlendirme & Kaba Değerlendirme →', cls: isAkad ? '' : (isHigh ? 'primary' : '') });
     }
-    if (isAile || normTr(s.factors.join(' ')).includes('dil')) {
+    if (isAile || fNorm.includes('dil')) {
       links.push({ href: 'cok-dilli-veli-koprusu.html', label: 'Çok Dilli Veli Köprüsü (Arapça/İngilizce/Rusça) →', cls: 'primary' });
     } else {
       links.push({ href: 'cok-dilli-veli-koprusu.html', label: 'Çok Dilli Veli Köprüsü →', cls: '' });
     }
+    if (!isAkad && !isExamStress) {
+      links.push({ href: studyHref, label: '📅 Kişisel Ders Çalışma Programı →', cls: '' });
+    }
     if (!isHigh) {
       links.push({ href: 'danismanlik-tedbiri-formlari.html', label: '5395 & Rehberlik Formları →', cls: '' });
-    }
-    if (!isAkad) {
-      links.push({ href: 'otomatik-bep-olusturucu.html', label: 'BEP / ZEP Oluşturucu →', cls: '' });
     }
     return links.slice(0, 5);
   }

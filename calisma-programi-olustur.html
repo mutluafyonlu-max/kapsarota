@@ -1081,13 +1081,27 @@ function loadAll(){
     if(t&&typeof t==='object') topicState=t;
   }catch(_){topicState={};}
 
-  // URL prefill from deneme-analizi-araci.html or lgs-net-hesaplama.html
+  // URL prefill from risk-haritasi-analizi.html, deneme-analizi-araci.html or lgs-net-hesaplama.html
   const sp=new URLSearchParams(location.search);
-  if(sp.get('code')) els.cStudent.value=sp.get('code');
-  if(sp.get('weak')){
-    const w=sp.get('weak').toLocaleLowerCase('tr');
+  const urlCode=sp.get('code');
+  const urlBranch=sp.get('branch');
+  const urlWeak=sp.get('weak');
+  if(urlCode) els.cStudent.value=urlCode;
+  if(urlBranch){
+    els.cBranch.value=urlBranch;
+    if(/^(9|10|11|12)\b/.test(urlBranch.trim()) && els.cExam.value==='LGS'){
+      els.cExam.value='TYT';
+      populateTargets();
+      populatePriorities();
+    }
+  }
+  if(urlWeak){
+    const w=urlWeak.toLocaleLowerCase('tr');
     const match=Array.from(els.cPri1.options).find(o=>o.value.toLocaleLowerCase('tr').includes(w.slice(0,5)));
     if(match) els.cPri1.value=match.value;
+  }
+  if(urlCode||urlWeak){
+    setTimeout(()=>notify((urlCode||'Öğrenci')+(urlBranch?' ('+urlBranch+')':'')+' bilgileri aktarıldı.'),250);
   }
 }
 
