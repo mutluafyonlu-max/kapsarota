@@ -211,13 +211,13 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <main id="icerik">
   <div class="hero no-print">
     <div class="eyebrow">KapsaRota · Akıllı Öğrenci &amp; Koçluk Çalışma Merkezi · 2026–2027</div>
-    <h1>Okul Programına, Yazılı Notlarına ve Hedef Lise / Üniversiteye Göre Kişisel Çalışma Planı</h1>
-    <p>Öğrencinin <strong>haftalık okul ders programını</strong>, <strong>yazılı notlarını</strong> ve <strong>kazanmak istediği lise / üniversite hedefini</strong> girin; motor zayıf derslere otomatik yoğunluk versin, okulda işlenen dersleri aynı gün tekrara alsın, hedefe göre minimum çalışma temposunu hesaplasın ve <strong>denemelerde dikkat edilmesi gereken kritik noktaları</strong> A4 Word (<code>.docx</code>) çıktısına işlesin.</p>
+    <h1>Okul Programına, Yazılı Notlarına ve Hedefe Göre Kişisel Çalışma Planı (Ara Sınıflar + LGS / YKS)</h1>
+    <p><strong>İlkokul (3–4), Ortaokul (5–6–7), Lise Ara Sınıflar (9–10–11)</strong> için <strong>Okul Başarısı / OBP</strong> odaklı ya da <strong>LGS / TYT / AYT</strong> için hedef lise–üniversite odaklı plan oluşturun; haftalık okul ders programını ve yazılı notlarını girin, motor zayıf derslere otomatik yoğunluk versin ve <strong>yazılı / deneme kritik stratejilerini</strong> A4 Word (<code>.docx</code>) çıktısına işlesin.</p>
     <div class="hero-badges">
       <span class="hero-badge">🔒 %100 Tarayıcınızda · localStorage Korumalı</span>
+      <span class="hero-badge">🎒 Ara Sınıflar (3–11. Sınıf Okul Başarısı) + LGS/YKS</span>
       <span class="hero-badge">🏫 Okul Ders Programı ↔ Aynı Gün Tekrar</span>
       <span class="hero-badge">📊 Yazılı Notuna Göre Otomatik Öncelik</span>
-      <span class="hero-badge">🎯 Hedef Lise / Üniversite Tempo &amp; Deneme Rehberi</span>
     </div>
     <div class="hero-links">
       <a href="#plan-motoru">Akıllı Çalışma Planı</a>
@@ -248,20 +248,27 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         <label class="field">Koç / Rehber Öğretmen
           <input type="text" id="cCoach" value="[Eğitim Koçu / Psikolojik Danışman]" maxlength="70">
         </label>
-        <label class="field">Hedef Sınav
+        <label class="field">Sınıf Düzeyi / Program Türü
           <select id="cExam">
-            <option value="LGS">LGS (8. Sınıf)</option>
-            <option value="TYT">TYT (Temel Yeterlilik)</option>
-            <option value="AYT_SAY">AYT Sayısal (TYT + AYT)</option>
-            <option value="AYT_EA">AYT Eşit Ağırlık (TYT + AYT)</option>
-            <option value="AYT_SOZ">AYT Sözel (TYT + AYT)</option>
+            <optgroup label="Ara Sınıflar — Okul Başarısı Odaklı">
+              <option value="ARA_ILKOKUL">İlkokul Ara Sınıflar (3–4. Sınıf · Okul Başarısı)</option>
+              <option value="ARA_ORTAOKUL">Ortaokul Ara Sınıflar (5–6–7. Sınıf · Okul Başarısı)</option>
+              <option value="ARA_LISE">Lise Ara Sınıflar (9–10–11. Sınıf · Okul Başarısı &amp; OBP)</option>
+            </optgroup>
+            <optgroup label="Sınav Hazırlık Sınıfları (LGS / YKS)">
+              <option value="LGS" selected>LGS (8. Sınıf)</option>
+              <option value="TYT">TYT (Temel Yeterlilik)</option>
+              <option value="AYT_SAY">AYT Sayısal (TYT + AYT)</option>
+              <option value="AYT_EA">AYT Eşit Ağırlık (TYT + AYT)</option>
+              <option value="AYT_SOZ">AYT Sözel (TYT + AYT)</option>
+            </optgroup>
           </select>
         </label>
-        <label class="field">Hedef Lise / Üniversite Kademesi
+        <label class="field">Hedef (Okul Başarısı / Lise / Üniversite)
           <select id="cTarget"></select>
         </label>
-        <label class="field">Hayalindeki Lise / Üniversite-Bölüm (İsteğe bağlı)
-          <input type="text" id="cTargetName" placeholder="Örn: Fen Lisesi / İTÜ Bilgisayar / Ankara Hukuk" maxlength="70">
+        <label class="field">Kişisel Hedef Notu (İsteğe bağlı)
+          <input type="text" id="cTargetName" placeholder="Örn: Takdir Belgesi / Fen Lisesi / İTÜ Bilgisayar" maxlength="70">
         </label>
         <label class="field">Haftalık Çalışma Günü
           <select id="cDays">
@@ -274,6 +281,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         </label>
         <label class="field">Günlük Net Çalışma Süresi
           <select id="cMins">
+            <option value="60">60 dk (2 × 25 dk + 10 dk Tekrar · Ara Sınıf)</option>
             <option value="90">90 dk (2 × 40 dk + 10 dk Analiz)</option>
             <option value="120">120 dk (3 × 35 dk + 15 dk Analiz)</option>
             <option value="150" selected>150 dk (3 × 40 dk + 30 dk Analiz)</option>
@@ -405,6 +413,9 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 (function(){'use strict';
 
 const EXAM_SUBJECTS = {
+  ARA_ILKOKUL:['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler','İngilizce'],
+  ARA_ORTAOKUL:['Matematik','Türkçe','Fen Bilimleri','Sosyal Bilgiler','İngilizce','Din Kültürü'],
+  ARA_LISE:['Matematik','Türkçe / Edebiyat','Fizik','Kimya','Biyoloji','Tarih / Coğrafya','İngilizce'],
   LGS:['Matematik','Türkçe','Fen Bilimleri','İnkılap Tarihi','Din Kültürü','İngilizce'],
   TYT:['TYT Matematik','TYT Türkçe','TYT Fen Bilimleri','TYT Sosyal Bilimler','Geometri / Problem'],
   AYT_SAY:['AYT Matematik','AYT Fizik','AYT Kimya','AYT Biyoloji','TYT Matematik','TYT Türkçe'],
@@ -412,7 +423,33 @@ const EXAM_SUBJECTS = {
   AYT_SOZ:['AYT Edebiyat','AYT Tarih','AYT Coğrafya','AYT Felsefe / Din','TYT Türkçe','TYT Sosyal']
 };
 
+function isAraClass(exam){ return String(exam||'').startsWith('ARA_'); }
+
 const EXAM_TARGETS = {
+  ARA_ILKOKUL: [
+    { id:'ilk_ust', label:'Yüksek Okul Başarısı & Okuma Alışkanlığı (90+ Ort.)', recDays:5, recMins:60, recQ:25, recDeneme:'Haftalık kısa kazanım değerlendirmesi + günlük 20 dk kitap okuma', targetNet:'Dönem Ortalaması 90–100',
+      coreTip:'İlkokul ara sınıflarda ağır test yükü yerine her akşam 20 dk sesli/sessiz kitap okuma ve o gün okulda işlenen Türkçe–Matematik defterini 15 dk tekrar etmek kalıcı okul başarısının temelidir.' },
+    { id:'ilk_denge', label:'Düzenli Ödev & Ders Alışkanlığı (75–89 Ort.)', recDays:5, recMins:60, recQ:20, recDeneme:'Hafta sonu 1 ünite pekiştirme etkinliği', targetNet:'Dönem Ortalaması 75–89',
+      coreTip:'Her gün aynı saatte masaya oturup ekransız 25 dk + 10 dk mola ritmi kurmak, ödevi son saate bırakmamaktan çok daha büyük fark yaratır.' },
+    { id:'ilk_destek', label:'Temel Okuma-Anlama & Dört İşlem Destek Planı', recDays:5, recMins:60, recQ:15, recDeneme:'Günlük 10 dk hızlı okuma + 10 temel işlem kartı', targetNet:'Temel becerilerde düzenli artış (70+)',
+      coreTip:'Çocuğu zorlayıcı soru bankalarıyla yormak yerine her gün 1 kısa metin okutup 3 sözlü soru sormak ve dört işlem pratiğini somut örneklerle pekiştirmek özgüveni hızla artırır.' }
+  ],
+  ARA_ORTAOKUL: [
+    { id:'orta_takdir', label:'Takdir Belgesi & Yüksek OBP (85–100 Ort. · LGS Temeli)', recDays:5, recMins:120, recQ:55, recDeneme:'Haftada 1 yazılı provası / kazanım kavrama testi', targetNet:'Dönem Ortalaması 85–100 (Takdir)',
+      coreTip:'5–6–7. sınıfta alınan her yazılı notu doğrudan OBP’yi ve 8. sınıf LGS temelini oluşturur. MEB açık uçlu yazılı formatında sadece şık işaretlemek yetmez; çözüm basamaklarını kısa cümlelerle yazarak çalış.' },
+    { id:'orta_tesekkur', label:'Teşekkür / Dengeli Okul Başarısı (70–84 Ort.)', recDays:5, recMins:90, recQ:40, recDeneme:'2 haftada 1 ünite tarama / yazılı provası', targetNet:'Dönem Ortalaması 70–84 (Teşekkür)',
+      coreTip:'Okulda Matematik ve Fen işlenen günlerde aynı akşam 20 dk defter tekrarı yapmadan ertesi güne geçme; yazılı haftasına son 2 gün sıkışmak yerine 7 gün önceden konu özeti çıkar.' },
+    { id:'orta_toparla', label:'Zayıf Yazılıları Toparlama & Temel Güçlendirme', recDays:5, recMins:90, recQ:30, recDeneme:'Zayıf derste haftalık 15 soruluk kazanım kontrolü', targetNet:'Tüm derslerde 70+ güvenli bandı',
+      coreTip:'60 altındaki derslerde yeni nesil zor sorulara atlamadan önce ders kitabındaki çözümlü örnekleri kapatıp kendin çözerek temel kazanımları sabitle.' }
+  ],
+  ARA_LISE: [
+    { id:'lise_obp', label:'Yüksek OBP (90+ Ort.) & Erken TYT/AYT Altyapısı', recDays:6, recMins:150, recQ:75, recDeneme:'2 haftada 1 yazılı/tarama provası + günlük 15 paragraf', targetNet:'Dönem Ortalaması 90–100 (Güçlü OBP)',
+      coreTip:'Lise 9–10–11. sınıf not ortalaman (OBP) YKS yerleştirmesinde doğrudan 50–60 puan etkiler; özellikle 9–10. sınıf Matematik ve Fen temeli TYT’nin omurgasıdır, okulda işlendiği hafta kapatılmalıdır.' },
+    { id:'lise_takdir', label:'Takdir Belgesi & Dengeli Lise Başarısı (85+ Ort.)', recDays:5, recMins:120, recQ:55, recDeneme:'Ünite sonu açık uçlu yazılı provası', targetNet:'Dönem Ortalaması 85–90 (Takdir)',
+      coreTip:'MEB ortak/açık uçlu lise yazılılarında formülü ezberlemek değil doğru basamakla uygulamak puan getirir; yazılıdan 10 gün önce sınıf içi öğretmen örneklerini baştan çöz.' },
+    { id:'lise_gecis', label:'Sorumlu Ders Vermeden Sınıf Geçme & Yazılı Toparlama', recDays:5, recMins:90, recQ:40, recDeneme:'Zayıf derslerde haftalık 10 açık uçlu soru pratiği', targetNet:'Tüm derslerde 65+ · 0 Sorumlu Ders',
+      coreTip:'50 sınırındaki derslerde (özellikle Matematik, Fizik, Edebiyat) ilk hedef ders içi notları tamamlamak ve öğretmenin derste çözdüğü temel soru tiplerini hatasız yapmaktır.' }
+  ],
   LGS: [
     { id:'lgs_fen', label:'Fen Lisesi / Üst Proje (%1–%3 Dilim)', recDays:6, recMins:180, recQ:110, recDeneme:'Haftada 1 genel + 2 branş (Mat/Fen) denemesi', targetNet:'78–86 / 90 net',
       coreTip:'LGS’de Matematik, Türkçe ve Fen katsayısı 4’tür (%85+ etki). %1–%3 dilim için Matematik’te 16+ net ve Fen’de 18+ net bandı şarttır; ilk turda 2 dakikayı aşan yeni nesil soruyu işaretleyip turlama yap.' },
@@ -456,6 +493,27 @@ const EXAM_TARGETS = {
 };
 
 const DEFAULT_SCHEDULES = {
+  ARA_ILKOKUL: [
+    ['Türkçe','Matematik','Sosyal Bilgiler'],
+    ['Matematik','Fen Bilimleri','İngilizce'],
+    ['Türkçe','Matematik','Fen Bilimleri'],
+    ['Türkçe','Sosyal Bilgiler','İngilizce'],
+    ['Matematik','Türkçe','Fen Bilimleri']
+  ],
+  ARA_ORTAOKUL: [
+    ['Matematik','Türkçe','Sosyal Bilgiler'],
+    ['Fen Bilimleri','Matematik','İngilizce'],
+    ['Türkçe','Fen Bilimleri','Din Kültürü'],
+    ['Matematik','İngilizce','Sosyal Bilgiler'],
+    ['Fen Bilimleri','Türkçe','Matematik']
+  ],
+  ARA_LISE: [
+    ['Matematik','Türkçe / Edebiyat','Fizik'],
+    ['Kimya','Biyoloji','İngilizce'],
+    ['Matematik','Tarih / Coğrafya','Türkçe / Edebiyat'],
+    ['Fizik','Kimya','Matematik'],
+    ['Biyoloji','Tarih / Coğrafya','Türkçe / Edebiyat']
+  ],
   LGS: [
     ['Matematik','Türkçe','İnkılap Tarihi'],
     ['Fen Bilimleri','Matematik','İngilizce'],
@@ -494,6 +552,9 @@ const DEFAULT_SCHEDULES = {
 };
 
 const SAMPLE_GRADES = {
+  ARA_ILKOKUL: {'Türkçe':78,'Matematik':58,'Fen Bilimleri':84,'Sosyal Bilgiler':88,'İngilizce':68},
+  ARA_ORTAOKUL: {'Matematik':56,'Türkçe':80,'Fen Bilimleri':64,'Sosyal Bilgiler':86,'İngilizce':68,'Din Kültürü':92},
+  ARA_LISE: {'Matematik':52,'Türkçe / Edebiyat':76,'Fizik':48,'Kimya':66,'Biyoloji':78,'Tarih / Coğrafya':84,'İngilizce':72},
   LGS: {'Matematik':54,'Türkçe':82,'Fen Bilimleri':66,'İnkılap Tarihi':78,'Din Kültürü':90,'İngilizce':62},
   TYT: {'TYT Matematik':56,'TYT Türkçe':78,'TYT Fen Bilimleri':64,'TYT Sosyal Bilimler':84,'Geometri / Problem':52},
   AYT_SAY: {'AYT Matematik':58,'AYT Fizik':52,'AYT Kimya':72,'AYT Biyoloji':76,'TYT Matematik':68,'TYT Türkçe':82},
@@ -502,9 +563,15 @@ const SAMPLE_GRADES = {
 };
 
 const SUBJECT_EXAM_TIPS = {
-  'Matematik': 'Denemede 2 dakikayı aşan yeni nesil soruda inatlaşma, yanına yıldız koyup geç; ikinci turda taze gözle dön ve her yanlışın işlem mi kavram mı olduğunu Hata Defterine işle.',
-  'Türkçe': 'Paragrafta önce soru kökünü oku, olumsuz ifadelerin altını çiz; 1 soruya 1,5 dk üst sınır koy ve şıklarda kendi yorumunu değil metnin sınırını ara.',
+  'Matematik': 'Denemede/yazılıda 2 dakikayı aşan soruda inatlaşma, yanına yıldız koyup geç; yazılı hazırlığında ders defterindeki çözümlü örnekleri kapatıp adım adım kendin yeniden çöz.',
+  'Türkçe': 'Paragrafta önce soru kökünü oku, olumsuz ifadelerin altını çiz; her gün 20 dk kitap okuma + 10 anlam sorusuyla okuma hızını ve yazılı anlatımını güçlendir.',
   'Fen Bilimleri': 'Deney ve tablo sorularında şıklara inmeden önce bağımsız–bağımlı–kontrol edilen değişkeni 5 saniyede yanına yaz; kavram yanılgılarını tek sayfalık özet karta çıkar.',
+  'Sosyal Bilgiler': 'Ünite kavramlarını ve harita/kronoloji bilgilerini ezberlemek yerine kendi cümlelerinle 5 maddelik özet çıkar; açık uçlu yazılılarda neden–sonuç bağını tam cümleyle yaz.',
+  'Türkçe / Edebiyat': 'Açık uçlu lise yazılılarında dönem özellikleri, şiir/metin inceleme ve dil bilgisi kurallarını kısa örneklerle özetle; ders kitabındaki metin sonu soruları yazılıların ana kaynağıdır.',
+  'Fizik': 'Formül ezberi yerine birim dönüşümü, serbest cisim diyagramı ve grafik yorumuna odaklan; okulda işlenen her konudan aynı akşam en az 8 çözümlü soru tekrarı yap.',
+  'Kimya': 'Bileşik adlandırma, mol/denklem denkleştirme ve periyodik özelliklerde kuralları küçük özet kartlarına yaz; işlem basamaklarını atlamadan yazılı provası yap.',
+  'Biyoloji': 'Hücre, sistemler ve sınıflandırma konularını şema/karşılaştırma tablosu çizerek çalış; okulda işlendikten sonra 48 saat içinde tekrar edilmeyen biyoloji kavramları hızla karışır.',
+  'Tarih / Coğrafya': 'Tarihte olay–neden–sonuç şeridi, Coğrafyada dilsiz harita çalışması yap; açık uçlu yazılı sorularında istenen tüm alt maddeleri numaralandırarak yanıtla.',
   'İnkılap Tarihi': 'Kronoloji sırasını ve kavram eşleştirmelerini (genelge–kongre–antlaşma) karıştırmamak için soru kökündeki "yalnızca bu metne göre" uyarısına dikkat et.',
   'İngilizce': 'Soru kökündeki "NOT / EXCEPT" ifadelerini daire içine al; her akşam 10 ünite kelimesini eş anlamlısıyla tekrar etmeden soruya geçme.',
   'Din Kültürü': 'Ayet–hadis ve kavram (kader/kaza, zekât/sadaka, tevekkül) sorularında anahtar kelimeyi çiz; yüzeysel hızlı okuma kaynaklı dikkat hatalarını sıfırla.',
@@ -791,10 +858,10 @@ function renderTargetBanner(ta){
 }
 
 function buildDenemeTips(pr, ta){
+  const ara=isAraClass(els.cExam.value);
   const tips=[];
-  tips.push('<strong>Hedef Kademesi Stratejisi ('+esc(ta.target.targetNet)+'):</strong> '+esc(ta.target.coreTip));
+  tips.push('<strong>'+(ara?'Okul Başarısı Stratejisi':'Hedef Kademesi Stratejisi')+' ('+esc(ta.target.targetNet)+'):</strong> '+esc(ta.target.coreTip));
 
-  // Add top 2 weak/priority subject concrete exam traps
   const focusSubjects=(pr.critical.length||pr.support.length)
     ?[...pr.critical,...pr.support].slice(0,2)
     :pr.ranked.slice(0,2);
@@ -803,11 +870,17 @@ function buildDenemeTips(pr, ta){
     const tip=SUBJECT_EXAM_TIPS[item.subj];
     if(tip){
       const gNote=item.grade!==null?' (Yazılı: '+item.grade+')':' (Öncelikli)';
-      tips.push('<strong>'+esc(item.subj)+gNote+' Deneme Kuralı:</strong> '+esc(tip));
+      tips.push('<strong>'+esc(item.subj)+gNote+(ara?' Yazılı &amp; Çalışma Kuralı:':' Deneme Kuralı:')+'</strong> '+esc(tip));
     }
   });
 
-  if(pr.hasGrades && pr.avgGrade<70){
+  if(ara){
+    if(pr.hasGrades && pr.avgGrade<70){
+      tips.push('<strong>Yazılı Toparlama Kuralı (Ort. '+pr.avgGrade+'):</strong> MEB açık uçlu yazılılarında çözüm adımlarını yazmak puan getirir; 70 altındaki derslerde ders kitabındaki örnekleri ve öğretmen defter notlarını yazılıdan en az 7 gün önce tekrar et.');
+    } else {
+      tips.push('<strong>Süreklilik &amp; Okul Başarısı Kuralı ('+esc(ta.target.recDeneme)+'):</strong> Okulda işlenen ağır derslerin aynı akşam 15–20 dk sıcak tekrarını yap; her gün ekransız 20 dk kitap okuma tüm derslerdeki okuduğunu anlama hızını doğrudan artırır.');
+    }
+  } else if(pr.hasGrades && pr.avgGrade<70){
     tips.push('<strong>Yazılı–Deneme Dengesi (Ort. '+pr.avgGrade+'):</strong> Konu temeli oturmadan haftada 2’den fazla genel deneme çözme; önce okulda işlenen dersin aynı akşam 20 dk sıcak tekrarını ve kazanım testini tamamla.');
   } else {
     tips.push('<strong>Süre &amp; Yanlış Defteri Kuralı ('+esc(ta.target.recDeneme)+'):</strong> Her denemeden sonra yanlışları <em>Konu Eksiği / İşlem Hatası / Dikkat / Süre</em> diye 4’e ayır; aynı konudan 2 deneme üst üste yanlış gelirse o konuyu sonraki haftanın 1. bloğuna sabitle.');
@@ -868,6 +941,7 @@ function buildWeeklyPlanHtml(){
   const branch=esc(els.cBranch.value.trim()||DEFAULTS.cBranch);
   const coach=esc(els.cCoach.value.trim()||DEFAULTS.cCoach);
   const exam=els.cExam.value;
+  const ara=isAraClass(exam);
   const examLabel=els.cExam.options[els.cExam.selectedIndex].text;
   const daysNum=Number(els.cDays.value);
   const mins=Number(els.cMins.value);
@@ -880,7 +954,7 @@ function buildWeeklyPlanHtml(){
   const focusQueue=[...st.rev,...st.prog];
 
   const dayNames=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
-  const reviewMins=Math.max(15,Math.round(mins*0.18));
+  const reviewMins=Math.max(10,Math.round(mins*0.18));
   const blk1Mins=Math.round((mins-reviewMins)*0.48);
   const blk2Mins=mins-reviewMins-blk1Mins;
 
@@ -890,8 +964,8 @@ function buildWeeklyPlanHtml(){
 
   const qCountFor=(subj,baseQ)=>{
     const w=weightBySubj[subj]||1;
-    if(w>=3) return baseQ+10;
-    if(w>=2) return baseQ+5;
+    if(w>=3) return baseQ+(exam==='ARA_ILKOKUL'?5:10);
+    if(w>=2) return baseQ+(exam==='ARA_ILKOKUL'?3:5);
     return baseQ;
   };
 
@@ -917,7 +991,7 @@ function buildWeeklyPlanHtml(){
     return '';
   };
 
-  const baseQ=Math.max(15,Math.round((blk2Mins/40)*20));
+  const baseQ=exam==='ARA_ILKOKUL'?10:Math.max(12,Math.round((blk2Mins/40)*18));
   const usedCount={};
   pr.items.forEach(it=>{usedCount[it.subj]=0;});
 
@@ -937,29 +1011,31 @@ function buildWeeklyPlanHtml(){
 
   const rows=dayNames.map((day,i)=>{
     if(i>=daysNum){
-      return '<tr><th>'+day+'</th><td colspan="3"><strong>Dinlenme &amp; Sosyal Denge Günü</strong> — Uyku düzenini koru (8 saat); isteğe bağlı 15 dk haftalık hedef gözden geçirme.</td><td>—</td><td>☐</td></tr>';
+      return '<tr><th>'+day+'</th><td colspan="3"><strong>Dinlenme &amp; Sosyal Denge Günü</strong> — Uyku düzenini koru (8–9 saat); '+(ara?'isteğe bağlı 20 dk keyifli kitap okuma ve çanta hazırlığı.':'isteğe bağlı 15 dk haftalık hedef gözden geçirme.')+'</td><td>—</td><td>☐</td></tr>';
     }
     let b1, b2, b3;
     if(i===5){
       const topWeak=pr.top1;
-      b1='<strong>Süreli Deneme Provası</strong> ('+esc(ta.target.recDeneme)+')';
-      b2='<strong>'+esc(topWeak)+gradeBadgeText(topWeak)+'</strong>'+topicDetailFor(topWeak)+' — '+qCountFor(topWeak,baseQ)+' Soru Eksik Kapatma ('+blk2Mins+' dk)';
-      b3='Deneme Yanlış Analizi (Konu / İşlem / Dikkat / Süre ayrımı · '+reviewMins+' dk)';
+      b1=ara
+        ? '<strong>Haftalık Yazılı Provası / Kazanım Tarama</strong> ('+esc(ta.target.recDeneme)+')'
+        : '<strong>Süreli Deneme Provası</strong> ('+esc(ta.target.recDeneme)+')';
+      b2='<strong>'+esc(topWeak)+gradeBadgeText(topWeak)+'</strong>'+topicDetailFor(topWeak)+' — '+qCountFor(topWeak,baseQ)+(ara?' Kazanım / Açık Uçlu Soru Pratiği':' Soru Eksik Kapatma')+' ('+blk2Mins+' dk)';
+      b3=(ara?'Eksik Kazanım Notu &amp; Kitap Okuma (20 dk)':'Deneme Yanlış Analizi (Konu / İşlem / Dikkat / Süre ayrımı · '+reviewMins+' dk)');
     }else if(i===6){
       const top2=pr.top2;
       b1='<strong>'+esc(top2)+gradeBadgeText(top2)+'</strong>'+topicDetailFor(top2)+' — Haftalık Hafif Tekrar ('+blk1Mins+' dk)';
-      b2='<strong>Yanlış Defteri Tekrar Çözümü</strong> (Hafta içi hatalı 15–20 soruyu kapatarak yeniden çöz · '+blk2Mins+' dk)';
+      b2=ara
+        ? '<strong>Haftalık Özet &amp; Hatalı Soru Tekrarı</strong> (Defterde işaretlenen 10–15 soruyu kapatıp yeniden çöz · '+blk2Mins+' dk)'
+        : '<strong>Yanlış Defteri Tekrar Çözümü</strong> (Hafta içi hatalı 15–20 soruyu kapatarak yeniden çöz · '+blk2Mins+' dk)';
       b3='Pazartesi Okul Derslerine 15 dk Ön Hazırlık + Dinlenme ('+reviewMins+' dk)';
     }else{
       const todaySchool=sched[i]||[];
       const tomorrowSchool=sched[i+1]||[];
-      // Block 1: Same-day review of highest-priority subject taught at school TODAY
       const mainS=todaySchool.length
         ? pickNextWeighted(new Set(), todaySchool)
         : pickNextWeighted(new Set(), null);
       usedCount[mainS]=(usedCount[mainS]||0)+1;
 
-      // Block 2: High-need weak subject or second school-day/tomorrow prep subject
       const sidePrefer=(i%2===0)?null:(tomorrowSchool.length?tomorrowSchool:todaySchool);
       const sideS=pickNextWeighted(new Set([mainS]), sidePrefer);
       usedCount[sideS]=(usedCount[sideS]||0)+1;
@@ -967,9 +1043,9 @@ function buildWeeklyPlanHtml(){
       const schoolTag1=todaySchool.includes(mainS)?'🏫 Okul Günü Tekrarı: ':'🎯 Öncelikli Blok: ';
       const schoolTag2=todaySchool.includes(sideS)?'🏫 Okul Pekiştirme: ':(tomorrowSchool.includes(sideS)?'📚 Yarın Okulda: ':'⚡ Ağırlıklı Takviye: ');
 
-      b1=schoolTag1+'<strong>'+esc(mainS)+gradeBadgeText(mainS)+'</strong>'+topicDetailFor(mainS)+' — 20 dk sıcak tekrar + '+qCountFor(mainS,Math.max(12,baseQ-5))+' soru ('+blk1Mins+' dk + 10 dk mola)';
-      b2=schoolTag2+'<strong>'+esc(sideS)+gradeBadgeText(sideS)+'</strong>'+topicDetailFor(sideS)+' — '+qCountFor(sideS,baseQ)+' süreli soru çözümü ('+blk2Mins+' dk + 10 dk mola)';
-      b3='Yanlış Analizi &amp; Hata Defteri Kaydı ('+esc(mainS)+' + '+esc(sideS)+' · '+reviewMins+' dk)';
+      b1=schoolTag1+'<strong>'+esc(mainS)+gradeBadgeText(mainS)+'</strong>'+topicDetailFor(mainS)+' — '+(exam==='ARA_ILKOKUL'?'15 dk defter tekrarı + ':'20 dk sıcak tekrar + ')+qCountFor(mainS,Math.max(8,baseQ-4))+' soru ('+blk1Mins+' dk + 10 dk mola)';
+      b2=schoolTag2+'<strong>'+esc(sideS)+gradeBadgeText(sideS)+'</strong>'+topicDetailFor(sideS)+' — '+qCountFor(sideS,baseQ)+(ara?' pekiştirme/yazılı pratiği':' süreli soru çözümü')+' ('+blk2Mins+' dk + 10 dk mola)';
+      b3=(ara?'Ödev Kontrolü, Yanlış Notu &amp; Kitap Okuma':'Yanlış Analizi &amp; Hata Defteri Kaydı')+' ('+esc(mainS)+' + '+esc(sideS)+' · '+reviewMins+' dk)';
     }
     return '<tr><th>'+day+'</th><td>'+b1+'</td><td>'+b2+'</td><td>'+b3+'</td><td><strong>'+mins+' dk</strong></td><td>☐</td></tr>';
   }).join('');
@@ -990,17 +1066,17 @@ function buildWeeklyPlanHtml(){
   return '<div class="a4-header"><p>T.C. MİLLÎ EĞİTİM BAKANLIĞI<br>'+school+'</p><h3>'+esc(examLabel)+' KİŞİSEL ÇALIŞMA PROGRAMI VE KOÇLUK REÇETESİ</h3></div>'+
     '<div class="table-scroll"><table class="a4-table" style="min-width:480px"><tbody>'+
     '<tr><th style="width:22%">Öğrenci / Kod</th><td><strong>'+student+'</strong> ('+branch+')</td><th style="width:22%">Dönem / Hafta</th><td>'+year+'</td></tr>'+
-    '<tr><th>Hedef Lise / Üniversite</th><td><strong>'+esc(ta.targetFull)+'</strong><br><span style="font-size:12px;color:#5a4d60">Hedef Net Bandı: '+esc(ta.target.targetNet)+'</span></td><th>Haftalık Net Tempo</th><td><strong>'+daysNum+' gün × '+mins+' dk = '+ta.curWeekly+' dk</strong><br><span style="font-size:12px;color:#5a4d60">Önerilen: '+ta.recDays+' gün × '+ta.recMins+' dk ('+ta.recWeekly+' dk)</span></td></tr>'+
+    '<tr><th>'+(ara?'Okul Başarısı Hedefi':'Hedef Lise / Üniversite')+'</th><td><strong>'+esc(ta.targetFull)+'</strong><br><span style="font-size:12px;color:#5a4d60">'+(ara?'Hedef Başarı Bandı: ':'Hedef Net Bandı: ')+esc(ta.target.targetNet)+'</span></td><th>Haftalık Net Tempo</th><td><strong>'+daysNum+' gün × '+mins+' dk = '+ta.curWeekly+' dk</strong><br><span style="font-size:12px;color:#5a4d60">Önerilen: '+ta.recDays+' gün × '+ta.recMins+' dk ('+ta.recWeekly+' dk)</span></td></tr>'+
     '<tr><th>Yazılı Notu &amp; Ağırlık</th><td colspan="3">'+gradeSummaryRow+'</td></tr>'+
     '<tr><th>Okul Ders Programı</th><td colspan="3" style="font-size:12.2px">'+schoolDaysLine+'</td></tr>'+
     '</tbody></table></div>'+
-    '<div class="table-scroll"><table class="a4-table"><thead><tr><th style="width:11%">Gün</th><th style="width:33%">1. Blok (Okul Günü Tekrarı / Konu)</th><th style="width:31%">2. Blok (Süreli Soru &amp; Zayıf Ders)</th><th style="width:16%">3. Blok (Analiz)</th><th style="width:5%">Net</th><th style="width:4%">✓</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+    '<div class="table-scroll"><table class="a4-table"><thead><tr><th style="width:11%">Gün</th><th style="width:33%">1. Blok (Okul Günü Tekrarı / Konu)</th><th style="width:31%">2. Blok ('+(ara?'Pekiştirme &amp; Zayıf Ders':'Süreli Soru &amp; Zayıf Ders')+')</th><th style="width:16%">3. Blok ('+(ara?'Ödev &amp; Okuma':'Analiz')+')</th><th style="width:5%">Net</th><th style="width:4%">✓</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
     '<div class="coach-box">'+
       '<strong>🎯 Hedef Tempo Değerlendirmesi:</strong> '+esc(ta.headline)+' — '+esc(ta.detail)+
-      '<br><strong style="display:inline-block;margin-top:6px">⚠️ Denemelerde Bunlara Dikkat Et (Sana Özel Kritik Noktalar):</strong>'+
+      '<br><strong style="display:inline-block;margin-top:6px">'+(ara?'📝 Yazılılarda ve Okul Başarısında Bunlara Dikkat Et (Sana Özel Kritik Noktalar):':'⚠️ Denemelerde Bunlara Dikkat Et (Sana Özel Kritik Noktalar):')+'</strong>'+
       '<ul class="deneme-tips">'+denemeTips.map(t=>'<li>'+t+'</li>').join('')+'</ul>'+
       missingSummary+
-      '<br><strong>Mola &amp; Sürdürülebilirlik Kuralı:</strong> Her 35–45 dakikalık odak blokunun ardından ekransız 10 dk mola ver; haftalık blokların en az %80’ini tamamlamak kalıcı gelişim ölçütüdür.'+
+      '<br><strong>Mola &amp; Sürdürülebilirlik Kuralı:</strong> Her '+(exam==='ARA_ILKOKUL'?'25–30':'35–45')+' dakikalık odak blokunun ardından ekransız 10 dk mola ver; haftalık blokların en az %80’ini tamamlamak kalıcı gelişim ölçütüdür.'+
     '</div>'+
     '<div class="table-scroll"><table class="a4-table" style="min-width:420px;margin-top:10px"><thead><tr><th style="text-align:center">Hazırlayan Koç / Öğretmen</th><th style="text-align:center">Öğrenci Onayı</th><th style="text-align:center">Veli Bilgilendirme</th></tr></thead><tbody><tr><td style="height:36px;text-align:center">'+coach+'</td><td style="height:36px;text-align:center">'+student+'</td><td style="height:36px;text-align:center">İmza</td></tr></tbody></table></div>'+
     '<div class="a4-foot">KapsaRota Akıllı Öğrenci &amp; Koçluk Çalışma Merkezi · Okul programı, yazılı notları ve hedef kademesine göre %100 yerel olarak üretilmiştir (KVKK uyumlu).</div>';
@@ -1089,10 +1165,22 @@ function loadAll(){
   if(urlCode) els.cStudent.value=urlCode;
   if(urlBranch){
     els.cBranch.value=urlBranch;
-    if(/^(9|10|11|12)\b/.test(urlBranch.trim()) && els.cExam.value==='LGS'){
-      els.cExam.value='TYT';
-      populateTargets();
-      populatePriorities();
+    const gm=/^(\d{1,2})\b/.exec(urlBranch.trim());
+    if(gm){
+      const gr=Number(gm[1]);
+      let autoTrack=null;
+      if(gr>=3 && gr<=4) autoTrack='ARA_ILKOKUL';
+      else if(gr>=5 && gr<=7) autoTrack='ARA_ORTAOKUL';
+      else if(gr===8) autoTrack='LGS';
+      else if(gr>=9 && gr<=11) autoTrack='ARA_LISE';
+      else if(gr===12) autoTrack='TYT';
+      if(autoTrack && EXAM_SUBJECTS[autoTrack]){
+        els.cExam.value=autoTrack;
+        populateTargets();
+        populatePriorities();
+        const t0=getSelectedTarget();
+        if(t0){ els.cDays.value=String(t0.recDays); els.cMins.value=String(t0.recMins); }
+      }
     }
   }
   if(urlWeak){
@@ -1101,13 +1189,17 @@ function loadAll(){
     if(match) els.cPri1.value=match.value;
   }
   if(urlCode||urlWeak){
-    setTimeout(()=>notify((urlCode||'Öğrenci')+(urlBranch?' ('+urlBranch+')':'')+' bilgileri aktarıldı.'),250);
+    setTimeout(()=>notify((urlCode||'Öğrenci')+(urlBranch?' ('+urlBranch+')':'')+' bilgileri sınıf düzeyine göre aktarıldı.'),250);
   }
 }
 
 els.cExam.addEventListener('change',()=>{
   populateTargets();
   populatePriorities();
+  if(isAraClass(els.cExam.value)){
+    const t0=getSelectedTarget();
+    if(t0){ els.cDays.value=String(t0.recDays); els.cMins.value=String(t0.recMins); }
+  }
   renderGradesPanel();
   renderSchoolSchedule();
   renderPlanPreview();
