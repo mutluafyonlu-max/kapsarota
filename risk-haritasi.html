@@ -266,6 +266,40 @@
     }
     .parse-status.ok { border-color: var(--low-bd); background: var(--low-bg); color: var(--low-tx); }
     .parse-status.warn { border-color: var(--med-bd); background: var(--med-bg); color: var(--med-tx); }
+    .ocr-progress {
+      width: 100%;
+      margin-top: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+    .ocr-progress.show { display: flex; }
+    .ocr-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #eadbe5;
+      overflow: hidden;
+    }
+    .ocr-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--plum), #a33270);
+      transition: width .2s ease;
+    }
+    .ocr-progress-text { font-size: 12px; color: var(--plum); font-weight: 600; }
+    .append-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      margin-top: 2px;
+    }
+    .append-toggle input { accent-color: var(--plum); }
 
     .paste-box {
       display: flex;
@@ -678,8 +712,8 @@
     <section id="yukle" class="panel section-gap">
       <div class="panel-head">
         <div>
-          <h2>1. Risk Haritası PDF Yükle veya Metin Yapıştır</h2>
-          <p class="panel-sub">Tek bir okul PDF’i ya da sınıf sınıf ayrı PDF’leri (ör. <code>5A_risk.pdf</code>, <code>8B_risk.pdf</code>) birden seçebilirsiniz.</p>
+          <h2>1. Risk Haritası PDF / Tarama Yükle veya Metin Yapıştır</h2>
+          <p class="panel-sub">Tek bir okul PDF’i, sınıf sınıf ayrı PDF’ler (ör. <code>5A_risk.pdf</code>) veya kâğıttan taranmış görsel/PDF dosyalarını (<code>JPG, PNG, PDF</code>) birden seçebilirsiniz.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn sm secondary" id="btnLoadDemo">Örnek Kurgusal Veri Yükle</button>
@@ -698,14 +732,24 @@
               <polyline points="9 15 12 12 15 15"/>
             </svg>
           </div>
-          <h3>PDF Dosyalarını Buraya Bırakın veya Seçin</h3>
-          <p>e-Rehberlik / MEB Risk Haritası PDF tablolarını otomatik satır satır okur, sınıf başlıklarını (5/A, 8-B, 10/C vb.) tanır ve risk faktörlerini puanlar.</p>
+          <h3>PDF veya Tarama Dosyalarını Buraya Bırakın</h3>
+          <p>e-Rehberlik PDF’lerini ve <strong>taranmış kâğıt/fotoğraf</strong> risk haritalarını tarayıcınızda yerel Türkçe OCR ile okur, sınıflara (5/A, 8-B, 10/C vb.) ayırır ve riskli öğrencileri tespit eder.</p>
           <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple hidden />
+          <input type="file" id="scanInput" accept="image/*,.pdf,application/pdf" multiple hidden />
           <div class="dropzone-actions">
-            <button type="button" class="btn" id="btnPickPdf">PDF Dosyası Seç (Çoklu Destek)</button>
+            <button type="button" class="btn" id="btnPickPdf">PDF Dosyası Seç (Çoklu)</button>
+            <button type="button" class="btn secondary" id="btnPickScan">Tarama / Fotoğraf Ekle (OCR)</button>
+          </div>
+          <label class="append-toggle">
+            <input type="checkbox" id="chkAppendMode" />
+            <span>Mevcut listeye ekle (sınıf sınıf tarama eklerken)</span>
+          </label>
+          <div class="ocr-progress" id="ocrProgressWrap" aria-live="polite">
+            <div class="ocr-progress-text" id="ocrProgressText">Tarama hazırlanıyor...</div>
+            <div class="ocr-bar-track"><div class="ocr-bar-fill" id="ocrProgressBar"></div></div>
           </div>
           <div class="parse-status" id="parseStatus">
-            Şu an <strong>Örnek Kurgusal Veri (Demo)</strong> yüklüdür. Kendi PDF dosyanızı seçtiğinizde veriler otomatik güncellenir.
+            Şu an <strong>Örnek Kurgusal Veri (Demo)</strong> yüklüdür. Kendi PDF veya tarama dosyanızı seçtiğinizde veriler otomatik güncellenir.
           </div>
         </div>
 
@@ -1168,81 +1212,190 @@
         return results;
       }
 
-      // Extract lines from PDF preserving Y-rows
-      async function extractLinesFromPdf(file) {
+      // Lazy-load Tesseract.js v5 only when OCR is needed (100% client-side, KVKK safe)
+      let tesseractPromise = null;
+      function loadTesseract() {
+        if (window.Tesseract) return Promise.resolve(window.Tesseract);
+        if (!tesseractPromise) {
+          tesseractPromise = new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+            s.onload = () => window.Tesseract ? resolve(window.Tesseract) : reject(new Error('Tesseract.js yüklenemedi.'));
+            s.onerror = () => reject(new Error('OCR kütüphanesi indirilemedi. İnternet bağlantınızı kontrol edin.'));
+            document.head.appendChild(s);
+          });
+        }
+        return tesseractPromise;
+      }
+
+      function setOcrProgress(visible, text, pct) {
+        const wrap = document.getElementById('ocrProgressWrap');
+        const txt = document.getElementById('ocrProgressText');
+        const bar = document.getElementById('ocrProgressBar');
+        if (!wrap) return;
+        wrap.classList.toggle('show', !!visible);
+        if (text != null) txt.textContent = text;
+        if (typeof pct === 'number') bar.style.width = Math.max(0, Math.min(100, Math.round(pct))) + '%';
+      }
+
+      async function ocrImageSource(source, label) {
+        setOcrProgress(true, label + ' · Türkçe OCR motoru hazırlanıyor...', 8);
+        const Tesseract = await loadTesseract();
+        const result = await Tesseract.recognize(source, 'tur', {
+          logger: m => {
+            if (m && m.status === 'recognizing text' && typeof m.progress === 'number') {
+              const pct = 15 + m.progress * 85;
+              setOcrProgress(true, label + ' · Okunuyor (%' + Math.round(m.progress * 100) + ')', pct);
+            } else if (m && m.status) {
+              setOcrProgress(true, label + ' · Türkçe dil verisi yükleniyor...', 12);
+            }
+          }
+        });
+        const rawText = (result && result.data && result.data.text) ? result.data.text : '';
+        return rawText.split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      }
+
+      async function renderPdfPageToCanvas(page) {
+        const viewport = page.getViewport({ scale: 2.0 });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        return canvas;
+      }
+
+      // Extract lines from PDF preserving Y-rows; auto-fallback to OCR for scanned pages
+      async function extractLinesFromPdf(file, forceOcr) {
         if (!window.pdfjsLib) {
           throw new Error('PDF.js kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin veya metin yapıştırma alanını kullanın.');
         }
         const buffer = await file.arrayBuffer();
         const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
         const allLines = [];
+        let usedOcr = false;
 
         for (let p = 1; p <= pdf.numPages; p++) {
           const page = await pdf.getPage(p);
-          const textContent = await page.getTextContent();
-          const rowMap = new Map();
+          const pageLines = [];
 
-          textContent.items.forEach(item => {
-            if (!item.str || !item.str.trim()) return;
-            const y = Math.round(item.transform[5] / 4) * 4;
-            const x = item.transform[4];
-            if (!rowMap.has(y)) rowMap.set(y, []);
-            rowMap.get(y).push({ x, str: item.str.trim() });
-          });
+          if (!forceOcr) {
+            const textContent = await page.getTextContent();
+            const rowMap = new Map();
+            textContent.items.forEach(item => {
+              if (!item.str || !item.str.trim()) return;
+              const y = Math.round(item.transform[5] / 4) * 4;
+              const x = item.transform[4];
+              if (!rowMap.has(y)) rowMap.set(y, []);
+              rowMap.get(y).push({ x, str: item.str.trim() });
+            });
+            const sortedY = Array.from(rowMap.keys()).sort((a, b) => b - a);
+            sortedY.forEach(y => {
+              const rowItems = rowMap.get(y).sort((a, b) => a.x - b.x);
+              const joined = rowItems.map(i => i.str).join(' ').trim();
+              if (joined) pageLines.push(joined);
+            });
+          }
 
-          const sortedY = Array.from(rowMap.keys()).sort((a, b) => b - a);
-          sortedY.forEach(y => {
-            const rowItems = rowMap.get(y).sort((a, b) => a.x - b.x);
-            const joined = rowItems.map(i => i.str).join(' ').trim();
-            if (joined) allLines.push(joined);
-          });
+          const charCount = pageLines.join('').length;
+          if (forceOcr || pageLines.length < 2 || charCount < 30) {
+            usedOcr = true;
+            const label = file.name + ' (Sayfa ' + p + '/' + pdf.numPages + ')';
+            const canvas = await renderPdfPageToCanvas(page);
+            const ocrLines = await ocrImageSource(canvas, label);
+            allLines.push(...ocrLines);
+          } else {
+            allLines.push(...pageLines);
+          }
         }
-        return allLines;
+        return { lines: allLines, usedOcr };
       }
 
-      async function handlePdfFiles(fileList) {
-        const files = Array.from(fileList || []).filter(f => f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf');
+      function isImageFile(file) {
+        return (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|bmp)$/i.test(file.name);
+      }
+
+      function isPdfFile(file) {
+        return file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      }
+
+      async function handlePdfFiles(fileList, forceOcr) {
+        const files = Array.from(fileList || []).filter(f => isPdfFile(f) || isImageFile(f));
         if (!files.length) {
-          showToast('Lütfen geçerli bir PDF dosyası seçin.');
+          showToast('Lütfen geçerli bir PDF veya tarama görseli (JPG/PNG) seçin.');
           return;
         }
         const statusEl = document.getElementById('parseStatus');
+        const appendMode = !!document.getElementById('chkAppendMode')?.checked;
         statusEl.className = 'parse-status';
-        statusEl.textContent = files.length + ' PDF dosyası taranıyor ve sınıflara ayrılıyor...';
+        statusEl.textContent = files.length + ' dosya taranıyor ve sınıflara ayrılıyor...';
 
         const parsedAll = [];
+        const ocrPreviewChunks = [];
         let totalLines = 0;
+        let anyOcr = false;
 
         try {
-          for (const file of files) {
+          for (let i = 0; i < files.length; i++) {
+            const file = files[i];
             const fallbackClass = detectClassFromString(file.name) || 'Genel / Sınıfsız';
-            const lines = await extractLinesFromPdf(file);
+            let lines = [];
+            let usedOcr = false;
+
+            if (isImageFile(file)) {
+              usedOcr = true;
+              anyOcr = true;
+              lines = await ocrImageSource(file, file.name + ' (' + (i + 1) + '/' + files.length + ')');
+            } else {
+              const res = await extractLinesFromPdf(file, !!forceOcr);
+              lines = res.lines;
+              usedOcr = res.usedOcr;
+              if (usedOcr) anyOcr = true;
+            }
+
             totalLines += lines.length;
+            if (usedOcr && lines.length) {
+              ocrPreviewChunks.push('--- ' + file.name + ' (' + fallbackClass + ') ---\n' + lines.join('\n'));
+            }
             const students = parseLinesIntoStudents(lines, fallbackClass);
             parsedAll.push(...students);
           }
 
+          setOcrProgress(false);
+
+          if (ocrPreviewChunks.length) {
+            const pasteEl = document.getElementById('pasteInput');
+            if (pasteEl) pasteEl.value = ocrPreviewChunks.join('\n\n');
+          }
+
           if (!parsedAll.length) {
             statusEl.className = 'parse-status warn';
-            statusEl.innerHTML =
-              '<strong>PDF okundu (' + totalLines + ' satır)</strong> ancak metin tabanlı öğrenci/risk satırı eşleştirilemedi. PDF taranmış görüntü (resim) formatında olabilir — sağdaki alandan Excel/metin yapıştırarak anında analiz edebilirsiniz.';
-            showToast('PDF taranmış olabilir; metin yapıştırma alanı hazır.');
+            statusEl.innerHTML = anyOcr
+              ? '<strong>Tarama (OCR) tamamlandı (' + totalLines + ' satır)</strong> ancak öğrenci/risk satırları otomatik eşleştirilemedi. Okunan ham metin sağdaki kutuya aktarıldı; düzenleyip <em>Metni Sınıflara Ayır ve Analiz Et</em> butonuna basabilirsiniz.'
+              : '<strong>PDF okundu (' + totalLines + ' satır)</strong> ancak metin tabanlı öğrenci/risk satırı eşleştirilemedi. Sağdaki alandan metni düzenleyerek anında analiz edebilirsiniz.';
+            showToast('Okunan metin sağdaki kutuya aktarıldı.');
             return;
           }
 
-          state.students = parsedAll;
+          const existingReal = appendMode ? state.students.filter(s => !String(s.id || '').startsWith('d')) : [];
+          state.students = existingReal.concat(parsedAll);
           state.selectedClass = 'ALL';
-          state.sourceLabel = files.map(f => f.name).join(', ');
+          state.sourceLabel = appendMode && existingReal.length
+            ? state.sourceLabel + ' + ' + files.map(f => f.name).join(', ')
+            : files.map(f => f.name).join(', ');
           statusEl.className = 'parse-status ok';
-          const clsCount = new Set(parsedAll.map(s => s.className)).size;
+          const clsCount = new Set(state.students.map(s => s.className)).size;
           statusEl.innerHTML =
-            '<strong>Başarılı:</strong> ' + files.length + ' PDF okundu → <strong>' + parsedAll.length + ' öğrenci</strong>, <strong>' + clsCount + ' ayrı sınıfa</strong> ayrıldı ve risk analizleri tamamlandı.';
+            '<strong>Başarılı' + (anyOcr ? ' (Türkçe OCR)' : '') + ':</strong> ' + files.length + ' dosya okundu → <strong>' + state.students.length + ' öğrenci</strong>, <strong>' + clsCount + ' ayrı sınıfa</strong> ayrıldı ve riskli öğrenciler tespit edildi.';
           renderAll();
-          showToast(parsedAll.length + ' öğrenci ' + clsCount + ' sınıfa ayrıldı!');
+          showToast(state.students.length + ' öğrenci ' + clsCount + ' sınıfa ayrıldı!');
         } catch (err) {
+          setOcrProgress(false);
           statusEl.className = 'parse-status warn';
-          statusEl.textContent = 'PDF okuma hatası: ' + (err && err.message ? err.message : 'Dosya işlenemedi.');
-          showToast('PDF okunurken hata oluştu.');
+          statusEl.textContent = 'Okuma/OCR hatası: ' + (err && err.message ? err.message : 'Dosya işlenemedi.');
+          showToast('Dosya okunurken hata oluştu.');
         }
       }
 
@@ -1590,7 +1743,12 @@
       // Wire events
       document.getElementById('btnPickPdf').addEventListener('click', () => document.getElementById('pdfInput').click());
       document.getElementById('pdfInput').addEventListener('change', e => {
-        handlePdfFiles(e.target.files);
+        handlePdfFiles(e.target.files, false);
+        e.target.value = '';
+      });
+      document.getElementById('btnPickScan').addEventListener('click', () => document.getElementById('scanInput').click());
+      document.getElementById('scanInput').addEventListener('change', e => {
+        handlePdfFiles(e.target.files, true);
         e.target.value = '';
       });
 
