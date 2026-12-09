@@ -1327,7 +1327,7 @@
             detail = errJson?.error?.message || '';
           } catch (_) {}
           lastErr = 'Vision AI API hatası (' + res.status + (detail ? ': ' + detail : '') + ')';
-          if (res.status !== 404 && res.status !== 429) break;
+          if (![404, 429, 500, 503].includes(res.status)) break;
         }
         if (!json) {
           throw new Error(lastErr || 'Vision AI yanıt vermedi. API anahtarınızı kontrol edin.');
