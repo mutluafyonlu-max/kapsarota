@@ -744,6 +744,10 @@
             <input type="checkbox" id="chkAppendMode" />
             <span>Mevcut listeye ekle (sınıf sınıf tarama eklerken)</span>
           </label>
+          <div style="width:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;padding:8px 10px;border-radius:10px;background:#fff;border:1px dashed #d8bdce;font-size:12px;text-align:left;">
+            <strong style="color:var(--plum);">El Yazısı / Tikli Form (Vision AI):</strong>
+            <input type="password" id="geminiKeyInput" placeholder="İsteğe bağlı Gemini API anahtarı (yalnızca tarayıcınızda saklanır)" style="flex:1 1 200px;padding:6px 9px;border:1px solid #d8bdce;border-radius:8px;font-size:12px;" autocomplete="off" />
+          </div>
           <div class="ocr-progress" id="ocrProgressWrap" aria-live="polite">
             <div class="ocr-progress-text" id="ocrProgressText">Tarama hazırlanıyor...</div>
             <div class="ocr-bar-track"><div class="ocr-bar-fill" id="ocrProgressBar"></div></div>
@@ -1238,7 +1242,73 @@
         if (typeof pct === 'number') bar.style.width = Math.max(0, Math.min(100, Math.round(pct))) + '%';
       }
 
+      const GEMINI_KEY_STORAGE = 'kr_gemini_vision_key';
+      (function initGeminiKey() {
+        const inp = document.getElementById('geminiKeyInput');
+        if (!inp) return;
+        try { inp.value = localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (_) {}
+        inp.addEventListener('change', () => {
+          try {
+            const v = inp.value.trim();
+            if (v) localStorage.setItem(GEMINI_KEY_STORAGE, v);
+            else localStorage.removeItem(GEMINI_KEY_STORAGE);
+          } catch (_) {}
+        });
+      })();
+
+      async function sourceToBase64Jpeg(source) {
+        if (source instanceof HTMLCanvasElement) {
+          return source.toDataURL('image/jpeg', 0.85).split(',')[1];
+        }
+        return await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const dataUrl = String(reader.result || '');
+            resolve(dataUrl.split(',')[1] || '');
+          };
+          reader.onerror = () => reject(new Error('Görsel okunamadı.'));
+          reader.readAsDataURL(source);
+        });
+      }
+
+      async function visionReadImage(source, label, apiKey) {
+        setOcrProgress(true, label + ' · Vision AI (El yazısı & 35 sütun) okunuyor...', 45);
+        const b64 = await sourceToBase64Jpeg(source);
+        const prompt =
+          'Bu görsel bir MEB Sınıf Risk Haritası formudur (yan dönmüş olabilir, el yazısı isimler ve 35 sütunluk tablo içinde tik/X/+/1 işaretleri bulunur).\n' +
+          '1. Sayfanın üstündeki sınıf/şubeyi tespit et (ör. 8/A, 5/C).\n' +
+          '2. Yalnızca en az 1 risk sütunu işaretli (tik, X, +, 1 vb.) öğrencileri çıkar. Hiç işareti olmayan veya 0 olan satırları atla.\n' +
+          '3. Her işaretli öğrenci için SADECE şu biçimde tek satır yaz, başka açıklama ekleme:\n' +
+          'Sınıf ; Öğrenci Adı Soyadı ; İşaretli Risk Sütun Adı 1, İşaretli Risk Sütun Adı 2';
+
+        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: 'image/jpeg', data: b64 } }
+              ]
+            }],
+            generationConfig: { temperature: 0.1 }
+          })
+        });
+        if (!res.ok) {
+          throw new Error('Vision AI API hatası (' + res.status + '). API anahtarınızı kontrol edin.');
+        }
+        const json = await res.json();
+        const text = json?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n') || '';
+        setOcrProgress(true, label + ' · Tamamlandı', 100);
+        return text.replace(/```[a-z]*\n?/gi, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      }
+
       async function ocrImageSource(source, label) {
+        const apiKey = (document.getElementById('geminiKeyInput')?.value || '').trim();
+        if (apiKey) {
+          return await visionReadImage(source, label, apiKey);
+        }
         setOcrProgress(true, label + ' · Türkçe OCR motoru hazırlanıyor...', 8);
         const Tesseract = await loadTesseract();
         const result = await Tesseract.recognize(source, 'tur', {
