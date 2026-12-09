@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KapsaRota | Profesyonel Eğitim Koçluğu ve Ders Programına Göre Çalışma Planı</title>
+  <link rel="canonical" href="https://www.kapsarota.com/profesyonel-egitim-koclugu.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.kapsarota.com/profesyonel-egitim-koclugu.html" />
+  <meta property="og:title" content="Profesyonel Eğitim Koçluğu & Hafta Sonu Planlama Stüdyosu | KapsaRota" />
+  <meta property="og:description" content="Okul ders programına göre haftalık çalışma programı, hafta sonu kamp planlayıcı, deneme net ve hata haritası ile koçluk çıktısı oluşturun." />
+
   <meta name="description" content="Okul ders programına göre aynı gün tekrar mantığıyla LGS ve YKS haftalık çalışma programı oluşturun, deneme netlerini ve hata haritasını izleyin, A4 Word/PDF ve WhatsApp veli özeti alın." />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
@@ -584,7 +591,7 @@
           </p>
         </div>
         <div class="hero-btns">
-          <button type="button" class="btn" id="btnExportWord">A4 Word (.doc) Program İndir</button>
+          <button type="button" class="btn" id="btnExportWord">A4 Word (.docx) Program İndir</button>
           <button type="button" class="btn secondary" id="btnCopyWa">WhatsApp Veli Özeti Kopyala</button>
           <button type="button" class="btn secondary" id="btnPrint">Yazdır / PDF</button>
         </div>
@@ -1820,7 +1827,7 @@
         ta.remove();
       }
 
-      // Export A4 Word (.doc) Coaching Program
+      // Export A4 Word (.docx) Coaching Program
       function exportWordProgram() {
         const today = new Date().toLocaleDateString('tr-TR');
         const rowsHtml = state.weeklyPlan.map(d => {
@@ -1853,7 +1860,7 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast('İmzaya hazır A4 Word (.doc) çalışma programı indirildi.');
+        showToast('İmzaya hazır A4 Word (.docx) çalışma programı indirildi.');
       }
 
       function switchTab(tabId) {

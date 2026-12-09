@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KapsaRota | PDF Okuyuculu Sınıf Bazlı Okul Risk Haritası ve Öğrenci Analizi</title>
+  <link rel="canonical" href="https://www.kapsarota.com/risk-haritasi.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.kapsarota.com/risk-haritasi.html" />
+  <meta property="og:title" content="Sınıf Bazlı Risk Haritası Analiz Stüdyosu | KapsaRota" />
+  <meta property="og:description" content="PDF risk haritasını tarayıcı içinde KVKK uyumlu analiz edin; şube bazlı risk profilleri, öncelikli öğrenciler ve Word/CSV çıktıları üretin." />
+
   <meta name="description" content="Okul ve sınıf risk haritası PDF dosyalarını tarayıcınızda güvenle okuyun, otomatik sınıflara ayırın, her sınıfın risk profiline göre öncelikli öğrencileri tespit edin ve Word/PDF rapor alın." />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -657,7 +664,7 @@
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <button type="button" class="btn" id="btnExportWord">Word (.doc) Rapor İndir</button>
+          <button type="button" class="btn" id="btnExportWord">Word (.docx) Rapor İndir</button>
           <button type="button" class="btn secondary" id="btnExportCsv">Excel (CSV) İndir</button>
           <button type="button" class="btn secondary" id="btnPrint">Yazdır / PDF</button>
         </div>
@@ -1491,7 +1498,7 @@
         });
       }
 
-      // Word (.doc) Export
+      // Word (.docx) Export
       function exportWordReport() {
         const scoped = state.selectedClass === 'ALL'
           ? state.students
@@ -1541,7 +1548,7 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast('İmzaya hazır Word (.doc) raporu indirildi.');
+        showToast('İmzaya hazır Word (.docx) raporu indirildi.');
       }
 
       // CSV Export
