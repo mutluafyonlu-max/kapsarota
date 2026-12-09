@@ -87,8 +87,45 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
       <option value="kocluk">Sınav ve Koçluk</option>
     </select>
   </div>
-  <p id="status" role="status" style="color:#6d6470;font-size:14px">İçerikler yükleniyor…</p>
-  <div class="grid" id="grid"></div>
+  <p id="status" role="status" style="color:#6d6470;font-size:14px">Öne çıkan KapsaRota araçları listeleniyor; canlı içerik akışı kontrol ediliyor…</p>
+  <div class="grid" id="grid">
+    <article class="card" data-static="1" data-mod="bep">
+      <div class="meta"><span class="tag">BEP ve Özel Eğitim</span><span class="tag aud">Öğretmen · Rehberlik</span><span class="tag date">2026–2027</span></div>
+      <h2>Otomatik BEP ve ZEP Oluşturucu (.docx)</h2>
+      <p>TYMM uyumlu ölçülebilir UDA/KDA seçimi, ders saati dağılımı ve tek tıkla yazdırılabilir Word (.docx) BEP ve ZEP belgeleri.</p>
+      <a class="dl-btn" href="otomatik-bep-olusturucu.html">Aracı Aç</a>
+    </article>
+    <article class="card" data-static="1" data-mod="tedbir">
+      <div class="meta"><span class="tag">5395 Tedbir</span><span class="tag aud">PDR · Okul İdaresi</span><span class="tag date">Güncel</span></div>
+      <h2>5395 Danışmanlık Tedbiri Planı ve EK-1…EK-5 Formları</h2>
+      <p>Danışmanlık tedbiri uygulama planı, dönemlik UDR raporu, EK-1–EK-5 formları ve 48 oturumluk rehberlik etkinlik havuzu.</p>
+      <a class="dl-btn" href="danismanlik-tedbiri-formlari.html">Aracı Aç</a>
+    </article>
+    <article class="card" data-static="1" data-mod="mevzuat">
+      <div class="meta"><span class="tag">Mevzuat ve Dosya</span><span class="tag aud">Okul İdaresi · PDR</span><span class="tag date">MEB SDP</span></div>
+      <h2>160 Standart Dosya Planı (SDP) Kodu Rehberi</h2>
+      <p>Okul rehberlik servisi ve idari yazışmalar için güncel 160 MEB standart dosya kodu arama, filtreleme ve hızlı kopyalama aracı.</p>
+      <a class="dl-btn" href="standart-dosya-kodlari-160.html">Rehberi Aç</a>
+    </article>
+    <article class="card" data-static="1" data-mod="rehberlik">
+      <div class="meta"><span class="tag">Kurul ve Tutanak</span><span class="tag aud">Öğretmen · Zümre</span><span class="tag date">Word (.docx)</span></div>
+      <h2>Zümre, ŞÖK ve Veli Toplantısı Tutanağı Oluşturucu</h2>
+      <p>Sene başı, 2. dönem ve sene sonu zümre, ŞÖK, öğretmenler kurulu ve veli toplantısı tutanaklarını anında Word olarak hazırlayın.</p>
+      <a class="dl-btn" href="zumre-ve-sok-tutanaklari.html">Aracı Aç</a>
+    </article>
+    <article class="card" data-static="1" data-mod="kocluk">
+      <div class="meta"><span class="tag">Sınav ve Koçluk</span><span class="tag aud">Okul · Rehberlik</span><span class="tag date">600 Öğrenci</span></div>
+      <h2>Okul Deneme Analizi Aracı (PDF / Excel / Word)</h2>
+      <p>LGS ve YKS deneme sınavları için sınıf, şube ve öğrenci bazlı kazanım analizi, grafikli karneler ve toplu rapor çıktısı.</p>
+      <a class="dl-btn" href="deneme-analizi-araci.html">Aracı Aç</a>
+    </article>
+    <article class="card" data-static="1" data-mod="kocluk">
+      <div class="meta"><span class="tag">Sınav ve Koçluk</span><span class="tag aud">Öğrenci · Veli</span><span class="tag date">LGS · YKS</span></div>
+      <h2>Akıllı Haftalık Çalışma Programı ve Koçluk Paneli</h2>
+      <p>LGS, YKS ve ara sınıflar için ders programına uyumlu kişiselleştirilmiş haftalık çalışma planı ve yazdırılabilir PDF/Word çıktısı.</p>
+      <a class="dl-btn" href="calisma-programi-olustur.html">Aracı Aç</a>
+    </article>
+  </div>
 </main>
 <footer>KapsaRota · <a href="/">Ana sayfa</a> · <a href="panel.html">Çalışma paneli</a> · <a href="veri-guvenligi.html">Veri güvenliği</a></footer>
 <script>
@@ -99,7 +136,9 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
   const SESSION_KEY='sb-oaslfkjyhtbxnewcdacv-auth-token';
   const BUCKET='kapsarota-icerikler';
   const $=id=>document.getElementById(id);
+  const staticCards=Array.from($('grid').querySelectorAll('article[data-static]'));
   let all=[];
+  let liveLoaded=false;
 
   function getToken(){
     try{const s=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');return s?.access_token&&Number(s.expires_at)*1000>Date.now()?s.access_token:'';}catch{return '';}
@@ -110,7 +149,22 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
   const urlMod=new URLSearchParams(location.search).get('modul');
   if(urlMod && $('modFilter').querySelector(`option[value="${urlMod}"]`)) $('modFilter').value=urlMod;
 
+  function renderStatic(){
+    const q=($('q').value||'').trim().toLocaleLowerCase('tr-TR');
+    const m=$('modFilter').value;
+    let vis=0;
+    for(const card of staticCards){
+      const matchMod=m==='all'||card.dataset.mod===m;
+      const matchQ=!q||card.textContent.toLocaleLowerCase('tr-TR').includes(q);
+      const show=matchMod&&matchQ;
+      card.hidden=!show;
+      if(show) vis++;
+    }
+    $('status').textContent=vis?`Öne çıkan ${vis} temel KapsaRota aracı listeleniyor.`:'Bu filtrede eşleşen öne çıkan araç bulunmuyor.';
+  }
+
   function render(){
+    if(!liveLoaded||!all.length){renderStatic();return;}
     const q=($('q').value||'').trim().toLocaleLowerCase('tr-TR');
     const m=$('modFilter').value;
     const rows=all.filter(it=>(m==='all'||it.target_module===m)&&(!q||(it.title+' '+(it.summary||'')+' '+it.category).toLocaleLowerCase('tr-TR').includes(q)));
@@ -143,9 +197,13 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
     try{
       const res=await fetch(URL_BASE+'/rest/v1/kapsarota_contents_v1?select=id,title,summary,category,target_module,target_audience,publish_date,file_path,file_name,file_size&status=eq.yayinda&order=publish_date.desc,created_at.desc&limit=100',{cache:'no-store',headers});
       if(!res.ok) throw Error('api');
-      all=await res.json();
+      const data=await res.json();
+      if(Array.isArray(data)&&data.length){
+        all=data;
+        liveLoaded=true;
+      }
       render();
-    }catch(_){$('status').textContent='İçerikler yüklenemedi. Lütfen biraz sonra tekrar deneyin.';}
+    }catch(_){renderStatic();}
   }
 
   $('q').addEventListener('input',render);
