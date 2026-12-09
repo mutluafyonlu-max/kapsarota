@@ -716,6 +716,7 @@
           <p class="panel-sub">Tek bir okul PDF’i, sınıf sınıf ayrı PDF’ler (ör. <code>5A_risk.pdf</code>) veya kâğıttan taranmış görsel/PDF dosyalarını (<code>JPG, PNG, PDF</code>) birden seçebilirsiniz.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn sm" id="btnSaveAnalysis">Analizi Kaydet</button>
           <button type="button" class="btn sm secondary" id="btnLoadDemo">Örnek Kurgusal Veri Yükle</button>
           <button type="button" class="btn sm ghost" id="btnAddManual">+ Öğrenci Ekle</button>
           <button type="button" class="btn sm ghost" id="btnClearAll">Temizle</button>
@@ -746,7 +747,9 @@
           </label>
           <div style="width:100%;display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;padding:8px 10px;border-radius:10px;background:#fff;border:1px dashed #d8bdce;font-size:12px;text-align:left;">
             <strong style="color:var(--plum);">El Yazısı / Tikli Form (Vision AI):</strong>
-            <input type="password" id="geminiKeyInput" placeholder="İsteğe bağlı Gemini API anahtarı (yalnızca tarayıcınızda saklanır)" style="flex:1 1 200px;padding:6px 9px;border:1px solid #d8bdce;border-radius:8px;font-size:12px;" autocomplete="off" />
+            <input type="password" id="geminiKeyInput" placeholder="Gemini API anahtarı (yalnızca tarayıcınızda saklanır)" style="flex:1 1 170px;padding:6px 9px;border:1px solid #d8bdce;border-radius:8px;font-size:12px;" autocomplete="off" />
+            <button type="button" class="btn sm secondary" id="btnVerifyGemini" style="padding:5px 10px;font-size:12px;">Doğrula</button>
+            <span id="geminiVerifyBadge" style="font-size:12px;font-weight:700;"></span>
           </div>
           <div class="ocr-progress" id="ocrProgressWrap" aria-live="polite">
             <div class="ocr-progress-text" id="ocrProgressText">Tarama hazırlanıyor...</div>
@@ -793,6 +796,18 @@
           <div class="kpi-sub" id="kpiLowPct">%0 · Sınıf rehberliği</div>
         </div>
       </div>
+    </section>
+
+    <!-- 2B. NE YAPILMASI GEREKİYOR? YÖNLENDİRME -->
+    <section id="guidancePanel" class="panel section-gap" style="background:linear-gradient(180deg,#fff9fc 0%,#fff 100%);border-color:#e5cfe0;">
+      <div class="panel-head" style="margin-bottom:10px;">
+        <div>
+          <h2>Ne Yapılması Gerekiyor? (Adım Adım PDR Yönlendirmesi)</h2>
+          <p class="panel-sub">Yüklediğiniz risk haritasına göre öncelikli işlem sırası ve ilgili KapsaRota modülleri:</p>
+        </div>
+        <span id="savedBadge" style="font-size:12px;font-weight:700;color:#6d5f68;"></span>
+      </div>
+      <div id="guidanceSteps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;"></div>
     </section>
 
     <!-- 3. HER SINIFIN AYRI RİSK ANALİZİ -->
@@ -1245,6 +1260,8 @@
       const GEMINI_KEY_STORAGE = 'kr_gemini_vision_key';
       (function initGeminiKey() {
         const inp = document.getElementById('geminiKeyInput');
+        const btn = document.getElementById('btnVerifyGemini');
+        const badge = document.getElementById('geminiVerifyBadge');
         if (!inp) return;
         try { inp.value = localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (_) {}
         inp.addEventListener('change', () => {
@@ -1253,7 +1270,38 @@
             if (v) localStorage.setItem(GEMINI_KEY_STORAGE, v);
             else localStorage.removeItem(GEMINI_KEY_STORAGE);
           } catch (_) {}
+          if (badge) badge.textContent = '';
         });
+        if (btn && badge) {
+          btn.addEventListener('click', async () => {
+            const key = inp.value.trim();
+            if (!key) {
+              badge.style.color = '#b91c1c';
+              badge.textContent = '✕ Anahtar girin';
+              return;
+            }
+            badge.style.color = '#6d5f68';
+            badge.textContent = 'Kontrol ediliyor...';
+            btn.disabled = true;
+            try {
+              const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key));
+              if (res.ok) {
+                try { localStorage.setItem(GEMINI_KEY_STORAGE, key); } catch (_) {}
+                badge.style.color = '#15803d';
+                badge.textContent = '✓ Doğrulandı';
+                showToast('Gemini API anahtarı doğrulandı!');
+              } else {
+                badge.style.color = '#b91c1c';
+                badge.textContent = '✕ Geçersiz anahtar (' + res.status + ')';
+              }
+            } catch (_) {
+              badge.style.color = '#b91c1c';
+              badge.textContent = '✕ Bağlantı hatası';
+            } finally {
+              btn.disabled = false;
+            }
+          });
+        }
       })();
 
       async function sourceToBase64Jpeg(source) {
@@ -1955,9 +2003,115 @@
         showToast(student.className + ' sınıfına yeni öğrenci eklendi.');
       });
 
-      // Initial boot with demo data
+      const SAVE_STORAGE_KEY = 'kr_risk_haritasi_saved_v1';
+
+      function updateGuidancePanel() {
+        const box = document.getElementById('guidanceSteps');
+        if (!box) return;
+        const all = state.students || [];
+        const highList = all.filter(s => s.level === 'high');
+        const medList = all.filter(s => s.level === 'med');
+        const summaries = computeClassSummaries(all);
+        const topClasses = summaries.slice(0, 3).map(c => c.className + ' (' + c.high + ' acil)').join(', ');
+        const hasBep = all.some(s => /bep|özel eğitim|ozel egitim/i.test(s.rawText));
+        const hasTedbir = all.some(s => /tedbir|5395|şiddet|siddet|bağımlı|bagimli/i.test(s.rawText));
+
+        const cardStyle = 'background:#fff;border:1px solid #e9dce6;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;';
+        const linkStyle = 'display:inline-block;margin-top:6px;margin-right:8px;color:var(--plum);font-weight:700;text-decoration:underline;font-size:12.5px;';
+
+        box.innerHTML =
+          '<div style="' + cardStyle + '">' +
+            '<strong style="color:#b91c1c;display:block;margin-bottom:4px;">1. Acil Müdahale (' + highList.length + ' Yüksek Riskli Öğrenci)</strong>' +
+            'Öncelikli sınıflar: <strong>' + escapeHtml(topClasses || 'Henüz yok') + '</strong>. ' +
+            (hasTedbir ? '5395 tedbir/şiddet/bağımlılık kayıtları için okul idaresi ve RAM/sosyal hizmet koordinasyonunu başlatın. ' : '') +
+            (hasBep ? 'BEP/özel eğitim raporu bulunan öğrenciler için BEP kurul takibini yapın.' : 'İlk 1 hafta içinde bireysel PDR ve veli görüşmesi planlayın.') +
+            '<div>' +
+              '<a href="danismanlik-tedbiri-formlari.html" style="' + linkStyle + '">5395 Tedbir Formları →</a>' +
+              '<a href="otomatik-bep-olusturucu.html" style="' + linkStyle + '">Otomatik BEP →</a>' +
+            '</div>' +
+          '</div>' +
+          '<div style="' + cardStyle + '">' +
+            '<strong style="color:#b45309;display:block;margin-bottom:4px;">2. Akademik & Düzenli İzleme (' + medList.length + ' Orta Riskli)</strong>' +
+            '2 hafta içinde sınıf rehber öğretmenleriyle eşgüdüm sağlayın; akademik başarısı düşük veya devamsızlık riski olan öğrencilere haftalık takip programı oluşturun.' +
+            '<div><a href="calisma-programi-olustur.html" style="' + linkStyle + '">Akıllı Çalışma Programı →</a></div>' +
+          '</div>' +
+          '<div style="' + cardStyle + '">' +
+            '<strong style="color:var(--plum);display:block;margin-bottom:4px;">3. Kaydet & Resmi Rapor Al</strong>' +
+            'Yüklediğiniz ' + summaries.length + ' sınıf ve ' + all.length + ' öğrenci kaydını tarayıcınıza kaydedin; ardından okul idaresi ve PDR komisyonu için Word/PDF çıktısı alın.' +
+            '<div>' +
+              '<a href="#siniflar" style="' + linkStyle + '">Sınıf Kartlarına Git ↓</a>' +
+              '<a href="#ogrenciler" style="' + linkStyle + '">Word / PDF Rapor Al ↓</a>' +
+            '</div>' +
+          '</div>';
+      }
+
+      const _origRenderAll = renderAll;
+      renderAll = function () {
+        _origRenderAll();
+        updateGuidancePanel();
+      };
+
+      const saveBtn = document.getElementById('btnSaveAnalysis');
+      const savedBadge = document.getElementById('savedBadge');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', () => {
+          if (!state.students.length) {
+            showToast('Kaydedilecek öğrenci kaydı bulunmuyor.');
+            return;
+          }
+          try {
+            const payload = {
+              savedAt: new Date().toLocaleString('tr-TR'),
+              sourceLabel: state.sourceLabel,
+              students: state.students.map(s => ({
+                id: s.id,
+                className: s.className,
+                name: s.name,
+                rawText: s.rawText,
+                factorIds: (s.factors || []).map(f => f.id)
+              }))
+            };
+            localStorage.setItem(SAVE_STORAGE_KEY, JSON.stringify(payload));
+            const clsCount = new Set(state.students.map(s => s.className)).size;
+            if (savedBadge) {
+              savedBadge.style.color = '#15803d';
+              savedBadge.textContent = '✓ Kaydedildi (' + clsCount + ' sınıf · ' + state.students.length + ' öğrenci · ' + payload.savedAt + ')';
+            }
+            showToast('Risk haritası analizi tarayıcınıza kaydedildi!');
+          } catch (_) {
+            showToast('Tarayıcı depolama alanı dolu olduğu için kaydedilemedi.');
+          }
+        });
+      }
+
+      // Initial boot: restore saved analysis if available, otherwise demo data
       initManualModal();
-      state.students = DEMO_STUDENTS.map(evaluateStudent);
+      let restored = false;
+      try {
+        const raw = localStorage.getItem(SAVE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.students) && parsed.students.length) {
+            state.students = parsed.students.map(evaluateStudent);
+            state.sourceLabel = parsed.sourceLabel || 'Kayıtlı Risk Haritası';
+            const clsCount = new Set(state.students.map(s => s.className)).size;
+            const statusEl = document.getElementById('parseStatus');
+            if (statusEl) {
+              statusEl.className = 'parse-status ok';
+              statusEl.innerHTML = '<strong>Kayıtlı Analiz Yüklendi:</strong> ' + state.students.length + ' öğrenci, ' + clsCount + ' sınıf (' + escapeHtml(parsed.savedAt || '') + ').';
+            }
+            if (savedBadge) {
+              savedBadge.style.color = '#15803d';
+              savedBadge.textContent = '✓ Kayıtlı veri yüklendi (' + (parsed.savedAt || '') + ')';
+            }
+            restored = true;
+          }
+        }
+      } catch (_) {}
+
+      if (!restored) {
+        state.students = DEMO_STUDENTS.map(evaluateStudent);
+      }
       renderAll();
     })();
   </script>
