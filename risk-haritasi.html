@@ -1,0 +1,1697 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KapsaRota | PDF Okuyuculu Sınıf Bazlı Okul Risk Haritası ve Öğrenci Analizi</title>
+  <meta name="description" content="Okul ve sınıf risk haritası PDF dosyalarını tarayıcınızda güvenle okuyun, otomatik sınıflara ayırın, her sınıfın risk profiline göre öncelikli öğrencileri tespit edin ve Word/PDF rapor alın." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --ink: #2b2030;
+      --wine: #761c4c;
+      --plum: #481332;
+      --rose: #faeef4;
+      --rose-soft: #fff7fb;
+      --muted: #6c6170;
+      --line: #e8dce4;
+      --paper: #fffcfd;
+      --gold: #e6b56b;
+      --high-bg: #fef2f2;
+      --high-bd: #fecaca;
+      --high-tx: #991b1b;
+      --med-bg: #fff7ed;
+      --med-bd: #fed7aa;
+      --med-tx: #9a3412;
+      --low-bg: #ecfdf5;
+      --low-bd: #a7f3d0;
+      --low-tx: #065f46;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--wine); text-decoration: none; }
+    :focus-visible { outline: 3px solid #bf75a0; outline-offset: 2px; }
+
+    /* Header */
+    .kr-header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .kr-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .kr-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 66px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .kr-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+    .kr-logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--plum), var(--wine));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex: none;
+    }
+    .kr-brand small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+    .kr-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .kr-nav-links a {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .kr-nav-links a:hover { background: var(--rose); color: var(--wine); }
+
+    /* Hero */
+    .kr-hero {
+      background: linear-gradient(145deg, #fff7fb 15%, #f3e4ee 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 28px 0 24px;
+    }
+    .kr-hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .kr-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--wine);
+      background: #fff;
+      border: 1px solid #dfc5d5;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .kr-hero h1 {
+      font-size: clamp(24px, 3.6vw, 36px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--plum);
+      margin-bottom: 8px;
+    }
+    .kr-hero p.kr-lead {
+      color: var(--muted);
+      max-width: 68ch;
+      font-size: 14.5px;
+    }
+    .kr-kvkk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #d8bdce;
+      border-left: 4px solid var(--wine);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--wine);
+      background: var(--wine);
+      color: #fff;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn:hover { background: var(--plum); border-color: var(--plum); }
+    .btn.secondary { background: #fff; color: var(--wine); border-color: #d8bdce; }
+    .btn.secondary:hover { background: var(--rose); }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn.ghost:hover { background: #f8f2f6; }
+    .btn.sm { min-height: 34px; padding: 5px 11px; font-size: 12.5px; }
+
+    /* Sections & Cards */
+    main { padding: 24px 0 48px; }
+    .section-gap { margin-bottom: 24px; }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 6px 22px rgba(72, 19, 50, 0.04);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .panel-head h2 {
+      font-size: 18px;
+      color: var(--plum);
+      letter-spacing: -0.02em;
+    }
+    .panel-sub { font-size: 13px; color: var(--muted); }
+
+    /* Upload / Input Grid */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: 16px;
+    }
+    .dropzone {
+      border: 2px dashed #cba4bc;
+      border-radius: 14px;
+      background: var(--rose-soft);
+      padding: 24px 18px;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .dropzone.dragover {
+      border-color: var(--wine);
+      background: var(--rose);
+    }
+    .dropzone-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #dfc5d5;
+      color: var(--wine);
+      display: grid;
+      place-items: center;
+    }
+    .dropzone h3 { font-size: 16px; color: var(--plum); }
+    .dropzone p { font-size: 13px; color: var(--muted); max-width: 44ch; }
+    .dropzone-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+    .parse-status {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      text-align: left;
+      color: var(--ink);
+    }
+    .parse-status.ok { border-color: var(--low-bd); background: var(--low-bg); color: var(--low-tx); }
+    .parse-status.warn { border-color: var(--med-bd); background: var(--med-bg); color: var(--med-tx); }
+
+    .paste-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fcf9fb;
+    }
+    .paste-box h3 { font-size: 15px; color: var(--plum); }
+    .paste-box textarea {
+      width: 100%;
+      min-height: 112px;
+      border: 1px solid #d8bdce;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      resize: vertical;
+      background: #fff;
+      color: var(--ink);
+    }
+    .paste-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 14px 16px;
+      border-top: 3px solid var(--wine);
+    }
+    .kpi-card.high { border-top-color: #dc2626; }
+    .kpi-card.med { border-top-color: #ea580c; }
+    .kpi-card.low { border-top-color: #059669; }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 28px; font-weight: 800; color: var(--plum); line-height: 1.15; margin-top: 4px; }
+    .kpi-card.high .kpi-val { color: var(--high-tx); }
+    .kpi-card.med .kpi-val { color: var(--med-tx); }
+    .kpi-card.low .kpi-val { color: var(--low-tx); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Class Tabs & Cards */
+    .class-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .class-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #d8bdce;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .class-tab:hover { background: var(--rose); }
+    .class-tab.active {
+      background: var(--wine);
+      color: #fff;
+      border-color: var(--wine);
+    }
+    .tab-pill {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--wine);
+      font-weight: 800;
+    }
+    .class-tab.active .tab-pill {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Per-Class Overview Grid */
+    .class-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .class-summary-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+    }
+    .class-summary-card:hover {
+      border-color: var(--wine);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(72, 19, 50, 0.08);
+    }
+    .class-summary-card.selected {
+      border: 2px solid var(--wine);
+      background: #fff9fc;
+    }
+    .cs-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .cs-name { font-size: 18px; font-weight: 800; color: var(--plum); }
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .risk-badge.high { background: var(--high-bg); color: var(--high-tx); border: 1px solid var(--high-bd); }
+    .risk-badge.med { background: var(--med-bg); color: var(--med-tx); border: 1px solid var(--med-bd); }
+    .risk-badge.low { background: var(--low-bg); color: var(--low-tx); border: 1px solid var(--low-bd); }
+    .cs-stats { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); }
+    .cs-stats strong { color: var(--ink); }
+    .cs-bar { height: 8px; border-radius: 999px; background: #f1e6ed; overflow: hidden; display: flex; }
+    .cs-bar-high { background: #dc2626; height: 100%; }
+    .cs-bar-med { background: #ea580c; height: 100%; }
+    .cs-bar-low { background: #10b981; height: 100%; }
+    .cs-focus {
+      font-size: 12.5px;
+      background: var(--rose-soft);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      color: var(--ink);
+    }
+
+    /* Analysis Split (Chart + Action Plan) */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+    .chart-box {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+    .action-plan-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .action-item {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--rose-soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--wine);
+      font-size: 13.5px;
+    }
+    .action-item strong { display: block; color: var(--plum); margin-bottom: 2px; }
+
+    /* Toolbar & Student Table */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .input-control {
+      min-height: 38px;
+      padding: 6px 11px;
+      border: 1px solid #d8bdce;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--plum);
+      background: var(--rose-soft);
+      border: 1px solid #dfc5d5;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--rose);
+      color: var(--plum);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: #fff9fc; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .risk-tag {
+      font-size: 11.5px;
+      font-weight: 650;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f6eef3;
+      color: var(--plum);
+      border: 1px solid #e4d2de;
+    }
+    .risk-tag.crit {
+      background: var(--high-bg);
+      color: var(--high-tx);
+      border-color: var(--high-bd);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 32, 48, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(43, 32, 48, 0.3);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { font-size: 18px; color: var(--plum); }
+    .form-grid { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--plum); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d8bdce;
+      border-radius: 9px;
+      font-size: 13.5px;
+    }
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .checkbox-grid label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      font-size: 12.5px;
+      color: var(--ink);
+      background: #faf5f8;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--plum);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(43, 32, 48, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Footer */
+    footer {
+      background: #2d1928;
+      color: #f7e7f0;
+      padding: 24px 0;
+      font-size: 13px;
+    }
+    footer p { color: #d6c0cf; margin-top: 4px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .upload-grid, .analysis-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .kr-wrap { padding: 0 14px; }
+      .panel { padding: 15px; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .form-row, .checkbox-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print */
+    @media print {
+      .kr-header, #yukle, .toolbar, .class-tabs, .btn, footer, .toast, .modal-backdrop { display: none !important; }
+      body { background: #fff; }
+      .panel { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="kr-header">
+    <div class="kr-wrap kr-nav">
+      <div class="kr-brand">
+        <div class="kr-logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>KapsaRota<small>OKUL RİSK HARİTASI · BY MYS</small></div>
+      </div>
+      <nav class="kr-nav-links" aria-label="Bölüm bağlantıları">
+        <a href="#yukle">PDF Yükle</a>
+        <a href="#ozet">Okul Özeti</a>
+        <a href="#siniflar">Sınıf Analizleri</a>
+        <a href="#ogrenciler">Tespit Edilen Öğrenciler</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="kr-hero">
+    <div class="kr-wrap">
+      <div class="kr-hero-top">
+        <div>
+          <span class="kr-eyebrow">MEB e-Rehberlik Uyumlu · %100 Cihaz İçi PDF Analizi</span>
+          <h1>PDF Okuyuculu Sınıf Bazlı Risk Haritası</h1>
+          <p class="kr-lead">
+            Okul veya sınıf risk haritası PDF dosyalarınızı yükleyin; sistem otomatik okuyarak öğrencileri <strong>sınıflara ayırsın</strong>, her sınıfın ayrı risk profilini çıkarsın ve öncelikli müdahale gereken öğrencileri tespit etsin.
+          </p>
+          <div class="kr-kvkk-pill">
+            <strong>KVKK Güvencesi:</strong> Yüklenen PDF’ler hiçbir sunucuya gönderilmez; tamamen kendi tarayıcınızda işlenir. İsterseniz tek tıkla öğrenci adlarını maskeleyebilirsiniz.
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="button" class="btn" id="btnExportWord">Word (.doc) Rapor İndir</button>
+          <button type="button" class="btn secondary" id="btnExportCsv">Excel (CSV) İndir</button>
+          <button type="button" class="btn secondary" id="btnPrint">Yazdır / PDF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="kr-wrap">
+
+    <!-- 1. PDF YÜKLEME & VERİ GİRİŞİ -->
+    <section id="yukle" class="panel section-gap">
+      <div class="panel-head">
+        <div>
+          <h2>1. Risk Haritası PDF Yükle veya Metin Yapıştır</h2>
+          <p class="panel-sub">Tek bir okul PDF’i ya da sınıf sınıf ayrı PDF’leri (ör. <code>5A_risk.pdf</code>, <code>8B_risk.pdf</code>) birden seçebilirsiniz.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn sm secondary" id="btnLoadDemo">Örnek Kurgusal Veri Yükle</button>
+          <button type="button" class="btn sm ghost" id="btnAddManual">+ Öğrenci Ekle</button>
+          <button type="button" class="btn sm ghost" id="btnClearAll">Temizle</button>
+        </div>
+      </div>
+
+      <div class="upload-grid">
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <polyline points="9 15 12 12 15 15"/>
+            </svg>
+          </div>
+          <h3>PDF Dosyalarını Buraya Bırakın veya Seçin</h3>
+          <p>e-Rehberlik / MEB Risk Haritası PDF tablolarını otomatik satır satır okur, sınıf başlıklarını (5/A, 8-B, 10/C vb.) tanır ve risk faktörlerini puanlar.</p>
+          <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple hidden />
+          <div class="dropzone-actions">
+            <button type="button" class="btn" id="btnPickPdf">PDF Dosyası Seç (Çoklu Destek)</button>
+          </div>
+          <div class="parse-status" id="parseStatus">
+            Şu an <strong>Örnek Kurgusal Veri (Demo)</strong> yüklüdür. Kendi PDF dosyanızı seçtiğinizde veriler otomatik güncellenir.
+          </div>
+        </div>
+
+        <div class="paste-box">
+          <h3>Alternatif: Excel / CSV veya PDF Metni Yapıştır</h3>
+          <p class="panel-sub">Taranmış (resim) PDF’lerde veya Excel’den hızlı aktarımda her satıra <code>Sınıf ; Öğrenci Adı ; Risk Faktörleri</code> yazıp analiz edebilirsiniz.</p>
+          <textarea id="pasteInput" placeholder="Örnek:&#10;5/A ; Öğrenci A ; Devamsızlık, Ekonomik yetersizlik, BEP&#10;6/B ; Öğrenci B ; Akran zorbalığı, Öfke kontrolü&#10;8/A ; Öğrenci C ; Sınav kaygısı, Parçalanmış aile, 5395 Danışmanlık Tedbiri"></textarea>
+          <div class="paste-actions">
+            <button type="button" class="btn sm" id="btnParseText">Metni Sınıflara Ayır ve Analiz Et</button>
+            <button type="button" class="btn sm secondary" id="btnFillSamplePaste">Örnek Metin Doldur</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. OKUL GENELİ ÖZET -->
+    <section id="ozet" class="section-gap">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Toplam Öğrenci / Sınıf</div>
+          <div class="kpi-val" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiClasses">0 sınıf analiz edildi</div>
+        </div>
+        <div class="kpi-card high">
+          <div class="kpi-label">Yüksek Risk (Acil)</div>
+          <div class="kpi-val" id="kpiHigh">0</div>
+          <div class="kpi-sub" id="kpiHighPct">%0 · Öncelikli müdahale</div>
+        </div>
+        <div class="kpi-card med">
+          <div class="kpi-label">Orta Risk (İzleme)</div>
+          <div class="kpi-val" id="kpiMed">0</div>
+          <div class="kpi-sub" id="kpiMedPct">%0 · Düzenli takip</div>
+        </div>
+        <div class="kpi-card low">
+          <div class="kpi-label">Düşük Risk (Önleyici)</div>
+          <div class="kpi-val" id="kpiLow">0</div>
+          <div class="kpi-sub" id="kpiLowPct">%0 · Sınıf rehberliği</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HER SINIFIN AYRI RİSK ANALİZİ -->
+    <section id="siniflar" class="panel section-gap">
+      <div class="panel-head">
+        <div>
+          <h2>2. Sınıf Bazlı Risk Analizi ve Karşılaştırma</h2>
+          <p class="panel-sub">Her sınıf kendi risk dağılımına göre puanlanır; bir sınıfa tıklayarak o sınıfa özel risk grafiğini, eylem önerisini ve tespit edilen öğrencileri görün.</p>
+        </div>
+      </div>
+
+      <div class="class-tabs" id="classTabs" role="tablist" aria-label="Sınıf seçimi"></div>
+      <div class="class-cards-grid" id="classCardsGrid"></div>
+
+      <div class="analysis-grid">
+        <div class="panel" style="padding:16px;box-shadow:none;">
+          <div class="panel-head" style="margin-bottom:8px;">
+            <h3 id="chartTitle" style="font-size:15.5px;color:var(--plum);">Risk Alanı Dağılımı</h3>
+            <span class="panel-sub" id="chartSub">Seçili kapsam</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="riskChart"></canvas>
+          </div>
+        </div>
+
+        <div class="panel" style="padding:16px;box-shadow:none;">
+          <div class="panel-head" style="margin-bottom:10px;">
+            <h3 id="actionPlanTitle" style="font-size:15.5px;color:var(--plum);">Sınıf Bazlı PDR Eylem Önerileri</h3>
+            <span class="panel-sub">Baskın risk profiline göre otomatik</span>
+          </div>
+          <div class="action-plan-box" id="actionPlanBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TESPİT EDİLEN ÖĞRENCİLER LİSTESİ -->
+    <section id="ogrenciler" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="studentTableTitle">3. Tespit Edilen Öğrenciler ve Risk Detayları</h2>
+          <p class="panel-sub">Öğrenciler yüksek riskten düşüğe doğru sıralanır; sınıf, risk düzeyi veya risk alanına göre süzebilirsiniz.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <input type="search" id="searchInput" class="input-control" placeholder="Öğrenci adı, sınıf veya risk ara..." />
+          <select id="levelFilter" class="input-control" aria-label="Risk düzeyi filtresi">
+            <option value="all">Tüm Risk Düzeyleri</option>
+            <option value="high">Yalnızca Yüksek Risk</option>
+            <option value="med">Yalnızca Orta Risk</option>
+            <option value="low">Yalnızca Düşük Risk</option>
+          </select>
+          <select id="domainFilter" class="input-control" aria-label="Risk alanı filtresi">
+            <option value="all">Tüm Risk Alanları</option>
+            <option value="akademik">Akademik &amp; Devamsızlık</option>
+            <option value="ailevi">Ailevi &amp; Sosyoekonomik</option>
+            <option value="psikososyal">Psikososyal &amp; Davranışsal</option>
+            <option value="saglik">Sağlık, BEP &amp; 5395 Tedbir</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="anonToggle" />
+            İsimleri Maskele (KVKK)
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sınıf</th>
+              <th>Öğrenci</th>
+              <th>Risk Düzeyi</th>
+              <th>Puan</th>
+              <th>Tespit Edilen Risk Faktörleri</th>
+              <th>Önerilen İlk Adım</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="kr-wrap">
+      <strong>KapsaRota – By MYS</strong> · PDF Okuyuculu Sınıf Bazlı Okul Risk Haritası Aracı © 2026
+      <p>Bu araç yardımcı bir mesleki analiz taslağıdır; tüm PDF okuma işlemleri cihazınızda yerel olarak gerçekleşir ve resmî e-Rehberlik kayıtlarının yerine geçmez.</p>
+    </div>
+  </footer>
+
+  <!-- Manuel Öğrenci Ekleme Modalı -->
+  <div class="modal-backdrop" id="studentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">Yeni Öğrenci Kaydı Ekle</h3>
+        <button type="button" class="btn sm ghost" id="btnCloseModal">Kapat</button>
+      </div>
+      <form id="manualForm" class="form-grid">
+        <div class="form-row">
+          <div class="field">
+            <label for="mClass">Sınıf / Şube</label>
+            <input type="text" id="mClass" placeholder="Örn: 7/A" required />
+          </div>
+          <div class="field">
+            <label for="mName">Öğrenci Adı veya Kodu</label>
+            <input type="text" id="mName" placeholder="Örn: Öğrenci K.Y." required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Tespit Edilen Risk Faktörleri</label>
+          <div class="checkbox-grid" id="manualFactorChecks"></div>
+        </div>
+        <div class="field">
+          <label for="mExtra">Ek Not / Diğer Risk İfadesi (İsteğe bağlı)</label>
+          <input type="text" id="mExtra" placeholder="Örn: Sık devamsızlık, RAM değerlendirme bekliyor" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="btn sm ghost" id="btnCancelModal">İptal</button>
+          <button type="submit" class="btn sm">Kaydet ve Analiz Et</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        try {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        } catch (_) {}
+      }
+
+      const DOMAIN_LABELS = {
+        akademik: 'Akademik & Devamsızlık',
+        ailevi: 'Ailevi & Sosyoekonomik',
+        psikososyal: 'Psikososyal & Davranışsal',
+        saglik: 'Sağlık, BEP & 5395 Tedbir'
+      };
+
+      const RISK_RULES = [
+        { id: 'devamsizlik', label: 'Sürekli Devamsızlık / Okul Terki', domain: 'akademik', weight: 3, critical: true, keys: ['devamsiz', 'devamsız', 'okul terk', 'okulu terk', 'okula devam'] },
+        { id: 'basarisizlik', label: 'Akademik Başarısızlık / Sınıf Tekrarı', domain: 'akademik', weight: 2, critical: false, keys: ['başarısız', 'basarisiz', 'sınıf tekrar', 'sinif tekrar', 'ders başar', 'akademik', 'okuma yazma', 'ödev'] },
+        { id: 'ogrenme', label: 'Öğrenme Güçlüğü / Destek İhtiyacı', domain: 'akademik', weight: 2, critical: false, keys: ['öğrenme güç', 'ogrenme guc', 'disleksi', 'destek eğitim', 'destek egitim'] },
+        { id: 'aile_parcalanmis', label: 'Parçalanmış Aile / Vefat / Tek Ebeveyn', domain: 'ailevi', weight: 2, critical: false, keys: ['boşan', 'bosan', 'ayrı yaşa', 'ayri yasa', 'vefat', 'parçalanmış', 'parcalanmis', 'tek ebeveyn', 'anne baba ayrı', 'anne-baba'] },
+        { id: 'ekonomik', label: 'Ekonomik Yetersizlik / Mevsimlik İşçi', domain: 'ailevi', weight: 2, critical: false, keys: ['ekonomik', 'maddi', 'yoksul', 'mevsimlik', 'tarım işç', 'tarim isc', 'çalışan çocuk', 'calisan cocuk'] },
+        { id: 'koruyucu_yurt', label: 'Koruyucu Aile / Kurum Bakımı / Göç', domain: 'ailevi', weight: 3, critical: true, keys: ['koruyucu aile', 'yurt', 'sevgi evi', 'kurum bakım', 'göç', 'goc', 'aile içi şiddet', 'aile ici siddet'] },
+        { id: 'zorbalik', label: 'Akran Zorbalığı / Şiddet Eğilimi', domain: 'psikososyal', weight: 3, critical: true, keys: ['zorbalık', 'zorbalik', 'akran', 'şiddet', 'siddet', 'kavga', 'saldırgan', 'saldirgan'] },
+        { id: 'ofke_disiplin', label: 'Öfke Kontrolü / Disiplin Sorunu', domain: 'psikososyal', weight: 2, critical: false, keys: ['öfke', 'ofke', 'disiplin', 'davranış', 'davranis', 'kural', 'uyum sorunu', 'uyum güç'] },
+        { id: 'kaygi_ice', label: 'Kaygı / Depresyon / İçe Kapanıklık', domain: 'psikososyal', weight: 2, critical: false, keys: ['kaygı', 'kaygi', 'depresyon', 'içe kapan', 'ice kapan', 'özgüven', 'ozguven', 'iletişim', 'iletisim', 'utangaç'] },
+        { id: 'bagimlilik', label: 'Teknoloji / Madde / Zararlı Alışkanlık', domain: 'psikososyal', weight: 3, critical: true, keys: ['teknoloji', 'ekran', 'bağımlı', 'bagimli', 'madde', 'sigara', 'tütün', 'oyun bağımlı'] },
+        { id: 'tedbir_5395', label: '5395 Danışmanlık / Eğitim Tedbiri', domain: 'saglik', weight: 4, critical: true, keys: ['5395', 'danışmanlık tedbir', 'danismanlik tedbir', 'eğitim tedbir', 'egitim tedbir', 'tedbir kararı', 'tedbir karari'] },
+        { id: 'ihmal_istismar', label: 'İhmal / İstismar Şüphesi', domain: 'saglik', weight: 4, critical: true, keys: ['ihmal', 'istismar', 'risk altında', 'koruma kararı'] },
+        { id: 'bep_ram', label: 'BEP / RAM / Kaynaştırma Öğrencisi', domain: 'saglik', weight: 2, critical: false, keys: ['bep', 'ram', 'kaynaştırma', 'kaynastirma', 'özel eğitim', 'ozel egitim', 'dehb', 'otizm', 'osb', 'özel gereksinim'] },
+        { id: 'kronik_saglik', label: 'Kronik Hastalık / Süreğen Sağlık', domain: 'saglik', weight: 2, critical: false, keys: ['kronik', 'hastalık', 'hastalik', 'engel', 'işitme', 'isitme', 'görme', 'gorme', 'epilepsi', 'diyabet'] }
+      ];
+
+      const DOMAIN_ACTIONS = {
+        akademik: [
+          { title: 'Devamsızlık & Erken Uyarı Takibi', desc: 'Yüksek riskli öğrenciler için 5 iş günü içinde veli görüşmesi planlayın ve devamsızlık izleme çizelgesi başlatın.' },
+          { title: 'Sınıf Öğretmeni & BEP Eşgüdümü', desc: 'Öğrenme güçlüğü veya akademik gerilik gösteren öğrenciler için destek eğitim odası / kaba değerlendirme taraması yapın.' }
+        ],
+        ailevi: [
+          { title: 'Sosyal Destek ve Ev Ziyareti / Veli Görüşmesi', desc: 'Ekonomik veya ailevi kırılganlığı bulunan öğrencilerde okul-aile iş birliği ve ilgili sosyal yardım yönlendirmelerini değerlendirin.' },
+          { title: 'Gizlilik ve Damgalanmama İlkesi', desc: 'Ailevi risk faktörlerini yalnızca görevli uzman ve idare ile sınırlı tutun; öğrenciyi sınıf içinde destekleyici rollere dahil edin.' }
+        ],
+        psikososyal: [
+          { title: 'Sınıf İçi Önleyici Rehberlik Oturumu', desc: 'Akran zorbalığı, öfke yönetimi ve sağlıklı iletişim temalı sınıf rehberlik etkinliklerini önceliklendirin.' },
+          { title: 'Bireysel Psikolojik Danışma Planı', desc: 'Yüksek riskli öğrencilerle yapılandırılmış bireysel görüşme takvimi oluşturun ve veliye yapıcı geri bildirim sunun.' }
+        ],
+        saglik: [
+          { title: '5395 Tedbir & BEP Geliştirme Birimi Kontrolü', desc: 'Tedbir kararı veya BEP/RAM kaydı bulunan öğrencilerin 3 aylık rapor ve dönem içi izleme tarihlerini takvime işleyin.' },
+          { title: 'Sağlık & Güvenlik Bilgilendirmesi', desc: 'Kronik sağlık durumu olan öğrenciler için sınıf ve branş öğretmenlerini acil eylem adımları konusunda bilgilendirin.' }
+        ]
+      };
+
+      const DEMO_STUDENTS = [
+        { id: 'd1', className: '5/A', name: 'Efe Demir (Örnek)', rawText: 'Sürekli devamsızlık, Ekonomik yetersizlik, BEP' },
+        { id: 'd2', className: '5/A', name: 'Zeynep Kaya (Örnek)', rawText: 'Öğrenme güçlüğü, Özgüven ve kaygı' },
+        { id: 'd3', className: '5/A', name: 'Mert Arslan (Örnek)', rawText: 'Kronik hastalık (astım)' },
+        { id: 'd4', className: '5/A', name: 'Elif Şahin (Örnek)', rawText: 'Anne baba ayrı yaşıyor, Ders başarısında düşüş' },
+        { id: 'd5', className: '5/A', name: 'Kerem Yıldız (Örnek)', rawText: 'Hafif dikkat ve ödev takibi ihtiyacı' },
+        { id: 'd6', className: '6/B', name: 'Emir Çelik (Örnek)', rawText: 'Akran zorbalığı, Öfke kontrolü, Disiplin sorunu' },
+        { id: 'd7', className: '6/B', name: 'Defne Aydın (Örnek)', rawText: 'İçe kapanıklık, Akran iletişim güçlüğü, Kaygı' },
+        { id: 'd8', className: '6/B', name: 'Arda Özkan (Örnek)', rawText: 'Teknoloji bağımlılığı, Öfke, Akademik başarısızlık' },
+        { id: 'd9', className: '6/B', name: 'Nehir Koç (Örnek)', rawText: 'Akran zorbalığı mağduriyeti, Uyum sorunu' },
+        { id: 'd10', className: '6/B', name: 'Yusuf Kurt (Örnek)', rawText: 'BEP / Kaynaştırma öğrencisi' },
+        { id: 'd11', className: '6/B', name: 'Beren Yılmaz (Örnek)', rawText: 'Düzenli sınıf rehberliği takibi' },
+        { id: 'd12', className: '8/A', name: 'Kaan Aksoy (Örnek)', rawText: '5395 Danışmanlık tedbiri, Sürekli devamsızlık, Okul terki riski' },
+        { id: 'd13', className: '8/A', name: 'Mira Öztürk (Örnek)', rawText: 'Yüksek sınav kaygısı, Parçalanmış aile' },
+        { id: 'd14', className: '8/A', name: 'Ege Polat (Örnek)', rawText: 'Sigara / zararlı alışkanlık şüphesi, Disiplin, Devamsızlık' },
+        { id: 'd15', className: '8/A', name: 'Asya Erdoğan (Örnek)', rawText: 'Ekonomik yetersizlik, Mevsimlik tarım işçisi ailesi' },
+        { id: 'd16', className: '8/A', name: 'Çınar Doğan (Örnek)', rawText: 'Sınıf tekrarı riski, Akademik başarısızlık' },
+        { id: 'd17', className: '8/A', name: 'Lina Yavuz (Örnek)', rawText: 'Hafif sınav kaygısı' }
+      ];
+
+      const state = {
+        students: [],
+        selectedClass: 'ALL',
+        search: '',
+        levelFilter: 'all',
+        domainFilter: 'all',
+        anonymize: false,
+        sourceLabel: 'Örnek Kurgusal Veri (Demo)'
+      };
+
+      let riskChartInstance = null;
+
+      // Helpers
+      function normalizeTr(str) {
+        return (str || '')
+          .toLocaleLowerCase('tr-TR')
+          .replace(/ı/g, 'i')
+          .replace(/ğ/g, 'g')
+          .replace(/ü/g, 'u')
+          .replace(/ş/g, 's')
+          .replace(/ö/g, 'o')
+          .replace(/ç/g, 'c');
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function maskName(name, idx) {
+        const clean = String(name || '').replace(/\(Örnek\)/gi, '').trim();
+        if (!clean) return 'Öğrenci #' + (idx + 1);
+        const parts = clean.split(/\s+/);
+        return parts.map(p => (p.length <= 1 ? p + '*' : p[0] + '***')).join(' ');
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => t.classList.remove('show'), 2800);
+      }
+
+      function normalizeClassName(raw) {
+        if (!raw) return 'Genel / Sınıfsız';
+        let s = String(raw).trim().toUpperCase();
+        if (/ANA\s*SINIF/.test(s)) return 'Ana Sınıfı';
+        if (/HAZIRLIK/.test(s)) return 'Hazırlık';
+        const m = s.match(/\b(1[0-2]|[1-9])\s*(?:\.?\s*SINIF\s*)?[\s\/\-\.]?\s*([A-ZÇĞİÖŞÜ])\b/);
+        if (m) return m[1] + '/' + m[2];
+        return s.slice(0, 18);
+      }
+
+      function detectClassFromString(str) {
+        if (!str) return null;
+        const s = String(str).toUpperCase();
+        if (/ANA\s*SINIF/.test(s)) return 'Ana Sınıfı';
+        const m = s.match(/(?:^|[\s,(:\-])(1[0-2]|[1-9])\s*(?:\.?\s*SINIF\s*)?[\s\/\-]\s*([A-Z])(?:\s*ŞUBE|\s*SUBE|\b)/);
+        if (m) return m[1] + '/' + m[2];
+        const m2 = s.match(/(?:^|[\s_])(1[0-2]|[1-9])([A-Z])(?:[\s_.\-]|$)/);
+        if (m2) return m2[1] + '/' + m2[2];
+        return null;
+      }
+
+      function evaluateStudent(rawItem) {
+        const text = String(rawItem.rawText || '');
+        const norm = normalizeTr(text);
+        const matched = [];
+        const domainHits = { akademik: 0, ailevi: 0, psikososyal: 0, saglik: 0 };
+        let score = 0;
+        let hasCritical = false;
+
+        if (Array.isArray(rawItem.factorIds) && rawItem.factorIds.length) {
+          rawItem.factorIds.forEach(fid => {
+            const rule = RISK_RULES.find(r => r.id === fid);
+            if (rule) {
+              matched.push(rule);
+              domainHits[rule.domain]++;
+              score += rule.weight;
+              if (rule.critical) hasCritical = true;
+            }
+          });
+        } else {
+          RISK_RULES.forEach(rule => {
+            const hit = rule.keys.some(k => norm.includes(normalizeTr(k)));
+            if (hit) {
+              matched.push(rule);
+              domainHits[rule.domain]++;
+              score += rule.weight;
+              if (rule.critical) hasCritical = true;
+            }
+          });
+
+          // Tabular X / Evet / checkmark fallback if PDF uses grid markers
+          const xMatches = text.match(/(?:^|\s)(X|✓|✔|EVET)(?=\s|$)/gi);
+          if (!matched.length && xMatches && xMatches.length) {
+            const count = Math.min(xMatches.length, 6);
+            score += count * 2;
+            matched.push({
+              id: 'tablo_isaret',
+              label: count + ' Risk Maddesi İşaretli (PDF Tablo)',
+              domain: 'psikososyal',
+              weight: count * 2,
+              critical: count >= 3
+            });
+            domainHits.psikososyal += count;
+            if (count >= 3) hasCritical = true;
+          }
+        }
+
+        let level = 'low';
+        if (score >= 5 || (hasCritical && matched.length >= 2) || matched.length >= 3) {
+          level = 'high';
+        } else if (score >= 2 || matched.length >= 1) {
+          level = 'med';
+        }
+
+        let recommendation = 'Önleyici sınıf rehberliği takibi';
+        if (level === 'high') {
+          if (domainHits.saglik > 0) recommendation = 'Acil PDR + BEP/5395 süreç kontrolü & veli görüşmesi';
+          else if (domainHits.akademik > 0) recommendation = 'Acil devamsızlık/akademik veli görüşmesi & izleme planı';
+          else if (domainHits.psikososyal > 0) recommendation = 'Acil bireysel psikolojik danışma & akran/veli müdahalesi';
+          else recommendation = 'Öncelikli bireysel görüşme & sosyal destek değerlendirmesi';
+        } else if (level === 'med') {
+          recommendation = '2 hafta içinde bireysel tanıma ve veli bilgilendirme görüşmesi';
+        }
+
+        return {
+          id: rawItem.id || 's_' + Math.random().toString(36).slice(2, 9),
+          className: normalizeClassName(rawItem.className),
+          name: String(rawItem.name || 'İsimsiz Öğrenci').trim(),
+          rawText: text,
+          factors: matched,
+          domainHits,
+          score,
+          level,
+          recommendation
+        };
+      }
+
+      // Parse lines from PDF or pasted text
+      function parseLinesIntoStudents(lines, fallbackClass) {
+        const results = [];
+        let currentClass = fallbackClass || 'Genel / Sınıfsız';
+        const skipRe = /^(t\.?c\.?|milli\s*e[gğ]itim|okul\s*risk|s[ıi]n[ıi]f\s*risk|sayfa\s*\d|toplam|s[ıi]ra\s*no|ad[ıi]\s*soyad[ıi]|imza|rehber\s*[öo][gğ]retmen|okul\s*m[üu]d[üu]r|e-?rehberlik)/i;
+
+        lines.forEach((rawLine, idx) => {
+          const line = String(rawLine || '').replace(/\s+/g, ' ').trim();
+          if (line.length < 3) return;
+          if (skipRe.test(line)) return;
+
+          // Check if line is a pure class header (e.g. "5/A SINIFI", "8-B Şubesi")
+          const clsFound = detectClassFromString(line);
+          if (clsFound && line.length <= 28 && !/[;,]/.test(line)) {
+            currentClass = clsFound;
+            return;
+          }
+
+          // Delimited format: "5/A ; Ahmet Yılmaz ; Devamsızlık, BEP" or tab-separated
+          if (/[;\t|]/.test(line)) {
+            const parts = line.split(/[;\t|]+/).map(p => p.trim()).filter(Boolean);
+            if (parts.length >= 2) {
+              let cName = currentClass;
+              let sName = parts[0];
+              let rText = parts.slice(1).join(', ');
+              const c0 = detectClassFromString(parts[0]);
+              if (c0 && parts.length >= 3) {
+                cName = c0;
+                sName = parts[1];
+                rText = parts.slice(2).join(', ');
+              } else if (parts[1] && detectClassFromString(parts[1]) && parts.length >= 3) {
+                cName = detectClassFromString(parts[1]);
+                sName = parts[0];
+                rText = parts.slice(2).join(', ');
+              }
+              sName = sName.replace(/^\d+[\.\)\-\s]+/, '').trim();
+              if (sName.length >= 2) {
+                results.push(evaluateStudent({ id: 'p_' + idx + '_' + Date.now(), className: cName, name: sName, rawText: rText }));
+              }
+              return;
+            }
+          }
+
+          // Free PDF row format: "124 Ahmet Yılmaz 7/B Devamsızlık, Ekonomik..." or "1. Ayşe Kaya - Akran zorbalığı"
+          const cleaned = line.replace(/^\d+[\.\)\s]+/, '').trim();
+          const rowClass = detectClassFromString(cleaned);
+          const effectiveClass = rowClass || currentClass;
+
+          // Check if line contains at least one risk keyword or X marker OR looks like a student name
+          const hasRisk = RISK_RULES.some(r => r.keys.some(k => normalizeTr(cleaned).includes(normalizeTr(k)))) ||
+            /(?:^|\s)(X|✓|✔|EVET)(?=\s|$)/i.test(cleaned);
+
+          if (hasRisk) {
+            let sName = '';
+            let rText = cleaned;
+            const sepMatch = cleaned.match(/^([A-ZÇĞİÖŞÜa-zçğıöşü\.\s]{3,36}?)(?:\s*[-–:]\s*|\s+(?:1[0-2]|[1-9])\s*[\/\-]\s*[A-Z]\s+)(.+)$/);
+            if (sepMatch) {
+              sName = sepMatch[1].trim();
+              rText = sepMatch[2].trim();
+            } else {
+              const words = cleaned.split(/\s+/);
+              sName = words.slice(0, Math.min(2, words.length)).join(' ');
+              rText = words.slice(2).join(' ') || cleaned;
+            }
+            if (sName.length >= 2) {
+              results.push(evaluateStudent({ id: 'pdf_' + idx + '_' + Date.now(), className: effectiveClass, name: sName, rawText: rText }));
+            }
+          }
+        });
+
+        return results;
+      }
+
+      // Extract lines from PDF preserving Y-rows
+      async function extractLinesFromPdf(file) {
+        if (!window.pdfjsLib) {
+          throw new Error('PDF.js kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin veya metin yapıştırma alanını kullanın.');
+        }
+        const buffer = await file.arrayBuffer();
+        const pdf = await window.pdfjsLib.getDocument({ data: buffer }).promise;
+        const allLines = [];
+
+        for (let p = 1; p <= pdf.numPages; p++) {
+          const page = await pdf.getPage(p);
+          const textContent = await page.getTextContent();
+          const rowMap = new Map();
+
+          textContent.items.forEach(item => {
+            if (!item.str || !item.str.trim()) return;
+            const y = Math.round(item.transform[5] / 4) * 4;
+            const x = item.transform[4];
+            if (!rowMap.has(y)) rowMap.set(y, []);
+            rowMap.get(y).push({ x, str: item.str.trim() });
+          });
+
+          const sortedY = Array.from(rowMap.keys()).sort((a, b) => b - a);
+          sortedY.forEach(y => {
+            const rowItems = rowMap.get(y).sort((a, b) => a.x - b.x);
+            const joined = rowItems.map(i => i.str).join(' ').trim();
+            if (joined) allLines.push(joined);
+          });
+        }
+        return allLines;
+      }
+
+      async function handlePdfFiles(fileList) {
+        const files = Array.from(fileList || []).filter(f => f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf');
+        if (!files.length) {
+          showToast('Lütfen geçerli bir PDF dosyası seçin.');
+          return;
+        }
+        const statusEl = document.getElementById('parseStatus');
+        statusEl.className = 'parse-status';
+        statusEl.textContent = files.length + ' PDF dosyası taranıyor ve sınıflara ayrılıyor...';
+
+        const parsedAll = [];
+        let totalLines = 0;
+
+        try {
+          for (const file of files) {
+            const fallbackClass = detectClassFromString(file.name) || 'Genel / Sınıfsız';
+            const lines = await extractLinesFromPdf(file);
+            totalLines += lines.length;
+            const students = parseLinesIntoStudents(lines, fallbackClass);
+            parsedAll.push(...students);
+          }
+
+          if (!parsedAll.length) {
+            statusEl.className = 'parse-status warn';
+            statusEl.innerHTML =
+              '<strong>PDF okundu (' + totalLines + ' satır)</strong> ancak metin tabanlı öğrenci/risk satırı eşleştirilemedi. PDF taranmış görüntü (resim) formatında olabilir — sağdaki alandan Excel/metin yapıştırarak anında analiz edebilirsiniz.';
+            showToast('PDF taranmış olabilir; metin yapıştırma alanı hazır.');
+            return;
+          }
+
+          state.students = parsedAll;
+          state.selectedClass = 'ALL';
+          state.sourceLabel = files.map(f => f.name).join(', ');
+          statusEl.className = 'parse-status ok';
+          const clsCount = new Set(parsedAll.map(s => s.className)).size;
+          statusEl.innerHTML =
+            '<strong>Başarılı:</strong> ' + files.length + ' PDF okundu → <strong>' + parsedAll.length + ' öğrenci</strong>, <strong>' + clsCount + ' ayrı sınıfa</strong> ayrıldı ve risk analizleri tamamlandı.';
+          renderAll();
+          showToast(parsedAll.length + ' öğrenci ' + clsCount + ' sınıfa ayrıldı!');
+        } catch (err) {
+          statusEl.className = 'parse-status warn';
+          statusEl.textContent = 'PDF okuma hatası: ' + (err && err.message ? err.message : 'Dosya işlenemedi.');
+          showToast('PDF okunurken hata oluştu.');
+        }
+      }
+
+      // Compute class-level stats
+      function computeClassSummaries(students) {
+        const map = new Map();
+        students.forEach(s => {
+          if (!map.has(s.className)) {
+            map.set(s.className, {
+              className: s.className,
+              students: [],
+              high: 0,
+              med: 0,
+              low: 0,
+              domainCounts: { akademik: 0, ailevi: 0, psikososyal: 0, saglik: 0 },
+              totalScore: 0
+            });
+          }
+          const c = map.get(s.className);
+          c.students.push(s);
+          c[s.level]++;
+          c.totalScore += s.score;
+          Object.keys(c.domainCounts).forEach(d => {
+            c.domainCounts[d] += s.domainHits[d] || 0;
+          });
+        });
+
+        const arr = Array.from(map.values()).map(c => {
+          const total = c.students.length || 1;
+          const avgScore = c.totalScore / total;
+          const riskIndex = Math.min(100, Math.round((c.high * 3 + c.med * 1.5) / (total * 3) * 100));
+          const sortedDomains = Object.entries(c.domainCounts).sort((a, b) => b[1] - a[1]);
+          const topDomain = sortedDomains[0] && sortedDomains[0][1] > 0 ? sortedDomains[0][0] : 'psikososyal';
+          let priority = 'low';
+          if (c.high >= 2 || riskIndex >= 50) priority = 'high';
+          else if (c.high >= 1 || c.med >= 2 || riskIndex >= 25) priority = 'med';
+          return { ...c, avgScore, riskIndex, topDomain, priority };
+        });
+
+        return arr.sort((a, b) => a.className.localeCompare(b.className, 'tr', { numeric: true }));
+      }
+
+      function renderAll() {
+        const all = state.students;
+        const summaries = computeClassSummaries(all);
+
+        if (state.selectedClass !== 'ALL' && !summaries.some(c => c.className === state.selectedClass)) {
+          state.selectedClass = 'ALL';
+        }
+
+        const scoped = state.selectedClass === 'ALL'
+          ? all
+          : all.filter(s => s.className === state.selectedClass);
+
+        // 1. KPIs (scoped to selected class or entire school)
+        const total = scoped.length;
+        const high = scoped.filter(s => s.level === 'high').length;
+        const med = scoped.filter(s => s.level === 'med').length;
+        const low = scoped.filter(s => s.level === 'low').length;
+        const pct = n => (total ? Math.round((n / total) * 100) : 0);
+
+        document.getElementById('kpiTotal').textContent = total;
+        document.getElementById('kpiClasses').textContent =
+          state.selectedClass === 'ALL'
+            ? summaries.length + ' sınıf · ' + state.sourceLabel
+            : state.selectedClass + ' sınıfı seçili';
+        document.getElementById('kpiHigh').textContent = high;
+        document.getElementById('kpiHighPct').textContent = '%' + pct(high) + ' · Acil müdahale';
+        document.getElementById('kpiMed').textContent = med;
+        document.getElementById('kpiMedPct').textContent = '%' + pct(med) + ' · Düzenli izleme';
+        document.getElementById('kpiLow').textContent = low;
+        document.getElementById('kpiLowPct').textContent = '%' + pct(low) + ' · Önleyici rehberlik';
+
+        // 2. Class Tabs
+        const tabsEl = document.getElementById('classTabs');
+        tabsEl.innerHTML = '';
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'class-tab' + (state.selectedClass === 'ALL' ? ' active' : '');
+        allBtn.innerHTML = 'Tüm Okul <span class="tab-pill">' + all.length + '</span>';
+        allBtn.addEventListener('click', () => { state.selectedClass = 'ALL'; renderAll(); });
+        tabsEl.appendChild(allBtn);
+
+        summaries.forEach(c => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'class-tab' + (state.selectedClass === c.className ? ' active' : '');
+          b.innerHTML = escapeHtml(c.className) + ' <span class="tab-pill">' + c.high + ' Yüksek</span>';
+          b.addEventListener('click', () => { state.selectedClass = c.className; renderAll(); });
+          tabsEl.appendChild(b);
+        });
+
+        // 3. Per-Class Summary Cards
+        const cardsEl = document.getElementById('classCardsGrid');
+        if (!summaries.length) {
+          cardsEl.innerHTML = '<div class="empty-state">Henüz sınıf verisi yok. PDF yükleyin veya örnek veri butonuna basın.</div>';
+        } else {
+          cardsEl.innerHTML = summaries.map(c => {
+            const tot = c.students.length || 1;
+            const hW = Math.round((c.high / tot) * 100);
+            const mW = Math.round((c.med / tot) * 100);
+            const lW = Math.max(0, 100 - hW - mW);
+            const priLabel = c.priority === 'high' ? 'Yüksek Öncelik' : (c.priority === 'med' ? 'Orta Öncelik' : 'Düşük Risk');
+            return (
+              '<div class="class-summary-card' + (state.selectedClass === c.className ? ' selected' : '') + '" data-cls="' + escapeHtml(c.className) + '">' +
+                '<div class="cs-top">' +
+                  '<span class="cs-name">' + escapeHtml(c.className) + '</span>' +
+                  '<span class="risk-badge ' + c.priority + '">' + priLabel + ' · %' + c.riskIndex + '</span>' +
+                '</div>' +
+                '<div class="cs-stats">' +
+                  '<span><strong>' + c.students.length + '</strong> öğrenci</span>' +
+                  '<span>· <strong style="color:var(--high-tx)">' + c.high + '</strong> yüksek</span>' +
+                  '<span>· <strong style="color:var(--med-tx)">' + c.med + '</strong> orta</span>' +
+                  '<span>· <strong style="color:var(--low-tx)">' + c.low + '</strong> düşük</span>' +
+                '</div>' +
+                '<div class="cs-bar" aria-hidden="true">' +
+                  '<div class="cs-bar-high" style="width:' + hW + '%"></div>' +
+                  '<div class="cs-bar-med" style="width:' + mW + '%"></div>' +
+                  '<div class="cs-bar-low" style="width:' + lW + '%"></div>' +
+                '</div>' +
+                '<div class="cs-focus"><strong>Baskın Risk:</strong> ' + DOMAIN_LABELS[c.topDomain] + '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          cardsEl.querySelectorAll('.class-summary-card').forEach(card => {
+            card.addEventListener('click', () => {
+              state.selectedClass = card.getAttribute('data-cls');
+              renderAll();
+            });
+          });
+        }
+
+        // 4. Chart & Class Action Plan
+        const domainTotals = { akademik: 0, ailevi: 0, psikososyal: 0, saglik: 0 };
+        scoped.forEach(s => {
+          Object.keys(domainTotals).forEach(d => { domainTotals[d] += s.domainHits[d] || 0; });
+        });
+
+        document.getElementById('chartTitle').textContent =
+          state.selectedClass === 'ALL'
+            ? 'Okul Geneli Risk Alanı Dağılımı'
+            : state.selectedClass + ' Sınıfı Risk Alanı Dağılımı';
+        document.getElementById('chartSub').textContent = scoped.length + ' öğrenci kaydı';
+
+        renderChart(domainTotals);
+
+        const sortedD = Object.entries(domainTotals).sort((a, b) => b[1] - a[1]);
+        const primaryDomain = sortedD[0] && sortedD[0][1] > 0 ? sortedD[0][0] : 'psikososyal';
+        const secondaryDomain = sortedD[1] && sortedD[1][1] > 0 ? sortedD[1][0] : null;
+        const actionBox = document.getElementById('actionPlanBox');
+        document.getElementById('actionPlanTitle').textContent =
+          state.selectedClass === 'ALL'
+            ? 'Okul Geneli Öncelikli PDR Eylem Önerileri'
+            : state.selectedClass + ' Sınıfına Özel PDR Eylem Planı';
+
+        const recs = [...DOMAIN_ACTIONS[primaryDomain]];
+        if (secondaryDomain) recs.push(DOMAIN_ACTIONS[secondaryDomain][0]);
+
+        if (!scoped.length) {
+          actionBox.innerHTML = '<div class="empty-state">Eylem önerisi görmek için veri yükleyin.</div>';
+        } else {
+          actionBox.innerHTML = recs.map(r =>
+            '<div class="action-item"><strong>' + escapeHtml(r.title) + '</strong>' + escapeHtml(r.desc) + '</div>'
+          ).join('');
+        }
+
+        // 5. Filtered Student Table
+        const q = normalizeTr(state.search);
+        const filtered = scoped.filter(s => {
+          if (state.levelFilter !== 'all' && s.level !== state.levelFilter) return false;
+          if (state.domainFilter !== 'all' && !(s.domainHits[state.domainFilter] > 0)) return false;
+          if (q) {
+            const hay = normalizeTr(s.className + ' ' + s.name + ' ' + s.rawText + ' ' + s.factors.map(f => f.label).join(' '));
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        }).sort((a, b) => b.score - a.score);
+
+        document.getElementById('studentTableTitle').textContent =
+          (state.selectedClass === 'ALL' ? '3. Tespit Edilen Öğrenciler (Tüm Okul)' : '3. ' + state.selectedClass + ' Sınıfı Tespit Edilen Öğrenciler') +
+          ' · ' + filtered.length + ' kayıt';
+
+        const tbody = document.getElementById('studentTableBody');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Seçili filtrelere uyan öğrenci kaydı bulunamadı.</td></tr>';
+        } else {
+          tbody.innerHTML = filtered.map((s, idx) => {
+            const dispName = state.anonymize ? maskName(s.name, idx) : s.name;
+            const lvlText = s.level === 'high' ? 'Yüksek Risk' : (s.level === 'med' ? 'Orta Risk' : 'Düşük Risk');
+            const tagsHtml = s.factors.length
+              ? s.factors.map(f => '<span class="risk-tag' + (f.critical ? ' crit' : '') + '">' + escapeHtml(f.label) + '</span>').join('')
+              : '<span class="risk-tag">Belirgin risk etiketi yok</span>';
+            return (
+              '<tr>' +
+                '<td><strong>' + escapeHtml(s.className) + '</strong></td>' +
+                '<td><strong>' + escapeHtml(dispName) + '</strong></td>' +
+                '<td><span class="risk-badge ' + s.level + '">' + lvlText + '</span></td>' +
+                '<td><strong>' + s.score + '</strong></td>' +
+                '<td><div class="tag-list">' + tagsHtml + '</div></td>' +
+                '<td>' + escapeHtml(s.recommendation) + '</td>' +
+                '<td><button type="button" class="btn sm ghost" data-del="' + escapeHtml(s.id) + '">Sil</button></td>' +
+              '</tr>'
+            );
+          }).join('');
+
+          tbody.querySelectorAll('[data-del]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-del');
+              state.students = state.students.filter(st => st.id !== id);
+              renderAll();
+              showToast('Öğrenci kaydı kaldırıldı.');
+            });
+          });
+        }
+      }
+
+      function renderChart(domainTotals) {
+        const canvas = document.getElementById('riskChart');
+        if (!window.Chart || !canvas) return;
+        const labels = Object.keys(DOMAIN_LABELS).map(k => DOMAIN_LABELS[k]);
+        const values = Object.keys(DOMAIN_LABELS).map(k => domainTotals[k] || 0);
+
+        if (riskChartInstance) {
+          riskChartInstance.data.labels = labels;
+          riskChartInstance.data.datasets[0].data = values;
+          riskChartInstance.update();
+          return;
+        }
+
+        riskChartInstance = new window.Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Tespit Edilen Risk Sayısı',
+              data: values,
+              backgroundColor: ['#761c4c', '#b85a19', '#4e3ba8', '#1c7d63'],
+              borderRadius: 8,
+              maxBarThickness: 46
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              y: { beginAtZero: true, ticks: { precision: 0 } }
+            }
+          }
+        });
+      }
+
+      // Word (.doc) Export
+      function exportWordReport() {
+        const scoped = state.selectedClass === 'ALL'
+          ? state.students
+          : state.students.filter(s => s.className === state.selectedClass);
+        if (!scoped.length) {
+          showToast('Rapor oluşturmak için önce veri yükleyin.');
+          return;
+        }
+        const summaries = computeClassSummaries(scoped);
+        const scopeTitle = state.selectedClass === 'ALL' ? 'OKUL GENELİ' : state.selectedClass + ' SINIFI';
+        const today = new Date().toLocaleDateString('tr-TR');
+
+        const classRows = summaries.map(c =>
+          '<tr><td><strong>' + escapeHtml(c.className) + '</strong></td><td>' + c.students.length + '</td><td>' + c.high + '</td><td>' + c.med + '</td><td>' + c.low + '</td><td>' + DOMAIN_LABELS[c.topDomain] + '</td></tr>'
+        ).join('');
+
+        const studentRows = scoped
+          .slice()
+          .sort((a, b) => b.score - a.score)
+          .map((s, idx) => {
+            const nm = state.anonymize ? maskName(s.name, idx) : s.name;
+            const lvl = s.level === 'high' ? 'Yüksek Risk' : (s.level === 'med' ? 'Orta Risk' : 'Düşük Risk');
+            const fTxt = s.factors.map(f => f.label).join(', ') || 'Önleyici takip';
+            return '<tr><td>' + escapeHtml(s.className) + '</td><td>' + escapeHtml(nm) + '</td><td><strong>' + lvl + '</strong></td><td>' + escapeHtml(fTxt) + '</td><td>' + escapeHtml(s.recommendation) + '</td></tr>';
+          }).join('');
+
+        const docHtml =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+          '<head><meta charset="utf-8"><title>KapsaRota Risk Haritası Raporu</title>' +
+          '<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#111}h1,h2{color:#481332}table{border-collapse:collapse;width:100%;margin:10px 0 18px}th,td{border:1px solid #888;padding:6px 8px;text-align:left;font-size:10pt}th{background:#f4e7f0}.sign{margin-top:28px;width:100%;border:0}.sign td{border:0;text-align:center;padding-top:24px}</style>' +
+          '</head><body>' +
+          '<h1>' + scopeTitle + ' RİSK HARİTASI ANALİZ RAPORU</h1>' +
+          '<p><strong>Tarih:</strong> ' + today + ' &nbsp;|&nbsp; <strong>Toplam Öğrenci:</strong> ' + scoped.length + ' &nbsp;|&nbsp; <strong>Kaynak:</strong> KapsaRota</p>' +
+          '<h2>1. Sınıf Bazlı Risk Özeti</h2>' +
+          '<table><thead><tr><th>Sınıf</th><th>Öğrenci</th><th>Yüksek Risk</th><th>Orta Risk</th><th>Düşük Risk</th><th>Baskın Risk Alanı</th></tr></thead><tbody>' + classRows + '</tbody></table>' +
+          '<h2>2. Tespit Edilen Öğrenciler ve Önerilen İlk Adımlar</h2>' +
+          '<table><thead><tr><th>Sınıf</th><th>Öğrenci</th><th>Düzey</th><th>Tespit Edilen Riskler</th><th>Önerilen İlk Adım</th></tr></thead><tbody>' + studentRows + '</tbody></table>' +
+          '<table class="sign"><tr><td><strong>Sınıf Rehber Öğretmeni</strong><br><br>İmza</td><td><strong>Okul Psikolojik Danışmanı</strong><br><br>İmza</td><td><strong>Okul Müdürü</strong><br><br>İmza / Onay</td></tr></table>' +
+          '</body></html>';
+
+        const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kapsarota-risk-haritasi-' + (state.selectedClass === 'ALL' ? 'okul' : state.selectedClass.replace('/', '-')) + '.doc';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('İmzaya hazır Word (.doc) raporu indirildi.');
+      }
+
+      // CSV Export
+      function exportCsv() {
+        const scoped = state.selectedClass === 'ALL'
+          ? state.students
+          : state.students.filter(s => s.className === state.selectedClass);
+        if (!scoped.length) {
+          showToast('İndirilecek veri bulunamadı.');
+          return;
+        }
+        const rows = [['Sinif', 'Ogrenci', 'Risk Duzeyi', 'Puan', 'Tespit Edilen Riskler', 'Onerilen Ilk Adim']];
+        scoped.slice().sort((a, b) => b.score - a.score).forEach((s, idx) => {
+          const nm = state.anonymize ? maskName(s.name, idx) : s.name;
+          const lvl = s.level === 'high' ? 'Yüksek Risk' : (s.level === 'med' ? 'Orta Risk' : 'Düşük Risk');
+          rows.push([s.className, nm, lvl, String(s.score), s.factors.map(f => f.label).join(' | '), s.recommendation]);
+        });
+        const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\n');
+        const blob = new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kapsarota-risk-haritasi.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Excel uyumlu CSV dosyası indirildi.');
+      }
+
+      // Init Manual Form Checkboxes
+      function initManualModal() {
+        const box = document.getElementById('manualFactorChecks');
+        box.innerHTML = RISK_RULES.map(r =>
+          '<label><input type="checkbox" value="' + r.id + '"/> ' + escapeHtml(r.label) + '</label>'
+        ).join('');
+      }
+
+      // Wire events
+      document.getElementById('btnPickPdf').addEventListener('click', () => document.getElementById('pdfInput').click());
+      document.getElementById('pdfInput').addEventListener('change', e => {
+        handlePdfFiles(e.target.files);
+        e.target.value = '';
+      });
+
+      const dz = document.getElementById('dropzone');
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', e => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        handlePdfFiles(e.dataTransfer.files);
+      });
+
+      document.getElementById('btnParseText').addEventListener('click', () => {
+        const txt = document.getElementById('pasteInput').value.trim();
+        if (!txt) {
+          showToast('Lütfen önce öğrenci ve risk satırlarını yapıştırın.');
+          return;
+        }
+        const parsed = parseLinesIntoStudents(txt.split(/\r?\n/), 'Genel / Sınıfsız');
+        if (!parsed.length) {
+          showToast('Geçerli satır bulunamadı. "5/A ; Öğrenci ; Risk" biçimini deneyin.');
+          return;
+        }
+        state.students = parsed;
+        state.selectedClass = 'ALL';
+        state.sourceLabel = 'Yapıştırılan Metin / Excel';
+        const statusEl = document.getElementById('parseStatus');
+        statusEl.className = 'parse-status ok';
+        statusEl.textContent = parsed.length + ' öğrenci metinden okundu ve sınıflara ayrıldı.';
+        renderAll();
+        showToast(parsed.length + ' öğrenci analiz edildi!');
+      });
+
+      document.getElementById('btnFillSamplePaste').addEventListener('click', () => {
+        document.getElementById('pasteInput').value =
+          '5/A ; Deniz K. ; Sürekli devamsızlık, Ekonomik yetersizlik, BEP\n' +
+          '5/A ; Selin T. ; Öğrenme güçlüğü, Kaygı\n' +
+          '7/C ; Emre B. ; Akran zorbalığı, Öfke kontrolü, Disiplin\n' +
+          '7/C ; Ada M. ; Parçalanmış aile, İçe kapanıklık\n' +
+          '8/B ; Poyraz S. ; 5395 Danışmanlık tedbiri, Okul terki riski';
+      });
+
+      document.getElementById('btnLoadDemo').addEventListener('click', () => {
+        state.students = DEMO_STUDENTS.map(evaluateStudent);
+        state.selectedClass = 'ALL';
+        state.sourceLabel = 'Örnek Kurgusal Veri (Demo)';
+        const statusEl = document.getElementById('parseStatus');
+        statusEl.className = 'parse-status';
+        statusEl.innerHTML = 'Şu an <strong>Örnek Kurgusal Veri (Demo)</strong> yüklüdür. Kendi PDF dosyanızı seçtiğinizde veriler otomatik güncellenir.';
+        renderAll();
+        showToast('Örnek kurgusal okul verisi yüklendi.');
+      });
+
+      document.getElementById('btnClearAll').addEventListener('click', () => {
+        state.students = [];
+        state.selectedClass = 'ALL';
+        state.sourceLabel = 'Boş';
+        document.getElementById('pasteInput').value = '';
+        const statusEl = document.getElementById('parseStatus');
+        statusEl.className = 'parse-status';
+        statusEl.textContent = 'Tüm kayıtlar temizlendi. Yeni PDF yükleyebilir veya öğrenci ekleyebilirsiniz.';
+        renderAll();
+        showToast('Veriler temizlendi.');
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
+      document.getElementById('levelFilter').addEventListener('change', e => { state.levelFilter = e.target.value; renderAll(); });
+      document.getElementById('domainFilter').addEventListener('change', e => { state.domainFilter = e.target.value; renderAll(); });
+      document.getElementById('anonToggle').addEventListener('change', e => { state.anonymize = e.target.checked; renderAll(); });
+
+      document.getElementById('btnExportWord').addEventListener('click', exportWordReport);
+      document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+      document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+      const modal = document.getElementById('studentModal');
+      const closeModal = () => modal.classList.remove('open');
+      document.getElementById('btnAddManual').addEventListener('click', () => modal.classList.add('open'));
+      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+      document.getElementById('manualForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const cls = document.getElementById('mClass').value.trim();
+        const nm = document.getElementById('mName').value.trim();
+        const extra = document.getElementById('mExtra').value.trim();
+        const checkedIds = Array.from(document.querySelectorAll('#manualFactorChecks input:checked')).map(el => el.value);
+        const extraStudent = extra ? evaluateStudent({ className: cls, name: nm, rawText: extra }) : null;
+        const mergedIds = Array.from(new Set([...checkedIds, ...(extraStudent ? extraStudent.factors.map(f => f.id) : [])]));
+        const student = evaluateStudent({
+          className: cls,
+          name: nm,
+          rawText: extra || mergedIds.join(', '),
+          factorIds: mergedIds
+        });
+        state.students.unshift(student);
+        state.sourceLabel = 'Manuel + Yüklü Kayıtlar';
+        e.target.reset();
+        closeModal();
+        renderAll();
+        showToast(student.className + ' sınıfına yeni öğrenci eklendi.');
+      });
+
+      // Initial boot with demo data
+      initManualModal();
+      state.students = DEMO_STUDENTS.map(evaluateStudent);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

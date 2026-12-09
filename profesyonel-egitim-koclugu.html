@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KapsaRota | Profesyonel Eğitim Koçluğu ve Ders Programına Göre Çalışma Planı</title>
+  <meta name="description" content="Okul ders programına göre aynı gün tekrar mantığıyla LGS ve YKS haftalık çalışma programı oluşturun, deneme netlerini ve hata haritasını izleyin, A4 Word/PDF ve WhatsApp veli özeti alın." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --ink: #2b2030;
+      --wine: #761c4c;
+      --plum: #481332;
+      --rose: #faeef4;
+      --rose-soft: #fff7fb;
+      --muted: #6c6170;
+      --line: #e8dce4;
+      --paper: #fffcfd;
+      --gold: #b85a19;
+      --emerald: #1c7d63;
+      --indigo: #4e3ba8;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #a7f3d0;
+      --ok-tx: #065f46;
+      --warn-bg: #fff7ed;
+      --warn-bd: #fed7aa;
+      --warn-tx: #9a3412;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--wine); text-decoration: none; }
+    :focus-visible { outline: 3px solid #bf75a0; outline-offset: 2px; }
+
+    /* Header */
+    .kr-header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .kr-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .kr-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .kr-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+    .kr-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--plum), var(--wine));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      flex: none;
+    }
+    .kr-brand small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      line-height: 1.1;
+    }
+    .kr-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .kr-tab-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 650;
+      transition: all 0.15s;
+    }
+    .kr-tab-btn:hover { background: var(--rose); color: var(--wine); }
+    .kr-tab-btn.active {
+      background: var(--wine);
+      color: #fff;
+      border-color: var(--wine);
+    }
+
+    /* Hero */
+    .kr-hero {
+      background: linear-gradient(145deg, #fff7fb 15%, #f3e4ee 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0 22px;
+    }
+    .kr-hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .kr-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--wine);
+      background: #fff;
+      border: 1px solid #dfc5d5;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .kr-hero h1 {
+      font-size: clamp(23px, 3.5vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--plum);
+      margin-bottom: 6px;
+    }
+    .kr-hero p.kr-lead {
+      color: var(--muted);
+      max-width: 66ch;
+      font-size: 14.5px;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--wine);
+      background: var(--wine);
+      color: #fff;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--plum); border-color: var(--plum); }
+    .btn.secondary { background: #fff; color: var(--wine); border-color: #d8bdce; }
+    .btn.secondary:hover { background: var(--rose); }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .btn.ghost:hover { background: #f8f2f6; }
+    .btn.sm { min-height: 34px; padding: 5px 11px; font-size: 12.5px; }
+
+    /* Main Layout */
+    main { padding: 22px 0 48px; }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+    .gap { margin-bottom: 20px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(72, 19, 50, 0.04);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-head h2 {
+      font-size: 17.5px;
+      color: var(--plum);
+      letter-spacing: -0.02em;
+    }
+    .card-sub { font-size: 13px; color: var(--muted); }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--wine);
+      border-radius: 13px;
+      padding: 13px 15px;
+    }
+    .kpi.c2 { border-top-color: var(--indigo); }
+    .kpi.c3 { border-top-color: var(--emerald); }
+    .kpi.c4 { border-top-color: var(--gold); }
+    .kpi-lbl { font-size: 11.5px; font-weight: 750; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--plum); line-height: 1.15; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Form Controls */
+    .form-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--plum);
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border: 1px solid #d8bdce;
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+
+    /* Priority Subjects Pills */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .subj-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid #d8bdce;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 650;
+      transition: all 0.12s;
+    }
+    .subj-chip:hover { background: var(--rose); }
+    .subj-chip.active {
+      background: var(--wine);
+      color: #fff;
+      border-color: var(--wine);
+    }
+
+    /* School Schedule Builder (Mon-Fri) */
+    .school-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .day-col {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fcf9fb;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .day-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    .day-col-head strong { font-size: 14px; color: var(--plum); }
+    .load-badge {
+      font-size: 11px;
+      font-weight: 750;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--wine);
+    }
+    .load-badge.heavy { background: var(--warn-bg); color: var(--warn-tx); }
+    .day-subjects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .day-subj-btn {
+      font-size: 11.5px;
+      font-weight: 650;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #e1cdd9;
+      background: #fff;
+      color: var(--muted);
+    }
+    .day-subj-btn.on {
+      background: var(--plum);
+      color: #fff;
+      border-color: var(--plum);
+    }
+    .day-extra-row {
+      margin-top: auto;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .day-extra-row label { display: flex; align-items: center; gap: 5px; cursor: pointer; font-weight: 600; color: var(--ink); }
+
+    /* Weekend Planner Studio */
+    .weekend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .wk-card {
+      border: 1px solid #d5e5df;
+      border-top: 3px solid var(--emerald);
+      border-radius: 13px;
+      padding: 14px 16px;
+      background: #f7fcfa;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wk-card h3 {
+      font-size: 15.5px;
+      color: #155341;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .wk-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e2f5ee;
+      color: #155341;
+    }
+    .wk-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .wk-checks label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .sb-type.mola { background: #fef3c7; color: #92400e; }
+    .sb-type.kurs { background: #e0e7ff; color: #3730a3; }
+    @media (max-width: 780px) {
+      .weekend-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Weekly Generated Study Plan */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .plan-day-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .plan-day-head {
+      background: linear-gradient(135deg, var(--plum), var(--wine));
+      color: #fff;
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .plan-day-head.weekend {
+      background: linear-gradient(135deg, #1b4d3e, var(--emerald));
+    }
+    .plan-day-head strong { font-size: 15px; }
+    .plan-day-head span { font-size: 12px; opacity: 0.92; }
+    .school-strip {
+      background: var(--rose-soft);
+      border-bottom: 1px solid var(--line);
+      padding: 7px 12px;
+      font-size: 12px;
+      color: var(--plum);
+    }
+    .plan-blocks {
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .study-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      transition: background 0.12s;
+    }
+    .study-block.done {
+      background: var(--ok-bg);
+      border-color: var(--ok-bd);
+    }
+    .study-block.done .sb-title { text-decoration: line-through; color: var(--ok-tx); }
+    .sb-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--wine);
+      cursor: pointer;
+      flex: none;
+    }
+    .sb-body { flex: 1; min-width: 0; }
+    .sb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sb-time { font-size: 11.5px; font-weight: 750; color: var(--wine); }
+    .sb-type {
+      font-size: 10.5px;
+      font-weight: 750;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--plum);
+    }
+    .sb-type.tekrar { background: #eef2ff; color: #3730a3; }
+    .sb-type.soru { background: #fff7ed; color: #9a3412; }
+    .sb-type.deneme { background: #ecfdf5; color: #065f46; }
+    .sb-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .sb-meta { font-size: 12px; color: var(--muted); }
+
+    /* Charts & Tables */
+    .chart-box { position: relative; height: 260px; width: 100%; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13.5px; }
+    th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: var(--rose); color: var(--plum); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+    tr:last-child td { border-bottom: 0; }
+
+    .insight-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--rose-soft);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--wine);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+    .insight-box strong { display: block; color: var(--plum); margin-bottom: 2px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--plum);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(43, 32, 48, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      background: #2d1928;
+      color: #f7e7f0;
+      padding: 22px 0;
+      font-size: 13px;
+    }
+    footer p { color: #d6c0cf; margin-top: 4px; }
+
+    @media (max-width: 980px) {
+      .school-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .kr-wrap { padding: 0 14px; }
+      .card { padding: 14px; }
+      .school-grid, .form-grid-4, .form-grid-3, .form-grid-2 { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .kr-header, .hero-btns, .kr-tabs, .btn, footer, .toast, #view-ders-programi, #view-deneme, #view-gorusme { display: none !important; }
+      #view-calisma-plani { display: block !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+      .plan-day-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="kr-header">
+    <div class="kr-wrap kr-nav">
+      <div class="kr-brand">
+        <div class="kr-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div>KapsaRota<small>PROFESYONEL EĞİTİM KOÇLUĞU · BY MYS</small></div>
+      </div>
+      <nav class="kr-tabs" role="tablist" aria-label="Koçluk modülleri">
+        <button type="button" class="kr-tab-btn active" data-tab="ders-programi">1. Okul Ders Programı &amp; Profil</button>
+        <button type="button" class="kr-tab-btn" data-tab="calisma-plani">2. Akıllı Çalışma Planı</button>
+        <button type="button" class="kr-tab-btn" data-tab="deneme">3. Deneme &amp; Hata Haritası</button>
+        <button type="button" class="kr-tab-btn" data-tab="gorusme">4. Görüşme &amp; Veli Karnesi</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="kr-hero">
+    <div class="kr-wrap">
+      <div class="kr-hero-row">
+        <div>
+          <span class="kr-eyebrow">Aynı Gün Tekrar + Zayıf Ders Ağırlığı + Veli Karnesi · %100 Yerel (KVKK)</span>
+          <h1>Profesyonel Eğitim Koçluğu Stüdyosu</h1>
+          <p class="kr-lead">
+            Öğrencinin <strong>haftalık okul ders programını</strong> ve çıkış saatini girin; sistem <strong>aynı gün tekrar</strong> kuralına, öncelikli derslere ve hafta sonu deneme döngüsüne göre kişiye özel çalışma programını otomatik oluştursun.
+          </p>
+        </div>
+        <div class="hero-btns">
+          <button type="button" class="btn" id="btnExportWord">A4 Word (.doc) Program İndir</button>
+          <button type="button" class="btn secondary" id="btnCopyWa">WhatsApp Veli Özeti Kopyala</button>
+          <button type="button" class="btn secondary" id="btnPrint">Yazdır / PDF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="kr-wrap">
+
+    <!-- KPI ÖZET -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-lbl">Haftalık Çalışma Hedefi</div>
+        <div class="kpi-val" id="kpiHours">0 sa</div>
+        <div class="kpi-sub" id="kpiBlocks">0 etüt bloğu planlandı</div>
+      </div>
+      <div class="kpi c2">
+        <div class="kpi-lbl">Haftalık Soru Hedefi</div>
+        <div class="kpi-val" id="kpiQuestions">0</div>
+        <div class="kpi-sub" id="kpiTrackLbl">LGS · Aynı gün tekrar aktif</div>
+      </div>
+      <div class="kpi c3">
+        <div class="kpi-lbl">Plan Tamamlama Oranı</div>
+        <div class="kpi-val" id="kpiCompletion">%0</div>
+        <div class="kpi-sub" id="kpiDoneCount">0 / 0 blok tamamlandı</div>
+      </div>
+      <div class="kpi c4">
+        <div class="kpi-lbl">Son Deneme Neti</div>
+        <div class="kpi-val" id="kpiLastNet">—</div>
+        <div class="kpi-sub" id="kpiNetTrend">Deneme kaydı ekleyin</div>
+      </div>
+    </div>
+
+    <!-- SEKME 1: OKUL DERS PROGRAMI & ÖĞRENCİ PROFİLİ -->
+    <section id="view-ders-programi" class="view-panel active">
+      <div class="card gap">
+        <div class="card-head">
+          <div>
+            <h2>Öğrenci Profili, Sınav Hedefi ve Çalışma Ritmi</h2>
+            <p class="card-sub">Gerçek ad yerine baş harf veya kod kullanmanız KVKK açısından önerilir.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn sm secondary" id="btnPresetLgs">Örnek LGS (8. Sınıf)</button>
+            <button type="button" class="btn sm secondary" id="btnPresetYks">Örnek YKS (12. SAY)</button>
+          </div>
+        </div>
+
+        <div class="form-grid-4 gap">
+          <div class="field">
+            <label for="stName">Öğrenci Kodu / Adı</label>
+            <input type="text" id="stName" placeholder="Örn: Öğrenci E.K. (8/A)" />
+          </div>
+          <div class="field">
+            <label for="stTrack">Sınav / Kademe Türü</label>
+            <select id="stTrack">
+              <option value="LGS">LGS (8. Sınıf)</option>
+              <option value="YKS_SAY">YKS – Sayısal (TYT + AYT)</option>
+              <option value="YKS_EA">YKS – Eşit Ağırlık (TYT + AYT)</option>
+              <option value="YKS_SOZ">YKS – Sözel (TYT + AYT)</option>
+              <option value="ARA">Ara Sınıf (5–7 / 9–11)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stGoal">Hedef Okul / Bölüm / Net</label>
+            <input type="text" id="stGoal" placeholder="Örn: Fen Lisesi · %3 Dilim · 80+ Net" />
+          </div>
+          <div class="field">
+            <label for="stPeriod">Dönem Odak Modu</label>
+            <select id="stPeriod">
+              <option value="konu">Konu Öğrenme + Aynı Gün Tekrar</option>
+              <option value="karma">Karma (Yeni Nesil Soru + Tekrar)</option>
+              <option value="deneme">Son Aylar (Deneme + Hız &amp; Telafi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-4 gap">
+          <div class="field">
+            <label for="stSchoolEnd">Okul Çıkış / Eve Varış Saati</label>
+            <select id="stSchoolEnd">
+              <option value="15:30">15:30 (Normal Tam Gün)</option>
+              <option value="16:30" selected>16:30 (Etütlü / Geç Çıkış)</option>
+              <option value="13:30">13:30 (Sabahçı / Öğlenci)</option>
+              <option value="17:30">17:30 (Okul + Kurs)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stBlockLen">Etüt Blok Süresi</label>
+            <select id="stBlockLen">
+              <option value="40" selected>40 dk Ders + 10 dk Mola (Önerilen)</option>
+              <option value="50">50 dk Ders + 10 dk Mola (Lise/YKS)</option>
+              <option value="25">25 dk Pomodoro + 5 dk Mola</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stDailyBlocks">Hafta İçi Akşam Blok Sayısı</label>
+            <select id="stDailyBlocks">
+              <option value="3">3 Blok (Hafif / Başlangıç)</option>
+              <option value="4" selected>4 Blok (Dengeli Koçluk)</option>
+              <option value="5">5 Blok (Yoğun Sınav Temposu)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="stRoutine">Günlük Sabit Rutin (20 dk)</label>
+            <select id="stRoutine">
+              <option value="paragraf" selected>Her Gün 20 Paragraf / Kitap</option>
+              <option value="prob_para">Her Gün Paragraf + Problem</option>
+              <option value="yok">Sabit Rutin Ekleme</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label style="display:block;font-size:12.5px;font-weight:700;color:var(--plum);">Zayıf / Öncelikli Dersleri Seçin (Çalışma planında ekstra soru çözüm bloğu alır)</label>
+          <div class="chip-wrap" id="priorityChips"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Haftalık Okul Ders Programı Girişi (Pazartesi – Cuma)</h2>
+            <p class="card-sub">Öğrencinin o gün okulda gördüğü derslere dokunun; sistem akşam ilk bloklara <strong>aynı gün tekrar</strong> olarak o dersleri yerleştirir.</p>
+          </div>
+          <button type="button" class="btn" id="btnGeneratePlan">Ders Programına Göre Çalışma Planını Oluştur →</button>
+        </div>
+
+        <div class="school-grid" id="schoolGrid"></div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <div class="card-head">
+          <div>
+            <h2>Hafta Sonu Planlama Stüdyosu (Cumartesi &amp; Pazar)</h2>
+            <p class="card-sub">Dershane/kurs saatlerine, deneme provasına, eksik kapatmaya ve zorunlu dinlenme dengesine göre hafta sonunu özelleştirin.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="wkMode" class="field" style="min-height:36px;padding:6px 10px;border:1px solid #d8bdce;border-radius:9px;font-size:13px;font-weight:650;color:var(--plum);background:#fff;">
+              <option value="dengeli">Dengeli Koçluk (Önerilen)</option>
+              <option value="dershane">Dershane / Kurs Uyumlu</option>
+              <option value="kamp">Sınav Kampı (Yoğun Tempo)</option>
+            </select>
+            <button type="button" class="btn sm" id="btnApplyWeekend">Hafta Sonunu Plana İşle →</button>
+          </div>
+        </div>
+
+        <div class="form-grid-3" style="margin-bottom:10px;">
+          <div class="field">
+            <label for="wkStartTime">Hafta Sonu Başlangıç Saati</label>
+            <select id="wkStartTime">
+              <option value="09:30">09:30 (Gerçek Sınav Saati)</option>
+              <option value="10:00" selected>10:00 (Standart Sabah)</option>
+              <option value="10:30">10:30 (Rahat Başlangıç)</option>
+              <option value="11:00">11:00 (Geç Başlangıç)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wkExamNote">Gelecek Hafta Okul Yazılısı / Proje (Varsa)</label>
+            <input type="text" id="wkExamNote" placeholder="Örn: Salı Matematik yazılısı (Pazar sabahı eklenir)" />
+          </div>
+          <div class="field">
+            <label for="wkRestPref">Hafta Sonu Dinlenme &amp; Ödül Koruması</label>
+            <select id="wkRestPref">
+              <option value="pazar_oglen" selected>Pazar Öğleden Sonra Tamamen Serbest</option>
+              <option value="cumartesi_aksam">Cumartesi Akşamı Sosyal / Aile Zamanı</option>
+              <option value="ikisi">Her İki Gün Akşam Serbest (Dengeli)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="weekend-grid">
+          <div class="wk-card">
+            <h3>Cumartesi · Ölçme &amp; Sınav Kondisyonu <span class="wk-badge">Deneme + Analiz</span></h3>
+            <div class="field">
+              <label for="satCourse">Cumartesi Dershane / Kurs Durumu</label>
+              <select id="satCourse">
+                <option value="yok" selected>Kurs / Dershane Yok (Evde Çalışma)</option>
+                <option value="sabah">Sabah Kursu / Dershane (09:00 – 13:00)</option>
+                <option value="oglen">Öğleden Sonra Kursu (13:30 – 17:30)</option>
+              </select>
+            </div>
+            <div class="wk-checks">
+              <label><input type="checkbox" id="satFullExam" checked /> Tam Süreli Deneme Sınavı</label>
+              <label><input type="checkbox" id="satAnalysis" checked /> 1 Saat Detaylı Hata Analizi</label>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:#155341;margin-bottom:4px;">Cumartesi Ek Odak Dersleri</label>
+              <div class="day-subjects" id="satSubjChips"></div>
+            </div>
+          </div>
+
+          <div class="wk-card">
+            <h3>Pazar · Eksik Kapatma &amp; Dinlenme <span class="wk-badge">Telafi + Yeni Hafta</span></h3>
+            <div class="field">
+              <label for="sunCourse">Pazar Dershane / Kurs Durumu</label>
+              <select id="sunCourse">
+                <option value="yok" selected>Kurs / Dershane Yok (Serbest &amp; Telafi)</option>
+                <option value="sabah">Sabah Kursu / Kurumsal Deneme (09:00 – 13:00)</option>
+                <option value="oglen">Öğleden Sonra Kursu (13:30 – 17:30)</option>
+              </select>
+            </div>
+            <div class="wk-checks">
+              <label><input type="checkbox" id="sunBranchExam" /> Branş Denemesi (Süre Tutarak)</label>
+              <label><input type="checkbox" id="sunErrorBook" checked /> Yanlış Defteri Tekrar Çözümü</label>
+              <label><input type="checkbox" id="sunPlanReview" checked /> Yeni Hafta Kontrolü (15 dk)</label>
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:700;color:#155341;margin-bottom:4px;">Pazar Telafi / Eksik Kapatma Dersleri</label>
+              <div class="day-subjects" id="sunSubjChips"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 2: AKILLI ÇALIŞMA PLANI -->
+    <section id="view-calisma-plani" class="view-panel">
+      <div class="card gap">
+        <div class="card-head">
+          <div>
+            <h2>Kişiye Özel Haftalık Çalışma Programı</h2>
+            <p class="card-sub" id="planSubtitle">Okul ders programına göre aynı gün tekrar, öncelikli ders soru çözümü ve hafta sonu deneme döngüsüyle oluşturuldu.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn sm secondary" id="btnRegenerate">Planı Yeniden Hesapla</button>
+            <button type="button" class="btn sm ghost" id="btnResetChecks">Tikleri Sıfırla</button>
+          </div>
+        </div>
+
+        <div class="plan-grid" id="planGrid"></div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Haftalık Ders Yükü Dağılımı (Dakika)</h2>
+            <span class="card-sub">Denge kontrolü</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="studyDistChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Koçluk Akıllı Denge Özeti</h2>
+            <span class="card-sub">Otomatik pedagojik kontrol</span>
+          </div>
+          <div id="planInsights"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 3: DENEME & HATA HARİTASI -->
+    <section id="view-deneme" class="view-panel">
+      <div class="card gap">
+        <div class="card-head">
+          <div>
+            <h2>Deneme Sınavı Ekle ve Hata Nedeni İşaretle</h2>
+            <p class="card-sub">LGS için 3 yanlış 1 doğruyu, YKS için 4 yanlış 1 doğruyu otomatik düşer.</p>
+          </div>
+        </div>
+
+        <form id="examForm" class="form-grid-4">
+          <div class="field">
+            <label for="exName">Deneme Adı</label>
+            <input type="text" id="exName" placeholder="Örn: 4. Kurumsal Deneme" required />
+          </div>
+          <div class="field">
+            <label for="exDate">Tarih</label>
+            <input type="date" id="exDate" required />
+          </div>
+          <div class="field">
+            <label for="exDogru">Toplam Doğru</label>
+            <input type="number" id="exDogru" min="0" max="120" value="68" required />
+          </div>
+          <div class="field">
+            <label for="exYanlis">Toplam Yanlış</label>
+            <input type="number" id="exYanlis" min="0" max="120" value="12" required />
+          </div>
+          <div class="field">
+            <label for="exWeakSubj">En Çok Hata Yapılan Ders</label>
+            <select id="exWeakSubj"></select>
+          </div>
+          <div class="field">
+            <label for="exErrorType">Baskın Hata Nedeni</label>
+            <select id="exErrorType">
+              <option value="Bilgi Eksiği">Bilgi Eksiği (Konu Tekrarı Gerekir)</option>
+              <option value="Okuduğunu Anlama">Okuduğunu Anlama / Uzun Soru Kökü</option>
+              <option value="Dikkat Hatası">Dikkat / İşlem Hatası</option>
+              <option value="Süre Yönetimi">Süre Yetmedi / Hız Sorunu</option>
+            </select>
+          </div>
+          <div class="field" style="grid-column: span 2;">
+            <label for="exTopic">Yanlış Çıkan Konu / Koç Notu</label>
+            <div style="display:flex;gap:8px;">
+              <input type="text" id="exTopic" placeholder="Örn: Üslü ifadeler, paragrafta ana düşünce" />
+              <button type="submit" class="btn" style="white-space:nowrap;">Deneme Ekle</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="form-grid-2 gap">
+        <div class="card">
+          <div class="card-head">
+            <h2>Deneme Net Gelişim Grafiği</h2>
+            <span class="card-sub">Sınav bazlı trend</span>
+          </div>
+          <div class="chart-box">
+            <canvas id="netTrendChart"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Hata Haritası &amp; Müdahale Önerisi</h2>
+            <span class="card-sub">Kök neden analizi</span>
+          </div>
+          <div id="errorMapInsights"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Kayıtlı Deneme Sınavları</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tarih</th>
+                <th>Deneme</th>
+                <th>Doğru / Yanlış</th>
+                <th>Net</th>
+                <th>Zayıf Ders</th>
+                <th>Hata Nedeni</th>
+                <th>Konu / Not</th>
+                <th>İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="examTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKME 4: GÖRÜŞME NOTLARI & VELİ KARNESİ -->
+    <section id="view-gorusme" class="view-panel">
+      <div class="form-grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Haftalık Koçluk Görüşmesi &amp; Hedef Sözleşmesi</h2>
+              <p class="card-sub">Bu notlar Word raporuna ve WhatsApp veli özetine otomatik yansır.</p>
+            </div>
+          </div>
+          <div style="display:grid;gap:12px;">
+            <div class="field">
+              <label for="noteGoal">Öğrencinin Bu Haftaki Kendi Hedefi (Hedef Sözleşmesi)</label>
+              <input type="text" id="noteGoal" placeholder="Örn: Matematikten her gün 25 yeni nesil soru çözmek ve 23:00'te uyumak" />
+            </div>
+            <div class="field">
+              <label for="noteCoach">Koçluk Görüşme Özeti &amp; Motivasyon Durumu</label>
+              <textarea id="noteCoach" placeholder="Geçen haftaki ödev kontrolü, kaygı/motivasyon gözlemi, dikkat edilecek noktalar..."></textarea>
+            </div>
+            <div class="field">
+              <label for="noteParent">Veliye İletilecek Yapıcı Destek Önerisi</label>
+              <textarea id="noteParent" placeholder="Evde çalışma ortamı, ekran süresi, uyku düzeni ve kıyaslamadan uzak destek notu..."></textarea>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="noteNextDate">Sonraki Koçluk Görüşmesi</label>
+                <input type="date" id="noteNextDate" />
+              </div>
+              <div class="field">
+                <label for="noteCoachName">Koç / Okul Psikolojik Danışmanı</label>
+                <input type="text" id="noteCoachName" placeholder="Örn: Psk. Dan. M.Y.S." />
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn" id="btnSaveNotes">Notları Kaydet ve Veli Özetini Güncelle</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Veli Bilgilendirme Karnesi (WhatsApp Önizleme)</h2>
+              <p class="card-sub">Tek tıkla kopyalayıp veliye gönderebilirsiniz.</p>
+            </div>
+            <button type="button" class="btn sm" id="btnCopyWa2">Kopyala</button>
+          </div>
+          <pre id="waPreview" style="white-space:pre-wrap;font-family:inherit;font-size:13.5px;background:#faf5f8;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0;line-height:1.55;color:var(--ink);"></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="kr-wrap">
+      <strong>KapsaRota – By MYS</strong> · Profesyonel Eğitim Koçluğu &amp; Akıllı Çalışma Planı Stüdyosu © 2026
+      <p>Tüm veriler yalnızca kendi tarayıcınızda saklanır; sunucuya gönderilmez. Hazırlanan programlar yardımcı mesleki taslaktır.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'kapsarota_kocluk_studyo_v1';
+
+      const TRACK_SUBJECTS = {
+        LGS: ['Matematik', 'Türkçe', 'Fen Bilimleri', 'İnkılap Tarihi', 'İngilizce', 'Din Kültürü'],
+        YKS_SAY: ['TYT Matematik', 'AYT Matematik', 'TYT Türkçe', 'Fizik', 'Kimya', 'Biyoloji', 'Geometri'],
+        YKS_EA: ['TYT Matematik', 'AYT Matematik', 'TYT Türkçe', 'Edebiyat', 'Tarih', 'Coğrafya', 'Geometri'],
+        YKS_SOZ: ['TYT Türkçe', 'Edebiyat', 'Tarih', 'Coğrafya', 'Felsefe Grubu', 'Din Kültürü', 'TYT Matematik'],
+        ARA: ['Matematik', 'Türkçe / Edebiyat', 'Fen / Fizik-Kimya', 'Sosyal / Tarih', 'İngilizce', 'Genel Tekrar']
+      };
+
+      const WEEKDAYS = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
+
+      const state = {
+        activeTab: 'ders-programi',
+        profile: {
+          name: 'Öğrenci E.K. (8/A)',
+          track: 'LGS',
+          goal: 'Fen Lisesi · %3 Dilim · 80+ Net',
+          period: 'karma',
+          schoolEnd: '16:30',
+          blockLen: 40,
+          dailyBlocks: 4,
+          routine: 'paragraf'
+        },
+        prioritySubjects: ['Matematik', 'Fen Bilimleri'],
+        schoolSchedule: {
+          Pazartesi: { subjects: ['Matematik', 'Türkçe', 'İngilizce'], hasCourse: false },
+          'Salı': { subjects: ['Fen Bilimleri', 'Matematik', 'İnkılap Tarihi'], hasCourse: true },
+          'Çarşamba': { subjects: ['Türkçe', 'Fen Bilimleri', 'Din Kültürü'], hasCourse: false },
+          'Perşembe': { subjects: ['Matematik', 'İnkılap Tarihi', 'İngilizce'], hasCourse: true },
+          Cuma: { subjects: ['Fen Bilimleri', 'Türkçe', 'Matematik'], hasCourse: false }
+        },
+        weekend: {
+          mode: 'dengeli',
+          startTime: '10:00',
+          examNote: '',
+          restPref: 'pazar_oglen',
+          satCourse: 'yok',
+          satFullExam: true,
+          satAnalysis: true,
+          satSubjects: ['Matematik'],
+          sunCourse: 'yok',
+          sunBranchExam: false,
+          sunErrorBook: true,
+          sunPlanReview: true,
+          sunSubjects: ['Fen Bilimleri', 'Türkçe']
+        },
+        weeklyPlan: [],
+        doneMap: {},
+        exams: [
+          { id: 'e1', date: '2026-11-15', name: '1. Kurumsal LGS', dogru: 64, yanlis: 14, net: 59.33, weakSubj: 'Matematik', errorType: 'Bilgi Eksiği', topic: 'Çarpanlar ve Katlar, Üslü İfadeler' },
+          { id: 'e2', date: '2026-11-29', name: '2. Kurumsal LGS', dogru: 69, yanlis: 11, net: 65.33, weakSubj: 'Fen Bilimleri', errorType: 'Okuduğunu Anlama', topic: 'Basınç grafik yorumlama' },
+          { id: 'e3', date: '2026-12-06', name: '3. Kurumsal LGS', dogru: 73, yanlis: 9, net: 70.00, weakSubj: 'Matematik', errorType: 'Süre Yönetimi', topic: 'Kareköklü yeni nesil problemler' }
+        ],
+        notes: {
+          goal: 'Matematikten her gün 25 yeni nesil soru çözmek ve okul dönüşü aynı gün tekrarını aksatmamak.',
+          coach: 'Son 3 denemede net artışı istikrarlı (+10,67 net). Sayısal bölümde süre yönetimi için 40 dakikalık bloklarda kronometre ile çalışılacak.',
+          parent: 'Akşam çalışma blokları 17:30 sonrası başlayacak şekilde planlandı. Molalarda ekran yerine kısa dinlenme desteklenebilir.',
+          nextDate: '2026-12-16',
+          coachName: 'Okul Psikolojik Danışmanı / Eğitim Koçu'
+        }
+      };
+
+      let studyDistChart = null;
+      let netTrendChart = null;
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profile && parsed.schoolSchedule) {
+            Object.assign(state, parsed);
+          }
+        } catch (_) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function escapeHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function addMinutes(timeStr, mins) {
+        const parts = timeStr.split(':').map(Number);
+        const total = parts[0] * 60 + parts[1] + mins;
+        const h = Math.floor(total / 60) % 24;
+        const m = total % 60;
+        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+      }
+
+      function calcNet(dogru, yanlis, track) {
+        const penalty = track === 'LGS' ? 3 : 4;
+        return Math.max(0, Math.round((dogru - yanlis / penalty) * 100) / 100);
+      }
+
+      // Generate smart weekly plan from school schedule + priorities
+      function generateWeeklyPlan() {
+        const subjects = TRACK_SUBJECTS[state.profile.track] || TRACK_SUBJECTS.LGS;
+        const priorities = state.prioritySubjects.length ? state.prioritySubjects : [subjects[0]];
+        const blockLen = Number(state.profile.blockLen) || 40;
+        const breakLen = blockLen === 25 ? 5 : 10;
+        const baseBlocks = Number(state.profile.dailyBlocks) || 4;
+        const period = state.profile.period;
+        const plan = [];
+
+        let prioCursor = 0;
+
+        WEEKDAYS.forEach((day, dIdx) => {
+          const dayInfo = state.schoolSchedule[day] || { subjects: [], hasCourse: false };
+          const schoolSubjs = dayInfo.subjects.length ? dayInfo.subjects : [subjects[dIdx % subjects.length]];
+          const hasCourse = Boolean(dayInfo.hasCourse);
+
+          // Start after school + 60 min rest/dinner (or +90 min if course)
+          let cursorTime = addMinutes(state.profile.schoolEnd, hasCourse ? 90 : 60);
+          const blocks = [];
+
+          // Optional daily routine
+          if (state.profile.routine !== 'yok') {
+            const endR = addMinutes(cursorTime, 20);
+            blocks.push({
+              id: day + '_rutin',
+              time: cursorTime + ' – ' + endR,
+              subject: state.profile.routine === 'prob_para' ? 'Paragraf + Problem' : 'Paragraf / Okuma',
+              type: 'rutin',
+              typeLabel: 'Günlük Rutin',
+              detail: state.profile.routine === 'prob_para' ? '15 paragraf + 10 problem (süre tutarak)' : '20 paragraf sorusu (odak ısınması)',
+              minutes: 20,
+              questions: state.profile.routine === 'prob_para' ? 25 : 20
+            });
+            cursorTime = addMinutes(endR, 10);
+          }
+
+          // Reduce evening load by 1 block on course days to prevent burnout
+          const effectiveBlocks = Math.max(2, hasCourse ? baseBlocks - 1 : baseBlocks);
+
+          for (let i = 0; i < effectiveBlocks; i++) {
+            const endT = addMinutes(cursorTime, blockLen);
+            let subj, type, typeLabel, detail, qCount;
+
+            if (i < Math.min(2, schoolSubjs.length)) {
+              // SAME-DAY REVIEW RULE: Review what was taught at school today
+              subj = schoolSubjs[i];
+              type = 'tekrar';
+              typeLabel = 'Aynı Gün Tekrar';
+              detail = period === 'deneme'
+                ? 'Okulda işlenen konu hızlı özet + 15 soru'
+                : 'Bugün okulda işlenen konu tekrarı + 20 pekiştirme sorusu';
+              qCount = period === 'deneme' ? 15 : 20;
+            } else {
+              // Priority / Weak subject deep focus
+              subj = priorities[prioCursor % priorities.length];
+              prioCursor++;
+              type = 'soru';
+              typeLabel = 'Öncelikli Ders';
+              detail = period === 'konu'
+                ? 'Eksik konu çalışması + 20 kazanım sorusu'
+                : 'Yeni nesil soru çözümü (25–30 soru) + yanlış analizi';
+              qCount = period === 'konu' ? 20 : 28;
+            }
+
+            blocks.push({
+              id: day + '_b' + i,
+              time: cursorTime + ' – ' + endT,
+              subject: subj,
+              type,
+              typeLabel,
+              detail,
+              minutes: blockLen,
+              questions: qCount
+            });
+            cursorTime = addMinutes(endT, breakLen);
+          }
+
+          plan.push({
+            day,
+            weekend: false,
+            schoolSummary: schoolSubjs.join(', ') + (hasCourse ? ' (+ Kurs/Etüt)' : ''),
+            blocks
+          });
+        });
+
+        // Hafta Sonu Dinamik Koçluk Motoru (Cumartesi & Pazar)
+        const wk = state.weekend || {
+          mode: 'dengeli', startTime: '10:00', examNote: '', restPref: 'pazar_oglen',
+          satCourse: 'yok', satFullExam: true, satAnalysis: true, satSubjects: [priorities[0]],
+          sunCourse: 'yok', sunBranchExam: false, sunErrorBook: true, sunPlanReview: true, sunSubjects: [priorities[0]]
+        };
+        const wkBlock = state.profile.blockLen === 25 ? 40 : (Number(state.profile.blockLen) || 45);
+
+        // --- CUMARTESİ ---
+        const satBlocks = [];
+        let satCursor = wk.startTime || '10:00';
+        if (wk.satCourse === 'sabah') {
+          satBlocks.push({
+            id: 'Cumartesi_kurs',
+            time: '09:00 – 13:00',
+            subject: 'Hafta Sonu Dershane / Kurs Programı',
+            type: 'kurs',
+            typeLabel: 'Dershane / Kurs',
+            detail: 'Kurum dersleri ve föy takibi (dönüşte 60 dk yemek & dinlenme)',
+            minutes: 240,
+            questions: 0
+          });
+          satCursor = '14:30';
+        }
+        if (wk.satFullExam && wk.satCourse !== 'sabah') {
+          const examMins = state.profile.track === 'LGS' ? 120 : 135;
+          const endEx = addMinutes(satCursor, examMins);
+          satBlocks.push({
+            id: 'Cumartesi_deneme',
+            time: satCursor + ' – ' + endEx,
+            subject: state.profile.track === 'LGS' ? 'Tam Süreli LGS Denemesi' : 'Tam Süreli TYT / AYT Denemesi',
+            type: 'deneme',
+            typeLabel: 'Sınav Provası',
+            detail: 'Gerçek sınav süresi ve optik formla kesintisiz prova',
+            minutes: examMins,
+            questions: state.profile.track === 'LGS' ? 90 : 120
+          });
+          satCursor = addMinutes(endEx, 60);
+        }
+        if (wk.satCourse === 'oglen') {
+          satBlocks.push({
+            id: 'Cumartesi_kurs_oglen',
+            time: '13:30 – 17:30',
+            subject: 'Öğleden Sonra Dershane / Kurs',
+            type: 'kurs',
+            typeLabel: 'Dershane / Kurs',
+            detail: 'Kurum dersleri ve etütler (akşam yemeği sonrası hafif analiz)',
+            minutes: 240,
+            questions: 0
+          });
+          satCursor = '19:00';
+        }
+        if (wk.satAnalysis) {
+          const endAn = addMinutes(satCursor, 50);
+          satBlocks.push({
+            id: 'Cumartesi_analiz',
+            time: satCursor + ' – ' + endAn,
+            subject: 'Deneme & Hafta Yanlış Analizi',
+            type: 'tekrar',
+            typeLabel: 'Hata Haritası',
+            detail: 'Yanlışları Bilgi Eksiği / Dikkat / Süre olarak ayır ve deftere işle',
+            minutes: 50,
+            questions: 0
+          });
+          satCursor = addMinutes(endAn, 15);
+        }
+        const satSubjList = (wk.satSubjects && wk.satSubjects.length) ? wk.satSubjects : [priorities[0]];
+        const maxSatExtra = wk.mode === 'kamp' ? 2 : (wk.satCourse !== 'yok' ? 1 : Math.min(2, satSubjList.length));
+        for (let i = 0; i < maxSatExtra; i++) {
+          const sName = satSubjList[i % satSubjList.length];
+          const endS = addMinutes(satCursor, wkBlock);
+          satBlocks.push({
+            id: 'Cumartesi_odak_' + i,
+            time: satCursor + ' – ' + endS,
+            subject: sName + ' · Hedefli Soru Çözümü',
+            type: 'soru',
+            typeLabel: 'Hafta Sonu Odak',
+            detail: 'Denemede kaçan kazanımlara yönelik 25–30 yeni nesil soru',
+            minutes: wkBlock,
+            questions: 28
+          });
+          satCursor = addMinutes(endS, 15);
+        }
+        if (wk.restPref === 'cumartesi_aksam' || wk.restPref === 'ikisi') {
+          satBlocks.push({
+            id: 'Cumartesi_mola',
+            time: satCursor + ' sonrası',
+            subject: 'Sosyal Zaman, Aile & Zihinsel Dinlenme',
+            type: 'mola',
+            typeLabel: 'Dinlenme Koruması',
+            detail: 'Ders ve sınav konuşmadan sevilen aktivite / serbest zaman',
+            minutes: 0,
+            questions: 0
+          });
+        }
+        plan.push({
+          day: 'Cumartesi',
+          weekend: true,
+          schoolSummary: (wk.satCourse !== 'yok' ? 'Dershane/Kurs + ' : '') + (wk.satFullExam ? 'Tam Deneme & Analiz' : 'Odak Soru Çözümü'),
+          blocks: satBlocks
+        });
+
+        // --- PAZAR ---
+        const sunBlocks = [];
+        let sunCursor = wk.startTime || '10:00';
+        if (wk.sunCourse === 'sabah') {
+          sunBlocks.push({
+            id: 'Pazar_kurs',
+            time: '09:00 – 13:00',
+            subject: 'Pazar Sabah Kursu / Kurumsal Deneme',
+            type: 'kurs',
+            typeLabel: 'Dershane / Kurs',
+            detail: 'Kurumsal deneme veya etüt programı (dönüşte 60 dk mola)',
+            minutes: 240,
+            questions: 0
+          });
+          sunCursor = '14:30';
+        }
+        if (wk.examNote && wk.examNote.trim()) {
+          const endW = addMinutes(sunCursor, 50);
+          sunBlocks.push({
+            id: 'Pazar_yazili',
+            time: sunCursor + ' – ' + endW,
+            subject: 'Okul Yazılısı / Proje Hazırlığı',
+            type: 'tekrar',
+            typeLabel: 'Yazılı Önceliği',
+            detail: wk.examNote.trim() + ' — özet çıkarma ve örnek yazılı çözümü',
+            minutes: 50,
+            questions: 20
+          });
+          sunCursor = addMinutes(endW, 15);
+        }
+        if (wk.sunBranchExam) {
+          const endBr = addMinutes(sunCursor, 45);
+          sunBlocks.push({
+            id: 'Pazar_brans',
+            time: sunCursor + ' – ' + endBr,
+            subject: priorities[0] + ' Branş Denemesi',
+            type: 'deneme',
+            typeLabel: 'Branş Denemesi',
+            detail: 'Kronometre ile süre yönetimi provası (20–30 soru)',
+            minutes: 45,
+            questions: 25
+          });
+          sunCursor = addMinutes(endBr, 15);
+        }
+        const sunSubjList = (wk.sunSubjects && wk.sunSubjects.length) ? wk.sunSubjects : [priorities[priorities.length > 1 ? 1 : 0]];
+        const maxSunExtra = wk.mode === 'kamp' ? 2 : (wk.sunCourse !== 'yok' ? 1 : Math.min(2, sunSubjList.length));
+        for (let i = 0; i < maxSunExtra; i++) {
+          const sName = sunSubjList[i % sunSubjList.length];
+          const endT = addMinutes(sunCursor, wkBlock);
+          sunBlocks.push({
+            id: 'Pazar_telafi_' + i,
+            time: sunCursor + ' – ' + endT,
+            subject: sName + ' · Haftalık Eksik Kapatma',
+            type: 'soru',
+            typeLabel: 'Telafi Bloğu',
+            detail: 'Hafta içi yetişmeyen konu ve ödevlerin tamamlanması (25 soru)',
+            minutes: wkBlock,
+            questions: 25
+          });
+          sunCursor = addMinutes(endT, 15);
+        }
+        if (wk.sunErrorBook) {
+          const endEb = addMinutes(sunCursor, 35);
+          sunBlocks.push({
+            id: 'Pazar_yanlis_defteri',
+            time: sunCursor + ' – ' + endEb,
+            subject: 'Yanlış Defteri Tekrar Çözümü',
+            type: 'tekrar',
+            typeLabel: 'Aralıklı Tekrar',
+            detail: 'Hafta boyunca boş/yanlış bırakılan kritik soruların yeniden çözümü',
+            minutes: 35,
+            questions: 15
+          });
+          sunCursor = addMinutes(endEb, 15);
+        }
+        if (wk.sunCourse === 'oglen') {
+          sunBlocks.push({
+            id: 'Pazar_kurs_oglen',
+            time: '13:30 – 17:30',
+            subject: 'Öğleden Sonra Dershane / Etüt',
+            type: 'kurs',
+            typeLabel: 'Dershane / Kurs',
+            detail: 'Kurum programı sonrası serbest dinlenme',
+            minutes: 240,
+            questions: 0
+          });
+          sunCursor = '18:30';
+        }
+        if (wk.restPref === 'pazar_oglen' || wk.restPref === 'ikisi') {
+          sunBlocks.push({
+            id: 'Pazar_dinlenme',
+            time: sunCursor + ' – 20:00',
+            subject: 'Gerçek Dinlenme, Hareket & Serbest Zaman',
+            type: 'mola',
+            typeLabel: 'Tükenmişlik Koruması',
+            detail: 'Pazartesiye taze başlamak için ekran dışı hareket, aile ve hobi zamanı',
+            minutes: 0,
+            questions: 0
+          });
+        }
+        if (wk.sunPlanReview) {
+          sunBlocks.push({
+            id: 'Pazar_kocluk',
+            time: '20:15 – 20:30',
+            subject: 'Yeni Hafta Kontrolü & Çanta Hazırlığı',
+            type: 'rutin',
+            typeLabel: 'Koçluk Döngüsü',
+            detail: 'Haftalık tik oranına bak, Pazartesi okul derslerine göre hedefleri netleştir',
+            minutes: 15,
+            questions: 0
+          });
+        }
+        plan.push({
+          day: 'Pazar',
+          weekend: true,
+          schoolSummary: (wk.sunCourse !== 'yok' ? 'Dershane + ' : '') + 'Eksik Kapatma, Yanlış Defteri & Dinlenme',
+          blocks: sunBlocks
+        });
+
+        state.weeklyPlan = plan;
+        saveState();
+      }
+
+      // Render Profile & School Schedule
+      function renderProfileAndSchool() {
+        document.getElementById('stName').value = state.profile.name;
+        document.getElementById('stTrack').value = state.profile.track;
+        document.getElementById('stGoal').value = state.profile.goal;
+        document.getElementById('stPeriod').value = state.profile.period;
+        document.getElementById('stSchoolEnd').value = state.profile.schoolEnd;
+        document.getElementById('stBlockLen').value = String(state.profile.blockLen);
+        document.getElementById('stDailyBlocks').value = String(state.profile.dailyBlocks);
+        document.getElementById('stRoutine').value = state.profile.routine;
+
+        const subjects = TRACK_SUBJECTS[state.profile.track] || TRACK_SUBJECTS.LGS;
+
+        // Priority Chips
+        const chipBox = document.getElementById('priorityChips');
+        chipBox.innerHTML = subjects.map(s => {
+          const active = state.prioritySubjects.includes(s);
+          return '<button type="button" class="subj-chip' + (active ? ' active' : '') + '" data-prio="' + escapeHtml(s) + '">' + (active ? '✓ ' : '+ ') + escapeHtml(s) + '</button>';
+        }).join('');
+        chipBox.querySelectorAll('[data-prio]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const s = btn.getAttribute('data-prio');
+            if (state.prioritySubjects.includes(s)) {
+              state.prioritySubjects = state.prioritySubjects.filter(x => x !== s);
+            } else {
+              state.prioritySubjects.push(s);
+            }
+            generateWeeklyPlan();
+            renderAll();
+          });
+        });
+
+        // School Grid (Mon-Fri)
+        const grid = document.getElementById('schoolGrid');
+        grid.innerHTML = WEEKDAYS.map(day => {
+          const dInfo = state.schoolSchedule[day] || { subjects: [], hasCourse: false };
+          const count = dInfo.subjects.length;
+          const loadTxt = dInfo.hasCourse || count >= 4 ? 'Yoğun' : (count >= 2 ? 'Normal' : 'Hafif');
+          const heavyCls = dInfo.hasCourse || count >= 4 ? ' heavy' : '';
+          const btns = subjects.map(s => {
+            const on = dInfo.subjects.includes(s);
+            return '<button type="button" class="day-subj-btn' + (on ? ' on' : '') + '" data-day="' + day + '" data-subj="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>';
+          }).join('');
+          return (
+            '<div class="day-col">' +
+              '<div class="day-col-head"><strong>' + day + '</strong><span class="load-badge' + heavyCls + '">' + loadTxt + '</span></div>' +
+              '<div class="day-subjects">' + btns + '</div>' +
+              '<div class="day-extra-row"><label><input type="checkbox" data-course="' + day + '"' + (dInfo.hasCourse ? ' checked' : '') + '/> Kurs / Etüt var (-1 blok)</label></div>' +
+            '</div>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-subj]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const day = btn.getAttribute('data-day');
+            const subj = btn.getAttribute('data-subj');
+            const arr = state.schoolSchedule[day].subjects;
+            if (arr.includes(subj)) {
+              state.schoolSchedule[day].subjects = arr.filter(x => x !== subj);
+            } else {
+              arr.push(subj);
+            }
+            generateWeeklyPlan();
+            renderAll();
+          });
+        });
+
+        grid.querySelectorAll('[data-course]').forEach(chk => {
+          chk.addEventListener('change', () => {
+            const day = chk.getAttribute('data-course');
+            state.schoolSchedule[day].hasCourse = chk.checked;
+            generateWeeklyPlan();
+            renderAll();
+          });
+        });
+
+        // Render Weekend Studio controls
+        if (!state.weekend) {
+          state.weekend = {
+            mode: 'dengeli', startTime: '10:00', examNote: '', restPref: 'pazar_oglen',
+            satCourse: 'yok', satFullExam: true, satAnalysis: true, satSubjects: [subjects[0]],
+            sunCourse: 'yok', sunBranchExam: false, sunErrorBook: true, sunPlanReview: true, sunSubjects: [subjects[1] || subjects[0]]
+          };
+        }
+        const wk = state.weekend;
+        document.getElementById('wkMode').value = wk.mode;
+        document.getElementById('wkStartTime').value = wk.startTime;
+        document.getElementById('wkExamNote').value = wk.examNote || '';
+        document.getElementById('wkRestPref').value = wk.restPref;
+        document.getElementById('satCourse').value = wk.satCourse;
+        document.getElementById('satFullExam').checked = Boolean(wk.satFullExam);
+        document.getElementById('satAnalysis').checked = Boolean(wk.satAnalysis);
+        document.getElementById('sunCourse').value = wk.sunCourse;
+        document.getElementById('sunBranchExam').checked = Boolean(wk.sunBranchExam);
+        document.getElementById('sunErrorBook').checked = Boolean(wk.sunErrorBook);
+        document.getElementById('sunPlanReview').checked = Boolean(wk.sunPlanReview);
+
+        const satChipEl = document.getElementById('satSubjChips');
+        satChipEl.innerHTML = subjects.map(s => {
+          const on = (wk.satSubjects || []).includes(s);
+          return '<button type="button" class="day-subj-btn' + (on ? ' on' : '') + '" data-wk-sat="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>';
+        }).join('');
+        satChipEl.querySelectorAll('[data-wk-sat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const s = btn.getAttribute('data-wk-sat');
+            wk.satSubjects = wk.satSubjects.includes(s) ? wk.satSubjects.filter(x => x !== s) : [...wk.satSubjects, s];
+            generateWeeklyPlan();
+            renderAll();
+          });
+        });
+
+        const sunChipEl = document.getElementById('sunSubjChips');
+        sunChipEl.innerHTML = subjects.map(s => {
+          const on = (wk.sunSubjects || []).includes(s);
+          return '<button type="button" class="day-subj-btn' + (on ? ' on' : '') + '" data-wk-sun="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>';
+        }).join('');
+        sunChipEl.querySelectorAll('[data-wk-sun]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const s = btn.getAttribute('data-wk-sun');
+            wk.sunSubjects = wk.sunSubjects.includes(s) ? wk.sunSubjects.filter(x => x !== s) : [...wk.sunSubjects, s];
+            generateWeeklyPlan();
+            renderAll();
+          });
+        });
+
+                // Update weak subject dropdown in Exam tab
+        const exSel = document.getElementById('exWeakSubj');
+        exSel.innerHTML = subjects.map(s => '<option value="' + escapeHtml(s) + '">' + escapeHtml(s) + '</option>').join('');
+      }
+
+      // Render Weekly Study Plan & Charts
+      function renderPlanAndInsights() {
+        const grid = document.getElementById('planGrid');
+        const allBlocks = [];
+
+        grid.innerHTML = state.weeklyPlan.map(dayObj => {
+          const blocksHtml = dayObj.blocks.map(b => {
+            allBlocks.push(b);
+            const done = Boolean(state.doneMap[b.id]);
+            return (
+              '<div class="study-block' + (done ? ' done' : '') + '">' +
+                '<input type="checkbox" class="sb-check" data-bid="' + escapeHtml(b.id) + '"' + (done ? ' checked' : '') + ' aria-label="' + escapeHtml(b.subject) + ' tamamlandı"/>' +
+                '<div class="sb-body">' +
+                  '<div class="sb-top"><span class="sb-time">' + escapeHtml(b.time) + '</span><span class="sb-type ' + b.type + '">' + escapeHtml(b.typeLabel) + '</span></div>' +
+                  '<div class="sb-title">' + escapeHtml(b.subject) + '</div>' +
+                  '<div class="sb-meta">' + escapeHtml(b.detail) + (b.questions ? ' · <strong>' + b.questions + ' soru</strong>' : '') + '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          const dayMins = dayObj.blocks.reduce((a, b) => a + b.minutes, 0);
+          return (
+            '<article class="plan-day-card">' +
+              '<div class="plan-day-head' + (dayObj.weekend ? ' weekend' : '') + '">' +
+                '<strong>' + dayObj.day + '</strong>' +
+                '<span>' + Math.round(dayMins / 60 * 10) / 10 + ' saat · ' + dayObj.blocks.length + ' blok</span>' +
+              '</div>' +
+              '<div class="school-strip"><strong>Okul / Odak:</strong> ' + escapeHtml(dayObj.schoolSummary) + '</div>' +
+              '<div class="plan-blocks">' + blocksHtml + '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        grid.querySelectorAll('[data-bid]').forEach(chk => {
+          chk.addEventListener('change', () => {
+            const bid = chk.getAttribute('data-bid');
+            state.doneMap[bid] = chk.checked;
+            saveState();
+            renderKpis();
+            renderWaPreview();
+            chk.closest('.study-block').classList.toggle('done', chk.checked);
+          });
+        });
+
+        // Subject distribution chart
+        const distMap = {};
+        allBlocks.forEach(b => {
+          distMap[b.subject] = (distMap[b.subject] || 0) + b.minutes;
+        });
+        const labels = Object.keys(distMap);
+        const vals = Object.values(distMap);
+
+        const canvas = document.getElementById('studyDistChart');
+        if (window.Chart && canvas) {
+          if (studyDistChart) {
+            studyDistChart.data.labels = labels;
+            studyDistChart.data.datasets[0].data = vals;
+            studyDistChart.update();
+          } else {
+            studyDistChart = new window.Chart(canvas, {
+              type: 'bar',
+              data: {
+                labels,
+                datasets: [{
+                  label: 'Haftalık Süre (dk)',
+                  data: vals,
+                  backgroundColor: '#761c4c',
+                  borderRadius: 7,
+                  maxBarThickness: 36
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+              }
+            });
+          }
+        }
+
+        // Pedagogical balance insights
+        const sameDayCount = allBlocks.filter(b => b.type === 'tekrar').length;
+        const prioCount = allBlocks.filter(b => b.type === 'soru').length;
+        const courseDays = WEEKDAYS.filter(d => state.schoolSchedule[d] && state.schoolSchedule[d].hasCourse);
+        document.getElementById('planInsights').innerHTML =
+          '<div class="insight-box"><strong>Aynı Gün Tekrar Kuralı Aktif (' + sameDayCount + ' blok)</strong>Okulda işlenen dersler aynı akşam ilk bloklara yerleştirildi; unutma eğrisi ilk 24 saatte kırılır.</div>' +
+          '<div class="insight-box"><strong>Öncelikli Ders Ağırlığı (' + prioCount + ' odak bloğu)</strong>Seçili öncelikli dersler (' + escapeHtml(state.prioritySubjects.join(', ') || 'Genel') + ') yeni nesil soru çözüm bloklarıyla desteklendi.</div>' +
+          '<div class="insight-box"><strong>Tükenmişlik Koruması</strong>' + (courseDays.length ? courseDays.join(', ') + ' günlerinde kurs/etüt olduğu için akşam yükü otomatik 1 blok hafifletildi.' : 'Hafta içi tüm günler dengeli blok sayısında; Cumartesi sınav provası ve Pazar telafi/dinlenme olarak ayrıldı.') + '</div>';
+      }
+
+      // Render Exams & Error Map
+      function renderExams() {
+        const tbody = document.getElementById('examTableBody');
+        if (!state.exams.length) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:20px;">Henüz deneme kaydı yok. Yukarıdan ilk denemeyi ekleyebilirsiniz.</td></tr>';
+        } else {
+          tbody.innerHTML = state.exams.map(ex =>
+            '<tr>' +
+              '<td>' + escapeHtml(ex.date) + '</td>' +
+              '<td><strong>' + escapeHtml(ex.name) + '</strong></td>' +
+              '<td>' + ex.dogru + ' D / ' + ex.yanlis + ' Y</td>' +
+              '<td><strong style="color:var(--wine)">' + ex.net.toFixed(2) + '</strong></td>' +
+              '<td>' + escapeHtml(ex.weakSubj) + '</td>' +
+              '<td>' + escapeHtml(ex.errorType) + '</td>' +
+              '<td>' + escapeHtml(ex.topic || '—') + '</td>' +
+              '<td><button type="button" class="btn sm ghost" data-del-ex="' + escapeHtml(ex.id) + '">Sil</button></td>' +
+            '</tr>'
+          ).join('');
+
+          tbody.querySelectorAll('[data-del-ex]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.getAttribute('data-del-ex');
+              state.exams = state.exams.filter(e => e.id !== id);
+              saveState();
+              renderAll();
+              showToast('Deneme kaydı silindi.');
+            });
+          });
+        }
+
+        // Net Trend Chart
+        const canvas = document.getElementById('netTrendChart');
+        if (window.Chart && canvas) {
+          const labels = state.exams.map(e => e.name);
+          const vals = state.exams.map(e => e.net);
+          if (netTrendChart) {
+            netTrendChart.data.labels = labels;
+            netTrendChart.data.datasets[0].data = vals;
+            netTrendChart.update();
+          } else {
+            netTrendChart = new window.Chart(canvas, {
+              type: 'line',
+              data: {
+                labels,
+                datasets: [{
+                  label: 'Toplam Net',
+                  data: vals,
+                  borderColor: '#761c4c',
+                  backgroundColor: 'rgba(118, 28, 76, 0.12)',
+                  fill: true,
+                  tension: 0.3,
+                  pointRadius: 5
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+              }
+            });
+          }
+        }
+
+        // Error map root-cause insights
+        const errCounts = {};
+        const subjCounts = {};
+        state.exams.forEach(e => {
+          errCounts[e.errorType] = (errCounts[e.errorType] || 0) + 1;
+          subjCounts[e.weakSubj] = (subjCounts[e.weakSubj] || 0) + 1;
+        });
+        const topErr = Object.entries(errCounts).sort((a, b) => b[1] - a[1])[0];
+        const topSubj = Object.entries(subjCounts).sort((a, b) => b[1] - a[1])[0];
+
+        const adviceMap = {
+          'Bilgi Eksiği': 'Soru çözümünden önce 20 dakikalık konu özeti ve kazanım testi eklendiğinde net artışı hızlanır.',
+          'Okuduğunu Anlama': 'Her gün sabit 20 paragraf rutini ve soru kökünün altını çizerek okuma pratiği önerilir.',
+          'Dikkat Hatası': 'Soruları iki aşamalı kontrol etme ve blok sonlarında 5 dakika mola verme dikkat hatalarını azaltır.',
+          'Süre Yönetimi': 'Hafta sonu denemelerinde kronometre ile turlama tekniği (takılan soruyu atlayıp dönme) uygulanmalıdır.'
+        };
+
+        const box = document.getElementById('errorMapInsights');
+        if (!state.exams.length) {
+          box.innerHTML = '<div class="insight-box"><strong>Hata Haritası Bekleniyor</strong>Deneme girdikçe baskın hata nedeni ve müdahale önerisi burada oluşur.</div>';
+        } else {
+          box.innerHTML =
+            '<div class="insight-box"><strong>En Sık Hata Nedeni: ' + escapeHtml(topErr[0]) + '</strong>' + escapeHtml(adviceMap[topErr[0]] || '') + '</div>' +
+            '<div class="insight-box"><strong>Öncelikli Destek Gereken Ders: ' + escapeHtml(topSubj[0]) + '</strong>Bu dersi 1. sekmede "Öncelikli Dersler" arasına ekleyerek haftalık soru çözüm ağırlığını artırabilirsiniz.</div>';
+        }
+      }
+
+      // Render KPIs
+      function renderKpis() {
+        const allBlocks = state.weeklyPlan.flatMap(d => d.blocks);
+        const totalMins = allBlocks.reduce((a, b) => a + b.minutes, 0);
+        const totalQ = allBlocks.reduce((a, b) => a + (b.questions || 0), 0);
+        const doneCount = allBlocks.filter(b => state.doneMap[b.id]).length;
+        const pct = allBlocks.length ? Math.round((doneCount / allBlocks.length) * 100) : 0;
+
+        document.getElementById('kpiHours').textContent = (Math.round((totalMins / 60) * 10) / 10) + ' sa';
+        document.getElementById('kpiBlocks').textContent = allBlocks.length + ' çalışma bloğu · ' + state.profile.blockLen + ' dk ritim';
+        document.getElementById('kpiQuestions').textContent = totalQ;
+        document.getElementById('kpiTrackLbl').textContent = state.profile.track.replace('_', ' ') + ' · Aynı gün tekrar aktif';
+        document.getElementById('kpiCompletion').textContent = '%' + pct;
+        document.getElementById('kpiDoneCount').textContent = doneCount + ' / ' + allBlocks.length + ' blok tamamlandı';
+
+        if (state.exams.length) {
+          const last = state.exams[state.exams.length - 1];
+          const prev = state.exams.length > 1 ? state.exams[state.exams.length - 2] : null;
+          document.getElementById('kpiLastNet').textContent = last.net.toFixed(2);
+          if (prev) {
+            const diff = Math.round((last.net - prev.net) * 100) / 100;
+            document.getElementById('kpiNetTrend').textContent = (diff >= 0 ? '+' : '') + diff.toFixed(2) + ' net (önceki denemeye göre)';
+          } else {
+            document.getElementById('kpiNetTrend').textContent = last.name;
+          }
+        } else {
+          document.getElementById('kpiLastNet').textContent = '—';
+          document.getElementById('kpiNetTrend').textContent = 'Deneme kaydı yok';
+        }
+      }
+
+      // Render Notes & WhatsApp Parent Summary
+      function buildWaText() {
+        const allBlocks = state.weeklyPlan.flatMap(d => d.blocks);
+        const doneCount = allBlocks.filter(b => state.doneMap[b.id]).length;
+        const pct = allBlocks.length ? Math.round((doneCount / allBlocks.length) * 100) : 0;
+        const totalQ = allBlocks.reduce((a, b) => a + (b.questions || 0), 0);
+        const lastEx = state.exams.length ? state.exams[state.exams.length - 1] : null;
+
+        return [
+          '📌 *KapsaRota Haftalık Eğitim Koçluğu Özeti*',
+          '👤 Öğrenci: ' + state.profile.name,
+          '🎯 Hedef: ' + state.profile.goal,
+          '📅 Haftalık Plan Uyumu: %' + pct + ' (' + doneCount + '/' + allBlocks.length + ' blok)',
+          '📝 Haftalık Soru Hedefi: ' + totalQ + ' soru',
+          '⭐ Öncelikli Dersler: ' + (state.prioritySubjects.join(', ') || 'Genel'),
+          lastEx ? ('📊 Son Deneme (' + lastEx.name + '): ' + lastEx.net.toFixed(2) + ' Net · Odak: ' + lastEx.weakSubj + ' (' + lastEx.errorType + ')') : '',
+          '',
+          '✅ *Haftalık Öğrenci Hedefi:* ' + (state.notes.goal || '—'),
+          '💬 *Koç Gözlemi:* ' + (state.notes.coach || '—'),
+          '🏠 *Veli Destek Notu:* ' + (state.notes.parent || '—'),
+          state.notes.nextDate ? ('🗓️ Sonraki Görüşme: ' + state.notes.nextDate) : '',
+          '— ' + (state.notes.coachName || 'KapsaRota Eğitim Koçluğu')
+        ].filter(Boolean).join('\n');
+      }
+
+      function renderNotesAndWa() {
+        document.getElementById('noteGoal').value = state.notes.goal || '';
+        document.getElementById('noteCoach').value = state.notes.coach || '';
+        document.getElementById('noteParent').value = state.notes.parent || '';
+        document.getElementById('noteNextDate').value = state.notes.nextDate || '';
+        document.getElementById('noteCoachName').value = state.notes.coachName || '';
+        renderWaPreview();
+      }
+
+      function renderWaPreview() {
+        document.getElementById('waPreview').textContent = buildWaText();
+      }
+
+      function copyWaText() {
+        const text = buildWaText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('WhatsApp veli özeti kopyalandı!')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('WhatsApp veli özeti kopyalandı!'); } catch (_) { showToast('Kopyalama desteklenmedi.'); }
+        ta.remove();
+      }
+
+      // Export A4 Word (.doc) Coaching Program
+      function exportWordProgram() {
+        const today = new Date().toLocaleDateString('tr-TR');
+        const rowsHtml = state.weeklyPlan.map(d => {
+          const items = d.blocks.map(b =>
+            '<div>[ &nbsp; ] <strong>' + escapeHtml(b.time) + '</strong> — ' + escapeHtml(b.subject) + ' <em>(' + escapeHtml(b.typeLabel) + ')</em>: ' + escapeHtml(b.detail) + '</div>'
+          ).join('');
+          return '<tr><td style="width:15%"><strong>' + d.day + '</strong><br><small>' + escapeHtml(d.schoolSummary) + '</small></td><td>' + items + '</td></tr>';
+        }).join('');
+
+        const docHtml =
+          '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+          '<head><meta charset="utf-8"><title>KapsaRota Haftalık Çalışma Programı</title>' +
+          '<style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;color:#111}h1{color:#481332;font-size:15pt;margin:0 0 6px}h2{color:#761c4c;font-size:12pt;margin:14px 0 6px}table{border-collapse:collapse;width:100%;margin-bottom:14px}th,td{border:1px solid #888;padding:6px 8px;vertical-align:top;font-size:9.5pt}th{background:#faeef4;color:#481332;text-align:left}.sign{margin-top:20px;border:0}.sign td{border:0;text-align:center;padding-top:20px}</style>' +
+          '</head><body>' +
+          '<h1>HAFTALIK EĞİTİM KOÇLUĞU VE ÇALIŞMA PROGRAMI</h1>' +
+          '<p><strong>Öğrenci:</strong> ' + escapeHtml(state.profile.name) + ' &nbsp;|&nbsp; <strong>Sınav:</strong> ' + escapeHtml(state.profile.track) + ' &nbsp;|&nbsp; <strong>Hedef:</strong> ' + escapeHtml(state.profile.goal) + ' &nbsp;|&nbsp; <strong>Tarih:</strong> ' + today + '</p>' +
+          '<p><strong>Öncelikli Dersler:</strong> ' + escapeHtml(state.prioritySubjects.join(', ')) + ' &nbsp;|&nbsp; <strong>Haftalık Sözleşme Hedefi:</strong> ' + escapeHtml(state.notes.goal) + '</p>' +
+          '<h2>Okul Ders Programına Göre Haftalık Çalışma Takvimi</h2>' +
+          '<table><thead><tr><th>Gün &amp; Okul Dersleri</th><th>Planlanan Çalışma Blokları (Tamamlananları İşaretleyin)</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+          '<p><strong>Koç Notu:</strong> ' + escapeHtml(state.notes.coach) + '</p>' +
+          '<table class="sign"><tr><td><strong>Öğrenci</strong><br><br>İmza</td><td><strong>' + escapeHtml(state.notes.coachName || 'Eğitim Koçu / PDR') + '</strong><br><br>İmza</td><td><strong>Veli</strong><br><br>İmza</td></tr></table>' +
+          '</body></html>';
+
+        const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kapsarota-kocluk-calisma-programi.doc';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('İmzaya hazır A4 Word (.doc) çalışma programı indirildi.');
+      }
+
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        document.querySelectorAll('.kr-tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+        document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'view-' + tabId));
+        if (tabId === 'calisma-plani' && studyDistChart) studyDistChart.resize();
+        if (tabId === 'deneme' && netTrendChart) netTrendChart.resize();
+      }
+
+      function renderAll() {
+        renderProfileAndSchool();
+        renderPlanAndInsights();
+        renderExams();
+        renderNotesAndWa();
+        renderKpis();
+      }
+
+      // Wire events
+      document.querySelectorAll('.kr-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      ['stName', 'stGoal', 'stPeriod', 'stSchoolEnd', 'stBlockLen', 'stDailyBlocks', 'stRoutine'].forEach(id => {
+        document.getElementById(id).addEventListener('change', e => {
+          const map = { stName: 'name', stGoal: 'goal', stPeriod: 'period', stSchoolEnd: 'schoolEnd', stBlockLen: 'blockLen', stDailyBlocks: 'dailyBlocks', stRoutine: 'routine' };
+          state.profile[map[id]] = (id === 'stBlockLen' || id === 'stDailyBlocks') ? Number(e.target.value) : e.target.value;
+          generateWeeklyPlan();
+          renderAll();
+        });
+      });
+
+      document.getElementById('stTrack').addEventListener('change', e => {
+        const track = e.target.value;
+        state.profile.track = track;
+        const subjs = TRACK_SUBJECTS[track] || TRACK_SUBJECTS.LGS;
+        state.prioritySubjects = [subjs[0], subjs[1]];
+        state.weekend.satSubjects = [subjs[0]];
+        state.weekend.sunSubjects = [subjs[1] || subjs[0]];
+        WEEKDAYS.forEach((d, idx) => {
+          state.schoolSchedule[d] = {
+            subjects: [subjs[idx % subjs.length], subjs[(idx + 1) % subjs.length], subjs[(idx + 2) % subjs.length]],
+            hasCourse: idx === 1 || idx === 3
+          };
+        });
+        generateWeeklyPlan();
+        renderAll();
+        showToast('Ders listesi ' + track.replace('_', ' ') + ' müfredatına uyarlandı.');
+      });
+
+      document.getElementById('btnPresetLgs').addEventListener('click', () => {
+        state.profile = { name: 'Öğrenci E.K. (8/A)', track: 'LGS', goal: 'Fen Lisesi · %3 Dilim · 80+ Net', period: 'karma', schoolEnd: '16:30', blockLen: 40, dailyBlocks: 4, routine: 'paragraf' };
+        state.prioritySubjects = ['Matematik', 'Fen Bilimleri'];
+        state.schoolSchedule = {
+          Pazartesi: { subjects: ['Matematik', 'Türkçe', 'İngilizce'], hasCourse: false },
+          'Salı': { subjects: ['Fen Bilimleri', 'Matematik', 'İnkılap Tarihi'], hasCourse: true },
+          'Çarşamba': { subjects: ['Türkçe', 'Fen Bilimleri', 'Din Kültürü'], hasCourse: false },
+          'Perşembe': { subjects: ['Matematik', 'İnkılap Tarihi', 'İngilizce'], hasCourse: true },
+          Cuma: { subjects: ['Fen Bilimleri', 'Türkçe', 'Matematik'], hasCourse: false }
+        };
+        generateWeeklyPlan();
+        renderAll();
+        showToast('Örnek LGS 8. sınıf ders programı yüklendi.');
+      });
+
+      document.getElementById('btnPresetYks').addEventListener('click', () => {
+        state.profile = { name: 'Öğrenci A.T. (12/SAY)', track: 'YKS_SAY', goal: 'Bilgisayar Müh. · İlk 25.000', period: 'karma', schoolEnd: '16:30', blockLen: 50, dailyBlocks: 4, routine: 'prob_para' };
+        state.prioritySubjects = ['AYT Matematik', 'Fizik'];
+        state.schoolSchedule = {
+          Pazartesi: { subjects: ['AYT Matematik', 'Fizik', 'TYT Türkçe'], hasCourse: false },
+          'Salı': { subjects: ['Kimya', 'Biyoloji', 'Geometri'], hasCourse: true },
+          'Çarşamba': { subjects: ['TYT Matematik', 'Fizik', 'AYT Matematik'], hasCourse: false },
+          'Perşembe': { subjects: ['Biyoloji', 'Kimya', 'TYT Türkçe'], hasCourse: true },
+          Cuma: { subjects: ['AYT Matematik', 'Geometri', 'Fizik'], hasCourse: false }
+        };
+        generateWeeklyPlan();
+        renderAll();
+        showToast('Örnek YKS 12. sınıf Sayısal programı yüklendi.');
+      });
+
+      document.getElementById('btnGeneratePlan').addEventListener('click', () => {
+        generateWeeklyPlan();
+        renderAll();
+        switchTab('calisma-plani');
+        showToast('Ders programına göre haftalık çalışma planı oluşturuldu!');
+      });
+
+      document.getElementById('btnRegenerate').addEventListener('click', () => {
+        generateWeeklyPlan();
+        renderAll();
+        showToast('Çalışma planı güncel ders programına göre yenilendi.');
+      });
+
+      document.getElementById('btnResetChecks').addEventListener('click', () => {
+        state.doneMap = {};
+        saveState();
+        renderAll();
+        showToast('Tüm haftalık tikler sıfırlandı.');
+      });
+
+      document.getElementById('examForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('exName').value.trim();
+        const date = document.getElementById('exDate').value;
+        const dogru = Number(document.getElementById('exDogru').value) || 0;
+        const yanlis = Number(document.getElementById('exYanlis').value) || 0;
+        const weakSubj = document.getElementById('exWeakSubj').value;
+        const errorType = document.getElementById('exErrorType').value;
+        const topic = document.getElementById('exTopic').value.trim();
+        const net = calcNet(dogru, yanlis, state.profile.track);
+
+        state.exams.push({ id: 'ex_' + Date.now(), date, name, dogru, yanlis, net, weakSubj, errorType, topic });
+        saveState();
+        e.target.reset();
+        document.getElementById('exDate').value = new Date().toISOString().slice(0, 10);
+        renderAll();
+        showToast('Deneme eklendi (' + net.toFixed(2) + ' Net).');
+      });
+
+      document.getElementById('btnSaveNotes').addEventListener('click', () => {
+        state.notes.goal = document.getElementById('noteGoal').value.trim();
+        state.notes.coach = document.getElementById('noteCoach').value.trim();
+        state.notes.parent = document.getElementById('noteParent').value.trim();
+        state.notes.nextDate = document.getElementById('noteNextDate').value;
+        state.notes.coachName = document.getElementById('noteCoachName').value.trim();
+        saveState();
+        renderWaPreview();
+        showToast('Koçluk notları ve veli özeti güncellendi.');
+      });
+
+      document.getElementById('btnExportWord').addEventListener('click', exportWordProgram);
+      document.getElementById('btnCopyWa').addEventListener('click', copyWaText);
+      document.getElementById('btnCopyWa2').addEventListener('click', copyWaText);
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        switchTab('calisma-plani');
+        setTimeout(() => window.print(), 120);
+      });
+
+      // Weekend Studio Events
+      document.getElementById('wkMode').addEventListener('change', e => {
+        const m = e.target.value;
+        state.weekend.mode = m;
+        if (m === 'dershane') {
+          state.weekend.satCourse = 'sabah';
+          state.weekend.sunCourse = 'yok';
+          state.weekend.satFullExam = false;
+          state.weekend.satAnalysis = true;
+          state.weekend.sunBranchExam = true;
+          state.weekend.restPref = 'pazar_oglen';
+        } else if (m === 'kamp') {
+          state.weekend.satCourse = 'yok';
+          state.weekend.sunCourse = 'yok';
+          state.weekend.satFullExam = true;
+          state.weekend.satAnalysis = true;
+          state.weekend.sunBranchExam = true;
+          state.weekend.sunErrorBook = true;
+          state.weekend.restPref = 'ikisi';
+        } else {
+          state.weekend.satCourse = 'yok';
+          state.weekend.sunCourse = 'yok';
+          state.weekend.satFullExam = true;
+          state.weekend.satAnalysis = true;
+          state.weekend.sunBranchExam = false;
+          state.weekend.sunErrorBook = true;
+          state.weekend.restPref = 'pazar_oglen';
+        }
+        generateWeeklyPlan();
+        renderAll();
+        showToast('Hafta sonu modu güncellendi.');
+      });
+
+      ['wkStartTime', 'wkRestPref', 'satCourse', 'sunCourse'].forEach(id => {
+        document.getElementById(id).addEventListener('change', e => {
+          const map = { wkStartTime: 'startTime', wkRestPref: 'restPref', satCourse: 'satCourse', sunCourse: 'sunCourse' };
+          state.weekend[map[id]] = e.target.value;
+          generateWeeklyPlan();
+          renderAll();
+        });
+      });
+
+      document.getElementById('wkExamNote').addEventListener('change', e => {
+        state.weekend.examNote = e.target.value.trim();
+        generateWeeklyPlan();
+        renderAll();
+      });
+
+      ['satFullExam', 'satAnalysis', 'sunBranchExam', 'sunErrorBook', 'sunPlanReview'].forEach(id => {
+        document.getElementById(id).addEventListener('change', e => {
+          state.weekend[id] = e.target.checked;
+          generateWeeklyPlan();
+          renderAll();
+        });
+      });
+
+      document.getElementById('btnApplyWeekend').addEventListener('click', () => {
+        state.weekend.examNote = document.getElementById('wkExamNote').value.trim();
+        generateWeeklyPlan();
+        renderAll();
+        switchTab('calisma-plani');
+        showToast('Hafta sonu ve hafta içi tüm plan oluşturuldu!');
+      });
+
+            // Boot
+      loadState();
+      if (!state.weeklyPlan.length) generateWeeklyPlan();
+      document.getElementById('exDate').value = new Date().toISOString().slice(0, 10);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
