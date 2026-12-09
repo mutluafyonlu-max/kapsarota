@@ -1281,24 +1281,41 @@
           '3. Her işaretli öğrenci için SADECE şu biçimde tek satır yaz, başka açıklama ekleme:\n' +
           'Sınıf ; Öğrenci Adı Soyadı ; İşaretli Risk Sütun Adı 1, İşaretli Risk Sütun Adı 2';
 
-        const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: 'image/jpeg', data: b64 } }
-              ]
-            }],
-            generationConfig: { temperature: 0.1 }
-          })
+        const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+        const payload = JSON.stringify({
+          contents: [{
+            parts: [
+              { text: prompt },
+              { inline_data: { mime_type: 'image/jpeg', data: b64 } }
+            ]
+          }],
+          generationConfig: { temperature: 0.1 }
         });
-        if (!res.ok) {
-          throw new Error('Vision AI API hatası (' + res.status + '). API anahtarınızı kontrol edin.');
+
+        let json = null;
+        let lastErr = '';
+        for (const model of models) {
+          const endpoint = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(apiKey);
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+          if (res.ok) {
+            json = await res.json();
+            break;
+          }
+          let detail = '';
+          try {
+            const errJson = await res.json();
+            detail = errJson?.error?.message || '';
+          } catch (_) {}
+          lastErr = 'Vision AI API hatası (' + res.status + (detail ? ': ' + detail : '') + ')';
+          if (res.status !== 404) break;
         }
-        const json = await res.json();
+        if (!json) {
+          throw new Error(lastErr || 'Vision AI yanıt vermedi. API anahtarınızı kontrol edin.');
+        }
         const text = json?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('\n') || '';
         setOcrProgress(true, label + ' · Tamamlandı', 100);
         return text.replace(/```[a-z]*\n?/gi, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
