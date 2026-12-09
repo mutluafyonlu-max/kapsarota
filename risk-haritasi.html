@@ -14,6 +14,7 @@
   <meta name="description" content="Okul ve sınıf risk haritası PDF dosyalarını tarayıcınızda güvenle okuyun, otomatik sınıflara ayırın, her sınıfın risk profiline göre öncelikli öğrencileri tespit edin ve Word/PDF rapor alın." />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="kr-pdr-store.js"></script>
   <style>
     :root {
       --ink: #2b2030;
@@ -717,6 +718,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn sm" id="btnSaveAnalysis">Analizi Kaydet</button>
+          <button type="button" class="btn sm secondary" id="btnSyncPdr">360° PDR Merkezine Aktar →</button>
           <button type="button" class="btn sm secondary" id="btnLoadDemo">Örnek Kurgusal Veri Yükle</button>
           <button type="button" class="btn sm ghost" id="btnAddManual">+ Öğrenci Ekle</button>
           <button type="button" class="btn sm ghost" id="btnClearAll">Temizle</button>
@@ -2081,6 +2083,23 @@
           } catch (_) {
             showToast('Tarayıcı depolama alanı dolu olduğu için kaydedilemedi.');
           }
+        });
+      }
+
+      const syncPdrBtn = document.getElementById('btnSyncPdr');
+      if (syncPdrBtn) {
+        syncPdrBtn.addEventListener('click', async () => {
+          if (!state.students.length) {
+            showToast('Aktarılacak öğrenci kaydı bulunmuyor.');
+            return;
+          }
+          if (!window.KapsaPdrStore) {
+            showToast('PDR deposu yüklenemedi.');
+            return;
+          }
+          const res = await window.KapsaPdrStore.syncFromRiskMap(state.students);
+          showToast(res.added + ' yeni, ' + res.updated + ' güncellenen kayıt 360° PDR Merkezine aktarıldı!');
+          setTimeout(() => { window.location.href = 'pdr-ogrenci-merkezi.html'; }, 700);
         });
       }
 

@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "version": "2026.1",
+    "source": "MEB / Türkiye Yüzyılı Maarif Modeli (TYMM) 1–12. Sınıf Temel Kazanım Seti"
+  },
+  "grades": {
+    "1": {
+      "label": "1. Sınıf (İlkokul)",
+      "subjects": {
+        "Türkçe": [
+          "Sesleri tanır, hece ve kelime oluşturur",
+          "Kısa metinleri akıcı okur ve ana fikri söyler",
+          "Büyük harf ve temel noktalama işaretlerini kullanır",
+          "Okuduğu metinle ilgili 5N1K sorularını yanıtlar"
+        ],
+        "Matematik": [
+          "20'ye kadar doğal sayıları okur, yazar ve sıralar",
+          "Tek basamaklı sayılarla toplama ve çıkarma işlemi yapar",
+          "Geometrik şekilleri (üçgen, kare, dikdörtgen, çember) tanır",
+          "Saat başı ve yarım saatleri okur"
+        ],
+        "Hayat Bilgisi": [
+          "Okul kurallarına ve güvenli iletişim ilkelerine uyar",
+          "Kişisel bakım ve sağlıklı beslenme alışkanlıklarını uygular",
+          "Aile içi sorumluluklarını yerine getirir"
+        ]
+      }
+    },
+    "2": {
+      "label": "2. Sınıf (İlkokul)",
+      "subjects": {
+        "Türkçe": [
+          "Metnin konusunu ve ana fikrini belirler",
+          "Eş anlamlı ve zıt anlamlı kelimeleri ayırt eder",
+          "Kurallı ve anlamlı cümleler yazar",
+          "Okuduğu öyküde olay sırasını doğru kurar"
+        ],
+        "Matematik": [
+          "100'e kadar doğal sayılarda basamak değerini belirler",
+          "Eldeli toplama ve onluk bozarak çıkarma yapar",
+          "Çarpma ve bölme işlemlerinin anlamını kavrar",
+          "Standart uzunluk ve zaman ölçülerini kullanır"
+        ],
+        "Hayat Bilgisi": [
+          "Acil durumlarda yardım isteyeceği kişi ve kurumları bilir",
+          "Trafik kurallarına ve güvenli oyun alanlarına dikkat eder",
+          "Doğa ve çevre bilinciyle hareket eder"
+        ],
+        "İngilizce": [
+          "Temel selamlaşma ve kendini tanıtma ifadelerini kullanır",
+          "Sayılar, renkler ve sınıf nesnelerini tanır"
+        ]
+      }
+    },
+    "3": {
+      "label": "3. Sınıf (İlkokul)",
+      "subjects": {
+        "Türkçe": [
+          "Okuduğu metindeki sebep-sonuç ilişkilerini bulur",
+          "Gerçek ve hayal ürünü ifadeleri ayırt eder",
+          "Yazım ve noktalama kurallarına uygun paragraf yazar",
+          "Görsel ve grafik okuma sorularını çözer"
+        ],
+        "Matematik": [
+          "Üç basamaklı doğal sayılarla dört işlem yapar",
+          "Birim kesirleri modeller ve karşılaştırır",
+          "Çevre ve alan kavramlarını temel düzeyde hesaplar",
+          "İki adımlı sözel problemleri çözer"
+        ],
+        "Fen Bilimleri": [
+          "Gezegenimiz Dünya'nın katmanlarını tanır",
+          "Beş duyu organının görevlerini ve sağlığını açıklar",
+          "Kuvvetin cisimler üzerindeki etkilerini gözlemler",
+          "Maddenin hallerini (katı, sıvı, gaz) sınıflandırır"
+        ],
+        "İngilizce": [
+          "Aile bireyleri ve duyguları İngilizce ifade eder",
+          "Günlük rutin ve temel fiilleri cümlede kullanır"
+        ]
+      }
+    },
+    "4": {
+      "label": "4. Sınıf (İlkokul)",
+      "subjects": {
+        "Türkçe": [
+          "Paragrafta ana düşünce ve yardımcı düşünceleri ayırır",
+          "Sözcük türlerini (isim, sıfat, zamir) temel düzeyde tanır",
+          "Metin türlerini (hikâye, şiir, bilgilendirici) ayırt eder",
+          "Anlatım bozukluğu olmadan kısa kompozisyon yazar"
+        ],
+        "Matematik": [
+          "4-5-6 basamaklı doğal sayılarla dört işlem ve tahmin yapar",
+          "Kesirlerde toplama, çıkarma ve sıralama yapar",
+          "Açıları ölçer ve üçgen/dörtgen çeşitlerini tanır",
+          "Sütun grafiği ve tablo verilerini yorumlar"
+        ],
+        "Fen Bilimleri": [
+          "Yer kabuğu, kayaçlar ve fosillerin oluşumunu açıklar",
+          "Besin içerikleri ve dengeli beslenmeyi kavrar",
+          "Mıknatıs, kuvvet ve hareket ilişkilerini analiz eder",
+          "Basit elektrik devresi kurar ve elemanlarını tanır"
+        ],
+        "Sosyal Bilgiler": [
+          "Bireysel farklılıklara saygı ve empati geliştirir",
+          "Milli Mücadele ve kültürel miras öğelerini tanır",
+          "Yön bulma ve kroki çizme becerisini kullanır"
+        ],
+        "İngilizce": [
+          "Okul kuralları, ülkeler ve milletler ifadelerini kullanır",
+          "Saatleri ve günlük planları İngilizce anlatır"
+        ],
+        "Din Kültürü": [
+          "Günlük hayattaki dini ifadeleri ve güzel ahlak ilkelerini kavrar",
+          "Temizlik, saygı ve yardımlaşma değerlerini uygular"
+        ]
+      }
+    },
+    "5": {
+      "label": "5. Sınıf (Ortaokul)",
+      "subjects": {
+        "Türkçe": [
+          "Sözcükte anlam (gerçek, mecaz, terim) ve deyimleri kavrar",
+          "Paragrafta ana fikir, konu ve başlık ilişkisi kurar",
+          "Kök ve ek (yapım/çekim eki) ayrımını yapar",
+          "Ses olayları ve yazım kurallarını doğru uygular"
+        ],
+        "Matematik": [
+          "Milyonlu doğal sayılarla işlem ve işlem önceliği uygular",
+          "Kesirleri ondalık gösterim ve yüzdeye dönüştürür",
+          "Temel geometrik kavramlar (doğru, ışın, açı) ve çokgenleri çözer",
+          "Veri toplama, araştırma sorusu ve grafik yorumlama yapar"
+        ],
+        "Fen Bilimleri": [
+          "Güneş, Dünya ve Ay'ın hareketlerini ve evrelerini açıklar",
+          "Canlıları sınıflandırır ve ekosistem ilişkilerini kavrar",
+          "Kuvvetin ölçülmesi (dinamometre) ve sürtünme kuvvetini inceler",
+          "Işığın yayılması ve gölge oluşumunu modeller"
+        ],
+        "Sosyal Bilgiler": [
+          "Hak, sorumluluk ve rollerin toplumsal işlevini açıklar",
+          "Anadolu ve Mezopotamya uygarlıklarının katkılarını tanır",
+          "Harita okuma, iklim ve yer şekillerini yorumlar"
+        ],
+        "İngilizce": [
+          "Hello / My Town / Games and Hobbies ünitelerinde diyalog kurar",
+          "Daily Routine ve Health temalarında basit metinleri anlar"
+        ],
+        "Din Kültürü": [
+          "Allah inancı ve Evrendeki düzen ilişkisini kavrar",
+          "Ramazan, oruç ve adap-nezaket kurallarını açıklar"
+        ]
+      }
+    },
+    "6": {
+      "label": "6. Sınıf (Ortaokul)",
+      "subjects": {
+        "Türkçe": [
+          "Cümlede anlam (amaç-sonuç, koşul, karşılaştırma) analizi yapar",
+          "İsim ve sıfat tamlamalarını, zamir ve edat/bağlaçları tanır",
+          "Paragraf yapısı ve sözel mantık sorularını çözer",
+          "Noktalama işaretlerini işlevlerine göre kullanır"
+        ],
+        "Matematik": [
+          "Üslü ifadeler, işlem önceliği ve çarpanlar-katlar (EBOB/EKOK giriş)",
+          "Tam sayılar, mutlak değer ve kesirlerle dört işlem yapar",
+          "Oran kavramı ve cebirsel ifadelerle modelleme yapar",
+          "Alan ölçme (üçgen, paralelkenar) ve çember çevresi hesaplar"
+        ],
+        "Fen Bilimleri": [
+          "Güneş sistemi, gezegenler ve tutulmaları açıklar",
+          "Destek-hareket, sindirim, dolaşım ve solunum sistemlerini kavrar",
+          "Bileşke kuvvet ve sabit süratli hareket grafiklerini yorumlar",
+          "Madde, yoğunluk, ısı yalıtımı ve sesin yayılmasını analiz eder"
+        ],
+        "Sosyal Bilgiler": [
+          "Orta Asya Türk tarihi ve İslamiyet'in doğuşunu kavrar",
+          "Türkiye'nin coğrafi konumu ve iklim tiplerini karşılaştırır",
+          "Bilim, teknoloji ve toplumda demokratik katılımı açıklar"
+        ],
+        "İngilizce": [
+          "Life, Yummy Breakfast ve Downtown ünitelerini kavrar",
+          "Weather, Emotions ve Occupations konularında cümle kurar"
+        ],
+        "Din Kültürü": [
+          "Peygamber ve ilahi kitap inancını açıklar",
+          "Namaz ibadeti ve zararlı alışkanlıklardan korunmayı kavrar"
+        ]
+      }
+    },
+    "7": {
+      "label": "7. Sınıf (Ortaokul)",
+      "subjects": {
+        "Türkçe": [
+          "Fiillerde anlam, kip, kişi ve ek fiil yapısını çözer",
+          "Zarflar (belirteçler) ve anlatım bozukluklarını tespit eder",
+          "Paragrafta düşünceyi geliştirme yolları ve çıkarım yapar",
+          "Sözel mantık ve görsel/grafik yorumlama sorularını çözer"
+        ],
+        "Matematik": [
+          "Tam sayılar ve rasyonel sayılarla çok adımlı işlemler yapar",
+          "Cebirsel ifadeler, eşitlik ve birinci dereceden denklem çözer",
+          "Oran-orantı (doğru/ters orantı) ve yüzde problemleri çözer",
+          "Doğruda açılar, çokgenler, çember ve veri analizi yapar"
+        ],
+        "Fen Bilimleri": [
+          "Güneş sistemi ötesi, uzay araştırmaları ve yıldız yaşamını açıklar",
+          "Hücre, mitoz ve mayoz bölünme farklarını karşılaştırır",
+          "Kütle, ağırlık, iş-enerji dönüşümlerini hesaplar",
+          "Atom, saf maddeler, karışımlar ve aynalar-mercekleri kavrar"
+        ],
+        "Sosyal Bilgiler": [
+          "İletişim becerileri ve Osmanlı Devleti'nin kuruluş-yükselişini kavrar",
+          "Nüfus dağılışı, göç ve yerleşme faktörlerini analiz eder",
+          "Ekonomi, meslek seçimi ve yaşayan demokrasiyi açıklar"
+        ],
+        "İngilizce": [
+          "Appearance & Personality ve Sports ünitelerinde karşılaştırma yapar",
+          "Biographies (Past Simple) ve Wild Animals metinlerini anlar"
+        ],
+        "Din Kültürü": [
+          "Melek ve ahiret inancını temel kaynaklarla kavrar",
+          "Hac-kurban ibadeti ve ahlaki tutumları açıklar"
+        ]
+      }
+    },
+    "8": {
+      "label": "8. Sınıf (Ortaokul · LGS)",
+      "subjects": {
+        "Türkçe": [
+          "Fiilimsiler (isim-fiil, sıfat-fiil, zarf-fiil) ve cümlenin ögeleri",
+          "Fiilde çatı, cümle türleri ve anlatım bozuklukları",
+          "LGS yeni nesil paragraf, ana fikir ve sözel mantık muhakemesi",
+          "Yazım kuralları, noktalama ve söz sanatları"
+        ],
+        "Matematik": [
+          "Çarpanlar ve katlar (EBOB-EKOK) yeni nesil problemleri",
+          "Üslü ifadeler ve kareköklü ifadelerle işlemler",
+          "Veri analizi, basit olayların olasılığı ve cebirsel ifadeler-özdeşlikler",
+          "Doğrusal denklemler, eşitsizlikler, üçgenler ve geometrik cisimler"
+        ],
+        "Fen Bilimleri": [
+          "Mevsimler ve iklim; DNA ve genetik kod (kalıtım, mutasyon, biyoteknoloji)",
+          "Basınç (katı, sıvı, gaz) ve madde-endüstri (periyodik tablo, asit-baz)",
+          "Basit makineler (kaldıraç, makara, eğik düzlem)",
+          "Enerji dönüşümleri, besin zinciri ve elektrik yükleri"
+        ],
+        "T.C. İnkılap Tarihi": [
+          "Bir Kahraman Doğuyor ve Milli Uyanış (I. Dünya Savaşı & Kongreler)",
+          "Milli Bir Destan: Ya İstiklal Ya Ölüm (Cepheler & Lozan)",
+          "Atatürkçülük, Çağdaşlaşan Türkiye ve Türk Dış Politikası"
+        ],
+        "İngilizce": [
+          "Friendship, Teen Life ve In The Kitchen LGS kelime/diyalogları",
+          "On The Phone, The Internet, Adventures ve Tourism okuma parçaları"
+        ],
+        "Din Kültürü": [
+          "Kader ve kaza inancı; zekât ve sadaka ibadeti",
+          "Din ve hayat (temel gayeler) ile Hz. Muhammed'in örnekliği"
+        ]
+      }
+    },
+    "9": {
+      "label": "9. Sınıf (Lise)",
+      "subjects": {
+        "Türk Dili ve Edebiyatı": [
+          "Edebiyatın güzel sanatlarla ilişkisi ve iletişim ögeleri",
+          "Hikâye, şiir (nazım birimi, kafiye, söz sanatları) ve masal/fabl",
+          "İsim, sıfat, zamir, zarf ve yazım-noktalama uygulaması"
+        ],
+        "Matematik": [
+          "Mantık (önermeler, bileşik önermeler) ve kümeler",
+          "Denklemler, eşitsizlikler, mutlak değer ve üslü-köklü ifadeler",
+          "Üçgenler (açı, eşlik-benzerlik, Pisagor ve trigonometri giriş)"
+        ],
+        "Fizik": [
+          "Fizik bilimine giriş ve madde-özellikleri (özkütle, adezyon-kohezyon)",
+          "Hareket, kuvvet, Newton'un hareket yasaları ve iş-güç-enerji",
+          "Isı, sıcaklık ve elektrostatik temelleri"
+        ],
+        "Kimya": [
+          "Kimya bilimi, atom modelleri ve periyodik sistem",
+          "Kimyasal türler arası etkileşimler (güçlü ve zayıf bağlar)",
+          "Maddenin halleri ve doğa-kimya ilişkisi"
+        ],
+        "Biyoloji": [
+          "Yaşam bilimi biyoloji, canlıların ortak özellikleri ve temel bileşikler",
+          "Hücre yapısı, organeller ve hücre zarından madde geçişleri",
+          "Canlılar dünyası ve sınıflandırma basamakları"
+        ],
+        "Tarih": [
+          "Tarih ve zaman, insanlığın ilk dönemleri ve Orta Çağ'da dünya",
+          "İlk ve Orta Çağlarda Türk dünyası ile İslam medeniyetinin doğuşu"
+        ],
+        "Coğrafya": [
+          "Doğa-insan etkileşimi, Dünya'nın şekli/hareketleri ve harita bilgisi",
+          "Atmosfer, iklim elemanları ve Türkiye'nin iklim özellikleri"
+        ],
+        "İngilizce": [
+          "Studying Abroad, My Environment ve Movies üniteleri",
+          "Human in Nature ve World Heritage okuma-yazma becerileri"
+        ]
+      }
+    },
+    "10": {
+      "label": "10. Sınıf (Lise)",
+      "subjects": {
+        "Türk Dili ve Edebiyatı": [
+          "Türk edebiyatının dönemleri, destan/efsane ve halk-divan şiiri",
+          "Fiilimsiler, isim-sıfat tamlamaları ve cümle türleri",
+          "Roman, tiyatro ve gezi yazısı türlerinin yapısal analizi"
+        ],
+        "Matematik": [
+          "Sayma, permütasyon, kombinasyon, binom ve olasılık",
+          "Fonksiyonlar (tanım, grafik, bileşke, ters fonksiyon)",
+          "Polinomlar, ikinci dereceden denklemler ve dörtgenler-çokgenler"
+        ],
+        "Fizik": [
+          "Elektrik akımı, direnç, Ohm yasası ve manyetizma",
+          "Basınç ve kaldırma kuvveti problemleri",
+          "Dalgalar (yay, su, ses, deprem) ve optik (yansıma-kırılma)"
+        ],
+        "Kimya": [
+          "Kimyanın temel kanunları, mol kavramı ve kimyasal hesaplamalar",
+          "Karışımlar, çözeltiler ve ayırma yöntemleri",
+          "Asitler, bazlar, tuzlar ve kimya her yerde"
+        ],
+        "Biyoloji": [
+          "Hücre bölünmeleri (mitoz, mayoz) ve eşeyli/eşeysiz üreme",
+          "Kalıtımın genel ilkeleri (Mendel, soy ağaçları, eşeye bağlı kalıtım)",
+          "Ekosistem ekolojisi ve güncel çevre sorunları"
+        ],
+        "Tarih": [
+          "Yerleşme ve devletleşme sürecinde Selçuklu Türkiye'si",
+          "Beylikten devlete Osmanlı siyaseti ve dünya gücü Osmanlı"
+        ],
+        "Coğrafya": [
+          "Dünya'nın tektonik oluşumu, iç-dış kuvvetler ve su-toprak-bitki",
+          "Nüfus, göç, ekonomik faaliyetler ve doğal afetler"
+        ],
+        "İngilizce": [
+          "School Life, Plans ve Legendary Figure (Past Continuous)",
+          "Traditions, Travel ve Helpful Tips dil bilgisi ve okuma"
+        ]
+      }
+    },
+    "11": {
+      "label": "11. Sınıf (Lise)",
+      "subjects": {
+        "Türk Dili ve Edebiyatı": [
+          "Tanzimat, Servetifünun, Fecriati ve Milli Edebiyat dönemleri",
+          "Cümlenin ögeleri ve anlatım bozuklukları",
+          "Makale, sohbet, fıkra, eleştiri ve mülakat türleri"
+        ],
+        "Matematik": [
+          "Trigonometri (birim çember, teoremler, grafikler)",
+          "Analitik geometri (nokta ve doğrunun analitik incelenmesi)",
+          "Fonksiyonlarda uygulamalar, denklem-eşitsizlik sistemleri, çember-daire"
+        ],
+        "Fizik": [
+          "Vektörler, bağıl hareket, Newton yasaları ve bir-iki boyutta hareket",
+          "İtme-çizgisel momentum, tork, denge ve basit makineler",
+          "Elektriksel kuvvet/alan/potansiyel ve manyetik alan-indüksiyon"
+        ],
+        "Kimya": [
+          "Modern atom teorisi, kuantum sayıları ve periyodik özellikler",
+          "Gazlar, sıvı çözeltiler ve kimyasal tepkimelerde enerji-hız-denge",
+          "Sulu çözelti dengeleri (asit-baz, Kçç)"
+        ],
+        "Biyoloji": [
+          "İnsan fizyolojisi (sinir, endokrin, duyu, destek-hareket, sindirim)",
+          "Dolaşım, solunum, boşaltım ve üreme sistemleri",
+          "Komünite ve popülasyon ekolojisi"
+        ],
+        "Tarih": [
+          "Değişen dünya dengeleri karşısında Osmanlı siyaseti",
+          "Devrimler çağında değişen devlet-toplum ilişkileri (19. yy)"
+        ],
+        "Coğrafya": [
+          "Biyoçeşitlilik, ekosistem, nüfus politikaları ve şehirlerin fonksiyonları",
+          "Türkiye'de tarım, hayvancılık, madenler, enerji ve küresel ticaret"
+        ],
+        "İngilizce": [
+          "Future Jobs, Hobbies & Skills ve Hard Times okuma-yazma",
+          "Values and Norms, Inspiration ve Open Your Heart temaları"
+        ]
+      }
+    },
+    "12": {
+      "label": "12. Sınıf (Lise · YKS)",
+      "subjects": {
+        "Türkçe / Edebiyat (TYT-AYT)": [
+          "TYT Paragraf hız-anlam stratejileri ve dil bilgisi genel tekrar",
+          "Cumhuriyet Dönemi şiir, roman, hikâye ve tiyatro akımları",
+          "Edebi sanatlar, akımlar ve eser-yazar eşleştirmeleri"
+        ],
+        "Matematik (TYT-AYT)": [
+          "Üstel ve logaritmik fonksiyonlar ile diziler",
+          "Trigonometri II (toplam-fark, yarım açı, denklemler)",
+          "Limit, süreklilik, türev ve integral uygulamaları"
+        ],
+        "Fizik (AYT)": [
+          "Çembersel hareket, dönme dinamiği ve kütle çekim-Kepler",
+          "Basit harmonik hareket ve dalga mekaniği (kırınım, girişim)",
+          "Atom fiziğine giriş, radyoaktivite ve modern fizik"
+        ],
+        "Kimya (AYT)": [
+          "Kimya ve elektrik (redoks, piller, elektroliz)",
+          "Karbon kimyasına giriş ve organik bileşikler (hidrokarbonlar, fonksiyonel gruplar)",
+          "Enerji kaynakları ve bilimsel gelişmeler"
+        ],
+        "Biyoloji (AYT)": [
+          "Genden proteine (DNA replikasyonu, protein sentezi, genetik mühendisliği)",
+          "Canlılarda enerji dönüşümleri (fotosentez, kemosentez, hücresel solunum)",
+          "Bitki biyolojisi ve canlılar-çevre etkileşimi"
+        ],
+        "T.C. İnkılap Tarihi (TYT-AYT)": [
+          "XX. yüzyıl başlarında Osmanlı, Milli Mücadele ve Atatürk ilkeleri",
+          "İki savaş arası dönem, II. Dünya Savaşı ve Soğuk Savaş sonrası dünya"
+        ],
+        "Coğrafya (TYT-AYT)": [
+          "Ekstrem doğa olayları, Türkiye'nin bölgesel kalkınma projeleri",
+          "Küresel ortam, bölgeler, ülkeler ve çevre-toplum ilişkisi"
+        ],
+        "İngilizce (YDT)": [
+          "Cloze Test, cümle tamamlama, çeviri ve paragraf analizi",
+          "Akademik kelime bilgisi, bağlaçlar ve diyalog tamamlama"
+        ]
+      }
+    }
+  }
+}

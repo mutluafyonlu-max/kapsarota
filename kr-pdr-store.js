@@ -1,0 +1,287 @@
+/* KapsaRota 360° PDR & Öğrenci Takip Deposu (kr-pdr-store.js)
+ * %100 Tarayıcı İçi (IndexedDB + localStorage fallback) · KVKK Uyumlu
+ * Şema: kapsarota_pdr_v1
+ */
+(function (global) {
+  'use strict';
+
+  const DB_NAME = 'kapsarota_pdr_v1';
+  const STORE_NAME = 'state';
+  const RECORD_KEY = 'main';
+  const LS_KEY = 'kapsarota_pdr_v1_fallback';
+
+  function defaultState() {
+    return {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      students: []
+    };
+  }
+
+  function normTr(s) {
+    return String(s || '')
+      .toLocaleLowerCase('tr-TR')
+      .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u')
+      .replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  function normalizeClass(cls) {
+    const raw = String(cls || '').trim().toUpperCase();
+    const m = raw.match(/(1[0-2]|[1-9])\s*[\/\-\.\s]?\s*([A-ZÇĞİÖŞÜ])/);
+    if (m) return m[1] + '/' + m[2];
+    return raw || 'Genel';
+  }
+
+  function extractGrade(cls) {
+    const m = String(cls || '').match(/(1[0-2]|[1-9])/);
+    return m ? parseInt(m[1], 10) : 8;
+  }
+
+  function makeId(prefix) {
+    return (prefix || 'st') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function openDb() {
+    return new Promise((resolve, reject) => {
+      if (!global.indexedDB) return reject(new Error('IndexedDB desteklenmiyor'));
+      const req = global.indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error || new Error('IndexedDB açılamadı'));
+    });
+  }
+
+  async function idbGet() {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).get(RECORD_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbSet(val) {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(val, RECORD_KEY);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function load() {
+    try {
+      const data = await idbGet();
+      if (data && Array.isArray(data.students)) return data;
+    } catch (_) {}
+    try {
+      const raw = global.localStorage.getItem(LS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.students)) return parsed;
+      }
+    } catch (_) {}
+    return defaultState();
+  }
+
+  async function save(data) {
+    const clean = {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      students: Array.isArray(data && data.students) ? data.students : []
+    };
+    try { await idbSet(clean); } catch (_) {}
+    try { global.localStorage.setItem(LS_KEY, JSON.stringify(clean)); } catch (_) {}
+    return clean;
+  }
+
+  function ensureStudentShape(raw) {
+    const className = normalizeClass(raw.className || raw.sinif || 'Genel');
+    const grade = Number(raw.grade) || extractGrade(className);
+    return {
+      id: raw.id || makeId('st'),
+      className,
+      grade,
+      schoolNo: String(raw.schoolNo || raw.okulNo || '').trim(),
+      name: String(raw.name || raw.adSoyad || 'İsimsiz Öğrenci').trim(),
+      riskLevel: raw.riskLevel || 'clean', // high | med | low | clean
+      riskScore: Number(raw.riskScore) || 0,
+      riskFactors: Array.isArray(raw.riskFactors) ? raw.riskFactors : [],
+      pdrNote: String(raw.pdrNote || ''),
+      outcomes: raw.outcomes && typeof raw.outcomes === 'object' ? raw.outcomes : {},
+      studyPlan: raw.studyPlan || null,
+      meetings: Array.isArray(raw.meetings) ? raw.meetings : [],
+      createdAt: raw.createdAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    };
+  }
+
+  function studentMatchKey(className, name) {
+    return normTr(normalizeClass(className)) + '::' + normTr(name);
+  }
+
+  async function upsertStudents(incomingList, opts) {
+    const options = opts || {};
+    const state = await load();
+    const byKey = new Map();
+    const byId = new Map();
+    state.students.forEach(s => {
+      byId.set(s.id, s);
+      byKey.set(studentMatchKey(s.className, s.name), s);
+    });
+
+    let added = 0;
+    let updated = 0;
+
+    (incomingList || []).forEach(item => {
+      const shaped = ensureStudentShape(item);
+      if (!shaped.name || shaped.name === 'İsimsiz Öğrenci') return;
+      const key = studentMatchKey(shaped.className, shaped.name);
+      const existing = (item.id && byId.get(item.id)) || byKey.get(key);
+
+      if (existing) {
+        if (shaped.schoolNo && !existing.schoolNo) existing.schoolNo = shaped.schoolNo;
+        if (options.mergeRisk || shaped.riskFactors.length) {
+          const mergedFactors = Array.from(new Set([...(existing.riskFactors || []), ...shaped.riskFactors]));
+          existing.riskFactors = mergedFactors;
+          if (shaped.riskScore > (existing.riskScore || 0)) existing.riskScore = shaped.riskScore;
+          const rank = { clean: 0, low: 1, med: 2, high: 3 };
+          if ((rank[shaped.riskLevel] || 0) >= (rank[existing.riskLevel] || 0)) {
+            existing.riskLevel = shaped.riskLevel;
+          }
+        }
+        if (shaped.pdrNote && !existing.pdrNote) existing.pdrNote = shaped.pdrNote;
+        existing.updatedAt = new Date().toISOString();
+        updated++;
+      } else {
+        state.students.push(shaped);
+        byId.set(shaped.id, shaped);
+        byKey.set(key, shaped);
+        added++;
+      }
+    });
+
+    await save(state);
+    return { state, added, updated };
+  }
+
+  async function syncFromRiskMap(riskStudents) {
+    const mapped = (riskStudents || []).map(s => {
+      const factors = Array.isArray(s.factors)
+        ? s.factors.map(f => typeof f === 'string' ? f : (f.label || f.id || '')).filter(Boolean)
+        : (Array.isArray(s.riskFactors) ? s.riskFactors : []);
+      return {
+        className: s.className || s.sinif || 'Genel',
+        schoolNo: s.schoolNo || '',
+        name: s.name || s.adSoyad || '',
+        riskLevel: s.level || s.riskLevel || (factors.length ? 'med' : 'clean'),
+        riskScore: Number(s.score || s.riskScore) || factors.length * 2,
+        riskFactors: factors,
+        pdrNote: s.recommendation ? 'Risk Haritası Önerisi: ' + s.recommendation : ''
+      };
+    });
+    return upsertStudents(mapped, { mergeRisk: true });
+  }
+
+  async function updateStudent(id, patch) {
+    const state = await load();
+    const idx = state.students.findIndex(s => s.id === id);
+    if (idx === -1) return null;
+    const cur = state.students[idx];
+    const next = Object.assign({}, cur, patch, { updatedAt: new Date().toISOString() });
+    if (patch.className) {
+      next.className = normalizeClass(patch.className);
+      next.grade = Number(patch.grade) || extractGrade(next.className);
+    }
+    state.students[idx] = next;
+    await save(state);
+    return next;
+  }
+
+  async function deleteStudent(id) {
+    const state = await load();
+    state.students = state.students.filter(s => s.id !== id);
+    await save(state);
+    return state;
+  }
+
+  async function addMeeting(studentId, meeting) {
+    const state = await load();
+    const st = state.students.find(s => s.id === studentId);
+    if (!st) return null;
+    const rec = {
+      id: makeId('mt'),
+      type: meeting.type || 'Veli Görüşmesi',
+      date: meeting.date || new Date().toISOString().slice(0, 10),
+      participant: String(meeting.participant || '').trim(),
+      topic: String(meeting.topic || '').trim(),
+      decisions: String(meeting.decisions || '').trim(),
+      nextDate: String(meeting.nextDate || '').trim(),
+      createdAt: new Date().toISOString()
+    };
+    st.meetings = [rec, ...(st.meetings || [])];
+    st.updatedAt = new Date().toISOString();
+    await save(state);
+    return rec;
+  }
+
+  async function deleteMeeting(studentId, meetingId) {
+    const state = await load();
+    const st = state.students.find(s => s.id === studentId);
+    if (!st) return null;
+    st.meetings = (st.meetings || []).filter(m => m.id !== meetingId);
+    st.updatedAt = new Date().toISOString();
+    await save(state);
+    return st;
+  }
+
+  async function exportJson() {
+    const state = await load();
+    return JSON.stringify(state, null, 2);
+  }
+
+  async function importJson(jsonText) {
+    const parsed = JSON.parse(jsonText);
+    if (!parsed || !Array.isArray(parsed.students)) {
+      throw new Error('Geçersiz KapsaRota PDR yedek dosyası.');
+    }
+    const clean = {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      students: parsed.students.map(ensureStudentShape)
+    };
+    return save(clean);
+  }
+
+  async function clearAll() {
+    const empty = defaultState();
+    await save(empty);
+    return empty;
+  }
+
+  global.KapsaPdrStore = {
+    DB_NAME,
+    load,
+    save,
+    upsertStudents,
+    syncFromRiskMap,
+    updateStudent,
+    deleteStudent,
+    addMeeting,
+    deleteMeeting,
+    exportJson,
+    importJson,
+    clearAll,
+    normalizeClass,
+    extractGrade,
+    normTr
+  };
+})(window);

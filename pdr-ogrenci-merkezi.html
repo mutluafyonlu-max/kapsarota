@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sınıf Listesi &amp; 360° Öğrenci PDR Takip Merkezi | KapsaRota</title>
+  <meta name="description" content="Sınıf bazlı öğrenci listesi oluşturun, risk haritasını otomatik eşleştirin, 1–12. sınıf kazanımlarıyla çalışma programı ve tarihli veli görüşme tutanakları (.docx) hazırlayın." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.kapsarota.com/pdr-ogrenci-merkezi.html" />
+  <link rel="icon" href="logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="KapsaRota" />
+  <meta property="og:title" content="Sınıf Listesi &amp; 360° Öğrenci PDR Takip Merkezi | KapsaRota" />
+  <meta property="og:description" content="Tarayıcı içi KVKK uyumlu sınıf listesi, otomatik risk eşleşmesi, 1–12. sınıf kazanım/koçluk programı ve imza satırlı veli görüşme tutanakları (.docx)." />
+  <meta property="og:url" content="https://www.kapsarota.com/pdr-ogrenci-merkezi.html" />
+  <meta property="og:image" content="https://www.kapsarota.com/logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "KapsaRota Sınıf Bazlı Öğrenci Listesi ve 360° PDR Takip Merkezi",
+    "url": "https://www.kapsarota.com/pdr-ogrenci-merkezi.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "tr",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+  }
+  </script>
+  <script src="kr-pdr-store.js"></script>
+  <style>
+    :root {
+      --ink: #2b2030;
+      --wine: #761c4c;
+      --plum: #481332;
+      --rose: #faeef4;
+      --muted: #5c5161;
+      --line: #e8dce4;
+      --paper: #fffcfd;
+      --high-bg: #fef2f2; --high-bd: #fecaca; --high-tx: #b91c1c;
+      --med-bg: #fffbeb; --med-bd: #fde68a; --med-tx: #b45309;
+      --low-bg: #f0fdf4; --low-bd: #bbf7d0; --low-tx: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #faf6f9;
+      color: var(--ink);
+      font: 14.5px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    a { color: var(--wine); text-underline-offset: 3px; }
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .nav {
+      max-width: 1220px;
+      margin: auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-right: auto;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--plum);
+      text-decoration: none;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .nav a.nav-link { font-size: 13.5px; font-weight: 650; text-decoration: none; color: var(--ink); }
+    .nav a.nav-link:hover { color: var(--wine); }
+
+    .wrap { max-width: 1220px; margin: auto; padding: 18px 16px 60px; }
+    .hero {
+      background: linear-gradient(125deg, var(--plum), var(--wine));
+      color: #fff;
+      border-radius: 20px;
+      padding: clamp(18px, 4vw, 30px);
+      margin-bottom: 14px;
+    }
+    .hero h1 { margin: 4px 0 8px; font-size: clamp(22px, 3.6vw, 30px); line-height: 1.2; }
+    .hero p { margin: 0; color: #f6e2ee; max-width: 78ch; font-size: 14px; }
+    .kvkk-bar {
+      background: var(--rose);
+      border: 1px solid #e5c6d8;
+      border-left: 4px solid var(--wine);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--plum);
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 12px rgba(72, 19, 50, .04);
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-head h2 { margin: 0; font-size: 17px; color: var(--plum); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--wine);
+      background: var(--wine);
+      color: #fff;
+      font: 600 13px/1.2 inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--plum); border-color: var(--plum); }
+    .btn.sec { background: #fff; color: var(--wine); }
+    .btn.sec:hover { background: var(--rose); }
+    .btn.ghost { background: #fff; color: var(--muted); border-color: var(--line); }
+    .btn.ghost:hover { background: #f8f2f6; color: var(--ink); }
+    .btn.danger { background: #fff; color: var(--high-tx); border-color: var(--high-bd); }
+    .btn.danger:hover { background: var(--high-bg); }
+    .btn.sm { padding: 6px 10px; font-size: 12.5px; border-radius: 8px; }
+
+    .import-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .import-card {
+      background: #fff;
+      border: 1px dashed #d6b6ca;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .import-card strong { color: var(--plum); font-size: 13.5px; }
+    .import-card span { font-size: 12px; color: var(--muted); }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: 600 13px inherit;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--wine); color: #fff; border-color: var(--wine); }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .input, select, textarea {
+      padding: 8px 10px;
+      border: 1px solid #d9c3d1;
+      border-radius: 9px;
+      font: 13.5px inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+    .input.grow { flex: 1 1 220px; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .kpi .k-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .kpi .k-val { font-size: 22px; font-weight: 800; color: var(--plum); }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+    }
+    .st-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .st-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(72, 19, 50, .09); border-color: #d4afc5; }
+    .st-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .st-name { font-weight: 750; font-size: 15px; color: var(--ink); }
+    .st-sub { font-size: 12px; color: var(--muted); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge.high { background: var(--high-bg); color: var(--high-tx); border-color: var(--high-bd); }
+    .badge.med { background: var(--med-bg); color: var(--med-tx); border-color: var(--med-bd); }
+    .badge.low { background: var(--low-bg); color: var(--low-tx); border-color: var(--low-bd); }
+    .badge.clean { background: #f3f4f6; color: #4b5563; border-color: #e5e7eb; }
+    .st-meta { font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+    .st-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px solid #f3eaf0; }
+
+    /* Drawer / Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 14, 28, .55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .drawer {
+      background: var(--paper);
+      border-radius: 18px;
+      width: min(960px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+    .drawer-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .dtab-panel { display: none; }
+    .dtab-panel.active { display: block; }
+
+    .outcome-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .status-pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: #f8f5f7;
+      color: var(--muted);
+    }
+    .status-pill.calisiliyor { background: var(--med-bg); color: var(--med-tx); border-color: var(--med-bd); }
+    .status-pill.tamamlandi { background: var(--low-bg); color: var(--low-tx); border-color: var(--low-bd); }
+
+    .timeline-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--wine);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .timeline-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--plum);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; }
+    footer {
+      border-top: 1px solid var(--line);
+      background: #fff;
+      padding: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    @media print {
+      header, .kvkk-bar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .drawer { max-height: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav" aria-label="Ana menü">
+      <a class="brand" href="index.html"><img src="logo.png" alt="KapsaRota" />KapsaRota</a>
+      <a class="nav-link" href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
+      <a class="nav-link" href="risk-haritasi.html">Risk Haritası</a>
+      <a class="nav-link" href="otomatik-bep-olusturucu.html">BEP &amp; ZEP</a>
+      <a class="nav-link" href="profesyonel-egitim-koclugu.html">Koçluk</a>
+      <a class="nav-link" href="site-haritasi.html">Site Haritası</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9;">KapsaRota · 360° Okul PDR &amp; Koçluk Yönetim Merkezi</div>
+      <h1>Sınıf Bazlı Öğrenci Listesi, Otomatik Risk &amp; 360° PDR Takip Merkezi</h1>
+      <p>Sınıf sınıf öğrenci listesi oluşturun (OCR, PDF, Word/Excel veya manuel), risk haritasını otomatik eşleştirin; 1–12. sınıf MEB/TYMM kazanımlarıyla kişisel çalışma programı ve imza satırlı veli görüşme tutanakları (<code>.docx</code>) hazırlayın.</p>
+    </section>
+
+    <div class="kvkk-bar">
+      <div><strong>KVKK &amp; Yerel Veri Güvencesi:</strong> Tüm öğrenci listeleri, OCR taramaları, kazanım planları ve veli görüşmeleri <strong>%100 tarayıcınızda (IndexedDB / yerel depolama)</strong> işlenir; hiçbir veri sunucuya gönderilmez.</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn sm sec" id="btnExportJson">Yedek Al (JSON)</button>
+        <button type="button" class="btn sm sec" id="btnImportJson">Yedekten Yükle</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+        <button type="button" class="btn sm danger" id="btnClearStore">Yerel Verileri Temizle</button>
+      </div>
+    </div>
+
+    <!-- 1. ÖĞRENCİ / SINIF LİSTESİ EKLEME (4 YÖNTEM) -->
+    <section class="panel no-print">
+      <div class="panel-head">
+        <h2>1. Öğrenci / Sınıf Listesi Ekle (4 Yöntem)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn sm sec" id="btnLoadSample">Örnek Veri Yükle (6/A, 8/A, 10/B)</button>
+          <a class="btn sm ghost" href="risk-haritasi.html">Risk Haritasından Aktar →</a>
+        </div>
+      </div>
+
+      <div class="import-grid">
+        <div class="import-card">
+          <strong>1. Tarama / Fotoğraftan Ekle (OCR)</strong>
+          <span>JPG/PNG sınıf listesini tarayıcıda Türkçe OCR ile okuyup onaylayarak aktarın.</span>
+          <input type="file" id="ocrFileInput" accept="image/*" hidden />
+          <button type="button" class="btn sm sec" id="btnPickOcr">Fotoğraf / Tarama Seç</button>
+        </div>
+
+        <div class="import-card">
+          <strong>2. PDF'den Ekle (e-Okul / Risk PDF)</strong>
+          <span>PDF sınıf listesini veya risk haritasını okuyup şube (5/A, 8/B, 10/C) bazlı ayırır.</span>
+          <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" multiple hidden />
+          <button type="button" class="btn sm sec" id="btnPickPdf">PDF Dosyası Seç</button>
+        </div>
+
+        <div class="import-card">
+          <strong>3. Word (.docx) &amp; Excel (.xlsx / .csv)</strong>
+          <span>Sınıf, okul no, ad-soyad ve risk sütunlarını otomatik eşleştirir.</span>
+          <input type="file" id="docXlsInput" accept=".docx,.xlsx,.xls,.csv" multiple hidden />
+          <button type="button" class="btn sm sec" id="btnPickDocXls">Word / Excel Seç</button>
+        </div>
+
+        <div class="import-card">
+          <strong>4. Manuel Ekle &amp; Toplu Yapıştır</strong>
+          <span>Tek tek öğrenci ekleyin veya satır satır liste yapıştırıp şubeye aktarın.</span>
+          <button type="button" class="btn sm" id="btnOpenManual">+ Manuel / Toplu Ekle</button>
+        </div>
+      </div>
+
+      <div id="importPreviewBox" style="display:none;margin-top:12px;padding:12px;border-radius:12px;background:#fff8fb;border:1px solid #e4c7d8;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+          <strong style="color:var(--plum);" id="importPreviewTitle">Okunan Liste Önizlemesi (Düzenleyip Onaylayın)</strong>
+          <button type="button" class="btn sm ghost" id="btnClosePreview">Kapat</button>
+        </div>
+        <textarea id="importPreviewText" rows="5" style="width:100%;" placeholder="Biçim: 6/A ; 104 ; Ahmet Yılmaz ; Devamsızlık"></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn sm" id="btnConfirmImport">Listeyi Onayla ve Şubelere Aktar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KPI ÖZET & SINIF SEKMELERİ -->
+    <section class="kpi-row">
+      <div class="kpi"><div class="k-lbl">Toplam Öğrenci</div><div class="k-val" id="kpiStudents">0</div></div>
+      <div class="kpi"><div class="k-lbl">Toplam Şube</div><div class="k-val" id="kpiClasses">0</div></div>
+      <div class="kpi"><div class="k-lbl">Yüksek / Orta Riskli</div><div class="k-val" id="kpiRisky" style="color:var(--high-tx);">0</div></div>
+      <div class="kpi"><div class="k-lbl">Kayıtlı PDR Görüşmesi</div><div class="k-val" id="kpiMeetings">0</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>2. Şube Listesi ve Öğrenci Kartları</h2>
+        <span style="font-size:12.5px;color:var(--muted);">360° dosyasını açmak için öğrenci kartına tıklayın.</span>
+      </div>
+
+      <div class="tabs" id="classTabs"></div>
+
+      <div class="filters">
+        <input type="search" id="searchInput" class="input grow" placeholder="Öğrenci adı, okul no, şube veya risk ara..." />
+        <select id="riskFilter">
+          <option value="all">Tüm Risk Düzeyleri</option>
+          <option value="high">Yüksek Risk</option>
+          <option value="med">Orta Risk</option>
+          <option value="low">Düşük Risk</option>
+          <option value="clean">Temiz / Risksiz</option>
+        </select>
+        <select id="sortSelect">
+          <option value="risk">Risk Puanına Göre (Yüksek → Düşük)</option>
+          <option value="name">Ada Göre (A → Z)</option>
+          <option value="class">Şubeye Göre</option>
+        </select>
+      </div>
+
+      <div class="student-grid" id="studentGrid"></div>
+    </section>
+  </main>
+
+  <!-- MANUEL EKLEME MODALI -->
+  <div class="modal-backdrop" id="manualModal">
+    <div class="drawer" style="max-width:620px;">
+      <div class="drawer-head">
+        <h2 style="margin:0;font-size:18px;color:var(--plum);">Manuel veya Toplu Öğrenci Ekle</h2>
+        <button type="button" class="btn sm ghost" id="btnCloseManual">Kapat</button>
+      </div>
+      <form id="singleStudentForm">
+        <div class="form-grid">
+          <input type="text" id="mClass" class="input" placeholder="Şube (ör. 6/A)" required />
+          <input type="text" id="mNo" class="input" placeholder="Okul No (isteğe bağlı)" />
+          <input type="text" id="mName" class="input" placeholder="Ad Soyad" required />
+          <select id="mRiskLevel">
+            <option value="clean">Risk: Temiz</option>
+            <option value="low">Risk: Düşük</option>
+            <option value="med">Risk: Orta</option>
+            <option value="high">Risk: Yüksek</option>
+          </select>
+        </div>
+        <input type="text" id="mRiskText" class="input" style="width:100%;margin-bottom:10px;" placeholder="Risk maddeleri (virgülle ayırın, isteğe bağlı)" />
+        <button type="submit" class="btn sm">Öğrenciyi Ekle</button>
+      </form>
+      <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
+      <strong style="font-size:13.5px;color:var(--plum);display:block;margin-bottom:6px;">Toplu Satır Yapıştır (<code>Şube ; Okul No ; Ad Soyad ; Riskler</code>)</strong>
+      <textarea id="bulkPasteInput" rows="4" style="width:100%;margin-bottom:8px;" placeholder="6/A ; 102 ; Deniz Kaya ; Devamsızlık, Akademik başarısı düşük&#10;8/A ; 214 ; Kerem Arslan ; Sınav kaygısı"></textarea>
+      <button type="button" class="btn sm sec" id="btnBulkAdd">Toplu Ekle</button>
+    </div>
+  </div>
+
+  <!-- 360° ÖĞRENCİ DOSYASI DRAWER -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h2 id="pTitle" style="margin:0;font-size:19px;color:var(--plum);">Öğrenci Adı</h2>
+          <div id="pSub" style="font-size:12.5px;color:var(--muted);">Şube · Okul No</div>
+        </div>
+        <button type="button" class="btn sm ghost" id="btnCloseProfile">Kapat</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button type="button" class="tab-btn active" data-dtab="risk">1. Risk &amp; Genel Profil</button>
+        <button type="button" class="tab-btn" data-dtab="kazanim">2. Kazanım &amp; Çalışma Programı</button>
+        <button type="button" class="tab-btn" data-dtab="gorusme">3. Veli &amp; PDR Görüşmeleri</button>
+        <button type="button" class="tab-btn" data-dtab="kopru">4. Hızlı Evrak &amp; Köprüler</button>
+      </div>
+
+      <!-- TAB 1: RİSK & GENEL PROFİL -->
+      <div class="dtab-panel active" id="dtab-risk">
+        <div class="form-grid">
+          <input type="text" id="pEditClass" class="input" placeholder="Şube (ör. 8/A)" />
+          <input type="text" id="pEditNo" class="input" placeholder="Okul No" />
+          <input type="text" id="pEditName" class="input" placeholder="Ad Soyad" />
+          <select id="pEditRiskLevel">
+            <option value="clean">Risk: Temiz</option>
+            <option value="low">Risk: Düşük</option>
+            <option value="med">Risk: Orta</option>
+            <option value="high">Risk: Yüksek</option>
+          </select>
+        </div>
+        <div style="margin-bottom:10px;">
+          <strong style="font-size:13px;color:var(--plum);display:block;margin-bottom:4px;">Eşleşen Risk Maddeleri</strong>
+          <div id="pRiskTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="pNewRiskTag" class="input grow" placeholder="Manuel risk etiketi ekle (ör. Sürekli devamsızlık)" />
+            <button type="button" class="btn sm sec" id="btnAddRiskTag">Etiket Ekle</button>
+          </div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <strong style="font-size:13px;color:var(--plum);display:block;margin-bottom:4px;">Kısa PDR Gözlem Özeti</strong>
+          <textarea id="pNote" rows="3" style="width:100%;" placeholder="Öğrenci hakkında kısa PDR gözlem ve takip notu..."></textarea>
+        </div>
+        <button type="button" class="btn sm" id="btnSaveProfile">Profil Değişikliklerini Kaydet</button>
+      </div>
+
+      <!-- TAB 2: KAZANIM & ÇALIŞMA PROGRAMI -->
+      <div class="dtab-panel" id="dtab-kazanim">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+          <label style="font-size:13px;font-weight:700;color:var(--plum);">Sınıf Düzeyi:</label>
+          <select id="pGradeSelect"></select>
+          <label style="font-size:13px;font-weight:700;color:var(--plum);">Ders:</label>
+          <select id="pSubjectSelect"></select>
+        </div>
+        <div id="pOutcomeList" style="max-height:240px;overflow-y:auto;margin-bottom:12px;"></div>
+        <div style="background:#fff8fb;border:1px solid #e4c7d8;border-radius:12px;padding:12px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong style="color:var(--plum);font-size:13.5px;">Haftalık Çalışma Programı &amp; Koçluk Hedefleri</strong>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn sm" id="btnBuildPlan">Eksik Kazanımlardan Program Oluştur</button>
+              <button type="button" class="btn sm sec" id="btnDownloadPlanDocx">A4 Word (.docx) İndir</button>
+              <button type="button" class="btn sm ghost" onclick="window.print()">Yazdır / PDF</button>
+            </div>
+          </div>
+          <textarea id="pPlanText" rows="6" style="width:100%;" placeholder="Haftalık çalışma programı ve koçluk hedefleri burada oluşur ve öğrenci profiline kaydedilir..."></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 3: VELİ & PDR GÖRÜŞMELERİ -->
+      <div class="dtab-panel" id="dtab-gorusme">
+        <form id="meetingForm" style="background:#fff8fb;border:1px solid #e4c7d8;border-radius:12px;padding:12px;margin-bottom:12px;">
+          <div class="form-grid">
+            <select id="mtType">
+              <option>Veli Görüşmesi</option>
+              <option>Bireysel Öğrenci Görüşmesi</option>
+              <option>Öğretmen / Şube Görüşmesi</option>
+              <option>Ev Ziyareti / Telefon Görüşmesi</option>
+              <option>Yönlendirme / İzleme Notu</option>
+            </select>
+            <input type="date" id="mtDate" class="input" required />
+            <input type="text" id="mtParticipant" class="input" placeholder="Katılımcı / Veli Adı (ör. Anne - Ayşe Hanım)" />
+            <input type="date" id="mtNextDate" class="input" title="Sonraki Takip Tarihi" />
+          </div>
+          <input type="text" id="mtTopic" class="input" style="width:100%;margin-bottom:8px;" placeholder="Görüşme Konusu" required />
+          <textarea id="mtDecisions" rows="2" style="width:100%;margin-bottom:8px;" placeholder="Alınan Kararlar ve Eylem Adımları"></textarea>
+          <button type="submit" class="btn sm">Görüşmeyi Kaydet</button>
+        </form>
+        <div id="pMeetingTimeline"></div>
+      </div>
+
+      <!-- TAB 4: HIZLI EVRAK & KÖPRÜLER -->
+      <div class="dtab-panel" id="dtab-kopru">
+        <p style="font-size:13.5px;color:var(--muted);margin-top:0;">Seçili öğrencinin ad ve şube bilgileriyle doğrudan KapsaRota evrak ve koçluk modüllerine geçin:</p>
+        <div class="import-grid" id="pBridgeLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer>
+    KapsaRota · <a href="index.html">Ana Sayfa</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a> · <a href="veri-guvenligi.html">KVKK &amp; Veri Güvenliği</a> · <a href="site-haritasi.html">Site Haritası</a>
+  </footer>
+
+  <script>
+  'use strict';
+  (function () {
+    const Store = window.KapsaPdrStore;
+    let appState = { students: [] };
+    let curriculum = { grades: {} };
+    let selectedClass = 'ALL';
+    let activeStudentId = null;
+
+    const $ = id => document.getElementById(id);
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function toast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    // Minimal valid OOXML (.docx) generator — 100% client-side, zero external deps
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) {
+        c ^= bytes[i];
+        for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+      }
+      return (c ^ 0xffffffff) >>> 0;
+    }
+    function buildZip(entries) {
+      const enc = new TextEncoder();
+      const parts = [];
+      const central = [];
+      let offset = 0;
+      for (const e of entries) {
+        const nameB = enc.encode(e.name);
+        const dataB = enc.encode(e.content);
+        const crc = crc32(dataB);
+        const lh = new Uint8Array(30 + nameB.length);
+        const dv = new DataView(lh.buffer);
+        dv.setUint32(0, 0x04034b50, true);
+        dv.setUint16(4, 20, true);
+        dv.setUint32(14, crc, true);
+        dv.setUint32(18, dataB.length, true);
+        dv.setUint32(22, dataB.length, true);
+        dv.setUint16(26, nameB.length, true);
+        lh.set(nameB, 30);
+        parts.push(lh, dataB);
+
+        const ch = new Uint8Array(46 + nameB.length);
+        const cdv = new DataView(ch.buffer);
+        cdv.setUint32(0, 0x02014b50, true);
+        cdv.setUint16(4, 20, true);
+        cdv.setUint16(6, 20, true);
+        cdv.setUint32(16, crc, true);
+        cdv.setUint32(20, dataB.length, true);
+        cdv.setUint32(24, dataB.length, true);
+        cdv.setUint16(28, nameB.length, true);
+        cdv.setUint32(42, offset, true);
+        ch.set(nameB, 46);
+        central.push(ch);
+        offset += lh.length + dataB.length;
+      }
+      const cLen = central.reduce((a, b) => a + b.length, 0);
+      const eocd = new Uint8Array(22);
+      const edv = new DataView(eocd.buffer);
+      edv.setUint32(0, 0x06054b50, true);
+      edv.setUint16(8, entries.length, true);
+      edv.setUint16(10, entries.length, true);
+      edv.setUint32(12, cLen, true);
+      edv.setUint32(16, offset, true);
+      return new Blob([...parts, ...central, eocd], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+    }
+    function downloadDocx(filename, title, lines) {
+      const xmlEsc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const paras = [
+        '<w:p><w:r><w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="481332"/></w:rPr><w:t>' + xmlEsc(title) + '</w:t></w:r></w:p>',
+        ...lines.map(l => '<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(l) + '</w:t></w:r></w:p>')
+      ].join('');
+      const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + paras + '</w:body></w:document>';
+      const ctXml = '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+      const relsXml = '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+      const blob = buildZip([
+        { name: '[Content_Types].xml', content: ctXml },
+        { name: '_rels/.rels', content: relsXml },
+        { name: 'word/document.xml', content: docXml }
+      ]);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename.endsWith('.docx') ? filename : filename + '.docx';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
+
+    function loadScriptOnce(src, globalName) {
+      if (window[globalName]) return Promise.resolve(window[globalName]);
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.onload = () => window[globalName] ? resolve(window[globalName]) : reject(new Error(globalName + ' yüklenemedi'));
+        s.onerror = () => reject(new Error(src + ' indirilemedi'));
+        document.head.appendChild(s);
+      });
+    }
+
+    function parseRawLinesToStudents(text, defaultClass) {
+      const out = [];
+      let curClass = Store.normalizeClass(defaultClass || 'Genel');
+      String(text || '').split(/\r?\n/).forEach(raw => {
+        const line = raw.replace(/\s+/g, ' ').trim();
+        if (line.length < 3) return;
+        const clsOnly = line.match(/^(1[0-2]|[1-9])\s*[\/\-]\s*([A-ZÇĞİÖŞÜ])(?:\s+s[ıi]n[ıi]f[ıi]?)?$/i);
+        if (clsOnly) { curClass = clsOnly[1] + '/' + clsOnly[2].toUpperCase(); return; }
+        let parts = line.split(/[;\t|]+/).map(p => p.trim()).filter(Boolean);
+        let cName = curClass, no = '', name = '', riskStr = '';
+        if (parts.length >= 2) {
+          if (/^(1[0-2]|[1-9])\s*[\/\-]\s*[A-ZÇĞİÖŞÜ]$/i.test(parts[0])) {
+            cName = Store.normalizeClass(parts[0]);
+            if (/^\d{1,5}$/.test(parts[1]) && parts.length >= 3) {
+              no = parts[1]; name = parts[2]; riskStr = parts.slice(3).join(', ');
+            } else {
+              name = parts[1]; riskStr = parts.slice(2).join(', ');
+            }
+          } else if (/^\d{1,5}$/.test(parts[0])) {
+            no = parts[0]; name = parts[1]; riskStr = parts.slice(2).join(', ');
+          } else {
+            name = parts[0]; riskStr = parts.slice(1).join(', ');
+          }
+        } else {
+          const m = line.match(/^(?:(\d{1,5})[\.\)\s]+)?([A-ZÇĞİÖŞÜa-zçğıöşü\.\s]{3,40})$/);
+          if (!m) return;
+          no = m[1] || '';
+          name = m[2].trim();
+        }
+        if (name.length < 2) return;
+        const factors = riskStr ? riskStr.split(/[,]+/).map(x => x.trim()).filter(Boolean) : [];
+        const level = factors.length >= 3 ? 'high' : (factors.length >= 1 ? 'med' : 'clean');
+        out.push({ className: cName, schoolNo: no, name, riskLevel: level, riskScore: factors.length * 2, riskFactors: factors });
+      });
+      return out;
+    }
+
+    function renderAll() {
+      const students = appState.students || [];
+      const classes = Array.from(new Set(students.map(s => s.className))).sort();
+      $('kpiStudents').textContent = students.length;
+      $('kpiClasses').textContent = classes.length;
+      $('kpiRisky').textContent = students.filter(s => s.riskLevel === 'high' || s.riskLevel === 'med').length;
+      $('kpiMeetings').textContent = students.reduce((a, s) => a + (s.meetings ? s.meetings.length : 0), 0);
+
+      // Class tabs
+      const tabsEl = $('classTabs');
+      tabsEl.innerHTML = ['ALL', ...classes].map(c => {
+        const cnt = c === 'ALL' ? students.length : students.filter(s => s.className === c).length;
+        const label = c === 'ALL' ? 'Tümü (' + cnt + ')' : c + ' (' + cnt + ')';
+        return '<button type="button" class="tab-btn' + (selectedClass === c ? ' active' : '') + '" data-cls="' + esc(c) + '">' + esc(label) + '</button>';
+      }).join('');
+      tabsEl.querySelectorAll('[data-cls]').forEach(b => b.addEventListener('click', () => {
+        selectedClass = b.getAttribute('data-cls');
+        renderAll();
+      }));
+
+      // Filter & sort
+      const q = Store.normTr($('searchInput').value);
+      const rf = $('riskFilter').value;
+      const sortBy = $('sortSelect').value;
+      const rank = { high: 3, med: 2, low: 1, clean: 0 };
+
+      const list = students.filter(s => {
+        if (selectedClass !== 'ALL' && s.className !== selectedClass) return false;
+        if (rf !== 'all' && s.riskLevel !== rf) return false;
+        if (q) {
+          const hay = Store.normTr(s.className + ' ' + s.schoolNo + ' ' + s.name + ' ' + (s.riskFactors || []).join(' '));
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if (sortBy === 'name') return a.name.localeCompare(b.name, 'tr');
+        if (sortBy === 'class') return a.className.localeCompare(b.className, 'tr') || a.name.localeCompare(b.name, 'tr');
+        return (rank[b.riskLevel] - rank[a.riskLevel]) || (b.riskScore - a.riskScore) || a.name.localeCompare(b.name, 'tr');
+      });
+
+      const grid = $('studentGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);">Henüz öğrenci kaydı yok. Yukarıdaki 4 yöntemden biriyle liste ekleyin veya <strong>Örnek Veri Yükle</strong> butonuna basın.</div>';
+        return;
+      }
+
+      const lvlLabel = { high: 'Yüksek Risk', med: 'Orta Risk', low: 'Düşük Risk', clean: 'Temiz' };
+      grid.innerHTML = list.map(s => {
+        const doneCnt = Object.values(s.outcomes || {}).filter(v => v === 'tamamlandi').length;
+        const mCnt = (s.meetings || []).length;
+        return (
+          '<article class="st-card" data-open="' + esc(s.id) + '">' +
+            '<div class="st-top">' +
+              '<div><div class="st-name">' + esc(s.name) + '</div><div class="st-sub">' + esc(s.className) + (s.schoolNo ? ' · No: ' + esc(s.schoolNo) : '') + '</div></div>' +
+              '<span class="badge ' + esc(s.riskLevel) + '">' + esc(lvlLabel[s.riskLevel] || 'Temiz') + '</span>' +
+            '</div>' +
+            '<div class="st-meta">' +
+              '<span>Risk: <strong>' + (s.riskFactors || []).length + '</strong></span>' +
+              '<span>Görüşme: <strong>' + mCnt + '</strong></span>' +
+              '<span>Tamamlanan Kazanım: <strong>' + doneCnt + '</strong></span>' +
+            '</div>' +
+            '<div class="st-actions">' +
+              '<button type="button" class="btn sm sec" data-open="' + esc(s.id) + '">360° Dosyayı Aç</button>' +
+              '<button type="button" class="btn sm danger" data-del="' + esc(s.id) + '">Sil</button>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+
+      grid.querySelectorAll('[data-open]').forEach(el => {
+        el.addEventListener('click', e => {
+          if (e.target.hasAttribute('data-del')) return;
+          openProfile(el.getAttribute('data-open'));
+        });
+      });
+      grid.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async e => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-del');
+          appState = await Store.deleteStudent(id);
+          renderAll();
+          toast('Öğrenci kaydı silindi.');
+        });
+      });
+    }
+
+    function openProfile(studentId) {
+      const st = appState.students.find(s => s.id === studentId);
+      if (!st) return;
+      activeStudentId = st.id;
+      $('pTitle').textContent = st.name;
+      $('pSub').textContent = st.className + (st.schoolNo ? ' · Okul No: ' + st.schoolNo : '') + ' · ' + st.grade + '. Sınıf';
+      $('pEditClass').value = st.className;
+      $('pEditNo').value = st.schoolNo || '';
+      $('pEditName').value = st.name;
+      $('pEditRiskLevel').value = st.riskLevel || 'clean';
+      $('pNote').value = st.pdrNote || '';
+      $('pPlanText').value = st.studyPlan || '';
+      $('mtDate').value = new Date().toISOString().slice(0, 10);
+
+      renderProfileRiskTags(st);
+      initGradeSelectors(st);
+      renderMeetingTimeline(st);
+      renderBridges(st);
+      $('profileModal').classList.add('open');
+    }
+
+    function renderProfileRiskTags(st) {
+      const box = $('pRiskTags');
+      const tags = st.riskFactors || [];
+      if (!tags.length) {
+        box.innerHTML = '<span class="badge clean">İşaretli risk maddesi yok</span>';
+        return;
+      }
+      box.innerHTML = tags.map((t, i) =>
+        '<span class="badge ' + (st.riskLevel === 'high' ? 'high' : 'med') + '">' + esc(t) +
+        ' <button type="button" data-rmtag="' + i + '" style="border:none;background:none;color:inherit;cursor:pointer;font-weight:800;margin-left:4px;">×</button></span>'
+      ).join('');
+      box.querySelectorAll('[data-rmtag]').forEach(b => {
+        b.addEventListener('click', async () => {
+          const idx = Number(b.getAttribute('data-rmtag'));
+          const next = (st.riskFactors || []).filter((_, i) => i !== idx);
+          const updated = await Store.updateStudent(st.id, { riskFactors: next, riskScore: next.length * 2 });
+          appState = await Store.load();
+          renderProfileRiskTags(updated);
+          renderAll();
+        });
+      });
+    }
+
+    function initGradeSelectors(st) {
+      const gSel = $('pGradeSelect');
+      const grades = Object.keys(curriculum.grades || {});
+      gSel.innerHTML = grades.map(g => '<option value="' + g + '">' + esc(curriculum.grades[g].label) + '</option>').join('');
+      gSel.value = String(st.grade || 8);
+      populateSubjects(st);
+    }
+
+    function populateSubjects(st) {
+      const g = $('pGradeSelect').value || '8';
+      const sSel = $('pSubjectSelect');
+      const subjs = Object.keys((curriculum.grades[g] && curriculum.grades[g].subjects) || {});
+      sSel.innerHTML = subjs.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+      renderOutcomes(st);
+    }
+
+    function renderOutcomes(st) {
+      const g = $('pGradeSelect').value || '8';
+      const subj = $('pSubjectSelect').value;
+      const list = (curriculum.grades[g] && curriculum.grades[g].subjects && curriculum.grades[g].subjects[subj]) || [];
+      const box = $('pOutcomeList');
+      const states = ['baslanmadi', 'calisiliyor', 'tamamlandi'];
+      const labels = { baslanmadi: 'Başlanmadı', calisiliyor: 'Çalışılıyor', tamamlandi: 'Tamamlandı' };
+      box.innerHTML = list.map((txt, idx) => {
+        const key = g + '|' + subj + '|' + idx;
+        const cur = (st.outcomes && st.outcomes[key]) || 'baslanmadi';
+        return '<div class="outcome-item"><span>' + esc(txt) + '</span>' +
+          '<button type="button" class="status-pill ' + cur + '" data-okey="' + esc(key) + '">' + labels[cur] + '</button></div>';
+      }).join('');
+      box.querySelectorAll('[data-okey]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const key = btn.getAttribute('data-okey');
+          const cur = (st.outcomes && st.outcomes[key]) || 'baslanmadi';
+          const next = states[(states.indexOf(cur) + 1) % states.length];
+          st.outcomes = Object.assign({}, st.outcomes, { [key]: next });
+          await Store.updateStudent(st.id, { outcomes: st.outcomes });
+          appState = await Store.load();
+          renderOutcomes(st);
+          renderAll();
+        });
+      });
+    }
+
+    function renderMeetingTimeline(st) {
+      const box = $('pMeetingTimeline');
+      const list = st.meetings || [];
+      if (!list.length) {
+        box.innerHTML = '<div style="padding:14px;text-align:center;color:var(--muted);font-size:13px;">Henüz görüşme kaydı bulunmuyor.</div>';
+        return;
+      }
+      box.innerHTML = list.map(m =>
+        '<div class="timeline-item">' +
+          '<div class="timeline-head"><strong>' + esc(m.type) + ' · ' + esc(m.date) + '</strong><span>' + esc(m.participant || '') + (m.nextDate ? ' · Sonraki Takip: ' + esc(m.nextDate) : '') + '</span></div>' +
+          '<div style="font-weight:700;margin-bottom:4px;">' + esc(m.topic) + '</div>' +
+          '<div style="font-size:13px;color:var(--muted);margin-bottom:8px;">' + esc(m.decisions || '') + '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn sm sec" data-mtdocx="' + esc(m.id) + '">Veli Görüşme Tutanağı (.docx)</button>' +
+            '<button type="button" class="btn sm ghost" data-mtwa="' + esc(m.id) + '">WhatsApp Özeti Kopyala</button>' +
+            '<button type="button" class="btn sm danger" data-mtdel="' + esc(m.id) + '">Sil</button>' +
+          '</div>' +
+        '</div>'
+      ).join('');
+
+      box.querySelectorAll('[data-mtdocx]').forEach(b => b.addEventListener('click', () => {
+        const m = (st.meetings || []).find(x => x.id === b.getAttribute('data-mtdocx'));
+        if (!m) return;
+        downloadDocx('Veli_Gorusme_Tutanagi_' + st.name.replace(/\s+/g, '_') + '.docx', 'VELİ / PDR GÖRÜŞME TUTANAĞI', [
+          'Öğrenci Adı Soyadı: ' + st.name + '   |   Şube: ' + st.className + (st.schoolNo ? '   |   Okul No: ' + st.schoolNo : ''),
+          'Görüşme Türü: ' + m.type + '   |   Tarih: ' + m.date,
+          'Katılımcı / Veli: ' + (m.participant || '—'),
+          'Görüşme Konusu: ' + m.topic,
+          'Alınan Kararlar ve Eylem Adımları: ' + (m.decisions || '—'),
+          'Sonraki Takip Tarihi: ' + (m.nextDate || 'Belirlenmedi'),
+          '',
+          'Veli İmza: ________________________          Okul Rehber Öğretmeni / PDR İmza: ________________________'
+        ]);
+      }));
+      box.querySelectorAll('[data-mtwa]').forEach(b => b.addEventListener('click', () => {
+        const m = (st.meetings || []).find(x => x.id === b.getAttribute('data-mtwa'));
+        if (!m) return;
+        const msg = 'Sayın Veli, ' + st.name + ' (' + st.className + ') için ' + m.date + ' tarihli ' + m.type + ' özetimiz: Konu: ' + m.topic + '. Kararlar: ' + (m.decisions || '-') + (m.nextDate ? '. Sonraki takip: ' + m.nextDate : '') + '.';
+        navigator.clipboard.writeText(msg).then(() => toast('WhatsApp özeti kopyalandı!'));
+      }));
+      box.querySelectorAll('[data-mtdel]').forEach(b => b.addEventListener('click', async () => {
+        const updated = await Store.deleteMeeting(st.id, b.getAttribute('data-mtdel'));
+        appState = await Store.load();
+        renderMeetingTimeline(updated);
+        renderAll();
+        toast('Görüşme kaydı silindi.');
+      }));
+    }
+
+    function renderBridges(st) {
+      const q = '?ogrenci=' + encodeURIComponent(st.name) + '&sinif=' + encodeURIComponent(st.className);
+      $('pBridgeLinks').innerHTML =
+        '<div class="import-card"><strong>Otomatik BEP &amp; ZEP Oluşturucu</strong><span>Öğrenci bilgileriyle BEP/ZEP formuna geçin (.docx).</span><a class="btn sm" href="otomatik-bep-olusturucu.html' + q + '">BEP Modülüne Git →</a></div>' +
+        '<div class="import-card"><strong>5395 Danışmanlık Tedbiri</strong><span>Danışmanlık tedbiri planı ve EK-1…EK-5 formları (.docx).</span><a class="btn sm" href="danismanlik-tedbiri-formlari.html' + q + '">5395 Modülüne Git →</a></div>' +
+        '<div class="import-card"><strong>Profesyonel Eğitim Koçluğu</strong><span>Haftalık ritim, deneme ve çalışma koçluğuna aktarın.</span><a class="btn sm" href="profesyonel-egitim-koclugu.html' + q + '">Koçluk Paneline Git →</a></div>';
+    }
+
+    // Wire events
+    $('searchInput').addEventListener('input', renderAll);
+    $('riskFilter').addEventListener('change', renderAll);
+    $('sortSelect').addEventListener('change', renderAll);
+
+    $('btnOpenManual').addEventListener('click', () => $('manualModal').classList.add('open'));
+    $('btnCloseManual').addEventListener('click', () => $('manualModal').classList.remove('open'));
+    $('btnCloseProfile').addEventListener('click', () => $('profileModal').classList.remove('open'));
+    $('btnClosePreview').addEventListener('click', () => { $('importPreviewBox').style.display = 'none'; });
+
+    document.querySelectorAll('[data-dtab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-dtab]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.dtab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        $('dtab-' + btn.getAttribute('data-dtab')).classList.add('active');
+      });
+    });
+
+    $('singleStudentForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const factors = $('mRiskText').value.split(',').map(x => x.trim()).filter(Boolean);
+      const res = await Store.upsertStudents([{
+        className: $('mClass').value,
+        schoolNo: $('mNo').value,
+        name: $('mName').value,
+        riskLevel: $('mRiskLevel').value,
+        riskScore: factors.length * 2,
+        riskFactors: factors
+      }]);
+      appState = res.state;
+      e.target.reset();
+      $('manualModal').classList.remove('open');
+      renderAll();
+      toast('Öğrenci eklendi.');
+    });
+
+    $('btnBulkAdd').addEventListener('click', async () => {
+      const list = parseRawLinesToStudents($('bulkPasteInput').value, 'Genel');
+      if (!list.length) { toast('Geçerli satır bulunamadı.'); return; }
+      const res = await Store.upsertStudents(list, { mergeRisk: true });
+      appState = res.state;
+      $('bulkPasteInput').value = '';
+      $('manualModal').classList.remove('open');
+      renderAll();
+      toast(res.added + ' yeni öğrenci eklendi, ' + res.updated + ' güncellendi.');
+    });
+
+    $('btnConfirmImport').addEventListener('click', async () => {
+      const list = parseRawLinesToStudents($('importPreviewText').value, 'Genel');
+      if (!list.length) { toast('Onaylanacak geçerli satır bulunamadı.'); return; }
+      const res = await Store.upsertStudents(list, { mergeRisk: true });
+      appState = res.state;
+      $('importPreviewBox').style.display = 'none';
+      renderAll();
+      toast(res.added + ' öğrenci eklendi, ' + res.updated + ' öğrenci risk/bilgi eşleştirildi.');
+    });
+
+    // 1. OCR Import
+    $('btnPickOcr').addEventListener('click', () => $('ocrFileInput').click());
+    $('ocrFileInput').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      toast('Türkçe OCR başlatılıyor (tarayıcı içi)...');
+      try {
+        const Tesseract = await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js', 'Tesseract');
+        const res = await Tesseract.recognize(file, 'tur');
+        $('importPreviewTitle').textContent = 'OCR Önizleme (' + file.name + ') — Kontrol Edip Onaylayın';
+        $('importPreviewText').value = (res.data && res.data.text || '').trim();
+        $('importPreviewBox').style.display = 'block';
+        toast('OCR tamamlandı, önizlemeyi onaylayın.');
+      } catch (err) { toast('OCR hatası: ' + err.message); }
+    });
+
+    // 2. PDF Import
+    $('btnPickPdf').addEventListener('click', () => $('pdfFileInput').click());
+    $('pdfFileInput').addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (!files.length) return;
+      try {
+        const pdfjsLib = await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', 'pdfjsLib');
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        const lines = [];
+        for (const f of files) {
+          const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+          for (let p = 1; p <= pdf.numPages; p++) {
+            const tc = await (await pdf.getPage(p)).getTextContent();
+            lines.push(tc.items.map(i => i.str).join(' '));
+          }
+        }
+        $('importPreviewTitle').textContent = 'PDF Önizleme — Kontrol Edip Onaylayın';
+        $('importPreviewText').value = lines.join('\n').trim();
+        $('importPreviewBox').style.display = 'block';
+        toast('PDF okundu, önizlemeyi onaylayın.');
+      } catch (err) { toast('PDF hatası: ' + err.message); }
+    });
+
+    // 3. Word (.docx) & Excel (.xlsx / .csv) Import
+    $('btnPickDocXls').addEventListener('click', () => $('docXlsInput').click());
+    $('docXlsInput').addEventListener('change', async e => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = '';
+      if (!files.length) return;
+      const lines = [];
+      try {
+        for (const f of files) {
+          if (/\.docx$/i.test(f.name)) {
+            const mammoth = await loadScriptOnce('https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js', 'mammoth');
+            const r = await mammoth.extractRawText({ arrayBuffer: await f.arrayBuffer() });
+            lines.push(r.value || '');
+          } else {
+            const XLSX = await loadScriptOnce('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js', 'XLSX');
+            const wb = XLSX.read(await f.arrayBuffer(), { type: 'array' });
+            wb.SheetNames.forEach(sn => {
+              const rows = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1 });
+              rows.forEach(row => { if (row && row.length) lines.push(row.join(' ; ')); });
+            });
+          }
+        }
+        $('importPreviewTitle').textContent = 'Word / Excel Önizleme — Kontrol Edip Onaylayın';
+        $('importPreviewText').value = lines.join('\n').trim();
+        $('importPreviewBox').style.display = 'block';
+        toast('Dosya okundu, önizlemeyi onaylayın.');
+      } catch (err) { toast('Dosya okuma hatası: ' + err.message); }
+    });
+
+    // Profile actions
+    $('btnSaveProfile').addEventListener('click', async () => {
+      if (!activeStudentId) return;
+      await Store.updateStudent(activeStudentId, {
+        className: $('pEditClass').value,
+        schoolNo: $('pEditNo').value,
+        name: $('pEditName').value,
+        riskLevel: $('pEditRiskLevel').value,
+        pdrNote: $('pNote').value
+      });
+      appState = await Store.load();
+      renderAll();
+      toast('Öğrenci profili kaydedildi.');
+    });
+
+    $('btnAddRiskTag').addEventListener('click', async () => {
+      const val = $('pNewRiskTag').value.trim();
+      const st = appState.students.find(s => s.id === activeStudentId);
+      if (!val || !st) return;
+      const next = Array.from(new Set([...(st.riskFactors || []), val]));
+      const updated = await Store.updateStudent(st.id, { riskFactors: next, riskScore: next.length * 2, riskLevel: next.length >= 3 ? 'high' : 'med' });
+      $('pNewRiskTag').value = '';
+      appState = await Store.load();
+      renderProfileRiskTags(updated);
+      renderAll();
+    });
+
+    $('pGradeSelect').addEventListener('change', () => {
+      const st = appState.students.find(s => s.id === activeStudentId);
+      if (st) populateSubjects(st);
+    });
+    $('pSubjectSelect').addEventListener('change', () => {
+      const st = appState.students.find(s => s.id === activeStudentId);
+      if (st) renderOutcomes(st);
+    });
+
+    $('btnBuildPlan').addEventListener('click', async () => {
+      const st = appState.students.find(s => s.id === activeStudentId);
+      if (!st) return;
+      const g = $('pGradeSelect').value || String(st.grade || 8);
+      const subjs = (curriculum.grades[g] && curriculum.grades[g].subjects) || {};
+      const pending = [];
+      Object.keys(subjs).forEach(subj => {
+        subjs[subj].forEach((txt, idx) => {
+          const status = (st.outcomes && st.outcomes[g + '|' + subj + '|' + idx]) || 'baslanmadi';
+          if (status !== 'tamamlandi') pending.push(subj + ': ' + txt);
+        });
+      });
+      const days = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+      const planLines = [
+        'Öğrenci: ' + st.name + ' (' + st.className + ' · ' + g + '. Sınıf)',
+        'Haftalık Koçluk Hedefi: Öncelikli ' + Math.min(6, pending.length) + ' eksik kazanımın pekiştirilmesi',
+        ...days.map((d, i) => d + ': ' + (pending[i] || 'Genel tekrar ve 20 dk kitap okuma'))
+      ];
+      $('pPlanText').value = planLines.join('\n');
+      await Store.updateStudent(st.id, { studyPlan: $('pPlanText').value });
+      appState = await Store.load();
+      toast('Haftalık çalışma programı oluşturuldu ve kaydedildi.');
+    });
+
+    $('btnDownloadPlanDocx').addEventListener('click', () => {
+      const st = appState.students.find(s => s.id === activeStudentId);
+      if (!st) return;
+      const lines = ($('pPlanText').value || 'Henüz çalışma programı oluşturulmadı.').split(/\r?\n/);
+      downloadDocx('Calisma_Programi_' + st.name.replace(/\s+/g, '_') + '.docx', 'KİŞİSEL ÇALIŞMA PROGRAMI VE KOÇLUK PLANI', lines);
+    });
+
+    $('meetingForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!activeStudentId) return;
+      await Store.addMeeting(activeStudentId, {
+        type: $('mtType').value,
+        date: $('mtDate').value,
+        participant: $('mtParticipant').value,
+        topic: $('mtTopic').value,
+        decisions: $('mtDecisions').value,
+        nextDate: $('mtNextDate').value
+      });
+      appState = await Store.load();
+      const st = appState.students.find(s => s.id === activeStudentId);
+      e.target.reset();
+      $('mtDate').value = new Date().toISOString().slice(0, 10);
+      renderMeetingTimeline(st);
+      renderAll();
+      toast('Görüşme kaydı zaman çizelgesine eklendi.');
+    });
+
+    // Sample data (6/A, 8/A, 10/B)
+    $('btnLoadSample').addEventListener('click', async () => {
+      const res = await Store.upsertStudents([
+        { className: '6/A', schoolNo: '114', name: 'Ece Demir (Örnek)', riskLevel: 'med', riskScore: 4, riskFactors: ['Akademik Başarısı Düşük', 'Tek çocuk olan'], pdrNote: 'Matematik ve Türkçe okuma hızı desteklenecek.' },
+        { className: '8/A', schoolNo: '208', name: 'Mert Kaya (Örnek)', riskLevel: 'high', riskScore: 8, riskFactors: ['Sürekli devamsız olan', '5395 Danışmanlık Tedbir Kararı Olan', 'Maddi Sıkıntı Yaşayan'], pdrNote: 'Haftalık veli ve LGS koçluk takibi planlandı.' },
+        { className: '10/B', schoolNo: '412', name: 'Zeynep Aydın (Örnek)', riskLevel: 'low', riskScore: 2, riskFactors: ['Ailesinde süreğen hastalığı olan'], pdrNote: 'Sınıf rehber öğretmeni ile aylık izleme.' }
+      ], { mergeRisk: true });
+      appState = res.state;
+      renderAll();
+      toast('3 örnek öğrenci (6/A, 8/A, 10/B) yüklendi.');
+    });
+
+    // Backup / Restore / Clear
+    $('btnExportJson').addEventListener('click', async () => {
+      const json = await Store.exportJson();
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
+      a.download = 'kapsarota-pdr-yedek-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      toast('JSON yedeği indirildi.');
+    });
+    $('btnImportJson').addEventListener('click', () => $('jsonFileInput').click());
+    $('jsonFileInput').addEventListener('change', async e => {
+      const f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      try {
+        appState = await Store.importJson(await f.text());
+        renderAll();
+        toast('Yedek başarıyla geri yüklendi.');
+      } catch (err) { toast('Yedek yükleme hatası: ' + err.message); }
+    });
+    $('btnClearStore').addEventListener('click', async () => {
+      if (!confirm('Tarayıcıdaki tüm yerel PDR öğrenci kayıtları silinsin mi?')) return;
+      appState = await Store.clearAll();
+      selectedClass = 'ALL';
+      renderAll();
+      toast('Tüm yerel veriler temizlendi.');
+    });
+
+    // Boot
+    (async function init() {
+      try {
+        const r = await fetch('data/kademe-kazanimlari.json');
+        if (r.ok) curriculum = await r.json();
+      } catch (_) {}
+      appState = await Store.load();
+      renderAll();
+    })();
+  })();
+  </script>
+</body>
+</html>
