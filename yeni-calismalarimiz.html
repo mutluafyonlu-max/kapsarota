@@ -395,7 +395,7 @@ if(ara){
 }
 
 function downloadDoc(filename, title, bodyHtml){
-  const fullBody='<h1>'+title+'</h1><p style="font-size:9.5pt;color:#555">KapsaRota örnek çalışma taslağıdır. Kurgusal verileri kendi gözlemlerinizle güncelleyin; resmî işlemde kurum formatını esas alın.</p>'+bodyHtml+'<table style="margin-top:16pt;width:100%;border-collapse:collapse"><thead><tr><th>Okul Müdürü / Birim Başkanı</th><th>Rehber Öğretmen / PDR</th><th>Sınıf / Branş Öğretmeni</th><th>Veli / Yasal Temsilci</th></tr></thead><tbody><tr><td style="height:40pt">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table><p style="font-size:8.5pt;color:#555;margin-top:6pt"><strong>Resmî Uyarı:</strong> Bu doküman KapsaRota üzerinden oluşturulan çalışma taslağıdır; kurum onayıyla resmîleştirilir.</p>';
+  const fullBody='<h2>'+title+'</h2><p style="font-size:9.5pt;color:#555">KapsaRota örnek çalışma taslağıdır. Kurgusal verileri kendi gözlemlerinizle güncelleyin; resmî işlemde kurum formatını esas alın.</p>'+bodyHtml+'<table style="margin-top:16pt;width:100%;border-collapse:collapse"><thead><tr><th>Okul Müdürü / Birim Başkanı</th><th>Rehber Öğretmen / PDR</th><th>Sınıf / Branş Öğretmeni</th><th>Veli / Yasal Temsilci</th></tr></thead><tbody><tr><td style="height:40pt">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td></tr></tbody></table><p style="font-size:8.5pt;color:#555;margin-top:6pt"><strong>Resmî Uyarı:</strong> Bu doküman KapsaRota üzerinden oluşturulan çalışma taslağıdır; kurum onayıyla resmîleştirilir.</p>';
   if(window.KR_DOCX && typeof window.KR_DOCX.downloadHtmlAsDocx==='function'){
     window.KR_DOCX.downloadHtmlAsDocx(filename.replace(/\.doc$/i,'.docx'), title, fullBody);
     notify('Gerçek Word (.docx) dosyası indirildi.');
@@ -429,7 +429,7 @@ function bindCaseCards(){
     if(docBtn){docBtn.addEventListener('click',()=>downloadDoc(slug+'.docx',title,cleanCloneHtml()));}
     if(prtBtn){prtBtn.addEventListener('click',()=>{
       if(window.KR_DOCX && typeof window.KR_DOCX.exportPdf==='function'){
-        window.KR_DOCX.exportPdf(title, '<h1>'+title+'</h1>'+cleanCloneHtml(), {landscape:false});
+        window.KR_DOCX.exportPdf(title, '<h2>'+title+'</h2>'+cleanCloneHtml(), {landscape:false});
       }else{
         const area=document.getElementById('krPrintArea');
         area.innerHTML='<h2>'+title+'</h2>'+cleanCloneHtml();

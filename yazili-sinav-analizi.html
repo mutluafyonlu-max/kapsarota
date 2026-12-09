@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Açık Uçlu Yazılı Sınav Analizi Aracı (MEB Word &amp; Excel) | KapsaRota</title>
+  <meta name="description" content="MEB ortak sınav ve açık uçlu klasik yazılılar için soru bazlı başarı yüzdesi, sınıf ortalaması, kazanım analizi ve imzaya hazır Word (.docx) / Excel (.csv) raporu." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.kapsarota.com/yazili-sinav-analizi.html" />
+  <link rel="icon" href="logo.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:site_name" content="KapsaRota" />
+  <meta property="og:title" content="Açık Uçlu Yazılı Sınav Analizi Aracı (MEB Word &amp; Excel) | KapsaRota" />
+  <meta property="og:description" content="Tarayıcı içinde ücretsiz MEB açık uçlu yazılı sınav analizi, soru bazlı başarı grafiği ve Word (.docx) / CSV çıktısı." />
+  <meta property="og:url" content="https://www.kapsarota.com/yazili-sinav-analizi.html" />
+  <meta property="og:image" content="https://www.kapsarota.com/logo.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "KapsaRota MEB Açık Uçlu Yazılı Sınav Analizi Aracı",
+    "url": "https://www.kapsarota.com/yazili-sinav-analizi.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "tr",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
+  }
+  </script>
+  <style>
+    :root { --ink:#2b2030; --wine:#761c4c; --plum:#481332; --rose:#faeef4; --muted:#5c5161; --line:#e8dce4; --paper:#fffcfd; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#faf6f9; color:var(--ink); font:14.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif; }
+    a { color:var(--wine); text-underline-offset:3px; }
+    header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
+    .nav { max-width:1160px; margin:auto; padding:10px 18px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+    .brand { display:flex; align-items:center; gap:8px; margin-right:auto; font-weight:800; font-size:18px; color:var(--plum); text-decoration:none; }
+    .brand img { width:34px; height:34px; border-radius:8px; }
+    .nav a.nl { font-size:13.5px; font-weight:650; text-decoration:none; color:var(--ink); }
+    .wrap { max-width:1160px; margin:auto; padding:18px 16px 56px; }
+    .hero { background:linear-gradient(125deg,var(--plum),var(--wine)); color:#fff; border-radius:18px; padding:clamp(18px,4vw,28px); margin-bottom:14px; }
+    .hero h1 { margin:4px 0 8px; font-size:clamp(22px,3.6vw,30px); line-height:1.2; }
+    .hero p { margin:0; color:#f6e2ee; max-width:74ch; }
+    .panel { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:14px; }
+    .panel h2 { margin:0 0 10px; font-size:17px; color:var(--plum); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; margin-bottom:10px; }
+    input, select, textarea { width:100%; padding:8px 10px; border:1px solid #d9c3d1; border-radius:9px; font:13.5px inherit; background:#fff; color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:10px; border:1px solid var(--wine); background:var(--wine); color:#fff; font:600 13px inherit; cursor:pointer; text-decoration:none; }
+    .btn.sec { background:#fff; color:var(--wine); }
+    .btn.sec:hover { background:var(--rose); }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px; }
+    .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; }
+    .kpi small { color:var(--muted); font-weight:600; display:block; }
+    .kpi strong { font-size:22px; color:var(--plum); }
+    table { width:100%; border-collapse:collapse; font-size:13px; background:#fff; }
+    th, td { border:1px solid var(--line); padding:7px 8px; text-align:left; }
+    th { background:var(--rose); color:var(--plum); }
+    .bar-wrap { background:#f3e8ef; height:10px; border-radius:999px; overflow:hidden; min-width:80px; }
+    .bar-fill { height:100%; background:var(--wine); }
+    footer { border-top:1px solid var(--line); background:#fff; padding:18px; text-align:center; font-size:13px; color:var(--muted); }
+    @media print { header, .no-print { display:none !important; } body { background:#fff; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="index.html"><img src="logo.png" alt="KapsaRota" />KapsaRota</a>
+      <a class="nl" href="deneme-analizi-araci.html">Deneme Analizi</a>
+      <a class="nl" href="zumre-ve-sok-tutanaklari.html">Zümre &amp; ŞÖK</a>
+      <a class="nl" href="pdr-ogrenci-merkezi.html">360° PDR Merkezi</a>
+      <a class="nl" href="site-haritasi.html">Site Haritası</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;">MEB Ortak Sınav &amp; Klasik Yazılı Analizi · %100 Tarayıcı İçi</div>
+      <h1>Açık Uçlu Yazılı Sınav Analizi Aracı (Word &amp; Excel)</h1>
+      <p>Soru bazlı tam puanları ve öğrenci notlarını girin; sistem her sorunun sınıf başarı yüzdesini, en zayıf kazanımları, sınıf ortalamasını hesaplasın ve imzaya hazır <strong>Word (.docx)</strong> / <strong>Excel (.csv)</strong> raporu oluştursun.</p>
+    </section>
+
+    <section class="panel no-print">
+      <h2>1. Sınav Bilgileri ve Soru Puanları</h2>
+      <div class="grid">
+        <input id="sOkul" placeholder="Okul Adı (isteğe bağlı)" value="Atatürk Ortaokulu" />
+        <input id="sDers" placeholder="Ders Adı (ör. 6. Sınıf Matematik)" value="6. Sınıf Matematik" />
+        <input id="sSinif" placeholder="Şube (ör. 6/A)" value="6/A" />
+        <input id="sDonem" placeholder="Dönem / Sınav" value="1. Dönem 1. Yazılı" />
+      </div>
+      <div style="margin-bottom:8px;">
+        <label style="font-size:13px;font-weight:700;color:var(--plum);display:block;margin-bottom:4px;">Soru Tam Puanları (virgülle ayırın, toplam 100 olacak şekilde):</label>
+        <input id="sWeights" value="10, 15, 15, 20, 20, 20" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="font-size:13px;font-weight:700;color:var(--plum);display:block;margin-bottom:4px;">Öğrenci Soru Puanları (Her satır: <code>Ad Soyad ; S1, S2, S3...</code>):</label>
+        <textarea id="sRows" rows="6">Öğrenci 1 ; 10, 12, 15, 16, 10, 18
+Öğrenci 2 ; 8, 10, 12, 8, 6, 14
+Öğrenci 3 ; 10, 15, 15, 20, 18, 20
+Öğrenci 4 ; 5, 8, 6, 10, 4, 8
+Öğrenci 5 ; 10, 14, 12, 15, 12, 16</textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="btnCalc">Analizi Hesapla</button>
+        <button type="button" class="btn sec" id="btnDocx">Word (.docx) Rapor İndir</button>
+        <button type="button" class="btn sec" id="btnCsv">Excel (.csv) İndir</button>
+        <button type="button" class="btn sec" onclick="window.print()">Yazdır / PDF</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><small>Sınava Giren Öğrenci</small><strong id="kCnt">0</strong></div>
+      <div class="kpi"><small>Sınıf Ortalaması</small><strong id="kAvg">0</strong></div>
+      <div class="kpi"><small>Geçme Oranı (≥50)</small><strong id="kPass">%0</strong></div>
+      <div class="kpi"><small>En Zorlanılan Soru</small><strong id="kHard">—</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>2. Soru Bazlı Başarı Analizi (Telafi Önerili)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Soru</th><th>Tam Puan</th><th>Sınıf Ort.</th><th>Başarı %</th><th>Görsel Grafik</th><th>Durum / Telafi Önerisi</th></tr></thead>
+          <tbody id="qBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Öğrenci Puan Özeti</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>#</th><th>Öğrenci</th><th>Soru Puanları</th><th>Toplam Puan</th><th>Durum</th></tr></thead>
+          <tbody id="stBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>KapsaRota · <a href="index.html">Ana Sayfa</a> · <a href="deneme-analizi-araci.html">Deneme Analizi</a> · <a href="veri-guvenligi.html">KVKK</a></footer>
+
+  <script>
+  'use strict';
+  (function(){
+    const $=id=>document.getElementById(id);
+    let lastReport = null;
+
+    function crc32(b){let c=0xffffffff;for(let i=0;i<b.length;i++){c^=b[i];for(let k=0;k<8;k++)c=(c>>>1)^(0xedb88320&-(c&1));}return(c^0xffffffff)>>>0;}
+    function downloadDocx(fn,title,lines){
+      const xe=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const ps=['<w:p><w:r><w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="481332"/></w:rPr><w:t>'+xe(title)+'</w:t></w:r></w:p>',...lines.map(l=>'<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">'+xe(l)+'</w:t></w:r></w:p>')].join('');
+      const entries=[
+        {name:'[Content_Types].xml',content:'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
+        {name:'_rels/.rels',content:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+        {name:'word/document.xml',content:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+ps+'</w:body></w:document>'}
+      ];
+      const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+      for(const e of entries){
+        const nb=enc.encode(e.name),db=enc.encode(e.content),crc=crc32(db);
+        const lh=new Uint8Array(30+nb.length),dv=new DataView(lh.buffer);
+        dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint32(14,crc,true);dv.setUint32(18,db.length,true);dv.setUint32(22,db.length,true);dv.setUint16(26,nb.length,true);lh.set(nb,30);
+        const ch=new Uint8Array(46+nb.length),cdv=new DataView(ch.buffer);
+        cdv.setUint32(0,0x02014b50,true);cdv.setUint16(4,20,true);cdv.setUint16(6,20,true);cdv.setUint32(16,crc,true);cdv.setUint32(20,db.length,true);cdv.setUint32(24,db.length,true);cdv.setUint16(28,nb.length,true);cdv.setUint32(42,off,true);ch.set(nb,46);
+        parts.push(lh,db);cen.push(ch);off+=lh.length+db.length;
+      }
+      const cl=cen.reduce((a,b)=>a+b.length,0),eo=new Uint8Array(22),edv=new DataView(eo.buffer);
+      edv.setUint32(0,0x06054b50,true);edv.setUint16(8,entries.length,true);edv.setUint16(10,entries.length,true);edv.setUint32(12,cl,true);edv.setUint32(16,off,true);
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([...parts,...cen,eo],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));a.download=fn;a.click();
+    }
+
+    function calc(){
+      const weights=$('sWeights').value.split(',').map(x=>Number(x.trim())).filter(x=>x>0);
+      const students=$('sRows').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+        const [nm,rest]=l.split(';');
+        const pts=(rest||'').split(',').map(x=>Math.max(0,Number(x.trim())||0));
+        const total=pts.reduce((a,b)=>a+b,0);
+        return {name:(nm||'Öğrenci').trim(), pts, total};
+      });
+      const n=students.length||1;
+      const avg=(students.reduce((a,s)=>a+s.total,0)/n).toFixed(1);
+      const passPct=Math.round((students.filter(s=>s.total>=50).length/n)*100);
+
+      const qStats=weights.map((w,i)=>{
+        const qAvg=students.reduce((a,s)=>a+(s.pts[i]||0),0)/n;
+        const pct=Math.round((qAvg/w)*100);
+        return {idx:i+1, w, avg:qAvg.toFixed(1), pct};
+      });
+      const hardest=[...qStats].sort((a,b)=>a.pct-b.pct)[0];
+      $('kCnt').textContent=students.length;
+      $('kAvg').textContent=avg;
+      $('kPass').textContent='%'+passPct;
+      $('kHard').textContent=hardest?('Soru '+hardest.idx+' (%'+hardest.pct+')'):'—';
+
+      $('qBody').innerHTML=qStats.map(q=>{
+        const advice=q.pct<50?'Acil kazanım telafisi & ek çalışma':(q.pct<70?'Sınıf içi pekiştirme önerilir':'Hedef başarı sağlandı');
+        return '<tr><td><strong>Soru '+q.idx+'</strong></td><td>'+q.w+'</td><td>'+q.avg+'</td><td><strong>%'+q.pct+'</strong></td><td><div class="bar-wrap"><div class="bar-fill" style="width:'+Math.min(100,q.pct)+'%"></div></div></td><td>'+advice+'</td></tr>';
+      }).join('');
+
+      $('stBody').innerHTML=students.map((s,i)=>
+        '<tr><td>'+(i+1)+'</td><td><strong>'+s.name+'</strong></td><td>'+s.pts.join(' · ')+'</td><td><strong>'+s.total+'</strong></td><td>'+(s.total>=50?'Başarılı':'Destek Gerekli')+'</td></tr>'
+      ).join('');
+      lastReport={weights,students,qStats,avg,passPct};
+    }
+
+    $('btnCalc').addEventListener('click',calc);
+    $('btnDocx').addEventListener('click',()=>{
+      if(!lastReport) calc();
+      const r=lastReport;
+      const lines=[
+        'Okul: '+$('sOkul').value+'   |   Ders: '+$('sDers').value+'   |   Şube: '+$('sSinif').value+'   |   '+$('sDonem').value,
+        'Sınava Giren: '+r.students.length+'   |   Sınıf Ortalaması: '+r.avg+'   |   Geçme Oranı: %'+r.passPct,
+        '',
+        '--- SORU BAZLI BAŞARI ANALİZİ ---',
+        ...r.qStats.map(q=>'Soru '+q.idx+' (Tam Puan: '+q.w+'): Ort. '+q.avg+' · Başarı %'+q.pct+(q.pct<50?' [TELAFİ GEREKLİ]':'')),
+        '',
+        '--- ÖĞRENCİ PUANLARI ---',
+        ...r.students.map((s,i)=>(i+1)+'. '+s.name+' → Toplam: '+s.total+' ('+s.pts.join(', ')+')'),
+        '',
+        'Ders Öğretmeni İmza: ______________________          Okul Müdürü İmza: ______________________'
+      ];
+      downloadDocx('Yazili_Sinav_Analizi_'+($('sSinif').value||'Sinif').replace(/\W+/g,'_')+'.docx','MEB AÇIK UÇLU YAZILI SINAV ANALİZ RAPORU',lines);
+    });
+    $('btnCsv').addEventListener('click',()=>{
+      if(!lastReport) calc();
+      const rows=[['Öğrenci',...lastReport.weights.map((_,i)=>'Soru '+(i+1)),'Toplam'],...lastReport.students.map(s=>[s.name,...s.pts,s.total])];
+      const csv='\ufeff'+rows.map(r=>r.join(';')).join('\n');
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='yazili-sinav-analizi.csv';a.click();
+    });
+    calc();
+  })();
+  </script>
+</body>
+</html>
