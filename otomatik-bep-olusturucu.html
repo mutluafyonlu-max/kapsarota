@@ -357,6 +357,109 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
   })();
   </script>
 
+  <!-- ÖLÇÜLEBİLİR UDA / KDA AMAÇ BANKASI (ERBAABEP ÖTESİ · ÖZEL AMAÇ & .DOCX) -->
+  <section class="no-print" id="krUdaBank" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px;margin-bottom:16px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+      <div>
+        <div class="eyebrow" style="color:#781c50;margin-bottom:2px;">Ölçülebilir UDA / KDA &amp; ZEP Amaç Bankası</div>
+        <h2 style="margin:0;font-size:17px;color:#481332;">Hazır Ölçülebilir Amaç Seç veya Özel Amaç Ekle (.docx)</h2>
+      </div>
+      <select id="ubArea" style="padding:7px 10px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">
+        <option value="okuma">Okuma-Yazma &amp; Türkçe (ÖÖG / Disleksi)</option>
+        <option value="mat">Temel Matematik &amp; Problem Çözme</option>
+        <option value="dikkat">Dikkat, Öz Düzenleme &amp; DEHB</option>
+        <option value="sosyal">Sosyal Beceri, İletişim &amp; Öz Bakım (OSB/Zihinsel)</option>
+        <option value="zep">ZEP / Özel Yetenekli (BİLSEM) Proje &amp; Zenginleştirme</option>
+      </select>
+    </div>
+    <div id="ubCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-bottom:10px;"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+      <input id="ubCustom" placeholder="Kendi ölçülebilir UDA/KDA amacınızı yazın (ör. 5/5 denemede iki basamaklı toplama yapar)" style="flex:1 1 260px;padding:7px 10px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
+      <button type="button" class="btn" id="ubAddCustom" style="padding:7px 11px;font-size:12.5px;">Seçilenlere Ekle</button>
+      <button type="button" class="btn" id="ubExportDocx" style="padding:7px 11px;font-size:12.5px;background:#fff;color:#781c50;border:1px solid #781c50;">Seçili Amaçları Word (.docx) İndir (<span id="ubCnt">0</span>)</button>
+    </div>
+  </section>
+  <script>
+  (function(){
+    const BANK={
+      okuma:[
+        'UDA: Sınıf düzeyindeki kısa metinleri noktalama işaretlerine dikkat ederek akıcı okur. | Ölçüt: %80 | Yöntem: Model Olma & Tekrarlı Okuma',
+        'KDA: Okuduğu 100 kelimelik metinle ilgili 5N1K sorularından en az 4ünü doğru yanıtlar. | Ölçüt: 4/5 | Yöntem: Doğrudan Öğretim',
+        'KDA: Karıştırılan harfleri (b-d, p-q) görsel ipucuyla ayırt eder ve doğru yazar. | Ölçüt: %85 | Yöntem: Çoklu Duyusal Öğretim'
+      ],
+      mat:[
+        'UDA: Günlük yaşamla ilişkili iki işlemli problemleri somut materyal/şema kullanarak çözer. | Ölçüt: 4/5 | Yöntem: Şema Temelli Öğretim',
+        'KDA: Eldeli toplama ve onluk bozarak çıkarma işlemlerini basamak tablosuyla yapar. | Ölçüt: %80 | Yöntem: Doğrudan Öğretim',
+        'KDA: Kesirleri, saatleri ve para hesaplarını günlük alışveriş senaryolarında uygular. | Ölçüt: %85 | Yöntem: Rol Oynama'
+      ],
+      dikkat:[
+        'UDA: 15 dakikalık bireysel etkinlik süresince görsel zamanlayıcı eşliğinde görevde kalır. | Ölçüt: 4/5 gün | Yöntem: Öz İzleme',
+        'KDA: İki aşamalı yazılı ve sözlü yönergeleri sırasıyla bağımsız yerine getirir. | Ölçüt: %80 | Yöntem: İpucu Silikleştirme',
+        'KDA: Ödev ve sınav kağıdını teslim etmeden önce 3 maddelik kontrol listesiyle gözden geçirir. | Ölçüt: %85 | Yöntem: Bilişsel Strateji'
+      ],
+      sosyal:[
+        'UDA: Akran etkileşiminde sıra bekleme, izin isteme ve duygu ifade etme becerilerini sergiler. | Ölçüt: 4/5 gözlem | Yöntem: Sosyal Öykü',
+        'KDA: Yardıma ihtiyaç duyduğunda uygun ses tonuyla öğretmeninden/arkadaşından yardım ister. | Ölçüt: %80 | Yöntem: Video Modelleme',
+        'KDA: Sınıf içi geçişlerde ve teneffüs dönüşlerinde kişisel eşyalarını bağımsız düzenler. | Ölçüt: %85 | Yöntem: Zincirleme'
+      ],
+      zep:[
+        'ZEP-UDA: Disiplinler arası gerçek yaşam problemine yönelik özgün araştırma projesi tasarlar ve sunar. | Yöntem: Proje Tabanlı Öğrenme',
+        'ZEP-KDA: Bilimsel veri ve grafiklerden hipotez kurar, alternatif çözüm senaryolarını savunur. | Yöntem: SCAMPER & Eleştirel Düşünme',
+        'ZEP-KDA: Seçtiği alanda (STEM, edebiyat, sanat) dönem sonu ürün/portfolyo sergisi hazırlar. | Yöntem: Mentörlük & Zenginleştirme'
+      ]
+    };
+    const $=id=>document.getElementById(id);
+    const selected=new Set();
+    function render(){
+      const list=BANK[$('ubArea').value]||[];
+      $('ubCards').innerHTML=list.map((txt,i)=>{
+        const on=selected.has(txt);
+        return '<button type="button" data-idx="'+i+'" style="text-align:left;padding:9px 11px;border-radius:10px;border:1.5px solid '+(on?'#781c50':'#e8dce4')+';background:'+(on?'#faeef4':'#fff')+';font-size:12.5px;color:#2b2030;cursor:pointer;">'+(on?'✓ ':'+ ')+txt+'</button>';
+      }).join('');
+      $('ubCards').querySelectorAll('[data-idx]').forEach(b=>b.addEventListener('click',()=>{
+        const t=list[Number(b.dataset.idx)];
+        if(selected.has(t)) selected.delete(t); else selected.add(t);
+        $('ubCnt').textContent=selected.size;
+        render();
+      }));
+    }
+    $('ubArea')?.addEventListener('change',render);
+    $('ubAddCustom')?.addEventListener('click',()=>{
+      const v=($('ubCustom').value||'').trim();
+      if(!v) return;
+      selected.add('Özel Amaç: '+v);
+      $('ubCustom').value='';
+      $('ubCnt').textContent=selected.size;
+      render();
+    });
+    $('ubExportDocx')?.addEventListener('click',()=>{
+      if(!selected.size){ alert('Önce en az 1 ölçülebilir amaç seçin veya ekleyin.'); return; }
+      const lines=['KapsaRota Ölçülebilir UDA / KDA & ZEP Amaç Listesi','Tarih: '+new Date().toLocaleDateString('tr-TR'),'',...Array.from(selected).map((x,i)=>(i+1)+'. '+x),'','BEP Geliştirme Birimi / Öğretmen İmza: ________________________'];
+      const xe=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const ps=lines.map(l=>'<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">'+xe(l)+'</w:t></w:r></w:p>').join('');
+      const entries=[
+        {name:'[Content_Types].xml',content:'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
+        {name:'_rels/.rels',content:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+        {name:'word/document.xml',content:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+ps+'</w:body></w:document>'}
+      ];
+      function crc32(b){let c=0xffffffff;for(let i=0;i<b.length;i++){c^=b[i];for(let k=0;k<8;k++)c=(c>>>1)^(0xedb88320&-(c&1));}return(c^0xffffffff)>>>0;}
+      const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+      for(const e of entries){
+        const nb=enc.encode(e.name),db=enc.encode(e.content),crc=crc32(db);
+        const lh=new Uint8Array(30+nb.length),dv=new DataView(lh.buffer);
+        dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint32(14,crc,true);dv.setUint32(18,db.length,true);dv.setUint32(22,db.length,true);dv.setUint16(26,nb.length,true);lh.set(nb,30);
+        const ch=new Uint8Array(46+nb.length),cdv=new DataView(ch.buffer);
+        cdv.setUint32(0,0x02014b50,true);cdv.setUint16(4,20,true);cdv.setUint16(6,20,true);cdv.setUint32(16,crc,true);cdv.setUint32(20,db.length,true);cdv.setUint32(24,db.length,true);cdv.setUint16(28,nb.length,true);cdv.setUint32(42,off,true);ch.set(nb,46);
+        parts.push(lh,db);cen.push(ch);off+=lh.length+db.length;
+      }
+      const cl=cen.reduce((a,b)=>a+b.length,0),eo=new Uint8Array(22),edv=new DataView(eo.buffer);
+      edv.setUint32(0,0x06054b50,true);edv.setUint16(8,entries.length,true);edv.setUint16(10,entries.length,true);edv.setUint32(12,cl,true);edv.setUint32(16,off,true);
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([...parts,...cen,eo],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));a.download='Olculebilir_UDA_KDA_Amac_Listesi.docx';a.click();
+    });
+    render();
+  })();
+  </script>
+
   <section class="no-print">
     <div class="eyebrow" style="color:#781c50">1. Adım · Sınıf Düzeyi, Müfredat ve Profil Seçimi</div>
     <h2>Sınıfı, Programı, Tanıyı ve Ders Alanını Belirleyin</h2>

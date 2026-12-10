@@ -600,6 +600,78 @@
   </section>
 
   <main class="kr-wrap">
+    <!-- HIZLI KOÇLUK & 360° PDR SENKRON ÇUBUĞU -->
+    <section id="krCoachQuickBar" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:14px 16px;margin:14px 0;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <strong style="color:#481332;font-size:15px;">⚡ Hızlı Koçluk Takip Çubuğu (360° PDR Senkron &amp; Veli WhatsApp Özeti)</strong>
+        <a href="pdr-ogrenci-merkezi.html" style="font-size:12.5px;font-weight:700;color:#761c4c;">360° PDR Merkezine Git →</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:8px;">
+        <select id="qcStudentSel" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;"><option value="">360° PDR Öğrencisi Seç...</option></select>
+        <input id="qcName" placeholder="Öğrenci Adı (ör. Mert Kaya)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
+        <input id="qcGoal" type="number" min="10" value="350" placeholder="Haftalık Soru Hedefi" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
+        <input id="qcDone" type="number" min="0" value="240" placeholder="Çözülen Soru" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
+      </div>
+      <div style="height:8px;background:#f3e8ef;border-radius:999px;overflow:hidden;margin-bottom:8px;"><div id="qcBar" style="height:100%;width:69%;background:#761c4c;transition:width .2s;"></div></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+        <span id="qcStat" style="font-size:12.5px;color:#5c5161;font-weight:600;">Haftalık hedef tamamlama: %69 (240 / 350 soru)</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" id="qcCopyWa" style="padding:6px 11px;border-radius:8px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">WhatsApp Veli Özeti Kopyala</button>
+          <button type="button" id="qcSavePdr" style="padding:6px 11px;border-radius:8px;border:1px solid #761c4c;background:#fff;color:#761c4c;font-size:12.5px;font-weight:700;cursor:pointer;">360° Dosyaya Kaydet</button>
+        </div>
+      </div>
+    </section>
+    <script src="kr-pdr-store.js"></script>
+    <script>
+    (function(){
+      const $=id=>document.getElementById(id);
+      let pdrStudents=[];
+      function upd(){
+        const g=Math.max(1,Number($('qcGoal').value)||1);
+        const d=Math.max(0,Number($('qcDone').value)||0);
+        const pct=Math.min(100,Math.round((d/g)*100));
+        $('qcBar').style.width=pct+'%';
+        $('qcStat').textContent='Haftalık hedef tamamlama: %'+pct+' ('+d+' / '+g+' soru)';
+      }
+      ['qcGoal','qcDone'].forEach(id=>$(id)?.addEventListener('input',upd));
+      $('qcStudentSel')?.addEventListener('change',()=>{
+        const st=pdrStudents.find(x=>x.id===$('qcStudentSel').value);
+        if(st) $('qcName').value=st.name+' ('+st.className+')';
+      });
+      $('qcCopyWa')?.addEventListener('click',()=>{
+        const nm=$('qcName').value||'Öğrencimiz';
+        const g=$('qcGoal').value||350, d=$('qcDone').value||0;
+        const pct=Math.min(100,Math.round((d/Math.max(1,g))*100));
+        const txt='Sayın Veli, '+nm+' bu hafta '+g+' soru hedefinin '+d+' sorusunu (%'+pct+') tamamlamıştır. Düzenli çalışma ve desteğiniz için teşekkür ederiz. (KapsaRota Eğitim Koçluğu)';
+        navigator.clipboard.writeText(txt).then(()=>{ $('qcStat').textContent='✓ WhatsApp veli özeti panoya kopyalandı!'; });
+      });
+      $('qcSavePdr')?.addEventListener('click',async()=>{
+        const id=$('qcStudentSel').value;
+        if(!id || !window.KapsaPdrStore){ $('qcStat').textContent='Önce 360° PDR listesinden bir öğrenci seçin.'; return; }
+        await window.KapsaPdrStore.addMeeting(id,{
+          type:'Bireysel Öğrenci Görüşmesi',
+          topic:'Haftalık Koçluk & Soru Takibi',
+          decisions:'Haftalık soru hedefi: '+$('qcDone').value+' / '+$('qcGoal').value+' soru tamamlandı.'
+        });
+        $('qcStat').textContent='✓ Haftalık koçluk kaydı 360° PDR dosyasına kaydedildi!';
+      });
+      (async function(){
+        const usp=new URLSearchParams(location.search);
+        if(usp.get('ogrenci')) $('qcName').value=usp.get('ogrenci')+(usp.get('sinif')?' ('+usp.get('sinif')+')':'');
+        if(window.KapsaPdrStore){
+          const st=await window.KapsaPdrStore.load();
+          pdrStudents=st.students||[];
+          const sel=$('qcStudentSel');
+          pdrStudents.forEach(s=>{
+            const o=document.createElement('option');
+            o.value=s.id; o.textContent=s.className+' · '+s.name;
+            sel.appendChild(o);
+          });
+        }
+        upd();
+      })();
+    })();
+    </script>
 
     <!-- KPI ÖZET -->
     <div class="kpi-grid">
