@@ -903,7 +903,62 @@
           recGoal=450; block='40 dk odak + 10 dk mola';
           focus='Yazılı ortalaması ('+avgW+') çok iyi; yeni nesil soru hızı ve deneme stratejisine odaklanın.';
         }
-        return {recGoal,block,focus,avgW,trialPct};
+        // Auto-detect priority focus subjects from writtenRows & trials
+        const focusSubjects = [];
+        if (Array.isArray(s.writtenRows)) {
+          s.writtenRows.forEach(w => {
+            const sc = Number(w.score);
+            if (!Number.isNaN(sc) && sc < 75) focusSubjects.push({ subj: w.subj, reason: 'Yazılı: ' + sc, prio: 100 - sc });
+          });
+        }
+        if (Array.isArray(s.trials)) {
+          s.trials.forEach(t => {
+            const n = parseFloat(t.net);
+            if (t.subj && t.subj !== 'Genel (Toplam)' && !Number.isNaN(n) && n < 14) {
+              focusSubjects.push({ subj: t.subj, reason: (t.label || 'Deneme') + ': ' + n + ' Net', prio: 60 - n });
+            }
+          });
+        }
+        const uniqueFocus = [];
+        const seenSubj = new Set();
+        focusSubjects.sort((a, b) => b.prio - a.prio).forEach(f => {
+          if (!seenSubj.has(f.subj)) { seenSubj.add(f.subj); uniqueFocus.push(f); }
+        });
+
+        return {recGoal,block,focus,avgW,trialPct,focusSubjects:uniqueFocus};
+      }
+
+      function buildTrialChartHtml(s){
+        const trials = Array.isArray(s.trials) ? s.trials.filter(t => t.net !== '' || t.score !== '') : [];
+        if (!trials.length) return '';
+        const vals = trials.map(t => parseFloat(t.net) || parseFloat(t.score) || 0);
+        const maxVal = Math.max(20, ...vals);
+        const colors = ['#761c4c','#0ea5e9','#16a34a','#d97706','#7c3aed','#e11d48'];
+        const bars = trials.map((t, i) => {
+          const v = parseFloat(t.net) || parseFloat(t.score) || 0;
+          const pct = Math.max(8, Math.min(100, Math.round((v / maxVal) * 100)));
+          const unit = t.net !== '' ? ' Net' : ' Puan';
+          const subjTag = (t.subj && t.subj !== 'Genel (Toplam)') ? (' · ' + t.subj) : '';
+          return '<div style="display:flex;flex-direction:column;gap:3px;">'+
+            '<div style="display:flex;justify-content:space-between;font-size:11.5px;color:#334155;">'+
+              '<strong>'+esc(t.label || ((i+1)+'. Deneme'))+esc(subjTag)+'</strong>'+
+              '<span><strong>'+v+unit+'</strong>'+(t.right||t.wrong?' ('+(t.right||0)+'D/'+(t.wrong||0)+'Y)':'')+'</span>'+
+            '</div>'+
+            '<div class="cr-bar-track"><div class="cr-bar-fill" style="width:'+pct+'%;background:'+colors[i%colors.length]+';"></div></div>'+
+          '</div>';
+        }).join('');
+        let trend = '';
+        if (vals.length >= 2) {
+          const diff = (vals[vals.length - 1] - vals[0]).toFixed(1).replace(/\.0$/, '');
+          const up = Number(diff) >= 0;
+          trend = '<span class="cr-badge '+(up?'low':'high')+'">'+(up?'↗ +':'↘ ')+diff+' Gelişim</span>';
+        }
+        return '<div class="cr-compare" style="margin-top:10px;">'+
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">'+
+            '<strong>📊 Deneme Raporlama Grafiği (1., 2., 3. Deneme · Ders Bazlı)</strong>'+trend+
+          '</div>'+
+          '<div style="display:flex;flex-direction:column;gap:8px;">'+bars+'</div>'+
+        '</div>';
       }
 
       function buildSmartAdvice(s){
@@ -919,23 +974,34 @@
           '</div>'
         ):'';
 
+        const focusHtml = plan.focusSubjects.length ? (
+          '<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;color:#78350f;">'+
+            '<strong>🔥 Otomatik Belirlenen Öncelikli Dersler (Çalışma Programına Önerilen):</strong> '+
+            plan.focusSubjects.map(f => '<span class="cr-badge med" style="margin:2px 4px 0 0;">'+esc(f.subj)+' ('+esc(f.reason)+')</span>').join('')+
+          '</div>'
+        ) : '';
+
+        const chartHtml = buildTrialChartHtml(s);
+        const focusParam = plan.focusSubjects.map(f => f.subj).join(',');
+
         box.innerHTML=
           '<div class="cr-advice-head">'+
             '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">'+
-              '<strong style="font-size:15px;color:#0f172a;">'+esc(s.name)+' ('+esc(s.className)+') · Akıllı Koçluk Özeti</strong>'+
+              '<strong style="font-size:15px;color:#0f172a;">'+esc(s.name)+' ('+esc(s.className)+') · Akıllı Koçluk &amp; Raporlama</strong>'+
               '<span class="cr-badge '+esc(s.riskLevel||'clean')+'">'+(rLbl[s.riskLevel]||'Temiz')+'</span>'+
               (s.disability&&s.disability!=='Yok'?'<span class="cr-badge dis cr-sensitive">'+esc(s.disability)+'</span>':'')+
             '</div>'+
             '<div style="display:flex;gap:6px;flex-wrap:wrap;">'+
-              '<a href="calisma-programi-olustur.html?ogrenci='+encodeURIComponent(s.name)+'&sinif='+encodeURIComponent(s.className)+'" class="cr-pill-btn primary">📅 Çalışma Programı Hazırla →</a>'+
+              '<a href="calisma-programi-olustur.html?ogrenci='+encodeURIComponent(s.name)+'&sinif='+encodeURIComponent(s.className)+(focusParam?'&odak='+encodeURIComponent(focusParam):'')+'" class="cr-pill-btn primary">📅 Çalışma Programı Hazırla →</a>'+
               '<button type="button" id="crPrintA4Btn" class="cr-pill-btn">🖨️ A4 Planı Yazdır / PDF</button>'+
             '</div>'+
           '</div>'+
+          focusHtml+
           '<div class="cr-kpi-row">'+
             '<div class="cr-kpi-card"><small>⏱️ Çalışma Ritmi</small><strong>'+esc(plan.block)+'</strong></div>'+
             '<div class="cr-kpi-card"><small>🎯 Haftalık Soru Hedefi</small><strong>'+plan.recGoal+' Soru / Hafta</strong></div>'+
             '<div class="cr-kpi-card"><small>🧭 Odak Stratejisi</small><strong>'+esc(plan.focus)+'</strong></div>'+
-          '</div>'+compHtml;
+          '</div>'+compHtml+chartHtml;
 
         $('crPrintA4Btn')?.addEventListener('click',()=>{
           $('crPrintSheet').innerHTML=
