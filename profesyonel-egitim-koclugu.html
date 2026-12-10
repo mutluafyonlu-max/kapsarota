@@ -1078,12 +1078,24 @@
         const box=$('crTrialRows');
         const idx=box.children.length+1;
         const row=document.createElement('div');
-        row.style.cssText='display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:6px;align-items:center;';
+        row.style.cssText='display:grid;grid-template-columns:1fr 1fr .65fr .65fr .75fr .75fr auto;gap:5px;align-items:center;';
+        const tSubjs=['Genel (Toplam)',...SUBJ_LIST];
+        const opts=tSubjs.map(s=>'<option value="'+esc(s)+'"'+(item?.subj===s?' selected':'')+'>'+esc(s)+'</option>').join('');
         row.innerHTML=
-          '<input data-tf="label" value="'+esc(item?.label||(idx+'. Deneme'))+'" placeholder="'+idx+'. Deneme" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
-          '<input data-tf="net" value="'+esc(item?.net||'')+'" placeholder="Net (ör. 68)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
-          '<input data-tf="score" value="'+esc(item?.score||'')+'" placeholder="Puan (ör. 415)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
-          '<button type="button" style="padding:4px 8px;border:1px solid #fecaca;background:#fff;color:#b91c1c;border-radius:7px;font-size:11.5px;cursor:pointer;">×</button>';
+          '<input data-tf="label" value="'+esc(item?.label||(idx+'. Deneme'))+'" placeholder="'+idx+'. Deneme" style="padding:6px 7px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
+          '<select data-tf="subj" style="padding:6px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;background:#fff;">'+opts+'</select>'+
+          '<input data-tf="right" type="number" min="0" value="'+esc(item?.right||'')+'" placeholder="D" title="Doğru Sayısı" style="padding:6px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
+          '<input data-tf="wrong" type="number" min="0" value="'+esc(item?.wrong||'')+'" placeholder="Y" title="Yanlış Sayısı" style="padding:6px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
+          '<input data-tf="net" value="'+esc(item?.net||'')+'" placeholder="Net" title="Otomatik Net (3Y=1D)" style="padding:6px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;background:#f8fafc;font-weight:700;" />'+
+          '<input data-tf="score" value="'+esc(item?.score||'')+'" placeholder="Puan" style="padding:6px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
+          '<button type="button" style="padding:4px 7px;border:1px solid #fecaca;background:#fff;color:#b91c1c;border-radius:7px;font-size:11.5px;cursor:pointer;">×</button>';
+        const rIn=row.querySelector('[data-tf="right"]'), wIn=row.querySelector('[data-tf="wrong"]'), nIn=row.querySelector('[data-tf="net"]');
+        function calcNet(){
+          const r=parseFloat(rIn.value), w=parseFloat(wIn.value)||0;
+          if(!Number.isNaN(r)){ nIn.value=(r-(w/3)).toFixed(2).replace(/\.00$/,''); }
+        }
+        rIn.addEventListener('input',calcNet);
+        wIn.addEventListener('input',calcNet);
         row.querySelector('button').addEventListener('click',()=>row.remove());
         box.appendChild(row);
       }
@@ -1096,7 +1108,7 @@
 
       function clearForm(){
         ['crEditId','crName','crClass','crNo','crParentPhone','crSiblings','crMother','crFather','crRiskNote','crTrial','crWritten','crTarget'].forEach(id=>$(id).value='');
-        renderTrialRows([{label:'1. Deneme',net:'',score:''},{label:'2. Deneme',net:'',score:''}]);
+        renderTrialRows([{label:'1. Deneme',subj:'Genel (Toplam)',right:'',wrong:'',net:'',score:''},{label:'2. Deneme',subj:'Genel (Toplam)',right:'',wrong:'',net:'',score:''}]);
         renderWrittenRows([{subj:'Türkçe / Edb',exam:'1. Yazılı',score:''},{subj:'Matematik',exam:'1. Yazılı',score:''}]);
         $('crRiskLevel').value='clean'; $('crDisability').value='Yok';
         $('crFamilyFields').hidden=false; $('crExamFields').hidden=false;
@@ -1115,11 +1127,16 @@
         const trialParts=[];
         document.querySelectorAll('#crTrialRows > div').forEach(r=>{
           const label=r.querySelector('[data-tf="label"]').value.trim();
+          const subj=r.querySelector('[data-tf="subj"]').value;
+          const right=r.querySelector('[data-tf="right"]').value.trim();
+          const wrong=r.querySelector('[data-tf="wrong"]').value.trim();
           const net=r.querySelector('[data-tf="net"]').value.trim();
           const score=r.querySelector('[data-tf="score"]').value.trim();
-          if(net||score){
-            trials.push({label:label||'Deneme',net,score});
-            trialParts.push((label||'Deneme')+': '+(net?net+' Net':'')+(net&&score?' / ':'')+(score?score+' Puan':''));
+          if(right||wrong||net||score){
+            trials.push({label:label||'Deneme',subj,right,wrong,net,score});
+            const dy=(right||wrong)?(' ('+(right||0)+'D/'+(wrong||0)+'Y)'):'';
+            const subjTxt=(subj&&subj!=='Genel (Toplam)')?(' '+subj):'';
+            trialParts.push((label||'Deneme')+subjTxt+': '+(net?net+' Net':'')+dy+(score?' · '+score+' Puan':''));
           }
         });
         const trialStr=trialParts.join(' · ')||$('crTrial').value.trim();
