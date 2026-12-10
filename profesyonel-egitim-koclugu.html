@@ -600,11 +600,19 @@
   </section>
 
   <main class="kr-wrap">
+    <!-- ÜST GERİ / MODÜL GEÇİŞ ÇUBUĞU -->
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 6px;">
+      <button type="button" onclick="history.length>1?history.back():location.href='index.html'" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:12.5px;font-weight:700;cursor:pointer;">← Geri Dön</button>
+      <a href="pdr-ogrenci-merkezi.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #e4c7d8;background:#faeef4;color:#481332;font-size:12.5px;font-weight:700;text-decoration:none;">360° PDR Öğrenci Merkezi</a>
+      <a href="risk-haritasi.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:12.5px;font-weight:700;text-decoration:none;">Risk Haritası</a>
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #e2e8f0;background:#fff;color:#334155;font-size:12.5px;font-weight:700;text-decoration:none;">Ana Sayfa</a>
+    </div>
+
     <!-- HIZLI KOÇLUK & 360° PDR SENKRON ÇUBUĞU -->
-    <section id="krCoachQuickBar" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:14px 16px;margin:14px 0;">
+    <section id="krCoachQuickBar" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:14px 16px;margin:8px 0 14px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
         <strong style="color:#481332;font-size:15px;">⚡ Hızlı Koçluk Takip Çubuğu (360° PDR Senkron &amp; Veli WhatsApp Özeti)</strong>
-        <a href="pdr-ogrenci-merkezi.html" style="font-size:12.5px;font-weight:700;color:#761c4c;">360° PDR Merkezine Git →</a>
+        <a href="pdr-ogrenci-merkezi.html" style="font-size:12.5px;font-weight:700;color:#761c4c;text-decoration:underline;">360° PDR Merkezine Git →</a>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:8px;">
         <select id="qcStudentSel" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;"><option value="">360° PDR Öğrencisi Seç...</option></select>
@@ -636,7 +644,10 @@
       ['qcGoal','qcDone'].forEach(id=>$(id)?.addEventListener('input',upd));
       $('qcStudentSel')?.addEventListener('change',()=>{
         const st=pdrStudents.find(x=>x.id===$('qcStudentSel').value);
-        if(st) $('qcName').value=st.name+' ('+st.className+')';
+        if(st){
+          $('qcName').value=st.name+' ('+st.className+')';
+          window.dispatchEvent(new CustomEvent('kr:pdrStudentSelected',{detail:st}));
+        }
       });
       $('qcCopyWa')?.addEventListener('click',()=>{
         const nm=$('qcName').value||'Öğrencimiz';
@@ -1311,6 +1322,38 @@
         clearForm();
         $('crFormWrap').hidden=true;
         render();
+      });
+
+      window.addEventListener('kr:pdrStudentSelected', e => {
+        const st = e.detail;
+        if (!st || !st.name) return;
+        const cls = normClass(st.className);
+        let rec = students.find(x => x.name.toLowerCase() === st.name.toLowerCase() && x.className === cls);
+        if (!rec) {
+          rec = {
+            id: 'kc_' + Date.now().toString(36),
+            name: st.name, className: cls, no: st.schoolNo || '', parentPhone: '',
+            disability: 'Yok', siblings: '', mother: '', father: '',
+            riskLevel: st.riskLevel || 'clean', riskNote: (st.riskFactors || []).join(', '),
+            trial: '', trials: [], written: '', writtenRows: [], target: '',
+            metDone: false, metDate: '', schedule: []
+          };
+          students.unshift(rec);
+          save();
+          render();
+        }
+        // Auto-open Edit / Update form + Smart Coaching & Study Schedule panel
+        $('crEditId').value = rec.id; $('crName').value = rec.name; $('crClass').value = rec.className; $('crNo').value = rec.no || '';
+        $('crParentPhone').value = rec.parentPhone || ''; $('crDisability').value = rec.disability || 'Yok';
+        $('crSiblings').value = rec.siblings || ''; $('crMother').value = rec.mother || ''; $('crFather').value = rec.father || '';
+        $('crRiskLevel').value = rec.riskLevel || 'clean'; $('crRiskNote').value = rec.riskNote || '';
+        $('crTrial').value = rec.trial || ''; $('crWritten').value = rec.written || ''; $('crTarget').value = rec.target || '';
+        renderTrialRows(Array.isArray(rec.trials) && rec.trials.length ? rec.trials : [{label:'1. Deneme',subj:'Genel (Toplam)',right:'',wrong:'',net:'',score:''},{label:'2. Deneme',subj:'Genel (Toplam)',right:'',wrong:'',net:'',score:''}]);
+        renderWrittenRows(Array.isArray(rec.writtenRows) && rec.writtenRows.length ? rec.writtenRows : [{subj:'Türkçe / Edb',exam:'1. Yazılı',score:''},{subj:'Matematik',exam:'1. Yazılı',score:''}]);
+        $('crFamilyFields').hidden = false; $('crExamFields').hidden = false;
+        $('crFormWrap').hidden = false;
+        buildSmartAdvice(rec);
+        $('krCoachRegPanel')?.scrollIntoView({behavior:'smooth', block:'start'});
       });
 
       $('crClassFilter')?.addEventListener('change',render);
