@@ -787,8 +787,25 @@
         </div>
         <div id="crExamFields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:10px;">
           <input id="crTrial" placeholder="Son Deneme (ör. LGS Deneme-2: 68 Net / 415 Puan)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
-          <input id="crWritten" placeholder="Yazılı Notları (ör. Mat:80, Tr:90, Fen:85)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
           <input id="crTarget" placeholder="Hedef Okul / Bölüm (ör. Fen Lisesi)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <div style="grid-column:1/-1;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;">
+            <div style="font-size:12px;font-weight:700;color:#481332;margin-bottom:6px;">Tüm Dersler Yazılı Notları (0–100 · İsteğe Bağlı)</div>
+            <div id="crSubjGrades" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;">
+              <input type="number" min="0" max="100" data-subj="Türkçe/Edb" placeholder="Türkçe / Edb" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Matematik" placeholder="Matematik" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Fen" placeholder="Fen Bilimleri" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Sosyal/İnkılap" placeholder="Sosyal / İnkılap" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="İngilizce" placeholder="İngilizce" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Din Kültürü" placeholder="Din Kültürü" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Fizik" placeholder="Fizik (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Kimya" placeholder="Kimya (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Biyoloji" placeholder="Biyoloji (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Tarih" placeholder="Tarih (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Coğrafya" placeholder="Coğrafya (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+              <input type="number" min="0" max="100" data-subj="Diğer" placeholder="Diğer / Seçmeli" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+            </div>
+            <input id="crWritten" type="hidden" value="" />
+          </div>
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -1022,6 +1039,9 @@
           $('crSiblings').value=s.siblings||''; $('crMother').value=s.mother||''; $('crFather').value=s.father||'';
           $('crRiskLevel').value=s.riskLevel||'clean'; $('crRiskNote').value=s.riskNote||'';
           $('crTrial').value=s.trial||''; $('crWritten').value=s.written||''; $('crTarget').value=s.target||'';
+          document.querySelectorAll('#crSubjGrades [data-subj]').forEach(el=>{
+            el.value=(s.writtenMap && s.writtenMap[el.dataset.subj])||'';
+          });
           $('crFamilyFields').hidden=false; $('crExamFields').hidden=false;
           $('crFormWrap').hidden=false;
         }));
@@ -1039,6 +1059,7 @@
 
       function clearForm(){
         ['crEditId','crName','crClass','crNo','crParentPhone','crSiblings','crMother','crFather','crRiskNote','crTrial','crWritten','crTarget'].forEach(id=>$(id).value='');
+        document.querySelectorAll('#crSubjGrades [data-subj]').forEach(el=>{ el.value=''; });
         $('crRiskLevel').value='clean'; $('crDisability').value='Yok';
         $('crFamilyFields').hidden=false; $('crExamFields').hidden=false;
       }
@@ -1052,6 +1073,13 @@
         const name=($('crName').value||'').trim();
         const cls=normClass($('crClass').value);
         if(!name||!$('crClass').value.trim()){ $('crFormMsg').style.color='#b91c1c'; $('crFormMsg').textContent='Lütfen Ad Soyad ve Şube (ör. 8/E) girin.'; return; }
+        const writtenMap={};
+        const writtenParts=[];
+        document.querySelectorAll('#crSubjGrades [data-subj]').forEach(el=>{
+          const v=String(el.value||'').trim();
+          if(v!==''){ writtenMap[el.dataset.subj]=v; writtenParts.push(el.dataset.subj+': '+v); }
+        });
+        const writtenStr=writtenParts.join(', ')||$('crWritten').value.trim();
         const editId=$('crEditId').value;
         const rec={
           id:editId||('kc_'+Date.now().toString(36)),
@@ -1059,7 +1087,7 @@
           disability:$('crDisability').value,
           siblings:$('crSiblings').value.trim(), mother:$('crMother').value.trim(), father:$('crFather').value.trim(),
           riskLevel:$('crRiskLevel').value, riskNote:$('crRiskNote').value.trim(),
-          trial:$('crTrial').value.trim(), written:$('crWritten').value.trim(), target:$('crTarget').value.trim()
+          trial:$('crTrial').value.trim(), written:writtenStr, writtenMap, target:$('crTarget').value.trim()
         };
         const idx=students.findIndex(x=>x.id===rec.id);
         if(idx>=0) students[idx]=rec; else students.unshift(rec);
