@@ -673,39 +673,97 @@
     })();
     </script>
 
-    <!-- ÖĞRENCİ KAYIT & OTOMATİK SINIF/ŞUBE KOÇLUK ARŞİVİ -->
-    <section id="krCoachRegPanel" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px;margin:0 0 16px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+    <!-- ÖĞRENCİ KAYIT & OTOMATİK SINIF/ŞUBE KOÇLUK ARŞİVİ (GLOBAL SAAS UX) -->
+    <style>
+      #krCoachRegPanel { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:18px; margin:0 0 18px; box-shadow:0 4px 18px rgba(15,23,42,.04); }
+      .cr-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; }
+      .cr-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+      .cr-pill-btn { display:inline-flex; align-items:center; gap:6px; padding:7px 12px; border-radius:10px; border:1px solid #e2e8f0; background:#fff; color:#334155; font-size:12.5px; font-weight:650; cursor:pointer; text-decoration:none; transition:background .15s,border-color .15s; }
+      .cr-pill-btn:hover { background:#f8fafc; border-color:#cbd5e1; }
+      .cr-pill-btn.active { background:#fef2f2; border-color:#fecaca; color:#b91c1c; }
+      .cr-pill-btn.primary { background:#761c4c; border-color:#761c4c; color:#fff; }
+      .cr-pill-btn.primary:hover { background:#481332; border-color:#481332; }
+      .cr-dot { width:8px; height:8px; border-radius:50%; display:inline-block; background:#94a3b8; }
+      .cr-dot.online { background:#16a34a; box-shadow:0 0 0 3px rgba(22,163,74,.18); }
+
+      /* 1. KVKK Privacy Blur */
+      #krCoachRegPanel.privacy-on .cr-sensitive { filter:blur(5px); transition:filter .15s ease; cursor:help; }
+      #krCoachRegPanel.privacy-on .cr-sensitive:hover { filter:none; }
+
+      /* 3. SaaS KPI Advice Cards & Pastel Badges */
+      .cr-advice-wrap { background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:16px; margin-bottom:14px; }
+      .cr-advice-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+      .cr-kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-bottom:12px; }
+      .cr-kpi-card { background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:12px 14px; box-shadow:0 2px 6px rgba(15,23,42,.03); }
+      .cr-kpi-card small { display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px; }
+      .cr-kpi-card strong { display:block; font-size:14.5px; color:#0f172a; line-height:1.35; }
+      .cr-badge { display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; }
+      .cr-badge.dis { background:#f3e8ff; color:#6b21a8; }
+      .cr-badge.high { background:#fef2f2; color:#b91c1c; }
+      .cr-badge.med { background:#fffbeb; color:#b45309; }
+      .cr-badge.low { background:#f0fdf4; color:#15803d; }
+      .cr-badge.clean { background:#f1f5f9; color:#475569; }
+
+      .cr-compare { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:10px 12px; font-size:12px; color:#475569; }
+      .cr-bar-row { display:flex; align-items:center; gap:8px; margin-top:5px; }
+      .cr-bar-track { flex:1; height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+      .cr-bar-fill { height:100%; border-radius:999px; }
+
+      /* 2. WhatsApp Popover */
+      .cr-wa-wrap { position:relative; display:inline-block; }
+      .cr-wa-pop { position:absolute; bottom:110%; left:0; min-width:220px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; box-shadow:0 10px 28px rgba(15,23,42,.14); padding:6px; z-index:40; display:none; flex-direction:column; gap:4px; }
+      .cr-wa-pop.open { display:flex; }
+      .cr-wa-pop a { display:block; padding:7px 9px; border-radius:8px; font-size:12px; font-weight:650; color:#1e293b; text-decoration:none; }
+      .cr-wa-pop a:hover { background:#f0fdf4; color:#166534; }
+
+      /* 4. A4 Print Sheet */
+      #crPrintSheet { display:none; }
+      @media print {
+        body.cr-printing * { visibility:hidden !important; }
+        body.cr-printing #crPrintSheet, body.cr-printing #crPrintSheet * { visibility:visible !important; }
+        body.cr-printing #crPrintSheet { display:block !important; position:fixed; inset:0; background:#fff; padding:24mm 18mm; color:#0f172a; font:13.5px/1.6 system-ui,sans-serif; z-index:9999; }
+      }
+    </style>
+
+    <section id="krCoachRegPanel">
+      <div class="cr-toolbar">
         <div>
-          <strong style="color:#481332;font-size:16px;display:block;">📋 Öğrenci Kayıt Ekranı, Akıllı Koçluk &amp; Otomatik Şube Arşivi</strong>
-          <span style="font-size:12.5px;color:#5c5161;">Şubeyi yazdığınızda (ör. <strong>8/E</strong>) sınıf klasörü otomatik oluşur; deneme/yazılı ve engel düzeyine göre en uygun koçluk önerisi üretilir.</span>
+          <strong style="color:#0f172a;font-size:16.5px;display:block;">Öğrenci Kayıt Ekranı, Akıllı Koçluk &amp; Otomatik Şube Arşivi</strong>
+          <span style="font-size:12.5px;color:#64748b;">Şubeyi yazdığınızda (ör. <strong>8/E</strong>) sınıf klasörü otomatik oluşur; deneme/yazılıya göre akıllı koçluk kartları hazırlanır.</span>
         </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <a id="crCloudLink" href="panel.html?v=53" style="padding:7px 11px;border-radius:9px;border:1px solid #d9c3d1;background:#fff;color:#481332;font-size:12px;font-weight:700;text-decoration:none;">☁️ Üye Girişi / Öğrencilerim</a>
-          <button type="button" id="crToggleForm" style="padding:7px 12px;border-radius:9px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">+ Yeni Öğrenci Kaydet</button>
+        <div class="cr-actions">
+          <button type="button" id="crPrivacyBtn" class="cr-pill-btn" title="KVKK Ekran Gizliliği (Engel ve Veli Tel gizle)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="crPrivacyLbl">Gizlilik Modu</span>
+          </button>
+          <a id="crCloudLink" href="panel.html?v=53" class="cr-pill-btn">
+            <span id="crCloudDot" class="cr-dot"></span>
+            <span id="crCloudLbl">Üye Girişi / Bulut Arşivi</span>
+          </a>
+          <button type="button" id="crToggleForm" class="cr-pill-btn primary">+ Yeni Öğrenci Kaydet</button>
         </div>
       </div>
 
       <!-- KAYIT FORMU (ADIM ADIM + ŞİMDİLİK ATLA) -->
-      <div id="crFormWrap" hidden style="background:#faeef4;border:1px solid #e4c7d8;border-radius:12px;padding:14px;margin-bottom:12px;">
+      <div id="crFormWrap" hidden style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:14px;">
         <input type="hidden" id="crEditId" value="" />
         <div style="font-size:12.5px;font-weight:800;color:#481332;margin-bottom:6px;">1. Temel, Şube &amp; İletişim Bilgisi</div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
-          <input id="crName" placeholder="Öğrenci Adı Soyadı *" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
-          <input id="crClass" placeholder="Şube / Sınıf * (ör. 8/E)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
-          <input id="crNo" placeholder="Okul No (isteğe bağlı)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
-          <input id="crParentPhone" type="tel" placeholder="Veli Cep No (05XX...)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
+          <input id="crName" placeholder="Öğrenci Adı Soyadı *" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <input id="crClass" placeholder="Şube / Sınıf * (ör. 8/E)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <input id="crNo" placeholder="Okul No (isteğe bağlı)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <input id="crParentPhone" type="tel" placeholder="Veli Cep No (05XX...)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <span style="font-size:12.5px;font-weight:800;color:#481332;">2. Aile, Kardeş, Engel Düzeyi &amp; Risk Bilgileri</span>
-          <button type="button" id="crSkipFamily" style="padding:3px 9px;border-radius:999px;border:1px solid #d9c3d1;background:#fff;color:#5c5161;font-size:11.5px;font-weight:700;cursor:pointer;">Şimdilik Atla →</button>
+          <button type="button" id="crSkipFamily" class="cr-pill-btn" style="padding:3px 9px;font-size:11.5px;">Şimdilik Atla →</button>
         </div>
         <div id="crFamilyFields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
-          <input id="crSiblings" type="number" min="0" placeholder="Kaç Kardeş? (ör. 2)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
-          <input id="crMother" placeholder="Anne Bilgisi (Meslek / Eğitim)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
-          <input id="crFather" placeholder="Baba Bilgisi (Meslek / Eğitim)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
-          <select id="crDisability" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">
+          <input id="crSiblings" type="number" min="0" placeholder="Kaç Kardeş? (ör. 2)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <input id="crMother" placeholder="Anne Bilgisi (Meslek / Eğitim)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <input id="crFather" placeholder="Baba Bilgisi (Meslek / Eğitim)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <select id="crDisability" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
             <option value="Yok">Engel / Özel Gereksinim: Yok</option>
             <option value="ÖÖG / Disleksi">Özel Öğrenme Güçlüğü (ÖÖG / Disleksi)</option>
             <option value="DEHB">Dikkat Eksikliği ve Hiperaktivite (DEHB)</option>
@@ -714,45 +772,49 @@
             <option value="İşitme / Görme / Bedensel">İşitme / Görme / Bedensel Yetersizlik</option>
             <option value="Özel Yetenekli (ZEP/BİLSEM)">Özel Yetenekli (ZEP / BİLSEM)</option>
           </select>
-          <select id="crRiskLevel" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">
+          <select id="crRiskLevel" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;">
             <option value="clean">Risk Durumu: Belirtilmedi / Temiz</option>
             <option value="low">Risk: Düşük</option>
             <option value="med">Risk: Orta</option>
             <option value="high">Risk: Yüksek (Öncelikli)</option>
           </select>
-          <input id="crRiskNote" placeholder="Kardeş / Aile / Risk Notu" style="grid-column:1/-1;padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
+          <input id="crRiskNote" placeholder="Kardeş / Aile / Risk Notu" style="grid-column:1/-1;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
         </div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
           <span style="font-size:12.5px;font-weight:800;color:#481332;">3. Deneme &amp; Yazılı Bilgileri</span>
-          <button type="button" id="crSkipExam" style="padding:3px 9px;border-radius:999px;border:1px solid #d9c3d1;background:#fff;color:#5c5161;font-size:11.5px;font-weight:700;cursor:pointer;">Şimdilik Atla →</button>
+          <button type="button" id="crSkipExam" class="cr-pill-btn" style="padding:3px 9px;font-size:11.5px;">Şimdilik Atla →</button>
         </div>
         <div id="crExamFields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:10px;">
-          <input id="crTrial" placeholder="Son Deneme (ör. LGS Deneme-2: 68 Net / 415 Puan)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
-          <input id="crWritten" placeholder="Yazılı Notları (ör. Mat:80, Tr:90, Fen:85)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
-          <input id="crTarget" placeholder="Hedef Okul / Bölüm (ör. Fen Lisesi)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
+          <input id="crTrial" placeholder="Son Deneme (ör. LGS Deneme-2: 68 Net / 415 Puan)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <input id="crWritten" placeholder="Yazılı Notları (ör. Mat:80, Tr:90, Fen:85)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          <input id="crTarget" placeholder="Hedef Okul / Bölüm (ör. Fen Lisesi)" style="padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button type="button" id="crSaveBtn" style="padding:8px 14px;border-radius:9px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">Öğrenciyi Kaydet</button>
-          <button type="button" id="crCancelBtn" style="padding:8px 12px;border-radius:9px;border:1px solid #d9c3d1;background:#fff;color:#5c5161;font-size:13px;font-weight:600;cursor:pointer;">Vazgeç</button>
+          <button type="button" id="crSaveBtn" class="cr-pill-btn primary">Öğrenciyi Kaydet</button>
+          <button type="button" id="crCancelBtn" class="cr-pill-btn">Vazgeç</button>
           <span id="crFormMsg" style="font-size:12.5px;color:#15803d;font-weight:700;"></span>
         </div>
       </div>
 
-      <!-- AKILLI KOÇLUK ÖNERİ KUTUSU (DENEME & YAZILIYA GÖRE) -->
-      <div id="crSmartAdvice" hidden style="background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid #15803d;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:13px;color:#14532d;"></div>
+      <!-- 3. PROFESYONEL KOÇLUK PANELİ KARTLARI (KPI + ROZET + KARŞILAŞTIRMA + A4 YAZDIR) -->
+      <div id="crSmartAdvice" class="cr-advice-wrap" hidden></div>
 
       <!-- OTOMATİK ŞUBE AÇILIR KUTUSU & KAYITLI ÖĞRENCİ LİSTESİ -->
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
-        <label style="font-size:13px;font-weight:700;color:#481332;">Şube Seç:</label>
-        <select id="crClassFilter" style="padding:7px 10px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;min-width:150px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+        <label style="font-size:13px;font-weight:700;color:#334155;">Şube Seç:</label>
+        <select id="crClassFilter" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;min-width:155px;background:#fff;">
           <option value="ALL">Tüm Şubeler (0)</option>
         </select>
-        <input id="crSearch" type="search" placeholder="Kayıtlı öğrenci ara..." style="flex:1 1 180px;padding:7px 10px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
+        <input id="crSearch" type="search" placeholder="Kayıtlı öğrenci ara..." style="flex:1 1 180px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
       </div>
-      <div id="crStudentList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;"></div>
+      <div id="crStudentList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;"></div>
     </section>
+
+    <!-- 4. A4 YAZDIRILABİLİR ÖĞRENCİ KOÇLUK ÖZETİ -->
+    <div id="crPrintSheet" aria-hidden="true"></div>
+
     <script>
     (function(){
       const KEY='kr_kocluk_ogrenciler_v1';
@@ -765,18 +827,28 @@
         return m?(m[1]+'/'+m[2]):(raw||'GENEL');
       }
       function fmtWaPhone(p){
-        const d=String(p||'').replace(/\D/g,'');
+        let d=String(p||'').replace(/\D/g,'');
+        if(d.startsWith('0')) d=d.slice(1);
         if(d.length===10 && d.startsWith('5')) return '90'+d;
-        if(d.length===11 && d.startsWith('05')) return '9'+d;
         if(d.length===12 && d.startsWith('905')) return d;
         return '';
       }
-      // Check member session for cloud archive link
+
+      // 1. Privacy Toggle
+      $('crPrivacyBtn')?.addEventListener('click',()=>{
+        const panel=$('krCoachRegPanel');
+        const on=panel.classList.toggle('privacy-on');
+        $('crPrivacyBtn').classList.toggle('active',on);
+        $('crPrivacyLbl').textContent=on?'Gizlilik Aktif':'Gizlilik Modu';
+      });
+
+      // 5. Status-aware Cloud Archive Bridge
       try{
         const s=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
         if(s?.access_token && Number(s.expires_at)*1000>Date.now()){
-          const cl=$('crCloudLink');
-          if(cl){ cl.href='ogrenci-arsivi.html'; cl.textContent='☁️ Öğrencilerim (Bulut Arşivi Aktif)'; cl.style.borderColor='#86efac'; cl.style.color='#166534'; }
+          $('crCloudLink').href='ogrenci-arsivi.html';
+          $('crCloudDot').classList.add('online');
+          $('crCloudLbl').textContent='Öğrencilerim (Bulut Aktif)';
         }
       }catch(_){}
 
@@ -784,34 +856,85 @@
       function load(){ try{ const r=localStorage.getItem(KEY); if(r){ const p=JSON.parse(r); if(Array.isArray(p)) students=p; } }catch(_){} }
       function save(){ try{ localStorage.setItem(KEY, JSON.stringify(students)); }catch(_){} }
 
-      function buildSmartAdvice(s){
-        const nums=(String(s.written||'')+' '+String(s.trial||'')).match(/\d+(?:[.,]\d+)?/g)||[];
+      function computePlan(s){
         const writtenNums=(String(s.written||'').match(/\b\d{2,3}\b/g)||[]).map(Number).filter(n=>n<=100);
         const avgW=writtenNums.length?Math.round(writtenNums.reduce((a,b)=>a+b,0)/writtenNums.length):null;
+        const trialMatch=String(s.trial||'').match(/(\d{2,3})\s*(?:puan|net|%)/i);
+        let trialPct=null;
+        if(trialMatch){
+          const v=Number(trialMatch[1]);
+          trialPct=v>100?Math.min(100,Math.round((v/500)*100)):Math.min(100,v);
+        }
         const dis=s.disability||'Yok';
         let recGoal=300, block='25 dk çalışma + 5 dk mola', focus='Düzenli konu tekrarı ve haftalık 1 deneme analizi.';
         if(dis!=='Yok' && !/ZEP/i.test(dis)){
-          recGoal=120; block='15 dk kısa blok + 5 dk hareket molası (BEP/Uyarlama)';
-          focus='Görsel şema, kısa yönergeler ve BEP kazanım öncelikli pekiştirme.';
+          recGoal=120; block='15 dk kısa blok + 5 dk hareket molası';
+          focus='Görsel şema, kısa yönergeler ve bireysel kazanım öncelikli pekiştirme.';
         } else if(/ZEP/i.test(dis)){
           recGoal=450; block='35 dk derin çalışma + 10 dk mola';
           focus='Üst düzey yeni nesil sorular, proje tabanlı zenginleştirme ve süre yönetimi.';
         } else if(avgW!==null && avgW<60){
           recGoal=180; block='20 dk temel konu + 10 soru çözümü';
-          focus='Yazılı ortalaması ('+avgW+') temel konu eksiğine işaret ediyor; önce okul defteri/temel kazanım tekrarı.';
+          focus='Yazılı ortalaması ('+avgW+') temel konu eksiğine işaret ediyor; önce okul defteri ve temel kazanım tekrarı.';
         } else if(avgW!==null && avgW>=85){
           recGoal=450; block='40 dk odak + 10 dk mola';
           focus='Yazılı ortalaması ('+avgW+') çok iyi; yeni nesil soru hızı ve deneme stratejisine odaklanın.';
         }
-        if($('qcGoal')) $('qcGoal').value=recGoal;
+        return {recGoal,block,focus,avgW,trialPct};
+      }
+
+      function buildSmartAdvice(s){
+        const plan=computePlan(s);
+        if($('qcGoal')) $('qcGoal').value=plan.recGoal;
+        const rLbl={high:'Yüksek Risk',med:'Orta Risk',low:'Düşük Risk',clean:'Temiz'};
         const box=$('crSmartAdvice');
         box.hidden=false;
+        const compHtml=(plan.avgW!==null || plan.trialPct!==null)?(
+          '<div class="cr-compare"><strong>Yazılı &amp; Deneme Performans Karşılaştırması</strong>'+
+          (plan.avgW!==null?'<div class="cr-bar-row"><span style="width:90px;">Yazılı Ort. (%'+plan.avgW+')</span><div class="cr-bar-track"><div class="cr-bar-fill" style="width:'+plan.avgW+'%;background:#761c4c;"></div></div></div>':'')+
+          (plan.trialPct!==null?'<div class="cr-bar-row"><span style="width:90px;">Deneme (%'+plan.trialPct+')</span><div class="cr-bar-track"><div class="cr-bar-fill" style="width:'+plan.trialPct+'%;background:#0ea5e9;"></div></div></div>':'')+
+          '</div>'
+        ):'';
+
         box.innerHTML=
-          '<strong>🎯 '+esc(s.name)+' ('+esc(s.className)+') İçin Akıllı Koçluk Önerisi:</strong><br/>'+
-          '• <strong>Önerilen Çalışma Ritmi:</strong> '+block+' · <strong>Haftalık Soru Hedefi:</strong> '+recGoal+' soru<br/>'+
-          '• <strong>Odak Stratejisi:</strong> '+focus+
-          (s.riskLevel==='high'?'<br/>• <strong style="color:#b91c1c;">Risk Uyarısı:</strong> Yüksek riskli öğrenci — haftalık bireysel PDR ve veli iletişimini önceliklendirin.':'');
+          '<div class="cr-advice-head">'+
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">'+
+              '<strong style="font-size:15px;color:#0f172a;">'+esc(s.name)+' ('+esc(s.className)+') · Akıllı Koçluk Özeti</strong>'+
+              '<span class="cr-badge '+esc(s.riskLevel||'clean')+'">'+(rLbl[s.riskLevel]||'Temiz')+'</span>'+
+              (s.disability&&s.disability!=='Yok'?'<span class="cr-badge dis cr-sensitive">'+esc(s.disability)+'</span>':'')+
+            '</div>'+
+            '<button type="button" id="crPrintA4Btn" class="cr-pill-btn">🖨️ A4 Planı Yazdır / PDF</button>'+
+          '</div>'+
+          '<div class="cr-kpi-row">'+
+            '<div class="cr-kpi-card"><small>⏱️ Çalışma Ritmi</small><strong>'+esc(plan.block)+'</strong></div>'+
+            '<div class="cr-kpi-card"><small>🎯 Haftalık Soru Hedefi</small><strong>'+plan.recGoal+' Soru / Hafta</strong></div>'+
+            '<div class="cr-kpi-card"><small>🧭 Odak Stratejisi</small><strong>'+esc(plan.focus)+'</strong></div>'+
+          '</div>'+compHtml;
+
+        $('crPrintA4Btn')?.addEventListener('click',()=>{
+          $('crPrintSheet').innerHTML=
+            '<div style="border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">'+
+              '<div><h2 style="margin:0;color:#481332;">KİŞİSEL EĞİTİM KOÇLUĞU &amp; ÇALIŞMA PLANI</h2><div style="font-size:12px;color:#64748b;">KapsaRota · Veli ve Öğrenci Bilgilendirme Özeti</div></div>'+
+              '<div style="font-size:12px;color:#475569;">Tarih: '+new Date().toLocaleDateString('tr-TR')+'</div>'+
+            '</div>'+
+            '<p><strong>Öğrenci:</strong> '+esc(s.name)+' &nbsp;|&nbsp; <strong>Şube:</strong> '+esc(s.className)+(s.target?' &nbsp;|&nbsp; <strong>Hedef:</strong> '+esc(s.target):'')+'</p>'+
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0;">'+
+              '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;"><strong>Önerilen Çalışma Ritmi</strong><div>'+esc(plan.block)+'</div></div>'+
+              '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;"><strong>Haftalık Soru Hedefi</strong><div>'+plan.recGoal+' Soru</div></div>'+
+            '</div>'+
+            '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:14px;"><strong>Haftalık Odak Stratejisi</strong><div>'+esc(plan.focus)+'</div></div>'+
+            (s.trial||s.written?'<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:18px;"><strong>Güncel Akademik Durum</strong>'+(s.trial?'<div>Deneme: '+esc(s.trial)+'</div>':'')+(s.written?'<div>Yazılılar: '+esc(s.written)+'</div>':'')+'</div>':'')+
+            '<div style="border:1px dashed #94a3b8;border-radius:8px;padding:14px;min-height:80px;margin-bottom:28px;"><strong>Eğitim Koçu / Rehber Öğretmen Notu:</strong></div>'+
+            '<div style="display:flex;justify-content:space-between;margin-top:24px;font-size:12.5px;"><span>Öğrenci İmza: ___________________</span><span>Veli İmza: ___________________</span><span>Koç / PDR İmza: ___________________</span></div>';
+          document.body.classList.add('cr-printing');
+          window.print();
+          setTimeout(()=>document.body.classList.remove('cr-printing'),400);
+        });
       }
+
+      document.addEventListener('click',e=>{
+        if(!e.target.closest('.cr-wa-wrap')) document.querySelectorAll('.cr-wa-pop.open').forEach(el=>el.classList.remove('open'));
+      });
 
       function render(){
         const sel=$('crClassFilter');
@@ -825,34 +948,44 @@
         const list=students.filter(s=>(sel.value==='ALL'||s.className===sel.value)&&(!q||(s.name+' '+s.className+' '+s.trial+' '+s.written+' '+(s.disability||'')).toLocaleLowerCase('tr-TR').includes(q)));
         const box=$('crStudentList');
         if(!list.length){
-          box.innerHTML='<div style="grid-column:1/-1;padding:16px;text-align:center;color:#5c5161;font-size:13px;background:#fff;border:1px dashed #d9c3d1;border-radius:10px;">Henüz kayıtlı öğrenci yok. <strong>+ Yeni Öğrenci Kaydet</strong> butonuna basıp şubeyi (ör. 8/E) yazarak başlayın.</div>';
+          box.innerHTML='<div style="grid-column:1/-1;padding:18px;text-align:center;color:#64748b;font-size:13px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;">Henüz kayıtlı öğrenci yok. <strong>+ Yeni Öğrenci Kaydet</strong> butonuna basıp şubeyi (ör. 8/E) yazarak başlayın.</div>';
           return;
         }
         const rLbl={high:'Yüksek Risk',med:'Orta Risk',low:'Düşük Risk',clean:'Temiz'};
         box.innerHTML=list.map(s=>{
           const waNum=fmtWaPhone(s.parentPhone);
-          const waHref=waNum?('https://wa.me/'+waNum+'?text='+encodeURIComponent('Sayın Veli, '+s.name+' ('+s.className+') için haftalık eğitim koçluğu bilgilendirmesi: '+(s.trial||s.written||'Çalışma takibi devam ediyor.'))):'';
-          return '<div style="background:#fff;border:1px solid #e8dce4;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;">'+
+          const plan=computePlan(s);
+          const waPlan='https://wa.me/'+waNum+'?text='+encodeURIComponent('Sayın Veli, '+s.name+' ('+s.className+') için haftalık koçluk planımız: Çalışma ritmi '+plan.block+', haftalık hedef '+plan.recGoal+' soru. Desteğiniz için teşekkür ederiz.');
+          const waInvite='https://wa.me/'+waNum+'?text='+encodeURIComponent('Sayın Veli, '+s.name+' ('+s.className+') öğrencimizin akademik ve rehberlik gelişimini değerlendirmek üzere okulumuzda kısa bir veli görüşmesi planlamak isteriz. Uygun olduğunuz günü paylaşabilir misiniz?');
+          const waFree='https://wa.me/'+waNum;
+          return '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;box-shadow:0 2px 8px rgba(15,23,42,.03);">'+
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">'+
-              '<strong style="font-size:14px;color:#2b2030;">'+esc(s.name)+' <span style="color:#761c4c;">('+esc(s.className)+')</span></strong>'+
-              '<span style="padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;background:'+(s.riskLevel==='high'?'#fef2f2':s.riskLevel==='med'?'#fffbeb':'#f3f4f6')+';color:'+(s.riskLevel==='high'?'#b91c1c':s.riskLevel==='med'?'#b45309':'#4b5563')+';">'+(rLbl[s.riskLevel]||'Temiz')+'</span>'+
+              '<strong style="font-size:14px;color:#0f172a;">'+esc(s.name)+' <span style="color:#761c4c;">('+esc(s.className)+')</span></strong>'+
+              '<span class="cr-badge '+esc(s.riskLevel||'clean')+'">'+(rLbl[s.riskLevel]||'Temiz')+'</span>'+
             '</div>'+
-            (s.disability&&s.disability!=='Yok'?'<div style="color:#481332;"><strong>Engel / Özel Gereksinim:</strong> '+esc(s.disability)+'</div>':'')+
-            (s.parentPhone?'<div style="color:#5c5161;"><strong>Veli Cep:</strong> '+esc(s.parentPhone)+'</div>':'')+
-            (s.siblings||s.mother||s.father?'<div style="color:#5c5161;"><strong>Aile:</strong> '+(s.siblings?s.siblings+' kardeş · ':'')+(s.mother?'Anne: '+esc(s.mother)+' · ':'')+(s.father?'Baba: '+esc(s.father):'')+'</div>':'')+
+            (s.disability&&s.disability!=='Yok'?'<div><span class="cr-badge dis cr-sensitive">'+esc(s.disability)+'</span></div>':'')+
+            (s.parentPhone?'<div style="color:#475569;"><strong>Veli Cep:</strong> <span class="cr-sensitive">'+esc(s.parentPhone)+'</span></div>':'')+
+            (s.siblings||s.mother||s.father?'<div style="color:#64748b;"><strong>Aile:</strong> '+(s.siblings?s.siblings+' kardeş · ':'')+(s.mother?'Anne: '+esc(s.mother)+' · ':'')+(s.father?'Baba: '+esc(s.father):'')+'</div>':'')+
             (s.riskNote?'<div style="color:#761c4c;"><strong>Risk/Not:</strong> '+esc(s.riskNote)+'</div>':'')+
             (s.trial?'<div><strong>Deneme:</strong> '+esc(s.trial)+'</div>':'')+
             (s.written?'<div><strong>Yazılılar:</strong> '+esc(s.written)+'</div>':'')+
             (s.target?'<div><strong>Hedef:</strong> '+esc(s.target)+'</div>':'')+
-            '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px solid #f3eaf0;">'+
-              '<button type="button" data-crs="1" data-id="'+esc(s.id)+'" style="padding:4px 9px;border-radius:7px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;">Koçluğa Geç</button>'+
-              '<button type="button" data-cre="1" data-id="'+esc(s.id)+'" style="padding:4px 9px;border-radius:7px;border:1px solid #d9c3d1;background:#faeef4;color:#481332;font-size:11.5px;font-weight:700;cursor:pointer;">Düzenle</button>'+
-              (waHref?'<a href="'+waHref+'" target="_blank" rel="noopener" style="padding:4px 9px;border-radius:7px;border:1px solid #86efac;background:#f0fdf4;color:#166534;font-size:11.5px;font-weight:700;text-decoration:none;">WhatsApp</a>':'')+
-              '<button type="button" data-crd="1" data-id="'+esc(s.id)+'" style="margin-left:auto;padding:4px 8px;border-radius:7px;border:1px solid #fecaca;background:#fff;color:#b91c1c;font-size:11.5px;cursor:pointer;">Sil</button>'+
+            '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid #f1f5f9;">'+
+              '<button type="button" data-crs="1" data-id="'+esc(s.id)+'" class="cr-pill-btn primary" style="padding:4px 9px;font-size:11.5px;">Koçluğa Geç</button>'+
+              '<button type="button" data-cre="1" data-id="'+esc(s.id)+'" class="cr-pill-btn" style="padding:4px 9px;font-size:11.5px;">Düzenle</button>'+
+              (waNum?'<div class="cr-wa-wrap"><button type="button" data-wa="1" class="cr-pill-btn" style="padding:4px 9px;font-size:11.5px;border-color:#86efac;color:#166534;background:#f0fdf4;">WhatsApp ▾</button><div class="cr-wa-pop"><a href="'+waPlan+'" target="_blank" rel="noopener">📋 Haftalık Koçluk Planını Gönder</a><a href="'+waInvite+'" target="_blank" rel="noopener">📅 Veli Görüşmesi Daveti</a><a href="'+waFree+'" target="_blank" rel="noopener">💬 Serbest Mesaj</a></div></div>':'')+
+              '<button type="button" data-crd="1" data-id="'+esc(s.id)+'" class="cr-pill-btn" style="margin-left:auto;padding:4px 8px;font-size:11.5px;border-color:#fecaca;color:#b91c1c;">Sil</button>'+
             '</div>'+
           '</div>';
         }).join('');
 
+        box.querySelectorAll('[data-wa]').forEach(b=>b.addEventListener('click',e=>{
+          e.stopPropagation();
+          const pop=b.nextElementSibling;
+          const wasOpen=pop.classList.contains('open');
+          document.querySelectorAll('.cr-wa-pop.open').forEach(el=>el.classList.remove('open'));
+          if(!wasOpen) pop.classList.add('open');
+        }));
         box.querySelectorAll('[data-cre]').forEach(b=>b.addEventListener('click',()=>{
           const s=students.find(x=>x.id===b.dataset.id); if(!s) return;
           $('crEditId').value=s.id; $('crName').value=s.name; $('crClass').value=s.className; $('crNo').value=s.no||'';
