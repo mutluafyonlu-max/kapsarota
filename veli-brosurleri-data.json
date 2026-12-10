@@ -961,6 +961,275 @@
           ]
         }
       ]
+    },
+    "ergenlik_sinirlar": {
+      "title": "Ergenlik Dönemi, Sağlıklı Sınırlar ve Aile İletişimi",
+      "lead": "Ergenlikteki duygusal dalgalanmaları anlamak, çatışmadan sınır koymak ve güvenli bağ kurmak için pratik veli rehberi.",
+      "doList": [
+        "Özel alanına ve mahremiyetine saygı gösterin; odasına kapıyı çalarak girin.",
+        "Kuralları dayatmak yerine gerekçesini açıklayarak birlikte net sınırlar belirleyin.",
+        "Eleştirmeden önce duygusunu anladığınızı gösteren aktif dinleme yapın.",
+        "Arkadaş çevresini yasaklamak yerine tanımaya ve evde misafir etmeye açık olun."
+      ],
+      "dontList": [
+        "Öfke anında uzun nasihatler ve geçmiş hataları hatırlatan konuşmalar yapmayın.",
+        "Telefonunu veya günlüğünü gizlice karıştırarak güven bağını zedelemeyin.",
+        "Her davranışını ergenlik şımarıklığı diye küçümsemeyin."
+      ],
+      "dialogTitle": "Sınır Koyarken Çatışmayı Azaltan Dil",
+      "dialogAvoid": "Senin yüzünden evde huzur kalmadı, telefonunu hemen veriyorsun!",
+      "dialogUse": "Arkadaşlarınla konuşmak istediğini biliyorum; ancak uyku düzenin için hafta içi 22.30da telefonun salonda kalması kuralımıza birlikte uyalım.",
+      "checks": [
+        "Evdeki kurallar ve ekran saatleri önceden birlikte konuşuldu.",
+        "Haftada en az 1 kez yargılamadan birebir sohbet zamanı ayırıyoruz.",
+        "Okul rehberlik servisiyle gerektiğinde iş birliği yapıyoruz."
+      ],
+      "slides": [
+        {
+          "k": "SLAYT 1 · GELİŞİM",
+          "t": "Ergenlik Beyni ve Kimlik Arayışı",
+          "b": [
+            "Ergenlikte duygusal tepkiler hızlı, öz-denetim gelişimi ise kademelidir.",
+            "Bağımsızlık isteği aileye karşı düşmanlık değil, sağlıklı büyüme adımıdır."
+          ]
+        },
+        {
+          "k": "SLAYT 2 · SINIRLAR",
+          "t": "Ne Aşırı Baskı Ne Sınırsızlık",
+          "b": [
+            "Sıcak, tutarlı ve öngörülebilir sınırlar ergene güven verir."
+          ]
+        },
+        {
+          "k": "SLAYT 3 · İLETİŞİM",
+          "t": "Ben Dili ile Konuşmak",
+          "b": [
+            "Suçlayıcı Sen dili savunma yaratır; Ben dili iş birliği açar."
+          ]
+        },
+        {
+          "k": "SLAYT 4 · AKRAN",
+          "t": "Arkadaş İlişkileri ve Sosyal Medya",
+          "b": [
+            "Yasaklamak yerine eleştirel düşünme ve güvenli tercih becerisi kazandırın."
+          ]
+        },
+        {
+          "k": "SLAYT 5 · UYARI",
+          "t": "Ne Zaman Uzman Desteği Alınmalı?",
+          "b": [
+            "Uzun süreli içe kapanma, uyku/yeme bozukluğu veya okul reddinde PDR servisine başvurun."
+          ]
+        },
+        {
+          "k": "SLAYT 6 · ÖZET",
+          "t": "Ergen Velisi İçin 3 Anahtar",
+          "b": [
+            "1. Sakin kal. 2. Dinle. 3. Tutarlı sınır koy."
+          ]
+        }
+      ]
+    },
+    "okul_uyum_fobi": {
+      "title": "Okul Fobisi, Ayrılık Kaygısı ve Okula Uyum Süreci",
+      "lead": "Okula gitmek istemeyen, sabah karın/baş ağrısı yaşayan veya uyum zorluğu çeken öğrenciler için adım adım aile rehberi.",
+      "doList": [
+        "Vedalaşmaları kısa, sıcak ve kararlı tutun; geri dönüp tekrar tekrar vedalaşmayın.",
+        "Okuldan alınacağı saat ve kişinin kim olduğunu net biçimde söyleyin.",
+        "Sabah hazırlıklarını bir akşam önceden yaparak acele ve stresi azaltın.",
+        "Sınıf öğretmeni ve okul rehber öğretmeniyle kademeli uyum planı uygulayın."
+      ],
+      "dontList": [
+        "Çocuğun kaygısını küçümsemeyin (Bebek misin, ne var ağlayacak demeyin).",
+        "Fiziksel bir hastalık yoksa sık sık okuldan izin alarak kaçınma davranışını pekiştirmeyin.",
+        "Öğretmen veya okul hakkında çocuğun yanında kaygılı/olumsuz konuşmayın."
+      ],
+      "dialogTitle": "Sabah Okula Gitmek İstemeyen Çocuğa Yaklaşım",
+      "dialogAvoid": "Yine mi ağlıyorsun, yeter artık herkes gidiyor sen niye böylesin!",
+      "dialogUse": "Benden ayrılırken biraz endişelendiğini görüyorum, bu çok normal. Öğretmenin seni bekliyor, okul çıkışı tam saatinde burada olacağım.",
+      "checks": [
+        "Sabah rutinimiz sakin ve öngörülebilir.",
+        "Vedalaşmalar kısa ve güven verici şekilde yapılıyor.",
+        "Sınıf öğretmeni ve PDR servisiyle iletişim halindeyiz."
+      ],
+      "slides": [
+        {
+          "k": "SLAYT 1 · TANIM",
+          "t": "Okul Fobisi ve Uyum Kaygısı Nedir?",
+          "b": [
+            "Çocuğun evden/ebeveynden ayrılma veya okul ortamına dair yoğun kaygı yaşamasıdır."
+          ]
+        },
+        {
+          "k": "SLAYT 2 · BELİRTİLER",
+          "t": "Bedensel ve Davranışsal İşaretler",
+          "b": [
+            "Hafta içi sabahları artan karın ağrısı, mide bulantısı, ağlama; hafta sonu rahatlama."
+          ]
+        },
+        {
+          "k": "SLAYT 3 · EV RUTİNİ",
+          "t": "Kaygıyı Azaltan Sabah Düzeni",
+          "b": [
+            "Çanta ve kıyafetleri akşamdan hazırlayın; sakin kahvaltı ortamı kurun."
+          ]
+        },
+        {
+          "k": "SLAYT 4 · VEDALAŞMA",
+          "t": "Kısa ve Kararlı Vedalaşma Kuralı",
+          "b": [
+            "Uzayan vedalaşmalar kaygıyı artırır; güven veren kısa bir veda yeterlidir."
+          ]
+        },
+        {
+          "k": "SLAYT 5 · OKUL",
+          "t": "Kademeli Uyum ve PDR Desteği",
+          "b": [
+            "Okulda güvenli bir yetişkin ve arkadaş bağı kurmak uyumu hızlandırır."
+          ]
+        },
+        {
+          "k": "SLAYT 6 · ÖZET",
+          "t": "Sabır ve Tutarlılık",
+          "b": [
+            "Düzenli devam ve sakin ebeveyn tutumuyla uyum süreci hızla aşılır."
+          ]
+        }
+      ]
+    },
+    "dehb_evde_destek": {
+      "title": "Dikkat Eksikliği (DEHB) ve Evde Öğrenme Desteği",
+      "lead": "Dikkatini toplamakta zorlanan, hareketli veya dürtüsel çocuklar için evde çalışma düzeni, olumlu pekiştirme ve okul iş birliği.",
+      "doList": [
+        "Ödevleri 10–15 dakikalık kısa bloklara bölün, aralarda hareket molası verin.",
+        "Yönergeleri tek tek, kısa ve göz teması kurarak verin.",
+        "Masa üstünde yalnızca o an çalışılan kitap/defterin kalmasını sağlayın.",
+        "Olumlu davranışları anında ve somut biçimde takdir edin."
+      ],
+      "dontList": [
+        "Tembel, dikkatsiz, hiç dinlemiyorsun gibi kalıcı etiketler kullanmayın.",
+        "Aynı anda 3–4 karmaşık komut vermeyin.",
+        "Ceza olarak teneffüs, spor veya hareket ihtiyacını tamamen kısıtlamayın."
+      ],
+      "dialogTitle": "Ödev Başında Dikkati Dağıldığında",
+      "dialogAvoid": "Yine aklın başka yerde, saatlerdir bir sayfayı bitiremedin!",
+      "dialogUse": "Gelin zamanlayıcıyı 10 dakikaya kuralım; bu 4 soruyu bitirince 5 dakika kalkıp esneyelim.",
+      "checks": [
+        "Çalışma masası dikkat dağıtıcılardan arındırıldı.",
+        "Ödevler kısa bloklar ve molalarla planlanıyor.",
+        "Öğretmen ve rehberlik servisiyle düzenli geri bildirim paylaşılıyor."
+      ],
+      "slides": [
+        {
+          "k": "SLAYT 1 · ANLAMAK",
+          "t": "DEHB İrade Eksikliği Değil, Dikkat Düzenleme Farklılığıdır",
+          "b": [
+            "Doğru yapılandırılmış ortamda bu çocuklar çok yüksek potansiyel gösterir."
+          ]
+        },
+        {
+          "k": "SLAYT 2 · ORTAM",
+          "t": "Dikkat Dostu Çalışma Alanı",
+          "b": [
+            "Sade masa, sessiz ortam ve görünür bir görsel planlayıcı."
+          ]
+        },
+        {
+          "k": "SLAYT 3 · ZAMAN",
+          "t": "Kısa Bloklar + Hareket Molası",
+          "b": [
+            "15 dk çalışma + 5 dk hareket molası odaklanmayı iki katına çıkarır."
+          ]
+        },
+        {
+          "k": "SLAYT 4 · İLETİŞİM",
+          "t": "Kısa ve Net Yönergeler",
+          "b": [
+            "Tek seferde tek görev; ardından net ve olumlu geri bildirim."
+          ]
+        },
+        {
+          "k": "SLAYT 5 · OKUL",
+          "t": "Sınıf İçi Uyarlamalar ve BEP",
+          "b": [
+            "Ön sırada oturma, yazılı yönerge ve gerektiğinde BEP/RAM desteği."
+          ]
+        },
+        {
+          "k": "SLAYT 6 · GÜÇLÜ YÖNLER",
+          "t": "Yaratıcılık ve Enerjiyi Doğru Yönlendirmek",
+          "b": [
+            "Spor, sanat ve uygulamalı etkinlikler özgüveni güçlendirir."
+          ]
+        }
+      ]
+    },
+    "siddetsiz_iletisim": {
+      "title": "Şiddetsiz İletişim, Empati ve Güvenli Aile İklimi",
+      "lead": "Evde bağırma, suçlama ve cezalandırma yerine empatik dinleme, duygu düzenleme ve çözüm odaklı aile iletişimi rehberi.",
+      "doList": [
+        "Öfkelendiğinizde 10 saniye durup nefes alın; sakinleşince konuşun.",
+        "Çocuğun kişiliğini değil, yalnızca istenmeyen davranışı konuşun.",
+        "Ev içi sorunlarda haftalık kısa aile toplantılarıyla ortak çözüm üretin.",
+        "Özür dileme ve teşekkür etme davranışlarında çocuğa model olun."
+      ],
+      "dontList": [
+        "Fiziksel ceza, bağırma, aşağılama veya küsme yöntemlerini kullanmayın.",
+        "Eşler arası tartışmaları çocuğun önünde çözümlemeden bırakmayın.",
+        "Çocuğu korkutarak itaat ettirmeye çalışmayın."
+      ],
+      "dialogTitle": "Hata Yapıldığında Onarıcı İletişim",
+      "dialogAvoid": "Bıktım senden, hiçbir şeyi düzgün yapamıyorsun!",
+      "dialogUse": "Bu durum beni üzdü ve endişelendirdi. Şimdi bunu nasıl telafi edebileceğimizi birlikte düşünelim.",
+      "checks": [
+        "Evde bağırma ve fiziksel ceza yerine sakin sınır koyma uygulanıyor.",
+        "Çocuklarımız duygularını korkmadan ifade edebiliyor.",
+        "Sorunlar karşısında onarıcı ve çözüm odaklı dil kullanıyoruz."
+      ],
+      "slides": [
+        {
+          "k": "SLAYT 1 · İLKE",
+          "t": "Şiddetsiz İletişim Nedir?",
+          "b": [
+            "Gözlem, duygu, ihtiyaç ve rica basamaklarıyla yargılamadan bağ kurmaktır."
+          ]
+        },
+        {
+          "k": "SLAYT 2 · MODEL",
+          "t": "Çocuklar Söylediğimizi Değil, Yaptığımızı Taklit Eder",
+          "b": [
+            "Sakin ebeveyn tutumu çocuğa öfke yönetimini doğrudan öğretir."
+          ]
+        },
+        {
+          "k": "SLAYT 3 · DİL",
+          "t": "Yargı Yerine Gözlem",
+          "b": [
+            "Dikkatsizsin yerine Ödev defterini masada unutmuşsun demek çözümü kolaylaştırır."
+          ]
+        },
+        {
+          "k": "SLAYT 4 · ONARIM",
+          "t": "Ceza Yerine Doğal Sonuç ve Onarım",
+          "b": [
+            "Kırılan bir eşya veya incinen bir arkadaş için sorumluluk alma becerisi kazandırın."
+          ]
+        },
+        {
+          "k": "SLAYT 5 · OKUL",
+          "t": "Okulda Şiddeti Önleme İş Birliği",
+          "b": [
+            "Evde şiddetsiz iletişim, okulda akran zorbalığını önleyen en güçlü kalkandır."
+          ]
+        },
+        {
+          "k": "SLAYT 6 · ÖZET",
+          "t": "Güvenli Ev, Güvenli Okul",
+          "b": [
+            "Saygı gören çocuk, başkalarına da saygı göstermeyi öğrenir."
+          ]
+        }
+      ]
     }
   },
   "META": {
@@ -1170,6 +1439,82 @@
         [
           "3. Güçlü Yönlere Odak",
           "Küçük adımları takdir ederek özgüveni büyütün."
+        ]
+      ]
+    },
+    "ergenlik_sinirlar": {
+      "accent": "#6b21a8",
+      "soft": "#f5f3ff",
+      "svg": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><line x1=\"9\" y1=\"9\" x2=\"9.01\" y2=\"9\"/><line x1=\"15\" y1=\"9\" x2=\"15.01\" y2=\"9\"/></svg>",
+      "pillars": [
+        [
+          "1. Mahremiyete Saygı",
+          "Özel alanına saygı güven bağını güçlendirir."
+        ],
+        [
+          "2. Tutarlı Sınır",
+          "Kuralları birlikte ve sakin biçimde belirleyin."
+        ],
+        [
+          "3. Aktif Dinleme",
+          "Nasihatten önce duygusunu anlamaya odaklanın."
+        ]
+      ]
+    },
+    "okul_uyum_fobi": {
+      "accent": "#0f766e",
+      "soft": "#f0fdfa",
+      "svg": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/></svg>",
+      "pillars": [
+        [
+          "1. Kısa Vedalaşma",
+          "Uzayan vedalar ayrılık kaygısını artırır."
+        ],
+        [
+          "2. Net Saat",
+          "Okuldan alınacağı zamanı kesin olarak belirtin."
+        ],
+        [
+          "3. Okul İş Birliği",
+          "Sınıf öğretmeni ve PDR ile kademeli uyum sağlayın."
+        ]
+      ]
+    },
+    "dehb_evde_destek": {
+      "accent": "#b45309",
+      "soft": "#fffbeb",
+      "svg": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/></svg>",
+      "pillars": [
+        [
+          "1. Kısa Bloklar",
+          "10–15 dakikalık çalışma + 5 dk hareket molası."
+        ],
+        [
+          "2. Sade Masa",
+          "Yalnızca o anki ders materyali masada olsun."
+        ],
+        [
+          "3. Anında Takdir",
+          "Küçük başarıları somut biçimde pekiştirin."
+        ]
+      ]
+    },
+    "siddetsiz_iletisim": {
+      "accent": "#9f1239",
+      "soft": "#fff1f2",
+      "svg": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z\"/></svg>",
+      "pillars": [
+        [
+          "1. Dur ve Nefes Al",
+          "Öfke anında tepki yerine sakinleşmeyi seçin."
+        ],
+        [
+          "2. Kişiyi Değil Davranışı",
+          "Etiketlemeden yalnızca davranışı konuşun."
+        ],
+        [
+          "3. Onarıcı Dil",
+          "Ceza yerine sorumluluk ve çözüm üretin."
         ]
       ]
     }
