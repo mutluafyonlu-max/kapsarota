@@ -1001,9 +1001,54 @@
             '<div class="cr-kpi-card"><small>⏱️ Çalışma Ritmi</small><strong>'+esc(plan.block)+'</strong></div>'+
             '<div class="cr-kpi-card"><small>🎯 Haftalık Soru Hedefi</small><strong>'+plan.recGoal+' Soru / Hafta</strong></div>'+
             '<div class="cr-kpi-card"><small>🧭 Odak Stratejisi</small><strong>'+esc(plan.focus)+'</strong></div>'+
-          '</div>'+compHtml+chartHtml;
+          '</div>'+compHtml+chartHtml+
+          '<div class="cr-compare" style="margin-top:10px;">'+
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;flex-wrap:wrap;gap:6px;">'+
+              '<strong>🕐 Saat Saat &amp; Konu Konu Çalışma Programı</strong>'+
+              '<span style="font-size:11px;color:#64748b;">Ör. 16:00–16:40 · Matematik · Üslü İfadeler</span>'+
+            '</div>'+
+            '<div style="display:grid;grid-template-columns:.85fr 1fr 1.3fr auto;gap:5px;margin-bottom:8px;">'+
+              '<input id="csTime" placeholder="16:00–16:40" style="padding:5px 7px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
+              '<select id="csSubj" style="padding:5px 6px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;background:#fff;">'+SUBJ_LIST.map(x=>'<option>'+esc(x)+'</option>').join('')+'</select>'+
+              '<input id="csTopic" placeholder="Konu (ör. Üslü İfadeler)" style="padding:5px 7px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
+              '<button type="button" id="csAddBtn" class="cr-pill-btn primary" style="padding:5px 10px;font-size:11.5px;">+ Ekle</button>'+
+            '</div>'+
+            '<div id="csRows" style="display:flex;flex-direction:column;gap:4px;"></div>'+
+          '</div>';
+
+        function renderSchedule(){
+          const arr=Array.isArray(s.schedule)?s.schedule:[];
+          const el=$('csRows'); if(!el) return;
+          if(!arr.length){ el.innerHTML='<div style="font-size:12px;color:#94a3b8;">Henüz saat/konu satırı eklenmedi.</div>'; return; }
+          el.innerHTML=arr.map((it,i)=>
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 8px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;font-size:12px;">'+
+              '<span><strong>'+esc(it.time)+'</strong> · <span style="color:#761c4c;font-weight:700;">'+esc(it.subj)+'</span> — '+esc(it.topic)+'</span>'+
+              '<button type="button" data-csdel="'+i+'" style="border:none;background:none;color:#b91c1c;cursor:pointer;font-weight:800;">×</button>'+
+            '</div>'
+          ).join('');
+          el.querySelectorAll('[data-csdel]').forEach(b=>b.addEventListener('click',()=>{
+            s.schedule.splice(Number(b.dataset.csdel),1);
+            save(); renderSchedule();
+          }));
+        }
+        renderSchedule();
+        $('csAddBtn')?.addEventListener('click',()=>{
+          const time=($('csTime').value||'').trim()||'16:00–16:40';
+          const subj=$('csSubj').value;
+          const topic=($('csTopic').value||'').trim();
+          if(!topic) return;
+          s.schedule=Array.isArray(s.schedule)?s.schedule:[];
+          s.schedule.push({time,subj,topic});
+          $('csTopic').value='';
+          save(); renderSchedule();
+        });
 
         $('crPrintA4Btn')?.addEventListener('click',()=>{
+          const schedHtml=(Array.isArray(s.schedule)&&s.schedule.length)?(
+            '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:14px;"><strong>Saat Saat &amp; Konu Konu Çalışma Programı</strong>'+
+            s.schedule.map(it=>'<div style="margin-top:4px;">• <strong>'+esc(it.time)+'</strong> · '+esc(it.subj)+' — '+esc(it.topic)+'</div>').join('')+
+            '</div>'
+          ):'';
           $('crPrintSheet').innerHTML=
             '<div style="border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">'+
               '<div><h2 style="margin:0;color:#481332;">KİŞİSEL EĞİTİM KOÇLUĞU &amp; ÇALIŞMA PLANI</h2><div style="font-size:12px;color:#64748b;">KapsaRota · Veli ve Öğrenci Bilgilendirme Özeti</div></div>'+
@@ -1015,6 +1060,7 @@
               '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:10px;"><strong>Haftalık Soru Hedefi</strong><div>'+plan.recGoal+' Soru</div></div>'+
             '</div>'+
             '<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:14px;"><strong>Haftalık Odak Stratejisi</strong><div>'+esc(plan.focus)+'</div></div>'+
+            schedHtml+
             (s.trial||s.written?'<div style="border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin-bottom:18px;"><strong>Güncel Akademik Durum</strong>'+(s.trial?'<div>Deneme: '+esc(s.trial)+'</div>':'')+(s.written?'<div>Yazılılar: '+esc(s.written)+'</div>':'')+'</div>':'')+
             '<div style="border:1px dashed #94a3b8;border-radius:8px;padding:14px;min-height:80px;margin-bottom:28px;"><strong>Eğitim Koçu / Rehber Öğretmen Notu:</strong></div>'+
             '<div style="display:flex;justify-content:space-between;margin-top:24px;font-size:12.5px;"><span>Öğrenci İmza: ___________________</span><span>Veli İmza: ___________________</span><span>Koç / PDR İmza: ___________________</span></div>';
@@ -1079,6 +1125,10 @@
             (s.trial?'<div><strong>Deneme:</strong> '+esc(s.trial)+'</div>':'')+
             (s.written?'<div><strong>Yazılılar:</strong> '+esc(s.written)+'</div>':'')+
             (s.target?'<div><strong>Hedef:</strong> '+esc(s.target)+'</div>':'')+
+            '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:5px 8px;margin-top:2px;">'+
+              '<label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:'+(s.metDone?'#15803d':'#475569')+';cursor:pointer;"><input type="checkbox" data-met="'+esc(s.id)+'"'+(s.metDone?' checked':'')+' style="accent-color:#15803d;" /> Görüşme Yapıldı</label>'+
+              '<input type="date" data-metdate="'+esc(s.id)+'" value="'+esc(s.metDate||'')+'" style="margin-left:auto;padding:2px 6px;border:1px solid #cbd5e1;border-radius:6px;font-size:11.5px;" />'+
+            '</div>'+
             '<div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-top:6px;padding-top:8px;border-top:1px solid #f1f5f9;">'+
               '<button type="button" data-crs="1" data-id="'+esc(s.id)+'" class="cr-pill-btn primary" style="padding:4px 9px;font-size:11.5px;">Koçluğa Geç</button>'+
               '<button type="button" data-cre="1" data-id="'+esc(s.id)+'" class="cr-pill-btn" style="padding:4px 9px;font-size:11.5px;">Düzenle</button>'+
@@ -1087,6 +1137,19 @@
             '</div>'+
           '</div>';
         }).join('');
+
+        box.querySelectorAll('[data-met]').forEach(cb=>cb.addEventListener('change',()=>{
+          const s=students.find(x=>x.id===cb.dataset.met); if(!s) return;
+          s.metDone=cb.checked;
+          if(s.metDone && !s.metDate) s.metDate=new Date().toISOString().slice(0,10);
+          save(); render();
+        }));
+        box.querySelectorAll('[data-metdate]').forEach(dt=>dt.addEventListener('change',()=>{
+          const s=students.find(x=>x.id===dt.dataset.metdate); if(!s) return;
+          s.metDate=dt.value;
+          if(dt.value) s.metDone=true;
+          save(); render();
+        }));
 
         box.querySelectorAll('[data-wa]').forEach(b=>b.addEventListener('click',e=>{
           e.stopPropagation();
