@@ -801,15 +801,24 @@
       <!-- 3. PROFESYONEL KOÇLUK PANELİ KARTLARI (KPI + ROZET + KARŞILAŞTIRMA + A4 YAZDIR) -->
       <div id="crSmartAdvice" class="cr-advice-wrap" hidden></div>
 
-      <!-- OTOMATİK ŞUBE AÇILIR KUTUSU & KAYITLI ÖĞRENCİ LİSTESİ -->
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
-        <label style="font-size:13px;font-weight:700;color:#334155;">Şube Seç:</label>
-        <select id="crClassFilter" style="padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;min-width:155px;background:#fff;">
-          <option value="ALL">Tüm Şubeler (0)</option>
-        </select>
-        <input id="crSearch" type="search" placeholder="Kayıtlı öğrenci ara..." style="flex:1 1 180px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
-      </div>
-      <div id="crStudentList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;"></div>
+      <!-- OTOMATİK SINIF KLASÖRLERİ & ARŞİV AÇILIR KUTUSU -->
+      <details id="crArchiveDetails" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;">
+        <summary id="crArchiveSummary" style="cursor:pointer;font-weight:750;font-size:14px;color:#481332;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          <span>📂 Öğrenci Arşivi &amp; Sınıflar (0 Sınıf · 0 Öğrenci)</span>
+          <span style="font-size:12px;color:#64748b;font-weight:600;">Sınıfları Aç / Kapat ▾</span>
+        </summary>
+        <div style="margin-top:12px;padding-top:10px;border-top:1px solid #e2e8f0;">
+          <div id="crClassFolders" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+            <label style="font-size:12.5px;font-weight:700;color:#334155;">Şube Açılır Kutu:</label>
+            <select id="crClassFilter" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;min-width:155px;background:#fff;">
+              <option value="ALL">Tüm Şubeler (0)</option>
+            </select>
+            <input id="crSearch" type="search" placeholder="Arşivde öğrenci ara..." style="flex:1 1 180px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;" />
+          </div>
+          <div id="crStudentList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;"></div>
+        </div>
+      </details>
     </section>
 
     <!-- 4. A4 YAZDIRILABİLİR ÖĞRENCİ KOÇLUK ÖZETİ -->
@@ -903,7 +912,10 @@
               '<span class="cr-badge '+esc(s.riskLevel||'clean')+'">'+(rLbl[s.riskLevel]||'Temiz')+'</span>'+
               (s.disability&&s.disability!=='Yok'?'<span class="cr-badge dis cr-sensitive">'+esc(s.disability)+'</span>':'')+
             '</div>'+
-            '<button type="button" id="crPrintA4Btn" class="cr-pill-btn">🖨️ A4 Planı Yazdır / PDF</button>'+
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">'+
+              '<a href="calisma-programi-olustur.html?ogrenci='+encodeURIComponent(s.name)+'&sinif='+encodeURIComponent(s.className)+'" class="cr-pill-btn primary">📅 Çalışma Programı Hazırla →</a>'+
+              '<button type="button" id="crPrintA4Btn" class="cr-pill-btn">🖨️ A4 Planı Yazdır / PDF</button>'+
+            '</div>'+
           '</div>'+
           '<div class="cr-kpi-row">'+
             '<div class="cr-kpi-card"><small>⏱️ Çalışma Ritmi</small><strong>'+esc(plan.block)+'</strong></div>'+
@@ -943,6 +955,23 @@
         sel.innerHTML='<option value="ALL">Tüm Şubeler ('+students.length+')</option>'+
           classes.map(c=>'<option value="'+esc(c)+'">'+esc(c)+' ('+students.filter(s=>s.className===c).length+' öğrenci)</option>').join('');
         sel.value=classes.includes(curSel)?curSel:'ALL';
+
+        const sumEl=$('crArchiveSummary');
+        if(sumEl){
+          sumEl.firstElementChild.textContent='📂 Öğrenci Arşivi & Sınıflar ('+classes.length+' Sınıf · '+students.length+' Öğrenci)';
+        }
+        const fldEl=$('crClassFolders');
+        if(fldEl){
+          fldEl.innerHTML=['ALL',...classes].map(c=>{
+            const cnt=c==='ALL'?students.length:students.filter(s=>s.className===c).length;
+            const active=sel.value===c;
+            return '<button type="button" data-fld="'+esc(c)+'" class="cr-pill-btn'+(active?' primary':'')+'" style="padding:5px 10px;font-size:12px;">'+(c==='ALL'?'Tümü ('+cnt+')':'📁 '+esc(c)+' ('+cnt+')')+'</button>';
+          }).join('');
+          fldEl.querySelectorAll('[data-fld]').forEach(b=>b.addEventListener('click',()=>{
+            sel.value=b.dataset.fld;
+            render();
+          }));
+        }
 
         const q=($('crSearch').value||'').toLocaleLowerCase('tr-TR');
         const list=students.filter(s=>(sel.value==='ALL'||s.className===sel.value)&&(!q||(s.name+' '+s.className+' '+s.trial+' '+s.written+' '+(s.disability||'')).toLocaleLowerCase('tr-TR').includes(q)));
