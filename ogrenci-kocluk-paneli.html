@@ -633,134 +633,310 @@ footer a{color:#fff;text-decoration:underline}
       <div class="a4-stage" id="a4PreviewStage"></div>
     </div>
   </section>
-  <!-- UZMAN KOÇLUK: OKUL DERS PROGRAMI, YAZILI AĞIRLIKLANDIRMA & 1–12. SINIF OTOMATİK KAZANIM STÜDYOSU -->
-  <section id="krUzmanStudio" style="background:#fff;border:1.5px solid #e2d4de;border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 4px 16px rgba(72,19,50,.05);">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+  <!-- UZMAN KOÇLUK: OKUL DERS PROGRAMI, YAZILI AĞIRLIKLANDIRMA & 1–12. SINIF OTOMATİK KAZANIM STÜDYOSU (SAAS UX) -->
+  <style>
+    #krUzmanStudio { background:#fff; border:1px solid #e2e8f0; border-radius:20px; padding:20px; margin-top:20px; box-shadow:0 8px 28px rgba(15,23,42,.05); }
+    .uz-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-bottom:14px; border-bottom:1px solid #f1f5f9; margin-bottom:16px; }
+    .uz-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .uz-btn { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155; transition:all .15s; }
+    .uz-btn:hover { background:#f8fafc; border-color:#94a3b8; }
+    .uz-btn.primary { background:#761c4c; border-color:#761c4c; color:#fff; box-shadow:0 3px 10px rgba(118,28,76,.22); }
+    .uz-btn.primary:hover { background:#481332; border-color:#481332; }
+    .uz-btn.outline { border-color:#761c4c; color:#761c4c; background:#fff; }
+    .uz-btn.outline:hover { background:#faeef4; }
+    .uz-btn.sm { padding:5px 10px; font-size:11.5px; border-radius:8px; }
+
+    .uz-profile-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:12px 14px; margin-bottom:16px; align-items:end; }
+    .uz-field { display:flex; flex-direction:column; gap:4px; font-size:11.5px; font-weight:750; color:#475569; }
+    .uz-field input, .uz-field select { padding:8px 10px; border:1px solid #cbd5e1; border-radius:9px; font-size:13px; background:#fff; color:#0f172a; }
+
+    .uz-step-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:16px; margin-bottom:14px; box-shadow:0 2px 8px rgba(15,23,42,.03); }
+    .uz-step-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+    .uz-step-title { display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:800; color:#0f172a; }
+    .uz-num { width:24px; height:24px; border-radius:999px; background:#481332; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; }
+    .uz-badge { display:inline-flex; align-items:center; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; background:#f1f5f9; color:#475569; }
+    .uz-badge.ok { background:#dcfce7; color:#166534; }
+    .uz-badge.warn { background:#fef3c7; color:#b45309; }
+
+    .uz-day-row { display:flex; flex-direction:column; gap:6px; padding:9px 11px; border:1px solid #f1f5f9; background:#f8fafc; border-radius:10px; margin-bottom:8px; }
+    .uz-day-top { display:flex; justify-content:space-between; align-items:center; font-size:12.5px; font-weight:750; color:#334155; }
+    .uz-pills { display:flex; flex-wrap:wrap; gap:5px; }
+    .uz-pill { padding:4px 9px; border-radius:999px; font-size:11.5px; font-weight:650; border:1px solid #cbd5e1; background:#fff; color:#475569; cursor:pointer; transition:all .12s; }
+    .uz-pill.on { background:#761c4c; border-color:#761c4c; color:#fff; }
+
+    .uz-grade-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(155px,1fr)); gap:10px; margin-bottom:12px; }
+    .uz-gcard { border:1.5px solid #e2e8f0; border-radius:12px; padding:10px; background:#fff; transition:border-color .15s,background .15s; }
+    .uz-gcard.lvl-crit { border-color:#fca5a5; background:#fef2f2; }
+    .uz-gcard.lvl-high { border-color:#fcd34d; background:#fffbeb; }
+    .uz-gcard.lvl-bal { border-color:#93c5fd; background:#eff6ff; }
+    .uz-gcard.lvl-strong { border-color:#86efac; background:#f0fdf4; }
+    .uz-gcard-top { display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:6px; font-size:12px; font-weight:750; color:#1e293b; }
+    .uz-gcard input { width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:7px; font-size:13px; font-weight:700; background:#fff; }
+
+    .uz-tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+    .uz-tab { padding:6px 11px; border-radius:999px; border:1px solid #e2e8f0; background:#f8fafc; color:#334155; font-size:12px; font-weight:700; cursor:pointer; }
+    .uz-tab.active { background:#481332; border-color:#481332; color:#fff; }
+
+    .uz-plan-cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+    .uz-pcard { background:#f8fafc; border:1px solid #e2e8f0; border-top:3px solid #761c4c; border-radius:12px; padding:11px 12px; font-size:12.5px; }
+    .uz-pcard strong { display:block; color:#481332; font-size:13px; margin-bottom:6px; }
+    .uz-ptag { display:inline-block; padding:2px 7px; border-radius:6px; font-size:11px; font-weight:700; margin-bottom:4px; }
+    .uz-ptag.rep { background:#e0f2fe; color:#0369a1; }
+    .uz-ptag.foc { background:#faeef4; color:#761c4c; }
+  </style>
+
+  <section id="krUzmanStudio">
+    <div class="uz-head">
       <div>
-        <div style="font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#761c4c;">Uzman Koçluk Stüdyosu · 1–12. Sınıf MEB/TYMM</div>
-        <h2 style="margin:2px 0 0;font-size:18px;color:#481332;">Okul Ders Programı, Yazılı Ağırlıklandırma &amp; Otomatik Kazanım Takibi</h2>
+        <div style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#761c4c;">Uzman Koçluk Stüdyosu · 1–12. Sınıf MEB/TYMM</div>
+        <h2 style="margin:2px 0 0;font-size:19px;color:#0f172a;">Okul Ders Programı, Yazılı Ağırlıklandırma &amp; Otomatik Kazanım Takibi</h2>
       </div>
+      <div class="uz-actions">
+        <button type="button" id="uzSaveBtn" class="uz-btn primary">💾 Kaydet &amp; Kazanımları Getir</button>
+        <button type="button" id="uzDocxBtn" class="uz-btn outline">📄 Word (.docx) İndir</button>
+        <button type="button" onclick="window.print()" class="uz-btn">🖨️ Yazdır</button>
+      </div>
+    </div>
+
+    <!-- ÜST ÖĞRENCİ BİLGİ ŞERİDİ -->
+    <div class="uz-profile-strip">
+      <label class="uz-field">👤 Öğrenci Adı
+        <input id="uzStudent" placeholder="Ör. ÖĞR-5A-01" />
+      </label>
+      <label class="uz-field">🎓 Sınıf Düzeyi (1–12)
+        <select id="uzGrade"></select>
+      </label>
+      <label class="uz-field">🎯 Dönem Hedefi
+        <input id="uzGoal" placeholder="Ör. Takdir / 85+ Ort." />
+      </label>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" id="uzSaveBtn" style="padding:7px 12px;border-radius:9px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">💾 Kaydet &amp; Kazanımları Getir</button>
-        <button type="button" id="uzDocxBtn" style="padding:7px 12px;border-radius:9px;border:1px solid #761c4c;background:#fff;color:#761c4c;font-size:12.5px;font-weight:700;cursor:pointer;">📄 Word (.docx) İndir</button>
-        <button type="button" onclick="window.print()" style="padding:7px 11px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:12.5px;font-weight:700;cursor:pointer;">🖨️ Yazdır</button>
+        <button type="button" id="uzSampleBtn" class="uz-btn sm outline">⚡ Hızlı Örnek Doldur</button>
+        <button type="button" id="uzClearBtn" class="uz-btn sm">Temizle</button>
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px;">
-      <input id="uzStudent" placeholder="Öğrenci Adı (ör. ÖĞR-5A-01)" style="padding:8px 10px;border:1px solid #d9c3d1;border-radius:9px;font-size:13px;" />
-      <select id="uzGrade" style="padding:8px 10px;border:1px solid #d9c3d1;border-radius:9px;font-size:13px;background:#fff;"></select>
-      <input id="uzGoal" placeholder="Dönem Hedefi (ör. Takdir / 85+ Ort.)" style="padding:8px 10px;border:1px solid #d9c3d1;border-radius:9px;font-size:13px;" />
+    <!-- ADIM 1: OKUL DERS PROGRAMI (CHIP / PILL TOGGLES) -->
+    <div class="uz-step-card">
+      <div class="uz-step-head">
+        <div class="uz-step-title"><span class="uz-num">1</span> Okul Ders Programı (Aynı Gün Tekrar İçin)</div>
+        <span id="uzBadgeStep1" class="uz-badge">0/5 gün dolu</span>
+      </div>
+      <div id="uzTimetablePills"></div>
+      <input id="uzPzt" type="hidden" /><input id="uzSal" type="hidden" /><input id="uzCar" type="hidden" /><input id="uzPer" type="hidden" /><input id="uzCum" type="hidden" />
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:14px;">
-      <div style="background:#faf6f9;border:1px solid #e8dce4;border-radius:12px;padding:12px;">
-        <strong style="font-size:13.5px;color:#481332;display:block;margin-bottom:8px;">1. Okul Ders Programı (Aynı Gün Tekrar İçin)</strong>
-        <div style="display:grid;gap:6px;font-size:12.5px;">
-          <input id="uzPzt" placeholder="Pazartesi: Türkçe, Matematik, İngilizce" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
-          <input id="uzSal" placeholder="Salı: Matematik, Fen Bilimleri, Sosyal" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
-          <input id="uzCar" placeholder="Çarşamba: Türkçe, Fen Bilimleri, Din" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
-          <input id="uzPer" placeholder="Perşembe: Matematik, İngilizce, Sosyal" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
-          <input id="uzCum" placeholder="Cuma: Türkçe, Fen Bilimleri, Matematik" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
+    <!-- ADIM 2: YAZILI NOTLARI & OTOMATİK AĞIRLIKLANDIRMA -->
+    <div class="uz-step-card">
+      <div class="uz-step-head">
+        <div class="uz-step-title"><span class="uz-num">2</span> Ders Bazlı Yazılı Notları (0–100) &amp; Otomatik Öncelik</div>
+        <span id="uzBadgeStep2" class="uz-badge">0 not girildi</span>
+      </div>
+      <div id="uzGradesGrid" class="uz-grade-grid"></div>
+      <div id="uzWeightSummary" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#475569;"></div>
+    </div>
+
+    <!-- ADIM 3: OTOMATİK DERS & KAZANIM SEÇİCİ -->
+    <div class="uz-step-card">
+      <div class="uz-step-head">
+        <div class="uz-step-title"><span class="uz-num">3</span> Sınıf Düzeyine Göre Otomatik Ders &amp; Kazanım Seçici</div>
+        <span id="uzBadgeStep3" class="uz-badge">0 kazanım seçili</span>
+      </div>
+      <div id="uzSubjTabs" class="uz-tabs"></div>
+      <select id="uzSubjFilter" hidden></select>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
+        <input id="uzOutcomeSearch" type="search" placeholder="Bu derste kazanım ara..." style="flex:1 1 200px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;" />
+        <button type="button" id="uzMarkAllMissing" class="uz-btn sm">Tümünü Eksik Yap</button>
+        <button type="button" id="uzMarkAllDone" class="uz-btn sm outline">Tümünü Kazanıldı Yap</button>
+      </div>
+      <div id="uzOutcomesList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;"></div>
+    </div>
+
+    <!-- ADIM 4: HAFTALIK ÇALIŞMA PLANI (KART / METİN TOGGLE + KOPYALA) -->
+    <div class="uz-step-card" style="margin-bottom:0;">
+      <div class="uz-step-head">
+        <div class="uz-step-title"><span class="uz-num">4</span> Ağırlıklı &amp; Kazanım Odaklı Haftalık Çalışma Planı</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+          <span id="uzBadgeStep4" class="uz-badge">Plan hazır değil</span>
+          <button type="button" id="uzBuildPlan" class="uz-btn sm primary">⚡ Planı Oluştur</button>
+          <button type="button" id="uzToggleView" class="uz-btn sm">Düzenlenebilir Metin</button>
+          <button type="button" id="uzCopyPlan" class="uz-btn sm outline">📋 Panoya Kopyala</button>
         </div>
       </div>
-
-      <div style="background:#faf6f9;border:1px solid #e8dce4;border-radius:12px;padding:12px;">
-        <strong style="font-size:13.5px;color:#481332;display:block;margin-bottom:8px;">2. Ders Bazlı Yazılı Notları (0–100 · Otomatik Ağırlık)</strong>
-        <div id="uzGradesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:8px;"></div>
-        <div id="uzWeightSummary" style="font-size:12px;color:#5c5161;background:#fff;border:1px solid #e8dce4;border-radius:8px;padding:8px;"></div>
-      </div>
-    </div>
-
-    <div style="background:#fff8fb;border:1px solid #e4c7d8;border-radius:12px;padding:12px;margin-bottom:12px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-        <strong style="font-size:13.5px;color:#481332;">3. Sınıf Düzeyine Göre Otomatik Ders &amp; Kazanım Seçici</strong>
-        <select id="uzSubjFilter" style="padding:5px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:12.5px;background:#fff;"></select>
-      </div>
-      <div id="uzOutcomesList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;"></div>
-    </div>
-
-    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-        <strong style="font-size:13.5px;color:#0f172a;">4. Yazılı Ağırlıklı &amp; Kazanım Odaklı Haftalık Çalışma Planı</strong>
-        <button type="button" id="uzBuildPlan" style="padding:6px 11px;border-radius:8px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">⚡ Ağırlıklı Planı Oluştur</button>
-      </div>
-      <textarea id="uzPlanOut" rows="6" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;background:#fff;"></textarea>
+      <div id="uzPlanCards" class="uz-plan-cards"></div>
+      <textarea id="uzPlanOut" rows="7" hidden style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:10px;font-size:12.5px;background:#fff;margin-top:8px;"></textarea>
     </div>
   </section>
+
   <script>
   (function(){
     const KEY='kr_okp_uzman_v1';
     const $=id=>document.getElementById(id);
     const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const DAYS=[{id:'uzPzt',k:'pzt',lbl:'Pazartesi'},{id:'uzSal',k:'sal',lbl:'Salı'},{id:'uzCar',k:'car',lbl:'Çarşamba'},{id:'uzPer',k:'per',lbl:'Perşembe'},{id:'uzCum',k:'cum',lbl:'Cuma'}];
     let curr={grades:{}};
     let st={student:'',grade:'5',goal:'',tt:{pzt:'',sal:'',car:'',per:'',cum:''},scores:{},outcomes:{},plan:''};
+    let textMode=false;
 
     function load(){ try{ const r=localStorage.getItem(KEY); if(r) st=Object.assign(st,JSON.parse(r)); }catch(_){} }
     function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(_){} }
+    function getSubjs(){ const g=st.grade||'5'; return Object.keys((curr.grades[g]&&curr.grades[g].subjects)||{}); }
 
-    function renderGradeSubjects(){
-      const g=st.grade||'5';
-      const subjs=Object.keys((curr.grades[g]&&curr.grades[g].subjects)||{});
+    function renderTimetable(){
+      const subjs=getSubjs();
+      const box=$('uzTimetablePills');
+      let filledDays=0;
+      box.innerHTML=DAYS.map(d=>{
+        const curList=String(st.tt[d.k]||'').split(',').map(x=>x.trim()).filter(Boolean);
+        if(curList.length) filledDays++;
+        $(d.id).value=curList.join(', ');
+        const pills=subjs.map(s=>{
+          const on=curList.includes(s);
+          return '<button type="button" class="uz-pill'+(on?' on':'')+'" data-day="'+d.k+'" data-s="'+esc(s)+'">'+(on?'✓ ':'+ ')+esc(s)+'</button>';
+        }).join('');
+        return '<div class="uz-day-row"><div class="uz-day-top"><span>'+d.lbl+'</span><span style="font-size:11.5px;color:#64748b;">'+(curList.length?curList.length+' ders seçili':'Seçilmedi')+'</span></div><div class="uz-pills">'+pills+'</div></div>';
+      }).join('');
+      const b1=$('uzBadgeStep1');
+      b1.textContent=filledDays+'/5 gün dolu';
+      b1.className='uz-badge'+(filledDays>=4?' ok':(filledDays>0?' warn':''));
+      box.querySelectorAll('.uz-pill').forEach(btn=>btn.addEventListener('click',()=>{
+        const dk=btn.dataset.day, s=btn.dataset.s;
+        let arr=String(st.tt[dk]||'').split(',').map(x=>x.trim()).filter(Boolean);
+        if(arr.includes(s)) arr=arr.filter(x=>x!==s); else arr.push(s);
+        st.tt[dk]=arr.join(', ');
+        save(); renderTimetable();
+      }));
+    }
+
+    function gradeMeta(v){
+      if(v==null||Number.isNaN(v)) return {cls:'',lbl:'Not yok',color:'#94a3b8'};
+      if(v<=54) return {cls:'lvl-crit',lbl:'Kritik Öncelik',color:'#dc2626'};
+      if(v<=69) return {cls:'lvl-high',lbl:'Yüksek Ağırlık',color:'#d97706'};
+      if(v<=84) return {cls:'lvl-bal',lbl:'Dengeli',color:'#2563eb'};
+      return {cls:'lvl-strong',lbl:'Güçlü',color:'#16a34a'};
+    }
+
+    function renderGradeCards(){
+      const subjs=getSubjs();
       const gg=$('uzGradesGrid');
       gg.innerHTML=subjs.map(s=>{
         const val=st.scores[s]!=null?st.scores[s]:'';
-        return '<label style="display:flex;flex-direction:column;gap:2px;font-size:11.5px;font-weight:700;color:#334155;">'+esc(s)+
-          '<input type="number" min="0" max="100" data-uzs="'+esc(s)+'" value="'+esc(val)+'" placeholder="Not (0-100)" style="padding:5px 7px;border:1px solid #d9c3d1;border-radius:6px;font-size:12px;" /></label>';
+        const m=gradeMeta(val===''?null:Number(val));
+        return '<div class="uz-gcard '+m.cls+'" data-gc="'+esc(s)+'">'+
+          '<div class="uz-gcard-top"><span>'+esc(s)+'</span><span style="font-size:10.5px;color:'+m.color+';">'+m.lbl+'</span></div>'+
+          '<input type="number" min="0" max="100" data-uzs="'+esc(s)+'" value="'+esc(val)+'" placeholder="0–100" />'+
+        '</div>';
       }).join('');
       gg.querySelectorAll('[data-uzs]').forEach(inp=>inp.addEventListener('input',()=>{
         const s=inp.dataset.uzs;
-        st.scores[s]=inp.value===''?null:Number(inp.value);
-        save(); renderWeightSummary();
+        st.scores[s]=inp.value===''?null:Math.max(0,Math.min(100,Number(inp.value)));
+        save(); renderGradeCards(); renderWeightSummary();
       }));
-
-      const sf=$('uzSubjFilter');
-      sf.innerHTML=subjs.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
       renderWeightSummary();
-      renderOutcomes();
     }
 
     function renderWeightSummary(){
-      const g=st.grade||'5';
-      const subjs=Object.keys((curr.grades[g]&&curr.grades[g].subjects)||{});
+      const subjs=getSubjs();
       const scored=subjs.map(s=>({s,v:st.scores[s]})).filter(x=>x.v!=null && !Number.isNaN(x.v)).sort((a,b)=>a.v-b.v);
+      const b2=$('uzBadgeStep2');
+      b2.textContent=scored.length+'/'+subjs.length+' not girildi';
+      b2.className='uz-badge'+(scored.length>=3?' ok':(scored.length>0?' warn':''));
       const box=$('uzWeightSummary');
-      if(!scored.length){ box.innerHTML='Yazılı notlarını girdikçe ağırlık verilmesi gereken dersler burada otomatik sıralanır.'; return; }
-      box.innerHTML=scored.map(x=>{
-        const tag=x.v<65?'<span style="color:#b91c1c;font-weight:800;">🔴 Yüksek Ağırlık</span>':(x.v<80?'<span style="color:#b45309;font-weight:800;">🟠 Orta Ağırlık</span>':'<span style="color:#15803d;font-weight:800;">🟢 Pekiştirme</span>');
-        return '<div><strong>'+esc(x.s)+':</strong> '+x.v+' → '+tag+'</div>';
+      if(!scored.length){ box.innerHTML='Yazılı notlarını girdikçe derslerin öncelik sırası ve ağırlık çubukları burada otomatik oluşur.'; return; }
+      const rawWeights=scored.map(x=>Math.max(10,110-x.v));
+      const sumW=rawWeights.reduce((a,b)=>a+b,0)||1;
+      box.innerHTML='<strong style="display:block;margin-bottom:6px;color:#0f172a;">Öncelik Sıralaması Şeridi (Önerilen Çalışma Ağırlığı)</strong>'+
+        scored.map((x,i)=>{
+          const pct=Math.round((rawWeights[i]/sumW)*100);
+          const m=gradeMeta(x.v);
+          return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:12px;">'+
+            '<span style="width:120px;font-weight:700;color:#1e293b;">'+esc(x.s)+' ('+x.v+')</span>'+
+            '<div style="flex:1;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:'+m.color+';"></div></div>'+
+            '<span style="width:95px;text-align:right;font-weight:700;color:'+m.color+';">%'+pct+' · '+m.lbl+'</span>'+
+          '</div>';
+        }).join('');
+    }
+
+    function renderSubjTabs(){
+      const g=st.grade||'5', subjs=getSubjs();
+      const sf=$('uzSubjFilter');
+      const cur=sf.value && subjs.includes(sf.value) ? sf.value : (subjs[0]||'');
+      sf.innerHTML=subjs.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
+      sf.value=cur;
+
+      let totalActive=0;
+      const tabs=$('uzSubjTabs');
+      tabs.innerHTML=subjs.map(s=>{
+        const arr=(curr.grades[g]&&curr.grades[g].subjects&&curr.grades[g].subjects[s])||[];
+        const cnt=arr.filter((_,i)=>(st.outcomes[g+'|'+s+'|'+i]||'eksik')!=='kazanildi').length;
+        totalActive+=cnt;
+        return '<button type="button" class="uz-tab'+(s===cur?' active':'')+'" data-utab="'+esc(s)+'">'+esc(s)+' ('+cnt+')</button>';
       }).join('');
+      const b3=$('uzBadgeStep3');
+      b3.textContent=totalActive+' eksik/öncelikli kazanım';
+      b3.className='uz-badge'+(totalActive>0?' warn':' ok');
+      tabs.querySelectorAll('[data-utab]').forEach(b=>b.addEventListener('click',()=>{
+        sf.value=b.dataset.utab;
+        renderSubjTabs(); renderOutcomes();
+      }));
     }
 
     function renderOutcomes(){
       const g=st.grade||'5', subj=$('uzSubjFilter').value;
+      const q=($('uzOutcomeSearch').value||'').toLocaleLowerCase('tr-TR');
       const list=(curr.grades[g]&&curr.grades[g].subjects&&curr.grades[g].subjects[subj])||[];
       const states=['eksik','calisiliyor','kazanildi'];
-      const lbls={eksik:'○ Eksik',calisiliyor:'⏳ Çalışılıyor',kazanildi:'✓ Kazanıldı'};
+      const lbls={eksik:'Eksik',calisiliyor:'Öncelikli',kazanildi:'Kazanıldı ✓'};
       const box=$('uzOutcomesList');
       box.innerHTML=list.map((txt,i)=>{
+        if(q && !txt.toLocaleLowerCase('tr-TR').includes(q)) return '';
         const k=g+'|'+subj+'|'+i;
         const cur=st.outcomes[k]||'eksik';
-        const bg=cur==='kazanildi'?'#dcfce7':cur==='calisiliyor'?'#fef3c7':'#fff';
-        const bd=cur==='kazanildi'?'#86efac':cur==='calisiliyor'?'#fde68a':'#e8dce4';
-        return '<button type="button" data-uzk="'+esc(k)+'" style="text-align:left;padding:8px 10px;border-radius:9px;border:1px solid '+bd+';background:'+bg+';font-size:12px;color:#2b2030;cursor:pointer;display:flex;justify-content:space-between;gap:6px;align-items:center;"><span>'+esc(txt)+'</span><strong style="white-space:nowrap;font-size:11px;">'+lbls[cur]+'</strong></button>';
+        const bg=cur==='kazanildi'?'#f0fdf4':cur==='calisiliyor'?'#fffbeb':'#fff';
+        const bd=cur==='kazanildi'?'#86efac':cur==='calisiliyor'?'#fcd34d':'#cbd5e1';
+        const tx=cur==='kazanildi'?'#166534':cur==='calisiliyor'?'#b45309':'#475569';
+        return '<button type="button" data-uzk="'+esc(k)+'" style="text-align:left;padding:10px 12px;border-radius:11px;border:1.5px solid '+bd+';background:'+bg+';font-size:12.5px;color:#0f172a;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;"><span>'+esc(txt)+'</span><span style="padding:2px 8px;border-radius:999px;font-size:11px;font-weight:750;background:#fff;border:1px solid '+bd+';color:'+tx+';white-space:nowrap;">'+lbls[cur]+'</span></button>';
       }).join('');
       box.querySelectorAll('[data-uzk]').forEach(b=>b.addEventListener('click',()=>{
         const k=b.dataset.uzk;
         const cur=st.outcomes[k]||'eksik';
         st.outcomes[k]=states[(states.indexOf(cur)+1)%states.length];
-        save(); renderOutcomes();
+        save(); renderSubjTabs(); renderOutcomes();
       }));
     }
 
+    function renderPlanCards(){
+      const txt=($('uzPlanOut').value||'').trim();
+      const b4=$('uzBadgeStep4');
+      b4.textContent=txt?'Plan hazır ✓':'Plan hazır değil';
+      b4.className='uz-badge'+(txt?' ok':'');
+      const box=$('uzPlanCards');
+      if(!txt){
+        box.innerHTML='<div style="grid-column:1/-1;padding:16px;text-align:center;color:#64748b;font-size:13px;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:12px;">Haftalık planı görmek için <strong>⚡ Planı Oluştur</strong> butonuna basın.</div>';
+        return;
+      }
+      const dayLines=txt.split(/\r?\n/).filter(l=>/^(Pazartesi|Salı|Çarşamba|Perşembe|Cuma|Cumartesi|Pazar):/i.test(l));
+      if(!dayLines.length){
+        box.innerHTML='<div class="uz-pcard" style="grid-column:1/-1;white-space:pre-wrap;">'+esc(txt)+'</div>';
+        return;
+      }
+      box.innerHTML=dayLines.map(l=>{
+        const idx=l.indexOf(':');
+        const day=l.slice(0,idx), body=l.slice(idx+1).trim();
+        const parts=body.split('Odak Kazanım →');
+        return '<div class="uz-pcard"><strong>'+esc(day)+'</strong>'+
+          (parts[0]?'<div style="margin-bottom:6px;"><span class="uz-ptag rep">Okul Tekrarı</span><div>'+esc(parts[0].replace(/Okul Tekrarı|\+/g,'').trim())+'</div></div>':'')+
+          (parts[1]?'<div><span class="uz-ptag foc">Odak Kazanım</span><div>'+esc(parts[1].trim())+'</div></div>':'')+
+        '</div>';
+      }).join('');
+    }
+
     function buildWeightedPlan(){
-      const g=st.grade||'5';
-      const subjs=Object.keys((curr.grades[g]&&curr.grades[g].subjects)||{});
+      const g=st.grade||'5', subjs=getSubjs();
       const weak=subjs.map(s=>({s,v:st.scores[s]!=null?st.scores[s]:75})).sort((a,b)=>a.v-b.v);
       const missing=[];
       weak.forEach(w=>{
         const arr=(curr.grades[g]&&curr.grades[g].subjects&&curr.grades[g].subjects[w.s])||[];
-        arr.forEach((txt,i)=>{ if((st.outcomes[g+'|'+w.s+'|'+i]||'eksik')!=='kazanildi') missing.push(w.s+' ('+txt+')'); });
+        arr.forEach((txt,i)=>{ if((st.outcomes[g+'|'+w.s+'|'+i]||'eksik')!=='kazanildi') missing.push(w.s+' — '+txt); });
       });
       const days=[['Pazartesi',st.tt.pzt],['Salı',st.tt.sal],['Çarşamba',st.tt.car],['Perşembe',st.tt.per],['Cuma',st.tt.cum],['Cumartesi','Haftalık Deneme & Eksik Kapatma']];
       const lines=[
@@ -771,8 +947,10 @@ footer a{color:#fff;text-decoration:underline}
       ];
       st.plan=lines.join('\n');
       $('uzPlanOut').value=st.plan;
-      save();
+      save(); renderPlanCards();
     }
+
+    function renderAll(){ renderTimetable(); renderGradeCards(); renderSubjTabs(); renderOutcomes(); renderPlanCards(); }
 
     function crc32(b){let c=0xffffffff;for(let i=0;i<b.length;i++){c^=b[i];for(let k=0;k<8;k++)c=(c>>>1)^(0xedb88320&-(c&1));}return(c^0xffffffff)>>>0;}
     function dlDocx(fn,lines){
@@ -798,15 +976,47 @@ footer a{color:#fff;text-decoration:underline}
     }
 
     $('uzSaveBtn')?.addEventListener('click',()=>{
-      st.student=$('uzStudent').value.trim();
-      st.grade=$('uzGrade').value;
-      st.goal=$('uzGoal').value.trim();
-      st.tt={pzt:$('uzPzt').value,sal:$('uzSal').value,car:$('uzCar').value,per:$('uzPer').value,cum:$('uzCum').value};
-      save(); renderGradeSubjects(); buildWeightedPlan();
+      st.student=$('uzStudent').value.trim(); st.grade=$('uzGrade').value; st.goal=$('uzGoal').value.trim();
+      save(); renderAll(); buildWeightedPlan();
     });
-    $('uzGrade')?.addEventListener('change',()=>{ st.grade=$('uzGrade').value; save(); renderGradeSubjects(); });
-    $('uzSubjFilter')?.addEventListener('change',renderOutcomes);
+    $('uzGrade')?.addEventListener('change',()=>{ st.grade=$('uzGrade').value; save(); renderAll(); });
+    $('uzOutcomeSearch')?.addEventListener('input',renderOutcomes);
+    $('uzMarkAllMissing')?.addEventListener('click',()=>{
+      const g=st.grade||'5', s=$('uzSubjFilter').value;
+      ((curr.grades[g]&&curr.grades[g].subjects&&curr.grades[g].subjects[s])||[]).forEach((_,i)=>{ st.outcomes[g+'|'+s+'|'+i]='eksik'; });
+      save(); renderSubjTabs(); renderOutcomes();
+    });
+    $('uzMarkAllDone')?.addEventListener('click',()=>{
+      const g=st.grade||'5', s=$('uzSubjFilter').value;
+      ((curr.grades[g]&&curr.grades[g].subjects&&curr.grades[g].subjects[s])||[]).forEach((_,i)=>{ st.outcomes[g+'|'+s+'|'+i]='kazanildi'; });
+      save(); renderSubjTabs(); renderOutcomes();
+    });
     $('uzBuildPlan')?.addEventListener('click',buildWeightedPlan);
+    $('uzToggleView')?.addEventListener('click',()=>{
+      textMode=!textMode;
+      $('uzPlanCards').hidden=textMode;
+      $('uzPlanOut').hidden=!textMode;
+      $('uzToggleView').textContent=textMode?'Kart Görünümü':'Düzenlenebilir Metin';
+      if(!textMode){ st.plan=$('uzPlanOut').value; save(); renderPlanCards(); }
+    });
+    $('uzPlanOut')?.addEventListener('input',()=>{ st.plan=$('uzPlanOut').value; save(); });
+    $('uzCopyPlan')?.addEventListener('click',()=>{
+      if(!$('uzPlanOut').value.trim()) buildWeightedPlan();
+      navigator.clipboard.writeText($('uzPlanOut').value).then(()=>{ $('uzCopyPlan').textContent='✓ Kopyalandı'; setTimeout(()=>{$('uzCopyPlan').textContent='📋 Panoya Kopyala';},1500); });
+    });
+    $('uzSampleBtn')?.addEventListener('click',()=>{
+      const subjs=getSubjs();
+      st.student='ÖĞR-5A-01 (Örnek)'; st.goal='Takdir & 85+ Ortalama';
+      st.tt={pzt:subjs.slice(0,2).join(', '),sal:subjs.slice(1,3).join(', '),car:subjs.slice(0,3).join(', '),per:subjs.slice(2,4).join(', '),cum:subjs.slice(0,2).join(', ')};
+      subjs.forEach((s,i)=>{ st.scores[s]=[52,66,78,88,92,74][i%6]; });
+      $('uzStudent').value=st.student; $('uzGoal').value=st.goal;
+      save(); renderAll(); buildWeightedPlan();
+    });
+    $('uzClearBtn')?.addEventListener('click',()=>{
+      st={student:'',grade:st.grade||'5',goal:'',tt:{pzt:'',sal:'',car:'',per:'',cum:''},scores:{},outcomes:{},plan:''};
+      $('uzStudent').value=''; $('uzGoal').value=''; $('uzPlanOut').value='';
+      save(); renderAll();
+    });
     $('uzDocxBtn')?.addEventListener('click',()=>{
       if(!$('uzPlanOut').value.trim()) buildWeightedPlan();
       dlDocx('Uzman_Kocluk_Kazanim_Plani.docx',['KapsaRota · Yazılı Ağırlıklı & Kazanım Odaklı Çalışma Planı','', ...$('uzPlanOut').value.split(/\r?\n/),'','Öğrenci İmza: ___________________     Veli İmza: ___________________']);
@@ -818,10 +1028,8 @@ footer a{color:#fff;text-decoration:underline}
       const gSel=$('uzGrade');
       gSel.innerHTML=Object.keys(curr.grades||{}).map(g=>'<option value="'+g+'">'+esc(curr.grades[g].label)+'</option>').join('');
       gSel.value=st.grade||'5';
-      $('uzStudent').value=st.student||''; $('uzGoal').value=st.goal||'';
-      $('uzPzt').value=st.tt.pzt||''; $('uzSal').value=st.tt.sal||''; $('uzCar').value=st.tt.car||''; $('uzPer').value=st.tt.per||''; $('uzCum').value=st.tt.cum||'';
-      $('uzPlanOut').value=st.plan||'';
-      renderGradeSubjects();
+      $('uzStudent').value=st.student||''; $('uzGoal').value=st.goal||''; $('uzPlanOut').value=st.plan||'';
+      renderAll();
     })();
   })();
   </script>
