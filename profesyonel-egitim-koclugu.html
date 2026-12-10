@@ -1580,6 +1580,53 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn sm secondary" id="btnRegenerate">Planı Yeniden Hesapla</button>
             <button type="button" class="btn sm ghost" id="btnResetChecks">Tikleri Sıfırla</button>
+            <button type="button" class="btn sm" id="btnDocxWeeklyPlan">📄 Word (.docx) İndir</button>
+            <button type="button" class="btn sm secondary" id="btnPrintWeeklyPlan">🖨️ Yazdır / PDF</button>
+            <script>
+            (function(){
+              const $=id=>document.getElementById(id);
+              function extractPlanLines(){
+                const sec=$('btnDocxWeeklyPlan')?.closest('section')||document;
+                const lines=['KapsaRota · Kişiye Özel Haftalık Çalışma Programı','Tarih: '+new Date().toLocaleDateString('tr-TR'),''];
+                const cols=sec.querySelectorAll('.day-card, .plan-day, [class*="day"]');
+                const seen=new Set();
+                cols.forEach(c=>{
+                  const txt=c.innerText.replace(/\s+\n/g,'\n').trim();
+                  if(txt.length>15 && !seen.has(txt)){
+                    seen.add(txt);
+                    lines.push('------------------------------');
+                    txt.split('\n').forEach(l=>{ const t=l.trim(); if(t) lines.push(t); });
+                  }
+                });
+                lines.push('','Öğrenci İmza: ___________________     Veli İmza: ___________________     Koç İmza: ___________________');
+                return lines;
+              }
+              function crc32(b){let c=0xffffffff;for(let i=0;i<b.length;i++){c^=b[i];for(let k=0;k<8;k++)c=(c>>>1)^(0xedb88320&-(c&1));}return(c^0xffffffff)>>>0;}
+              function dlDocx(fn,lines){
+                const xe=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+                const ps=lines.map(l=>'<w:p><w:r><w:rPr><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">'+xe(l)+'</w:t></w:r></w:p>').join('');
+                const entries=[
+                  {name:'[Content_Types].xml',content:'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
+                  {name:'_rels/.rels',content:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+                  {name:'word/document.xml',content:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+ps+'</w:body></w:document>'}
+                ];
+                const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+                for(const e of entries){
+                  const nb=enc.encode(e.name),db=enc.encode(e.content),crc=crc32(db);
+                  const lh=new Uint8Array(30+nb.length),dv=new DataView(lh.buffer);
+                  dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint32(14,crc,true);dv.setUint32(18,db.length,true);dv.setUint32(22,db.length,true);dv.setUint16(26,nb.length,true);lh.set(nb,30);
+                  const ch=new Uint8Array(46+nb.length),cdv=new DataView(ch.buffer);
+                  cdv.setUint32(0,0x02014b50,true);cdv.setUint16(4,20,true);cdv.setUint16(6,20,true);cdv.setUint32(16,crc,true);cdv.setUint32(20,db.length,true);cdv.setUint32(24,db.length,true);cdv.setUint16(28,nb.length,true);cdv.setUint32(42,off,true);ch.set(nb,46);
+                  parts.push(lh,db);cen.push(ch);off+=lh.length+db.length;
+                }
+                const cl=cen.reduce((a,b)=>a+b.length,0),eo=new Uint8Array(22),edv=new DataView(eo.buffer);
+                edv.setUint32(0,0x06054b50,true);edv.setUint16(8,entries.length,true);edv.setUint16(10,entries.length,true);edv.setUint32(12,cl,true);edv.setUint32(16,off,true);
+                const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([...parts,...cen,eo],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));a.download=fn;a.click();
+              }
+              $('btnDocxWeeklyPlan')?.addEventListener('click',()=>dlDocx('Haftalik_Calisma_Programi.docx',extractPlanLines()));
+              $('btnPrintWeeklyPlan')?.addEventListener('click',()=>window.print());
+            })();
+            </script>
           </div>
         </div>
 
