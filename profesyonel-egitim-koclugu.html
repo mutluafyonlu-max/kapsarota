@@ -796,21 +796,11 @@
             <input id="crTrial" type="hidden" value="" />
           </div>
           <div style="grid-column:1/-1;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;">
-            <div style="font-size:12px;font-weight:700;color:#481332;margin-bottom:6px;">Tüm Dersler Yazılı Notları (0–100 · İsteğe Bağlı)</div>
-            <div id="crSubjGrades" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;">
-              <input type="number" min="0" max="100" data-subj="Türkçe/Edb" placeholder="Türkçe / Edb" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Matematik" placeholder="Matematik" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Fen" placeholder="Fen Bilimleri" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Sosyal/İnkılap" placeholder="Sosyal / İnkılap" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="İngilizce" placeholder="İngilizce" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Din Kültürü" placeholder="Din Kültürü" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Fizik" placeholder="Fizik (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Kimya" placeholder="Kimya (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Biyoloji" placeholder="Biyoloji (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Tarih" placeholder="Tarih (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Coğrafya" placeholder="Coğrafya (Lise)" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
-              <input type="number" min="0" max="100" data-subj="Diğer" placeholder="Diğer / Seçmeli" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:700;color:#481332;">Yazılı Sınav Sonuçları (1. Yazılı, 2. Yazılı…)</span>
+              <button type="button" id="crAddWrittenRow" class="cr-pill-btn" style="padding:3px 9px;font-size:11.5px;">+ Yazılı Ekle</button>
             </div>
+            <div id="crWrittenRows" style="display:flex;flex-direction:column;gap:6px;"></div>
             <input id="crWritten" type="hidden" value="" />
           </div>
         </div>
@@ -1047,9 +1037,7 @@
           $('crRiskLevel').value=s.riskLevel||'clean'; $('crRiskNote').value=s.riskNote||'';
           $('crTrial').value=s.trial||''; $('crWritten').value=s.written||''; $('crTarget').value=s.target||'';
           renderTrialRows(Array.isArray(s.trials)&&s.trials.length?s.trials:[{label:'1. Deneme',net:'',score:''},{label:'2. Deneme',net:'',score:''}]);
-          document.querySelectorAll('#crSubjGrades [data-subj]').forEach(el=>{
-            el.value=(s.writtenMap && s.writtenMap[el.dataset.subj])||'';
-          });
+          renderWrittenRows(Array.isArray(s.writtenRows)&&s.writtenRows.length?s.writtenRows:[{subj:'Türkçe / Edb',exam:'1. Yazılı',score:''},{subj:'Matematik',exam:'1. Yazılı',score:''}]);
           $('crFamilyFields').hidden=false; $('crExamFields').hidden=false;
           $('crFormWrap').hidden=false;
         }));
@@ -1064,6 +1052,27 @@
           save(); render();
         }));
       }
+
+      const SUBJ_LIST=['Türkçe / Edb','Matematik','Fen Bilimleri','Sosyal / İnkılap','İngilizce','Din Kültürü','Fizik','Kimya','Biyoloji','Tarih','Coğrafya','Diğer / Seçmeli'];
+      function addWrittenRow(item){
+        const box=$('crWrittenRows');
+        const row=document.createElement('div');
+        row.style.cssText='display:grid;grid-template-columns:1.2fr 1fr .8fr auto;gap:6px;align-items:center;';
+        const opts=SUBJ_LIST.map(s=>'<option value="'+esc(s)+'"'+(item?.subj===s?' selected':'')+'>'+esc(s)+'</option>').join('');
+        row.innerHTML=
+          '<select data-wf="subj" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;background:#fff;">'+opts+'</select>'+
+          '<input data-wf="exam" value="'+esc(item?.exam||'1. Yazılı')+'" placeholder="1. Yazılı" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
+          '<input data-wf="score" type="number" min="0" max="100" value="'+esc(item?.score||'')+'" placeholder="Puan" style="padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:12px;" />'+
+          '<button type="button" style="padding:4px 8px;border:1px solid #fecaca;background:#fff;color:#b91c1c;border-radius:7px;font-size:11.5px;cursor:pointer;">×</button>';
+        row.querySelector('button').addEventListener('click',()=>row.remove());
+        box.appendChild(row);
+      }
+      function renderWrittenRows(list){
+        const box=$('crWrittenRows');
+        box.innerHTML='';
+        (list||[]).forEach(addWrittenRow);
+      }
+      $('crAddWrittenRow')?.addEventListener('click',()=>addWrittenRow({subj:'Matematik',exam:'2. Yazılı',score:''}));
 
       function addTrialRow(item){
         const box=$('crTrialRows');
@@ -1087,8 +1096,8 @@
 
       function clearForm(){
         ['crEditId','crName','crClass','crNo','crParentPhone','crSiblings','crMother','crFather','crRiskNote','crTrial','crWritten','crTarget'].forEach(id=>$(id).value='');
-        document.querySelectorAll('#crSubjGrades [data-subj]').forEach(el=>{ el.value=''; });
         renderTrialRows([{label:'1. Deneme',net:'',score:''},{label:'2. Deneme',net:'',score:''}]);
+        renderWrittenRows([{subj:'Türkçe / Edb',exam:'1. Yazılı',score:''},{subj:'Matematik',exam:'1. Yazılı',score:''}]);
         $('crRiskLevel').value='clean'; $('crDisability').value='Yok';
         $('crFamilyFields').hidden=false; $('crExamFields').hidden=false;
       }
@@ -1114,13 +1123,18 @@
           }
         });
         const trialStr=trialParts.join(' · ')||$('crTrial').value.trim();
-        const writtenMap={};
+        const writtenRows=[];
         const writtenParts=[];
-        document.querySelectorAll('#crSubjGrades [data-subj]').forEach(el=>{
-          const v=String(el.value||'').trim();
-          if(v!==''){ writtenMap[el.dataset.subj]=v; writtenParts.push(el.dataset.subj+': '+v); }
+        document.querySelectorAll('#crWrittenRows > div').forEach(r=>{
+          const subj=r.querySelector('[data-wf="subj"]').value;
+          const exam=r.querySelector('[data-wf="exam"]').value.trim()||'Yazılı';
+          const score=r.querySelector('[data-wf="score"]').value.trim();
+          if(score!==''){
+            writtenRows.push({subj,exam,score});
+            writtenParts.push(subj+' ('+exam+'): '+score);
+          }
         });
-        const writtenStr=writtenParts.join(', ')||$('crWritten').value.trim();
+        const writtenStr=writtenParts.join(' · ')||$('crWritten').value.trim();
         const editId=$('crEditId').value;
         const rec={
           id:editId||('kc_'+Date.now().toString(36)),
@@ -1128,7 +1142,7 @@
           disability:$('crDisability').value,
           siblings:$('crSiblings').value.trim(), mother:$('crMother').value.trim(), father:$('crFather').value.trim(),
           riskLevel:$('crRiskLevel').value, riskNote:$('crRiskNote').value.trim(),
-          trial:trialStr, trials, written:writtenStr, writtenMap, target:$('crTarget').value.trim()
+          trial:trialStr, trials, written:writtenStr, writtenRows, target:$('crTarget').value.trim()
         };
         const idx=students.findIndex(x=>x.id===rec.id);
         if(idx>=0) students[idx]=rec; else students.unshift(rec);
