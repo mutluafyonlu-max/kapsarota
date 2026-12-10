@@ -633,6 +633,198 @@ footer a{color:#fff;text-decoration:underline}
       <div class="a4-stage" id="a4PreviewStage"></div>
     </div>
   </section>
+  <!-- UZMAN KOÇLUK: OKUL DERS PROGRAMI, YAZILI AĞIRLIKLANDIRMA & 1–12. SINIF OTOMATİK KAZANIM STÜDYOSU -->
+  <section id="krUzmanStudio" style="background:#fff;border:1.5px solid #e2d4de;border-radius:18px;padding:18px;margin-top:18px;box-shadow:0 4px 16px rgba(72,19,50,.05);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+      <div>
+        <div style="font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#761c4c;">Uzman Koçluk Stüdyosu · 1–12. Sınıf MEB/TYMM</div>
+        <h2 style="margin:2px 0 0;font-size:18px;color:#481332;">Okul Ders Programı, Yazılı Ağırlıklandırma &amp; Otomatik Kazanım Takibi</h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" id="uzSaveBtn" style="padding:7px 12px;border-radius:9px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">💾 Kaydet &amp; Kazanımları Getir</button>
+        <button type="button" id="uzDocxBtn" style="padding:7px 12px;border-radius:9px;border:1px solid #761c4c;background:#fff;color:#761c4c;font-size:12.5px;font-weight:700;cursor:pointer;">📄 Word (.docx) İndir</button>
+        <button type="button" onclick="window.print()" style="padding:7px 11px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:12.5px;font-weight:700;cursor:pointer;">🖨️ Yazdır</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px;">
+      <input id="uzStudent" placeholder="Öğrenci Adı (ör. ÖĞR-5A-01)" style="padding:8px 10px;border:1px solid #d9c3d1;border-radius:9px;font-size:13px;" />
+      <select id="uzGrade" style="padding:8px 10px;border:1px solid #d9c3d1;border-radius:9px;font-size:13px;background:#fff;"></select>
+      <input id="uzGoal" placeholder="Dönem Hedefi (ör. Takdir / 85+ Ort.)" style="padding:8px 10px;border:1px solid #d9c3d1;border-radius:9px;font-size:13px;" />
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:14px;">
+      <div style="background:#faf6f9;border:1px solid #e8dce4;border-radius:12px;padding:12px;">
+        <strong style="font-size:13.5px;color:#481332;display:block;margin-bottom:8px;">1. Okul Ders Programı (Aynı Gün Tekrar İçin)</strong>
+        <div style="display:grid;gap:6px;font-size:12.5px;">
+          <input id="uzPzt" placeholder="Pazartesi: Türkçe, Matematik, İngilizce" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
+          <input id="uzSal" placeholder="Salı: Matematik, Fen Bilimleri, Sosyal" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
+          <input id="uzCar" placeholder="Çarşamba: Türkçe, Fen Bilimleri, Din" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
+          <input id="uzPer" placeholder="Perşembe: Matematik, İngilizce, Sosyal" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
+          <input id="uzCum" placeholder="Cuma: Türkçe, Fen Bilimleri, Matematik" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:7px;" />
+        </div>
+      </div>
+
+      <div style="background:#faf6f9;border:1px solid #e8dce4;border-radius:12px;padding:12px;">
+        <strong style="font-size:13.5px;color:#481332;display:block;margin-bottom:8px;">2. Ders Bazlı Yazılı Notları (0–100 · Otomatik Ağırlık)</strong>
+        <div id="uzGradesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:8px;"></div>
+        <div id="uzWeightSummary" style="font-size:12px;color:#5c5161;background:#fff;border:1px solid #e8dce4;border-radius:8px;padding:8px;"></div>
+      </div>
+    </div>
+
+    <div style="background:#fff8fb;border:1px solid #e4c7d8;border-radius:12px;padding:12px;margin-bottom:12px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <strong style="font-size:13.5px;color:#481332;">3. Sınıf Düzeyine Göre Otomatik Ders &amp; Kazanım Seçici</strong>
+        <select id="uzSubjFilter" style="padding:5px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:12.5px;background:#fff;"></select>
+      </div>
+      <div id="uzOutcomesList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;"></div>
+    </div>
+
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+        <strong style="font-size:13.5px;color:#0f172a;">4. Yazılı Ağırlıklı &amp; Kazanım Odaklı Haftalık Çalışma Planı</strong>
+        <button type="button" id="uzBuildPlan" style="padding:6px 11px;border-radius:8px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">⚡ Ağırlıklı Planı Oluştur</button>
+      </div>
+      <textarea id="uzPlanOut" rows="6" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:12.5px;background:#fff;"></textarea>
+    </div>
+  </section>
+  <script>
+  (function(){
+    const KEY='kr_okp_uzman_v1';
+    const $=id=>document.getElementById(id);
+    const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let curr={grades:{}};
+    let st={student:'',grade:'5',goal:'',tt:{pzt:'',sal:'',car:'',per:'',cum:''},scores:{},outcomes:{},plan:''};
+
+    function load(){ try{ const r=localStorage.getItem(KEY); if(r) st=Object.assign(st,JSON.parse(r)); }catch(_){} }
+    function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(_){} }
+
+    function renderGradeSubjects(){
+      const g=st.grade||'5';
+      const subjs=Object.keys((curr.grades[g]&&curr.grades[g].subjects)||{});
+      const gg=$('uzGradesGrid');
+      gg.innerHTML=subjs.map(s=>{
+        const val=st.scores[s]!=null?st.scores[s]:'';
+        return '<label style="display:flex;flex-direction:column;gap:2px;font-size:11.5px;font-weight:700;color:#334155;">'+esc(s)+
+          '<input type="number" min="0" max="100" data-uzs="'+esc(s)+'" value="'+esc(val)+'" placeholder="Not (0-100)" style="padding:5px 7px;border:1px solid #d9c3d1;border-radius:6px;font-size:12px;" /></label>';
+      }).join('');
+      gg.querySelectorAll('[data-uzs]').forEach(inp=>inp.addEventListener('input',()=>{
+        const s=inp.dataset.uzs;
+        st.scores[s]=inp.value===''?null:Number(inp.value);
+        save(); renderWeightSummary();
+      }));
+
+      const sf=$('uzSubjFilter');
+      sf.innerHTML=subjs.map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
+      renderWeightSummary();
+      renderOutcomes();
+    }
+
+    function renderWeightSummary(){
+      const g=st.grade||'5';
+      const subjs=Object.keys((curr.grades[g]&&curr.grades[g].subjects)||{});
+      const scored=subjs.map(s=>({s,v:st.scores[s]})).filter(x=>x.v!=null && !Number.isNaN(x.v)).sort((a,b)=>a.v-b.v);
+      const box=$('uzWeightSummary');
+      if(!scored.length){ box.innerHTML='Yazılı notlarını girdikçe ağırlık verilmesi gereken dersler burada otomatik sıralanır.'; return; }
+      box.innerHTML=scored.map(x=>{
+        const tag=x.v<65?'<span style="color:#b91c1c;font-weight:800;">🔴 Yüksek Ağırlık</span>':(x.v<80?'<span style="color:#b45309;font-weight:800;">🟠 Orta Ağırlık</span>':'<span style="color:#15803d;font-weight:800;">🟢 Pekiştirme</span>');
+        return '<div><strong>'+esc(x.s)+':</strong> '+x.v+' → '+tag+'</div>';
+      }).join('');
+    }
+
+    function renderOutcomes(){
+      const g=st.grade||'5', subj=$('uzSubjFilter').value;
+      const list=(curr.grades[g]&&curr.grades[g].subjects&&curr.grades[g].subjects[subj])||[];
+      const states=['eksik','calisiliyor','kazanildi'];
+      const lbls={eksik:'○ Eksik',calisiliyor:'⏳ Çalışılıyor',kazanildi:'✓ Kazanıldı'};
+      const box=$('uzOutcomesList');
+      box.innerHTML=list.map((txt,i)=>{
+        const k=g+'|'+subj+'|'+i;
+        const cur=st.outcomes[k]||'eksik';
+        const bg=cur==='kazanildi'?'#dcfce7':cur==='calisiliyor'?'#fef3c7':'#fff';
+        const bd=cur==='kazanildi'?'#86efac':cur==='calisiliyor'?'#fde68a':'#e8dce4';
+        return '<button type="button" data-uzk="'+esc(k)+'" style="text-align:left;padding:8px 10px;border-radius:9px;border:1px solid '+bd+';background:'+bg+';font-size:12px;color:#2b2030;cursor:pointer;display:flex;justify-content:space-between;gap:6px;align-items:center;"><span>'+esc(txt)+'</span><strong style="white-space:nowrap;font-size:11px;">'+lbls[cur]+'</strong></button>';
+      }).join('');
+      box.querySelectorAll('[data-uzk]').forEach(b=>b.addEventListener('click',()=>{
+        const k=b.dataset.uzk;
+        const cur=st.outcomes[k]||'eksik';
+        st.outcomes[k]=states[(states.indexOf(cur)+1)%states.length];
+        save(); renderOutcomes();
+      }));
+    }
+
+    function buildWeightedPlan(){
+      const g=st.grade||'5';
+      const subjs=Object.keys((curr.grades[g]&&curr.grades[g].subjects)||{});
+      const weak=subjs.map(s=>({s,v:st.scores[s]!=null?st.scores[s]:75})).sort((a,b)=>a.v-b.v);
+      const missing=[];
+      weak.forEach(w=>{
+        const arr=(curr.grades[g]&&curr.grades[g].subjects&&curr.grades[g].subjects[w.s])||[];
+        arr.forEach((txt,i)=>{ if((st.outcomes[g+'|'+w.s+'|'+i]||'eksik')!=='kazanildi') missing.push(w.s+' ('+txt+')'); });
+      });
+      const days=[['Pazartesi',st.tt.pzt],['Salı',st.tt.sal],['Çarşamba',st.tt.car],['Perşembe',st.tt.per],['Cuma',st.tt.cum],['Cumartesi','Haftalık Deneme & Eksik Kapatma']];
+      const lines=[
+        'Öğrenci: '+(st.student||'Öğrenci')+' · '+g+'. Sınıf'+(st.goal?' · Hedef: '+st.goal:''),
+        'Öncelikli Ders Sırası (Yazılı Ağırlıklı): '+weak.slice(0,3).map(w=>w.s+' ('+w.v+')').join(', '),
+        '',
+        ...days.map((d,i)=>d[0]+': '+(d[1]?'Okul Tekrarı ['+d[1]+'] + ':'')+'Odak Kazanım → '+(missing[i]||'Genel tekrar + 20 dk okuma'))
+      ];
+      st.plan=lines.join('\n');
+      $('uzPlanOut').value=st.plan;
+      save();
+    }
+
+    function crc32(b){let c=0xffffffff;for(let i=0;i<b.length;i++){c^=b[i];for(let k=0;k<8;k++)c=(c>>>1)^(0xedb88320&-(c&1));}return(c^0xffffffff)>>>0;}
+    function dlDocx(fn,lines){
+      const xe=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const ps=lines.map(l=>'<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">'+xe(l)+'</w:t></w:r></w:p>').join('');
+      const entries=[
+        {name:'[Content_Types].xml',content:'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
+        {name:'_rels/.rels',content:'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+        {name:'word/document.xml',content:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+ps+'</w:body></w:document>'}
+      ];
+      const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+      for(const e of entries){
+        const nb=enc.encode(e.name),db=enc.encode(e.content),crc=crc32(db);
+        const lh=new Uint8Array(30+nb.length),dv=new DataView(lh.buffer);
+        dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint32(14,crc,true);dv.setUint32(18,db.length,true);dv.setUint32(22,db.length,true);dv.setUint16(26,nb.length,true);lh.set(nb,30);
+        const ch=new Uint8Array(46+nb.length),cdv=new DataView(ch.buffer);
+        cdv.setUint32(0,0x02014b50,true);cdv.setUint16(4,20,true);cdv.setUint16(6,20,true);cdv.setUint32(16,crc,true);cdv.setUint32(20,db.length,true);cdv.setUint32(24,db.length,true);cdv.setUint16(28,nb.length,true);cdv.setUint32(42,off,true);ch.set(nb,46);
+        parts.push(lh,db);cen.push(ch);off+=lh.length+db.length;
+      }
+      const cl=cen.reduce((a,b)=>a+b.length,0),eo=new Uint8Array(22),edv=new DataView(eo.buffer);
+      edv.setUint32(0,0x06054b50,true);edv.setUint16(8,entries.length,true);edv.setUint16(10,entries.length,true);edv.setUint32(12,cl,true);edv.setUint32(16,off,true);
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([...parts,...cen,eo],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));a.download=fn;a.click();
+    }
+
+    $('uzSaveBtn')?.addEventListener('click',()=>{
+      st.student=$('uzStudent').value.trim();
+      st.grade=$('uzGrade').value;
+      st.goal=$('uzGoal').value.trim();
+      st.tt={pzt:$('uzPzt').value,sal:$('uzSal').value,car:$('uzCar').value,per:$('uzPer').value,cum:$('uzCum').value};
+      save(); renderGradeSubjects(); buildWeightedPlan();
+    });
+    $('uzGrade')?.addEventListener('change',()=>{ st.grade=$('uzGrade').value; save(); renderGradeSubjects(); });
+    $('uzSubjFilter')?.addEventListener('change',renderOutcomes);
+    $('uzBuildPlan')?.addEventListener('click',buildWeightedPlan);
+    $('uzDocxBtn')?.addEventListener('click',()=>{
+      if(!$('uzPlanOut').value.trim()) buildWeightedPlan();
+      dlDocx('Uzman_Kocluk_Kazanim_Plani.docx',['KapsaRota · Yazılı Ağırlıklı & Kazanım Odaklı Çalışma Planı','', ...$('uzPlanOut').value.split(/\r?\n/),'','Öğrenci İmza: ___________________     Veli İmza: ___________________']);
+    });
+
+    (async function init(){
+      load();
+      try{ const r=await fetch('data/kademe-kazanimlari.json'); if(r.ok) curr=await r.json(); }catch(_){}
+      const gSel=$('uzGrade');
+      gSel.innerHTML=Object.keys(curr.grades||{}).map(g=>'<option value="'+g+'">'+esc(curr.grades[g].label)+'</option>').join('');
+      gSel.value=st.grade||'5';
+      $('uzStudent').value=st.student||''; $('uzGoal').value=st.goal||'';
+      $('uzPzt').value=st.tt.pzt||''; $('uzSal').value=st.tt.sal||''; $('uzCar').value=st.tt.car||''; $('uzPer').value=st.tt.per||''; $('uzCum').value=st.tt.cum||'';
+      $('uzPlanOut').value=st.plan||'';
+      renderGradeSubjects();
+    })();
+  })();
+  </script>
 </main>
 
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
