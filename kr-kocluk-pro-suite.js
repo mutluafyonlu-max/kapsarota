@@ -1258,7 +1258,7 @@
         '<span id="krTodayBadge" style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#faeef4;color:#761c4c;">Bugün: 0</span>' +
       '</div>' +
       '<div class="krp-grid" style="margin-bottom:8px;">' +
-        '<input id="krAgStu" class="krp-inp" placeholder="Öğrenci Adı & Şube (ör. 8/A Mert)" />' +
+        '<input id="krAgStu" class="krp-inp" placeholder="Öğrenci kodu (örn. OGR-8A-01)" />' +
         '<input id="krAgDate" type="date" class="krp-inp" />' +
         '<input id="krAgTime" type="time" class="krp-inp" value="14:30" />' +
         '<input id="krAgNote" class="krp-inp" placeholder="Görüşme konusu (ör. Deneme analizi)" />' +
@@ -1325,6 +1325,7 @@
     document.getElementById('krAgAddBtn').addEventListener('click', function () {
       const stu = (document.getElementById('krAgStu').value || '').trim() ||
                   (document.getElementById('stName') && document.getElementById('stName').value.trim()) || 'Öğrenci';
+      if (document.body.dataset.academicCoaching && (!/^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{2,28}$/.test(stu) || /\d{11}/.test(stu))) { alert('Gerçek ad veya numara yerine OGR-8A-01 gibi bir kod kullanın.'); return; }
       const date = document.getElementById('krAgDate').value || new Date().toISOString().slice(0, 10);
       const time = document.getElementById('krAgTime').value || '14:30';
       const note = (document.getElementById('krAgNote').value || '').trim();
@@ -1341,18 +1342,21 @@
   function init() {
     injectStyles();
     enhanceWorkspaceTabs();
-    syncUnifiedStudentPool();
-    syncQuickBarWithKpis();
-    mountPrepStudentPickerAndPedagogy();
+    const isolated = document.body.dataset.academicCoaching === 'true';
+    if (!isolated) {
+      syncUnifiedStudentPool();
+      syncQuickBarWithKpis();
+      mountPrepStudentPickerAndPedagogy();
+      mountParentReportAndSelfEval();
+      enhanceQuickStudentSelector();
+      mountBackupAndPngButtons();
+    }
     mountAcademicTrackingSuite();
-    mountParentReportAndSelfEval();
     mountCoachingProcessAndPresets();
     mountCoachingAgenda();
-    enhanceQuickStudentSelector();
     mountCorporatePlanFooter();
     enableBlockQuickEdit();
-    mountBackupAndPngButtons();
-    if (global.KRActivityLog) {
+    if (!isolated && global.KRActivityLog) {
       global.KRActivityLog.mountBar('main.kr-wrap', 4);
     }
   }

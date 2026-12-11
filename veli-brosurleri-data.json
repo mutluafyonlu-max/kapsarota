@@ -447,16 +447,16 @@
       ]
     },
     "bilsem": {
-      "title": "Özel Yetenekli (BİLSEM / ZEP) Çocuğumu Anlamak: Asenkron Gelişim, Mükemmeliyetçilik, 2e ve TUZÖ",
+      "title": "Özel Yetenekli (BİLSEM / ZEP) Çocuğumu Anlamak: Asenkron Gelişim, Mükemmeliyetçilik ve İki Kere Farklılık",
       "lead": "Özel yetenekli çocukları desteklemek; onları sürekli test çözmeye yönlendirmek değil, meraklarını derinleştirmek, duygusal dengelerini korumak ve okul–BİLSEM–aile iş birliği içinde sağlıklı gelişimlerine eşlik etmektir.",
       "sections": [
         {
           "heading": "1. BİLSEM Nedir, Ne Değildir? & Tanılama Özeti",
           "body": "Bilim ve Sanat Merkezleri (BİLSEM), örgün eğitime devam eden özel yetenekli öğrencilere okul dışı zamanlarda proje, bilimsel araştırma, sanat ve derinleştirme desteği sunan ücretsiz devlet kurumudur (Uyum → Destek → BYF → ÖYG → Proje). Dershane, sınav hazırlık kursu, sınıf atlatma merkezi veya ayrı bir okul değildir.",
           "bullets": [
-            "Tablet Ön Değerlendirme (1–3. Sınıf): Sözel olmayan görsel-uzamsal ve mantıksal akıl yürütme sorularından oluşur. Sabit bir “şu kadar doğru” barajı yoktur; MEB her yıl sınıf düzeyine göre ayrı taban puan / yüzdelik dilim belirler.",
-            "Genel Zihinsel (RAM — TUZÖ): Ön değerlendirmeyi geçen öğrenciler il/ilçe Rehberlik ve Araştırma Merkezlerinde (RAM) uzman uygulayıcılarla birebir Türk Ulusal Zekâ Ölçeği (TUZÖ) uygulamasına alınır. Ezber testi değildir; sınav baskısı olmadan doğal katılım esastır.",
-            "Resim ve Müzik Mülakatları: Resimde komisyon önünde temaya göre özgün canlı çizim; müzikte tek/çift/üç ses işitme, ritim ve ezgi tekrarı değerlendirilir (önceden enstrüman çalma şartı aranmaz)."
+            "Aday gösterme ve ön değerlendirme: 2026–2027 kılavuzu 1, 2 ve 3. sınıfları kapsar. Okulun ilettiği takvimi ve öğrenciye uygulanabilecek muafiyet veya uyarlamaları kılavuzdan kontrol edin.",
+            "Genel zihinsel yetenek: Bireysel değerlendirmede Bakanlığın belirlediği test bataryası ve uygulama usulleri kullanılır. Uygulama yeri ve saati öğrenciye bildirilen randevudan kontrol edilir.",
+            "Resim ve müzik: Bireysel değerlendirme, ilgili yetenek alanının güncel kılavuzdaki usulüne göre yürütülür."
           ]
         },
         {
@@ -501,12 +501,12 @@
       ],
       "doList": [
         "Çocuğun merak ettiği konularda proje, kitap, müze ve deney gibi derinleştirici keşif alanları sunun.",
-        "BİLSEM tablet ve RAM TUZÖ süreçlerinde sınav baskısı kurmadan uykusunu almış, doğal bir katılımla destek olun.",
+        "BİLSEM değerlendirme gününde çocuğun dinlenmiş ve sınav baskısı olmadan katılmasını destekleyin.",
         "Okul PDR servisi, sınıf öğretmeni ve BİLSEM arasında dönem başında düzenli bilgi paylaşımı sağlayın."
       ],
       "dontList": [
         "Çocuğu “üstün/dâhi” diye etiketleyip her alanda kusursuzluk beklemeyin.",
-        "BİLSEM ön değerlendirme veya TUZÖ için çocuğu yoran ezber kurslara/yoğun test baskısına zorlamayın.",
+        "BİLSEM ön değerlendirmesi veya bireysel değerlendirme için çocuğu ezber kurslarına ya da yoğun test çalışmasına zorlamayın.",
         "Asenkron gelişim veya 2e belirtilerini “şımarıklık” ya da “tembellik” olarak yorumlamayın."
       ],
       "dialogTitle": "Örnek Ev İçi Görüşme Dili",
@@ -528,12 +528,12 @@
           "Uygulayıcı notu: Veli toplantısında BİLSEM’in bir yarışma değil, yetenek geliştirme ortamı olduğunu vurgulayın."
         ],
         [
-          "BİLSEM Tanılama Süreci: Tablet, TUZÖ ve Mülakatlar",
+          "BİLSEM: Aday Gösterme, Ön Değerlendirme ve Bireysel Değerlendirme",
           [
-            "1–3. sınıf tablet ön değerlendirmesinde sabit doğru barajı yoktur; MEB her yıl sınıf düzeyine göre taban puan/yüzdelik dilim belirler.",
-            "Genel zihinselde RAM’larda birebir TUZÖ; resimde canlı çizim; müzikte ses işitme, ritim ve ezgi tekrarı uygulanır (enstrüman şartı yok)."
+            "2026–2027 kılavuzu ilkokul 1–3. sınıfları ve üç yetenek alanını kapsar. Takvim ve muafiyet koşulları için güncel kılavuzu kullanın.",
+            "Bireysel değerlendirme yetenek alanına göre farklı yürütülür. Genel zihinsel alanda Bakanlığın belirlediği test bataryası kullanılır."
           ],
-          "Uygulayıcı notu: TUZÖ’nün çalışma kâğıdı veya ezber testi olmadığını, sınav baskısının performansı düşürdüğünü paylaşın."
+          "Uygulayıcı notu: Değerlendirme türü, yer ve saat için resmî randevu bilgisinin esas olduğunu hatırlatın."
         ],
         [
           "Asenkron (Eş Zamanlı Olmayan) Gelişim",
@@ -570,14 +570,14 @@
       ]
     },
     "dehb_disleksi": {
-      "title": "DEHB ve Disleksi (ÖÖG) Velileri İçin Rehber: Evde Destek, Ödev Rutini, Sınav Hakları ve Özgüven",
-      "lead": "Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB) ile Disleksi / Özel Öğrenme Güçlüğü (ÖÖG) bir zekâ geriliği ya da tembellik değil, beynin bilgiyi işleme ve dikkati yönetme biçimindeki nörogelişimsel öğrenme farklılığıdır. Doğru ev rutini ve MEB BEP uyarlamalarıyla çocuklarımız potansiyellerini güvenle ortaya koyabilir.",
+      "title": "DEHB ve Disleksi (ÖÖG) Velileri İçin Rehber: Evde Destek, Ödev Rutini, Eğitim Uyarlamaları ve Özgüven",
+      "lead": "DEHB dikkati ve davranışı düzenlemeyi, özel öğrenme güçlüğünün bir görünümü olan disleksi ise özellikle okumayı etkileyebilir. İkisi tembellik göstergesi değildir. Evde uygulanabilir rutinler ve okulda bireysel düzenlemeler çocuğun öğrenmesini destekleyebilir.",
       "sections": [
         {
           "heading": "1. DEHB ve Disleksi (ÖÖG) Nedir?",
-          "body": "Disleksi (Özel Öğrenme Güçlüğü), okuma-yazma veya matematiksel işlem süreçlerinde yaşanan nörogelişimsel bir farklılıktır; DEHB ise dikkat sürdürme, dürtü kontrolü ve yürütücü işlevlerde (planlama, başlama, zaman yönetimi) destek gereksinimini ifade eder.",
+          "body": "Disleksi, özel öğrenme güçlüğünün başlıca okuma akıcılığı ve sözcük çözümlemeyi etkileyen bir görünümüdür. DEHB ise dikkat sürdürme, dürtü kontrolü veya planlamada destek ihtiyacı doğurabilir.",
           "bullets": [
-            "Zekâ geriliği veya tembellik değildir: DEHB ve ÖÖG’li çocuklar normal veya normalin üzerinde zekâya sahiptir; görsel düşünme, yaratıcılık ve problem çözme alanlarında çok güçlü olabilirler.",
+            "Zekâ geriliği veya tembellik değildir: Bu güçlükler çocuğun zekâsını veya çabasını tek başına açıklamaz. Her çocuğun güçlü yönleri ve ihtiyaçları ayrı değerlendirilir.",
             "İrade eksikliği değildir: “İstese yapar ama dikkatini vermiyor” yaklaşımı çocuğu yıpratır; doğru strateji, yapılandırılmış rutin ve uyarlama gereklidir."
           ]
         },
@@ -602,12 +602,12 @@
           ]
         },
         {
-          "heading": "4. MEB Sınav Uyarlama Hakları ve %40 Destek Eğitim Odası",
-          "body": "MEB Özel Eğitim Hizmetleri Yönetmeliği kapsamında RAM eğitsel değerlendirme raporu ve okul BEP Geliştirme Birimi kararıyla öğrencinizin resmî sınav ve eğitim uyarlama hakları bulunur:",
+          "heading": "4. Okul İçi Uyarlama, Merkezî Sınav ve Destek Eğitim Odası",
+          "body": "Çocuğunuzun ihtiyacına göre eğitim ve değerlendirme düzenlemelerini okul rehberlik servisi ve öğretmeniyle görüşün. Üç ayrı süreci karıştırmayın:",
           "bullets": [
-            "Sınav Uyarlamaları (BEP Kararıyla): Ek süre tanınması, 16 pt büyük punto ve ferah satır aralığı, 3 şıklı sadeleştirilmiş soru düzeni, gerektiğinde okuyucu–kodlayıcı desteği ve dikkat dağıtıcıları azaltılmış bireysel/ayrı sınav salonu.",
-            "Destek Eğitim Odası (%40 Hakkı — MEB Md. 25/1): Öğrenci, haftalık toplam ders saatinin en fazla %40’ına kadar bire bir veya en fazla 3 kişilik grupta ücretsiz Destek Eğitim Odası hizmeti alabilir.",
-            "Sınıf İçi Düzenlemeler: Öğretmene yakın ve pencereden/kapıdan uzak ön sıralarda oturma, sözlü değerlendirme ve uzun yazılı görevlerin bölünmesi."
+            "Okul içi değerlendirme: Okul, öğrencinin BEP’i ve ihtiyacı doğrultusunda kendi değerlendirmesinde uygun süre, soru sunumu veya ortam düzenlemesi planlayabilir.",
+            "Destek eğitim odası: Uygun öğrenciler için planlanan toplam destek süresi öğrencinin haftalık ders saatinin %40’ını aşamaz (ÖEHY m.25). Bu oran bir üst sınırdır; otomatik hak, zorunlu süre veya sınav uyarlaması değildir.",
+            "Merkezî sınavlar (LGS, YKS vb.): Uygulanabilecek tedbirler ve başvuru yolu sınavın güncel MEB/ÖSYM kılavuzuna göre ayrı teyit edilir. Okul BEP’i tek başına belirli bir merkezî sınav tedbirini vermez."
           ]
         },
         {
@@ -623,7 +623,7 @@
       "doList": [
         "Ödevi 15–20 dakikalık kısa odak bloklarına ve 5 dakikalık hareket molalarına bölerek çatışmasız bir rutin kurun.",
         "Kısa, tek adımlı yönergeler ve görsel kontrol listeleriyle günlük sorumlulukları sadeleştirin.",
-        "Dönem başında okul BEP Geliştirme Birimi ve PDR servisiyle sınav uyarlama (ek süre, 16 pt, 3 şık, okuyucu) ve %40 DEO planını takip edin."
+        "Okul içi uyarlama, varsa destek eğitim odası planı ve merkezî sınav için başvuru koşullarını okulunuzla ayrı ayrı görüşün."
       ],
       "dontList": [
         "“Tembelsin, istesen yaparsın, niye herkes gibi hızlı okuyamıyorsun?” gibi özgüveni zedeleyen kıyaslamalar yapmayın.",
@@ -636,7 +636,7 @@
       "checks": [
         "☐ Ödevleri 15–20 dk çalışma + 5 dk hareket molası düzeniyle yürütüyoruz.",
         "☐ Çalışma masasını sade tutup tek adımlı kısa yönergeler kullanıyorum.",
-        "☐ BEP sınav uyarlama haklarını ve %40 Destek Eğitim Odası planını okul ile görüştüm.",
+        "☐ Okul içi uyarlamayı, varsa DEO planını ve merkezî sınav kılavuzunu ayrı ayrı kontrol ettim.",
         "☐ Hata ve yazı eleştirisi yerine çocuğumun çabasını ve güçlü yönlerini vurguluyorum."
       ],
       "slides": [
@@ -665,10 +665,10 @@
           "Uygulayıcı notu: Akşam ödev saatlerinin anne-baba ile çocuk arasındaki ilişkiyi yıpratmaması gerektiğini hatırlatın."
         ],
         [
-          "MEB Sınav Uyarlama Hakları (BEP Kararıyla)",
+          "Okul İçi Uyarlamalar ve Merkezî Sınav Tedbirleri",
           [
-            "Ek süre, 16 pt büyük punto, 3 şıklı sadeleştirme, okuyucu–kodlayıcı desteği ve bireysel sınav salonu BEP kararıyla uygulanabilir.",
-            "MEB Md. 25/1 kapsamında haftalık ders saatinin %40’ına kadar ücretsiz Destek Eğitim Odası hakkı bulunur."
+            "Okul içi uyarlamalar BEP ve bireysel ihtiyaca göre belirlenir. Merkezî sınavlarda güncel kılavuzun başvuru ve tedbir koşulları geçerlidir.",
+            "Uygun öğrencilerde %40, destek eğitim odası için üst sınırdır; otomatik süre veya sınav tedbiri değildir."
           ],
           "Uygulayıcı notu: Velilere dönem başı BEP Geliştirme Birimi toplantısına katılımın önemini hatırlatın."
         ],
@@ -941,7 +941,7 @@
           "k": "SLAYT 4 · DESTEK ODASI",
           "t": "Destek Eğitim Odası ve BÖP",
           "b": [
-            "Öğrencinin ihtiyacına göre haftalık ders saatinin %40ına kadar birebir destek sağlanabilir.",
+            "Tam zamanlı kaynaştırma/bütünleştirmede uygun öğrencinin haftalık destek eğitim odası süresi toplam ders saatinin %40’ını aşmaz.",
             "Okul idaresi ve rehberlik servisiyle planlama yapılır."
           ]
         },
@@ -1353,8 +1353,8 @@
       "svg": "<svg width=\"26\" height=\"26\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\"/></svg>",
       "pillars": [
         [
-          "1. BİLSEM & TUZÖ",
-          "BİLSEM dershane değil proje kurumudur; RAM TUZÖ baskısız, doğal katılımla yapılır."
+          "1. BİLSEM Süreci",
+          "BİLSEM ek eğitim desteği sunar; değerlendirmede yıllık resmî kılavuz esas alınır."
         ],
         [
           "2. Asenkron & 2e",
@@ -1381,7 +1381,7 @@
         ],
         [
           "3. MEB Sınav & %40 DEO",
-          "BEP kararıyla Ek Süre, 16 pt Büyük Punto, 3 Şık, Okuyucu–Kodlayıcı ve %40 DEO hakkı vardır."
+          "Okul içi uyarlama, merkezî sınav tedbiri ve destek eğitim odası farklı süreçlerdir."
         ]
       ]
     },
@@ -1521,7 +1521,7 @@
   },
   "CROSS_LINKS": {
     "bilsem": {
-      "text": "<strong>İlgili BİLSEM &amp; ZEP Araçları:</strong> Tablet sınavı, RAM TUZÖ, resim/müzik mülakatı detayları ve 190 amaçlı 8 evraklık Tam ZEP Dosyası için ilgili sayfalara doğrudan geçebilirsiniz.",
+      "text": "<strong>İlgili BİLSEM &amp; ZEP Araçları:</strong> BİLSEM tanılama rehberine ve örgün okulda kullanılan ZEP taslağına ayrı bağlantılardan ulaşabilirsiniz.",
       "links": [
         {
           "href": "otomatik-bep-olusturucu.html?type=zep",
@@ -1532,11 +1532,16 @@
           "href": "zep-ozel-yetenekliler.html",
           "label": "Detaylı BİLSEM &amp; ZEP Rehberi →",
           "cls": "c-alt"
+        },
+        {
+          "href": "https://orgm.meb.gov.tr/www/2026-2027-bilsem-ogrenci-tanilama-ve-yerlestirme-kilavuzu-yayimlandi/icerik/3701/tr",
+          "label": "2026–2027 MEB BİLSEM kılavuzu →",
+          "cls": "c-alt"
         }
       ]
     },
     "dehb_disleksi": {
-      "text": "<strong>İlgili BEP &amp; Sınav Uyarlama Araçları:</strong> Disleksi (ÖÖG) ve DEHB profillerine özel 8 evraklık Tam BEP Dosyası (16 pt, 3 şıklı yazılı kâğıdı dâhil) ve sınav uyarlama rehberine doğrudan geçebilirsiniz.",
+      "text": "<strong>İlgili BEP &amp; Sınav Uyarlama Araçları:</strong> Okul içi uyarlama taslaklarını ve BEP örneklerini inceleyin. Merkezî sınav tedbirleri için ilgili sınavın güncel kılavuzuna başvurun.",
       "links": [
         {
           "href": "otomatik-bep-olusturucu.html",
@@ -1546,6 +1551,11 @@
         {
           "href": "bep-sinavi-hazirlama.html",
           "label": "BEP Sınav Uyarlama Rehberi →",
+          "cls": "c-alt"
+        },
+        {
+          "href": "https://www.aile.gov.tr/eyhgm/mevzuat/ulusal-mevzuat/yonetmelikler/ozel-egitim-hizmetleri-yonetmeligi/",
+          "label": "Özel Eğitim Hizmetleri Yönetmeliği →",
           "cls": "c-alt"
         }
       ]

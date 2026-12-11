@@ -326,7 +326,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <div id="kodEmpty" class="empty-state" hidden>Seçili arama ve filtre ölçütleriyle eşleşen 160 dosya kodu bulunamadı. Filtreleri sıfırlamayı deneyin.</div>
 
     <div class="note"><strong>Saklama Kodları Özeti (Devlet Arşivleri SSDP V.4):</strong> <strong>A:</strong> Devlet Arşivlerine gönderilir · <strong>B:</strong> Kurumunda saklanır · <strong>C:</strong> Ayıklama ve İmha Komisyonunca değerlendirilir · <strong>D:</strong> Devlet Arşivlerine gönderilmez. Resmî yazışma öncesi kurumunuzun güncel <strong>MEB EBYS / DYS</strong> ekranındaki alt kodu ve saklama yılını mutlaka teyit edin.</div>
-    <div class="note"><strong>Kod Aralığı Notu (160.02.02–160.02.07):</strong> Bu aralıktaki alt kodlar ağırlıklı olarak il/ilçe yürütme kurulları, RAM ve üst düzey rehberlik koordinasyon yazışmalarında da kullanılır; okul PDR servislerinin günlük evrak düzeninde en sık <code>160.01.02–03</code>, <code>160.02.01–02</code> ve <code>160.02.08–11</code> kodları öne çıkar.</div>
+    <div class="note"><strong>Kod, gizlilik ve arşiv uyarısı: Dosya numarası erişim yetkisi veya saklama süresi değildir. 5395 örnekleri dâhil resmi yazışmalarda alt kodu, süreyi ve tasfiye işlemini kurumunuzun güncel planından ayrı ayrı doğrulayın. Kod Aralığı Notu (160.02.02–160.02.07):</strong> Bu aralıktaki alt kodlar ağırlıklı olarak il/ilçe yürütme kurulları, RAM ve üst düzey rehberlik koordinasyon yazışmalarında da kullanılır; okul PDR servislerinin günlük evrak düzeninde en sık <code>160.01.02–03</code>, <code>160.02.01–02</code> ve <code>160.02.08–11</code> kodları öne çıkar.</div>
   </section>
 
   <!-- BÖLÜM 2: KADEMEYE GÖRE PDR EVRAK DOLABI & SIRTLIK -->
@@ -397,7 +397,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         <span class="stage-badge">Aşama 1 · İlk 3 Gün</span>
         <h3>Oda ve Dolap Kurulumu</h3>
         <ul class="stage-list">
-          <li><input type="checkbox" id="rm1"><label for="rm1"><strong>Fiziksel mahremiyet kontrolü:</strong> Ses yalıtımı, kapı camı/perde ayarı, "Görüşme Var" kapı kartı ve danışanla 90°–120° güvenli oturma açısı düzenlemesi.</label></li>
+          <li><input type="checkbox" id="rm1"><label for="rm1"><strong>Fiziksel mahremiyet kontrolü:</strong> Ses yalıtımı, kapı camı/perde ayarı, "Görüşme Var" kapı kartı ve öğrencinin rahatlığına ve oda koşullarına uygun oturma düzeni.</label></li>
           <li><input type="checkbox" id="rm2"><label for="rm2"><strong>Kilitli dolap ve devir-teslim:</strong> Dolap anahtarını teslim alma; önceki yıldan kalan bireysel, BEP ve 5395 dosyalarını <em>Gizli Evrak Teslim–Devir Tutanağı</em> ile sayarak devralma.</label></li>
           <li><input type="checkbox" id="rm3"><label for="rm3"><strong>160 klasör sırtlıkları:</strong> Kademeye uygun 160.01 ve 160.02 klasörlerini ayırıp standart desimal sırtlıklarını takma; kilitli ve genel rafları netleştirme.</label></li>
           <li><input type="checkbox" id="rm4"><label for="rm4"><strong>Dijital yetkiler:</strong> MEBBİS, e-Rehberlik, e-Okul (PDR) ve RAM modülü kullanıcı yetkilerini idareye tanımlatma; ortak bilgisayarda görüşme notu tutmama kuralını uygulama.</label></li>
@@ -471,10 +471,10 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
           </tr>
           <tr>
             <td><strong>5395 Sayılı Kanun Danışmanlık / Eğitim Tedbiri Karar ve Raporları</strong></td>
-            <td><code>160.02.11</code></td>
+            <td>Kurum EBYS planında teyit edin</td>
             <td><span class="pill vault">🔒 Kilitli Dolap (Kapalı Zarf)</span></td>
             <td>Görevli Danışman + Kapalı Zarf Üst Yazı (İdare)</td>
-            <td>Mahkeme kararları ve 3 aylık uygulama raporları gizlidir; üst yazıyla kapalı/mühürlü zarfta iletilir.</td>
+            <td>Mahkeme kararları ve üçer aylık uygulama raporları gizlidir. Kurum usulüne göre güvenli elektronik iletim veya kapalı zarf kullanılır.</td>
           </tr>
           <tr>
             <td><strong>Psikolojik Test, Envanter Ham Yanıt Kâğıtları ve Puan Profilleri</strong></td>
@@ -880,7 +880,7 @@ function buildTemplateHtml(){
         ['160.02.02','YILLIK RPD PROGRAMI, RİBA, KOMİSYON VE e-REHBERLİK','📁 GENEL / EBYS','B'],
         ['160.02.08','PSİKOSOSYAL KORUMA, KRİZ MÜDAHALE VE RİSK HARİTASI','🔒 GİZLİ / KİLİTLİ DOLAP','B'],
         ['160.02.10','AİLE EĞİTİMİ, VELİ SEMİNERLERİ VE BÜLTENLER','📁 GENEL / EBYS','D'],
-        ['160.02.11','5395 DANIŞMANLIK TEDBİRİ VE BİREYSEL GÖRÜŞME ARŞİVİ','🔒 ÇOK GİZLİ / KİLİTLİ DOLAP','B']
+        ['[EBYS KODU]','5395 DANIŞMANLIK TEDBİRİ ARŞİVİ','🔒 ÇOK GİZLİ / KİLİTLİ DOLAP','B']
       ];
       cardsHtml='<div class="a4-spine-grid">'+set8Items.map(x=>buildSpineCard(gov,school,year,x[0],x[1],x[2],x[3])).join('')+'</div>';
     }else{
@@ -889,7 +889,7 @@ function buildTemplateHtml(){
       cardsHtml='<div class="a4-spine-grid">'+
         buildSpineCard(gov,school,year,'160.01.03','BEP, KAYNAŞTIRMA VE DEO DOSYALARI','🔒 GİZLİ / KİLİTLİ DOLAP','B')+
         buildSpineCard(gov,school,year,'160.02.02','YILLIK RPD PLANI, KOMİSYON VE e-REHBERLİK','📁 GENEL / EBYS','B')+
-        buildSpineCard(gov,school,year,'160.02.11','5395 TEDBİR VE BİREYSEL GÖRÜŞME ARŞİVİ','🔒 GİZLİ / KİLİTLİ DOLAP','B')+
+        buildSpineCard(gov,school,year,'[EBYS KODU]','5395 TEDBİR ARŞİVİ','🔒 GİZLİ / KİLİTLİ DOLAP','B')+
         buildSpineCard(gov,school,year,firstGradeFolder.code.split('–')[0],firstGradeFolder.title,firstGradeFolder.vault==='kilitli'?'🔒 GİZLİ / KİLİTLİ DOLAP':'📁 GENEL / EBYS','C')+
       '</div>';
     }
@@ -914,7 +914,7 @@ function buildTemplateHtml(){
       ['10','160.02.08','Okul Risk Haritası (Kasım RAM özeti) hazırlandı ve ilgili üst yazıyla iletildi','MEB Psikososyal Yönerge'],
       ['11','160.02.08','Psikososyal Koruma, Önleme ve Kriz Müdahale Ekibi güncel görev dağılımı hazır','MEB Kriz Yönergesi'],
       ['12','160.02.08','İhmal/istismar/acil risk vakalarında TCK 279 kapalı zarf bildirim tutanakları kilitli','TCK Md. 279'],
-      ['13','160.02.11','5395 Danışmanlık/Eğitim Tedbiri uygulama planları (10 gün) ve 3 aylık raporlar güncel','5395 Tebliği (2026)'],
+      ['13','[EBYS KODU]','Danışmanlık tedbiri uygulama planı ilk görüşmeden sonra en geç 5 iş gününde mahkemeye sunulmuş; üçer aylık raporlar güncel','5395 Tebliği (2026)'],
       ['14','160.02.11','Bireysel psikolojik danışma kayıtları anonim kodlu ve yalnızca kilitli dolapta','PDR Etik Yönergesi / KVKK'],
       ['15','160.02.09','RAM / ÇERSH sevk ve eğitsel değerlendirme isteklerinde veli onamı alınmış','ÖEHY / RPD Yön.'],
       ['16','160.02.10','Aile eğitimi, veli seminerleri ve A4 veli bilgilendirme bülteni kayıtları dosyalandı','RPD Yön. Md. 21'],
@@ -997,7 +997,7 @@ function buildTemplateHtml(){
       '<div class="a4-sec-title">KİLİTLİ DOLAP GİZLİ EVRAK VE ANAHTAR DEVİR LİSTESİ</div>'+
       '<div class="table-scroll"><table class="a4-table"><thead><tr><th style="width:16%">SSDP Kodu</th><th style="width:42%">Gizli Evrak / Materyal Grubu</th><th style="width:16%">Adet / Zarf</th><th style="width:26%">Durum / Teslim Notu</th></tr></thead><tbody>'+
       '<tr><td><strong>160.02.11</strong></td><td>Bireysel Psikolojik Danışma Dosyaları (Danışan Kodlu)</td><td>[__] Dosya</td><td>☐ Kapalı/Mühürlü Zarf ☐ Eksiksiz</td></tr>'+
-      '<tr><td><strong>160.02.11</strong></td><td>5395 Sayılı Kanun Danışmanlık / Eğitim Tedbiri Dosyaları</td><td>[__] Dosya</td><td>☐ Aktif Tedbirler İşaretlendi</td></tr>'+
+      '<tr><td><strong>[Kurum EBYS kodu]</strong></td><td>5395 Sayılı Kanun Danışmanlık / Eğitim Tedbiri Dosyaları</td><td>[__] Dosya</td><td>☐ Aktif Tedbirler İşaretlendi</td></tr>'+
       '<tr><td><strong>160.02.08</strong></td><td>Acil Risk, Kriz ve TCK 279 Bildirim Suretleri</td><td>[__] Zarf</td><td>☐ Kapalı Zarf · Gizli</td></tr>'+
       '<tr><td><strong>160.02.01</strong></td><td>Psikolojik Test / Envanter Ham Yanıt Formları ve Kitapçıklar</td><td>[__] Paket</td><td>☐ Sayıldı · Kilitli Rafta</td></tr>'+
       '<tr><td><strong>160.01.03–05</strong></td><td>Özel Eğitim BEP, RAM ve Evde Eğitim Sağlık Raporları</td><td>[__] Dosya</td><td>☐ Kilitli Bölümde</td></tr>'+

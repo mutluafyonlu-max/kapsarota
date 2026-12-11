@@ -11,6 +11,27 @@
   let activeTab = 'kokpit';
   let selectedDayIdx = C.todayWeekdayIdx();
   let bulkPage = 1;
+  let demoMode = false;
+  let previousLocal = null;
+  let pendingBulk = null;
+  let bulkGeneration = 0;
+  const demoId = id => /^(stu_demo_|stu_600_)/.test(id || '');
+  const validAcademicCode = code => /^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(code) && !/\d{11}/.test(code);
+  function renderDemoState() {
+    $('advancedDemoBanner').hidden = !demoMode;
+    $('exitAdvancedDemo').hidden = !previousLocal;
+  }
+  function startLocalFromDemo() {
+    if (!demoMode) return;
+    const clean = previousLocal || {
+      ...STATE, students: [], activeStudentId: '', schedulesByStudent: {}, studyLogsByStudent: {},
+      coachingNotesByStudent: {}, lastExamResultByStudent: {}, customOutcomes: [], customQuestions: [], webResources: []
+    };
+    STATE = clean;
+    demoMode = false;
+    previousLocal = null;
+    renderDemoState();
+  }
   const BULK_PAGE_SIZE = 50;
 
   // Exam runner transient state
@@ -74,7 +95,7 @@
   }
 
   function persist() {
-    C.saveState(STATE);
+    if (!demoMode) C.saveState(STATE);
   }
 
   // === TOP BAR & STUDENT SWITCHER ===
@@ -851,6 +872,8 @@
     }
 
     STATE = C.loadState(SEED);
+    demoMode = STATE.students.every(s=>demoId(s.id));
+    renderDemoState();
 
     // Tab buttons
     document.querySelectorAll('.k-tab-btn').forEach(b => {
@@ -1098,53 +1121,104 @@
     });
 
     // Tab 5: Bulk 600-Student Import
-    $('load600Btn').addEventListener('click', () => {
-      const list = C.generateBulk600SchoolStudents(getAllOutcomes());
-      STATE.students = list;
-      STATE.activeStudentId = list[0].id;
-      bulkPage = 1;
-      persist();
-      renderStudentSwitcher();
-      renderBulkTab();
-      $('bulkUploadStatus').className = 'status-banner ok';
-      $('bulkUploadStatus').textContent = '✓ 600 öğrencilik örnek okul verisi yüklendi (İlkokul 4, Ortaokul 5–8, Lise 9–12 dahil 15 şube · 3 yazılı/deneme trendi). Sayfalama ile sıfır donma!';
+    const showBulk = (message, ok) => {
+      $('bulkUploadStatus').className = 'status-banner ' + (ok ? 'ok' : 'warn');
+      $('bulkUploadStatus').textContent = message;
       $('bulkUploadStatus').hidden = false;
+    };
+    const clearBulkPreview = () => {
+      pendingBulk = null; bulkGeneration++;
+      $('bulkPreview').hidden=true;
+      $('bulkPreviewNote').textContent='';
+      $('bulkPreviewSample').textContent='';
+    };
+    $('load600Btn').addEventListener('click', () => {
+      clearBulkPreview();
+      if (!demoMode) previousLocal=STATE;
+      const list = C.generateBulk600SchoolStudents(getAllOutcomes());
+      STATE = {...STATE, students:list, activeStudentId:list[0].id, schedulesByStudent:{},
+        studyLogsByStudent:{}, coachingNotesByStudent:{}, lastExamResultByStudent:{},
+        customOutcomes:[], customQuestions:[], webResources:[]};
+      demoMode=true; renderDemoState(); bulkPage=1; activeExam=null;
+      renderActiveTab();
+      showBulk('600 kurgusal kayıt açıldı. Yerel öğrenci dosyaları değiştirilmedi ve örnek kayıtlar kaydedilmiyor.', true);
     });
-
+    $('exitAdvancedDemo').addEventListener('click', () => {
+      if (!previousLocal) return;
+      clearBulkPreview(); startLocalFromDemo(); bulkPage=1; activeExam=null;
+      renderActiveTab();
+      showBulk('Yerel öğrenci kayıtları yeniden açıldı.', true);
+    });
     $('bulkFileInput').addEventListener('change', async e => {
-      const f = e.target.files && e.target.files[0];
-      e.target.value = '';
+      const f=e.target.files?.[0]; e.target.value='';
+      clearBulkPreview();
+      const generation=bulkGeneration;
       if (!f) return;
       try {
-        const rows = await C.parseAnyTableFile(f);
-        const { imported, maskedCount } = C.mapRowsToBulkExam(rows, f.name.replace(/\.[^.]+$/, ''));
-        if (!imported.length) throw new Error('Geçerli öğrenci satırı eşleştirilemedi.');
-        imported.forEach((item, idx) => {
-          let existing = STATE.students.find(s => s.code === item.code);
-          if (!existing) {
-            existing = {
-              id: 'imp_stu_' + Date.now() + '_' + idx,
-              code: item.code, branch: item.branch, grade: item.grade,
-              target: C.defaultTargetForGrade(item.grade),
-              trialHistory: [], outcomeMastery: {}, errorBook: [], spiralQueue: []
-            };
-            STATE.students.push(existing);
-          }
-          existing.trialHistory.push(item.trial);
-        });
-        STATE.activeStudentId = STATE.students[STATE.students.length - 1].id;
-        bulkPage = 1;
-        persist();
-        renderStudentSwitcher();
-        renderBulkTab();
-        $('bulkUploadStatus').className = 'status-banner ok';
-        $('bulkUploadStatus').textContent = `✓ "${f.name}" ayrıştırıldı: ${imported.length} öğrenci deneme/yazılı trendine işlendi.${maskedCount ? ` (KVKK: ${maskedCount} T.C. Kimlik/kişisel alan istemcide maskelendi)` : ''}`;
-        $('bulkUploadStatus').hidden = false;
-      } catch (err) {
-        $('bulkUploadStatus').className = 'status-banner warn';
-        $('bulkUploadStatus').textContent = 'Dosya ayrıştırma uyarısı: ' + err.message;
-        $('bulkUploadStatus').hidden = false;
-      }
+        if (f.size>12*1024*1024) throw new Error('12 MB altında kimliksiz bir dosya seçin.');
+        const rows=await C.parseAnyTableFile(f);
+        if (generation!==bulkGeneration) return;
+        const columns=[
+          ['Öğrenci Kodu', /^(ogrenci kodu|kod|rumuz|ogrenci kod|student code)$/],
+          ['Şube', /^(sube|sinif|sinif sube|sinif\/sube)$/],
+          ['Net', /^(net|toplam net|genel net)$/],
+          ['Puan', /^(puan|skor|toplam puan)$/],
+          ['Matematik', /^mat(ematik)?( net)?$/],
+          ['Türkçe', /^turkce( net)?$/],
+          ['Fen', /^fen( bilimleri)?( net)?$/],
+          ['İnkılap', /^(inkilap|sosyal)( tarihi| bilgiler)?( net)?$/]
+        ];
+        const headers=(rows[0]||[]).map(h=>C.normTr(h).trim());
+        const selected=columns.map(([label,pattern])=>[label,headers.findIndex(h=>pattern.test(h))]).filter(([,i])=>i>=0);
+        if (!selected.some(([l])=>l==='Öğrenci Kodu')||!selected.some(([l])=>!['Öğrenci Kodu','Şube','Puan'].includes(l))) {
+          throw new Error('Dosyada ayrı Öğrenci Kodu ve Net veya en az bir ders neti sütunu bulunmalı. Ad veya okul numarası kod olarak kullanılmaz.');
+        }
+        if (rows.length>1501) throw new Error('Bir seferde en fazla 1.500 veri satırı aktarılabilir.');
+        const clean=rows.slice(1).filter(row=>row.some(Boolean)).map(row=>selected.map(([label,i])=>{
+          const v=String(row[i] ?? '').trim();
+          if (label==='Öğrenci Kodu') return validAcademicCode(v.toUpperCase()) ? v.toUpperCase() : '';
+          if (label==='Şube') return /^(?:[1-9]|1[0-2])[/ -]?[a-zA-Z]?$/.test(v) ? v.toUpperCase() : '';
+          if (!/^-?\d{1,3}(?:[.,]\d{1,2})?$/.test(v)) return '';
+          const val=Number(v.replace(',','.'));
+          return val>=-50&&val<=(label==='Puan'?500:180)?String(val):'';
+        })).filter(row=>row[0]&&row.some((v,i)=>i>0&&selected[i][0]!=='Şube'&&selected[i][0]!=='Puan'&&v!==''));
+        if (!clean.length) throw new Error('Geçerli kod ve akademik ölçüm bulunan satır yok.');
+        pendingBulk=[selected.map(x=>x[0]),...clean];
+        const omitted=headers.length-selected.length;
+        $('bulkPreviewNote').textContent=`${clean.length} geçerli satır. ${omitted} sütun aktarılmayacak (örn. ad, kimlik, telefon). Aşağıda yalnız izin verilen alanlar var.`;
+        $('bulkPreviewSample').textContent=pendingBulk.slice(0,4).map(row=>row.join('  |  ')).join('\n');
+        $('bulkPreview').hidden=false;
+        showBulk('Dosya önizlendi. Henüz kayıt oluşturulmadı.',true);
+      } catch(err) { if(generation===bulkGeneration) showBulk('Dosya önizleme uyarısı: '+err.message,false); }
+    });
+    $('bulkCancelBtn').addEventListener('click',()=>{clearBulkPreview();showBulk('Aktarım iptal edildi.',true);});
+    $('bulkConfirmBtn').addEventListener('click',()=>{
+      if(!pendingBulk) return;
+      const [headers,...rows]=pendingBulk;
+      const netIndex=headers.indexOf('Net');
+      const subjectIndices=headers.map((label,i)=>['Matematik','Türkçe','Fen','İnkılap'].includes(label)?i:-1).filter(i=>i>=0);
+      const safeHeaders=netIndex<0 ? [...headers,'Net'] : headers;
+      const measuredRows=rows.map(row=>{
+        const result=row.slice();
+        const index=netIndex<0?headers.length:netIndex;
+        if(!result[index]) result[index]=String(subjectIndices.reduce((sum,i)=>sum+Number(row[i]||0),0));
+        return result;
+      });
+      const {imported}=C.mapRowsToBulkExam([safeHeaders,...measuredRows],'Kurum Denemesi');
+      if(!imported.length){clearBulkPreview();showBulk('Geçerli satır eşleştirilemedi.',false);return;}
+      startLocalFromDemo();
+      imported.forEach((item,idx)=>{
+        let existing=STATE.students.find(stu=>stu.code===item.code);
+        if (!existing) {
+          existing={id:'imp_stu_'+Date.now()+'_'+idx,code:item.code,branch:item.branch,grade:item.grade,
+            target:C.defaultTargetForGrade(item.grade),trialHistory:[],outcomeMastery:{},errorBook:[],spiralQueue:[]};
+          STATE.students.push(existing);
+        }
+        existing.trialHistory.push(item.trial);
+      });
+      STATE.activeStudentId=STATE.students[STATE.students.length-1].id;
+      bulkPage=1; activeExam=null; persist(); clearBulkPreview(); renderActiveTab();
+      showBulk(`${imported.length} akademik satır bu tarayıcıya aktarıldı.`,true);
     });
 
     $('bulkSearch').addEventListener('input', () => { bulkPage = 1; renderBulkTab(); });
@@ -1164,7 +1238,7 @@
       $('nsGrade').addEventListener('change', () => {
         const g = $('nsGrade').value;
         const cnt = STATE.students.filter(s => s.grade === g).length + 1;
-        if ($('nsCode')) $('nsCode').value = `ÖĞR-${g}A-${String(cnt).padStart(2, '0')}`;
+        if ($('nsCode')) $('nsCode').value = `OGR-${g}A-${String(cnt).padStart(2, '0')}`;
         if ($('nsBranch')) $('nsBranch').value = `${g}/A`;
         if ($('nsTarget')) $('nsTarget').value = C.defaultTargetForGrade(g);
       });
@@ -1172,27 +1246,25 @@
     if ($('nsCreateBtn')) {
       $('nsCreateBtn').addEventListener('click', () => {
         const g = ($('nsGrade')?.value || '5').trim();
-        const rawCode = C.maskTcKimlik($('nsCode')?.value || '').trim();
-        const code = C.sanitizeStudentCode(rawCode || `ÖĞR-${g}A-01`, STATE.students.length + 1);
+        const code=String($('nsCode')?.value||'').trim().toUpperCase();
+        if(!validAcademicCode(code)){toast('OGR-8A-01 gibi bir öğrenci kodu kullanın; kimlik veya ad girmeyin.');return;}
+        startLocalFromDemo();
+        if(STATE.students.some(stu=>stu.code===code)){toast('Bu öğrenci kodu zaten kayıtlı.');return;}
         const branch = C.maskTcKimlik(($('nsBranch')?.value || `${g}/A`).trim()) || `${g}/A`;
         const target = C.maskTcKimlik(($('nsTarget')?.value || C.defaultTargetForGrade(g)).trim()) || C.defaultTargetForGrade(g);
         const ara = C.isAraSinif(g);
         const id = 'stu_new_' + Date.now();
-        const gradeOuts = getAllOutcomes().filter(o => o.grade === g);
-        const mastery = {};
-        gradeOuts.forEach((o, i) => { mastery[o.code] = i === 0 ? 52 : (i === 1 ? 74 : 84); });
+
         const newStu = {
           id,
           code,
           branch,
           grade: g,
           target,
-          trialHistory: [
-            { date: C.todayIso(), label: ara ? '1. Yazılı / Tarama' : 'Başlangıç Denemesi', net: ara ? 78.0 : 58.0, score: ara ? 78 : 395, bySubject: {} }
-          ],
-          outcomeMastery: mastery,
+          trialHistory: [],
+          outcomeMastery: {},
           errorBook: [],
-          spiralQueue: gradeOuts.length ? [gradeOuts[0].code] : []
+          spiralQueue: []
         };
         STATE.students.unshift(newStu);
         STATE.activeStudentId = id;

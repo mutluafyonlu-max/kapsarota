@@ -42,7 +42,7 @@
         {"@type": "Question", "name": "Veli broşürlerine kendi okulumun adını ve rehberlik servisini yazabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Kurum adı, dönem ve psikolojik danışman bilgisi anlık olarak A4 broşür antetine işlenir ve tek tıkla Word (.docx) veya PDF olarak yazdırılabilir."}},
         {"@type": "Question", "name": "Veli broşürleri hangi 9 temayı kapsıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Akran zorbalığı, mahremiyet ve beden güvenliği, teknoloji/ekran dengesi, sınav kaygısı, okul devamsızlığı, öfke ve ev içi sınırlar, BİLSEM/ZEP, DEHB-Disleksi (ÖÖG) ve OSB temalarını kapsar."}},
         {"@type": "Question", "name": "Sınıf rehberlik sunumları akıllı tahtada tam ekran açılır mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Her temada 6 slaytlık akıllı tahta sunumu ve öğretmen konuşma notları üyeliksiz olarak tarayıcıda doğrudan açılır."}},
-        {"@type": "Question", "name": "Broşürler tek sayfa A4 çıktıya sığar mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Yazdırma ve Word (.docx) çıktıları A4 kağıt boyutuna uygun kenar boşlukları ve tablo yapısıyla hazırlanmıştır."}},
+        {"@type": "Question", "name": "Broşürler A4 olarak yazdırılabilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Yazdırma ve Word (.docx) çıktıları A4 kâğıt boyutuna göre hazırlanır. Uzun temalarda ve özel antetlerde ikinci sayfa oluşabilir; dağıtmadan önce baskı önizlemesini kontrol edin."}},
         {"@type": "Question", "name": "LGS veli toplantısı için ayrı sunum var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. 2026–2027 LGS & YKS Çalışma Programı sayfasında 6 slaytlık LGS Veli Sunumu ve A4 Veli Destek Özeti (.docx) bulunmaktadır."}}
       ]
     }
@@ -60,13 +60,13 @@
 .chip[aria-pressed="true"]{background:#123d33;color:#fff;border-color:#123d33}
 .mode-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .mode-btn{padding:9px 16px;border-radius:10px;border:1px solid #d7c3d0;background:#fff;color:#481332;font:700 14px inherit;cursor:pointer}
-.mode-btn[aria-selected="true"]{background:#761c4c;color:#fff;border-color:#761c4c}
+.mode-btn[aria-pressed="true"]{background:#761c4c;color:#fff;border-color:#761c4c}
 /* Authentic Publication-Grade A4 Brochure Sheet */
 .brochure-sheet{border:1px solid #cfc4cc;border-top:8px solid var(--accent,#123d33);border-radius:10px;padding:30px 32px;background:#fff;margin-top:14px;box-shadow:0 8px 28px #231b2612}
 .b-antet{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:2px solid #231b26;padding-bottom:14px;margin-bottom:16px}
-.b-antet-brand{display:flex;align-items:center;gap:14px;min-width:240px;flex:1}
+.b-antet-brand{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
 .b-emblem{width:52px;height:52px;border-radius:14px;background:var(--accent-soft,#eef7f4);border:1.5px solid var(--accent,#123d33);color:var(--accent,#123d33);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.b-antet-left small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,#123d33)}
+.b-antet-left{min-width:0;overflow-wrap:anywhere}.b-antet-left small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent,#123d33)}
 .b-antet-left h2{font-size:22px;margin:3px 0 0;color:#231b26;line-height:1.25}
 .b-antet-right{text-align:right;font-size:12.5px;color:#55485a;line-height:1.45}
 .b-lead{background:var(--accent-soft,#f6f9f8);border-left:4px solid var(--accent,#123d33);padding:12px 15px;border-radius:0 8px 8px 0;font-size:14.2px;color:#2b2030;margin:0 0 16px;max-width:none}
@@ -134,7 +134,27 @@
 .seo-sublinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed #dfd8f0;font-size:12.8px}
 @media(max-width:768px){header{position:static}section,[id]{scroll-margin-top:16px}}
 @media(max-width:740px){.b-pillars,.b-cols,.b-check ul{grid-template-columns:1fr}.brochure-sheet{padding:18px}section{padding:16px}}
-@media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}section{border:0;padding:0;margin:0}.brochure-sheet{box-shadow:none;margin:0;padding:14px 18px;border:1px solid #999;border-top:6px solid var(--accent,#123d33)}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+  header,footer,.no-print,.toast,main>:not(#brosurAraci),#sunumPane,.b-emblem{display:none!important}
+  body,main{background:#fff;display:block;max-width:none;padding:0;margin:0}
+  #brosurAraci{border:0;padding:0;margin:0;box-shadow:none}
+  .brochure-sheet{box-shadow:none;margin:0;padding:0;border:0}
+  .brochure-sheet *{background:#fff!important;color:#111!important;text-shadow:none!important}
+  .b-antet,.b-lead,.b-dialog,.b-check,.b-sec,.b-col,.b-pillar{break-inside:avoid}
+  .b-antet,.b-lead,.b-dialog,.b-check,.b-sec,.b-cols,.b-pillars,.b-foot{margin:0 0 2.5mm}
+  .b-antet{padding-bottom:2.5mm}
+  .b-antet-brand{min-width:0}
+  .b-antet-left h2{font-size:15pt}
+  .b-antet-left small,.b-antet-right{font-size:9pt}
+  .b-lead,.b-sec,.b-pillar,.b-dialog,.b-check,.b-col,.b-tip{padding:2mm 2.5mm}
+  .b-sec h4,.b-dialog h4,.b-col h4{font-size:10pt;margin:0 0 1mm;padding-bottom:1mm}
+  .brochure-sheet p,.brochure-sheet li,.b-pillar span,.b-pillar strong,.b-tip strong,.b-check strong{font-size:9.5pt;line-height:1.3}
+  .brochure-sheet li,.b-sec p,.b-tip{margin:0 0 1mm}
+  .b-secs{gap:0;margin:0}
+  .b-pillars{grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5mm}
+  .b-cols,.b-check ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm}
+}
 </style>
 <style id="kr-unified-chrome">
 .hero{background:linear-gradient(125deg,#481332,#761c4c)!important;color:#fff!important}
@@ -174,17 +194,17 @@
     </div>
   </div>
 
-  <section>
+  <section id="brosurAraci">
     <div class="no-print">
       <div class="form-grid" style="margin-top:0;margin-bottom:14px">
         <label class="field">Okul / Kurum Adı (Broşür Anteti)
-          <input type="text" id="bSchool" value="[OKUL / KURUM ADI] REHBERLİK SERVİSİ">
+          <input type="text" id="bSchool" maxlength="100" value="[OKUL / KURUM ADI] REHBERLİK SERVİSİ">
         </label>
         <label class="field">Dönem / Sayı
-          <input type="text" id="bIssue" value="2026–2027 Eğitim-Öğretim Yılı · Veli Bülteni">
+          <input type="text" id="bIssue" maxlength="64" value="2026–2027 Eğitim-Öğretim Yılı · Veli Bülteni">
         </label>
         <label class="field">Hazırlayan / İletişim
-          <input type="text" id="bAuthor" value="Okul Psikolojik Danışma ve Rehberlik Servisi">
+          <input type="text" id="bAuthor" maxlength="100" value="Okul Psikolojik Danışma ve Rehberlik Servisi">
         </label>
       </div>
       <div class="chips" aria-label="Konu seçimi">
@@ -199,9 +219,9 @@
         <button type="button" class="chip" data-t="osb" aria-pressed="false">Özel Eğitim / OSB · Otizm</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:14px 0">
-        <div class="mode-tabs" role="tablist" style="margin:0">
-          <button type="button" class="mode-btn" data-m="brosur" aria-selected="true">A4 Veli Bülteni (Yazdır / Word)</button>
-          <button type="button" class="mode-btn" data-m="sunum" aria-selected="false">Akıllı Tahta Sınıf Sunumu (6 Slayt)</button>
+        <div class="mode-tabs" role="group" aria-label="İçerik görünümü" style="margin:0">
+          <button type="button" class="mode-btn" data-m="brosur" aria-controls="brosurPane" aria-pressed="true">A4 Veli Bülteni (Yazdır / Word)</button>
+          <button type="button" class="mode-btn" data-m="sunum" aria-controls="sunumPane" aria-pressed="false">Akıllı Tahta Sınıf Sunumu (6 Slayt)</button>
         </div>
         <button type="button" class="btn" id="clearBrosurDraft">Taslağı Temizle</button>
       </div>
@@ -212,9 +232,10 @@
         <button type="button" class="btn primary" id="printBrosur">A4 Olarak Yazdır / PDF Kaydet</button>
         <button type="button" class="btn" id="dlBrosurDoc">Word (.docx) İndir</button>
         <button type="button" class="btn" id="copyBrosur">Metni Kopyala</button>
-        <button type="button" class="btn" id="copyTopicLink">Bu Konunun Linkini Kopyala</button>
+        <button type="button" class="btn" id="copyTopicLink">Antetsiz Konu Linkini Kopyala</button>
       </div>
-      <article class="brochure-sheet" id="brosurSheet"></article>
+      <p class="no-print" style="margin:0 0 10px">Konu bağlantısı okul adı, dönem ve hazırlayan bilgilerini taşımaz. Kurum antetli dağıtım için Word veya PDF çıktısını paylaşın. PDF yazdırmadan önce A4 ve sayfa önizlemesini kontrol edin.</p>
+      <article class="brochure-sheet" id="brosurSheet" tabindex="-1"></article>
       <div class="b-cross no-print" id="brosurCrossLinks" hidden></div>
     </div>
 
@@ -269,8 +290,8 @@
       </div>
       <div class="seo-card is-bilsem" id="bilsemBroCard">
         <span class="seo-badge">Özel Eğitim / BİLSEM · Veli Broşürü</span>
-        <h3>Özel Yetenekli (BİLSEM / ZEP) Çocuğumu Anlamak: Asenkron Gelişim, Mükemmeliyetçilik, 2e ve TUZÖ</h3>
-        <p>BİLSEM nedir/ne değildir, Tablet–RAM TUZÖ–Resim/Müzik tanılama özeti, asenkron gelişim, sağlıklı/yıkıcı mükemmeliyetçilik, iki kere farklılık (2e) ve veliler için 3 altın kural.</p>
+        <h3>Özel Yetenekli (BİLSEM / ZEP) Çocuğumu Anlamak: Asenkron Gelişim, Mükemmeliyetçilik ve İki Kere Farklılık</h3>
+        <p>BİLSEM nedir/ne değildir, Aday gösterme, ön değerlendirme ve yetenek alanına göre bireysel değerlendirme özeti, asenkron gelişim, sağlıklı/yıkıcı mükemmeliyetçilik, iki kere farklılık (2e) ve veliler için 3 altın kural.</p>
         <a href="?konu=bilsem" data-jump="bilsem">BİLSEM &amp; ZEP veli broşürünü aç →</a>
         <div class="seo-sublinks">
           <a href="zep-ozel-yetenekliler.html">Detaylı BİLSEM Rehberi →</a>
@@ -279,8 +300,8 @@
       </div>
       <div class="seo-card is-dehb" id="dehbBroCard">
         <span class="seo-badge">Özel Eğitim / ÖÖG &amp; DEHB · Veli Broşürü</span>
-        <h3>DEHB ve Disleksi (ÖÖG) Velileri İçin Rehber: Evde Destek, Ödev Rutini, Sınav Hakları ve Özgüven</h3>
-        <p>Nörogelişimsel öğrenme farklılığı gerçeği, çatışmasız 15–20 dk ödev rutini, MEB BEP sınav uyarlama hakları (Ek Süre, 16 pt, 3 Şık, Okuyucu, %40 DEO) ve özgüven koruma rehberi.</p>
+        <h3>DEHB ve Disleksi (ÖÖG) Velileri İçin Rehber: Evde Destek, Ödev Rutini, Eğitim Uyarlamaları ve Özgüven</h3>
+        <p>Öğrenme ve dikkat farklılıkları, kısa ödev rutini, okul içi uyarlamalar ile merkezî sınav tedbirleri arasındaki fark ve özgüveni destekleme.</p>
         <a href="?konu=dehb_disleksi" data-jump="dehb_disleksi">DEHB &amp; Disleksi broşürünü aç →</a>
         <div class="seo-sublinks">
           <a href="otomatik-bep-olusturucu.html">Otomatik BEP Oluşturucu →</a>
@@ -355,7 +376,7 @@ function syncChips(){
   document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===activeTopic?'true':'false'));
 }
 function syncMode(){
-  document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-selected',x.dataset.m===activeMode?'true':'false'));
+  document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===activeMode?'true':'false'));
   document.getElementById('brosurPane').hidden=activeMode!=='brosur';
   document.getElementById('sunumPane').hidden=activeMode!=='sunum';
 }
@@ -381,7 +402,7 @@ function renderBrosur(){
   }else{
     mainBodyHtml='<div class="b-cols"><div class="b-col do"><h4>Aile İçin Önerilen Yaklaşımlar</h4><ul>'+d.doList.map(x=>'<li><span class="b-dot ok" aria-hidden="true">✓</span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div><div class="b-col dont"><h4>Kaçınılması Gereken Tutumlar</h4><ul>'+d.dontList.map(x=>'<li><span class="b-dot no" aria-hidden="true">×</span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div></div>';
   }
-  bSheet.innerHTML='<div class="b-antet"><div class="b-antet-brand"><div class="b-emblem" aria-hidden="true">'+m.svg+'</div><div class="b-antet-left"><small>'+sc+'</small><h2>'+d.title+'</h2></div></div><div class="b-antet-right"><strong>'+iss+'</strong><br>'+au+'</div></div><p class="b-lead">'+d.lead+'</p>'+pillarsHtml+mainBodyHtml+'<div class="b-dialog"><h4>'+d.dialogTitle+'</h4><p><span class="ico-no" aria-hidden="true">!</span><span>'+d.dialogAvoid+'</span></p><p style="margin-bottom:0"><span class="ico-ok" aria-hidden="true">✓</span><span>'+d.dialogUse+'</span></p></div><div class="b-check"><strong>Haftalık Aile Öz-Değerlendirme Kontrol Listesi</strong><ul>'+d.checks.map(x=>'<li><span class="chk-sq" aria-hidden="true"></span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div><div class="b-foot"><span>Bilgilendirme amaçlıdır; bireysel destek için okul rehberlik servisine başvurabilirsiniz.</span><span>MEB RPD Yönetmeliği çerçevesinde · KapsaRota</span></div>';
+  bSheet.innerHTML='<div class="b-antet"><div class="b-antet-brand"><div class="b-emblem" aria-hidden="true">'+m.svg+'</div><div class="b-antet-left"><small>'+sc+'</small><h2>'+d.title+'</h2></div></div><div class="b-antet-right"><strong>'+iss+'</strong><br>'+au+'</div></div><p class="b-lead">'+d.lead+'</p>'+pillarsHtml+mainBodyHtml+'<div class="b-dialog"><h4>'+d.dialogTitle+'</h4><p><span class="ico-no" aria-hidden="true">!</span><span>'+d.dialogAvoid+'</span></p><p style="margin-bottom:0"><span class="ico-ok" aria-hidden="true">✓</span><span>'+d.dialogUse+'</span></p></div><div class="b-check"><strong>Haftalık Aile Öz-Değerlendirme Kontrol Listesi</strong><ul>'+d.checks.map(x=>'<li><span class="chk-sq" aria-hidden="true"></span><span>'+x.replace(/^☐\s*/,'')+'</span></li>').join('')+'</ul></div><div class="b-foot"><span>Bilgilendirme amaçlıdır; bireysel destek için okul rehberlik servisine başvurabilirsiniz.</span><span>KapsaRota · Veli bilgilendirme taslağı</span></div>';
   if(bCross){
     const cl=CROSS_LINKS[activeTopic];
     if(cl){
@@ -397,14 +418,16 @@ function renderSlide(){
   if(!PACKS[activeTopic]) return;
   const sl=PACKS[activeTopic].slides;
   slideIdx=(slideIdx+sl.length)%sl.length;
-  const [h,pts,note]=sl[slideIdx];
+  const item=sl[slideIdx];
+  const [h,pts,note]=Array.isArray(item)?item:[item.t,item.b||item.pts||item.points||item.p||item.bullets||[],item.note||item.n||''];
   sStage.innerHTML='<div class="eyebrow" style="color:#ffdca8;margin-bottom:8px">'+PACKS[activeTopic].title+' · Slayt '+(slideIdx+1)+' / '+sl.length+'</div><h3>'+h+'</h3><ul>'+pts.map(x=>'<li>'+x.replace(/^☐\s*/,'')+'</li>').join('')+'</ul>';
-  tNote.innerHTML='<strong>Uygulayıcı / Öğretmen Notu:</strong> '+note.replace(/^Uygulayıcı notu:\s*/i,'');
+  tNote.hidden=!note;
+  tNote.innerHTML=note?'<strong>Uygulayıcı / Öğretmen Notu:</strong> '+note.replace(/^Uygulayıcı notu:\s*/i,''):'';
   sCount.textContent=(slideIdx+1)+' / '+sl.length;
 }
 
 function setTopic(key,updateUrl){
-  if(!PACKS[key]) return;
+  if(!Object.hasOwn(PACKS,key)) return;
   activeTopic=key;slideIdx=0;
   syncChips();renderBrosur();renderSlide();
   scheduleSaveDraft(true);
@@ -419,8 +442,12 @@ function setTopic(key,updateUrl){
 });
 document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.t,true)));
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{
+  if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!Object.hasOwn(PACKS,a.dataset.jump))return;
   e.preventDefault();
+  activeMode='brosur';
+  syncMode();
   setTopic(a.dataset.jump,true);
+  bSheet.focus({preventScroll:true});
   bSheet.scrollIntoView({behavior:'smooth',block:'start'});
 }));
 document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{
@@ -457,33 +484,38 @@ document.getElementById('printBrosur').addEventListener('click',()=>window.print
 document.getElementById('dlBrosurDoc').addEventListener('click',()=>{
   const d=PACKS[activeTopic];
   if(!d) return;
-  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+escHtml(d.title)+'</title><style>@page{size:A4;margin:1.5cm}body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#111}h2{font-size:14pt;color:#481332;margin:4pt 0}h4{font-size:11pt;color:#3b2d8a;border-bottom:1pt solid #ccc;padding-bottom:3pt;margin-top:10pt}.b-lead{background:#f7f2f6;border-left:3pt solid #761c4c;padding:8pt;margin:8pt 0}.b-sec{border:1pt solid #d8d0e8;padding:8pt 10pt;margin-top:8pt}.b-tip{background:#f3f1fc;border-left:3pt solid #3b2d8a;padding:6pt 9pt;margin-top:6pt}.b-dialog,.b-check{border:1pt solid #bbb;padding:8pt;margin-top:10pt}</style></head><body>'+bSheet.innerHTML+'<p style="font-size:8.5pt;color:#555;margin-top:10pt;border-top:1pt solid #999;padding-top:5pt"><strong>Mesleki Onay ve Taslak Uyarısı:</strong> Bu doküman KapsaRota üzerinden üretilen çalışma taslağıdır; tek başına resmî belge yerine geçmez. Kurum incelemesi ve yetkili onayı ile resmîleştirilir.</p><\/body><\/html>';
-  const url=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download='KapsaRota-Veli-Bulteni-'+activeTopic+'.doc';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
-  notify('Veli bülteni Word (.docx) olarak indirildi.');
+  if(!window.KR_DOCX || typeof window.KR_DOCX.downloadHtmlAsDocx!=='function'){
+    notify('Word çıktısı hazırlanamadı. Sayfayı yeniden yükleyin veya PDF seçeneğini kullanın.');
+    return;
+  }
+  window.KR_DOCX.downloadHtmlAsDocx('KapsaRota-Veli-Bulteni-'+activeTopic+'.docx',d.title,
+    bSheet.innerHTML+'<p><strong>Not:</strong> Veli bilgilendirme taslağıdır. Dağıtımdan önce okul rehberlik servisi içerik ve iletişim bilgilerini gözden geçirmelidir.</p>',{landscape:false});
+  notify('Veli bülteni (.docx) indirilmeye hazır.');
 });
 document.getElementById('copyBrosur').addEventListener('click',()=>{
   const txt=bSheet.innerText;
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>notify('Bülten metni panoya kopyalandı.')).catch(()=>fb(txt));}else fb(txt);
 });
 document.getElementById('copyTopicLink').addEventListener('click',()=>{
-  const link='https://www.kapsarota.com/veli-brosurleri-ve-sunumlar.html?konu='+activeTopic;
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(()=>notify('Doğrudan konu bağlantısı kopyalandı.')).catch(()=>fb(link));}else fb(link);
+  if(!Object.hasOwn(PACKS,activeTopic)) return;
+  const link=new URL(location.pathname,location.origin);
+  link.searchParams.set('konu',activeTopic);
+  const text=link.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>notify('Antet içermeyen konu bağlantısı kopyalandı.')).catch(()=>fb(text));}else fb(text);
 });
 function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
 
 bSheet.innerHTML='<p style="padding:18px;text-align:center;color:#5c4d63">Veli broşürü ve sunum içerikleri yükleniyor…</p>';
-fetch('veli-brosurleri-data.json').then(r=>{
+fetch('veli-brosurleri-data.json?v=2').then(r=>{
   if(!r.ok) throw new Error('HTTP '+r.status);
   return r.json();
 }).then(data=>{
   PACKS=data.PACKS||{};
   META=data.META||{};
   CROSS_LINKS=data.CROSS_LINKS||{};
-  hasUrlTopic=Boolean(PACKS[urlTopic]);
-  if(hasUrlTopic) activeTopic=urlTopic;
-  else if(savedTopicFromDraft && PACKS[savedTopicFromDraft]) activeTopic=savedTopicFromDraft;
+  hasUrlTopic=Object.hasOwn(PACKS,urlTopic);
+  if(hasUrlTopic) { activeTopic=urlTopic; activeMode='brosur'; }
+  else if(savedTopicFromDraft && Object.hasOwn(PACKS,savedTopicFromDraft)) activeTopic=savedTopicFromDraft;
   syncChips();syncMode();renderBrosur();renderSlide();
 }).catch(()=>{
   bSheet.innerHTML='<p style="padding:18px;color:#991b1b">İçerik yüklenemedi. Lütfen sayfayı yenileyin.</p>';

@@ -51,7 +51,7 @@ def parse_orgm(page_html: str):
         if len(inner) < 12 or len(inner) > 220:
             continue
         url = href if href.startswith("http") else ("https://orgm.meb.gov.tr" + (href if href.startswith("/") else "/" + href))
-        items.append({"source": "MEB ÖRGM", "title": inner, "url": url, "date": datetime.now(timezone.utc).strftime("%d.%m.%Y")})
+        items.append({"source": "MEB ÖRGM", "title": inner, "url": url, "detected_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")})
     return items
 
 
@@ -67,7 +67,7 @@ def parse_meb_general(page_html: str):
         if href.startswith("javascript:") or href.startswith("#"):
             continue
         url = href if href.startswith("http") else ("https://www.meb.gov.tr/" + href.lstrip("/"))
-        items.append({"source": "MEB", "title": inner, "url": url, "date": datetime.now(timezone.utc).strftime("%d.%m.%Y")})
+        items.append({"source": "MEB", "title": inner, "url": url, "detected_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")})
     return items
 
 
@@ -95,19 +95,34 @@ def main():
         print("Yeni veri çekilemedi; mevcut meb-duyurular.json korundu.")
         return
 
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    previous_items = existing.get("items", [])
+    previous_by_url = {it.get("url"): it for it in previous_items}
+    # A resurfacing title is not a new publication. Keep a bounded record
+    # beyond the eight displayed items to avoid advancing the detection date.
+    known = list(dict.fromkeys(existing.get("seen_urls", []) + [u for u in previous_by_url if u]))
+    last_new = now if any(it.get("url") not in known for it in fresh) else existing.get("last_new_item_detected_at")
     seen = set()
     merged = []
-    for it in fresh + existing.get("items", []):
+    for it in fresh + previous_items:
         u = it.get("url", "")
         if not u or u in seen:
             continue
         seen.add(u)
+        if u in previous_by_url:
+            prev = previous_by_url[u]
+            it = {**it, **{k: prev[k] for k in ("date", "detected_at") if prev.get(k)}}
+            if not prev.get("detected_at"):
+                it.pop("detected_at", None)
         merged.append(it)
         if len(merged) >= 8:
             break
 
     payload = {
-        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "updated_at": now,
+        "last_successful_scan_at": now,
+        "last_new_item_detected_at": last_new,
+        "seen_urls": list(dict.fromkeys(known + [it["url"] for it in fresh if it.get("url")]))[-300:],
         "items": merged,
     }
     with open(OUT_FILE, "w", encoding="utf-8") as f:

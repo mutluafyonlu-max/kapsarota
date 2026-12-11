@@ -265,10 +265,10 @@ footer a{color:#fff;text-decoration:underline}
 <section class="hero no-print">
   <div class="wrap">
     <div class="crumb"><a href="./">Ana Sayfa</a> › <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a> › Öğrenci Koçluk Paneli</div>
-    <h1>Profesyonel Öğrenci Koçluk Paneli ve Kazanım Analitik Kokpiti</h1>
+    <h1>Kazanım ve Kurum Denemesi Araçları</h1>
     <p><strong>Ara Sınıflar (İlkokul 3–4, Ortaokul 5–7, Lise 9–11 · Okul Başarısı &amp; Yazılı Hazırlığı)</strong> ile <strong>8. Sınıf LGS</strong> ve <strong>12. Sınıf YKS</strong> için haftalık ders programına entegre günlük tekrar akışı, internet destekli 2026–2027 MEB TYMM kazanım tarayıcısı, tanısal sınav motoru, 600+ öğrencilik toplu analiz ve A4 raporlar tek kokpitte.</p>
     <div class="badges">
-      <span class="badge">🔒 KVKK T.C. Kimlik Maskeleme · %100 Yerel</span>
+      <span class="badge">Kimliksiz akademik veri kullanın</span>
       <span class="badge">🏫 Ara Sınıflar (3–7, 9–11 · Okul Başarısı) + LGS &amp; YKS</span>
       <span class="badge">🌐 İnternet Destekli TYMM Kazanım Tarayıcı</span>
       <span class="badge">🎯 Kazanım Sınavı + Hata Defteri + 600 Öğrenci</span>
@@ -277,6 +277,11 @@ footer a{color:#fff;text-decoration:underline}
 </section>
 
 <main class="wrap">
+  <section class="panel no-print" aria-label="Koçluk çalışma alanına geç">
+    <p><a href="profesyonel-egitim-koclugu.html">Haftalık Koçluk Çalışma Alanına dön →</a></p>
+    <p>Bu araç, haftalık koçluk dosyasından ve PDR kayıtlarından ayrıdır. İnternet kaynak taraması bir ağ işlemidir; arama alanına öğrenci bilgisi yazmayın.</p>
+    <p id="advancedDemoBanner" role="status" hidden>Örnek öğrenci verileri · Bu oturumda kalır ve yerel kayıt listenizi değiştirmez. <button type="button" id="exitAdvancedDemo" class="btn-sec" hidden>Yerel kayıtlarıma dön</button></p>
+  </section>
   <!-- AKTİF ÖĞRENCİ SEÇİCİ VE KURUM ANTETİ -->
   <div class="stu-bar no-print">
     <div class="stu-bar-left">
@@ -328,7 +333,7 @@ footer a{color:#fff;text-decoration:underline}
           </optgroup>
         </select>
       </div>
-      <div class="field"><label for="nsCode">Anonim Öğrenci Kodu</label><input type="text" id="nsCode" value="ÖĞR-5A-01" placeholder="Örn: ÖĞR-5A-01"></div>
+      <div class="field"><label for="nsCode">Anonim Öğrenci Kodu</label><input type="text" id="nsCode" value="OGR-5A-01" placeholder="Örn: OGR-5A-01"></div>
       <div class="field"><label for="nsBranch">Şube</label><input type="text" id="nsBranch" value="5/A" placeholder="Örn: 5/A"></div>
       <div class="field" style="grid-column:span 2"><label for="nsTarget">Koçluk Hedefi</label><input type="text" id="nsTarget" value="Okul Başarısı, Takdir &amp; MEB Ortak Yazılı (85+)"></div>
     </div>
@@ -582,14 +587,19 @@ footer a{color:#fff;text-decoration:underline}
   <section id="pane_toplu" class="k-pane" hidden>
     <div class="panel">
       <h2>Toplu Okul / Kurum Deneme Yükleme ve Bireysel Öğrenci Dağıtımı (500–600+ Öğrenci)</h2>
-      <p class="sub">Excel (<code>.xlsx</code>), CSV/TSV, Word (<code>.docx</code>) veya metin katmanlı PDF kurum deneme listelerini yükleyin; varsa 11 haneli T.C. Kimlik sütunları tarayıcıda otomatik maskelenir ve her öğrencinin kendi kokpitine net trendi olarak dağıtılır.</p>
+      <p class="sub">Excel (<code>.xlsx</code>), CSV/TSV, Word (<code>.docx</code>) veya metin katmanlı PDF yalnızca kimliksizleştirilmiş kurum deneme dosyalarını kullanın. Kaydetmeden önce içe alınacak sütunları ve örnek satırları inceleyin. Ad, T.C. kimlik, okul numarası, telefon ve diğer izin verilmeyen sütunlar aktarılmaz.</p>
 
       <div class="btn-row" style="margin-bottom:10px">
         <label class="btn-pri" for="bulkFileInput" style="margin:0">📤 Kurum Denemesi Yükle (.xlsx / .csv / .docx / .pdf)</label>
         <input type="file" id="bulkFileInput" accept=".xlsx,.csv,.tsv,.docx,.pdf" style="display:none">
         <button type="button" class="btn-sec" id="load600Btn">🏫 600 Öğrencilik Örnek Okul Denemesi Yükle</button>
       </div>
-      <div id="bulkUploadStatus" class="status-banner" hidden></div>
+      <div id="bulkUploadStatus" class="status-banner" role="status" hidden></div>
+      <section id="bulkPreview" hidden aria-label="Dosya sütun önizlemesi">
+        <p id="bulkPreviewNote"></p>
+        <pre id="bulkPreviewSample" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+        <div class="btn-row"><button type="button" class="btn-pri" id="bulkConfirmBtn">Bu sütunları aktar</button><button type="button" class="btn-sec" id="bulkCancelBtn">Vazgeç</button></div>
+      </section>
 
       <div class="form-grid" style="margin:10px 0">
         <div class="field"><label for="bulkSearch">Öğrenci Kodu / Hedef Ara</label><input type="search" id="bulkSearch" placeholder="Örn: 8A-001, Fen Lisesi…"></div>
@@ -700,7 +710,7 @@ footer a{color:#fff;text-decoration:underline}
 
     <!-- ÜST ÖĞRENCİ BİLGİ ŞERİDİ -->
     <div class="uz-profile-strip">
-      <label class="uz-field">👤 Öğrenci Adı
+      <label class="uz-field">Öğrenci kodu
         <input id="uzStudent" placeholder="Ör. ÖĞR-5A-01" />
       </label>
       <label class="uz-field">🎓 Sınıf Düzeyi (1–12)
@@ -1053,65 +1063,6 @@ footer a{color:#fff;text-decoration:underline}
 (() => {
   const b = document.getElementById('krMenuBtn'), n = document.getElementById('krMainNav');
   if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
-})();
-</script>
-<script src="kr-activity-log.js"></script>
-<script>
-(() => {
-  if (window.KRActivityLog) window.KRActivityLog.mountBar('main, #krUzmanStudio', 4);
-  const host = document.getElementById('krUzmanStudio') || document.querySelector('main');
-  if (!host || document.getElementById('krPanelStudentBridge')) return;
-  let list = [];
-  try { list = JSON.parse(localStorage.getItem('kr_kocluk_ogrenciler_v1') || '[]'); } catch (_) {}
-  if (!Array.isArray(list)) list = [];
-  const classes = Array.from(new Set(list.map(s => String(s.className || 'GENEL').toUpperCase()))).sort();
-  const bar = document.createElement('div');
-  bar.id = 'krPanelStudentBridge';
-  bar.style.cssText = 'background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:14px;padding:12px 14px;margin:0 0 14px;';
-  bar.innerHTML =
-    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
-      '<strong style="color:#481332;font-size:13.5px;">🎯 Sınıf / Öğrenci Seç (Risk &amp; 360° Ortak Liste) &amp; Modül Köprüsü</strong>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-        '<a id="krBrPro" href="profesyonel-egitim-koclugu.html" style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;background:#761c4c;color:#fff;text-decoration:none;">Pro Koçluğa Geç →</a>' +
-        '<a id="krBrBep" href="otomatik-bep-olusturucu.html" style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;border:1px solid #761c4c;color:#761c4c;text-decoration:none;background:#fff;">BEP\'e Geç →</a>' +
-        '<a id="krBrPdr" href="pdr-ogrenci-merkezi.html" style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;border:1px solid #e4c7d8;color:#481332;text-decoration:none;background:#faeef4;">360° PDR →</a>' +
-      '</div>' +
-    '</div>' +
-    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">' +
-      '<select id="krBrCls" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;"><option value="">Tüm Sınıflar (' + classes.length + ')</option>' + classes.map(c => '<option value="' + c + '">' + c + '</option>').join('') + '</select>' +
-      '<select id="krBrStu" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;"><option value="">Öğrenci Seç (' + list.length + ' kayıt)...</option></select>' +
-    '</div>';
-  host.insertBefore(bar, host.firstChild);
-
-  const clsSel = document.getElementById('krBrCls');
-  const stuSel = document.getElementById('krBrStu');
-  function fillStu() {
-    const c = clsSel.value;
-    const f = c ? list.filter(s => String(s.className || 'GENEL').toUpperCase() === c) : list;
-    stuSel.innerHTML = '<option value="">Öğrenci Seç (' + f.length + ')...</option>' +
-      f.map((s, i) => '<option value="' + list.indexOf(s) + '">' + (s.className || 'GENEL') + ' · ' + s.name + '</option>').join('');
-  }
-  clsSel.addEventListener('change', fillStu);
-  fillStu();
-
-  stuSel.addEventListener('change', () => {
-    const st = list[Number(stuSel.value)];
-    if (!st) return;
-    const nameEl = document.getElementById('uzName');
-    const gradeEl = document.getElementById('uzGrade');
-    if (nameEl) nameEl.value = st.name;
-    if (gradeEl) {
-      const m = String(st.className || '').match(/(1[0-2]|[1-9])/);
-      if (m) { gradeEl.value = m[1]; gradeEl.dispatchEvent(new Event('change')); }
-    }
-    const q = '?ogrenci=' + encodeURIComponent(st.name) + '&sinif=' + encodeURIComponent(st.className || '');
-    document.getElementById('krBrPro').href = 'profesyonel-egitim-koclugu.html' + q;
-    document.getElementById('krBrBep').href = 'otomatik-bep-olusturucu.html' + q;
-    document.getElementById('krBrPdr').href = 'pdr-ogrenci-merkezi.html' + q;
-    if (window.KRActivityLog) {
-      window.KRActivityLog.record({ module: 'Koçluk Paneli', icon: '🎯', student: st.name, className: st.className, summary: (st.className || '') + ' · ' + st.name + ' için koçluk çalışması açıldı', href: 'ogrenci-kocluk-paneli.html' });
-    }
-  });
 })();
 </script>
 <script src="kr-kurumsal-plan-cikti.js"></script>
