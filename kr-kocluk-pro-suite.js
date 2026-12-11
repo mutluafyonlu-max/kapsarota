@@ -971,6 +971,162 @@
     }
   }
 
+  // 11) Hızlı Öğrenci Seçici (#qcStudentSel) içine Risk Haritası Öğrencileri + Manuel Ekle Seçeneği
+  async function enhanceQuickStudentSelector() {
+    const sel = document.getElementById('qcStudentSel');
+    if (!sel) return;
+
+    async function populate() {
+      let coachList = [];
+      try { coachList = JSON.parse(localStorage.getItem(COACH_KEY) || '[]'); } catch (_) {}
+      if (!Array.isArray(coachList)) coachList = [];
+
+      let pdrList = [];
+      try {
+        if (global.KRPDRStore && typeof global.KRPDRStore.getAll === 'function') {
+          pdrList = await global.KRPDRStore.getAll();
+        }
+      } catch (_) {}
+      if (!Array.isArray(pdrList)) pdrList = [];
+
+      // Risk haritası kaynaklı öğrenciler (KRPDRStore'da riski olanlar)
+      const riskStudents = pdrList.filter(function (s) {
+        return (Array.isArray(s.risks) && s.risks.length > 0) || (s.risk && s.risk !== 'Yok');
+      });
+
+      const opts = ['<option value="">Öğrenci Listesi Seç (Risk Haritası / 360° / Manuel)...</option>'];
+      opts.push('<option value="__MANUAL__">➕ Manuel Yeni Öğrenci Ekle...</option>');
+      opts.push('<option value="__OPEN_RISK__">🧭 Risk Haritası Sayfasına Git / Tara →</option>');
+
+      if (riskStudents.length) {
+        opts.push('<optgroup label="⚠️ Risk Haritası Öğrencileri (' + riskStudents.length + ')">');
+        riskStudents.forEach(function (s) {
+          const val = 'RISK::' + encodeURIComponent(s.name) + '::' + encodeURIComponent(s.className || '');
+          opts.push('<option value="' + val + '">' + esc((s.className || 'GENEL') + ' · ' + s.name + ' (Destek Öncelikli)') + '</option>');
+        });
+        opts.push('</optgroup>');
+      }
+
+      if (coachList.length) {
+        opts.push('<optgroup label="📚 Kayıtlı Sınıf & Öğrenci Listesi (' + coachList.length + ')">');
+        coachList.forEach(function (s) {
+          const val = 'STU::' + encodeURIComponent(s.name) + '::' + encodeURIComponent(s.className || '');
+          opts.push('<option value="' + val + '">' + esc((s.className || 'GENEL') + ' · ' + s.name) + '</option>');
+        });
+        opts.push('</optgroup>');
+      }
+
+      sel.innerHTML = opts.join('');
+    }
+
+    sel.addEventListener('change', function () {
+      const v = sel.value;
+      if (v === '__OPEN_RISK__') {
+        location.href = 'risk-haritasi.html';
+        return;
+      }
+      if (v === '__MANUAL__') {
+        const name = prompt('Yeni öğrenci Adı Soyadı:');
+        if (!name || !name.trim()) { sel.value = ''; return; }
+        const cls = prompt('Şubesi (ör. 8/A, 6/B):', '8/A') || '8/A';
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem(COACH_KEY) || '[]'); } catch (_) {}
+        if (!Array.isArray(list)) list = [];
+        list.push({
+          id: 'man_' + Date.now(), name: name.trim(), className: cls.trim().toUpperCase(),
+          schoolNo: '', parentPhone: '', needLevel: 'Yok / Genel', risk: 'Yok',
+          written: '', trial: '', meetings: [], updatedAt: new Date().toISOString()
+        });
+        localStorage.setItem(COACH_KEY, JSON.stringify(list));
+        global.dispatchEvent(new CustomEvent('kr:studentsImported', { detail: { count: 1 } }));
+        const full = name.trim() + ' (' + cls.trim().toUpperCase() + ')';
+        const qcName = document.getElementById('qcName');
+        const stName = document.getElementById('stName');
+        if (qcName) qcName.value = full;
+        if (stName) { stName.value = full; stName.dispatchEvent(new Event('change', { bubbles: true })); }
+        populate();
+        return;
+      }
+      if (v.startsWith('RISK::') || v.startsWith('STU::')) {
+        const parts = v.split('::');
+        const n = decodeURIComponent(parts[1] || '');
+        const c = decodeURIComponent(parts[2] || '');
+        const full = n + (c ? ' (' + c + ')' : '');
+        const qcName = document.getElementById('qcName');
+        const stName = document.getElementById('stName');
+        if (qcName) qcName.value = full;
+        if (stName) { stName.value = full; stName.dispatchEvent(new Event('change', { bubbles: true })); }
+        global.dispatchEvent(new CustomEvent('kr:activeStudentChanged'));
+      }
+    });
+
+    await populate();
+    global.addEventListener('kr:studentsImported', populate);
+  }
+
+  // 12) Çalışma Planı Altı: Kurumsal Öğrenci & Veli Bilgilendirmesi + Motivasyon Sözü + Gözden Geçir & Yazdır
+  function mountCorporatePlanFooter() {
+    const view2 = document.getElementById('view-calisma-plani');
+    if (!view2 || document.getElementById('krCorpPlanFooter')) return;
+
+    const QUOTES = [
+      '“Büyük başarılar, her gün küçük ama kararlı adımlarla tekrarlanan alışkanlıkların sonucudur.”',
+      '“Planlı çalışan öğrenci zamanı yönetir; zamanı yöneten öğrenci sınav kaygısını yener.”',
+      '“Hata yapmak öğrenmenin en değerli parçasıdır; önemli olan her yanlışı bir sonraki doğruya dönüştürmektir.”',
+      '“Başarı bir yarış değil, dünkü kendinden bir adım ileriye gitme yolculuğudur.”'
+    ];
+    let qIdx = 0;
+
+    const foot = document.createElement('div');
+    foot.id = 'krCorpPlanFooter';
+    foot.className = 'krp-box';
+    foot.style.cssText = 'margin-top:16px;background:linear-gradient(180deg,#fffcfd 0%,#faeef4 100%);border:1.5px solid #d9b6ca;';
+    foot.innerHTML =
+      '<div class="krp-title" style="justify-content:space-between;">' +
+        '<span>🏛️ Kurumsal Öğrenci &amp; Veli Bilgilendirmesi</span>' +
+        '<span style="font-size:11px;font-weight:700;color:#761c4c;">KapsaRota Eğitim Koçluğu</span>' +
+      '</div>' +
+      '<div class="krp-grid" style="margin-bottom:10px;">' +
+        '<div style="background:#fff;border:1px solid #e8dce4;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#2b2030;">' +
+          '<strong style="color:#481332;display:block;margin-bottom:4px;">🎓 Öğrenciye Not</strong>' +
+          'Okulda işlediğin dersi aynı gün kısa bir tekrarla pekiştirmek, sınav öncesi yükünü yarı yarıya azaltır. Her tamamlanan bloğu işaretleyerek kendi ilerlemeni gör.' +
+        '</div>' +
+        '<div style="background:#fff;border:1px solid #e8dce4;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.55;color:#2b2030;">' +
+          '<strong style="color:#481332;display:block;margin-bottom:4px;">👨‍👩‍👧 Veli Bilgilendirmesi</strong>' +
+          'Bu program öğrencimizin okul saatleri ve dinlenme ihtiyacı gözetilerek hazırlanmıştır. Kıyaslama yapmadan çabayı takdir etmeniz, uyku ve ekran düzenini desteklemeniz en güçlü katkıdır.' +
+        '</div>' +
+      '</div>' +
+      '<div style="background:#481332;color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">' +
+        '<div style="font-size:13px;font-weight:600;line-height:1.45;" id="krMotivQuote">✨ ' + QUOTES[0] + '</div>' +
+        '<button type="button" id="krNextQuoteBtn" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;cursor:pointer;">Sözü Değiştir ↻</button>' +
+      '</div>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;">' +
+        '<span style="font-size:12px;font-weight:700;color:#5c5161;">Planı kontrol ettikten sonra çıktı alabilirsiniz:</span>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          '<button type="button" id="krBottomReviewBtn" class="krp-btn sec">👁️ Planı Gözden Geçir (Yukarı Çık)</button>' +
+          '<button type="button" id="krBottomWordBtn" class="krp-btn sec">📄 Word (.docx) İndir</button>' +
+          '<button type="button" id="krBottomPrintBtn" class="krp-btn">🖨️ Planı Yazdır / PDF</button>' +
+        '</div>' +
+      '</div>';
+
+    view2.appendChild(foot);
+
+    document.getElementById('krNextQuoteBtn').addEventListener('click', function () {
+      qIdx = (qIdx + 1) % QUOTES.length;
+      document.getElementById('krMotivQuote').textContent = '✨ ' + QUOTES[qIdx];
+    });
+    document.getElementById('krBottomReviewBtn').addEventListener('click', function () {
+      view2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('krBottomWordBtn').addEventListener('click', function () {
+      const btn = document.getElementById('btnExportWord');
+      if (btn) btn.click();
+    });
+    document.getElementById('krBottomPrintBtn').addEventListener('click', function () {
+      window.print();
+    });
+  }
+
   function init() {
     injectStyles();
     enhanceWorkspaceTabs();
@@ -980,6 +1136,8 @@
     mountAcademicTrackingSuite();
     mountParentReportAndSelfEval();
     mountCoachingProcessAndPresets();
+    enhanceQuickStudentSelector();
+    mountCorporatePlanFooter();
     enableBlockQuickEdit();
     mountBackupAndPngButtons();
     if (global.KRActivityLog) {
