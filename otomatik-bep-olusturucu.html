@@ -200,6 +200,136 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     <div id="btList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;"></div>
   </section>
   <script src="kr-pdr-store.js"></script>
+  <script src="kr-list-importer.js"></script>
+  <script src="kr-activity-log.js"></script>
+  <section id="krBepSchoolHub" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px 18px;margin:14px 0;">
+    <div id="krBepListImporter"></div>
+    <div id="krBepRosterWrap" style="margin-top:12px;"></div>
+    <div id="krBepSelectedCard" style="display:none;margin-top:12px;padding:14px 16px;background:#faeef4;border:1.5px solid #761c4c;border-radius:14px;"></div>
+  </section>
+  <script>
+  (function(){
+    const BEP_DONE_KEY='kr_bep_yapildi_v1';
+    const COACH_KEY='kr_kocluk_ogrenciler_v1';
+    const TRACK_KEY='kr_akademik_gelisim_v1';
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    if(window.KRListImporter){
+      window.KRListImporter.mount('krBepListImporter',{
+        title:'e-Okul PDF / Excel / Word / Tarama ile Sınıf Listesi Yükle (BEP + Koçluk + PDR Ortak Liste)',
+        showRoster:false
+      });
+    }
+
+    function getDoneMap(){ try{ return JSON.parse(localStorage.getItem(BEP_DONE_KEY)||'{}')||{}; }catch(_){ return {}; } }
+    function saveDoneMap(m){ try{ localStorage.setItem(BEP_DONE_KEY, JSON.stringify(m)); }catch(_){} }
+    function stKey(s){ return (String(s.className||'GENEL').toUpperCase()+'::'+String(s.name||'').toLowerCase()).trim(); }
+
+    let activeCls='ALL';
+    async function renderBepRoster(){
+      const wrap=document.getElementById('krBepRosterWrap');
+      if(!wrap) return;
+      let list=[];
+      try{ list=JSON.parse(localStorage.getItem(COACH_KEY)||'[]'); }catch(_){}
+      if(!Array.isArray(list)) list=[];
+      let pdrList=[];
+      try{ if(window.KRPDRStore && window.KRPDRStore.getAll) pdrList=await window.KRPDRStore.getAll(); }catch(_){}
+      let trackAll={};
+      try{ trackAll=JSON.parse(localStorage.getItem(TRACK_KEY)||'{}')||{}; }catch(_){}
+      const doneMap=getDoneMap();
+
+      if(!list.length){
+        wrap.innerHTML='<div style="font-size:12.5px;color:#5c5161;">Yukarıdan e-Okul PDF / Excel / Word listesi yüklediğinizde veya manuel eklediğinizde tüm sınıflar burada listelenir.</div>';
+        return;
+      }
+
+      const classes=Array.from(new Set(list.map(s=>String(s.className||'GENEL').toUpperCase()))).sort();
+      const filtered=activeCls==='ALL'?list:list.filter(s=>String(s.className||'GENEL').toUpperCase()===activeCls);
+
+      wrap.innerHTML=
+        '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
+          '<strong style="color:#481332;font-size:14px;">🏫 Okul Öğrenci Listesi ('+list.length+' öğrenci) — Durumu görmek için öğrenciye tıklayın</strong>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">' +
+          '<button type="button" class="kr-bep-cls" data-c="ALL" style="padding:5px 10px;border-radius:999px;border:1px solid #d9c3d1;cursor:pointer;font-size:12px;font-weight:700;background:'+(activeCls==='ALL'?'#481332':'#fff')+';color:'+(activeCls==='ALL'?'#fff':'#481332')+';">Tümü ('+list.length+')</button>' +
+          classes.map(c=>{
+            const cnt=list.filter(s=>String(s.className||'GENEL').toUpperCase()===c).length;
+            const on=activeCls===c;
+            return '<button type="button" class="kr-bep-cls" data-c="'+esc(c)+'" style="padding:5px 10px;border-radius:999px;border:1px solid #d9c3d1;cursor:pointer;font-size:12px;font-weight:700;background:'+(on?'#481332':'#fff')+';color:'+(on?'#fff':'#481332')+';">'+esc(c)+' ('+cnt+')</button>';
+          }).join('') +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;max-height:260px;overflow:auto;">' +
+          filtered.map((s,idx)=>{
+            const k=stKey(s);
+            const isDone=!!doneMap[k];
+            return '<button type="button" class="kr-bep-st" data-i="'+list.indexOf(s)+'" style="text-align:left;background:#fff;border:1px solid '+(isDone?'#22c55e':'#e8dce4')+';border-radius:10px;padding:9px 10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
+              '<div><strong style="font-size:13px;color:#2b2030;display:block;">'+esc(s.name)+'</strong><span style="font-size:11.5px;color:#5c5161;">'+esc(s.className||'GENEL')+'</span></div>' +
+              '<span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:'+(isDone?'#dcfce7':'#faeef4')+';color:'+(isDone?'#166534':'#761c4c')+';">'+(isDone?'✅ BEP Yapıldı':'Seç →')+'</span>' +
+            '</button>';
+          }).join('') +
+        '</div>';
+
+      wrap.querySelectorAll('.kr-bep-cls').forEach(b=>b.addEventListener('click',()=>{ activeCls=b.getAttribute('data-c'); renderBepRoster(); }));
+      wrap.querySelectorAll('.kr-bep-st').forEach(b=>b.addEventListener('click',()=>{
+        const s=list[Number(b.getAttribute('data-i'))];
+        if(!s) return;
+        const k=stKey(s);
+        const doneRec=doneMap[k];
+        const pdrHit=(pdrList||[]).find(p=>String(p.name||'').toLowerCase()===String(s.name||'').toLowerCase());
+        const hasRisk=pdrHit && ((Array.isArray(pdrHit.risks) && pdrHit.risks.length>0) || (pdrHit.risk && pdrHit.risk!=='Yok'));
+        const tRec=trackAll[String(s.name||'').toLowerCase()] || trackAll[(s.name+' ('+(s.className||'')+')').toLowerCase()];
+        const coachStarted=!!(tRec && ((tRec.trials && tRec.trials.length) || tRec.checkin || (tRec.selfEvals && tRec.selfEvals.length)));
+        const q='?ogrenci='+encodeURIComponent(s.name)+'&sinif='+encodeURIComponent(s.className||'');
+
+        const card=document.getElementById('krBepSelectedCard');
+        card.style.display='';
+        card.innerHTML=
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
+            '<strong style="font-size:15px;color:#481332;">🎓 '+esc(s.name)+' ('+esc(s.className||'GENEL')+')</strong>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+              '<span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:'+(hasRisk?'#fee2e2':'#fff')+';color:'+(hasRisk?'#991b1b':'#5c5161')+';border:1px solid #e4c7d8;">'+(hasRisk?'⚠️ Risk Haritası Kaydı Var':'✓ Risk Kaydı Yok')+'</span>' +
+              '<span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:'+(coachStarted?'#dbeafe':'#fff')+';color:'+(coachStarted?'#1e40af':'#5c5161')+';border:1px solid #e4c7d8;">'+(coachStarted?'🎯 Koçluk Başlandı':'⏳ Koçluk Başlanmadı')+'</span>' +
+              '<span style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:'+(doneRec?'#dcfce7':'#fff')+';color:'+(doneRec?'#166534':'#761c4c')+';border:1px solid #e4c7d8;">'+(doneRec?'✅ BEP Yapıldı ('+esc(doneRec.date)+')':'⏳ BEP Hazırlanmadı')+'</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '<button type="button" id="krLoadToBepBtn" class="btn primary" style="padding:7px 12px;font-size:12.5px;">🧩 BEP Programına Aktar</button>' +
+            '<button type="button" id="krMarkBepDoneBtn" class="btn" style="padding:7px 12px;font-size:12.5px;background:#166534;color:#fff;border:none;">'+(doneRec?'🔄 BEP Yapıldı İşaretini Kaldır':'✅ BEP Yapıldı Olarak Kaydet')+'</button>' +
+            '<a href="profesyonel-egitim-koclugu.html'+q+'" class="btn" style="padding:7px 12px;font-size:12.5px;background:#fff;color:#481332;border:1px solid #761c4c;text-decoration:none;">📅 Pro Koçluğa Geç →</a>' +
+            '<a href="pdr-ogrenci-merkezi.html'+q+'" class="btn" style="padding:7px 12px;font-size:12.5px;background:#fff;color:#481332;border:1px solid #d9c3d1;text-decoration:none;">🗂️ 360° PDR →</a>' +
+          '</div>';
+
+        document.getElementById('krLoadToBepBtn').addEventListener('click',()=>{
+          const codeEl=document.getElementById('bepCode');
+          const gradeEl=document.getElementById('bepGrade');
+          if(codeEl) codeEl.value=s.name.slice(0,20);
+          if(gradeEl){
+            const m=String(s.className||'').match(/(1[0-2]|[1-9])/);
+            if(m){ gradeEl.value=m[1]; gradeEl.dispatchEvent(new Event('change')); }
+          }
+          if(codeEl) codeEl.scrollIntoView({behavior:'smooth',block:'center'});
+        });
+
+        document.getElementById('krMarkBepDoneBtn').addEventListener('click',()=>{
+          const dm=getDoneMap();
+          if(dm[k]) delete dm[k];
+          else {
+            dm[k]={ date: new Date().toLocaleDateString('tr-TR'), name: s.name, className: s.className||'' };
+            if(window.KRActivityLog){
+              window.KRActivityLog.record({ module:'BEP Oluşturucu', icon:'🧩', student:s.name, className:s.className, summary:(s.className||'')+' · '+s.name+' için BEP yapıldı olarak kaydedildi', href:'otomatik-bep-olusturucu.html' });
+            }
+          }
+          saveDoneMap(dm);
+          renderBepRoster();
+          b.click();
+        });
+      }));
+    }
+
+    renderBepRoster();
+    window.addEventListener('kr:studentsImported', renderBepRoster);
+  })();
+  </script>
   <script>
   (function(){
     const KEY='kr_okul_bep_takip_v1';
