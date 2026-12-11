@@ -331,24 +331,35 @@
       '</div>' +
       '<div class="krp-bar-wrap"><div id="krNetBar" class="krp-bar" style="width:0%;"></div></div>' +
       '<div id="krNetStat" style="font-size:12.5px;font-weight:700;color:#5c5161;margin-bottom:8px;">Branş doğru/yanlışlarını girip "Denemeyi Kaydet" butonuna basın.</div>' +
-      '<div style="overflow-x:auto;"><table class="krp-branch-tbl"><thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Net</th></tr></thead><tbody>' +
+      '<div style="overflow-x:auto;"><table class="krp-branch-tbl"><thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net</th></tr></thead><tbody>' +
         subjects.map(function (s, i) {
           return '<tr><td><strong>' + esc(s) + '</strong></td>' +
             '<td><input type="number" min="0" max="40" value="0" class="kr-bd" data-i="' + i + '" /></td>' +
             '<td><input type="number" min="0" max="40" value="0" class="kr-by" data-i="' + i + '" /></td>' +
+            '<td><input type="number" min="0" max="40" value="0" class="kr-bb" data-i="' + i + '" /></td>' +
             '<td class="kr-bn" id="kr_bn_' + i + '">0.00</td></tr>';
         }).join('') +
       '</tbody></table></div>' +
-      '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+      '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
         '<button type="button" id="krSaveTrialBtn" class="krp-btn">📈 Denemeyi Kaydet &amp; Gelişim Grafiğine Ekle</button>' +
+        '<span style="font-size:11.5px;color:#5c5161;">(Tek bir sınav sonucundan kesin yargı çıkarılmaz; süreklilik izlenir.)</span>' +
       '</div>' +
       '<div id="krEarlyWarnBox" class="krp-warn" style="display:none;"></div>' +
+      '<div style="margin-top:8px;padding:10px 12px;background:#fffcfd;border:1px solid #e8dce4;border-radius:10px;">' +
+        '<div style="font-size:12px;font-weight:800;color:#481332;margin-bottom:6px;">🔍 Akademik Düşüş / Hata Nedenlerini Ayır (Çoklu Seçim)</div>' +
+        '<div id="krCauseChecks" style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:#2b2030;">' +
+          ['Konu eksiği', 'Dikkat hatası', 'Süre problemi', 'İşlem hatası', 'Çalışma planına uyamama', 'Motivasyon sorunu', 'Devamsızlık / okul uyum sorunu'].map(function (c) {
+            return '<label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input type="checkbox" value="' + esc(c) + '" /> ' + esc(c) + '</label>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
       '<div id="krTrialChartWrap" style="margin-top:12px;"></div>' +
       '<div style="margin-top:14px;padding-top:12px;border-top:1px solid #f1e6ed;">' +
-        '<div class="krp-title">📚 Ders &amp; Konu Bazında Başarı Takibi + Otomatik Plan Revizyonu</div>' +
+        '<div class="krp-title">📚 Ders &amp; Konu Bazında Başarı Takibi + Otomatik Plan Revizyonu (Yığma Yapmadan)</div>' +
         '<div class="krp-grid" style="margin-bottom:8px;">' +
           '<select id="krTopicSubj" class="krp-inp">' + Object.keys(MEB_TOPICS).map(function (k) { return '<option value="' + esc(k) + '">' + esc(k) + '</option>'; }).join('') + '</select>' +
-          '<button type="button" id="krAutoReviseBtn" class="krp-btn sec">🔄 Zayıf Konularla Planı Otomatik Revize Et</button>' +
+          '<input id="krStudentOwnGoal" class="krp-inp" placeholder="Öğrencinin kendi yeni hafta hedefi (katılım)..." />' +
+          '<button type="button" id="krAutoReviseBtn" class="krp-btn sec">🔄 Gerçek Performansa Göre Revize Et</button>' +
         '</div>' +
         '<div id="krTopicProgress" style="font-size:12px;font-weight:700;color:#481332;margin-bottom:6px;"></div>' +
         '<div id="krTopicList" style="max-height:210px;overflow:auto;border:1px solid #f1e6ed;border-radius:10px;"></div>' +
@@ -363,8 +374,9 @@
       subjects.forEach(function (s, i) {
         const d = Number(box.querySelector('.kr-bd[data-i="' + i + '"]').value) || 0;
         const y = Number(box.querySelector('.kr-by[data-i="' + i + '"]').value) || 0;
+        const b = Number(box.querySelector('.kr-bb[data-i="' + i + '"]').value) || 0;
         const net = Math.max(0, d - y / 3);
-        branches[s] = Number(net.toFixed(2));
+        branches[s] = { d: d, y: y, b: b, net: Number(net.toFixed(2)) };
         total += net;
         const cell = document.getElementById('kr_bn_' + i);
         if (cell) cell.textContent = net.toFixed(2);
@@ -378,7 +390,12 @@
         'Hedef Net: ' + target + ' | Güncel Net: ' + total.toFixed(2) + ' (%' + pct + ') — Hedefe Kalan: ' + diff + ' net';
       return { total: Number(total.toFixed(2)), target: target, branches: branches };
     }
-    box.querySelectorAll('.kr-bd,.kr-by,#krTargetNet').forEach(function (inp) { inp.addEventListener('input', calcNets); });
+    box.querySelectorAll('.kr-bd,.kr-by,.kr-bb,#krTargetNet').forEach(function (inp) { inp.addEventListener('input', calcNets); });
+
+    function getBranchNet(trial, subj) {
+      if (!trial || !trial.branches || trial.branches[subj] == null) return 0;
+      return typeof trial.branches[subj] === 'object' ? Number(trial.branches[subj].net || 0) : Number(trial.branches[subj] || 0);
+    }
 
     function renderTrialChartAndWarning() {
       const rec = getStudentTrack();
@@ -390,7 +407,6 @@
         warn.style.display = 'none';
         return;
       }
-      // SVG Gelişim Grafiği
       const w = 520, h = 160, pad = 28;
       const maxVal = Math.max(rec.targetNet || 75, Math.max.apply(null, trials.map(function (t) { return t.total; })), 20);
       const pts = trials.map(function (t, idx) {
@@ -414,30 +430,41 @@
           }).join('') +
         '</svg>';
 
-      // Akademik Düşüş Erken Uyarısı
-      if (trials.length >= 2) {
-        const prev = trials[trials.length - 2];
-        const curr = trials[trials.length - 1];
-        const diff = Number((curr.total - prev.total).toFixed(2));
-        const droppedSubjs = [];
-        subjects.forEach(function (s) {
-          const dSub = (curr.branches && curr.branches[s] || 0) - (prev.branches && prev.branches[s] || 0);
-          if (dSub <= -2) droppedSubjs.push(s + ' (' + dSub.toFixed(1) + ')');
+      // 4.2 Akademik Düşüş Erken Uyarısı: Tek sınavdan kesin yargı çıkarma; süreklilik kontrolü yap
+      if (trials.length >= 3) {
+        const t1 = trials[trials.length - 3];
+        const t2 = trials[trials.length - 2];
+        const t3 = trials[trials.length - 1];
+        const sustainedDrop = (t2.total < t1.total) && (t3.total < t2.total) && ((t1.total - t3.total) >= 3);
+        const droppedSubjs = subjects.filter(function (s) {
+          return getBranchNet(t2, s) < getBranchNet(t1, s) && getBranchNet(t3, s) < getBranchNet(t2, s);
         });
-        if (diff <= -3 || droppedSubjs.length) {
+        if (sustainedDrop || droppedSubjs.length) {
+          const causes = Array.from(box.querySelectorAll('#krCauseChecks input:checked')).map(function (c) { return c.value; });
           warn.style.display = 'flex';
+          warn.style.background = '#fef2f2';
+          warn.style.borderColor = '#fca5a5';
+          warn.style.color = '#991b1b';
           warn.innerHTML =
-            '<div><strong>⚠️ Akademik Düşüş Erken Uyarısı:</strong> Son denemede toplam net değişimi <strong>' + diff + '</strong>' +
-            (droppedSubjs.length ? ' · Düşüş görülen dersler: <strong>' + esc(droppedSubjs.join(', ')) + '</strong>' : '') + '</div>' +
-            '<button type="button" id="krWarnReviseBtn" class="krp-btn danger">🔄 Çalışma Planını Otomatik Revize Et</button>';
+            '<div><strong>⚠️ Süreklilik Gösteren Akademik Düşüş Uyarısı (3 Deneme Trendi):</strong> ' +
+            t1.total + ' → ' + t2.total + ' → <strong>' + t3.total + ' net</strong>' +
+            (droppedSubjs.length ? ' · Sürekli düşen dersler: <strong>' + esc(droppedSubjs.join(', ')) + '</strong>' : '') +
+            (causes.length ? ' · Seçili nedenler: <em>' + esc(causes.join(', ')) + '</em>' : ' · Yukarıdan düşüş nedenini işaretleyin.') + '</div>' +
+            '<button type="button" id="krWarnReviseBtn" class="krp-btn danger">🔄 Planı Gerçek Performansa Göre Revize Et</button>';
           document.getElementById('krWarnReviseBtn').addEventListener('click', function () {
-            const targetSubj = droppedSubjs.length ? droppedSubjs[0].split(' (')[0] : 'Matematik';
-            injectRemediationBlock(targetSubj + ' · Akademik Düşüş Telafisi (Otomatik Revizyon)');
-            document.getElementById('krTopicMsg').textContent = '✓ ' + targetSubj + ' için Pazar telafi bloğu otomatik eklendi! (2. Akıllı Çalışma Planı sekmesine geçebilirsiniz)';
+            const targetSubj = droppedSubjs.length ? droppedSubjs[0] : 'Matematik';
+            injectRemediationBlock(targetSubj + ' · Sürekli Düşüş Telafisi (Yığma Yapmadan · Dinlenme Korundu)');
+            document.getElementById('krTopicMsg').textContent = '✓ ' + targetSubj + ' için dinlenme/tekrar süreleri korunarak revizyon bloğu eklendi!';
           });
-        } else {
-          warn.style.display = 'none';
+          return;
         }
+      }
+      if (trials.length === 2 && (trials[1].total - trials[0].total) <= -3) {
+        warn.style.display = 'flex';
+        warn.style.background = '#fffbeb';
+        warn.style.borderColor = '#fcd34d';
+        warn.style.color = '#92400e';
+        warn.innerHTML = '<div><strong>ℹ️ İzleme Notu (Tek Sınav Düşüşü):</strong> Son denemede düşüş gözlendi (' + trials[0].total + ' → ' + trials[1].total + '). <em>Tek bir sınav sonucundan kesin yargı çıkarılmaz</em>; bir sonraki deneme ile süreklilik doğrulanmalıdır.</div>';
       } else {
         warn.style.display = 'none';
       }
@@ -574,18 +601,33 @@
 
       const stName = (document.getElementById('stName') && document.getElementById('stName').value) || 'Öğrencimiz';
       const period = document.getElementById('krReportPeriod').value === 'aylik' ? 'AYLIK GELİŞİM VELİ RAPORU' : 'HAFTALIK KOÇLUK VELİ RAPORU';
-      const trialSummary = rec.trials && rec.trials.length
-        ? rec.trials.slice(-4).map(function (t) { return t.name + ': ' + t.total + ' net'; }).join(' → ')
-        : 'Henüz deneme kaydı girilmedi.';
-      const seText = lastSe ? ('Odaklanma: ' + lastSe.focus + '/5, Plan Uyumu: ' + lastSe.plan + '/5' + (lastSe.note ? ' ("' + lastSe.note + '")' : '')) : 'Henüz girilmedi.';
+      const prevTrial = rec.trials && rec.trials.length >= 2 ? rec.trials[rec.trials.length - 2] : null;
+      const diffTxt = (lastTrial && prevTrial)
+        ? ((lastTrial.total - prevTrial.total >= 0 ? '+' : '') + (lastTrial.total - prevTrial.total).toFixed(2) + ' net (' + prevTrial.total + ' → ' + lastTrial.total + ')')
+        : (lastTrial ? (lastTrial.total + ' net (ilk kayıt)') : 'Henüz deneme kaydı girilmedi.');
+      let strongSubj = 'Belirleniyor', supportSubj = 'Belirleniyor';
+      if (lastTrial && lastTrial.branches) {
+        const entries = Object.keys(lastTrial.branches).map(function (k) {
+          const v = lastTrial.branches[k];
+          return { k: k, n: typeof v === 'object' ? Number(v.net || 0) : Number(v || 0) };
+        }).sort(function (a, b) { return b.n - a.n; });
+        if (entries.length) {
+          strongSubj = entries.slice(0, 2).map(function (e) { return e.k + ' (' + e.n + ' net)'; }).join(', ');
+          supportSubj = entries.slice(-2).map(function (e) { return e.k + ' (' + e.n + ' net)'; }).join(', ');
+        }
+      }
+      const ownGoal = (document.getElementById('krStudentOwnGoal') && document.getElementById('krStudentOwnGoal').value.trim()) || ('Hedef Net: ' + tgtNet + ' · Dinlenme/tekrar dengeli yeni hafta planı');
+      const seText = lastSe ? ('Odaklanma: ' + lastSe.focus + '/5, Plan Uyumu: ' + lastSe.plan + '/5, Kaygı Kontrolü: ' + lastSe.calm + '/5' + (lastSe.note ? ' ("' + lastSe.note + '")' : '')) : 'Henüz girilmedi.';
 
       document.getElementById('krReportPreview').value =
         '📌 KapsaRota · ' + period + ' (' + new Date().toLocaleDateString('tr-TR') + ')\n' +
-        'Sayın Veli, ' + stName + ' için güncel akademik takip özeti:\n' +
-        '• Soru Hedefi / Gerçekleşen: ' + qDone + ' / ' + qGoal + ' (%' + qPct + ')\n' +
-        '• Deneme Gelişimi: ' + trialSummary + ' (Hedef Net: ' + tgtNet + ')\n' +
-        '• Tamamlanan MEB Konu Sayısı: ' + doneTopics + '\n' +
-        '• Öğrenci Öz Değerlendirmesi: ' + seText + '\n' +
+        'Sayın Veli, ' + stName + ' için güncel akademik gelişim özeti:\n' +
+        '1. Önceki Döneme Göre Gelişim: ' + diffTxt + '\n' +
+        '2. Başarılı Olunan Dersler: ' + strongSubj + '\n' +
+        '3. Destek Gereken Alanlar: ' + supportSubj + '\n' +
+        '4. Gerçekleşen Çalışma: ' + qDone + ' / ' + qGoal + ' soru (%' + qPct + ') · Tamamlanan Konu: ' + doneTopics + '\n' +
+        '5. Yeni Dönem Hedefleri (Öğrenci Katılımıyla): ' + ownGoal + '\n' +
+        '6. Öğrenci Öz Değerlendirmesi: ' + seText + '\n' +
         'Düzenli takip ve desteğiniz için teşekkür ederiz.';
     }
 
