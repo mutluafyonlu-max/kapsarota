@@ -3,6 +3,7 @@
   'use strict';
   const host = document.getElementById('kcw');
   if (!host) return;
+  const scores = window.KR_CALISMA_UYARILARI;
   const KEY = 'kr_academic_coaching_v1';
   const categories = ['Konu eksiği', 'İşlem hatası', 'Soru okuma', 'Süre yönetimi'];
   const labels = ['Bu hafta', 'Analiz', 'Görüşme', 'Rapor'];
@@ -91,7 +92,15 @@
       button('Sonraki hafta',()=>{weekStart=shifted(weekStart,7);edit='';render();}));
     p.append(dates,html('p',weekly(s).length? `Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`:'Henüz plan yok.'));
     const open = button('Haftalık planı düzenle',()=>{edit='new'; render(); $('task-form')?.elements.topic.focus();},'kcw-primary');
-    p.append(open);
+    const result = scores.analyze(s.assessments);
+    const panel=html('section','','kcw-card');
+    panel.append(html('h4','Son yazılı ve denemeye göre çalışma uyarıları'));
+    const warnings=html('div','');scores.warnings(warnings,result);panel.append(warnings);
+    result.alerts.slice(0,3).forEach(a=>panel.append(button(a.subject+' için görev hazırla',()=>{
+      edit='score:'+a.subject;render();$('task-form')?.elements.topic.focus();
+    })));
+    panel.append(button('Yazılı ve net gir',()=>{tab=1;edit='';render();$('pane').querySelector('[data-score="subject"]')?.focus();}));
+    p.append(panel,open);
     ordered(weekly(s)).forEach(t=>{
       const card=html('article','','kcw-card');
       card.append(html('strong',t.topic),html('span',`${dateFmt(t.date)} · ${t.minutes} dk · ${t.done ? 'Tamamlandı' : 'Planlandı'}`));
@@ -103,6 +112,7 @@
     if(!edit) return;
     const existing=s.tasks.find(t=>t.id===edit);
     const source=edit.startsWith('finding:') ? s.findings.find(f=>f.id===edit.slice(8)) : null;
+    const scoreAlert=edit.startsWith('score:') ? result.alerts.find(a=>a.subject===edit.slice(6)) : null;
     const form=document.createElement('form'); form.id='kcw-task-form';
     form.innerHTML=`<h3>${existing?'Görevi düzenle':'Yeni haftalık görev'}</h3>
       <label>Ders ve görev<input name="topic" required maxlength="120" autocomplete="off"></label>
@@ -110,10 +120,10 @@
       <label>Nasıl kontrol edeceğiz?<input name="check" maxlength="90" placeholder="Örn. Cuma 5 soruluk kısa yoklama"></label>
       <div class="kcw-actions"><button type="submit" class="kcw-primary">Görevi kaydet</button></div>`;
     form.querySelector('.kcw-actions').append(button('Vazgeç',()=>{edit='';render();}));
-    form.elements.topic.value=existing?.topic || (source ? source.subject+' · '+source.topic:'');
+    form.elements.topic.value=existing?.topic || (source ? source.subject+' · '+source.topic:scoreAlert ? scoreAlert.subject+' · '+(scoreAlert.written?'Konu tekrarı ve açık uçlu soru':'Branş denemesi ve yanlış analizi'):'');
     form.elements.day.value=existing?.date || (monday(today())===weekStart ? today() : weekStart);
     form.elements.minutes.value=existing?.minutes || 20;
-    form.elements.check.value=existing?.check || '';
+    form.elements.check.value=existing?.check || (scoreAlert ? 'Hafta sonunda kısa yoklama ve yanlış analizi.' : '');
     form.addEventListener('submit', e=>{
       e.preventDefault();
       if(s.tasks.filter(t=>t.id!==existing?.id&&monday(t.date)===monday(form.elements.day.value)).length>=3){say('En fazla üç öncelikli görev belirleyin. Yeni görev için önce birini düzenleyin veya kaldırın.');return;}
@@ -128,6 +138,20 @@
   }
   function analysis(p,s) {
     p.append(html('h3','Deneme ve hata defteri'),html('p','Sonucun nedenini ve bir sonraki küçük adımı belirleyin.'));
+    const editor=html('div','','kcw-card');
+    scores.mount(editor,s.assessments,next=>{
+      const prev=s.assessments, dates=s.assessmentExamDates;
+      s.assessments=next;
+      s.assessmentExamDates={...dates};
+      const previous=new Map(scores.normalize(prev).map(row=>[scores.key(row.subject),row]));
+      for(const [key] of previous)if(!next.some(r=>scores.key(r.subject)===key))delete s.assessmentExamDates['ders:'+key];
+      for(const row of next){
+        const key=scores.key(row.subject), prior=previous.get(key);
+        if(row.net!==null&&(!prior||prior.net!==row.net||prior.total!==row.total||prior.goal!==row.goal))s.assessmentExamDates['ders:'+key]=today();
+      }
+      if(save())return true;s.assessments=prev;s.assessmentExamDates=dates;return false;
+    }, {open:true});
+    p.append(editor);
     s.findings.forEach(f=>{
       const card=html('article','','kcw-card');
       card.append(html('strong',f.subject+' · '+f.topic),html('span',[f.examDate&&dateFmt(f.examDate),f.net!==undefined&&f.net!==''?f.net+' net':'',f.kind,f.evidence].filter(Boolean).join(' · ')));
@@ -135,7 +159,7 @@
       p.append(card);
     });
     const form=document.createElement('form');
-    form.innerHTML=`<div class="kcw-field-grid"><label>Deneme tarihi<input type="date" name="examDate"></label><label>Net (isteğe bağlı)<input type="number" name="net" min="-30" max="180" step="0.01"></label></div><div class="kcw-field-grid"><label>Ders<input name="subject" required maxlength="40"></label><label>Konu<input name="topic" required maxlength="78"></label></div>
+    form.innerHTML=`<div class="kcw-field-grid"><label>Deneme tarihi<input type="date" name="examDate"></label><label>Branş neti (isteğe bağlı)<input name="net" type="number" min="-30" max="180" step="0.01"></label><label>Branş soru sayısı<input name="examTotal" type="number" min="1" max="180" step="1"></label><label>Hedef net (isteğe bağlı)<input name="examGoal" type="number" min="0" max="180" step=".01"></label></div><div class="kcw-field-grid"><label>Ders<input name="subject" required maxlength="40"></label><label>Konu<input name="topic" required maxlength="78"></label></div>
       <label>Hata türü<select name="kind">${categories.map(x=>`<option>${x}</option>`).join('')}</select></label>
       <label>Somut bulgu <input name="evidence" maxlength="130" placeholder="Örn. 5 sorunun 3’ünde payda eşitleme hatası"></label>
       <button type="submit" class="kcw-primary">Bulguyu kaydet</button>`;
@@ -143,7 +167,19 @@
       e.preventDefault();
       const subject=str(form.elements.subject.value,40),topic=str(form.elements.topic.value,78);
       if(!subject||!topic){say('Ders ve konu boş bırakılamaz.');return;}
-      s.findings.unshift({id:uid(),subject,topic,kind:form.elements.kind.value,examDate:form.elements.examDate.value,net:form.elements.net.value,evidence:str(form.elements.evidence.value,130)});
+      const net=form.elements.net.value, total=form.elements.examTotal.value, goal=form.elements.examGoal.value;
+      if(total && ((net!=='' && Math.abs(+net)>+total)||(goal!=='' && +goal>+total))){say('Net veya hedef branş soru sayısını aşamaz.');return;}
+      const examDate=form.elements.examDate.value;
+      s.findings.unshift({id:uid(),subject,topic,kind:form.elements.kind.value,examDate,net,evidence:str(form.elements.evidence.value,130)});
+      if(net!==''){
+        const rows=scores.normalize(s.assessments), prior=rows.find(r=>scores.key(r.subject)===scores.key(subject));
+        s.assessmentExamDates ||= {};
+        const subjectKey='ders:'+scores.key(subject);
+        if(!s.assessmentExamDates[subjectKey]||examDate>=s.assessmentExamDates[subjectKey]){
+          s.assessments=scores.normalize(rows.filter(r=>scores.key(r.subject)!==scores.key(subject)).concat({subject,grade:prior?.grade,net,total,goal}));
+          s.assessmentExamDates[subjectKey]=examDate;
+        }
+      }
       update('Deneme bulgusu kaydedildi.');
     });
     form.elements.examDate.value=today();
@@ -181,7 +217,7 @@
     p.append(html('h3','Raporlar'),html('p','Paylaşmadan önce doğru öğrenciyi ve rapor içeriğini kontrol edin.'));
     const choices=html('div','','kcw-row');
     const templates={
-      'Öğrenci planı':()=>academic(s)+'\n'+weekly(s).filter(t=>t.check).map(t=>`${t.topic}: ${t.check}`).join('\n'),
+      'Öğrenci planı':()=>academic(s)+'\n'+weekly(s).filter(t=>t.check).map(t=>`${t.topic}: ${t.check}`).join('\n')+'\n\n'+scores.lines(scores.analyze(s.assessments)).join('\n'),
       'Koç takip notu':()=>academic(s)+'\n\n'+s.findings.map(f=>[f.subject,f.topic,f.kind,f.evidence].filter(Boolean).join(' · ')).join('\n')+'\n\n'+s.meetings.map(m=>[dateFmt(m.date),m.planned,m.realized,m.barrier,m.adjust,m.decision].filter(Boolean).join(' · ')).join('\n'),
       'Veli akademik özeti':()=>academic(s)
     };
@@ -222,6 +258,7 @@
   $('demo').addEventListener('click',()=>{
     if(!demo){
       demo=newStudent('ORNEK-8A-01');
+      demo.assessments=[{subject:'Matematik',grade:48,net:5,total:20,goal:10}];
       demo.findings.push({id:uid(),subject:'Matematik',topic:'Kesirlerde payda eşitleme',kind:'İşlem hatası',evidence:'Örnek denemede 5 sorunun 3’ünde payda eşitleme hatası.'});
       demo.meetings.push({date:date(),nextDate:shifted(today(),7),decision:'Sonraki görüşmede kısa yoklamayı birlikte gözden geçir.',adjust:'Mevcut hedefi sürdür',confirmed:false});
     }
