@@ -84,7 +84,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
           "name": "KapsaRota BEP Oluşturucu hangi tanı gruplarını ve MEB form alanlarını içerir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Araç; disleksi, disgrafi, diskalkuli, DEHB, OSB, hafif-orta-ağır zihinsel yetersizlik, az gören ve Braille görme yetersizliği, işitme, dil-konuşma, bedensel yetersizlik, süreğen hastalık, duygusal uyum ve özel yetenek (ZEP) dâhil 17 tanı profili ile MEB BEP kapak, başlangıç-bitiş tarihi, ortam, sorumlu kişi, revizyon geçmişi ve imza bloğunu Word (.docx) olarak üretir."
+            "text": "Araç; disleksi, disgrafi, diskalkuli, DEHB, OSB, hafif-orta-ağır zihinsel yetersizlik, az gören ve Braille görme yetersizliği, işitme, dil-konuşma, bedensel yetersizlik, süreğen hastalık, duygusal uyum ve özel yetenek (ZEP) dâhil 17 ihtiyaç seçeneği (16 profil ve ZEP) ile MEB BEP kapak, başlangıç-bitiş tarihi, ortam, sorumlu kişi, revizyon geçmişi ve imza bloğunu Word (.docx) olarak üretir."
           }
         },
         {
@@ -618,6 +618,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
             <option value="8">8. Sınıf (Mevcut Program)</option>
           </optgroup>
           <optgroup label="Lise (Ortaöğretim)">
+            <option disabled>Hazırlık (TYMM · hazır hedef havuzu yok)</option>
             <option value="9">9. Sınıf (TYMM)</option>
             <option value="10">10. Sınıf (TYMM)</option>
             <option value="11">11. Sınıf (TYMM)</option>
@@ -637,7 +638,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
           </optgroup>
         </select>
       </label>
-      <label class="field">Tanı / İhtiyaç Profili
+      <label class="field">İhtiyaç Profili / ZEP
         <select id="bepDiag">
           <option value="disleksi">Özel Öğrenme Güçlüğü — Disleksi (Okuma)</option>
           <option value="disgrafi">Özel Öğrenme Güçlüğü — Disgrafi (Yazma)</option>
@@ -699,13 +700,13 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
         </select>
       </label>
       <label class="field">Sorumlu Kişi / Birim
-        <input type="text" id="bepResp" value="Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli" maxlength="90" required>
+        <input type="text" id="bepResp" value="Uygulayan: sınıf/branş öğretmeni; izleyen: BEP biriminin belirlediği kişi; veli katkısı: ayrı kararla" maxlength="90" required>
       </label>
       <label class="field">Özel Materyal (İsteğe Bağlı)
         <input type="text" id="bepMat" value="" maxlength="100" placeholder="Boş bırakılırsa hedefe göre önerilir">
       </label>
       <label class="field">Destek Eğitim Hizmeti (MEB Md. 20)
-        <input type="text" id="bepSupportSvc" value="Destek Eğitim Odası (Haftada 4 Saat · Bire Bir / En Fazla 3 Öğrenci)" maxlength="100">
+        <input type="text" id="bepSupportSvc" value="BEP geliştirme birimince belirlenecek" maxlength="180">
       </label>
       <label class="field">Olumlu Davranış Desteği / Önleyici Tedbir
         <input type="text" id="bepBehav" value="Öngörülebilir sınıf kuralları, 2 dk geçiş uyarısı, görsel mola/yardım kartı ve olumlu pekiştirme" maxlength="120">
@@ -996,7 +997,7 @@ function applyDiagPresets(diagVal){
   const preset=DIAG_PRESETS[diagVal];
   if(!preset) return;
   if(supportSvcEl && (KNOWN_SUPPORT_DEFAULTS.has(supportSvcEl.value.trim()) || !supportSvcEl.value.trim())){
-    supportSvcEl.value=preset.support;
+    supportSvcEl.value='BEP geliştirme birimince belirlenecek';
   }
   if(behavEl && (KNOWN_BEHAV_DEFAULTS.has(behavEl.value.trim()) || !behavEl.value.trim())){
     behavEl.value=preset.behav;
@@ -1283,7 +1284,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const isTymm=TYMM_GRADES.has(g);
   const levelLabel=getLevelLabel(g);
   const gradeText=String(g).startsWith('oe')?levelLabel:(g==='0'?'Okul Öncesi (36–72 Ay)':(g+'. Sınıf ('+levelLabel+')'));
-  const curLabel=isTymm?'Türkiye Yüzyılı Maarif Modeli (TYMM) — Öğrenme Çıktısı':'Mevcut MEB Öğretim Programı — Kazanım';
+  const curLabel=isTymm?'Türkiye Yüzyılı Maarif Modeli (TYMM) — sınıf çerçevesi; hedef kodları taslak':'Mevcut MEB Öğretim Programı — sınıf çerçevesi; hedef kodları taslak';
   const diffLabel=pType==='ZEP'?'Farklılaştırma: Zenginleştirme':'Farklılaştırma: Destekleme';
   const code=document.getElementById('bepCode').value.trim()||'ÖĞR-01';
   const year=document.getElementById('bepYear').value.trim()||'2026-2027';
@@ -1292,7 +1293,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const fmtDate=d=>d?d.split('-').reverse().join('.'):'—';
   const dateRange=fmtDate(startRaw)+' – '+fmtDate(endRaw);
   const envVal=document.getElementById('bepEnv').value;
-  const respVal=document.getElementById('bepResp').value.trim()||'Sınıf/Branş Öğretmeni, Rehber Öğretmen, Veli';
+  const respVal=document.getElementById('bepResp').value.trim()||'Uygulayan: sınıf/branş öğretmeni; izleyen: BEP biriminin belirlediği kişi; veli katkısı: ayrı kararla';
   const schoolVal=document.getElementById('bepSchool').value.trim()||'T.C. [İL/İLÇE] [OKUL ADI] MÜDÜRLÜĞÜ';
   const supportSvc=(document.getElementById('bepSupportSvc')&&document.getElementById('bepSupportSvc').value.trim())||'BEP Geliştirme Birimi kararıyla belirlenir';
   const behavTxt=(document.getElementById('bepBehav')&&document.getElementById('bepBehav').value.trim())||'Olumlu davranış pekiştirme ve güvenli sınıf rutini';
@@ -1313,22 +1314,22 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const perfText='Öğrenci ('+code+'), '+gradeText+' düzeyi '+areaLabel+' alanında yapılan kaba değerlendirmede '+(strengths.length?strengths.map(s=>lowerKeep(s)).join(', ')+(strengths.length===1?' becerisinde ':' becerilerinde ')+'bağımsız/kısmen bağımsız performans göstermektedir. ':'temel destek gereksinimi göstermektedir. ')+'Öncelikli olarak '+targets.map(t=>lowerKeep(t.name)).join(', ')+' alanlarında '+(pType==='ZEP'?'zenginleştirilmiş ve derinleştirilmiş öğrenme yaşantılarına':'yapılandırılmış eğitsel desteklemeye')+' ihtiyaç duymaktadır.';
 
   const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  const col2Title=isTymm?'TYMM Öğrenme Çıktısı / UDA':'Uzun Dönemli Amaç (UDA)';
+  const col2Title=isTymm?'Taslak Hedef / UDA (MEB çıktısını teyit edin)':'Uzun Dönemli Amaç (UDA)';
   const col4Title=isTymm?'Farklılaştırma ('+(pType==='ZEP'?'Zenginleştirme':'Destekleme')+') & Ölçme Aracı':'Öğretim Yöntemi, Ölçme ve Materyal';
 
   const customMat=(document.getElementById('bepMat')&&document.getElementById('bepMat').value.trim())||'';
   const sDt=startRaw?new Date(startRaw+'T00:00:00'):new Date(2026,8,14);
   const eDt=endRaw?new Date(endRaw+'T00:00:00'):new Date(2027,0,15);
-  const totalDays=Math.max(14,Math.round((eDt-sDt)/86400000));
-  const stepDays=Math.max(7,Math.floor(totalDays/Math.max(1,targets.length)));
+  const totalDays=Math.max(1,Math.round((Date.UTC(eDt.getFullYear(),eDt.getMonth(),eDt.getDate())-Date.UTC(sDt.getFullYear(),sDt.getMonth(),sDt.getDate()))/86400000)+1);
+  const targetDate=offset=>new Date(sDt.getFullYear(),sDt.getMonth(),sDt.getDate()+offset);
   const fmtD=dt=>String(dt.getDate()).padStart(2,'0')+'.'+String(dt.getMonth()+1).padStart(2,'0')+'.'+dt.getFullYear();
   const rowsHtml=targets.map((t,idx)=>{
-    const tStart=new Date(sDt.getTime()+idx*stepDays*86400000);
-    const tEndRaw=idx===targets.length-1?eDt:new Date(Math.min(eDt.getTime(),tStart.getTime()+(stepDays-1)*86400000));
-    const subRange=fmtD(tStart)+' – '+fmtD(tEndRaw);
-    const wks=Math.max(1,Math.round((tEndRaw-tStart)/604800000));
+    const first=Math.floor(idx*totalDays/targets.length);
+    const last=Math.max(first,Math.ceil((idx+1)*totalDays/targets.length)-1);
+    const subRange=fmtD(targetDate(first))+' – '+fmtD(targetDate(last));
+    const days=last-first+1;
     const matTxt=customMat?customMat+' · '+t.mat:t.mat;
-    return '<tr><td>'+(idx+1)+'</td><td><small style="color:#251d5c;font-weight:800">['+escHtml(t.code)+']</small> <small style="color:#781c50;font-weight:700">'+escHtml(t.tag)+'</small><br><strong>'+escHtml(t.name)+'</strong><br><small>'+escHtml(t.desc)+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+escHtml(t.support)+' ile uygular.<br>2) İki ardışık haftalık yoklamada en az %80 bağımsız sergiler.</td><td>'+escHtml(t.method)+'<br><em>Ölçme &amp; Materyal:</em> '+escHtml(matTxt)+'</td><td>'+wks+' Hafta<br><small>'+escHtml(subRange)+'</small></td><td>'+escHtml(envVal)+'<br><small>'+escHtml(respVal)+'</small></td></tr>';
+    return '<tr><td>'+(idx+1)+'</td><td><small style="color:#251d5c;font-weight:800">['+escHtml(t.code)+']</small> <small style="color:#781c50;font-weight:700">'+escHtml(t.tag)+'</small><br><strong>'+escHtml(t.name)+'</strong><br><small>'+escHtml(t.desc)+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+escHtml(t.support)+' ile uygular.<br>2) Hedefte belirtilen ölçüt ve ipucu düzeyiyle izlenir; yoklama sıklığını uygulayıcı belirler.</td><td>'+escHtml(t.method)+'<br><em>Ölçme &amp; Materyal:</em> '+escHtml(matTxt)+'</td><td>' +days+' takvim günü<br><small>'+escHtml(subRange)+'</small></td><td>'+escHtml(envVal)+'<br><small>'+escHtml(respVal)+'</small></td></tr>';
   }).join('');
 
   const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. ['+escHtml(t.code)+'] '+escHtml(t.name)+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
@@ -1343,7 +1344,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     : '';
   const veliSignCell = ramId.parent ? (escHtml(ramId.parent)+'<br><small>Veli İmza</small>') : 'Ad Soyad / İmza';
 
-  lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+escHtml(schoolVal)+'</div><h2 style="margin:4px 0 2px">'+escHtml(lastTitle)+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div>'+ramBlockHtml+'<div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+escHtml(pType)+' · '+escHtml(diffLabel)+'</div><div><strong>Müfredat Çerçevesi:</strong> '+escHtml(curLabel)+'</div><div><strong>Profil / Uyarlama:</strong> '+escHtml(diagLabel)+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+escHtml(dateRange)+'</div><div><strong>Eğitim Ortamı:</strong> '+escHtml(envVal)+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+escHtml(respVal)+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+escHtml(perfText)+'</p><h3>2. '+(isTymm?'TYMM Öğrenme Çıktıları, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+escHtml(col2Title)+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+escHtml(col4Title)+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav, Destek Eğitim Hizmeti ve Davranış Düzenlemeleri (MEB Md. 20)</h3><p><strong>Sınıf İçi &amp; Sınav Uyarlaması:</strong> '+escHtml(ADAPTS[diagEl.value]||'')+'</p><p><strong>Destek Eğitim Hizmetinin Türü, Süresi ve Sağlayıcısı:</strong> '+escHtml(supportSvc)+' — Sorumlu: '+escHtml(respVal)+'</p><p><strong>Davranış Problemlerini Önleyici / Olumlu Davranış Desteği:</strong> '+escHtml(behavTxt)+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>'+veliSignCell+'</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+escHtml(fmtDate(startRaw))+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge kurumunuzda yerel olarak üretilmiştir; BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
+  lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+escHtml(schoolVal)+'</div><h2 style="margin:4px 0 2px">'+escHtml(lastTitle)+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div>'+ramBlockHtml+'<div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+escHtml(pType)+' · '+escHtml(diffLabel)+'</div><div><strong>Müfredat Çerçevesi:</strong> '+escHtml(curLabel)+'</div><div><strong>Profil / Uyarlama:</strong> '+escHtml(diagLabel)+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+escHtml(dateRange)+'</div><div><strong>Eğitim Ortamı:</strong> '+escHtml(envVal)+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+escHtml(respVal)+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+escHtml(perfText)+'</p><h3>2. '+(isTymm?'TYMM Çerçevesine Göre Taslak, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+escHtml(col2Title)+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+escHtml(col4Title)+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav, Destek Eğitim Hizmeti ve Davranış Düzenlemeleri (MEB Md. 20)</h3><p><strong>Sınıf İçi &amp; Sınav Uyarlaması:</strong> '+escHtml(ADAPTS[diagEl.value]||'')+'</p><p><strong>Destek Eğitim Hizmetinin Türü, Süresi ve Sağlayıcısı:</strong> '+escHtml(supportSvc)+' — Sorumlu: '+escHtml(respVal)+'</p><p><strong>Davranış Problemlerini Önleyici / Olumlu Davranış Desteği:</strong> '+escHtml(behavTxt)+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>'+veliSignCell+'</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+escHtml(fmtDate(startRaw))+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge kurumunuzda yerel olarak üretilmiştir; BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
 
   lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\nTarih: '+dateRange+'\nOrtam: '+envVal+'\nSorumlu: '+respVal+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.code+' · '+t.tag+'] '+t.name+' — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR & MEB MD. 20:\n'+ADAPTS[diagEl.value]+'\nDestek Hizmeti: '+supportSvc+'\nOlumlu Davranış Desteği: '+behavTxt;
 
@@ -1462,21 +1463,19 @@ if(dlFullBtn){
 }
 
 const MEB_HOLIDAY_WEEKS_2627=[
-  {start:'2026-11-09',end:'2026-11-13',label:'1. Dönem Ara Tatili (9–13 Kasım 2026 — Ders Planlanmaz)'},
-  {start:'2027-01-18',end:'2027-01-22',label:'Yarıyıl Tatili · 1. Hafta (18–22 Ocak 2027 — Ders Planlanmaz)'},
-  {start:'2027-01-25',end:'2027-01-29',label:'Yarıyıl Tatili · 2. Hafta (25–29 Ocak 2027 — Ders Planlanmaz)'},
-  {start:'2027-04-05',end:'2027-04-09',label:'2. Dönem Ara Tatili (5–9 Nisan 2027 — Ders Planlanmaz)'}
+  {start:'2026-11-16',end:'2026-11-20',label:'1. Dönem Ara Tatili (16–20 Kasım 2026 — Ders Planlanmaz)'},
+  {start:'2027-01-25',end:'2027-01-29',label:'Yarıyıl Tatili · 1. Hafta (25–29 Ocak 2027 — Ders Planlanmaz)'},
+  {start:'2027-02-01',end:'2027-02-05',label:'Yarıyıl Tatili · 2. Hafta (1–5 Şubat 2027 — Ders Planlanmaz)'},
+  {start:'2027-03-08',end:'2027-03-12',label:'2. Dönem Ara Tatili (8–12 Mart 2027 — Ders Planlanmaz)'}
 ];
 const MEB_SINGLE_HOLIDAYS_2627={
   '2026-10-29':'29 Ekim Cumhuriyet Bayramı (Perşembe Tatil)',
   '2027-01-01':'1 Ocak Yılbaşı Resmî Tatili (Cuma Tatil)',
-  '2027-03-19':'Ramazan Bayramı Arifesi / Tatili',
-  '2027-03-22':'Ramazan Bayramı Resmî Tatili',
   '2027-04-23':'23 Nisan Ulusal Egemenlik ve Çocuk Bayramı',
   '2027-05-01':'1 Mayıs Emek ve Dayanışma Günü',
-  '2027-05-19':'19 Mayıs Atatürk’ü Anma, Gençlik ve Spor Bayramı',
-  '2027-05-27':'Kurban Bayramı Resmî Tatili',
-  '2027-05-28':'Kurban Bayramı Resmî Tatili'
+  '2027-05-17':'Kurban Bayramı',
+  '2027-05-18':'Kurban Bayramı',
+  '2027-05-19':'Atatürk’ü Anma, Gençlik ve Spor Bayramı / Kurban Bayramı'
 };
 function buildHolidayAwareBopHtml(ctx){
   const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -1514,7 +1513,7 @@ function buildHolidayAwareBopHtml(ctx){
     return '<tr><td><strong>'+instIdx+'. Hafta</strong></td><td>'+rng+noteHtml+'</td><td><strong>['+esc(t.code||'BEP')+']</strong> '+esc(t.name)+'</td><td>'+esc(t.method)+'<br><small><em>Destek:</em> '+esc(t.support)+'</small></td><td>'+esc(t.mat)+'</td><td>[ ] Ulaşıldı<br>[ ] Tekrar</td></tr>';
   }).join('');
   return '<div style="text-align:center;border-bottom:2pt solid #481332;padding-bottom:8pt;margin-bottom:10pt"><div style="font-size:11pt;font-weight:bold">'+esc(ctx.schoolVal)+'</div><h2 style="margin:4pt 0">2026–2027 MEB TATİL ATLAYAN HAFTALIK BÖP ÇİZELGESİ</h2><div style="font-size:9.5pt;color:#444">Öğrenci Kodu: '+esc(ctx.code)+' · '+esc(ctx.gradeText)+' · '+esc(ctx.areaLabel)+' · '+esc(ctx.dateRange)+'</div></div>'
-    +'<p style="font-size:9.5pt"><strong>Takvim Otomasyonu:</strong> 29 Ekim, 1. Ara Tatil (9–13 Kasım 2026), 1 Ocak, Yarıyıl Tatili (18–29 Ocak 2027), 2. Ara Tatil (5–9 Nisan 2027), 23 Nisan, 1 Mayıs, 19 Mayıs ve dini bayramlar otomatik olarak işaretlenir/atlanır; <strong>'+instIdx+' fiilî ders haftasına</strong> '+targets.length+' öncelikli TYMM/BEP hedefi dengeli dağıtılır. Kesin tatil tarihleri için güncel MEB Çalışma Takvimi esas alınır.</p>'
+    +'<p style="font-size:9.5pt"><strong>Takvim Otomasyonu:</strong> 29 Ekim, 1. Ara Tatil (16–20 Kasım 2026), 1 Ocak, Yarıyıl Tatili (25 Ocak–5 Şubat 2027), 2. Ara Tatil (8–12 Mart 2027), 23 Nisan, 1 Mayıs, 19 Mayıs ve dini bayramlar otomatik olarak işaretlenir/atlanır; <strong>'+instIdx+' fiilî ders haftasına</strong> '+targets.length+' öncelikli TYMM/BEP hedefi dengeli dağıtılır. Kesin tatil tarihleri için güncel MEB Çalışma Takvimi esas alınır.</p>'
     +'<table><thead><tr><th style="width:9%">Hafta</th><th style="width:18%">Tarih Aralığı (Pzt–Cum)</th><th style="width:27%">TYMM Kodu &amp; BÖP Hedefi</th><th style="width:21%">Öğretim Yöntemi &amp; İpucu</th><th style="width:14%">Materyal</th><th style="width:11%">Değerlendirme</th></tr></thead><tbody>'+rows+'</tbody></table>'
     +'<table style="margin-top:14pt"><tr><th>Sınıf / Branş Öğretmeni</th><th>Rehber Öğretmen (PDR)</th><th>Okul Müdürü (Onay)</th></tr><tr><td style="height:40pt">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza · …/…/202…</td></tr></table>';
 }
@@ -1676,7 +1675,7 @@ document.getElementById('copyBep').addEventListener('click',()=>{
         const dShow=kdfData.diagLabel?(' · Profil: '+kdfData.diagLabel):'';
         const aShow=kdfData.areaLabel||kdfData.area||'—';
         const scCount=Array.isArray(kdfData.mappedScores)?kdfData.mappedScores.length:0;
-        sum.textContent=`Anonim Kod: ${kdfData.code||'—'} · Kademe: ${gShow}${dShow} · Alan: ${aShow} · Haftalık %40 Destek Odası Üst Sınırı: En fazla ${kdfData.maxSupport||14} saat (${kdfData.hours||35} ders saati üzerinden)${scCount?' · '+scCount+' beceri 1–5 puana eşlendi':''}.`;
+        sum.textContent=`Anonim Kod: ${kdfData.code||'—'} · Kademe: ${gShow}${dShow} · Alan: ${aShow} · Destek eğitim odası referansı: ${kdfData.deoEligibilityConfirmed===true && Number.isFinite(kdfData.maxSupport)?'En fazla '+kdfData.maxSupport+' saat ('+kdfData.hours+' ders saati üzerinden); kurul kararı değildir':'Uygunluk ve üst sınır teyit edilmedi'}${scCount?' · '+scCount+' beceri 1–5 puana eşlendi':''}.`;
         list.innerHTML='';
         (kdfData.needs||[]).slice(0,12).forEach(n=>{
           const li=document.createElement('li');
@@ -1722,17 +1721,14 @@ document.getElementById('copyBep').addEventListener('click',()=>{
         if(typeof DIAG_PRESETS!=='undefined' && DIAG_PRESETS[diagEl.value]){
           if(behavEl) behavEl.value=DIAG_PRESETS[diagEl.value].behav;
           if(supportSvcEl){
-            if(kdfData.maxSupport){
-              const basePreset=DIAG_PRESETS[diagEl.value].support;
-              supportSvcEl.value=String(gradeEl.value).startsWith('oe')
-                ?(basePreset+' · KDF %40 Referans: En fazla '+kdfData.maxSupport+' saat')
-                :('Destek Eğitim Odası (Haftalık en fazla '+kdfData.maxSupport+' saat — %40 sınırı · '+diagEl.options[diagEl.selectedIndex].text.split('—')[0].trim()+')');
+            if(kdfData.deoEligibilityConfirmed===true && Number.isFinite(kdfData.maxSupport)){
+              supportSvcEl.value='BEP birimince belirlenecek. KDF üst sınır referansı: '+kdfData.maxSupport+' saat.';
             }else{
-              supportSvcEl.value=DIAG_PRESETS[diagEl.value].support;
+              supportSvcEl.value='BEP geliştirme birimince belirlenecek';
             }
           }
-        }else if(supportSvcEl && kdfData.maxSupport){
-          supportSvcEl.value=`Destek Eğitim Odası (Haftalık en fazla ${kdfData.maxSupport} saat — %40 sınırı)`;
+        }else if(supportSvcEl && kdfData.deoEligibilityConfirmed===true && Number.isFinite(kdfData.maxSupport)){
+          supportSvcEl.value=`BEP birimince belirlenecek. KDF üst sınır referansı: ${kdfData.maxSupport} saat.`;
         }
 
         let kdfScores=null;
@@ -1759,7 +1755,7 @@ document.getElementById('copyBep').addEventListener('click',()=>{
           envEl.value='Bilim ve Sanat Merkezi (BİLSEM)';
         }
         if(typeof DIAG_PRESETS!=='undefined' && DIAG_PRESETS.zep){
-          if(supportSvcEl) supportSvcEl.value=DIAG_PRESETS.zep.support;
+          if(supportSvcEl) supportSvcEl.value='BEP geliştirme birimince belirlenecek';
           if(behavEl) behavEl.value=DIAG_PRESETS.zep.behav;
         }
         let preferredZepArea=undefined;

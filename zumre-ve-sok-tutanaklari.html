@@ -95,7 +95,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
           "name": "Şube Öğretmenler Kurulu (ŞÖK) ne zaman toplanır?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "MEB Eğitim Kurulları ve Zümreleri Yönergesi Madde 10/2 uyarınca ŞÖK toplantıları ortaokul ve imam hatip ortaokullarında Ekim, Şubat ve Haziran; ortaöğretim kurumlarında Kasım ve Nisan aylarında ve ihtiyaç hâllerinde yapılır. Gündem en az 5 gün önceden duyurulur."
+            "text": "MEB Eğitim Kurulları ve Zümreleri Yönergesi Madde 10/2 uyarınca ŞÖK toplantıları ortaokul ve imam hatip ortaokullarında Ekim, Şubat ve Haziran; ortaöğretim kurumlarında Kasım ve Nisan aylarında ve ihtiyaç hâllerinde yapılır. Zorunlu hâller dışında tarih, yer ve gündem en az 5 gün önce duyurulur (Md. 10/3). Kesin gün için EK-1 ile il/okul çalışma takvimine bakın."
           }
         },
         {
@@ -314,7 +314,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>Şube Öğretmenler Kurulu (ŞÖK) ne zaman toplanır?</summary>
-        <p>MEB Eğitim Kurulları ve Zümreleri Yönergesi Md. 10/2 uyarınca ŞÖK ortaokullarda Ekim, Şubat ve Haziran; liselerde Kasım ve Nisan aylarında ve ihtiyaç hâllerinde toplanır. Gündem en az 5 gün önceden duyurulur.</p>
+        <p>MEB Eğitim Kurulları ve Zümreleri Yönergesi Md. 10/2 uyarınca ŞÖK ortaokullarda Ekim, Şubat ve Haziran; liselerde Kasım ve Nisan aylarında ve ihtiyaç hâllerinde toplanır. Zorunlu hâller dışında tarih, yer ve gündem en az 5 gün önce duyurulur (Md. 10/3). Kesin gün için EK-1 ile il/okul çalışma takvimine bakın.</p>
       </details>
       <details class="faq-item">
         <summary>İlkokullarda ŞÖK toplantısı yapılır mı?</summary>
@@ -636,8 +636,20 @@ function renderClubPreview(){
   $('clubTablePreview').innerHTML=html;
 }
 
+const standardTerms=Array.from(termEl.options, o=>[o.value,o.textContent]);
+function syncSokTerm(preferred=termEl.value){
+  const isSok=typeEl.value==='sok';
+  const desired=isSok
+    ? (gradeEl.value==='Lise'?['Kasım','Nisan','İhtiyaç hâli']:['Ekim','Şubat','Haziran','İhtiyaç hâli']).map(x=>[x,x])
+    : standardTerms;
+  if(Array.from(termEl.options,o=>o.value).join('|')!==desired.map(x=>x[0]).join('|')){
+    termEl.replaceChildren(...desired.map(([value,label])=>new Option(label,value)));
+  }
+  if(desired.some(([value])=>value===preferred)) termEl.value=preferred;
+}
 function renderAgendas(){
   const mode=typeEl.value;
+  syncSokTerm();
   const isClub=mode==='kulup';
   branchPresetWrap.hidden=(mode!=='zumre');
   clubPresetWrap.hidden=!isClub;
@@ -712,8 +724,10 @@ function restoreDraft(){
     if(!raw) return;
     const d=JSON.parse(raw);
     ['tGov','tSchool','tType','tBranchPreset','tClubPreset','tTerm','tGrade','tBranch','tYear','tDate','tChair','tPrincipal'].forEach(k=>{
-      if(typeof d[k]==='string' && $(k)) $(k).value=d[k];
+      if(k!=='tTerm' && typeof d[k]==='string' && $(k)) $(k).value=d[k];
     });
+    syncSokGrade();
+    syncSokTerm(d.tTerm);
   }catch(_){}
 }
 
@@ -751,7 +765,7 @@ clubPresetEl.addEventListener('change',()=>{
 
 ['tGov','tSchool','tTerm','tGrade','tBranch','tYear','tDate','tChair','tPrincipal'].forEach(id=>{
   $(id).addEventListener('input',saveDraft);
-  $(id).addEventListener('change',saveDraft);
+  $(id).addEventListener('change',()=>{if(id==='tGrade') syncSokTerm(); saveDraft();});
 });
 
 $('selAllAgenda').addEventListener('click',()=>listEl.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=true));

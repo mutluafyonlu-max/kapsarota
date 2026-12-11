@@ -1,0 +1,238 @@
+/* Academic coaching workspace. No network requests or shared PDR storage. */
+(() => {
+  'use strict';
+  const host = document.getElementById('kcw');
+  if (!host) return;
+  const KEY = 'kr_academic_coaching_v1';
+  const categories = ['Konu eksiği', 'İşlem hatası', 'Soru okuma', 'Süre yönetimi'];
+  const labels = ['Bu hafta', 'Analiz', 'Görüşme', 'Rapor'];
+  const dateFmt = d => d ? d.split('-').reverse().join('.') : 'Belirlenmedi';
+  const uid = () => crypto.randomUUID?.() || Math.random().toString(36).slice(2);
+  const today = () => {
+    const x = new Date();
+    return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+  };
+  const shifted = (d,n) => {
+    const x=new Date(d+'T12:00:00'); x.setDate(x.getDate()+n);
+    return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+  };
+  const monday = d => shifted(d, -((new Date(d+'T12:00:00').getDay()+6)%7));
+  let weekStart=monday(today());
+  const newStudent = code => ({id:uid(), code, tasks:[], findings:[], meetings:[]});
+  let records=[], current=null, demo=null, tab=0, edit='', reportText='';
+  try { const saved=JSON.parse(localStorage.getItem(KEY) || '[]'); if(Array.isArray(saved)) records=saved; } catch(_) {}
+  host.innerHTML = `
+    <h2>Öğrenci çalışma dosyası</h2>
+    <p class="kcw-note">Haftalık dosya bu tarayıcıda kalır; buluta veya PDR dosyasına aktarılmaz. Gerçek ad, kimlik numarası ve özel bilgi yazmayın.</p>
+    <div class="kcw-actions"><button class="kcw-primary" type="button" id="kcw-add">Öğrenci ekle</button><button type="button" id="kcw-demo">Örnek öğrenciyle dene</button></div>
+    <form id="kcw-student-form" hidden><label>Öğrenci kodu (örn. OGR-8A-01)<input name="code" required maxlength="28" autocomplete="off"></label>
+      <div class="kcw-actions"><button type="submit" class="kcw-primary">Kodu kaydet</button><button type="button" id="kcw-cancel-student">Vazgeç</button></div>
+    </form>
+    <p id="kcw-status" role="status"></p>
+    <p id="kcw-empty">Henüz öğrenci seçilmedi.</p>
+    <div class="kcw-grid" id="kcw-grid" hidden>
+      <aside class="kcw-side">
+        <label>Öğrenci dosyası <select id="kcw-roster"></select></label>
+        <span id="kcw-demo-label" class="kcw-demo" hidden>Örnek öğrenci · kaydedilmez</span>
+        <button type="button" id="kcw-delete">Bu cihazdaki dosyayı sil</button>
+      </aside>
+      <div>
+        <nav aria-label="Öğrenci dosyası bölümleri">${labels.map((l,i)=>`<button type="button" data-kcw-tab="${i}" aria-pressed="false">${l}</button>`).join('')}</nav>
+        <div class="kcw-pane" id="kcw-pane"></div>
+      </div>
+      <aside class="kcw-side"><strong>Sonraki görüşme</strong><p id="kcw-next">Belirlenmedi</p></aside>
+    </div>`;
+  const $ = id => document.getElementById('kcw-'+id);
+  const active = () => current==='demo' ? demo : records.find(s=>s.id===current);
+  const str = (v,max=200) => String(v||'').trim().slice(0,max);
+  function say(msg) { $('status').textContent = msg; }
+  function save() {
+    if (current==='demo') return true;
+    try { localStorage.setItem(KEY, JSON.stringify(records)); return true; }
+    catch (_) { say('Tarayıcı depolamasına yazılamadı. Bu değişiklik sayfa kapanınca kaybolabilir.'); return false; }
+  }
+  function html(tag,text,cls) {
+    const n=document.createElement(tag);
+    n.textContent=text;
+    if(cls) n.className=cls;
+    return n;
+  }
+  function button(text, fn, cls) {
+    const b=html('button',text,cls);
+    b.type='button'; b.addEventListener('click',fn);
+    return b;
+  }
+  function select(id) {current=id; tab=0; weekStart=monday(today()); edit=''; reportText=''; render(); }
+  function render() {
+    const s=active(); $('grid').hidden=!s; $('empty').hidden=!!s;
+    if(!s) return;
+    const roster=$('roster');
+    roster.replaceChildren(...records.map(r=>new Option(r.code,r.id)));
+    if (demo) roster.append(new Option('Örnek öğrenci', 'demo'));
+    roster.value=current;
+    $('demo-label').hidden=current!=='demo';
+    $('delete').hidden=current==='demo';
+    $('next').textContent=dateFmt(s.meetings[0]?.nextDate);
+    host.querySelectorAll('[data-kcw-tab]').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.kcwTab===tab)));
+    const pane=$('pane'); pane.replaceChildren();
+    [week,analysis,meeting,reports][tab](pane,s);
+  }
+  function update(msg){ if(save()) say(msg); render(); }
+  const date = () => today();
+  const ordered = tasks => tasks.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const weekly = s => s.tasks.filter(t=>t.date>=weekStart&&t.date<=shifted(weekStart,6));
+  const planned = s=>weekly(s).reduce((n,x)=>n+x.minutes,0);
+  const done = s=>weekly(s).filter(x=>x.done).reduce((n,x)=>n+x.minutes,0);
+  function week(p,s) {
+    p.append(html('h3','Haftalık çalışma planı'));
+    const dates=html('div','','kcw-row');
+    dates.append(button('Önceki hafta',()=>{weekStart=shifted(weekStart,-7);edit='';render();}),
+      html('strong',dateFmt(weekStart)+' – '+dateFmt(shifted(weekStart,6))),
+      button('Sonraki hafta',()=>{weekStart=shifted(weekStart,7);edit='';render();}));
+    p.append(dates,html('p',weekly(s).length? `Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`:'Henüz plan yok.'));
+    const open = button('Haftalık planı düzenle',()=>{edit='new'; render(); $('task-form')?.elements.topic.focus();},'kcw-primary');
+    p.append(open);
+    ordered(weekly(s)).forEach(t=>{
+      const card=html('article','','kcw-card');
+      card.append(html('strong',t.topic),html('span',`${dateFmt(t.date)} · ${t.minutes} dk · ${t.done ? 'Tamamlandı' : 'Planlandı'}`));
+      if(t.check) card.append(html('span',`Kontrol: ${t.check}`));
+      const row=html('div','','kcw-row');
+      row.append(button(t.done?'Tamamlanmadı olarak işaretle':'Tamamlandı olarak işaretle',()=>{t.done=!t.done; update('Çalışma durumu güncellendi.');}),button('Görevi düzenle',()=>{edit=t.id;render();$('task-form')?.elements.topic.focus();}));
+      card.append(row); p.append(card);
+    });
+    if(!edit) return;
+    const existing=s.tasks.find(t=>t.id===edit);
+    const source=edit.startsWith('finding:') ? s.findings.find(f=>f.id===edit.slice(8)) : null;
+    const form=document.createElement('form'); form.id='kcw-task-form';
+    form.innerHTML=`<h3>${existing?'Görevi düzenle':'Yeni haftalık görev'}</h3>
+      <label>Ders ve görev<input name="topic" required maxlength="120" autocomplete="off"></label>
+      <div class="kcw-field-grid"><label>Gün<input name="day" type="date" required></label><label>Planlanan dakika<input name="minutes" type="number" min="5" max="180" step="1" required></label></div>
+      <label>Nasıl kontrol edeceğiz?<input name="check" maxlength="90" placeholder="Örn. Cuma 5 soruluk kısa yoklama"></label>
+      <div class="kcw-actions"><button type="submit" class="kcw-primary">Görevi kaydet</button></div>`;
+    form.querySelector('.kcw-actions').append(button('Vazgeç',()=>{edit='';render();}));
+    form.elements.topic.value=existing?.topic || (source ? source.subject+' · '+source.topic:'');
+    form.elements.day.value=existing?.date || (monday(today())===weekStart ? today() : weekStart);
+    form.elements.minutes.value=existing?.minutes || 20;
+    form.elements.check.value=existing?.check || '';
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      if(s.tasks.filter(t=>t.id!==existing?.id&&monday(t.date)===monday(form.elements.day.value)).length>=3){say('En fazla üç öncelikli görev belirleyin. Yeni görev için önce birini düzenleyin veya kaldırın.');return;}
+      const topic=str(form.elements.topic.value,120);
+      if(!topic){say('Görev adı boş bırakılamaz.');return;}
+      const t={id:existing?.id || uid(),topic,date:form.elements.day.value,minutes:Number(form.elements.minutes.value),check:str(form.elements.check.value,90),done:existing?.done||false};
+      if(existing) Object.assign(existing,t); else s.tasks.push(t);
+      edit=''; weekStart=monday(t.date); update('Haftalık görev kaydedildi.');
+    });
+    if(existing) form.querySelector('.kcw-actions').append(button('Görevi kaldır',()=>{s.tasks=s.tasks.filter(t=>t.id!==existing.id);edit='';update('Görev plandan kaldırıldı.');}));
+    p.append(form);
+  }
+  function analysis(p,s) {
+    p.append(html('h3','Deneme ve hata defteri'),html('p','Sonucun nedenini ve bir sonraki küçük adımı belirleyin.'));
+    s.findings.forEach(f=>{
+      const card=html('article','','kcw-card');
+      card.append(html('strong',f.subject+' · '+f.topic),html('span',[f.examDate&&dateFmt(f.examDate),f.net!==undefined&&f.net!==''?f.net+' net':'',f.kind,f.evidence].filter(Boolean).join(' · ')));
+      card.append(button('Plana görev ekle',()=>{tab=0; edit='finding:'+f.id; render(); $('task-form')?.elements.topic.focus();}));
+      p.append(card);
+    });
+    const form=document.createElement('form');
+    form.innerHTML=`<div class="kcw-field-grid"><label>Deneme tarihi<input type="date" name="examDate"></label><label>Net (isteğe bağlı)<input type="number" name="net" min="-30" max="180" step="0.01"></label></div><div class="kcw-field-grid"><label>Ders<input name="subject" required maxlength="40"></label><label>Konu<input name="topic" required maxlength="78"></label></div>
+      <label>Hata türü<select name="kind">${categories.map(x=>`<option>${x}</option>`).join('')}</select></label>
+      <label>Somut bulgu <input name="evidence" maxlength="130" placeholder="Örn. 5 sorunun 3’ünde payda eşitleme hatası"></label>
+      <button type="submit" class="kcw-primary">Bulguyu kaydet</button>`;
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const subject=str(form.elements.subject.value,40),topic=str(form.elements.topic.value,78);
+      if(!subject||!topic){say('Ders ve konu boş bırakılamaz.');return;}
+      s.findings.unshift({id:uid(),subject,topic,kind:form.elements.kind.value,examDate:form.elements.examDate.value,net:form.elements.net.value,evidence:str(form.elements.evidence.value,130)});
+      update('Deneme bulgusu kaydedildi.');
+    });
+    form.elements.examDate.value=today();
+    p.append(form);
+  }
+  function meeting(p,s) {
+    p.append(html('h3','Görüşme ve karar'),html('p','20 dakikalık akış: gerçekleşmeyi gözden geçirin, engeli belirleyin ve gelecek haftayı öğrenciyle birlikte kararlaştırın.'));
+    const form=document.createElement('form');
+    form.innerHTML=`<label>① Ne planladık?<textarea name="planned" maxlength="240"></textarea></label>
+      <label>② Ne gerçekleşti?<textarea name="realized" maxlength="240"></textarea></label>
+      <label>③ Çalışma engeli neydi? (Yalnız akademik gözlem)<textarea name="barrier" maxlength="240"></textarea></label>
+      <label>④ Gelecek hafta neyi değiştireceğiz?<select name="adjust"><option>Mevcut hedefi sürdür</option><option>Süreyi azalt</option><option>Yöntemi değiştir</option><option>Hedefi böl</option></select></label>
+      <label>Birlikte kararlaştırılan adım<textarea name="decision" maxlength="240" required></textarea></label>
+      <label>Sonraki görüşme tarihi<input name="nextDate" type="date"></label>
+      <label>Öğrenci ve koçun birlikte onayı <input name="confirmed" type="checkbox" style="width:auto;justify-self:start"></label>
+      <button type="submit" class="kcw-primary">Görüşme kararını kaydet</button>`;
+    form.addEventListener('submit',e=>{
+      e.preventDefault();
+      const m=Object.fromEntries(new FormData(form));
+      if(!str(m.decision,240)){say('Bir sonraki adımı yazın.');return;}
+      s.meetings.unshift({...m, date:date(), confirmed:form.elements.confirmed.checked});
+      update('Görüşme kararı kaydedildi.');
+    });
+    p.append(form);
+    for (const m of s.meetings) {
+      const card=html('article','','kcw-card'); card.append(html('strong',`${dateFmt(m.date)} · ${m.adjust}`),html('span',m.decision),html('span',m.confirmed?'Öğrenci ve koç birlikte onayladı':'Birlikte onay bekliyor')); p.append(card);
+    }
+  }
+  function academic(s) {
+    return [`Öğrenci kodu: ${s.code}`,`Hafta: ${dateFmt(weekStart)} – ${dateFmt(shifted(weekStart,6))}`,`Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`,
+      ...ordered(weekly(s)).map(t=>`${dateFmt(t.date)} · ${t.topic} · ${t.minutes} dk${t.done?' · Tamamlandı':''}`),
+      `Sonraki görüşme: ${dateFmt(s.meetings[0]?.nextDate)}`].join('\n');
+  }
+  function reports(p,s) {
+    p.append(html('h3','Raporlar'),html('p','Paylaşmadan önce doğru öğrenciyi ve rapor içeriğini kontrol edin.'));
+    const choices=html('div','','kcw-row');
+    const templates={
+      'Öğrenci planı':()=>academic(s)+'\n'+weekly(s).filter(t=>t.check).map(t=>`${t.topic}: ${t.check}`).join('\n'),
+      'Koç takip notu':()=>academic(s)+'\n\n'+s.findings.map(f=>[f.subject,f.topic,f.kind,f.evidence].filter(Boolean).join(' · ')).join('\n')+'\n\n'+s.meetings.map(m=>[dateFmt(m.date),m.planned,m.realized,m.barrier,m.adjust,m.decision].filter(Boolean).join(' · ')).join('\n'),
+      'Veli akademik özeti':()=>academic(s)
+    };
+    const view=html('div',''); view.hidden=true;
+    for(const [name,template] of Object.entries(templates)) {
+      choices.append(button(name+' önizle',()=>{
+        reportText=(current==='demo'?'ÖRNEK VERİ\n':'')+name.toLocaleUpperCase('tr')+'\n\n'+template();
+        view.hidden=false; view.replaceChildren(html('pre',reportText));
+        if(name==='Veli akademik özeti') {
+          const confirmation=html('label','Paylaşılacak akademik özeti kontrol ettim');
+          const box=document.createElement('input'); box.type='checkbox'; box.style.width='auto'; box.style.justifySelf='start';
+          const copy=button('Onayla ve kopyala',async()=>{
+            try { await navigator.clipboard.writeText(reportText);say('Veli özeti kopyalandı. Otomatik gönderilmedi.'); }
+            catch (_) { say('Pano erişilemedi. Önizlemedeki metni elle kopyalayabilirsiniz.'); }
+          });
+          copy.disabled=true; box.addEventListener('change',()=>{copy.disabled=!box.checked;});
+          confirmation.prepend(box); view.append(confirmation,copy);
+        }
+        view.append(button('Yazdır / PDF',()=>{
+          const sheet=html('div',reportText,'kcw-print'); sheet.hidden=true; document.body.append(sheet);
+          document.body.classList.add('kcw-printing');
+          try {window.print();} finally {sheet.remove(); document.body.classList.remove('kcw-printing');}
+        }));
+      }));
+    }
+    p.append(choices,view);
+  }
+  $('add').addEventListener('click',()=>{$('student-form').hidden=false;$('student-form').elements.code.focus();});
+  $('cancel-student').addEventListener('click',()=>{$('student-form').hidden=true;});
+  $('student-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const code=e.currentTarget.elements.code.value.trim().toUpperCase();
+    if(!/^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(code)||/\d{11}/.test(code)){say('Ad veya T.C. kimlik numarası yazmayın. OGR-8A-01 gibi bir kod kullanın.');return;}
+    if(records.some(s=>s.code===code)){say('Bu kod zaten var.');return;}
+    const s=newStudent(code);records.push(s);
+    e.currentTarget.reset();e.currentTarget.hidden=true;select(s.id);update('Öğrenci dosyası bu cihazda oluşturuldu.');
+  });
+  $('demo').addEventListener('click',()=>{
+    if(!demo){
+      demo=newStudent('ORNEK-8A-01');
+      demo.findings.push({id:uid(),subject:'Matematik',topic:'Kesirlerde payda eşitleme',kind:'İşlem hatası',evidence:'Örnek denemede 5 sorunun 3’ünde payda eşitleme hatası.'});
+      demo.meetings.push({date:date(),nextDate:shifted(today(),7),decision:'Sonraki görüşmede kısa yoklamayı birlikte gözden geçir.',adjust:'Mevcut hedefi sürdür',confirmed:false});
+    }
+    select('demo');say('Örnek kayıtlar kurgusaldır ve kalıcı olarak saklanmaz.');
+  });
+  $('roster').addEventListener('change',e=>select(e.target.value));
+  $('delete').addEventListener('click',()=>{
+    const s=active();if(!s||current==='demo'||!confirm(s.code+' kodlu yerel koçluk dosyası silinsin mi?'))return;
+    records=records.filter(r=>r.id!==s.id);select(records[0]?.id||null);update('Yerel dosya silindi.');
+  });
+  host.querySelectorAll('[data-kcw-tab]').forEach(b=>b.addEventListener('click',()=>{tab=+b.dataset.kcwTab;edit='';reportText='';render();}));
+  if(records.length) select(records[0].id);
+  else render();
+})();

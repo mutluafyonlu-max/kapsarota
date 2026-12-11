@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Okul PDR Kütüphanesi, Başucu Kitapları ve A4 Bibliyoterapi Föyü (116 Eser) | KapsaRota</title>
-<meta name="description" content="Okul psikolojik danışmanları için 11 PDR başucu kitabı, 9 film, özel eğitim romanları ve MEB kaynaklarından oluşan 116 eserlik kütüphane; kademe filtresi, kitap özetleri ve tek tıkla A4 Word (.docx) bibliyoterapi föyü.">
+<meta name="description" content="Okul psikolojik danışmanları için mesleki kaynaklar, filmler, özel eğitim romanları ve MEB kaynaklarından oluşan kütüphane; kademe filtresi, kitap özetleri ve tek tıkla A4 Word (.docx) bibliyoterapi föyü.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.kapsarota.com/bugun-ne-okusam.html">
 <link rel="icon" href="logo.png">
@@ -26,7 +26,7 @@
     {
       "@type": "CollectionPage",
       "name": "Okul PDR Kütüphanesi, PDR Başucu Kitapları ve A4 Bibliyoterapi Föyü | KapsaRota",
-      "description": "Özel eğitim, okul psikolojik danışmanlığı (PDR), aile ve psikoloji alanında seçilmiş 25 kitap/kaynak ve 9 filmden oluşan 116 eserlik bibliyoterapi ve mesleki okuma kütüphanesi.",
+      "description": "Özel eğitim, okul psikolojik danışmanlığı (PDR), aile ve psikoloji alanında kitaplar, filmler ve kurum kaynakları içeren okuma kütüphanesi.",
       "url": "https://www.kapsarota.com/bugun-ne-okusam.html",
       "inLanguage": "tr-TR",
       "dateModified": "2026-12-07",
@@ -61,7 +61,7 @@
           "name": "A4 Bibliyoterapi Föyü ve Toplu Öneri Bülteni Word (.docx) çıktıları nasıl hazırlanır?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Üst alana okul adı, öğretim yılı ve psikolojik danışman adını girmeniz yeterlidir. Her eser kartındaki A4 Bibliyoterapi Föyü (.docx) butonu eserin özeti, 2 anahtar kavramı, 3 açık uçlu yansıtma sorusu ve veli/öğretmen notuyla hazır A4 Word belgesi indirir; toplu öneri bülteni butonu ise seçili filtredeki tüm eserleri tek A4 öneri listesi olarak üretir."
+            "text": "Üst alana okul adı, öğretim yılı ve psikolojik danışman adını girmeniz yeterlidir. Her eser kartındaki A4 Bibliyoterapi Föyü (.docx) butonu eserin özeti, 2 anahtar kavramı, 3 açık uçlu yansıtma sorusu ve veli/öğretmen notuyla hazır A4 Word belgesi indirir; toplu öneri bülteni butonu ise seçili filtredeki eserleri A4 düzeninde bir öneri listesi olarak üretir."
           }
         },
         {
@@ -216,7 +216,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 
 <main id="icerik">
   <div class="hero no-print">
-    <div class="eyebrow">KapsaRota · Okul PDR Kütüphanesi · 86 Kitap/Kaynak &amp; 30 Film</div>
+    <div class="eyebrow">KapsaRota · Okul PDR Kütüphanesi</div>
     <h1>Okul PDR Kütüphanesi, Kitap Özetleri ve A4 Bibliyoterapi Föyü</h1>
     <p>Okul psikolojik danışmanları, öğretmenler, veliler ve öğrenciler için seçilmiş 116 eser: <strong>🎓 PDR Başucu (Mesleki)</strong> koleksiyonu, özel eğitim romanları, aile rehberleri, filmler ve MEB kaynakları. Her eser için anahtar kavramlar, saha kullanımı ve tek tıkla A4 Word (.docx) bibliyoterapi föyü.</p>
     <div class="hero-badges">
@@ -225,6 +225,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       <span class="hero-badge">📄 116 Tekil A4 Bibliyoterapi Föyü (.docx)</span>
       <span class="hero-badge">📦 Filtreli A4 Öneri Bülteni (.docx)</span>
     </div>
+    <p><a class="btn sm" href="#dailySpotlight">Günün seçkisine git</a> <a class="btn sm" href="#kutuphane">Kataloğu filtrele</a></p>
   </div>
 
     <!-- GÜNÜN SEÇKİSİ (116 ESERDEN GÜNLÜK KİTAP + FİLM) -->
@@ -234,7 +235,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         <div class="eyebrow" style="color:#761c4c">🎲 Günün Seçkisi · Her Gün Yenilenen Kitap &amp; Film Önerisi</div>
         <h2 id="dailyPickTitle" style="margin:3px 0 0">Bugün Ne Okusam / Ne İzlesem?</h2>
       </div>
-      <button type="button" class="btn sm" id="shuffleDailyBtn">🔀 Yeni Öneri Çek</button>
+      <button type="button" class="btn sm" id="shuffleDailyBtn">🔀 Başka Kitap ve Film Göster</button>
     </div>
     <div id="dailyPickGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:12px">
       <div style="padding:14px;background:#fff;border-radius:12px;border:1px solid #e7dbe3;color:#5d4e63">Günün kitap ve film seçkisi yükleniyor...</div>
@@ -242,10 +243,11 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
   </section>
 
 <!-- KURUM ANTETİ + ARAMA / FİLTRE + TOPLU ÖNERİ BÜLTENİ -->
-  <section class="no-print" aria-labelledby="kutuphaneBaslik">
+  <section id="kutuphane" class="no-print" aria-labelledby="kutuphaneBaslik">
     <div class="eyebrow" style="color:#761c4c">1. Adım · Kurum Anteti ve Kütüphane Filtreleri</div>
-    <h2 id="kutuphaneBaslik">Eser Seçin, Filtreleyin veya A4 Word (.docx) Föy / Bülten İndirin</h2>
+    <h2 id="kutuphaneBaslik">Katalog: Eserleri Filtreleyin ve Föy İndirin</h2>
 
+    <p>Mesleki okuma ve öğrenciyle uygulanacak materyal ayrı etiketlenir. Öğrenciye yönelik metin veya filmi kullanmadan önce yaşa ve içeriğe uygunluğunu değerlendirin.</p>
     <div class="studio-grid">
       <label class="field">Okul / Kurum Adı (A4 Antet)
         <input type="text" id="kSchool" value="[OKUL / KURUM ADI] MÜDÜRLÜĞÜ" maxlength="90">
@@ -261,7 +263,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <div class="filter-stack">
       <div class="search-bar">
         <input type="search" class="search-input" id="bookSearch" placeholder="Eser, yazar, kavram veya tema ara (ör. travma, Frankl, otizm, bağlanma, disleksi, oyun terapisi, BEP)..." aria-label="Kitap veya film ara">
-        <span class="count-pill" id="bookCount" aria-live="polite">34 / 116 eser</span>
+        <span class="count-pill" id="bookCount" aria-live="polite">Katalog yükleniyor…</span>
         <button type="button" class="btn sm" id="bookReset" hidden>Filtreyi Sıfırla</button>
       </div>
 
@@ -289,7 +291,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     </div>
 
     <div class="bulk-bar">
-      <span><strong>Toplu Dağıtım:</strong> Seçili kategori ve kademe filtresindeki tüm eserleri tek tıkla okul antetli A4 öneri bülteni olarak velilere veya öğretmenlere dağıtabilirsiniz.</span>
+      <span><strong>Toplu Dağıtım:</strong> Seçili eserlerden okul antetli A4 öneri bülteni oluşturun. Uzun listeler birden çok sayfa olabilir; öğrenciye dağıtmadan önce hedef kitleyi kontrol edin.</span>
       <button type="button" class="btn primary sm" id="dlBulkBulletin">📦 Seçili Filtredeki Kitap Listesini A4 Öneri Bülteni (.docx) İndir</button>
     </div>
 
@@ -304,7 +306,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       </div>
     </div>
 
-    <p class="note">Ana sayfada Türkiye saatine göre her gün gece 00.00’da bu seçkiden otomatik olarak 1 kitap ve 1 film öne çıkar. Kurum anteti bilgileriniz yalnızca kendi tarayıcınızda saklanır.</p>
+    <p class="note">Günlük kitap ve film önerisi, katalogdan ayrı olarak sayfanın üstünde Türkiye tarihine göre yenilenir. Kurum anteti bilgileriniz yalnızca kendi tarayıcınızda saklanır.</p>
   </section>
 
   <!-- SIK SORULAN SORULAR -->
@@ -321,7 +323,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     </details>
     <details class="faq-item">
       <summary>3. A4 Bibliyoterapi Föyü ve Toplu Öneri Bülteni Word (.docx) çıktıları nasıl hazırlanır?</summary>
-      <p>Üst alana okul adı, öğretim yılı ve psikolojik danışman adını girmeniz yeterlidir. Her eser kartındaki <strong>A4 Bibliyoterapi Föyü (.docx)</strong> butonu eserin özeti, 2 anahtar kavramı, 3 açık uçlu yansıtma sorusu ve veli/öğretmen notuyla hazır A4 Word belgesi indirir; toplu öneri bülteni butonu ise seçili filtredeki tüm eserleri tek A4 öneri listesi olarak üretir.</p>
+      <p>Üst alana okul adı, öğretim yılı ve psikolojik danışman adını girmeniz yeterlidir. Her eser kartındaki <strong>A4 Bibliyoterapi Föyü (.docx)</strong> butonu eserin özeti, 2 anahtar kavramı, 3 açık uçlu yansıtma sorusu ve veli/öğretmen notuyla hazır A4 Word belgesi indirir; toplu öneri bülteni butonu ise seçili filtredeki eserleri A4 düzeninde bir öneri listesi olarak üretir.</p>
     </details>
     <details class="faq-item">
       <summary>4. Kademeye göre kitap veya film önerirken nelere dikkat edilmelidir?</summary>
@@ -428,10 +430,18 @@ function getFilteredWorks(){
   });
 }
 
+function schoolAudience(w){
+  const pupil=w.grades.filter(g=>['ilkokul','ortaokul','lise'].includes(g));
+  if(w.cats.includes('basucu')||!pupil.length) return {label:'Yetişkin / mesleki okuma',detail:'Uzman, veli veya öğretmen içindir. Doğrudan öğrenciye dağıtılacak bir çalışma kâğıdı değildir.',adult:true};
+  return {label:'Öğrenciyle kullanım · önce inceleyin',detail:'Önerilen kademe: '+pupil.map(g=>GRADE_LABELS[g]).join(', ')+'. Konuları, yaşa ve sınıfa uygunluğu açısından yetişkin önceden değerlendirmelidir.',adult:false};
+}
+
 function buildSingleSheetBody(w){
   const inst=getInst();
   const gradeStr=w.grades.map(g=>GRADE_LABELS[g]).join(' · ');
-  return '<div class="a4-head"><p>T.C. MİLLÎ EĞİTİM BAKANLIĞI<br>'+inst.school+'<br>REHBERLİK VE PSİKOLOJİK DANIŞMA SERVİSİ</p><h3>A4 BİBLİYOTERAPİ / TARTIŞMA VE YANSITMA FÖYÜ</h3></div>'+
+  const audience=schoolAudience(w);
+  return '<div class="a4-head"><p>T.C. MİLLÎ EĞİTİM BAKANLIĞI<br>'+inst.school+'<br>REHBERLİK VE PSİKOLOJİK DANIŞMA SERVİSİ</p><h3>TARTIŞMA VE YANSITMA FÖYÜ</h3></div>'+
+    '<p><strong>'+esc(audience.label)+':</strong> '+esc(audience.detail)+'</p>'+
     '<table><tbody>'+
     '<tr><th style="width:26%">Eser Adı</th><td><strong>'+esc(w.title)+'</strong></td><th style="width:20%">Öğretim Yılı</th><td>'+inst.year+'</td></tr>'+
     '<tr><th>Yazar / Yönetmen</th><td>'+esc(w.author)+'</td><th>Hedef Kademe</th><td>'+esc(gradeStr)+'</td></tr>'+
@@ -441,13 +451,13 @@ function buildSingleSheetBody(w){
     '<p style="margin:0 0 8pt">'+esc(w.summary)+'</p>'+
     '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:10pt 0 5pt">2. ESERDEN 2 ANAHTAR KAVRAM / ÇIKARIM</h4>'+
     '<ul style="margin:4pt 0 8pt;padding-left:18pt"><li><strong>'+esc(w.concepts[0])+'</strong></li><li><strong>'+esc(w.concepts[1])+'</strong></li></ul>'+
-    '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:10pt 0 5pt">3. GÖRÜŞME ODASI VE SINIF İÇİ 3 AÇIK UÇLU YANSITMA SORUSU</h4>'+
+    '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:10pt 0 5pt">3. '+(audience.adult?'MESLEKİ YANSITMA SORULARI':'ÖĞRENCİYLE KULLANILABİLECEK YANSITMA SORULARI')+'</h4>'+
     w.questions.map((q,i)=>'<p style="margin:6pt 0 3pt"><strong>Soru '+(i+1)+':</strong> '+esc(q)+'</p><div class="q-line" style="border-bottom:1pt dotted #999;height:20pt;margin-bottom:5pt"></div><div class="q-line" style="border-bottom:1pt dotted #999;height:18pt;margin-bottom:8pt"></div>').join('')+
     '<h4 style="color:#481332;border-bottom:1pt solid #bbb;padding-bottom:2pt;margin:10pt 0 5pt">4. OKUL PDR SAHASINDA KULLANIM &amp; VELİ / ÖĞRETMEN UYGULAMA NOTU</h4>'+
     '<p style="margin:0 0 5pt"><strong>PDR Saha Kullanımı:</strong> '+esc(w.fieldUse)+'</p>'+
     '<p style="margin:0 0 10pt"><strong>Veli / Öğretmen Notu:</strong> '+esc(w.note)+'</p>'+
     '<table><tbody><tr><th style="width:50%;text-align:center">Hazırlayan Okul Psikolojik Danışmanı</th><th style="width:50%;text-align:center">Uygulama Tarihi / Sınıf-Grup Notu</th></tr><tr><td style="height:36pt;text-align:center">'+inst.counselor+'</td><td style="height:36pt;text-align:center">[__.__.____] · Kademe: '+esc(gradeStr)+'</td></tr></tbody></table>'+
-    '<p style="margin-top:8pt;padding-top:5pt;border-top:1pt solid #999;font-size:8.5pt;color:#555"><strong>KVKK &amp; Etik Notu:</strong> Bu bibliyoterapi föyü KapsaRota üzerinde yerel olarak hazırlanmıştır. Bireysel danışma notu eklenmesi hâlinde öğrenci kimlik bilgisi olmadan kilitli PDR dosyasında (SSDP 160.02.11) muhafaza ediniz.</p>';
+    '<p style="margin-top:8pt;padding-top:5pt;border-top:1pt solid #999;font-size:8.5pt;color:#555"><strong>KVKK &amp; Etik Notu:</strong> Bu bibliyoterapi föyü KapsaRota üzerinde yerel olarak hazırlanmıştır. Bu föye kimlik bilgisi, bireysel görüşme notu veya hassas öğrenci verisi yazmayın. Mesleki kayıtları kurumunuzun yetkili kayıt sürecinde ayrı tutun.</p>';
 }
 
 function buildBulkBulletinBody(list){
@@ -457,7 +467,7 @@ function buildBulkBulletinBody(list){
   const rows=list.map((w,idx)=>
     '<tr>'+
     '<td style="width:6%;text-align:center"><strong>'+(idx+1)+'</strong></td>'+
-    '<td style="width:28%"><strong>'+esc(w.title)+'</strong><br><span style="font-size:8.8pt;color:#555">'+esc(w.author)+'</span><br><span style="font-size:8.5pt;color:#761c4c">'+esc(w.grades.map(g=>GRADE_LABELS[g]).join(', '))+'</span></td>'+
+    '<td style="width:28%"><strong>'+esc(w.title)+'</strong><br><span style="font-size:8.8pt;color:#555">'+esc(w.author)+'</span><br><span style="font-size:8.5pt;color:#761c4c">'+esc(w.grades.map(g=>GRADE_LABELS[g]).join(', '))+'</span><br>'+esc(schoolAudience(w).label)+'</td>'+
     '<td style="width:36%">'+esc(w.summary)+'<br><span style="font-size:8.8pt;color:#481332"><strong>Kavramlar:</strong> '+esc(w.concepts.join(' · '))+'</span></td>'+
     '<td style="width:30%">'+esc(w.note)+'</td>'+
     '</tr>'
@@ -465,19 +475,16 @@ function buildBulkBulletinBody(list){
   return '<div class="a4-head"><p>T.C. MİLLÎ EĞİTİM BAKANLIĞI<br>'+inst.school+'<br>REHBERLİK VE PSİKOLOJİK DANIŞMA SERVİSİ</p><h3>'+inst.year+' OKUL PDR KÜTÜPHANESİ ÖNERİ BÜLTENİ</h3></div>'+
     '<p style="margin:0 0 8pt"><strong>Kategori:</strong> '+esc(catText)+' · <strong>Hedef Kademe/Kitle:</strong> '+esc(gradeText)+' · <strong>Toplam Eser:</strong> '+list.length+' · <strong>Hazırlayan:</strong> '+inst.counselor+'</p>'+
     '<table><thead><tr><th>#</th><th>Eser / Yazar / Kademe</th><th>Kısa Özet ve Anahtar Kavramlar</th><th>Veli / Öğretmen Uygulama Notu</th></tr></thead><tbody>'+rows+'</tbody></table>'+
-    '<p style="margin-top:8pt;padding-top:5pt;border-top:1pt solid #999;font-size:8.5pt;color:#555">KapsaRota Okul PDR Kütüphanesi (SSDP 160.02.10 Aile Eğitimi ve Rehberlik) kapsamında veli/öğretmen bilgilendirme bülteni olarak hazırlanmıştır.</p>';
+    '<p style="margin-top:8pt;padding-top:5pt;border-top:1pt solid #999;font-size:8.5pt;color:#555">KapsaRota Okul PDR Kütüphanesi üzerinden hazırlanan bilgilendirme taslağıdır.</p>';
 }
 
 function downloadWord(filename, title, bodyHtml){
-  if(window.KR_DOCX && typeof window.KR_DOCX.downloadHtmlAsDocx==='function'){
-    window.KR_DOCX.downloadHtmlAsDocx(filename.replace(/\.doc$/i,'.docx'), title, bodyHtml);
-    return;
+  if(!window.KR_DOCX || typeof window.KR_DOCX.downloadHtmlAsDocx!=='function'){
+    notify('Word çıktısı hazırlanamadı. Sayfayı yeniden yükleyin veya PDF seçeneğini kullanın.');
+    return false;
   }
-  const wordHtml='<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>'+esc(title)+'</title></head><body>'+bodyHtml+'<\/body><\/html>';
-  const url=URL.createObjectURL(new Blob(['\ufeff',wordHtml],{type:'application/msword;charset=utf-8'}));
-  const a=document.createElement('a');a.href=url;a.download=filename;
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  window.KR_DOCX.downloadHtmlAsDocx(filename,title,bodyHtml,{landscape:false});
+  return true;
 }
 
 const LIB_PAGE_SIZE=9;
@@ -514,6 +521,7 @@ function renderCards(){
       '<div class="book-top"><span class="tag '+tagCls+'">'+esc(w.badge)+'</span>'+gradeBadges+'</div>'+
       '<h3>'+esc(w.title)+'</h3>'+
       '<p class="author-line">'+esc(w.author)+'</p>'+
+      '<p class="author-line"><strong>'+esc(schoolAudience(w).label)+'</strong></p>'+
       '<p class="book-summary"><strong>Ne Anlatır?</strong> '+esc(w.summary)+'</p>'+
       '<div class="concepts" aria-label="Anahtar kavramlar">'+
         w.concepts.map(c=>'<span class="concept-pill">✦ '+esc(c)+'</span>').join('')+
@@ -524,9 +532,9 @@ function renderCards(){
         '<p style="margin:7px 0 0;font-size:12.6px;color:#55415e"><strong>Uygulama Notu:</strong> '+esc(w.note)+'</p>'+
       '</details>'+
       '<div class="book-actions">'+
-        '<button type="button" class="btn primary sm" data-dl-work="'+w.id+'">📄 A4 Bibliyoterapi Föyü (.docx)</button>'+
+        '<button type="button" class="btn primary sm" data-dl-work="'+w.id+'">📄 A4 Föy (.docx)</button>'+
         '<button type="button" class="btn sm" data-print-work="'+w.id+'">🖨️ A4 PDF / Yazdır</button>'+
-        '<a class="ext-link" href="'+w.link+'" target="_blank" rel="noopener noreferrer">'+esc(w.linkText)+'</a>'+
+        '<a class="ext-link" href="'+esc(w.link)+'" target="_blank" rel="noopener noreferrer">'+esc(w.linkText)+'</a>'+
       '</div>'+
     '</article>';
   }).join('');
@@ -535,8 +543,7 @@ function renderCards(){
     btn.addEventListener('click',()=>{
       const w=WORKS.find(x=>x.id===btn.dataset.dlWork);
       if(!w) return;
-      downloadWord('KapsaRota-Bibliyoterapi-'+w.id+'.doc', w.title+' - Bibliyoterapi Föyü', buildSingleSheetBody(w));
-      notify('A4 Bibliyoterapi Föyü (.docx) indirildi: '+w.title);
+      if(downloadWord('KapsaRota-Bibliyoterapi-'+w.id+'.docx', w.title+' - Tartışma Föyü', buildSingleSheetBody(w))) notify('A4 föyü (.docx) indirilmeye hazır: '+w.title);
     });
   });
   els.grid.querySelectorAll('[data-print-work]').forEach(btn=>{
@@ -586,8 +593,7 @@ document.getElementById('dlBulkBulletin').addEventListener('click',()=>{
     return;
   }
   const slug=(activeCat==='all'?'tumu':activeCat)+'-'+(activeGrade==='all'?'tum-kademeler':activeGrade);
-  downloadWord('KapsaRota-PDR-Oneri-Bulteni-'+slug+'.doc','Okul PDR Kütüphanesi Öneri Bülteni',buildBulkBulletinBody(list));
-  notify(list.length+' eserlik A4 Öneri Bülteni (.docx) indirildi.');
+  if(downloadWord('KapsaRota-PDR-Oneri-Bulteni-'+slug+'.docx','Okul PDR Kütüphanesi Öneri Bülteni',buildBulkBulletinBody(list))) notify(list.length+' eserlik A4 öneri bülteni (.docx) indirilmeye hazır.');
 });
 
 let dailyOffset = 0;
@@ -596,21 +602,21 @@ function renderDailyPick(){
   if(!grid || !WORKS.length) return;
   const films = WORKS.filter(w => w.primary === 'film' || (w.cats && w.cats.includes('film')));
   const books = WORKS.filter(w => !(w.primary === 'film' || (w.cats && w.cats.includes('film'))));
-  const daySeed = Math.floor(Date.now() / 86400000) + dailyOffset;
+  const dayParts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]));
+  const daySeed = Math.floor(Date.UTC(dayParts.year,dayParts.month-1,dayParts.day) / 86400000) + dailyOffset;
   const b = books.length ? books[daySeed % books.length] : WORKS[0];
   const f = films.length ? films[daySeed % films.length] : WORKS[WORKS.length - 1];
   const card = (label, w) => '<div style="padding:14px 16px;background:#fff;border-radius:12px;border:1px solid #e7dbe3;display:grid;gap:6px">'
     +'<div style="font-size:11.5px;font-weight:800;color:#761c4c;letter-spacing:.05em;text-transform:uppercase">'+label+' · '+esc(w.badge)+'</div>'
     +'<strong style="font-size:16px;color:#231b26">'+esc(w.title)+'</strong>'
-    +'<div style="font-size:12.5px;color:#66556e">'+esc(w.author)+'</div>'
+    +'<div style="font-size:12.5px;color:#66556e">'+esc(w.author)+' · '+esc(schoolAudience(w).label)+'</div>'
     +'<p style="margin:2px 0 4px;font-size:13.5px;color:#3d3043">'+esc(w.summary.slice(0,175))+'…</p>'
     +'<div style="display:flex;flex-wrap:wrap;gap:7px"><button type="button" class="btn primary sm" data-daily-dl="'+w.id+'">📄 A4 Föy (.docx)</button><button type="button" class="btn sm" data-daily-pdf="'+w.id+'">🖨️ A4 PDF</button></div>'
     +'</div>';
-  grid.innerHTML = card('📘 Günün Kitabı', b) + card('🎬 Günün Filmi', f);
+  grid.innerHTML = card(dailyOffset?'📘 Başka Bir Kitap':'📘 Günün Kitabı', b) + card(dailyOffset?'🎬 Başka Bir Film':'🎬 Günün Filmi', f);
   grid.querySelectorAll('[data-daily-dl]').forEach(btn => btn.addEventListener('click', () => {
     const w = WORKS.find(x => x.id === btn.dataset.dailyDl); if(!w) return;
-    downloadWord('KapsaRota-Bibliyoterapi-'+w.id+'.docx', w.title+' - Bibliyoterapi Föyü', buildSingleSheetBody(w));
-    notify('A4 Bibliyoterapi Föyü (.docx) indirildi: '+w.title);
+    if(downloadWord('KapsaRota-Bibliyoterapi-'+w.id+'.docx', w.title+' - Tartışma Föyü', buildSingleSheetBody(w))) notify('A4 föyü (.docx) indirilmeye hazır: '+w.title);
   }));
   grid.querySelectorAll('[data-daily-pdf]').forEach(btn => btn.addEventListener('click', () => {
     const w = WORKS.find(x => x.id === btn.dataset.dailyPdf); if(!w) return;
@@ -619,12 +625,12 @@ function renderDailyPick(){
   }));
 }
 const shufBtn = document.getElementById('shuffleDailyBtn');
-if(shufBtn) shufBtn.addEventListener('click', () => { dailyOffset += 7; renderDailyPick(); notify('Yeni günün seçkisi çekildi.'); });
+if(shufBtn) shufBtn.addEventListener('click', () => { dailyOffset += 1; renderDailyPick(); notify('Farklı bir kitap ve film gösterildi.'); });
 
 loadDraft();
 (async function initLibrary(){
   try{
-    const res = await fetch('kutuphane-eserler.json?v=1');
+    const res = await fetch('kutuphane-eserler.json?v=2');
     if(!res.ok) throw new Error('HTTP '+res.status);
     WORKS = await res.json();
     renderDailyPick();

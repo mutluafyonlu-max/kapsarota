@@ -426,16 +426,24 @@ function bindCaseCards(){
     const titleEl=card.querySelector('.vaka-head h3');
     const title=titleEl?titleEl.textContent.trim():'KapsaRota Taslak';
     const slug=title.toLocaleLowerCase('tr').replace(/[^a-z0-9ğüşöçı]+/gi,'-').replace(/^-|-$/g,'').slice(0,45)||'kapsarota-vaka';
-    const bodyEl=card.querySelector('.vaka-body')||card;
+    const bodyEl=card;
     const copyBtn=card.querySelector('[data-copy]');
     const docBtn=card.querySelector('[data-doc-download], .dl-case');
     const prtBtn=card.querySelector('[data-print-case], .pr-case');
     function cleanCloneHtml(){
       const clone=bodyEl.cloneNode(true);
-      clone.querySelectorAll('.vaka-foot,.case-actions,summary').forEach(el=>el.remove());
+      clone.querySelectorAll('.vaka-foot,.case-actions,summary,button').forEach(el=>el.remove());
       return clone.innerHTML;
     }
-    if(copyBtn){copyBtn.addEventListener('click',()=>copyStr(copyBtn.dataset.copy,'Taslak panoya kopyalandı.'));}
+    if(copyBtn){copyBtn.addEventListener('click',()=>{
+      const exportText=document.createElement('div');
+      exportText.style.cssText='position:fixed;left:-10000px;width:700px;';
+      exportText.innerHTML=cleanCloneHtml();
+      document.body.appendChild(exportText);
+      const plain=title+'\n'+exportText.innerText.trim();
+      exportText.remove();
+      copyStr(plain,'Taslak panoya kopyalandı.');
+    });}
     if(docBtn){docBtn.addEventListener('click',()=>downloadDoc(slug+'.docx',title,cleanCloneHtml()));}
     if(prtBtn){prtBtn.addEventListener('click',()=>{
       if(window.KR_DOCX && typeof window.KR_DOCX.exportPdf==='function'){
@@ -455,7 +463,7 @@ function bindCaseCards(){
 (async function loadCases(){
   if(!vakaListEl) return;
   try{
-    const res=await fetch('vaka-bankasi-data.json?v=2');
+    const res=await fetch('vaka-bankasi-data.json?v=3');
     if(!res.ok) throw new Error('HTTP '+res.status);
     const arr=await res.json();
     vakaListEl.innerHTML=arr.map(x=>x.html).join('\n');
