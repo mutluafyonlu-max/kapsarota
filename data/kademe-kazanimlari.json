@@ -1,28 +1,37 @@
 {
   "meta": {
-    "version": "2026.1",
-    "source": "MEB / Türkiye Yüzyılı Maarif Modeli (TYMM) 1–12. Sınıf Temel Kazanım Seti"
+    "version": "2026.2-TYMM",
+    "updated": "2026-12-11",
+    "source": "MEB / TTKB Türkiye Yüzyılı Maarif Modeli (TYMM) & Güncel Öğretim Programları (2026–2027) — 1–12. Sınıf Detaylı Kazanım Seti"
   },
   "grades": {
     "1": {
       "label": "1. Sınıf (İlkokul)",
       "subjects": {
         "Türkçe": [
-          "Sesleri tanır, hece ve kelime oluşturur",
-          "Kısa metinleri akıcı okur ve ana fikri söyler",
-          "Büyük harf ve temel noktalama işaretlerini kullanır",
-          "Okuduğu metinle ilgili 5N1K sorularını yanıtlar"
+          "[T.1.O.1] İlk Okuma Yazma: Harfleri (sesleri) tanır, ayırt eder ve seslerden hece-kelime oluşturur",
+          "[T.1.O.2] Akıcı Okuma: Kısa metinleri heceleyerek veya akıcı biçimde, noktalama işaretlerine dikkat ederek okur",
+          "[T.1.O.3] Okuduğunu Anlama: Okuduğu/dinlediği kısa metinle ilgili 5N1K sorularını yanıtlar",
+          "[T.1.O.4] Görsel Okuma: Metin görsellerinden hareketle metnin konusunu tahmin eder",
+          "[T.1.Y.1] Yazma: Dik temel harfleri kuralına uygun, okunaklı ve satır çizgisine dikkat ederek yazar",
+          "[T.1.Y.2] Yazım ve Noktalama: Cümle başında büyük harf, cümle sonunda nokta ve soru işareti kullanır",
+          "[T.1.D.1] Dinleme/İzleme: Dinlediği masal veya öyküdeki olayları oluş sırasına göre anlatır"
         ],
         "Matematik": [
-          "20'ye kadar doğal sayıları okur, yazar ve sıralar",
-          "Tek basamaklı sayılarla toplama ve çıkarma işlemi yapar",
-          "Geometrik şekilleri (üçgen, kare, dikdörtgen, çember) tanır",
-          "Saat başı ve yarım saatleri okur"
+          "[MAT.1.1.1] Sayılar ve Nicelikler: 20'ye kadar doğal sayıları ileriye ve geriye doğru ritmik sayar, okur ve yazar",
+          "[MAT.1.1.2] Basamak ve Karşılaştırma: 20'ye kadar doğal sayılarda onluk-birlik ayrımı yapar ve sayıları karşılaştırır",
+          "[MAT.1.2.1] Toplama İşlemi: Toplamları 20'yi geçmeyen doğal sayılarla toplama işlemi ve zihinden toplama yapar",
+          "[MAT.1.2.2] Çıkarma İşlemi: 20'ye kadar doğal sayılarla çıkarma işlemi yapar, toplama-çıkarma ilişkili problemler çözer",
+          "[MAT.1.3.1] Geometrik Şekiller: Üçgen, kare, dikdörtgen ve çemberi kenar-köşe özellikleriyle tanır ve sınıflandırır",
+          "[MAT.1.4.1] Ölçme: Standart olmayan birimlerle uzunluk ölçer; tam ve yarım saatleri okur, paralarımızı tanır",
+          "[MAT.1.5.1] Veri ve Örüntü: En çok üç ögeli geometrik örüntülerdeki kuralı bulur ve eksik ögeyi tamamlar"
         ],
         "Hayat Bilgisi": [
-          "Okul kurallarına ve güvenli iletişim ilkelerine uyar",
-          "Kişisel bakım ve sağlıklı beslenme alışkanlıklarını uygular",
-          "Aile içi sorumluluklarını yerine getirir"
+          "[HB.1.1.1] Okul Yaşamı: Okul kurallarına uyar, sınıf ve okul eşyalarını özenle kullanır",
+          "[HB.1.2.1] Sağlık ve Özbakım: Kişisel bakım, el yıkama ve sağlıklı beslenme alışkanlıklarını günlük yaşamda uygular",
+          "[HB.1.3.1] Güvenli Hayat: Trafik ışıkları, yaya geçidi ve acil durum (112) temel güvenlik kurallarını uygular",
+          "[HB.1.4.1] Aile ve İletişim: Aile içi görev ve sorumluluklarını yerine getirir, nezaket ifadelerini kullanır",
+          "[HB.1.5.1] Doğa ve Çevre: Yakın çevresindeki canlıları (bitki-hayvan) korur, atıkları geri dönüşüme ayırır"
         ]
       }
     },
@@ -30,25 +39,32 @@
       "label": "2. Sınıf (İlkokul)",
       "subjects": {
         "Türkçe": [
-          "Metnin konusunu ve ana fikrini belirler",
-          "Eş anlamlı ve zıt anlamlı kelimeleri ayırt eder",
-          "Kurallı ve anlamlı cümleler yazar",
-          "Okuduğu öyküde olay sırasını doğru kurar"
+          "[T.2.O.1] Akıcı Okuma: Vurgu, tonlama ve telaffuza dikkat ederek sesli ve sessiz okuma yapar",
+          "[T.2.O.2] Metin Anlama: Okuduğu metnin konusunu, ana fikrini ve hikâye unsurlarını (yer, zaman, kahraman) belirler",
+          "[T.2.O.3] Söz Varlığı: Eş anlamlı, zıt anlamlı ve eş sesli kelimeleri cümle içinde doğru ayırt eder",
+          "[T.2.Y.1] Yazma Becerisi: Kurallı, anlamlı cümleler ve kısa paragraflar oluşturarak duygu/düşüncelerini yazar",
+          "[T.2.Y.2] Yazım Kuralları: Özel adların yazımı, kesme işareti, soru eki (-mi) ve virgül kullanımını doğru uygular",
+          "[T.2.D.1] Dinleme/Konuşma: Dinlediği metni kendi cümleleriyle özetler, konuşma kurallarına uyar"
         ],
         "Matematik": [
-          "100'e kadar doğal sayılarda basamak değerini belirler",
-          "Eldeli toplama ve onluk bozarak çıkarma yapar",
-          "Çarpma ve bölme işlemlerinin anlamını kavrar",
-          "Standart uzunluk ve zaman ölçülerini kullanır"
+          "[MAT.2.1.1] Doğal Sayılar: 100'e kadar doğal sayılarda basamak adı, basamak değeri ve en yakın onluğa yuvarlama yapar",
+          "[MAT.2.2.1] Toplama ve Çıkarma: 100'e kadar eldeli toplama ve onluk bozarak çıkarma işlemleri ile iki adımlı problemler çözer",
+          "[MAT.2.2.2] Çarpma İşlemi: Çarpma işleminin tekrarlı toplama anlamını kavrar, 1–5 arası çarpım tablosunu akıcı kullanır",
+          "[MAT.2.2.3] Bölme İşlemi: Eşit paylaştırma ve gruplama yoluyla kalansız bölme işlemi yapar",
+          "[MAT.2.3.1] Kesirler: Bütün, yarım ve çeyrek modellerini oluşturur ve aralarındaki ilişkiyi açıklar",
+          "[MAT.2.4.1] Geometri ve Ölçme: Geometrik cisimleri (küp, prizma, silindir, koni, küre) tanır; metre-santimetre ve saat-dakika ilişkisi kurar",
+          "[MAT.2.5.1] Veri İşleme: Çetele ve sıklık tablosu ile nesne grafiği oluşturur ve yorumlar"
         ],
         "Hayat Bilgisi": [
-          "Acil durumlarda yardım isteyeceği kişi ve kurumları bilir",
-          "Trafik kurallarına ve güvenli oyun alanlarına dikkat eder",
-          "Doğa ve çevre bilinciyle hareket eder"
+          "[HB.2.1.1] İletişim ve Empati: Arkadaşlarıyla sağlıklı iletişim kurar, bireysel farklılıklara saygı gösterir",
+          "[HB.2.2.1] Tasarruf ve Bilinç: Evde ve okulda su, elektrik ve gıda kaynaklarını tasarruflu kullanır",
+          "[HB.2.3.1] Güvenli Yaşam: Doğal afetler (deprem, sel, yangın) sırasında alınacak temel önlemleri ve acil numaraları bilir",
+          "[HB.2.4.1] Ülkemiz ve Kültür: Millî bayramlarımızı, dinî bayramlarımızı ve kültürel miras ögelerimizi tanır"
         ],
         "İngilizce": [
-          "Temel selamlaşma ve kendini tanıtma ifadelerini kullanır",
-          "Sayılar, renkler ve sınıf nesnelerini tanır"
+          "[ENG.2.1] Selamlaşma ve Tanışma: Temel selamlaşma (Hello, Good morning) ve kendini tanıtma ifadelerini kullanır",
+          "[ENG.2.2] Sayılar ve Renkler: 1–10 arası sayıları, temel renkleri ve sınıf eşyalarını İngilizce söyler",
+          "[ENG.2.3] Vücut ve Hayvanlar: Vücudun temel bölümlerini, meyveleri ve sık bilinen hayvan adlarını tanır"
         ]
       }
     },
@@ -56,26 +72,39 @@
       "label": "3. Sınıf (İlkokul)",
       "subjects": {
         "Türkçe": [
-          "Okuduğu metindeki sebep-sonuç ilişkilerini bulur",
-          "Gerçek ve hayal ürünü ifadeleri ayırt eder",
-          "Yazım ve noktalama kurallarına uygun paragraf yazar",
-          "Görsel ve grafik okuma sorularını çözer"
+          "[T.3.O.1] Okuduğunu Anlama: Bilgilendirici ve hikâye edici metinlerde ana fikir, yardımcı fikir ve olay akışını belirler",
+          "[T.3.O.2] Anlam Bilgisi: Gerçek anlam, mecaz anlam ve deyimlerin cümleye kattığı anlamı kavrar",
+          "[T.3.O.3] Dil Bilgisi: Ad (isim), sıfat (ön ad) ve zamir (adıl) türlerini metin içinde temel düzeyde ayırt eder",
+          "[T.3.Y.1] Yazım ve Noktalama: İki nokta, tırnak işareti, ünlem ve kısa çizgiyi doğru yerde kullanır",
+          "[T.3.Y.2] Metin Oluşturma: Giriş, gelişme ve sonuç bölümlerine dikkat ederek kısa öyküleyici metin yazar",
+          "[T.3.G.1] Görsel/Tablo Okuma: Basit tablo, kroki ve grafiklerden bilgi çıkarır"
         ],
         "Matematik": [
-          "Üç basamaklı doğal sayılarla dört işlem yapar",
-          "Birim kesirleri modeller ve karşılaştırır",
-          "Çevre ve alan kavramlarını temel düzeyde hesaplar",
-          "İki adımlı sözel problemleri çözer"
+          "[MAT.3.1.1] Doğal Sayılar: Üç basamaklı doğal sayıları okur, yazar, basamak değerini belirler ve yüzlüğe yuvarlar",
+          "[MAT.3.2.1] Toplama ve Çıkarma: Üç basamaklı sayılarla eldeli toplama, onluk/yüzlük bozarak çıkarma ve tahmin stratejileri uygular",
+          "[MAT.3.2.2] Çarpma İşlemi: Çarpım tablosunun tamamını kullanır; iki/üç basamaklı sayıyı bir basamaklı sayıyla çarpar",
+          "[MAT.3.2.3] Bölme İşlemi: İki basamaklı sayıyı bir basamaklı sayıya kalanlı/kalansız böler ve sonucu kontrol eder",
+          "[MAT.3.3.1] Kesirler: Pay, payda ve birim kesir kavramlarını açıklar; bir çokluğun birim kesir kadarını hesaplar",
+          "[MAT.3.4.1] Geometri ve Çevre: Nokta, doğru, ışın, doğru parçası ve açıyı tanır; çokgenlerin çevre uzunluğunu hesaplar",
+          "[MAT.3.5.1] Ölçme ve Veri: Gram-kilogram, litre-yarım litre, yıl-ay-hafta-gün dönüşümleri yapar; şekil grafiği yorumlar"
         ],
         "Fen Bilimleri": [
-          "Gezegenimiz Dünya'nın katmanlarını tanır",
-          "Beş duyu organının görevlerini ve sağlığını açıklar",
-          "Kuvvetin cisimler üzerindeki etkilerini gözlemler",
-          "Maddenin hallerini (katı, sıvı, gaz) sınıflandırır"
+          "[FB.3.1.1] Gezegenimizi Tanıyalım: Dünya'nın şeklini ve katmanlarını (kara, su, hava) modellerle açıklar",
+          "[FB.3.2.1] Beş Duyumuz: Duyu organlarının temel görevlerini ve sağlığını koruma yollarını bilir",
+          "[FB.3.3.1] Kuvveti Tanıyalım: İtme ve çekme kuvvetinin cisimlerin hareketine etkilerini gözlemler",
+          "[FB.3.4.1] Maddeyi Tanıyalım: Maddeleri sertlik, esneklik, kırılganlık, renk ve koku özellikleriyle sınıflandırır; katı-sıvı-gaz hallerini ayırt eder",
+          "[FB.3.5.1] Işık ve Ses: Doğal ve yapay ışık/ses kaynaklarını ayırt eder, ses şiddeti ile uzaklık ilişkisini açıklar",
+          "[FB.3.6.1] Canlılar ve Çevre: Canlı ve cansız varlıkları ayırt eder, bitki yaşam döngüsünü gözlemler"
+        ],
+        "Hayat Bilgisi": [
+          "[HB.3.1.1] Planlı Yaşam: Günlük ve haftalık zamanını planlar, görev bilinci ve iş birliği geliştirir",
+          "[HB.3.2.1] Yönler ve Kroki: Güneş'ten yararlanarak ana yönleri bulur, sınıfının ve okulunun krokisini çizer",
+          "[HB.3.3.1] Hak ve Sorumluluklar: Çocuk haklarını, demokratik sınıf kurallarını ve yerel yönetim birimlerini tanır"
         ],
         "İngilizce": [
-          "Aile bireyleri ve duyguları İngilizce ifade eder",
-          "Günlük rutin ve temel fiilleri cümlede kullanır"
+          "[ENG.3.1] Aile ve Duygular: Aile bireylerini, temel duyguları (happy, sad, tired) ve günlük rutinleri ifade eder",
+          "[ENG.3.2] Sayılar ve Ev: 1–20 arası sayıları, evin bölümlerini ve hava durumunu basit cümlelerle anlatır",
+          "[ENG.3.3] Yetenekler: 'Can / Can't' yapısıyla yapabildiği ve yapamadığı eylemleri söyler"
         ]
       }
     },
@@ -83,347 +112,469 @@
       "label": "4. Sınıf (İlkokul)",
       "subjects": {
         "Türkçe": [
-          "Paragrafta ana düşünce ve yardımcı düşünceleri ayırır",
-          "Sözcük türlerini (isim, sıfat, zamir) temel düzeyde tanır",
-          "Metin türlerini (hikâye, şiir, bilgilendirici) ayırt eder",
-          "Anlatım bozukluğu olmadan kısa kompozisyon yazar"
+          "[T.4.O.1] Okuduğunu Anlama: Metinde sebep-sonuç, amaç-sonuç ve karşılaştırma cümlelerini ayırt eder",
+          "[T.4.O.2] Anlam ve Söz Varlığı: Deyimler, atasözleri, gerçek-mecaz-terim anlamlı kelimeleri metin içinde doğru yorumlar",
+          "[T.4.O.3] Dil Bilgisi: İsim, sıfat, zamir ve fiil türlerini; tekil-çoğul-topluluk adlarını ayırt eder",
+          "[T.4.Y.1] Yazım Kuralları: 'de/da' ve 'ki' bağlaç-ek ayrımını, kısaltmaların ve sayıların yazımını doğru uygular",
+          "[T.4.Y.2] Kompozisyon ve Özetleme: Okuduğu bir metni ana hatlarıyla özetler, kurallı bilgilendirici/öyküleyici metin yazar",
+          "[T.4.G.1] Grafik ve Tablo: Tablo, sütun grafiği ve infografiklerdeki verileri okuyup yorumlar"
         ],
         "Matematik": [
-          "4-5-6 basamaklı doğal sayılarla dört işlem ve tahmin yapar",
-          "Kesirlerde toplama, çıkarma ve sıralama yapar",
-          "Açıları ölçer ve üçgen/dörtgen çeşitlerini tanır",
-          "Sütun grafiği ve tablo verilerini yorumlar"
+          "[MAT.4.1.1] Doğal Sayılar: 4, 5 ve 6 basamaklı doğal sayıları bölüklerine ayırarak okur, yazar ve sıralar",
+          "[MAT.4.2.1] Dört İşlem: En çok dört basamaklı sayılarla toplama/çıkarma; üç basamaklı sayıyla iki basamaklı sayıyı çarpma ve iki basamaklı bölenle bölme yapar",
+          "[MAT.4.2.2] Problem Çözme: Dört işlem gerektiren çok adımlı günlük yaşam problemlerini strateji kurarak çözer",
+          "[MAT.4.3.1] Kesirler: Basit, bileşik ve tam sayılı kesirleri tanır; paydaları eşit kesirleri sıralar, toplar ve çıkarır",
+          "[MAT.4.4.1] Geometri ve Açılar: Açı ölçer (iletki) ile dar, dik, geniş ve doğru açıyı ölçer/çizer; üçgen ve dörtgenleri sınıflandırır",
+          "[MAT.4.5.1] Ölçme: Çevre ve birim karelerle alan hesaplar; mm-cm-m-km, mg-g-kg-ton, mL-L ve zaman dönüşümleri yapar",
+          "[MAT.4.6.1] Veri İşleme: Sütun grafiği oluşturur ve tablo-grafik dönüşümleriyle veri yorumlar"
         ],
         "Fen Bilimleri": [
-          "Yer kabuğu, kayaçlar ve fosillerin oluşumunu açıklar",
-          "Besin içerikleri ve dengeli beslenmeyi kavrar",
-          "Mıknatıs, kuvvet ve hareket ilişkilerini analiz eder",
-          "Basit elektrik devresi kurar ve elemanlarını tanır"
+          "[FB.4.1.1] Yer Kabuğu ve Dünya'nın Hareketleri: Kayaç, mineral ve fosil kavramlarını; Dünya'nın dönme ve dolanma hareketlerinin sonuçlarını açıklar",
+          "[FB.4.2.1] Besinlerimiz: Karbonhidrat, protein, yağ, vitamin, su ve minerallerin görevlerini; dengeli beslenmeyi açıklar",
+          "[FB.4.3.1] Kuvvet ve Mıknatıs: Kuvvetin cisimler üzerindeki etkilerini (hızlandırma, yavaşlatma, şekil değiştirme) ve mıknatısların kutup özelliklerini inceler",
+          "[FB.4.4.1] Maddenin Özellikleri: Kütle ve hacim ölçümü yapar; erime, donma, buharlaşma ve karışımları ayırma yöntemlerini açıklar",
+          "[FB.4.5.1] Aydınlatma ve Ses Teknolojileri: Uygun aydınlatma ilkelerini, ışık ve ses kirliliğinin önlenmesini açıklar",
+          "[FB.4.6.1] Basit Elektrik Devreleri: Pil, ampul, anahtar ve bağlantı kablosuyla çalışan basit elektrik devresi kurar"
         ],
         "Sosyal Bilgiler": [
-          "Bireysel farklılıklara saygı ve empati geliştirir",
-          "Milli Mücadele ve kültürel miras öğelerini tanır",
-          "Yön bulma ve kroki çizme becerisini kullanır"
+          "[SB.4.1.1] Birey ve Toplum: Bireysel ilgi, yetenek ve farklılıklara saygı gösterir; kronolojik zaman şeridi oluşturur",
+          "[SB.4.2.1] Kültür ve Miras: Millî Mücadele kahramanlarını, aile tarihini ve kültürel ögelerimizi tanır",
+          "[SB.4.3.1] İnsanlar, Yerler ve Çevreler: Yön bulma yöntemlerini kullanır, yaşadığı yerin fiziki özelliklerini ve doğal afetlere hazırlığı bilir",
+          "[SB.4.4.1] Bilim, Teknoloji ve Üretim: Teknolojik ürünlerin doğru kullanımını, bilinçli tüketici haklarını ve bütçe planlamasını kavrar",
+          "[SB.4.5.1] Etkin Vatandaşlık: Çocuk hakları, sorumluluklar ve bağımsızlık sembollerimizin önemini açıklar"
         ],
         "İngilizce": [
-          "Okul kuralları, ülkeler ve milletler ifadelerini kullanır",
-          "Saatleri ve günlük planları İngilizce anlatır"
+          "[ENG.4.1] Sınıf ve Ülkeler: Sınıf yönergelerini anlar; ülke ve milliyetleri (Where are you from?) sorar ve yanıtlar",
+          "[ENG.4.2] Günlük Rutinler ve Saatler: Günlük etkinlikleri ve tam/yarım saatleri İngilizce ifade eder",
+          "[ENG.4.3] Meslekler, Kıyafetler ve Yiyecekler: Temel meslekleri, mevsimlere göre kıyafetleri ve yiyecek-içecek tercihlerini söyler"
         ],
-        "Din Kültürü": [
-          "Günlük hayattaki dini ifadeleri ve güzel ahlak ilkelerini kavrar",
-          "Temizlik, saygı ve yardımlaşma değerlerini uygular"
+        "Din Kültürü ve Ahlak Bilgisi": [
+          "[DKAB.4.1] Günlük Hayattaki Dinî İfadeler: Selamlaşma, şükür, dua ve nezaket ifadelerinin anlamını kavrar",
+          "[DKAB.4.2] İslam'ı Tanıyalım: İmanın ve İslam'ın şartlarını, temel ahlaki değerleri (doğruluk, dürüstlük, yardımseverlik) açıklar",
+          "[DKAB.4.3] Güzel Ahlak ve Temizlik: Beden, çevre ve söz temizliğinin önemini günlük yaşam örnekleriyle ilişkilendirir"
         ]
       }
     },
     "5": {
-      "label": "5. Sınıf (Ortaokul)",
+      "label": "5. Sınıf (Ortaokul - TYMM)",
       "subjects": {
         "Türkçe": [
-          "Sözcükte anlam (gerçek, mecaz, terim) ve deyimleri kavrar",
-          "Paragrafta ana fikir, konu ve başlık ilişkisi kurar",
-          "Kök ve ek (yapım/çekim eki) ayrımını yapar",
-          "Ses olayları ve yazım kurallarını doğru uygular"
+          "[T.5.O.1] Okuduğunu Anlama (TYMM): Metindeki ana duygu, ana fikir ve yardımcı fikirleri kanıtlarıyla belirler",
+          "[T.5.O.2] Sözcükte Anlam: Çok anlamlılık, gerçek-mecaz-terim anlam, eş/zıt anlam ve deyim-atasözlerini bağlam içinde yorumlar",
+          "[T.5.O.3] Cümlede Anlam: Neden-sonuç, amaç-sonuç, koşul-sonuç, öznel-nesnel yargı ve karşılaştırma ilişkilerini ayırt eder",
+          "[T.5.O.4] Ses Bilgisi ve Yapı: Ünlü düşmesi, ünsüz benzeşmesi/yumuşaması ile kök ve yapım/çekim eklerini ayırt eder",
+          "[T.5.O.5] Metin Türleri ve Söz Sanatları: Hikâye, fabl, masal, bilgilendirici metin türlerini; benzetme, kişileştirme ve abartma sanatlarını tanır",
+          "[T.5.Y.1] Yazım ve Noktalama: Büyük harflerin kullanımı, 'de/da', 'ki', 'mi' yazımı ve temel noktalama işaretlerini hatasız uygular",
+          "[T.5.G.1] Görsel/Sözel Mantık: Tablo, grafik ve çoklu ortam görsellerinden çıkarım yapar, temel sözel mantık sorularını çözer"
         ],
         "Matematik": [
-          "Milyonlu doğal sayılarla işlem ve işlem önceliği uygular",
-          "Kesirleri ondalık gösterim ve yüzdeye dönüştürür",
-          "Temel geometrik kavramlar (doğru, ışın, açı) ve çokgenleri çözer",
-          "Veri toplama, araştırma sorusu ve grafik yorumlama yapar"
+          "[MAT.5.1.1] Doğal Sayılar ve İşlemler (TYMM): Milyonlu sayıları okur-yazar, bölük ve basamak değerini belirler; dört işlem ve işlem önceliğini uygular",
+          "[MAT.5.1.2] Üslü İfadeler ve Parantez: Bir doğal sayının karesi ve küpünü hesaplar, parantezli işlemlerde işlem sırasını kullanır",
+          "[MAT.5.2.1] Kesirler: Birim kesirleri sıralar, denk kesir ve sadeleştirme/genişletme yapar; kesirlerle toplama-çıkarma problemleri çözer",
+          "[MAT.5.2.2] Ondalık Gösterim ve Yüzdeler: Ondalık gösterimleri çözümler, sıralar, toplar/çıkarır; kesir-ondalık-yüzde dönüşümleri yapar",
+          "[MAT.5.3.1] Geometrik Şekiller (TYMM): Doğru, ışın, doğru parçası, açılar, çokgenler (üçgen ve dörtgenlerin iç açıları) ile çember özelliklerini kullanır",
+          "[MAT.5.4.1] Uzunluk, Zaman ve Alan: Çevre uzunluğu ve dikdörtgen/kare alanı hesaplar; uzunluk ve zaman birimleri arasında dönüşüm yapar",
+          "[MAT.5.5.1] İstatistiksel Araştırma Süreci: Araştırma sorusu oluşturur, veri toplar, sütun grafiği ve nokta grafiği ile yorumlar"
         ],
         "Fen Bilimleri": [
-          "Güneş, Dünya ve Ay'ın hareketlerini ve evrelerini açıklar",
-          "Canlıları sınıflandırır ve ekosistem ilişkilerini kavrar",
-          "Kuvvetin ölçülmesi (dinamometre) ve sürtünme kuvvetini inceler",
-          "Işığın yayılması ve gölge oluşumunu modeller"
+          "[FB.5.1.1] Gökyüzündeki Komşularımız (TYMM): Güneş, Dünya ve Ay'ın yapısal özellikleri, boyutları, hareketleri ve Ay'ın evrelerini modeller",
+          "[FB.5.2.1] Kuvveti Tanıyalım: Dinamometre ile kuvvet ölçümü yapar; sürtünme kuvvetinin günlük yaşamdaki olumlu-olumsuz etkilerini analiz eder",
+          "[FB.5.3.1] Canlıların Yapısına Yolculuk: Hücrenin temel kısımlarını, bitki-hayvan hücresi farklarını ve destek-hareket sistemini kavrar",
+          "[FB.5.4.1] Işığın Dünyası: Işığın doğrusal yayılması, madde ile etkileşimi (saydam/yarı saydam/opak) ve tam gölge oluşumunu deneyle açıklar",
+          "[FB.5.5.1] Maddenin Doğası: Maddenin hal değişimleri (erime, donma, buharlaşma, yoğuşma, süblimleşme), ısı-sıcaklık farkı ve ısı aktarımını açıklar",
+          "[FB.5.6.1] Yaşamımızdaki Elektrik: Devre elemanlarının sembollerini çizer, ampul parlaklığını etkileyen değişkenleri (pil/ampul sayısı) test eder",
+          "[FB.5.7.1] Sürdürülebilir Yaşam: Evsel atıklar, geri dönüşüm ve enerji tasarrufu için çözüm önerileri geliştirir"
         ],
         "Sosyal Bilgiler": [
-          "Hak, sorumluluk ve rollerin toplumsal işlevini açıklar",
-          "Anadolu ve Mezopotamya uygarlıklarının katkılarını tanır",
-          "Harita okuma, iklim ve yer şekillerini yorumlar"
+          "[SB.5.1.1] Birlikte Yaşamak (TYMM): Gruplar, roller, hak ve sorumluluklar ile toplumsal yardımlaşma ve dayanışmayı örnekler",
+          "[SB.5.2.1] Evimiz Dünya: Yaşadığı ilin göreceli konumu, doğal/beşerî özellikleri ve afetlere karşı bilinçli hazırlığı analiz eder",
+          "[SB.5.3.1] Ortak Mirasımız: Anadolu ve Mezopotamya uygarlıklarının insanlık tarihine katkılarını ve kültürel mirasımızı koruma bilincini kavrar",
+          "[SB.5.4.1] Yaşayan Demokrasimiz: Temel hak ve özgürlükler, etkin vatandaşlık ve dijital vatandaşlık sorumluluklarını uygular",
+          "[SB.5.5.1] Hayatımızdaki Ekonomi: Kaynakların verimli kullanımı, bütçe oluşturma ve üretim-dağıtım-tüketim ağını kavrar"
         ],
         "İngilizce": [
-          "Hello / My Town / Games and Hobbies ünitelerinde diyalog kurar",
-          "Daily Routine ve Health temalarında basit metinleri anlar"
+          "[ENG.5.1] Okul ve Günlük Yaşam: Okul derslerini, hobileri, günlük rutinleri (Simple Present Tense) ve saatleri ifade eder",
+          "[ENG.5.2] Şehir ve Sağlık: Yer-yön tarifi (My Town) yapar; temel hastalıkları ve sağlık önerilerini (should) kullanır",
+          "[ENG.5.3] Filmler, Festivaller ve Hayvanlar: Tercihlerini nedenleriyle açıklar, şimdiki zamanla (Present Continuous) eylemleri betimler"
         ],
-        "Din Kültürü": [
-          "Allah inancı ve Evrendeki düzen ilişkisini kavrar",
-          "Ramazan, oruç ve adap-nezaket kurallarını açıklar"
+        "Din Kültürü ve Ahlak Bilgisi": [
+          "[DKAB.5.1] Allah İnancı: Allah'ın (c.c.) güzel isimleri (Esma-i Hüsna), evrendeki düzen ve dua kavramını açıklar",
+          "[DKAB.5.2] Namaz ve İbadet: Namazın kılınışı, abdestin şartları ve ibadetlerin bireysel/toplumsal faydalarını kavrar",
+          "[DKAB.5.3] Kur'an-ı Kerim ve Peygamber Kıssaları: Kur'an'ın iç düzenini ve Hz. İbrahim ile Hz. Lokman kıssalarından çıkarılan öğütleri açıklar"
         ]
       }
     },
     "6": {
-      "label": "6. Sınıf (Ortaokul)",
+      "label": "6. Sınıf (Ortaokul - TYMM)",
       "subjects": {
         "Türkçe": [
-          "Cümlede anlam (amaç-sonuç, koşul, karşılaştırma) analizi yapar",
-          "İsim ve sıfat tamlamalarını, zamir ve edat/bağlaçları tanır",
-          "Paragraf yapısı ve sözel mantık sorularını çözer",
-          "Noktalama işaretlerini işlevlerine göre kullanır"
+          "[T.6.O.1] Paragrafta Anlam (TYMM): Paragrafta ana düşünce, konu, başlık, anlatım biçimleri ve düşünceyi geliştirme yollarını belirler",
+          "[T.6.O.2] Sözcük Türleri - İsim ve Sıfat: İsim tamlamaları (belirtili/belirtisiz/zincirleme) ile niteleme ve belirtme sıfatlarını ayırt eder",
+          "[T.6.O.3] Sözcük Türleri - Zamir, Edat, Bağlaç: Kişi, işaret, belgisiz, soru zamirleri ile edat, bağlaç ve ünlemlerin cümledeki görevini belirler",
+          "[T.6.O.4] Sözcükte Yapı: Basit, türemiş ve birleşik sözcükleri yapım/çekim ekleriyle çözümler",
+          "[T.6.Y.1] Yazım ve Noktalama: Birleşik kelimelerin yazımı, kısaltmalar, tarihler ve noktalı virgül/iki nokta kullanımını doğru uygular",
+          "[T.6.G.1] Sözel Mantık ve Grafik: Tablo, grafik ve sözel mantık sorularında akıl yürütme ve çıkarım yapar"
         ],
         "Matematik": [
-          "Üslü ifadeler, işlem önceliği ve çarpanlar-katlar (EBOB/EKOK giriş)",
-          "Tam sayılar, mutlak değer ve kesirlerle dört işlem yapar",
-          "Oran kavramı ve cebirsel ifadelerle modelleme yapar",
-          "Alan ölçme (üçgen, paralelkenar) ve çember çevresi hesaplar"
+          "[MAT.6.1.1] Çarpanlar ve Katlar (TYMM): Doğal sayıların çarpanlarını/katlarını bulur; 2, 3, 4, 5, 6, 9, 10 ile bölünebilme kurallarını ve asal sayıları kullanır",
+          "[MAT.6.1.2] Tam Sayılar: Tam sayıları sayı doğrusunda gösterir, mutlak değer ve sıralama yapar",
+          "[MAT.6.2.1] Kesirlerle İşlemler: Kesirlerle toplama, çıkarma, çarpma ve bölme işlemlerini ve çok adımlı kesir problemlerini çözer",
+          "[MAT.6.2.2] Ondalık Gösterim ve Oran: Ondalık gösterimlerle çarpma-bölme ve yuvarlama yapar; iki çokluğun oranını hesaplar",
+          "[MAT.6.3.1] Cebirsel İfadeler: Sözel durumları cebirsel ifade olarak yazar, değişkenin değerine göre cebirsel ifadenin değerini hesaplar",
+          "[MAT.6.4.1] Geometri ve Alan: Komşu, tümler, bütünler ve ters açıları; paralelkenar ve üçgenin alanını, çember çevresi ve daire alanını hesaplar",
+          "[MAT.6.5.1] Veri Analizi: İki veri grubunu karşılaştırmalı sütun grafiği, aritmetik ortalama ve açıklık ile analiz eder"
         ],
         "Fen Bilimleri": [
-          "Güneş sistemi, gezegenler ve tutulmaları açıklar",
-          "Destek-hareket, sindirim, dolaşım ve solunum sistemlerini kavrar",
-          "Bileşke kuvvet ve sabit süratli hareket grafiklerini yorumlar",
-          "Madde, yoğunluk, ısı yalıtımı ve sesin yayılmasını analiz eder"
+          "[FB.6.1.1] Güneş Sistemi ve Tutulmalar: Gezegenlerin özelliklerini sıralar; Güneş ve Ay tutulmalarının oluşum koşullarını modeller",
+          "[FB.6.2.1] Vücudumuzdaki Sistemler: Destek-hareket, sindirim, dolaşım, solunum ve boşaltım sistemlerinin yapı ve görevlerini açıklar",
+          "[FB.6.3.1] Kuvvet ve Hareket: Bileşke kuvvet, dengelenmiş/dengelenmemiş kuvvetler ile sabit süratli hareketin yol-zaman/sürat-zaman grafiklerini yorumlar",
+          "[FB.6.4.1] Madde ve Isı: Maddelerin tanecikli yapısı, yoğunluk (d = m/V) hesaplamaları ve ısı iletkenliği/yalıtımını inceler",
+          "[FB.6.5.1] Ses ve Özellikleri: Sesin yayılması, sürati, yansıması, soğurulması ve akustik uygulamalarını açıklar",
+          "[FB.6.6.1] Elektriğin İletimi: İletken ve yalıtkan maddeleri ayırt eder; elektriksel direncin telin uzunluğu, kesiti ve cinsine bağlılığını inceler"
         ],
         "Sosyal Bilgiler": [
-          "Orta Asya Türk tarihi ve İslamiyet'in doğuşunu kavrar",
-          "Türkiye'nin coğrafi konumu ve iklim tiplerini karşılaştırır",
-          "Bilim, teknoloji ve toplumda demokratik katılımı açıklar"
+          "[SB.6.1.1] Tarihe Yolculuk: İslamiyet öncesi Türk devletleri (Hun, Kök Türk, Uygur), İslamiyet'in doğuşu ve Türklerin İslamiyet'i kabulünü analiz eder",
+          "[SB.6.2.1] Yeryüzünde Yaşam: Paralel-meridyen, Türkiye'nin matematik/özel konumu, iklim tipleri ve yeryüzü şekillerini harita üzerinden okur",
+          "[SB.6.3.1] Bilim ve Teknoloji: Bilimsel araştırma basamaklarını uygular, telif-patent haklarına saygı gösterir",
+          "[SB.6.4.1] Üretim ve Ekonomi: Türkiye'nin ekonomik kaynakları, vergi bilinci ve nitelikli insan gücünün kalkınmaya etkisini kavrar",
+          "[SB.6.5.1] Etkin Vatandaşlık ve Küresel Bağlantılar: Yönetim biçimleri, kuvvetler ayrılığı ve Türk Cumhuriyetleri ile ilişkilerimizi açıklar"
         ],
         "İngilizce": [
-          "Life, Yummy Breakfast ve Downtown ünitelerini kavrar",
-          "Weather, Emotions ve Occupations konularında cümle kurar"
+          "[ENG.6.1] Yaşam ve Beslenme: Günlük rutinler, saatler, sağlıklı kahvaltı tercihleri ve 'Present Continuous' ile anlık eylemleri anlatır",
+          "[ENG.6.2] Hava, Duygular ve Tatil: Hava durumlarını, duyguları ve geçmiş zamanla ('Simple Past Tense') tatil deneyimlerini aktarır",
+          "[ENG.6.3] Çevre ve Demokrasi: Çevreyi koruma önerileri ('should/shouldn't') verir, seçim ve sınıf demokrasisi kavramlarını kullanır"
         ],
-        "Din Kültürü": [
-          "Peygamber ve ilahi kitap inancını açıklar",
-          "Namaz ibadeti ve zararlı alışkanlıklardan korunmayı kavrar"
+        "Din Kültürü ve Ahlak Bilgisi": [
+          "[DKAB.6.1] Peygamber ve İlahi Kitap İnancı: Vahiy, peygamberlerin sıfatları ve dört büyük ilahi kitabı tanır",
+          "[DKAB.6.2] Namaz ve Zararlı Alışkanlıklar: Namaz çeşitlerini (farz, vacip, sünnet) bilir; zararlı alışkanlıklardan korunma yollarını açıklar",
+          "[DKAB.6.3] Hz. Muhammed'in (s.a.v.) Hayatı: Mekke dönemi, hicret ve Medine'de kardeşlik (ensar-muhacir) ilkelerini değerlendirir"
         ]
       }
     },
     "7": {
-      "label": "7. Sınıf (Ortaokul)",
+      "label": "7. Sınıf (Ortaokul - LGS Hazırlık)",
       "subjects": {
         "Türkçe": [
-          "Fiillerde anlam, kip, kişi ve ek fiil yapısını çözer",
-          "Zarflar (belirteçler) ve anlatım bozukluklarını tespit eder",
-          "Paragrafta düşünceyi geliştirme yolları ve çıkarım yapar",
-          "Sözel mantık ve görsel/grafik yorumlama sorularını çözer"
+          "[T.7.3.1] Fiiller (Eylemler): İş, oluş, durum fiilleri; haber ve dilek kipleri, fiilde anlam (zaman) kayması ve ek fiili ayırt eder",
+          "[T.7.3.2] Fiilde Yapı ve Zarflar: Basit, türemiş, birleşik fiiller ile zaman, durum, miktar, yer-yön ve soru zarflarını cümlede belirler",
+          "[T.7.3.3] Anlatım Bozuklukları: Anlama dayalı anlatım bozukluklarını (gereksiz sözcük, anlam belirsizliği, çelişen ifadeler) tespit eder",
+          "[T.7.3.4] Paragrafta Anlam ve Yapı: Paragrafın ana fikri, akışını bozan cümle, paragrafı ikiye bölme ve anlatım biçimlerini çözümler",
+          "[T.7.3.5] Metin Türleri ve Söz Sanatları: Söyleşi, deneme, biyografi, otobiyografi, gezi yazısı türleri ile tezat, abartma ve konuşturma sanatlarını ayırt eder",
+          "[T.7.4.1] Yazım, Noktalama ve Sözel Mantık: Yazım kuralları, noktalama işaretleri ve çoklu veri içeren tablo-grafik/sözel mantık sorularını çözer"
         ],
         "Matematik": [
-          "Tam sayılar ve rasyonel sayılarla çok adımlı işlemler yapar",
-          "Cebirsel ifadeler, eşitlik ve birinci dereceden denklem çözer",
-          "Oran-orantı (doğru/ters orantı) ve yüzde problemleri çözer",
-          "Doğruda açılar, çokgenler, çember ve veri analizi yapar"
+          "[M.7.1.1] Tam Sayılarla İşlemler: Tam sayılarla toplama, çıkarma, çarpma, bölme, üslü ifadeler ve çok adımlı problemleri çözer",
+          "[M.7.1.2] Rasyonel Sayılar: Rasyonel sayıları sıralar, ondalık/devirli gösterime çevirir ve rasyonel sayılarla çok adımlı işlemler yapar",
+          "[M.7.2.1] Cebirsel İfadeler ve Eşitlik: Cebirsel ifadelerle toplama, çıkarma, doğal sayıyla çarpma yapar; sayı örüntülerinin genel kuralını bulur",
+          "[M.7.2.2] Denklemler: Birinci dereceden bir bilinmeyenli denklemleri kurar ve günlük yaşam problemlerini denklemle çözer",
+          "[M.7.1.4] Oran, Orantı ve Yüzdeler: Doğru ve ters orantı problemleri ile kâr-zarar, indirim, zam ve KDV yüzde hesaplamaları yapar",
+          "[M.7.3.1] Doğrular, Açılar ve Çokgenler: Paralel iki doğru ile kesenin oluşturduğu açıları, çokgenlerin iç-dış açı toplamını ve özel dörtgen alanlarını hesaplar",
+          "[M.7.3.3] Çember ve Daire: Merkez açı, yay uzunluğu, çember çevresi, daire ve daire diliminin alanını hesaplar",
+          "[M.7.4.1] Veri Analizi: Çizgi ve daire grafiği oluşturur; aritmetik ortalama, ortanca (medyan) ve tepe değer (mod) hesaplar"
         ],
         "Fen Bilimleri": [
-          "Güneş sistemi ötesi, uzay araştırmaları ve yıldız yaşamını açıklar",
-          "Hücre, mitoz ve mayoz bölünme farklarını karşılaştırır",
-          "Kütle, ağırlık, iş-enerji dönüşümlerini hesaplar",
-          "Atom, saf maddeler, karışımlar ve aynalar-mercekleri kavrar"
+          "[F.7.1.1] Güneş Sistemi ve Ötesi: Uzay araştırmaları, teleskop çeşitleri, yıldızların yaşam döngüsü, bulutsu ve galaksileri açıklar",
+          "[F.7.2.1] Hücre ve Bölünmeler: Hücre-doku-organ-sistem-organizma ilişkisini; mitoz ve mayoz bölünmenin evreleri ve farklarını karşılaştırır",
+          "[F.7.3.1] Kuvvet ve Enerji: Kütle-ağırlık ilişkisi, fiziksel iş, kinetik/potansiyel enerji dönüşümleri ve enerjinin korunumunu analiz eder",
+          "[F.7.4.1] Saf Madde ve Karışımlar: Atom modelleri, element sembolleri, bileşik formülleri, homojen/heterojen karışımlar ve ayırma yöntemlerini kavrar",
+          "[F.7.5.1] Işığın Madde ile Etkileşimi: Işığın soğurulması, beyaz ışığın renklere ayrılması, düz/çukur/tümsek aynalar ve ince/kalın kenarlı mercekleri inceler",
+          "[F.7.6.1] Canlılarda Üreme ve Gelişme: İnsanda, hayvanlarda ve bitkilerde eşeyli/eşeysiz üreme ile büyüme-gelişme süreçlerini açıklar",
+          "[F.7.7.1] Elektrik Devreleri: Seri ve paralel bağlı ampullerin parlaklıklarını, akım-gerilim ilişkisini (Ohm Yasası temeli) karşılaştırır"
         ],
         "Sosyal Bilgiler": [
-          "İletişim becerileri ve Osmanlı Devleti'nin kuruluş-yükselişini kavrar",
-          "Nüfus dağılışı, göç ve yerleşme faktörlerini analiz eder",
-          "Ekonomi, meslek seçimi ve yaşayan demokrasiyi açıklar"
+          "[SB.7.1.1] İletişim ve İnsan İlişkileri: Etkili iletişim (ben dili, empati), kitle iletişim araçları ve medya okuryazarlığını kavrar",
+          "[SB.7.2.1] Kültür ve Miras: Osmanlı Devleti'nin kuruluşu, yükselişi, Avrupa'daki gelişmeler (Rönesans, Reform, Coğrafi Keşifler) ve ıslahat hareketlerini analiz eder",
+          "[SB.7.3.1] Nüfus ve Yerleşme: Türkiye'de nüfus dağılışı, göç nedenleri ve yerleşme-seyahat özgürlüğünü değerlendirir",
+          "[SB.7.4.1] Bilim, Teknoloji ve Ekonomi: Türk-İslam bilginlerinin katkıları, Sanayi İnkılabı, vakıflar, lonca teşkilatı ve meslek seçimini inceler",
+          "[SB.7.5.1] Demokrasi ve Küresel Kuruluşlar: Demokrasinin tarihsel gelişimi, Türkiye'nin üye olduğu uluslararası kuruluşlar ve küresel sorunlara çözümler üretir"
         ],
         "İngilizce": [
-          "Appearance & Personality ve Sports ünitelerinde karşılaştırma yapar",
-          "Biographies (Past Simple) ve Wild Animals metinlerini anlar"
+          "[E7.1] Görünüş ve Kişilik: Fiziksel görünüş, kişilik özellikleri ve karşılaştırma sıfatlarını ('comparatives') doğru kullanır",
+          "[E7.2] Spor, Biyografi ve Vahşi Yaşam: Geçmiş zaman ('Simple Past') ile biyografi anlatır, çevre ve yaban hayatını koruma önerileri sunar",
+          "[E7.3] Gelecek, Kutlamalar ve Gezegenler: 'Will / Going to' ile gelecek planları ve tahminler yapar, 'superlatives' ile gezegenleri karşılaştırır"
         ],
-        "Din Kültürü": [
-          "Melek ve ahiret inancını temel kaynaklarla kavrar",
-          "Hac-kurban ibadeti ve ahlaki tutumları açıklar"
+        "Din Kültürü ve Ahlak Bilgisi": [
+          "[DKAB.7.1] Melek ve Ahiret İnancı: Meleklerin özellikleri, ahiret hayatının aşamaları ve sorumluluk bilincini kavrar",
+          "[DKAB.7.2] Hac ve Kurban: Hac, umre ve kurban ibadetlerinin yapılışı ile toplumsal dayanışmaya katkısını açıklar",
+          "[DKAB.7.3] Ahlaki Davranışlar ve İslam Düşüncesi: Adalet, dostluk, özdenetim değerleri ile İslam düşüncesindeki yorum biçimlerini tanır"
         ]
       }
     },
     "8": {
-      "label": "8. Sınıf (Ortaokul · LGS)",
+      "label": "8. Sınıf (LGS)",
       "subjects": {
         "Türkçe": [
-          "Fiilimsiler (isim-fiil, sıfat-fiil, zarf-fiil) ve cümlenin ögeleri",
-          "Fiilde çatı, cümle türleri ve anlatım bozuklukları",
-          "LGS yeni nesil paragraf, ana fikir ve sözel mantık muhakemesi",
-          "Yazım kuralları, noktalama ve söz sanatları"
+          "[T.8.3.1] Fiilimsiler (Eylemsiler): İsim-fiil, sıfat-fiil ve zarf-fiilleri ekleriyle ve cümledeki görevleriyle hatasız ayırt eder",
+          "[T.8.3.2] Cümlenin Ögeleri: Yüklem, özne, belirtili/belirtisiz nesne, yer tamlayıcısı ve zarf tamlayıcısını; ara söz ve vurguyu bulur",
+          "[T.8.3.3] Fiilde Çatı: Özne-yüklem (etken/edilgen) ve nesne-yüklem (geçişli/geçişsiz) çatı özelliklerini belirler",
+          "[T.8.3.4] Cümle Türleri: Yüklemin türüne, yerine, anlamına ve yapısına (tek yüklemli, fiilimsi bulunan, birden çok yüklemli, bağlaçlı) göre cümleleri sınıflandırır",
+          "[T.8.3.5] Paragrafta Anlam ve LGS Yeni Nesil: Ana düşünce, yardımcı fikir, metin karşılaştırma, akış bozma ve çoklu çıkarım sorularını çözer",
+          "[T.8.3.6] Sözel Mantık & Görsel Okuma: Sıralama, eşleştirme, yer-yön sözel mantık kurguları ile grafik/infografik yorumlar",
+          "[T.8.3.7] Anlatım Bozuklukları, Yazım ve Noktalama: Dil bilgisine dayalı anlatım bozuklukları ile LGS düzeyinde yazım ve noktalama kurallarını uygular",
+          "[T.8.3.8] Metin Türleri ve Söz Sanatları: Makale, fıkra, deneme, eleştiri, söyleşi türlerini ve söz sanatlarını metin üzerinden ayırt eder"
         ],
         "Matematik": [
-          "Çarpanlar ve katlar (EBOB-EKOK) yeni nesil problemleri",
-          "Üslü ifadeler ve kareköklü ifadelerle işlemler",
-          "Veri analizi, basit olayların olasılığı ve cebirsel ifadeler-özdeşlikler",
-          "Doğrusal denklemler, eşitsizlikler, üçgenler ve geometrik cisimler"
+          "[M.8.1.1] Çarpanlar ve Katlar: Asal çarpanlara ayırma, EBOB ve EKOK hesaplama ile LGS tipi günlük yaşam problemlerini çözer",
+          "[M.8.1.2] Üslü İfadeler: Negatif üs, üssün üssü, çarpma-bölme, ondalık çözümleme, çok büyük/küçük sayılar ve bilimsel gösterim yapar",
+          "[M.8.1.3] Kareköklü İfadeler: Tam kare sayılar, yaklaşık değer tahmini, a√b gösterimi, dört işlem ve irrasyonel/gerçek sayıları kavrar",
+          "[M.8.4.1] Veri Analizi ve Olasılık: Çizgi, sütun ve daire grafikleri arası geçişler yapar; basit olayların olma olasılığını hesaplar",
+          "[M.8.2.1] Cebirsel İfadeler ve Özdeşlikler: Cebirsel çarpma, iki kare farkı ve tam kare özdeşliklerini kullanarak çarpanlara ayırır",
+          "[M.8.2.2] Doğrusal Denklemler ve Eşitsizlikler: Koordinat sistemi, doğru grafiği, eğim hesaplama ve birinci dereceden bir bilinmeyenli eşitsizlikleri çözer",
+          "[M.8.3.1] Üçgenler: Açıortay, kenarortay, yükseklik, üçgen eşitsizliği, kenar-açı ilişkisi ve Pisagor bağıntısını uygular",
+          "[M.8.3.2] Eşlik, Benzerlik ve Dönüşüm Geometrisi: Üçgenlerde eşlik-benzerlik oranı, öteleme ve yansıma dönüşümlerini uygular",
+          "[M.8.3.3] Geometrik Cisimler: Dik prizmalar, dik dairesel silindir, piramit ve koninin açınımı, yüzey alanı ve hacmini hesaplar"
         ],
         "Fen Bilimleri": [
-          "Mevsimler ve iklim; DNA ve genetik kod (kalıtım, mutasyon, biyoteknoloji)",
-          "Basınç (katı, sıvı, gaz) ve madde-endüstri (periyodik tablo, asit-baz)",
-          "Basit makineler (kaldıraç, makara, eğik düzlem)",
-          "Enerji dönüşümleri, besin zinciri ve elektrik yükleri"
+          "[F.8.1.1] Mevsimler ve İklim: Dünya'nın eksen eğikliği ve dolanma hareketiyle mevsim oluşumunu, iklim-hava olayları farkını açıklar",
+          "[F.8.2.1] DNA ve Genetik Kod: DNA, gen, nükleotid, kromozom ilişkisi; kalıtım çaprazlamaları, mutasyon, modifikasyon, adaptasyon ve biyoteknolojiyi analiz eder",
+          "[F.8.3.1] Basınç: Katı, sıvı ve gaz basıncını etkileyen değişkenleri (Pascal prensibi, Toriçelli deneyi) günlük yaşam uygulamalarıyla çözer",
+          "[F.8.4.1] Madde ve Endüstri: Periyodik sistem, fiziksel/kimyasal değişim, kimyasal tepkimeler, asit-bazlar (pH) ve maddenin ısı ile etkileşimini (öz ısı, hal değişimi) analiz eder",
+          "[F.8.5.1] Basit Makineler: Makara, palanga, kaldıraç, eğik düzlem, çıkrık, dişli ve kasnaklarda kuvvet kazancı ve iş-enerji ilkesini uygular",
+          "[F.8.6.1] Enerji Dönüşümleri: Besin zinciri, fotosentez, oksijenli/oksijensiz solunum, madde döngüleri ve sürdürülebilir kalkınmayı kavrar",
+          "[F.8.7.1] Elektrik Yükleri ve Enerjisi: Sürtünme/dokunma/etki ile elektriklenme, elektroskop, topraklama ve elektrik enerjisinin dönüşümünü açıklar"
         ],
-        "T.C. İnkılap Tarihi": [
-          "Bir Kahraman Doğuyor ve Milli Uyanış (I. Dünya Savaşı & Kongreler)",
-          "Milli Bir Destan: Ya İstiklal Ya Ölüm (Cepheler & Lozan)",
-          "Atatürkçülük, Çağdaşlaşan Türkiye ve Türk Dış Politikası"
+        "T.C. İnkılap Tarihi ve Atatürkçülük": [
+          "[İTA.8.1.1] Bir Kahraman Doğuyor: Osmanlı'nın son dönemi, fikir akımları ve Mustafa Kemal'in öğrenim/askerlik hayatını analiz eder",
+          "[İTA.8.2.1] Millî Uyanış: I. Dünya Savaşı, cepheler, Mondros Ateşkesi, cemiyetler, genelgeler, kongreler ve TBMM'nin açılışını değerlendirir",
+          "[İTA.8.3.1] Ya İstiklal Ya Ölüm: Doğu, Güney ve Batı cepheleri (İnönü, Sakarya, Büyük Taarruz), Mudanya ve Lozan Barış Antlaşması'nı kavrar",
+          "[İTA.8.4.1] Atatürkçülük ve Çağdaşlaşan Türkiye: Atatürk ilkeleri (Cumhuriyetçilik, Milliyetçilik, Halkçılık, Devletçilik, Laiklik, İnkılapçılık) ve yapılan inkılapları ilişkilendirir",
+          "[İTA.8.5.1] Demokratikleşme, Dış Politika ve Atatürk'ün Ölümü: Çok partili hayat denemeleri, Montrö, Hatay'ın anavatana katılması ve II. Dünya Savaşı etkilerini yorumlar"
         ],
         "İngilizce": [
-          "Friendship, Teen Life ve In The Kitchen LGS kelime/diyalogları",
-          "On The Phone, The Internet, Adventures ve Tourism okuma parçaları"
+          "[E8.1] Friendship & Teen Life: Davet etme, kabul/reddetme ifadeleri, kişilik sıfatları ve gençlik alışkanlıklarını LGS metinlerinde çözümler",
+          "[E8.2] In the Kitchen & On the Phone: Tarif aşamaları (First, Next, Then, Finally), pişirme yöntemleri ve telefon görüşmesi diyaloglarını anlar",
+          "[E8.3] The Internet & Adventures: İnternet güvenliği, ekstrem sporlar ve karşılaştırma ('prefer / would rather') yapılarını kullanır",
+          "[E8.4] Tourism, Chores, Science & Natural Forces: Present Perfect Tense, zorunluluklar ('must/have to'), bilimsel gelişmeler ve doğal afetler metinlerini yorumlar"
         ],
-        "Din Kültürü": [
-          "Kader ve kaza inancı; zekât ve sadaka ibadeti",
-          "Din ve hayat (temel gayeler) ile Hz. Muhammed'in örnekliği"
+        "Din Kültürü ve Ahlak Bilgisi": [
+          "[DKAB.8.1] Kader İnancı: Kader-kaza, evrensel yasalar (fiziksel, biyolojik, toplumsal), irade, rızık, tevekkül ve Ayetel Kürsi'nin anlamını kavrar",
+          "[DKAB.8.2] Zekât ve Sadaka: Zekâtın kimlere/ne kadar verileceğini, fitre ve sadaka-i cariye kavramlarını Maun Suresi ile ilişkilendirir",
+          "[DKAB.8.3] Din ve Hayat: Dinin beş temel gayesi (can, mal, akıl, nesil, din emniyeti) ve Asr Suresi'nin mesajlarını analiz eder",
+          "[DKAB.8.4] Hz. Muhammed'in Örnekliği ve Kur'an: Doğruluk, merhamet, istişare, azim ilkeleri ile Kur'an'ın temel özelliklerini açıklar"
         ]
       }
     },
     "9": {
-      "label": "9. Sınıf (Lise)",
+      "label": "9. Sınıf (Lise - TYMM)",
       "subjects": {
         "Türk Dili ve Edebiyatı": [
-          "Edebiyatın güzel sanatlarla ilişkisi ve iletişim ögeleri",
-          "Hikâye, şiir (nazım birimi, kafiye, söz sanatları) ve masal/fabl",
-          "İsim, sıfat, zamir, zarf ve yazım-noktalama uygulaması"
+          "[TDE.9.O.1] Sözün İnceliği & Edebiyat (TYMM): Edebiyatın güzel sanatlarla ve diğer bilimlerle ilişkisini, metinlerin sınıflandırılmasını açıklar",
+          "[TDE.9.O.2] Şiir Bilgisi: Nazım birimi, ölçü (hece/aruz/serbest), kafiye-redif, imge ve söz sanatlarını şiir üzerinde çözümler",
+          "[TDE.9.O.3] Hikâye ve Roman: Olay ve durum hikâyesinin özelliklerini, anlatıcı ve bakış açılarını (ilahi, kahraman, gözlemci) belirler",
+          "[TDE.9.D.1] Dil Bilgisi - Sözcük Türleri: İsim, sıfat, zamir, zarf, edat, bağlaç, ünlem ve fiil türlerini metin bağlamında çözümler",
+          "[TDE.9.Y.1] Yazım, Noktalama ve Metin Üretme: İmla ve noktalama kurallarını hatasız uygular; dilekçe, tutanak ve eleştirel değerlendirme metni yazar"
         ],
         "Matematik": [
-          "Mantık (önermeler, bileşik önermeler) ve kümeler",
-          "Denklemler, eşitsizlikler, mutlak değer ve üslü-köklü ifadeler",
-          "Üçgenler (açı, eşlik-benzerlik, Pisagor ve trigonometri giriş)"
+          "[MAT.9.1.1] Gerçek Sayılar ve Üslü/Köklü İfadeler (TYMM): Sayı kümeleri, gerçek sayı aralıkları, üslü ve köklü ifadelerle işlem ve denklem çözer",
+          "[MAT.9.2.1] Nicelikler ve Değişimler (Fonksiyonlar): Doğrusal fonksiyonlar, mutlak değerli fonksiyonlar, grafik yorumlama ve doğrusal denklem/eşitsizlik sistemlerini çözer",
+          "[MAT.9.3.1] Geometrik Dönüşümler ve Üçgenler: Doğruda açılar, üçgende açı-kenar bağıntıları, eşlik, benzerlik (Thales) ve üçgenin yardımcı elemanlarını uygular",
+          "[MAT.9.4.1] Algoritma ve Bilişim: Temel algoritma mantığı, akış şeması ve mantıksal bağlaçlarla (ve, veya, ise) problem modeller",
+          "[MAT.9.5.1] İstatistiksel Araştırma: Tek nicel değişkenli veri dağılımlarını (kutu grafiği, histogram, standart sapma yorumu) analiz eder"
         ],
         "Fizik": [
-          "Fizik bilimine giriş ve madde-özellikleri (özkütle, adezyon-kohezyon)",
-          "Hareket, kuvvet, Newton'un hareket yasaları ve iş-güç-enerji",
-          "Isı, sıcaklık ve elektrostatik temelleri"
+          "[FİZ.9.1.1] Fizik Bilimi ve Kariyer Keşfi (TYMM): Fiziğin alt dalları, temel-türetilmiş ve skaler-vektörel nicelikler, SI birim sistemini kavrar",
+          "[FİZ.9.2.1] Kuvvet ve Hareket: Konum, yer değiştirme, sürat, hız, ivme ve hareket grafiklerini (konum-zaman, hız-zaman) yorumlar",
+          "[FİZ.9.3.1] Akışkanlar ve Basınç: Katı-sıvı-gaz basıncı, Pascal ilkesi, Bernoulli ilkesi ve kaldırma kuvvetini günlük örneklerle açıklar",
+          "[FİZ.9.4.1] Enerji, Isı ve Sıcaklık: İç enerji, ısı-sıcaklık, öz ısı, hal değişimi, ısı iletim hızı ve genleşme kavramlarını analiz eder"
         ],
         "Kimya": [
-          "Kimya bilimi, atom modelleri ve periyodik sistem",
-          "Kimyasal türler arası etkileşimler (güçlü ve zayıf bağlar)",
-          "Maddenin halleri ve doğa-kimya ilişkisi"
+          "[KİM.9.1.1] Etkileşim ve Kimya Hayattır (TYMM): Kimya laboratuvar güvenliği, madde sınıflandırması, element sembolleri ve bileşik adlandırmayı uygular",
+          "[KİM.9.2.1] Atomdan Periyodik Tabloya: Atom modelleri, atom altı tanecikler, izotop/izobar/izoton ve periyodik sistemdeki eğilimleri analiz eder",
+          "[KİM.9.3.1] Kimyasal Türler Arası Etkileşimler: İyonik, kovalent ve metalik bağlar ile zayıf etkileşimlerin (hidrojen bağı, Van der Waals) madde özelliklerine etkisini açıklar",
+          "[KİM.9.4.1] Sürdürülebilirlik ve Maddenin Halleri: Katı, sıvı, gaz ve plazma hallerini; su tasarrufu ve yeşil kimya ilkelerini kavrar"
         ],
         "Biyoloji": [
-          "Yaşam bilimi biyoloji, canlıların ortak özellikleri ve temel bileşikler",
-          "Hücre yapısı, organeller ve hücre zarından madde geçişleri",
-          "Canlılar dünyası ve sınıflandırma basamakları"
+          "[BİY.9.1.1] Yaşam Bilimi Biyoloji (TYMM): Canlıların ortak özellikleri, bilimsel yöntem basamakları ve canlıların sınıflandırılmasını açıklar",
+          "[BİY.9.2.1] Canlıların Temel Bileşenleri: İnorganik (su, mineral, asit-baz) ve organik (karbonhidrat, lipit, protein, enzim, vitamin, nükleik asit, ATP) bileşikleri analiz eder",
+          "[BİY.9.3.1] Hücre Organizasyonu: Prokaryot/ökaryot hücre yapısı, organellerin görevleri ve hücre zarından madde geçişlerini (difüzyon, osmoz, aktif taşıma) kavrar"
         ],
         "Tarih": [
-          "Tarih ve zaman, insanlığın ilk dönemleri ve Orta Çağ'da dünya",
-          "İlk ve Orta Çağlarda Türk dünyası ile İslam medeniyetinin doğuşu"
+          "[TAR.9.1.1] Geçmişin İnşa Süreci (TYMM): Tarih biliminin yöntemi, kaynak sınıflandırması, kronoloji ve takvim sistemlerini kavrar",
+          "[TAR.9.2.1] Eski Çağ Medeniyetleri: Tarım devrimi, Mezopotamya, Mısır, Anadolu (Hitit, Frig, Lidya, Urartu) ve Ege uygarlıklarını karşılaştırır",
+          "[TAR.9.3.1] Orta Çağ ve İlk Türk Devletleri: Asya Hun, Kök Türk ve Uygur devletlerinin siyasi, sosyal, ekonomik ve kültürel yapılarını analiz eder"
         ],
         "Coğrafya": [
-          "Doğa-insan etkileşimi, Dünya'nın şekli/hareketleri ve harita bilgisi",
-          "Atmosfer, iklim elemanları ve Türkiye'nin iklim özellikleri"
+          "[COĞ.9.1.1] Coğrafyanın Doğası ve Mekânsal Bilgi (TYMM): Coğrafyanın alt dalları, harita okuryazarlığı, ölçek, izohips ve CBS/uzaktan algılamayı kullanır",
+          "[COĞ.9.2.1] Doğal Sistemler - İklim: Atmosfer katmanları, sıcaklık, basınç-rüzgârlar, nem-yağış ve Dünya/Türkiye iklim tiplerini analiz eder",
+          "[COĞ.9.3.1] Beşerî Sistemler ve Afetler: Nüfus piramitleri, yerleşme dokuları ve doğal afetlerden korunma stratejilerini değerlendirir"
         ],
         "İngilizce": [
-          "Studying Abroad, My Environment ve Movies üniteleri",
-          "Human in Nature ve World Heritage okuma-yazma becerileri"
+          "[ENG.9.1] Studying Abroad & My Environment: Kendini tanıtma, mekan betimleme ve geniş/şimdiki zaman yapılarını akıcı kullanır",
+          "[ENG.9.2] Movies, Human in Nature & Inspirational People: Geçmiş zaman ('Simple Past / Past Continuous') ile olay anlatır, biyografi yazar",
+          "[ENG.9.3] World Heritage & Emergency: Pasif/aktif temel yapılar, seyahat planlama ve acil durum ifadelerini uygular"
+        ],
+        "Din Kültürü ve Ahlak Bilgisi": [
+          "[DKAB.9.1] Allah-İnsan İlişkisi: Bilgi kaynakları, iman-bilgi ilişkisi ve Allah'ın varlığı/birliğine dair akli delilleri açıklar",
+          "[DKAB.9.2] İslam'da İbadet ve Ahlak: İbadetlerin temel ilkeleri (ihlas, samimiyet), değerler ve gençlik döneminde ahlaki sorumlulukları değerlendirir"
         ]
       }
     },
     "10": {
-      "label": "10. Sınıf (Lise)",
+      "label": "10. Sınıf (Lise - TYMM)",
       "subjects": {
         "Türk Dili ve Edebiyatı": [
-          "Türk edebiyatının dönemleri, destan/efsane ve halk-divan şiiri",
-          "Fiilimsiler, isim-sıfat tamlamaları ve cümle türleri",
-          "Roman, tiyatro ve gezi yazısı türlerinin yapısal analizi"
+          "[TDE.10.O.1] Türk Edebiyatı Dönemleri (TYMM): İslamiyet öncesi, Geçiş Dönemi, Halk ve Divan edebiyatı nazım biçimleri ve özelliklerini ayırt eder",
+          "[TDE.10.O.2] Destan, Efsane ve Hikâye: Doğal-yapma destanlar, Dede Korkut Hikâyeleri, halk hikâyesi, mesnevi ve Tanzimat hikâyesini inceler",
+          "[TDE.10.O.3] Tiyatro ve Roman: Geleneksel Türk tiyatrosu (Karagöz, Ortaoyunu, Meddah) ile modern tiyatro ve romanın yapı unsurlarını çözümler",
+          "[TDE.10.D.1] Dil Bilgisi: Fiilimsiler, isim/sıfat tamlamaları ve cümle türlerini edebi metinler üzerinde analiz eder",
+          "[TDE.10.Y.1] Yazım, Noktalama ve Eleştirel Yazma: İmla-noktalama kurallarını uygular; anı, haber metni ve gezi yazısı üretir"
         ],
         "Matematik": [
-          "Sayma, permütasyon, kombinasyon, binom ve olasılık",
-          "Fonksiyonlar (tanım, grafik, bileşke, ters fonksiyon)",
-          "Polinomlar, ikinci dereceden denklemler ve dörtgenler-çokgenler"
+          "[MAT.10.1.1] Sayma ve Olasılık: Toplama/çarpma yoluyla sayma, permütasyon, kombinasyon, binom açılımı ve olasılık problemlerini çözer",
+          "[MAT.10.2.1] Fonksiyonlar: Fonksiyon çeşitleri (bire bir, örten, tek-çift, doğrusal, parçalı), bileşke ve ters fonksiyon ile grafik okuma yapar",
+          "[MAT.10.3.1] Polinomlar ve Çarpanlara Ayırma: Polinomlarda dört işlem, kalan bulma ve özdeşliklerle çarpanlara ayırma yapar",
+          "[MAT.10.4.1] İkinci Dereceden Denklemler: Diskriminant (Δ), kök-katsayı ilişkileri ve karmaşık sayılarla ikinci dereceden denklemleri çözer",
+          "[MAT.10.5.1] Dörtgenler, Çokgenler ve Katı Cisimler: Çokgen açıları, özel dörtgenlerin alan-uzunluk özellikleri ile prizma ve piramit hacim/alanını hesaplar"
         ],
         "Fizik": [
-          "Elektrik akımı, direnç, Ohm yasası ve manyetizma",
-          "Basınç ve kaldırma kuvveti problemleri",
-          "Dalgalar (yay, su, ses, deprem) ve optik (yansıma-kırılma)"
+          "[FİZ.10.1.1] Elektrik ve Manyetizma: Ohm Yasası, seri-paralel direnç devreleri, elektriksel güç/enerji ve mıknatısların manyetik alanını analiz eder",
+          "[FİZ.10.2.1] Basınç ve Kaldırma Kuvveti: Durgun sıvı/gaz basıncı ve Arşimet kaldırma kuvveti problemlerini çözer",
+          "[FİZ.10.3.1] Dalgalar: Yay, su, ses ve deprem dalgalarının hız, frekans, dalga boyu, yansıma ve kırılma özelliklerini inceler",
+          "[FİZ.10.4.1] Optik: Aydınlanma, gölge, düz/küresel aynalar, ışığın kırılması, tam yansıma, mercekler ve renk teorisini uygular"
         ],
         "Kimya": [
-          "Kimyanın temel kanunları, mol kavramı ve kimyasal hesaplamalar",
-          "Karışımlar, çözeltiler ve ayırma yöntemleri",
-          "Asitler, bazlar, tuzlar ve kimya her yerde"
+          "[KİM.10.1.1] Kimyanın Temel Kanunları ve Mol: Kütlenin korunumu, sabit oranlar, katlı oranlar, mol kavramı ve kimyasal tepkime hesaplamaları yapar",
+          "[KİM.10.2.1] Karışımlar: Homojen/heterojen karışımlar, kütlece-hacimce yüzde derişim, koligatif özellikler ve ayırma tekniklerini kavrar",
+          "[KİM.10.3.1] Asitler, Bazlar ve Tuzlar: Asit-baz tepkimeleri (nötralleşme), pH ölçeği, metallerle tepkimeler ve günlük yaşamdaki tuzları analiz eder",
+          "[KİM.10.4.1] Kimya Her Yerde: Temizlik maddeleri (sabun-deterjan), polimerler, kozmetikler, ilaçlar ve gıda katkı maddelerini değerlendirir"
         ],
         "Biyoloji": [
-          "Hücre bölünmeleri (mitoz, mayoz) ve eşeyli/eşeysiz üreme",
-          "Kalıtımın genel ilkeleri (Mendel, soy ağaçları, eşeye bağlı kalıtım)",
-          "Ekosistem ekolojisi ve güncel çevre sorunları"
+          "[BİY.10.1.1] Hücre Bölünmeleri: Mitoz ve mayoz bölünme evreleri, eşeysiz üreme çeşitleri ve eşeyli üremenin kalıtsal çeşitliliğe etkisini açıklar",
+          "[BİY.10.2.1] Kalıtımın Genel İlkeleri: Mendel ilkeleri, eş baskınlık, çok alellilik (kan grupları), eşeye bağlı kalıtım ve soyağacı analizi yapar",
+          "[BİY.10.3.1] Ekosistem Ekolojisi: Ekosistem bileşenleri, enerji akışı, madde döngüleri (karbon, azot, su) ve güncel çevre sorunlarını analiz eder"
         ],
         "Tarih": [
-          "Yerleşme ve devletleşme sürecinde Selçuklu Türkiye'si",
-          "Beylikten devlete Osmanlı siyaseti ve dünya gücü Osmanlı"
+          "[TAR.10.1.1] Yerleşme ve Devletleşme Süreci: Malazgirt sonrası Anadolu'nun Türkleşmesi, ilk beylikler ve Türkiye Selçuklu Devleti'ni inceler",
+          "[TAR.10.2.1] Beylikten Devlete Osmanlı: Osmanlı'nın kuruluş politikası, iskan, tımar sistemi, fetihler ve devlet teşkilatını analiz eder",
+          "[TAR.10.3.1] Dünya Gücü Osmanlı: İstanbul'un Fethi, Yavuz ve Kanuni dönemleri, divan teşkilatı, vakıf ve millet sistemini değerlendirir"
         ],
         "Coğrafya": [
-          "Dünya'nın tektonik oluşumu, iç-dış kuvvetler ve su-toprak-bitki",
-          "Nüfus, göç, ekonomik faaliyetler ve doğal afetler"
+          "[COĞ.10.1.1] Dünya'nın Yapısı ve Oluşumu: Levha tektoniği, iç kuvvetler (orojenez, epirojenez, volkanizma, depremler) ve dış kuvvetleri (akarsu, rüzgâr, karst, buzul) analiz eder",
+          "[COĞ.10.2.1] Su, Toprak ve Bitki Varlığı: Okyanuslar, Türkiye'nin akarsu-gölleri, toprak tipleri ve bitki formasyonlarını harita üzerinde yorumlar",
+          "[COĞ.10.3.1] Nüfus, Göç ve Ekonomi: Dünya ve Türkiye'de nüfus politikaları, göç hareketleri ve temel ekonomik faaliyet kollarını değerlendirir"
+        ],
+        "Felsefe": [
+          "[FEL.10.1.1] Felsefeyi Tanıma: Felsefi düşüncenin özellikleri, temel kavramlar ve mantıklı akıl yürütme (tümdengelim, tümevarım, analoji) ilkelerini kavrar",
+          "[FEL.10.2.1] Felsefenin Temel Problemleri: Varlık (ontoloji), bilgi (epistemoloji), bilim, ahlak (etik), din, siyaset ve sanat felsefesi problemlerini tartışır"
         ],
         "İngilizce": [
-          "School Life, Plans ve Legendary Figure (Past Continuous)",
-          "Traditions, Travel ve Helpful Tips dil bilgisi ve okuma"
+          "[ENG.10.1] School Life, Plans & Legendary Figures: Gelecek zaman ('be going to / will'), geçmiş alışkanlıklar ('used to') ve hikâye anlatımı yapar",
+          "[ENG.10.2] Travel, Helpful Tips & Digital Era: 'Conditionals (Type 0/1)', 'Relative Clauses' ve teknoloji/alışveriş diyaloglarını kullanır"
+        ],
+        "Din Kültürü ve Ahlak Bilgisi": [
+          "[DKAB.10.1] Allah-İnsan İlişkisi ve Hz. Muhammed: Kur'an'da insan ve ibadet, Hz. Muhammed'in (s.a.v.) rehberliği ve gençlik örneklerini değerlendirir",
+          "[DKAB.10.2] İslam Düşüncesinde Yorumlar: İtikadi, fıkhi ve tasavvufi yorumların ortaya çıkış nedenlerini ve birleştirici yönlerini kavrar"
         ]
       }
     },
     "11": {
-      "label": "11. Sınıf (Lise)",
+      "label": "11. Sınıf (AYT Temeli)",
       "subjects": {
         "Türk Dili ve Edebiyatı": [
-          "Tanzimat, Servetifünun, Fecriati ve Milli Edebiyat dönemleri",
-          "Cümlenin ögeleri ve anlatım bozuklukları",
-          "Makale, sohbet, fıkra, eleştiri ve mülakat türleri"
+          "[TDE.11.1] Edebiyat ve Toplum & Akımlar: Klasisizm, Romantizm, Realizm, Natüralizm, Parnasizm, Sembolizm ve Sürrealizm akımlarını metinlerde ayırt eder",
+          "[TDE.11.2] Tanzimat'tan Cumhuriyet'e Şiir ve Roman: Tanzimat, Servetifünun, Fecriati ve Millî Edebiyat dönemlerinin sanatçı-eser-üslup özelliklerini analiz eder",
+          "[TDE.11.3] Öğretici Metinler: Makale, sohbet, fıkra, eleştiri ve mülakat türlerinin yapı ve dil özelliklerini kavrar",
+          "[TDE.11.4] Dil Bilgisi: Cümlenin ögeleri ve anlatım bozukluklarını AYT/TYT düzeyinde hatasız çözümler"
         ],
         "Matematik": [
-          "Trigonometri (birim çember, teoremler, grafikler)",
-          "Analitik geometri (nokta ve doğrunun analitik incelenmesi)",
-          "Fonksiyonlarda uygulamalar, denklem-eşitsizlik sistemleri, çember-daire"
+          "[M.11.1.1] Trigonometri: Yönlü açılar, birim çember, trigonometrik fonksiyonlar, indirgeme, kosinüs-sinüs teoremleri ve ters trigonometrik fonksiyonları uygular",
+          "[M.11.2.1] Analitik Geometri: İki nokta arası uzaklık, doğru eğimi, doğru denklemi, iki doğrunun birbirine göre durumu ve noktanın doğruya uzaklığını hesaplar",
+          "[M.11.3.1] Fonksiyonlarda Uygulamalar: Parabol (ikinci dereceden fonksiyon grafiği, tepe noktası, en büyük/küçük değer) ve fonksiyon dönüşümlerini analiz eder",
+          "[M.11.4.1] Denklem ve Eşitsizlik Sistemleri: İkinci dereceden iki bilinmeyenli denklem sistemleri ve işaret tablosuyla eşitsizlik sistemlerini çözer",
+          "[M.11.5.1] Çember ve Daire: Çemberde açı, teğet, kiriş, kuvvet, çemberin çevresi ve daire alan problemlerini çözer",
+          "[M.11.6.1] Uzay Geometri ve Olasılık: Silindir, koni, küre alan/hacim hesaplamaları ile koşullu olasılık ve bağımsız olayları çözer"
         ],
         "Fizik": [
-          "Vektörler, bağıl hareket, Newton yasaları ve bir-iki boyutta hareket",
-          "İtme-çizgisel momentum, tork, denge ve basit makineler",
-          "Elektriksel kuvvet/alan/potansiyel ve manyetik alan-indüksiyon"
+          "[FİZ.11.1.1] Kuvvet ve Hareket (Mekanik): Vektörler, bağıl hareket, Newton'ın hareket yasaları, sabit ivmeli hareket ve atışlar (serbest düşme, yatay/eğik atış) problemlerini çözer",
+          "[FİZ.11.1.2] İş-Güç-Enerji ve İtme-Momentum: Mekanik enerjinin korunumu, esnek/esnek olmayan çarpışmalar ve çizgisel momentum korunumunu uygular",
+          "[FİZ.11.1.3] Tork, Denge ve Basit Makineler: Tork, kütle-ağırlık merkezi, denge şartları ve basit makinelerde verim hesaplar",
+          "[FİZ.11.2.1] Elektrik ve Manyetizma: Coulomb yasası, elektrik alan, elektriksel potansiyel, paralel levhalar, sığa (kondansatör), manyetik alan, indüksiyon ve alternatif akımı analiz eder"
         ],
         "Kimya": [
-          "Modern atom teorisi, kuantum sayıları ve periyodik özellikler",
-          "Gazlar, sıvı çözeltiler ve kimyasal tepkimelerde enerji-hız-denge",
-          "Sulu çözelti dengeleri (asit-baz, Kçç)"
+          "[KİM.11.1.1] Modern Atom Teorisi: Kuantum sayıları, elektron dizilimi (Aufbau, Pauli, Hund), periyodik özellikler ve yükseltgenme basamaklarını belirler",
+          "[KİM.11.2.1] Gazlar: Gaz yasaları (Boyle, Charles, Avogadro), ideal gaz denklemi (PV=nRT), kinetik teori, kısmi basınç ve gerçek gazları analiz eder",
+          "[KİM.11.3.1] Sıvı Çözeltiler ve Enerji: Molarite, molalite, koligatif özellikler (kaynama/donma noktası değişimi) ve kimyasal tepkimelerde entalpi (Hess Yasası) hesaplar",
+          "[KİM.11.4.1] Tepkime Hızı ve Kimyasal Denge: Çarpışma teorisi, hız denklemi, denge sabiti (Kc, Kp), Le Chatelier ilkesi, asit-baz dengesi (pH/pOH, tampon, titrasyon) ve Kçç hesaplar"
         ],
         "Biyoloji": [
-          "İnsan fizyolojisi (sinir, endokrin, duyu, destek-hareket, sindirim)",
-          "Dolaşım, solunum, boşaltım ve üreme sistemleri",
-          "Komünite ve popülasyon ekolojisi"
+          "[BİY.11.1.1] İnsan Fizyolojisi - Denetleyici ve Destek: Sinir sistemi (impuls iletimi), endokrin sistem (hormonlar), duyu organları ve destek-hareket sistemini kavrar",
+          "[BİY.11.1.2] İnsan Fizyolojisi - Metabolik Sistemler: Sindirim, dolaşım (kalp, damarlar, bağışıklık), solunum (gaz taşınımı), üriner sistem (nefron) ve üreme sistemini analiz eder",
+          "[BİY.11.2.1] Komünite ve Popülasyon Ekolojisi: Simbiyotik ilişkiler, süksesyon, popülasyon büyüme eğrileri ve taşıma kapasitesini yorumlar"
         ],
         "Tarih": [
-          "Değişen dünya dengeleri karşısında Osmanlı siyaseti",
-          "Devrimler çağında değişen devlet-toplum ilişkileri (19. yy)"
+          "[TAR.11.1.1] Değişen Dünya Dengeleri (1595–1774): Osmanlı-Avusturya/Rusya/İran ilişkileri, Karlofça ve Küçük Kaynarca antlaşmalarını analiz eder",
+          "[TAR.11.2.1] Devrimler Çağında Devlet-Toplum: Fransız İhtilali, Sanayi İnkılabı, Tanzimat ve Islahat Fermanları ile Meşrutiyet dönemini değerlendirir",
+          "[TAR.11.3.1] Uluslararası İlişkilerde Denge Stratejisi: Şark Meselesi, 19. yüzyıl Osmanlı savaşları ve sömürgecilik rekabetini inceler"
         ],
         "Coğrafya": [
-          "Biyoçeşitlilik, ekosistem, nüfus politikaları ve şehirlerin fonksiyonları",
-          "Türkiye'de tarım, hayvancılık, madenler, enerji ve küresel ticaret"
+          "[COĞ.11.1.1] Ekosistem ve Biyoçeşitlilik: Biyomlar, madde döngüleri, su ekosistemleri ve ekstrem doğa olaylarını analiz eder",
+          "[COĞ.11.2.1] Beşerî ve Ekonomik Coğrafya: Nüfus politikaları, şehirlerin fonksiyonları, Türkiye'de tarım-hayvancılık-madencilik-enerji kaynakları ve küresel ticareti değerlendirir"
+        ],
+        "Felsefe": [
+          "[FEL.11.1.1] Felsefe Tarihi (MÖ 6. yy – 20. yy): İlk Çağ doğa/insan felsefesi, Orta Çağ Hristiyan-İslam felsefesi, Rönesans, Aydınlanma ve 20. yüzyıl felsefi akımlarını karşılaştırır"
         ],
         "İngilizce": [
-          "Future Jobs, Hobbies & Skills ve Hard Times okuma-yazma",
-          "Values and Norms, Inspiration ve Open Your Heart temaları"
+          "[ENG.11.1] Future Jobs, Hobbies & Hard Times: 'Future Continuous/Perfect', 'Past Perfect' ve 'Passive Voice' yapılarını okuma/yazmada kullanır",
+          "[ENG.11.2] Values, Norms & Reported Speech: Dolaylı anlatım ('Reported Speech'), 'Conditionals (Type 2/3)' ve akademik paragraf yazımı uygular"
+        ],
+        "Din Kültürü ve Ahlak Bilgisi": [
+          "[DKAB.11.1] Dünya ve Ahiret & Kur'an'a Göre Hz. Muhammed: Ahiret inancının davranışlara etkisi, peygamberlik görevi ve güncel dini meselelere yaklaşımları değerlendirir",
+          "[DKAB.11.2] İnançla İlgili Meseleler: Yeni dini hareketler, materyalizm, pozitivizm, sekülerizm ve İslam'ın evrensel mesajını analiz eder"
         ]
       }
     },
     "12": {
-      "label": "12. Sınıf (Lise · YKS)",
+      "label": "12. Sınıf (YKS — TYT & AYT)",
       "subjects": {
-        "Türkçe / Edebiyat (TYT-AYT)": [
-          "TYT Paragraf hız-anlam stratejileri ve dil bilgisi genel tekrar",
-          "Cumhuriyet Dönemi şiir, roman, hikâye ve tiyatro akımları",
-          "Edebi sanatlar, akımlar ve eser-yazar eşleştirmeleri"
+        "Türk Dili ve Edebiyatı": [
+          "[AYT.TDE.1] Cumhuriyet Dönemi Şiir: Saf şiir, Toplumcu gerçekçiler, Millî edebiyat zevkini sürdürenler, Garip, İkinci Yeni ve 1980 sonrası şiiri ayırt eder",
+          "[AYT.TDE.2] Cumhuriyet Dönemi Roman ve Hikâye: Bireyin iç dünyası, toplumcu gerçekçi, modernist ve postmodernist eser-yazar eşleştirmelerini yapar",
+          "[AYT.TDE.3] Anlam Bilgisi ve Paragraf (TYT): Çoklu paragraf, ana düşünce, yardımcı fikir, yapı ve çıkarım sorularında zaman yönetimiyle yüksek doğruluk sağlar",
+          "[AYT.TDE.4] Dil Bilgisi Tekrar (TYT): Ses, yapı, sözcük türleri, ögeler, fiilimsi, çatı, yazım ve noktalama kurallarını deneme pratiğiyle pekiştirir"
         ],
-        "Matematik (TYT-AYT)": [
-          "Üstel ve logaritmik fonksiyonlar ile diziler",
-          "Trigonometri II (toplam-fark, yarım açı, denklemler)",
-          "Limit, süreklilik, türev ve integral uygulamaları"
+        "Matematik": [
+          "[AYT.MAT.1] Üstel ve Logaritmik Fonksiyonlar: Üstel fonksiyon, logaritma özellikleri, logaritmik denklem ve eşitsizlikleri çözer",
+          "[AYT.MAT.2] Diziler: Aritmetik ve geometrik dizilerin genel terimi, toplam formülleri ve Fibonacci/indirgemeli dizileri analiz eder",
+          "[AYT.MAT.3] Trigonometri (İleri): Toplam-fark, yarım açı formülleri ve trigonometrik denklemleri çözer",
+          "[AYT.MAT.4] Limit ve Süreklilik: Sağdan-soldan limit, 0/0 belirsizliği, trigonometrik limitler ve bir noktada süreklilik şartlarını uygular",
+          "[AYT.MAT.5] Türev ve Uygulamaları: Türev alma kuralları, teğet-normal denklemi, artan-azalan aralıklar, ekstremum noktaları ve maksimum-minimum problemlerini çözer",
+          "[AYT.MAT.6] İntegral ve Alan: Belirsiz integral (değişken değiştirme), belirli integral, Riemann toplamı ve eğriler arası alan hesaplar",
+          "[AYT.MAT.7] Çemberin Analitiği ve Dönüşümler: Çemberin standart/genel denklemi, doğru-çember ilişkisi, öteleme, dönme ve simetri dönüşümlerini uygular"
         ],
-        "Fizik (AYT)": [
-          "Çembersel hareket, dönme dinamiği ve kütle çekim-Kepler",
-          "Basit harmonik hareket ve dalga mekaniği (kırınım, girişim)",
-          "Atom fiziğine giriş, radyoaktivite ve modern fizik"
+        "Fizik": [
+          "[AYT.FİZ.1] Çembersel ve Dönme Hareketi: Düzgün çembersel hareket, merkezcil kuvvet, dönerek öteleme, eylemsizlik momenti, açısal momentum ve Kepler yasalarını uygular",
+          "[AYT.FİZ.2] Basit Harmonik Hareket: Yay ve basit sarkaçta periyot, geri çağırıcı kuvvet, hız ve ivme denklemlerini çözer",
+          "[AYT.FİZ.3] Dalga Mekaniği: Su dalgalarında kırınım ve girişim, ışıkta çift yarık (Young) ve tek yarık girişimi, Doppler olayı ve elektromanyetik dalgaları analiz eder",
+          "[AYT.FİZ.4] Atom Fiziği ve Radyoaktivite: Bohr atom modeli, uyarılma, Büyük Patlama, atom altı parçacıklar ve radyoaktif bozunmaları kavrar",
+          "[AYT.FİZ.5] Modern Fizik ve Uygulamaları: Özel görelilik, siyah cisim ışıması, fotoelektrik olay, Compton saçılması, de Broglie dalga boyu ve görüntüleme teknolojilerini analiz eder"
         ],
-        "Kimya (AYT)": [
-          "Kimya ve elektrik (redoks, piller, elektroliz)",
-          "Karbon kimyasına giriş ve organik bileşikler (hidrokarbonlar, fonksiyonel gruplar)",
-          "Enerji kaynakları ve bilimsel gelişmeler"
+        "Kimya": [
+          "[AYT.KİM.1] Kimya ve Elektrik: Redoks tepkimeleri, galvanik piller, Nernst eşitliği, elektroliz (Faraday yasaları) ve korozyondan korunmayı hesaplar",
+          "[AYT.KİM.2] Karbon Kimyasına Giriş: Organik/inorganik ayrımı, Lewis formülleri, VSEPR geometrisi ve hibritleşme (sp, sp2, sp3) türlerini belirler",
+          "[AYT.KİM.3] Organik Bileşikler - Hidrokarbonlar: Alkan, alken, alkin ve aromatik bileşiklerin IUPAC adlandırması, izomerliği ve temel tepkimelerini kavrar",
+          "[AYT.KİM.4] Fonksiyonel Gruplar: Alkol, eter, aldehit, keton, karboksilik asit ve esterlerin adlandırması, fiziksel özellikleri ve tepkimelerini analiz eder"
         ],
-        "Biyoloji (AYT)": [
-          "Genden proteine (DNA replikasyonu, protein sentezi, genetik mühendisliği)",
-          "Canlılarda enerji dönüşümleri (fotosentez, kemosentez, hücresel solunum)",
-          "Bitki biyolojisi ve canlılar-çevre etkileşimi"
+        "Biyoloji": [
+          "[AYT.BİY.1] Genden Proteine: DNA'nın keşfi ve replikasyonu, RNA çeşitleri, transkripsiyon-translasyon (protein sentezi) ve genetik mühendisliği/biyoteknolojiyi kavrar",
+          "[AYT.BİY.2] Canlılarda Enerji Dönüşümleri: ATP yapısı, fotosentez (ışığa bağımlı/bağımsız evreler), kemosentez, oksijenli/oksijensiz solunum ve fermantasyonu karşılaştırır",
+          "[AYT.BİY.3] Bitki Biyolojisi: Bitkisel dokular, organlar, hormonlar, tropizma-nasti hareketleri, su-mineral ve besin taşınımı ile bitkilerde eşeyli üremeyi analiz eder"
         ],
-        "T.C. İnkılap Tarihi (TYT-AYT)": [
-          "XX. yüzyıl başlarında Osmanlı, Milli Mücadele ve Atatürk ilkeleri",
-          "İki savaş arası dönem, II. Dünya Savaşı ve Soğuk Savaş sonrası dünya"
+        "T.C. İnkılap Tarihi ve Atatürkçülük": [
+          "[AYT.TAR.1] 20. Yüzyıl Başlarında Osmanlı ve Millî Mücadele: Trablusgarp, Balkan ve I. Dünya Savaşları, kongreler, TBMM ve cepheler sürecini kronolojik analiz eder",
+          "[AYT.TAR.2] Atatürkçülük ve Türk İnkılabı: Siyasi, hukuki, eğitim-kültür, toplumsal ve ekonomik alanlardaki inkılapları ilkelerle ilişkilendirir",
+          "[AYT.TAR.3] İki Savaş Arası ve Çağdaş Türk/Dünya Tarihi: Türk dış politikası, II. Dünya Savaşı, Soğuk Savaş, Yumuşama dönemi ve küreselleşen dünyayı değerlendirir"
         ],
-        "Coğrafya (TYT-AYT)": [
-          "Ekstrem doğa olayları, Türkiye'nin bölgesel kalkınma projeleri",
-          "Küresel ortam, bölgeler, ülkeler ve çevre-toplum ilişkisi"
+        "Coğrafya": [
+          "[AYT.COĞ.1] Türkiye'de Bölgesel Kalkınma ve Ekonomi: GAP, DAP, DOKAP, KOP projeleri, Türkiye'de ulaşım-ticaret-turizm ve sanayi dağılışını analiz eder",
+          "[AYT.COĞ.2] Küresel Ortam ve Çevre: Ülkelerin gelişmişlik ölçütleri, jeopolitik konum, enerji koridorları, uluslararası örgütler ve küresel iklim değişikliğini yorumlar"
         ],
-        "İngilizce (YDT)": [
-          "Cloze Test, cümle tamamlama, çeviri ve paragraf analizi",
-          "Akademik kelime bilgisi, bağlaçlar ve diyalog tamamlama"
+        "İngilizce": [
+          "[YDT.ENG.1] Academic Reading & Vocabulary: YDT düzeyinde okuma parçaları, cloze test, cümle tamamlama ve akademik kelime/bağlaç kullanımında hız ve doğruluk geliştirir",
+          "[YDT.ENG.2] Grammar & Translation: Tense uyumu, modals, passive, reduction, noun/adverbial/relative clauses ve İngilizce-Türkçe çeviri sorularını çözer"
+        ],
+        "Din Kültürü ve Ahlak Bilgisi": [
+          "[TYT.DKAB.1] İslam ve Bilim & Anadolu'da İslam: İslam medeniyetinde bilim ve eğitim kurumları, Anadolu'nun İslamlaşmasında tasavvufi önderlerin rolünü değerlendirir",
+          "[TYT.DKAB.2] Güncel Dini Meseleler ve Dünya Dinleri: Ekonomik, tıbbi ve sosyal güncel meselelere İslam'ın yaklaşımı ile Hint-Çin dinleri ve diğer inançları karşılaştırır"
         ]
       }
     }
