@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>Sınıf Listesi &amp; 360° Öğrenci PDR Takip Merkezi | KapsaRota</title>
   <meta name="description" content="Sınıf bazlı öğrenci listesi oluşturun, risk haritasını otomatik eşleştirin, 1–12. sınıf kazanımlarıyla çalışma programı ve tarihli veli görüşme tutanakları (.docx) hazırlayın." />
   <meta name="robots" content="index, follow" />
@@ -341,7 +342,8 @@
   <header>
     <nav class="nav" aria-label="Ana menü">
       <a class="brand" href="index.html"><img src="logo.png" alt="KapsaRota" />KapsaRota</a>
-      <a class="nav-link" href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
+      <a class="nav-link" href="panel.html#ogrenci-merkezi">Üye Paneli · Öğrenci Merkezi</a>
+      <a class="nav-link" href="ogrenci-arsivi.html">Şifreli Arşiv</a>
       <a class="nav-link" href="risk-haritasi.html">Risk Haritası</a>
       <a class="nav-link" href="otomatik-bep-olusturucu.html">BEP &amp; ZEP</a>
       <a class="nav-link" href="profesyonel-egitim-koclugu.html">Koçluk</a>
@@ -427,16 +429,26 @@
 
     <section class="panel">
       <div class="panel-head">
-        <h2>2. Şube Listesi ve Öğrenci Kartları</h2>
+        <h2 id="ogrenci-listesi" tabindex="-1" style="scroll-margin-top:5rem">Şube Listesi ve Öğrenci Dosyaları</h2>
         <span style="font-size:12.5px;color:var(--muted);">360° dosyasını açmak için öğrenci kartına tıklayın.</span>
       </div>
 
+      <nav aria-label="Öğrenci listesi görünümleri" style="display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:.7rem">
+        <a class="btn sm sec" id="viewAllStudents" href="#ogrenci-listesi">Tüm öğrenciler</a>
+        <a class="btn sm sec" id="viewRiskStudents" href="#risk-izleme">Risk izleme listesi</a>
+        <a class="btn sm ghost" href="risk-haritasi.html#yukle">Risk haritasından yerel aktarım →</a>
+      </nav>
+      <section id="risk-izleme" hidden style="scroll-margin-top:5rem;margin-bottom:.6rem" aria-labelledby="riskListHeading" tabindex="-1">
+        <h3 id="riskListHeading">Risk izleme listesi</h3>
+        <p>360° dosyasında orta veya yüksek risk olarak işaretlenen kayıtlar. Risk sınıfı bir tanı değildir; okul ekibinin değerlendirmesinin yerine geçmez. Liste şifreli bulut arşivine kopyalanmaz. Aynı tarayıcı profilini kullanan kişiler yerel kayıtları görebilir.</p>
+      </section>
       <div class="tabs" id="classTabs"></div>
 
       <div class="filters">
         <input type="search" id="searchInput" class="input grow" placeholder="Öğrenci adı, okul no, şube veya risk ara..." />
-        <select id="riskFilter">
+        <select id="riskFilter" aria-label="Risk düzeyi filtresi">
           <option value="all">Tüm Risk Düzeyleri</option>
+          <option value="watch">Orta ve Yüksek Risk</option>
           <option value="high">Yüksek Risk</option>
           <option value="med">Orta Risk</option>
           <option value="low">Düşük Risk</option>
@@ -449,6 +461,7 @@
         </select>
       </div>
 
+      <p id="visibleStudentCount" role="status" style="font-size:13px;color:var(--muted)"></p>
       <div class="student-grid" id="studentGrid"></div>
     </section>
   </main>
@@ -765,7 +778,8 @@
 
       const list = students.filter(s => {
         if (selectedClass !== 'ALL' && s.className !== selectedClass) return false;
-        if (rf !== 'all' && s.riskLevel !== rf) return false;
+        if (rf === 'watch' && s.riskLevel !== 'high' && s.riskLevel !== 'med') return false;
+        if (rf !== 'watch' && rf !== 'all' && s.riskLevel !== rf) return false;
         if (q) {
           const hay = Store.normTr(s.className + ' ' + s.schoolNo + ' ' + s.name + ' ' + (s.riskFactors || []).join(' '));
           if (!hay.includes(q)) return false;
@@ -778,8 +792,11 @@
       });
 
       const grid = $('studentGrid');
+      $('visibleStudentCount').textContent = list.length + ' kayıt gösteriliyor.';
       if (!list.length) {
-        grid.innerHTML = '<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);">Henüz öğrenci kaydı yok. Yukarıdaki 4 yöntemden biriyle liste ekleyin veya <strong>Örnek Veri Yükle</strong> butonuna basın.</div>';
+        const empty=document.createElement('p');
+        empty.textContent=students.length ? 'Bu filtreye uyan kayıt yok.' : 'Bu tarayıcıda henüz öğrenci kaydı yok. Üstten kayıt ekleyin veya risk haritasından aktarın.';
+        grid.replaceChildren(empty);
         return;
       }
 
@@ -852,7 +869,7 @@
       renderProfileRiskTags(st);
       initGradeSelectors(st);
       renderMeetingTimeline(st);
-      renderBridges(st);
+      renderBridges();
       $('profileModal').classList.add('open');
     }
 
@@ -971,12 +988,33 @@
       }));
     }
 
-    function renderBridges(st) {
-      const q = '?ogrenci=' + encodeURIComponent(st.name) + '&sinif=' + encodeURIComponent(st.className);
+    function renderBridges() {
+      // No student name, class, school number, or risk metadata in links.
       $('pBridgeLinks').innerHTML =
-        '<div class="import-card"><strong>Otomatik BEP &amp; ZEP Oluşturucu</strong><span>Öğrenci bilgileriyle BEP/ZEP formuna geçin (.docx).</span><a class="btn sm" href="otomatik-bep-olusturucu.html' + q + '">BEP Modülüne Git →</a></div>' +
-        '<div class="import-card"><strong>5395 Danışmanlık Tedbiri</strong><span>Danışmanlık tedbiri planı ve EK-1…EK-5 formları (.docx).</span><a class="btn sm" href="danismanlik-tedbiri-formlari.html' + q + '">5395 Modülüne Git →</a></div>' +
-        '<div class="import-card"><strong>Profesyonel Eğitim Koçluğu</strong><span>Haftalık ritim, deneme ve çalışma koçluğuna aktarın.</span><a class="btn sm" href="profesyonel-egitim-koclugu.html' + q + '">Koçluk Paneline Git →</a></div>';
+        '<div class="import-card"><strong>Otomatik BEP &amp; ZEP</strong><span>Şablonu açın; öğrenci bilgileri aktarılmaz.</span><a class="btn sm" href="otomatik-bep-olusturucu.html">BEP Modülüne Git →</a></div>' +
+        '<div class="import-card"><strong>5395 Danışmanlık Tedbiri</strong><span>Form taslaklarını açın; yerel kayıt burada kalır.</span><a class="btn sm" href="danismanlik-tedbiri-formlari.html">5395 Modülüne Git →</a></div>' +
+        '<div class="import-card"><strong>Profesyonel Eğitim Koçluğu</strong><span>Akademik çalışma alanını açın; PDR ve risk bilgileri aktarılmaz.</span><a class="btn sm" href="profesyonel-egitim-koclugu.html">Koçluk Paneline Git →</a></div>';
+    }
+
+    function applyStudentView(scroll){
+      const focused=location.hash==='#risk-izleme';
+      if(!focused && location.hash!=='#ogrenci-listesi')return;
+      $('riskFilter').value=focused?'watch':'all';
+      $('risk-izleme').hidden=!focused;
+      $('viewRiskStudents').toggleAttribute('aria-current',focused);
+      if(focused)$('viewRiskStudents').setAttribute('aria-current','true');
+      else $('viewAllStudents').setAttribute('aria-current','true');
+      if(focused)$('viewAllStudents').removeAttribute('aria-current');
+      selectedClass='ALL';
+      $('searchInput').value='';
+      renderAll();
+      const heading=$(focused?'risk-izleme':'ogrenci-listesi');
+      if(scroll)heading.focus({preventScroll:true});
+      if(scroll || focused)heading.scrollIntoView({block:'start'});
+    }
+    window.addEventListener('hashchange',()=>applyStudentView(true));
+    for(const id of ['viewAllStudents','viewRiskStudents']){
+      $(id).addEventListener('click',e=>{if(location.hash===e.currentTarget.hash)applyStudentView(true);});
     }
 
     // Wire events
@@ -1249,7 +1287,8 @@
         if (r.ok) curriculum = await r.json();
       } catch (_) {}
       appState = await Store.load();
-      renderAll();
+      if(location.hash==='#risk-izleme'||location.hash==='#ogrenci-listesi')applyStudentView(false);
+      else renderAll();
     })();
   })();
   </script>

@@ -681,6 +681,8 @@
         <a href="#ozet">Okul Özeti</a>
         <a href="#siniflar">Sınıf Analizleri</a>
         <a href="#ogrenciler">Tespit Edilen Öğrenciler</a>
+        <a href="pdr-ogrenci-merkezi.html#risk-izleme">360° Risk İzleme</a>
+        <a href="panel.html#ogrenci-merkezi">Üye Paneli</a>
       </nav>
     </div>
   </header>
@@ -718,8 +720,9 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn sm" id="btnSaveAnalysis">Analizi Kaydet</button>
-          <button type="button" class="btn sm secondary" id="btnSyncPdr">360° PDR Merkezine Aktar →</button>
-          <button type="button" class="btn sm secondary" id="btnSyncCoach">Pro Koçluğa Aktar →</button>
+          <button type="button" class="btn sm secondary" id="btnSyncPdr">Orta/Yüksek Risklileri 360° Yerel Listeye Aktar</button>
+          <button type="button" class="btn sm secondary" id="btnSyncPdrAll">Tüm Listeyi 360° Yerel Arşive Aktar</button>
+          <a class="btn sm secondary" href="profesyonel-egitim-koclugu.html">Koçluğa Geç (Veri Aktarmaz) →</a>
           <button type="button" class="btn sm secondary" id="btnLoadDemo">Örnek Kurgusal Veri Yükle</button>
           <button type="button" class="btn sm ghost" id="btnAddManual">+ Öğrenci Ekle</button>
           <button type="button" class="btn sm ghost" id="btnClearAll">Temizle</button>
@@ -2087,64 +2090,29 @@
         });
       }
 
-      const syncPdrBtn = document.getElementById('btnSyncPdr');
-      if (syncPdrBtn) {
-        syncPdrBtn.addEventListener('click', async () => {
-          if (!state.students.length) {
-            showToast('Aktarılacak öğrenci kaydı bulunmuyor.');
-            return;
-          }
-          if (!window.KapsaPdrStore) {
-            showToast('PDR deposu yüklenemedi.');
-            return;
-          }
-          const res = await window.KapsaPdrStore.syncFromRiskMap(state.students);
-          showToast(res.added + ' yeni, ' + res.updated + ' güncellenen kayıt 360° PDR Merkezine aktarıldı!');
-          setTimeout(() => { window.location.href = 'pdr-ogrenci-merkezi.html'; }, 700);
-        });
+      async function transferToLocalPdr(onlyRisk){
+        const records=state.students.filter(s=>!/^d\d+$/.test(String(s.id||'')) && (!onlyRisk || ['high','med'].includes(s.level)));
+        if(!records.length){showToast(onlyRisk?'Aktarılacak orta/yüksek riskli kayıt yok. Örnek kayıtlar aktarılmaz.':'Aktarılacak kayıt yok. Örnek kayıtlar aktarılmaz.');return;}
+        if(!window.KapsaPdrStore){showToast('Yerel 360° deposu yüklenemedi.');return;}
+        if(!window.confirm(records.length+' kayıt bu tarayıcıdaki 360° listesine kaydedilsin mi? Buluta veya koçluk alanına gönderilmez.'))return;
+        const buttons=['btnSyncPdr','btnSyncPdrAll'].map(id=>document.getElementById(id));
+        buttons.forEach(x=>x.disabled=true);
+        try{
+          const store=window.KapsaPdrStore;
+          await store.syncFromRiskMap(records);
+          const saved=await store.load();
+          const index=new Map(saved.students.map(row=>[store.normTr(store.normalizeClass(row.className))+'|'+store.normTr(row.name),row]));
+          if(!records.every(row=>{
+            const entry=index.get(store.normTr(store.normalizeClass(row.className))+'|'+store.normTr(row.name));
+            return entry && (!onlyRisk || ['high','med'].includes(entry.riskLevel));
+          }))throw Error('Kayıt doğrulanamadı');
+          window.location.assign('pdr-ogrenci-merkezi.html'+(onlyRisk?'#risk-izleme':'#ogrenci-listesi'));
+        }catch(_){showToast('Yerel aktarım yapılamadı. Tarayıcı depolamasını kontrol edin.');}
+        finally{buttons.forEach(x=>x.disabled=false);}
       }
-
-      const syncCoachBtn = document.getElementById('btnSyncCoach');
-      if (syncCoachBtn) {
-        syncCoachBtn.addEventListener('click', () => {
-          if (!state.students.length) {
-            showToast('Aktarılacak öğrenci kaydı bulunmuyor.');
-            return;
-          }
-          try {
-            const KEY = 'kr_kocluk_ogrenciler_v1';
-            let existing = [];
-            try { existing = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) { existing = []; }
-            if (!Array.isArray(existing)) existing = [];
-            let added = 0;
-            state.students.forEach(s => {
-              const nm = String(s.name || '').trim();
-              const cls = String(s.className || 'GENEL').trim().toUpperCase();
-              if (!nm) return;
-              const factorsTxt = (s.factors || []).map(f => f.label || f).join(', ');
-              const found = existing.find(x => x.name.toLowerCase() === nm.toLowerCase() && x.className === cls);
-              if (found) {
-                found.riskLevel = s.level || found.riskLevel;
-                if (factorsTxt) found.riskNote = factorsTxt;
-              } else {
-                existing.push({
-                  id: 'rk_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-                  name: nm, className: cls, no: '', parentPhone: '', disability: /bep|özel eğitim/i.test(factorsTxt) ? 'Hafif Zihinsel' : 'Yok',
-                  siblings: '', mother: '', father: '',
-                  riskLevel: s.level || 'med', riskNote: factorsTxt,
-                  trial: '', trials: [], written: '', writtenRows: [], target: '',
-                  metDone: false, metDate: '', schedule: []
-                });
-                added++;
-              }
-            });
-            localStorage.setItem(KEY, JSON.stringify(existing));
-            showToast(added + ' yeni öğrenci Pro Koçluk Arşivine aktarıldı!');
-            setTimeout(() => { window.location.href = 'profesyonel-egitim-koclugu.html'; }, 600);
-          } catch (_) {
-            showToast('Aktarım sırasında hata oluştu.');
-          }
-        });
+      for(const id of ['btnSyncPdr','btnSyncPdrAll']){
+        const button=document.getElementById(id);
+        button.addEventListener('click',()=>transferToLocalPdr(id==='btnSyncPdr'));
       }
 
       // Initial boot: restore saved analysis if available, otherwise demo data
