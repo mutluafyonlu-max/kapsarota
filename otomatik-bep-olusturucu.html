@@ -615,7 +615,20 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     </details>
 
     <h3 style="margin-top:20px" id="step2Title">2. Adım · Öğrenme Çıktılarını 1–5 Arası Puanlayın</h3>
-    <div class="note" style="margin:8px 0 12px"><strong>1–5 Puanlama Ölçütü ve Otomatik Hedef Karar Kuralı:</strong><br>• <strong>1 Puan (%0–20):</strong> Beceriyi sergileyemez; tam model ve fiziksel/görsel destek gerekir → <em>6 haftalık öncelikli hedefe eklenir.</em><br>• <strong>2 Puan (%21–40):</strong> Yoğun ipucu ve modelleme ile başlatır → <em>6 haftalık öncelikli hedefe eklenir.</em><br>• <strong>3 Puan (%41–60):</strong> Sözel veya görsel ipucuyla uygular → <em>4 haftalık öncelikli hedefe eklenir.</em><br>• <strong>4 Puan (%61–79):</strong> Kısmen bağımsız yapar → <em>Güçlü yanlara yazılır, pekiştirme önerilir.</em><br>• <strong>5 Puan (%80+):</strong> İki ardışık gözlemde bağımsız yapar → <em>Ölçüt karşılandığı için hedefe eklenmez.</em></div><div class="legend">
+    <div class="note" style="margin:8px 0 12px"><strong>1–5 Puanlama Ölçütü ve Otomatik Hedef Karar Kuralı:</strong><br>• <strong>1 Puan (%0–20):</strong> Beceriyi sergileyemez; tam model ve fiziksel/görsel destek gerekir → <em>6 haftalık öncelikli hedefe eklenir.</em><br>• <strong>2 Puan (%21–40):</strong> Yoğun ipucu ve modelleme ile başlatır → <em>6 haftalık öncelikli hedefe eklenir.</em><br>• <strong>3 Puan (%41–60):</strong> Sözel veya görsel ipucuyla uygular → <em>4 haftalık öncelikli hedefe eklenir.</em><br>• <strong>4 Puan (%61–79):</strong> Kısmen bağımsız yapar → <em>Güçlü yanlara yazılır, pekiştirme önerilir.</em><br>• <strong>5 Puan (%80+):</strong> İki ardışık gözlemde bağımsız yapar → <em>Ölçüt karşılandığı için hedefe eklenmez.</em></div>
+    <div id="krBepObsEvidence" style="background:#fff8fc;border:1px solid #e4c7d8;border-radius:12px;padding:12px 14px;margin:0 0 12px;">
+      <strong style="color:#481332;font-size:13.5px;display:block;margin-bottom:6px;">📋 Gerçek Gözlem Verisi &amp; Performans Kanıtı (1–5 Puan Dayanağı)</strong>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;">
+        <input id="bepObsDate" type="date" aria-label="Gözlem tarihi" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />
+        <select id="bepObsTool" aria-label="Ölçme aracı" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">
+          <option value="Sınıf İçi Yapılandırılmış Gözlem">Ölçme Aracı: Sınıf İçi Gözlem</option>
+          <option value="Kaba Değerlendirme Çalışma Kâğıdı">Ölçme Aracı: Kaba Değerlendirme Kâğıdı</option>
+          <option value="Okuma / Yazma Hız & Hata Kaydı">Ölçme Aracı: Okuma/Yazma Hata Kaydı</option>
+          <option value="Kontrol Listesi (2 Ardışık Oturum)">Ölçme Aracı: Kontrol Listesi (2 Oturum)</option>
+        </select>
+        <input id="bepObsNote" type="text" placeholder="Somut gözlem kanıtı (ör. 10 sorudan 3'ünü sözel ipucuyla çözdü, 42 kelime/dk okudu)..." style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;grid-column:span 2;" />
+      </div>
+    </div><div class="legend">
       <span><strong>1:</strong> Tam destek gerekir</span>
       <span><strong>2:</strong> Model / yoğun ipucu</span>
       <span><strong>3:</strong> Sözel / görsel ipucuyla yapar</span>

@@ -139,13 +139,13 @@
                  String(cs.className || '').trim().toUpperCase() === cls;
         });
         if (!exists) {
-          const riskCount = Array.isArray(ps.risks) ? ps.risks.length : 0;
+          // Gizlilik Sınırı: Hassas PDR / 5395 / Risk detayları ve görüşme notları koçluk ekranına AKTARILMAZ.
           coachList.push({
             id: ps.id || ('pdr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
-            name: name, className: cls, schoolNo: ps.schoolNo || '', parentPhone: ps.parentPhone || '',
-            needLevel: ps.needLevel || 'Yok / Genel',
-            risk: riskCount >= 3 ? 'Yüksek Risk' : (riskCount >= 1 ? 'Orta Risk' : 'Yok'),
-            written: '', trial: '', meetings: Array.isArray(ps.meetings) ? ps.meetings : [],
+            name: name, className: cls, schoolNo: ps.schoolNo || '', parentPhone: '',
+            needLevel: 'Yok / Genel',
+            risk: 'Yok',
+            written: '', trial: '', meetings: [],
             updatedAt: new Date().toISOString()
           });
           added++;
