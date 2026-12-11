@@ -558,7 +558,8 @@
     }
   </style>
 <link rel="stylesheet" href="kr-kocluk-workspace.css">
-<script src="kr-kocluk-workspace.js" defer></script>
+<script src="kr-calisma-uyarilari.js?v=1"></script>
+<script src="kr-kocluk-workspace.js?v=2" defer></script>
 </head>
 <body data-academic-coaching="true">
 
@@ -724,7 +725,8 @@
             <h2>Haftalık Okul Ders Programı Girişi (Pazartesi – Cuma)</h2>
             <p class="card-sub">Öğrencinin o gün okulda gördüğü derslere dokunun; sistem akşam ilk bloklara <strong>aynı gün tekrar</strong> olarak o dersleri yerleştirir.</p>
           </div>
-          <button type="button" class="btn" id="btnGeneratePlan">Ders Programına Göre Çalışma Planını Oluştur →</button>
+          <div id="legacyScoreEditor" style="margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px"></div>
+            <button type="button" class="btn" id="btnGeneratePlan">Ders Programına Göre Çalışma Planını Oluştur →</button>
         </div>
 
         <div class="school-grid" id="schoolGrid"></div>
@@ -821,7 +823,8 @@
         <div class="card-head">
           <div>
             <h2>Kişiye Özel Haftalık Çalışma Programı</h2>
-            <p class="card-sub" id="planSubtitle">Okul ders programına göre aynı gün tekrar, öncelikli ders soru çözümü ve hafta sonu deneme döngüsüyle oluşturuldu.</p>
+            <p class="card-sub" id="planSubtitle">Okul ders programına göre çalışma planı.</p>
+            <div id="legacyScoreWarnings" aria-live="polite"></div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn sm secondary" id="btnRegenerate">Planı Yeniden Hesapla</button>
@@ -1062,6 +1065,7 @@
       'use strict';
 
       const STORAGE_KEY = 'kapsarota_kocluk_studyo_v1';
+      const scores = window.KR_CALISMA_UYARILARI;
 
       const TRACK_SUBJECTS = {
         LGS: ['Matematik', 'Türkçe', 'Fen Bilimleri', 'İnkılap Tarihi', 'İngilizce', 'Din Kültürü'],
@@ -1114,6 +1118,28 @@
         notes: {goal:'', coach:'', parent:'', nextDate:'', coachName:''}
       };
 
+      let mountedScoreKey=null;
+      function legacyKey(){
+        const name=String(state.profile.name||'').trim().toUpperCase();
+        return /^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(name)&&!/\d{11}/.test(name) ? name+'|'+state.profile.track : '';
+      }
+      function legacyRows(){
+        return (Array.isArray(state.scoreProfiles) ? state.scoreProfiles : []).find(x=>x.key===legacyKey())?.rows || [];
+      }
+      function mountLegacyScores(){
+        const target=document.getElementById('legacyScoreEditor'), current=legacyKey();
+        if(current===mountedScoreKey)return;
+        mountedScoreKey=current;
+        if(!current){target.textContent='Yazılı ve deneme sonucu eklemek için OGR-8A-01 gibi bir öğrenci kodu girin.';return;}
+        scores.mount(target,legacyRows(),next=>{
+          if(legacyKey()!==current)return false;
+          const old=state.scoreProfiles;
+          state.scoreProfiles=(Array.isArray(old)?old:[]).filter(x=>x.key!==current).concat({key:current,rows:next});
+          try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(_){state.scoreProfiles=old;return false;}
+          generateWeeklyPlan();renderAll();
+          return true;
+        });
+      }
       let studyDistChart = null;
       let netTrendChart = null;
 
@@ -1166,7 +1192,9 @@
       // Generate smart weekly plan from school schedule + priorities
       function generateWeeklyPlan() {
         const subjects = TRACK_SUBJECTS[state.profile.track] || TRACK_SUBJECTS.LGS;
-        const priorities = state.prioritySubjects.length ? state.prioritySubjects : [subjects[0]];
+        const flags=scores.analyze(legacyRows()).alerts.slice(0,3);
+        const priorities=[...new Map([...flags.map(a=>a.subject),...(state.prioritySubjects.length ? state.prioritySubjects : [subjects[0]])].map(name=>[scores.key(name),name])).values()];
+        const flagMap=new Map(flags.map(a=>[scores.key(a.subject),a]));
         const blockLen = Number(state.profile.blockLen) || 40;
         const breakLen = blockLen === 25 ? 5 : 10;
         const baseBlocks = Number(state.profile.dailyBlocks) || 4;
@@ -1207,7 +1235,7 @@
             const endT = addMinutes(cursorTime, blockLen);
             let subj, type, typeLabel, detail, qCount;
 
-            if (i < Math.min(2, schoolSubjs.length)) {
+            if (i < Math.min(flags.length ? effectiveBlocks - 1 : effectiveBlocks, 2, schoolSubjs.length)) {
               // SAME-DAY REVIEW RULE: Review what was taught at school today
               subj = schoolSubjs[i];
               type = 'tekrar';
@@ -1226,6 +1254,12 @@
                 ? 'Eksik konu çalışması + 20 kazanım sorusu'
                 : 'Yeni nesil soru çözümü (25–30 soru) + yanlış analizi';
               qCount = period === 'konu' ? 20 : 28;
+              const flag=flagMap.get(scores.key(subj));
+              if(flag){
+                typeLabel=flag.written && flag.exam ? 'Yazılı + deneme odağı' : flag.written ? 'Yazılı odağı' : 'Deneme odağı';
+                detail=flag.action;
+                qCount=0; // Time/strategy, not an inferred question quota.
+              }
             }
 
             blocks.push({
@@ -1471,6 +1505,7 @@
         });
 
         state.weeklyPlan = plan;
+        state.assessmentPlanKey=legacyKey();
         saveState();
       }
 
@@ -1606,6 +1641,9 @@
 
       // Render Weekly Study Plan & Charts
       function renderPlanAndInsights() {
+        const current=legacyKey(), target=document.getElementById('legacyScoreWarnings');
+        if(state.weeklyPlan.length && state.assessmentPlanKey!==current && current && legacyRows().length)generateWeeklyPlan();
+        scores.warnings(target, scores.analyze(legacyRows()));
         const grid = document.getElementById('planGrid');
         const allBlocks = [];
 
@@ -1891,6 +1929,7 @@
           '<h1>HAFTALIK EĞİTİM KOÇLUĞU VE ÇALIŞMA PROGRAMI</h1>' +
           '<p><strong>Öğrenci:</strong> ' + escapeHtml(state.profile.name) + ' &nbsp;|&nbsp; <strong>Sınav:</strong> ' + escapeHtml(state.profile.track) + ' &nbsp;|&nbsp; <strong>Hedef:</strong> ' + escapeHtml(state.profile.goal) + ' &nbsp;|&nbsp; <strong>Tarih:</strong> ' + today + '</p>' +
           '<p><strong>Öncelikli Dersler:</strong> ' + escapeHtml(state.prioritySubjects.join(', ')) + ' &nbsp;|&nbsp; <strong>Haftalık Sözleşme Hedefi:</strong> ' + escapeHtml(state.notes.goal) + '</p>' +
+          '<h2>Akademik çalışma uyarıları</h2>' + scores.lines(scores.analyze(legacyRows())).map(x=>'<p>'+escapeHtml(x)+'</p>').join('') +
           '<h2>Okul Ders Programına Göre Haftalık Çalışma Takvimi</h2>' +
           '<table><thead><tr><th>Gün &amp; Okul Dersleri</th><th>Planlanan Çalışma Blokları (Tamamlananları İşaretleyin)</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
           '<table class="sign"><tr><td><strong>Öğrenci</strong><br><br>İmza</td><td><strong>' + escapeHtml(state.notes.coachName || 'Eğitim Koçu / PDR') + '</strong><br><br>İmza</td><td><strong>Veli</strong><br><br>İmza</td></tr></table>' +
@@ -1910,6 +1949,7 @@
       }
 
       function renderAll() {
+        mountLegacyScores();
         renderProfileAndSchool();
         renderPlanAndInsights();
         renderExams();

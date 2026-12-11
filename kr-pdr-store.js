@@ -118,6 +118,7 @@
       pdrNote: String(raw.pdrNote || ''),
       outcomes: raw.outcomes && typeof raw.outcomes === 'object' ? raw.outcomes : {},
       studyPlan: raw.studyPlan || null,
+      academicScores: Array.isArray(raw.academicScores) ? raw.academicScores.slice(0,40).map(x=>({subject:x?.subject,grade:x?.grade,net:x?.net,total:x?.total,goal:x?.goal})) : [],
       meetings: Array.isArray(raw.meetings) ? raw.meetings : [],
       createdAt: raw.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString()
