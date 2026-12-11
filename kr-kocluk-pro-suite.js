@@ -1062,6 +1062,106 @@
 
     await populate();
     global.addEventListener('kr:studentsImported', populate);
+
+    // Açılır Pencere (Modal) Öğrenci Listesi: Risk Haritası / 360° Okul Öğrencileri / Manuel Ekle
+    const quickBar = document.getElementById('krCoachQuickBar');
+    if (quickBar && !document.getElementById('krOpenStuModalBtn')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'krOpenStuModalBtn';
+      btn.className = 'krp-btn';
+      btn.style.marginBottom = '8px';
+      btn.textContent = '📋 Öğrenci Listesi Penceresini Aç (Risk Haritası / 360° / Manuel)';
+      sel.parentNode.insertBefore(btn, sel);
+
+      const modal = document.createElement('div');
+      modal.id = 'krStuPickerModal';
+      modal.className = 'krp-modal-bg';
+      modal.innerHTML =
+        '<div class="krp-modal" style="max-width:560px;max-height:85vh;display:flex;flex-direction:column;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+            '<h3 style="margin:0;color:#481332;font-size:16px;">📋 Öğrenci Listesi Seç &amp; Manuel Ekle</h3>' +
+            '<button type="button" id="krCloseStuModal" style="border:none;background:none;font-size:18px;cursor:pointer;color:#5c5161;">✕</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
+            '<button type="button" class="krp-btn" data-mtab="school">🏫 360° Okul Öğrencileri</button>' +
+            '<button type="button" class="krp-btn sec" data-mtab="risk">⚠️ Risk Haritası</button>' +
+            '<button type="button" class="krp-btn sec" data-mtab="manual">➕ Manuel Ekle</button>' +
+          '</div>' +
+          '<div id="krStuModalBody" style="overflow:auto;flex:1;min-height:180px;"></div>' +
+        '</div>';
+      document.body.appendChild(modal);
+
+      let activeMTab = 'school';
+      async function renderModalBody() {
+        const body = document.getElementById('krStuModalBody');
+        modal.querySelectorAll('button[data-mtab]').forEach(function (b) {
+          b.className = b.getAttribute('data-mtab') === activeMTab ? 'krp-btn' : 'krp-btn sec';
+        });
+        if (activeMTab === 'manual') {
+          body.innerHTML =
+            '<div class="krp-grid" style="margin-bottom:8px;">' +
+              '<input id="krMAddCls" class="krp-inp" placeholder="Şube (ör. 8/A)" value="8/A" />' +
+              '<input id="krMAddNo" class="krp-inp" placeholder="Okul No (opsiyonel)" />' +
+              '<input id="krMAddName" class="krp-inp" placeholder="Öğrenci Adı Soyadı" />' +
+            '</div>' +
+            '<button type="button" id="krMAddSave" class="krp-btn">✅ Kaydet ve Öğrenciyi Seç</button>';
+          document.getElementById('krMAddSave').addEventListener('click', function () {
+            const n = (document.getElementById('krMAddName').value || '').trim();
+            const c = (document.getElementById('krMAddCls').value || '8/A').trim().toUpperCase();
+            if (!n) return;
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(COACH_KEY) || '[]'); } catch (_) {}
+            if (!Array.isArray(list)) list = [];
+            list.push({ id: 'man_' + Date.now(), name: n, className: c, schoolNo: (document.getElementById('krMAddNo').value || '').trim(), parentPhone: '', needLevel: 'Yok / Genel', risk: 'Yok', written: '', trial: '', meetings: [], updatedAt: new Date().toISOString() });
+            localStorage.setItem(COACH_KEY, JSON.stringify(list));
+            global.dispatchEvent(new CustomEvent('kr:studentsImported', { detail: { count: 1 } }));
+            selectStudent(n, c);
+          });
+          return;
+        }
+        let items = [];
+        if (activeMTab === 'risk') {
+          let pdr = [];
+          try { if (global.KRPDRStore && global.KRPDRStore.getAll) pdr = await global.KRPDRStore.getAll(); } catch (_) {}
+          items = (pdr || []).filter(function (s) { return (Array.isArray(s.risks) && s.risks.length > 0) || (s.risk && s.risk !== 'Yok'); });
+        } else {
+          try { items = JSON.parse(localStorage.getItem(COACH_KEY) || '[]'); } catch (_) {}
+        }
+        if (!items.length) {
+          body.innerHTML = '<div style="font-size:13px;color:#5c5161;padding:12px 0;">Bu listede henüz kayıtlı öğrenci yok. <strong>PDF / Excel / Tarama</strong> yükleyebilir veya <strong>Manuel Ekle</strong> sekmesini kullanabilirsiniz.</div>';
+          return;
+        }
+        body.innerHTML = items.map(function (s, idx) {
+          return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #f1e6ed;">' +
+            '<div><strong style="color:#2b2030;font-size:13px;">' + esc(s.name) + '</strong> <span style="font-size:11.5px;color:#761c4c;background:#faeef4;padding:2px 7px;border-radius:999px;font-weight:700;">' + esc(s.className || 'GENEL') + '</span></div>' +
+            '<button type="button" class="krp-btn sec kr-pick-st" data-n="' + esc(s.name) + '" data-c="' + esc(s.className || '') + '" style="padding:4px 10px;font-size:12px;">Seç</button>' +
+          '</div>';
+        }).join('');
+        body.querySelectorAll('.kr-pick-st').forEach(function (pb) {
+          pb.addEventListener('click', function () {
+            selectStudent(pb.getAttribute('data-n'), pb.getAttribute('data-c'));
+          });
+        });
+      }
+
+      function selectStudent(n, c) {
+        const full = n + (c ? ' (' + c + ')' : '');
+        const qcName = document.getElementById('qcName');
+        const stName = document.getElementById('stName');
+        if (qcName) qcName.value = full;
+        if (stName) { stName.value = full; stName.dispatchEvent(new Event('change', { bubbles: true })); }
+        modal.classList.remove('open');
+        global.dispatchEvent(new CustomEvent('kr:activeStudentChanged'));
+      }
+
+      btn.addEventListener('click', function () { modal.classList.add('open'); renderModalBody(); });
+      document.getElementById('krCloseStuModal').addEventListener('click', function () { modal.classList.remove('open'); });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+      modal.querySelectorAll('button[data-mtab]').forEach(function (b) {
+        b.addEventListener('click', function () { activeMTab = b.getAttribute('data-mtab'); renderModalBody(); });
+      });
+    }
   }
 
   // 12) Çalışma Planı Altı: Kurumsal Öğrenci & Veli Bilgilendirmesi + Motivasyon Sözü + Gözden Geçir & Yazdır
