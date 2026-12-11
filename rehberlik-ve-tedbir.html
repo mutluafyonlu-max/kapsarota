@@ -236,6 +236,21 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     </div>
   </div>
 
+  <!-- TOPLU SINIF & ÖĞRENCİ LİSTESİ YÜKLEME (PDF / TARAMA OCR / WORD / MANUEL) -->
+  <section id="toplu-sinif-yukle" aria-label="Toplu Sınıf ve Öğrenci Listesi Yükleme" style="margin-bottom:18px;">
+    <div id="krRehberlikImporter"></div>
+    <script src="kr-pdr-store.js"></script>
+    <script src="kr-list-importer.js"></script>
+    <script>
+      if (window.KRListImporter) {
+        window.KRListImporter.mount('krRehberlikImporter', {
+          title: 'PDF / Tarama (OCR) / Word (.docx) ile Sınıf Listesi Yükle — Otomatik Görüşme & Ders Programı Listesi',
+          showRoster: true
+        });
+      }
+    </script>
+  </section>
+
   <!-- BÖLÜM 1 & 2: CANLI ARAMA, KATEGORİ FİLTRESİ VE 8 ÇEKİRDEK ÜYELİKSİZ PDR ARACI -->
   <section id="cekirdek-araclar" aria-labelledby="cekirdekBaslik">
     <span id="toplantilar"></span>

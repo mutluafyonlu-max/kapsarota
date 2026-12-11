@@ -736,6 +736,17 @@
       }
     </style>
 
+    <div id="krCoachListImporter"></div>
+    <script src="kr-list-importer.js"></script>
+    <script>
+      if (window.KRListImporter) {
+        window.KRListImporter.mount('krCoachListImporter', {
+          title: 'PDF / Tarama (OCR) / Word (.docx) ile Toplu Sınıf & Öğrenci Listesi Yükle',
+          showRoster: false
+        });
+      }
+    </script>
+
     <section id="krCoachRegPanel">
       <div class="cr-toolbar">
         <div>
@@ -889,6 +900,7 @@
       let students=[];
       function load(){ try{ const r=localStorage.getItem(KEY); if(r){ const p=JSON.parse(r); if(Array.isArray(p)) students=p; } }catch(_){} }
       function save(){ try{ localStorage.setItem(KEY, JSON.stringify(students)); }catch(_){} }
+      window.addEventListener('kr:studentsImported', ()=>{ load(); if(typeof render==='function') render(); });
 
       function computePlan(s){
         const writtenNums=(String(s.written||'').match(/\b\d{2,3}\b/g)||[]).map(Number).filter(n=>n<=100);
