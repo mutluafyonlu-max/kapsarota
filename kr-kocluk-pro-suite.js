@@ -384,11 +384,22 @@
       const target = Math.max(1, Number(document.getElementById('krTargetNet').value) || 75);
       const pct = Math.min(100, Math.round((total / target) * 100));
       const diff = Math.max(0, target - total).toFixed(2);
+      // Tahmini LGS Puanı (Türkçe/Mat/Fen x4, İnkılap/İng/Din x1; max 270 ağırlıklı net -> 190..500 bandı)
+      const wNet = (branches['Türkçe'].net * 4) + (branches['Matematik'].net * 4) + (branches['Fen Bilimleri'].net * 4) +
+                   (branches['İnkılap Tarihi'].net * 1) + (branches['İngilizce'].net * 1) + (branches['Din Kültürü'].net * 1);
+      const lgsEst = total > 0 ? Math.min(500, Math.max(190, 190 + (wNet / 270) * 310)) : 0;
+      let band = '';
+      if (lgsEst >= 465) band = 'Afyonkarahisar Süleyman Demirel Fen Lisesi bandı';
+      else if (lgsEst >= 435) band = 'Kamil Miras AL bandı (Fen Lisesi için +' + (465 - lgsEst).toFixed(1) + ' puan)';
+      else if (lgsEst >= 405) band = 'Osman Gazi AL bandı (Kamil Miras için +' + (435 - lgsEst).toFixed(1) + ' puan)';
+      else if (lgsEst >= 375) band = 'Recep Tayyip Erdoğan AL / Proje AİHL bandı';
+      else if (lgsEst > 0) band = 'Temel güçlendirme & OBP destekli yerleştirme bandı';
       document.getElementById('krCurrentNet').value = total.toFixed(2);
       document.getElementById('krNetBar').style.width = pct + '%';
-      document.getElementById('krNetStat').textContent =
-        'Hedef Net: ' + target + ' | Güncel Net: ' + total.toFixed(2) + ' (%' + pct + ') — Hedefe Kalan: ' + diff + ' net';
-      return { total: Number(total.toFixed(2)), target: target, branches: branches };
+      document.getElementById('krNetStat').innerHTML =
+        'Hedef Net: <strong>' + target + '</strong> | Güncel Net: <strong>' + total.toFixed(2) + '</strong> (%' + pct + ') — Hedefe Kalan: <strong>' + diff + ' net</strong>' +
+        (lgsEst > 0 ? '<br><span style="color:#761c4c;">🧮 Tahmini LGS Puanı: <strong>' + lgsEst.toFixed(1) + ' / 500</strong> · ' + band + ' <em style="color:#5c5161;font-weight:500;">(MEB standart sapmasına göre yaklaşıktır)</em></span>' : '');
+      return { total: Number(total.toFixed(2)), target: target, lgsEst: Number(lgsEst.toFixed(1)), branches: branches };
     }
     box.querySelectorAll('.kr-bd,.kr-by,.kr-bb,#krTargetNet').forEach(function (inp) { inp.addEventListener('input', calcNets); });
 
@@ -1227,6 +1238,106 @@
     });
   }
 
+  // 13) Koçluk Seans & Randevu Ajandası (Tab 4 — Bugün Görüşülecekler + Yaklaşan Randevular)
+  function mountCoachingAgenda() {
+    const view4 = document.getElementById('view-gorusme');
+    if (!view4 || document.getElementById('krAgendaBox')) return;
+    const AGENDA_KEY = 'kr_kocluk_ajanda_v1';
+
+    function loadAg() {
+      try { const a = JSON.parse(localStorage.getItem(AGENDA_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+    }
+    function saveAg(a) { try { localStorage.setItem(AGENDA_KEY, JSON.stringify(a)); } catch (_) {} }
+
+    const box = document.createElement('div');
+    box.id = 'krAgendaBox';
+    box.className = 'krp-box';
+    box.innerHTML =
+      '<div class="krp-title" style="justify-content:space-between;">' +
+        '<span>🗓️ Koçluk Seans &amp; Randevu Ajandası (Tüm Öğrenciler)</span>' +
+        '<span id="krTodayBadge" style="font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:#faeef4;color:#761c4c;">Bugün: 0</span>' +
+      '</div>' +
+      '<div class="krp-grid" style="margin-bottom:8px;">' +
+        '<input id="krAgStu" class="krp-inp" placeholder="Öğrenci Adı & Şube (ör. 8/A Mert)" />' +
+        '<input id="krAgDate" type="date" class="krp-inp" />' +
+        '<input id="krAgTime" type="time" class="krp-inp" value="14:30" />' +
+        '<input id="krAgNote" class="krp-inp" placeholder="Görüşme konusu (ör. Deneme analizi)" />' +
+      '</div>' +
+      '<button type="button" id="krAgAddBtn" class="krp-btn" style="margin-bottom:10px;">+ Randevu Ekle</button>' +
+      '<div id="krAgList" style="border-top:1px solid #f1e6ed;padding-top:8px;"></div>';
+
+    view4.insertBefore(box, view4.firstChild);
+    document.getElementById('krAgDate').value = new Date().toISOString().slice(0, 10);
+
+    function renderAg() {
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const list = loadAg().sort(function (a, b) { return (a.date + a.time).localeCompare(b.date + b.time); });
+      const todayCnt = list.filter(function (x) { return !x.done && x.date === todayIso; }).length;
+      const badge = document.getElementById('krTodayBadge');
+      badge.textContent = todayCnt ? ('🔔 Bugün Görüşülecek: ' + todayCnt) : 'Bugün: 0 randevu';
+      badge.style.background = todayCnt ? '#fee2e2' : '#faeef4';
+      badge.style.color = todayCnt ? '#991b1b' : '#761c4c';
+
+      const wrap = document.getElementById('krAgList');
+      if (!list.length) {
+        wrap.innerHTML = '<div style="font-size:12.5px;color:#5c5161;">Henüz planlanmış koçluk randevusu yok. Yukarıdan yeni seans ekleyebilirsiniz.</div>';
+        return;
+      }
+      wrap.innerHTML = list.map(function (it, idx) {
+        const isToday = it.date === todayIso && !it.done;
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 9px;border-bottom:1px solid #f5ebf1;background:' + (isToday ? '#fff8fc' : '#fff') + ';border-radius:8px;">' +
+          '<div style="font-size:12.5px;' + (it.done ? 'text-decoration:line-through;color:#94a3b8;' : 'color:#2b2030;') + '">' +
+            '<strong>' + esc(it.date) + ' ' + esc(it.time || '') + '</strong> · <strong>' + esc(it.student) + '</strong>' +
+            (it.note ? ' — ' + esc(it.note) : '') +
+            (isToday ? ' <span style="font-size:11px;font-weight:700;color:#b91c1c;">[BUGÜN]</span>' : '') +
+          '</div>' +
+          '<div style="display:flex;gap:5px;">' +
+            '<button type="button" class="krp-btn sec kr-ag-done" data-i="' + idx + '" style="padding:3px 8px;font-size:11.5px;">' + (it.done ? 'Geri Al' : '✅ Yapıldı') + '</button>' +
+            '<button type="button" class="krp-btn sec kr-ag-del" data-i="' + idx + '" style="padding:3px 8px;font-size:11.5px;color:#b91c1c;border-color:#fca5a5;">✕</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      wrap.querySelectorAll('.kr-ag-done').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const arr = loadAg();
+          const item = arr[Number(b.getAttribute('data-i'))];
+          if (item) {
+            item.done = !item.done;
+            saveAg(arr);
+            if (item.done && global.KRActivityLog) {
+              global.KRActivityLog.record({ module: 'Koçluk Ajandası', icon: '🗓️', student: item.student, summary: item.student + ' ile 1-1 koçluk seansı tamamlandı', href: 'profesyonel-egitim-koclugu.html' });
+            }
+            renderAg();
+          }
+        });
+      });
+      wrap.querySelectorAll('.kr-ag-del').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const arr = loadAg();
+          arr.splice(Number(b.getAttribute('data-i')), 1);
+          saveAg(arr);
+          renderAg();
+        });
+      });
+    }
+
+    document.getElementById('krAgAddBtn').addEventListener('click', function () {
+      const stu = (document.getElementById('krAgStu').value || '').trim() ||
+                  (document.getElementById('stName') && document.getElementById('stName').value.trim()) || 'Öğrenci';
+      const date = document.getElementById('krAgDate').value || new Date().toISOString().slice(0, 10);
+      const time = document.getElementById('krAgTime').value || '14:30';
+      const note = (document.getElementById('krAgNote').value || '').trim();
+      const arr = loadAg();
+      arr.push({ student: stu, date: date, time: time, note: note, done: false });
+      saveAg(arr);
+      document.getElementById('krAgNote').value = '';
+      renderAg();
+    });
+
+    renderAg();
+  }
+
   function init() {
     injectStyles();
     enhanceWorkspaceTabs();
@@ -1236,6 +1347,7 @@
     mountAcademicTrackingSuite();
     mountParentReportAndSelfEval();
     mountCoachingProcessAndPresets();
+    mountCoachingAgenda();
     enhanceQuickStudentSelector();
     mountCorporatePlanFooter();
     enableBlockQuickEdit();
