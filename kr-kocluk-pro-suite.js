@@ -865,6 +865,112 @@
     }
   }
 
+  // 10) Dönemsel Hazır Strateji Şablonları (Tab 1) + Haftalık 1-1 Sözleşme & 7 Günlük Check-In (Tab 4)
+  function mountCoachingProcessAndPresets() {
+    // A) Dönemsel Hazır Strateji Şablonları (Tab 1)
+    const prepBox = document.getElementById('krPrepPickerBox');
+    if (prepBox && !document.getElementById('krPresetBar')) {
+      const pDiv = document.createElement('div');
+      pDiv.id = 'krPresetBar';
+      pDiv.style.cssText = 'margin-top:10px;padding-top:10px;border-top:1px solid #f3e8ef;';
+      pDiv.innerHTML =
+        '<div style="font-size:12px;font-weight:800;color:#481332;margin-bottom:6px;">🗓️ Dönemsel Hazır Koçluk Strateji Şablonları (Tek Tıkla Uygula)</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          '<button type="button" class="krp-btn sec" data-preset="yazili">📝 Yazılı Haftası Modu</button>' +
+          '<button type="button" class="krp-btn sec" data-preset="tatil">🏕️ Ara Tatil / 15 Tatil Kampı</button>' +
+          '<button type="button" class="krp-btn sec" data-preset="sonay">🚀 LGS / YKS Son Ay Yoğunlaştırma</button>' +
+        '</div>' +
+        '<div id="krPresetMsg" style="font-size:12px;font-weight:700;color:#166534;margin-top:5px;"></div>';
+      prepBox.appendChild(pDiv);
+
+      const PRESETS = {
+        yazili: { blocks: 3, len: 30, goal: 'Yazılı Haftası Tekrar & Özet Kampı', msg: '✓ Yazılı Haftası Modu uygulandı: 30 dk kısa tekrar blokları + dinlenme koruması.' },
+        tatil: { blocks: 5, len: 35, goal: 'Ara Tatil Eksik Konu Kapatma Kampı', msg: '✓ Ara Tatil Kampı uygulandı: Günde 5 blok eksik konu + yeni nesil soru dengesi.' },
+        sonay: { blocks: 5, len: 40, goal: 'LGS/YKS Son Ay Seri Deneme & Hata Analizi', msg: '✓ Son Ay Yoğunlaştırma uygulandı: Seri deneme + hata defteri + uyku/kaygı dengesi.' }
+      };
+      pDiv.querySelectorAll('button[data-preset]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const pr = PRESETS[b.getAttribute('data-preset')];
+          if (!pr) return;
+          const bLen = document.getElementById('stBlockLen');
+          const dBlk = document.getElementById('stDailyBlocks');
+          const gEl = document.getElementById('stGoal');
+          if (bLen) { bLen.value = String(pr.len); bLen.dispatchEvent(new Event('change', { bubbles: true })); }
+          if (dBlk) { dBlk.value = String(pr.blocks); dBlk.dispatchEvent(new Event('change', { bubbles: true })); }
+          if (gEl) { gEl.value = pr.goal; gEl.dispatchEvent(new Event('change', { bubbles: true })); }
+          document.getElementById('krPresetMsg').textContent = pr.msg;
+          if (global.KRActivityLog) {
+            const st = (document.getElementById('stName') && document.getElementById('stName').value) || 'Öğrenci';
+            global.KRActivityLog.record({ module: 'Pro Koçluk', icon: '🗓️', student: st, summary: st + ' için ' + pr.goal + ' uygulandı', href: 'profesyonel-egitim-koclugu.html' });
+          }
+        });
+      });
+    }
+
+    // B) Haftalık 1-1 Görüşme, Hedef Sözleşmesi & 7 Günlük Check-In (Tab 4)
+    const view4 = document.getElementById('view-gorusme');
+    if (view4 && !document.getElementById('krCheckinBox')) {
+      const cBox = document.createElement('div');
+      cBox.id = 'krCheckinBox';
+      cBox.className = 'krp-box';
+      const days = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+      cBox.innerHTML =
+        '<div class="krp-title">🤝 Haftalık 1-1 Koçluk Görüşmesi, Hedef Sözleşmesi &amp; 7 Günlük Check-In</div>' +
+        '<div style="margin-bottom:10px;">' +
+          '<div style="font-size:12px;font-weight:800;color:#481332;margin-bottom:6px;">🔥 7 Günlük Görev Check-In (Alışkanlık Serisi) <span id="krStreakBadge" style="margin-left:6px;padding:2px 8px;border-radius:999px;background:#faeef4;color:#761c4c;font-size:11.5px;">0/7 Gün</span></div>' +
+          '<div id="krCheckinDays" style="display:flex;flex-wrap:wrap;gap:6px;">' +
+            days.map(function (d, i) {
+              return '<label style="display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid #d9c3d1;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;background:#fff;"><input type="checkbox" class="kr-ci-day" data-di="' + i + '" /> ' + d + '</label>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="krp-grid" style="margin-bottom:8px;">' +
+          '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Haftalık Hedef Sözleşmesi</label><input id="krContractGoal" class="krp-inp" placeholder="Örn: Her gün 25 dk Matematik tekrarı + 20 soru" /></div>' +
+          '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Küçük Kazanım Kutlaması 🏆</label><input id="krSmallWin" class="krp-inp" placeholder="Örn: Bu hafta 4 gün üst üste plana uydu!" /></div>' +
+          '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Sonraki 1-1 Görüşme Tarihi</label><input id="krNextMeetDate" type="date" class="krp-inp" /></div>' +
+        '</div>' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+          '<button type="button" id="krSaveCheckinBtn" class="krp-btn">💾 1-1 Sözleşme &amp; Check-In Kaydet</button>' +
+          '<span id="krCheckinMsg" style="font-size:12px;font-weight:700;color:#166534;"></span>' +
+        '</div>';
+      view4.insertBefore(cBox, view4.firstChild);
+
+      function loadCheckin() {
+        const rec = getStudentTrack();
+        const ci = rec.checkin || { days: [false, false, false, false, false, false, false], contract: '', win: '', nextDate: '' };
+        cBox.querySelectorAll('.kr-ci-day').forEach(function (cb) {
+          cb.checked = !!ci.days[Number(cb.getAttribute('data-di'))];
+        });
+        document.getElementById('krContractGoal').value = ci.contract || '';
+        document.getElementById('krSmallWin').value = ci.win || '';
+        document.getElementById('krNextMeetDate').value = ci.nextDate || '';
+        const cnt = ci.days.filter(Boolean).length;
+        document.getElementById('krStreakBadge').textContent = cnt + '/7 Gün' + (cnt >= 5 ? ' · 🏆 Harika Seri!' : '');
+      }
+
+      document.getElementById('krSaveCheckinBtn').addEventListener('click', function () {
+        const rec = getStudentTrack();
+        const dArr = Array.from(cBox.querySelectorAll('.kr-ci-day')).map(function (cb) { return cb.checked; });
+        rec.checkin = {
+          days: dArr,
+          contract: document.getElementById('krContractGoal').value.trim(),
+          win: document.getElementById('krSmallWin').value.trim(),
+          nextDate: document.getElementById('krNextMeetDate').value
+        };
+        saveStudentTrack(rec);
+        loadCheckin();
+        document.getElementById('krCheckinMsg').textContent = '✓ Haftalık 1-1 görüşme sözleşmesi ve check-in kaydedildi!';
+        if (global.KRActivityLog) {
+          const st = (document.getElementById('stName') && document.getElementById('stName').value) || 'Öğrenci';
+          global.KRActivityLog.record({ module: 'Pro Koçluk (1-1)', icon: '🤝', student: st, summary: st + ' · 1-1 sözleşme & ' + dArr.filter(Boolean).length + '/7 gün check-in kaydedildi', href: 'profesyonel-egitim-koclugu.html' });
+        }
+      });
+
+      loadCheckin();
+      global.addEventListener('kr:activeStudentChanged', loadCheckin);
+    }
+  }
+
   function init() {
     injectStyles();
     enhanceWorkspaceTabs();
@@ -873,8 +979,12 @@
     mountPrepStudentPickerAndPedagogy();
     mountAcademicTrackingSuite();
     mountParentReportAndSelfEval();
+    mountCoachingProcessAndPresets();
     enableBlockQuickEdit();
     mountBackupAndPngButtons();
+    if (global.KRActivityLog) {
+      global.KRActivityLog.mountBar('main.kr-wrap', 4);
+    }
   }
 
   if (document.readyState === 'loading') {

@@ -1055,6 +1055,65 @@ footer a{color:#fff;text-decoration:underline}
   if (b && n) b.addEventListener('click', () => { const o = n.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
 })();
 </script>
+<script src="kr-activity-log.js"></script>
+<script>
+(() => {
+  if (window.KRActivityLog) window.KRActivityLog.mountBar('main, #krUzmanStudio', 4);
+  const host = document.getElementById('krUzmanStudio') || document.querySelector('main');
+  if (!host || document.getElementById('krPanelStudentBridge')) return;
+  let list = [];
+  try { list = JSON.parse(localStorage.getItem('kr_kocluk_ogrenciler_v1') || '[]'); } catch (_) {}
+  if (!Array.isArray(list)) list = [];
+  const classes = Array.from(new Set(list.map(s => String(s.className || 'GENEL').toUpperCase()))).sort();
+  const bar = document.createElement('div');
+  bar.id = 'krPanelStudentBridge';
+  bar.style.cssText = 'background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:14px;padding:12px 14px;margin:0 0 14px;';
+  bar.innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
+      '<strong style="color:#481332;font-size:13.5px;">🎯 Sınıf / Öğrenci Seç (Risk &amp; 360° Ortak Liste) &amp; Modül Köprüsü</strong>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+        '<a id="krBrPro" href="profesyonel-egitim-koclugu.html" style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;background:#761c4c;color:#fff;text-decoration:none;">Pro Koçluğa Geç →</a>' +
+        '<a id="krBrBep" href="otomatik-bep-olusturucu.html" style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;border:1px solid #761c4c;color:#761c4c;text-decoration:none;background:#fff;">BEP\'e Geç →</a>' +
+        '<a id="krBrPdr" href="pdr-ogrenci-merkezi.html" style="font-size:12px;font-weight:700;padding:5px 10px;border-radius:8px;border:1px solid #e4c7d8;color:#481332;text-decoration:none;background:#faeef4;">360° PDR →</a>' +
+      '</div>' +
+    '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">' +
+      '<select id="krBrCls" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;"><option value="">Tüm Sınıflar (' + classes.length + ')</option>' + classes.map(c => '<option value="' + c + '">' + c + '</option>').join('') + '</select>' +
+      '<select id="krBrStu" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;"><option value="">Öğrenci Seç (' + list.length + ' kayıt)...</option></select>' +
+    '</div>';
+  host.insertBefore(bar, host.firstChild);
+
+  const clsSel = document.getElementById('krBrCls');
+  const stuSel = document.getElementById('krBrStu');
+  function fillStu() {
+    const c = clsSel.value;
+    const f = c ? list.filter(s => String(s.className || 'GENEL').toUpperCase() === c) : list;
+    stuSel.innerHTML = '<option value="">Öğrenci Seç (' + f.length + ')...</option>' +
+      f.map((s, i) => '<option value="' + list.indexOf(s) + '">' + (s.className || 'GENEL') + ' · ' + s.name + '</option>').join('');
+  }
+  clsSel.addEventListener('change', fillStu);
+  fillStu();
+
+  stuSel.addEventListener('change', () => {
+    const st = list[Number(stuSel.value)];
+    if (!st) return;
+    const nameEl = document.getElementById('uzName');
+    const gradeEl = document.getElementById('uzGrade');
+    if (nameEl) nameEl.value = st.name;
+    if (gradeEl) {
+      const m = String(st.className || '').match(/(1[0-2]|[1-9])/);
+      if (m) { gradeEl.value = m[1]; gradeEl.dispatchEvent(new Event('change')); }
+    }
+    const q = '?ogrenci=' + encodeURIComponent(st.name) + '&sinif=' + encodeURIComponent(st.className || '');
+    document.getElementById('krBrPro').href = 'profesyonel-egitim-koclugu.html' + q;
+    document.getElementById('krBrBep').href = 'otomatik-bep-olusturucu.html' + q;
+    document.getElementById('krBrPdr').href = 'pdr-ogrenci-merkezi.html' + q;
+    if (window.KRActivityLog) {
+      window.KRActivityLog.record({ module: 'Koçluk Paneli', icon: '🎯', student: st.name, className: st.className, summary: (st.className || '') + ' · ' + st.name + ' için koçluk çalışması açıldı', href: 'ogrenci-kocluk-paneli.html' });
+    }
+  });
+})();
+</script>
 <script defer src="kr-pwa.js"></script>
 <script defer src="rotaai.js"></script>
 </body>
