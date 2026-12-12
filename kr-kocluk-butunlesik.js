@@ -213,6 +213,88 @@
       const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
       const u = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = u; a.download = 'kapsarota-butunlesik-calisma-plani.docx'; a.click(); URL.revokeObjectURL(u);
+      logWork('Word (.docx) çalışma programı indirildi');
+    });
+
+    // 3) Yapılan Çalışmalar & En Son Kimle Görüşüldü (Yerel + Bulut Kayıt)
+    const WORK_LOG_KEY = 'kr_son_calismalar_v1';
+    function loadWorkLog() {
+      try { const a = JSON.parse(localStorage.getItem(WORK_LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; }
+    }
+    function logWork(actionText) {
+      const code = (document.getElementById('kbCode').value || '').trim() || 'Öğrenci';
+      const cls = document.getElementById('kbClass').value;
+      const arr = loadWorkLog();
+      arr.unshift({
+        id: 'wl_' + Date.now(),
+        module: 'Koçluk Pro',
+        icon: '📝',
+        student: code,
+        className: cls,
+        summary: cls + ' · ' + code + ' — ' + actionText,
+        href: 'profesyonel-egitim-koclugu.html',
+        at: new Date().toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+      });
+      try { localStorage.setItem(WORK_LOG_KEY, JSON.stringify(arr.slice(0, 30))); } catch (_) {}
+      renderWorkLog();
+    }
+
+    const logBox = document.createElement('div');
+    logBox.id = 'kbWorkLogBox';
+    logBox.style.cssText = 'margin-top:14px;padding:12px 14px;background:#fff;border:1px solid #e8dce4;border-radius:12px;';
+    logBox.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
+        '<strong style="color:#481332;font-size:13.5px;">🔔 Son Yapılan Çalışmalar &amp; Görüşme Kayıtları (Bulut + Yerel)</strong>' +
+        '<a href="ogrenci-arsivi.html" style="font-size:12px;font-weight:700;color:#761c4c;text-decoration:underline;">☁️ Bulut Arşivine Kaydet / Aç →</a>' +
+      '</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+        '<input id="kbMeetNote" placeholder="Görüşme / çalışma notu (ör. Deneme analizi + veli görüşmesi yapıldı)" style="flex:1;min-width:200px;padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:12.5px;" />' +
+        '<button type="button" id="kbLogMeetBtn" style="padding:7px 12px;border-radius:8px;border:none;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">+ Çalışmayı Kaydet</button>' +
+      '</div>' +
+      '<div id="kbWorkLogList" style="font-size:12.5px;color:#5c5161;"></div>';
+    sec.appendChild(logBox);
+
+    function renderWorkLog() {
+      const list = loadWorkLog().slice(0, 6);
+      const el = document.getElementById('kbWorkLogList');
+      if (!list.length) {
+        el.innerHTML = 'Henüz kayıtlı çalışma yok. Program oluşturduğunuzda veya görüşme eklediğinizde burada görünür.';
+        return;
+      }
+      el.innerHTML = list.map(function (it) {
+        return '<div style="padding:5px 0;border-bottom:1px solid #f5ebf1;display:flex;justify-content:space-between;gap:8px;">' +
+          '<span>' + esc((it.icon || '📌') + ' ' + it.summary) + '</span>' +
+          '<span style="color:#761c4c;font-weight:700;white-space:nowrap;">' + esc(it.at || '') + '</span>' +
+        '</div>';
+      }).join('');
+    }
+    renderWorkLog();
+
+    document.getElementById('kbLogMeetBtn').addEventListener('click', function () {
+      const note = (document.getElementById('kbMeetNote').value || '').trim();
+      if (!note) return;
+      logWork(note);
+      document.getElementById('kbMeetNote').value = '';
+    });
+
+    // 4) Sayfanın En Altında Sabit "Programı Yazdır" Çubuğu
+    const bottomPrintBar = document.createElement('div');
+    bottomPrintBar.id = 'kbBottomPrintBar';
+    bottomPrintBar.style.cssText = 'margin:16px 0 8px;padding:14px 18px;border-radius:14px;background:linear-gradient(135deg,#481332,#761c4c);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;';
+    bottomPrintBar.innerHTML =
+      '<div><strong style="font-size:14.5px;display:block;">🖨️ Çalışma Programını Yazdır veya İndir</strong><span style="font-size:12px;opacity:.92;">Tüm düzenlemeler bittiğinde tek tıkla A4 çıktı alın veya Word (.docx) indirin.</span></div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+        '<button type="button" id="kbFooterPrintBtn" style="padding:9px 16px;border-radius:9px;border:none;background:#fff;color:#481332;font-size:13px;font-weight:800;cursor:pointer;">🖨️ Programı Yazdır / PDF</button>' +
+        '<button type="button" id="kbFooterDocxBtn" style="padding:9px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.15);color:#fff;font-size:13px;font-weight:700;cursor:pointer;">📄 Word (.docx) İndir</button>' +
+      '</div>';
+    main.appendChild(bottomPrintBar);
+
+    document.getElementById('kbFooterPrintBtn').addEventListener('click', function () {
+      document.getElementById('kbPrintBtn').click();
+      logWork('Çalışma programı yazdırıldı');
+    });
+    document.getElementById('kbFooterDocxBtn').addEventListener('click', function () {
+      document.getElementById('kbDocxBtn').click();
     });
   }
 
