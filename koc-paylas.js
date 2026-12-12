@@ -68,12 +68,14 @@ window.KRShare=(()=>{
   document.querySelector('.roles a[href="?panel='+role+'"]').setAttribute('aria-current','page');
   if(role==='koc')return false;
   const area=$('portal');area.hidden=false;
-  area.innerHTML=`<h2>${role==='ogrenci'?'Öğrenci':'Veli'} paneli</h2><section class="block"><p>Koçun sizin için hazırladığı haftalık JSON dosyasını kendi cihazınızda açın. Veriler bu ekran kapatılınca temizlenir.</p><label>Akademik dosya<input id="open" type="file" accept=".json"></label><button id="connect">Üye hesabımdan kontrol et</button><div id="connection" role="status"></div><section id="view"></section></section>`;
+  area.innerHTML=`<h2>${role==='ogrenci'?'Öğrenci':'Veli'} paneli</h2><section class="block"><p>Üye girişi yaptıktan sonra hesabınızı kontrol edin. İlk paylaşım için hesap kodunuzu yalnızca koçunuza iletin. Alternatif olarak koçunuzun ilettiği haftalık JSON dosyasını açabilirsiniz.</p><label>Akademik dosya<input id="open" type="file" accept=".json"></label><button id="connect">Üye hesabımdan kontrol et</button><div id="connection" role="status"></div><section id="view"></section></section>`;
   $('open').onchange=async e=>{try{renderPortal(await importFile(e.target.files[0]));}catch{$('view').textContent='Bu panel için geçerli bir paylaşım dosyası seçin.';}};
   $('connect').onclick=async()=>{
    try{const id=await auth();$('connection').textContent='Koçunuza ileteceğiniz hesap kodu '+id;
     const items=await fetchItems('recipient',id);
-    for(const row of items.filter(r=>r.role===role)){
+    const received=items.filter(r=>r.role===role);
+    if(!received.length)$('connection').append(' · Bu panelde henüz paylaşım yok.');
+    for(const row of received){
      const b=document.createElement('button');b.textContent=row.payload.code+' · '+row.payload.week;b.onclick=()=>renderPortal(row.payload,row);$('connection').append(b);
     }
    }catch(e){fail(e);}
@@ -85,7 +87,7 @@ window.KRShare=(()=>{
   panel.innerHTML=`<h3>Öğrenci ve veli panelleri</h3><p>Öğrenci görevleri işaretleyip ilerleme dosyasını geri verebilir. Veli yalnızca akademik özeti alır. Alıcı kendi cihazında bu sayfadaki ilgili paneli açmalıdır.</p>
   <label>Alıcı<select id="recipient"><option value="ogrenci">Öğrenci</option><option value="veli">Veli</option></select></label><pre id="summary"></pre><button id="package">Kontrol ettim · JSON indir</button>
   <label>Öğrencinin ilerlemesini al<input type="file" accept=".json" id="receive"></label>
-  <details><summary>Hesaplar arası paylaşım · Kurulum gerektirir</summary><p>Alıcının doğrulanmış hesap kodunu kontrol edin. Paylaşımlar anlık kopyadır. Yerel kayıt silinmeden önce paylaşımı kaldırın.</p><input placeholder="Alıcının hesap kodu" id="account"><button id="send">Kopyayı paylaş</button><button id="sync">Paylaşımları ve ilerlemeyi kontrol et</button></details><div id="connection" role="status"></div>`;
+  <details><summary>Hesaplar arası paylaşım</summary><p>Üye girişi yapın. Alıcı kendi cihazında öğrenci veya veli panelinden “Üye hesabımdan kontrol et” düğmesine basarak hesap kodunu alabilir. Kodu ve alıcıyı paylaşmadan önce doğrulayın. Paylaşımlar anlık kopyadır. Yerel kayıt silinmeden önce paylaşımı kaldırın.</p><input placeholder="Alıcının hesap kodu" id="account"><button id="send">Kopyayı paylaş</button><button id="sync">Paylaşımları ve ilerlemeyi kontrol et</button></details><div id="connection" role="status"></div>`;
   let x;
   function preview(){
    x=deliver(a,$('recipient').value);$('summary').textContent=[
@@ -119,7 +121,7 @@ window.KRShare=(()=>{
   $('send').onclick=async()=>{
    const recipient=$('account').value.trim();if(!/^[0-9a-f-]{36}$/i.test(recipient)||!confirm(x.code+' için '+x.role+' dosyası '+recipient+' hesabına gönderilsin mi?'))return;
    try{
-    const owner=await auth();const {error}=await client.from(table).insert({owner,recipient,role:x.role,payload:x});
+    const payload=x,owner=await auth();const {error}=await client.from(table).insert({owner,recipient,role:payload.role,payload});
     if(error)throw error;$('connection').textContent='Paylaşıldı.';
    }catch(e){fail(e);}
   };
