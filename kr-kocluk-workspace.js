@@ -1,4 +1,4 @@
-/* Academic coaching workspace. No network requests or shared PDR storage. */
+/* Academic coaching workspace. Explicit local academic-only import; separate coaching storage. */
 (() => {
   'use strict';
   const host = document.getElementById('kcw');
@@ -34,7 +34,7 @@
     <div id="dash"></div><div id="kcw-empty"><div class="intro"><div><small>YAZILIYA GÖRE PLANLAMA</small><h2>Hangi derse kaç dakika?</h2><p>Notları girin, çalışma saatlerini seçin. Ders sürelerini ve molaları birlikte düzenleyin.</p><button id="tryplan" class="kcw-primary">Örnek haftayı incele →</button></div><section><strong>Örnek · 18 × 10 dk</strong><p>Matematik · 40 <b>110 dk</b></p><meter min="0" max="180" value="110"></meter><p>Türkçe · 80 <b>70 dk</b></p><meter min="0" max="180" value="70"></meter></section></div></div>
     <div class="kcw-grid" id="kcw-grid" hidden>
       <aside class="kcw-side" id="profile">
-        <label>Öğrenci dosyası <select id="kcw-roster"></select></label>
+        <label>Öğrenci dosyası <select id="kcw-roster"></select></label><button type="button" id="kcw-pick">Risk haritası / rehberlik / dosyadan öğrenci seç</button>
         <label>Sınav grubu<select id="kcw-track"><option value="LGS">LGS</option><option value="YKS_SAY">YKS Sayısal</option><option value="YKS_EA">YKS Eşit Ağırlık</option><option value="YKS_SOZ">YKS Sözel</option><option value="ARA">Ara sınıf</option><option value="KPSS">KPSS</option></select></label>
         <button type="button" id="kcw-plan">Program oluştur</button>
         <small>Ölçümler ve programlar sınav grubuna göre ayrılır.</small>
@@ -98,7 +98,14 @@
     const s=active(); $('grid').hidden=!s; $('empty').hidden=!!s;
     if(!s) return;
     const roster=$('roster');
-    roster.replaceChildren(...records.map(r=>new Option(r.code,r.id)));
+    roster.replaceChildren();
+    const groups=new Map();
+    for(const r of records){
+      const group=r.className||'Genel';
+      if(!groups.has(group)){const g=document.createElement('optgroup');g.label=group;groups.set(group,g);}
+      groups.get(group).append(new Option(r.code,r.id));
+    }
+    roster.append(...[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'tr',{numeric:true})).map(x=>x[1]));
     if (demo) roster.append(new Option('Örnek öğrenci', 'demo'));
     roster.value=current;
     $('track').value=s.track||'LGS';$('track').disabled=false;$('plan').disabled=false;document.getElementById('stName').value=s.code;
@@ -357,6 +364,39 @@
     go(4);
   };
   window.addEventListener('storage',e=>{if(e.key===KEY){host.inert=true;alert('Başka sekmede dosya değişti. Güncel kayıtları görmek için sayfayı yenileyin.');}});
+  if(window.KRAcademicRoster){
+    const importApi={
+      exists:code=>records.some(s=>s.code===code),
+      import:rows=>{
+        if(host.inert)return false;
+        const next=records.slice();let count=0;
+        for(const row of rows){
+          if(next.some(s=>s.code===row.code))continue;
+          const s=newStudent(row.code);s.className=row.className;
+          s.track=/^8(?:\/|$)/.test(row.className)?'LGS':'ARA';
+          s.assessments=scores.normalize(row.rows);capture(s);next.push(s);count++;
+        }
+        try{localStorage.setItem(KEY,JSON.stringify(next));}catch(_){say('Öğrenciler kaydedilemedi.');return false;}
+        records=next;if(rows.length)select(records.find(s=>s.code===rows[0].code).id);return count;
+      },
+      grades:rows=>{
+        if(host.inert)return false;
+        const next=JSON.parse(JSON.stringify(records));
+        for(const row of rows){
+          const s=next.find(x=>x.code===row.code);if(!s)return false;
+          const old=scores.normalize(s.assessments).find(x=>scores.key(x.subject)===scores.key(row.subject));
+          s.assessments=scores.merge(s.assessments,{...old,subject:row.subject,grade:row.grade});
+          capture(s);
+        }
+        try{localStorage.setItem(KEY,JSON.stringify(next));}catch(_){say('Notlar kaydedilemedi.');return false;}
+        records=next;if(active()&&current!=='demo')window.krPlanSync?.(active().code,active().track||'LGS',false);
+        render();return true;
+      }
+    };
+    const holder=html('div','');host.insertBefore(holder,$('status'));
+    window.KRAcademicRoster.mount(holder,importApi);
+    $('pick').onclick=()=>{const panel=document.getElementById('kcw-import-panel');panel.open=true;panel.scrollIntoView({block:'start'});};
+  }
   if(records.length) select(records[0].id);
   else render();
 })();
