@@ -72,9 +72,20 @@ const form=read('veli-brosurleri-ve-sunumlar.html');
 const packs=JSON.parse(read('veli-brosurleri-data.json')).PACKS;
 for(const [key,content] of Object.entries(packs)){
   assert.ok(form.includes('data-t="'+key+'"')&&form.includes('data-jump="'+key+'"'));
-  assert.equal(content.slides.length,6);
+  assert.equal(content.slides.length,15);
+  const meta=JSON.parse(read('veli-brosurleri-data.json')).META[key];
+  assert.equal(meta.slides,content.slides.length);
+  assert.equal(meta.pillars.length,3);
+  assert.ok(meta.accent && meta.soft && meta.svg);
+  assert.ok(content.slides.every(s=>s.t && s.b.length && s.note));
+  assert.equal(form.split('data-t="'+key+'"').length,2);
+  assert.equal(form.split('data-jump="'+key+'"').length,2);
 }
-assert.equal(Object.keys(packs).length,15);
+assert.equal(Object.keys(packs).length,25);
+const list=JSON.parse(form.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const items=list['@graph'].find(x=>x.itemListElement && x.numberOfItems);
+assert.equal(items.numberOfItems,25);
+assert.deepEqual(items.itemListElement.map(i=>new URL(i.url).searchParams.get('konu')),Object.keys(packs));
 assert.ok(!plan.includes('||recMap.devam'));
 assert.ok(!JSON.parse(read('ssdp-160-data.json')).SSDP_CODES.some(row=>row.ret));
 console.log('Geçersiz ders saatleri, kaynaklı ve yerel hedefler, modüller, broşürler, UDR ve EBYS varsayılanları doğrulandı.');
