@@ -371,7 +371,8 @@
         if(host.inert)return false;
         const next=records.slice();let count=0;
         for(const row of rows){
-          if(next.some(s=>s.code===row.code))continue;
+          const existing=next.find(s=>s.code===row.code);
+          if(existing){if(existing.className&&existing.className!=='Genel'&&row.className!=='Genel'&&existing.className!==row.className){say('Aynı öğrenci kodu başka bir sınıfta kayıtlı. Kodu kontrol edin.');return false;}continue;}
           const s=newStudent(row.code);s.className=row.className;
           s.track=/^8(?:\/|$)/.test(row.className)?'LGS':'ARA';
           s.assessments=scores.normalize(row.rows);capture(s);next.push(s);count++;
@@ -389,7 +390,7 @@
           capture(s);
         }
         try{localStorage.setItem(KEY,JSON.stringify(next));}catch(_){say('Notlar kaydedilemedi.');return false;}
-        records=next;if(active()&&current!=='demo')window.krPlanSync?.(active().code,active().track||'LGS',false);
+        records=next;reportText='';if(active()&&current!=='demo')window.krPlanSync?.(active().code,active().track||'LGS',false);
         render();return true;
       }
     };
