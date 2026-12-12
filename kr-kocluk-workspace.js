@@ -386,7 +386,7 @@
         for(const row of rows){
           const s=next.find(x=>x.code===row.code);if(!s)return false;
           const old=scores.normalize(s.assessments).find(x=>scores.key(x.subject)===scores.key(row.subject));
-          s.assessments=scores.merge(s.assessments,{...old,subject:row.subject,grade:row.grade});
+          s.assessments=scores.normalize([...scores.normalize(s.assessments).filter(x=>scores.key(x.subject)!==scores.key(row.subject)),{...old,subject:row.subject,grade:row.grade}]);
           capture(s);
         }
         try{localStorage.setItem(KEY,JSON.stringify(next));}catch(_){say('Notlar kaydedilemedi.');return false;}
