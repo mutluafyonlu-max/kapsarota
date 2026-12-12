@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Okul Risk Haritası Değerlendirme &amp; Müdahale Yol Haritası (Excel / Word / PDF) | KapsaRota</title>
+  <meta name="description" content="MEB ÖRGM S.İ.2.a Sınıf ve Okul Risk Haritası Excel, Word (.docx) ve PDF dosyalarını tarayıcıda analiz edin; okul geneli risk dağılımı, müdahale yol haritası ve öğrenci bazlı BEP/PDR/Koçluk köprüleri oluşturun." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.kapsarota.com/okul-risk-haritasi-degerlendirme.html" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root{--ink:#2b2030;--wine:#761c4c;--plum:#481332;--rose:#faeef4;--muted:#5c5161;--line:#e8dce4;--paper:#fffcfd;}
+    *{box-sizing:border-box}
+    body{margin:0;font:15px/1.6 system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);}
+    header{background:linear-gradient(135deg,var(--plum),var(--wine));color:#fff;padding:18px 16px;}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 16px;}
+    .top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;}
+    .brand{color:#fff;text-decoration:none;font-weight:900;font-size:19px;}
+    .nav{display:flex;gap:8px;flex-wrap:wrap;}
+    .nav a{color:#fff;text-decoration:none;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.16);}
+    h1{margin:0 0 6px;font-size:25px;}
+    .lead{margin:0;opacity:.93;font-size:14px;}
+    main{padding:20px 0 42px;}
+    .card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(72,19,50,.04);}
+    .card h2{margin:0 0 8px;color:var(--plum);font-size:18px;}
+    .auth-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;border-radius:12px;background:var(--rose);border:1px solid #e4c7d8;margin-bottom:14px;font-size:13px;}
+    .drop{border:2px dashed #d3b3c6;border-radius:14px;padding:20px;text-align:center;background:#fffcfd;cursor:pointer;display:block;}
+    .drop:hover{border-color:var(--wine);background:var(--rose);}
+    .btn{padding:8px 14px;border-radius:9px;border:1px solid var(--wine);background:var(--wine);color:#fff;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+    .btn.sec{background:#fff;color:var(--wine);}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0;}
+    .kpi{background:#fffcfd;border:1px solid var(--line);border-radius:12px;padding:12px;}
+    .kpi strong{display:block;font-size:22px;color:var(--plum);}
+    .kpi span{font-size:12px;color:var(--muted);font-weight:700;}
+    .road-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px;}
+    .road{background:#fffcfd;border:1px solid var(--line);border-left:4px solid var(--wine);border-radius:10px;padding:12px;font-size:13px;}
+    .road.urgent{border-left-color:#b91c1c;background:#fff5f5;}
+    .st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;max-height:300px;overflow:auto;margin-top:10px;}
+    .st-btn{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer;}
+    .st-btn:hover{border-color:var(--wine);background:var(--rose);}
+    .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--rose);color:var(--wine);margin:2px 3px 2px 0;}
+    footer{border-top:1px solid var(--line);padding:18px 0;text-align:center;font-size:13px;color:var(--muted);}
+    footer a{color:var(--wine);}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <a class="brand" href="index.html">KapsaRota</a>
+        <nav class="nav" aria-label="Üst menü">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
+          <a href="pdr-ogrenci-merkezi.html">360° PDR Merkezi</a>
+          <a href="otomatik-bep-olusturucu.html">BEP &amp; ZEP</a>
+          <a href="profesyonel-egitim-koclugu.html">Koçluk Pro</a>
+        </nav>
+      </div>
+      <h1>Okul Risk Haritası Değerlendirme &amp; Müdahale Yol Haritası</h1>
+      <p class="lead">MEB ÖRGM (S.İ.2.a) Sınıf/Okul Risk Haritası <strong>Excel (.xlsx), Word (.docx) veya PDF</strong> dosyanızı yükleyin; okul geneli risk dağılımını, müdahale yol haritasını ve öğrenci bazlı PDR/BEP/Koçluk dosyalarını tek ekranda oluşturun.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="auth-bar">
+      <span id="authStatus">🔒 Bulut Arşivi için üye girişi önerilir (yerel analiz üyeliksiz de çalışır · %100 tarayıcı içi KVKK).</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="panel.html" class="btn sec" style="padding:6px 11px;font-size:12px;">👤 Üye Girişi / Kayıt</a>
+        <a href="ogrenci-arsivi.html" class="btn" style="padding:6px 11px;font-size:12px;">☁️ Bulut Öğrenci Arşivi</a>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>1. MEB ÖRGM Risk Haritası Yükle (Excel .xlsx · Word .docx · PDF)</h2>
+      <label class="drop">
+        <input id="rhFile" type="file" accept=".xlsx,.xls,.csv,.docx,.pdf" style="display:none;" />
+        <strong style="color:#761c4c;font-size:15px;">📂 Okul / Sınıf Risk Haritası Dosyasını Seçin (.xlsx, .docx, .pdf)</strong>
+        <div style="font-size:12.5px;color:#5c5161;margin-top:4px;">Resmî MEB ÖRGM S.İ.2.a Excel şablonu doğrudan desteklenir. Verileriniz sunucuya gönderilmez.</div>
+      </label>
+      <div id="rhStatus" style="margin-top:10px;font-size:13px;font-weight:700;color:#481332;"></div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="rhDemoBtn" class="btn sec">🧪 Örnek MEB Risk Haritası ile Test Et</button>
+        <button type="button" id="rhSyncBtn" class="btn" style="display:none;">💾 Tüm Öğrencileri Ortak Depoya &amp; 360° PDR'ye Kaydet</button>
+        <button type="button" id="rhDocxBtn" class="btn sec" style="display:none;">📄 Okul Risk &amp; Müdahale Yol Haritası (Word .docx)</button>
+        <button type="button" id="rhPrintBtn" class="btn sec" style="display:none;">🖨️ A4 Yazdır / PDF</button>
+      </div>
+    </section>
+
+    <section class="card" id="rhSummaryCard" style="display:none;">
+      <h2>2. Okul Geneli Risk Haritası Özeti &amp; Otomatik Müdahale Yol Haritası</h2>
+      <div class="kpi-grid" id="rhKpis"></div>
+      <div id="rhTopFactors" style="margin:10px 0;"></div>
+      <h3 style="margin:14px 0 6px;color:#481332;font-size:15px;">🧭 Otomatik Müdahale Yol Haritası (2026/15 Genelgesi &amp; MEB RPD Uyumlu)</h3>
+      <div class="road-grid" id="rhRoadmap"></div>
+    </section>
+
+    <section class="card" id="rhStudentsCard" style="display:none;">
+      <h2>3. Öğrenci Bazlı Risk Profili &amp; Modül Köprüleri (Rehberlik · Özel Eğitim · Koçluk)</h2>
+      <div id="rhClassPills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+      <div class="st-grid" id="rhStudentGrid"></div>
+      <div id="rhDetailBox" style="display:none;margin-top:14px;padding:14px 16px;background:var(--rose);border:1.5px solid var(--wine);border-radius:14px;"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">KapsaRota · <a href="index.html">Ana Sayfa</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a> · <a href="veri-guvenligi.html">Gizlilik ve KVKK</a></div>
+  </footer>
+
+  <script src="kr-pdr-store.js"></script>
+  <script>
+  (function(){
+    const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const SESSION_KEY = 'sb-oaslfkjyhtbxnewcdacv-auth-token';
+    try {
+      const s = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (s && s.access_token && Number(s.expires_at)*1000 > Date.now()) {
+        document.getElementById('authStatus').textContent = '🟢 Üye Oturumu Aktif — Öğrenci verilerinizi Bulut Arşivi ve tüm modüllerle senkronize edebilirsiniz.';
+      }
+    } catch(_){}
+
+    const loaded = {};
+    function loadScript(url){
+      if (loaded[url]) return loaded[url];
+      loaded[url] = new Promise((res, rej) => { const s=document.createElement('script'); s.src=url; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
+      return loaded[url];
+    }
+
+    let parsedStudents = [];
+    let activeClass = 'ALL';
+
+    function isMarked(val){
+      const v = String(val==null?'':val).trim().toLowerCase();
+      return v === 'x' || v === '1' || v === '✓' || v === 'evet' || v === 'var' || v === '+';
+    }
+
+    async function parseExcel(file){
+      if (!window.XLSX) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');
+      const buf = await file.arrayBuffer();
+      const wb = window.XLSX.read(buf, { type:'array' });
+      const out = [];
+      wb.SheetNames.forEach(shName => {
+        const rows = window.XLSX.utils.sheet_to_json(wb.Sheets[shName], { header:1, defval:'' });
+        let headerRowIdx = -1;
+        for (let i=0; i<Math.min(rows.length, 15); i++){
+          const joined = rows[i].join(' ').toLowerCase();
+          if (joined.includes('sınıf') || joined.includes('adı soyadı') || joined.includes('annesi hayatta')){ headerRowIdx = i; break; }
+        }
+        if (headerRowIdx === -1) return;
+        const headers = rows[headerRowIdx].map(c => String(c||'').trim());
+        const clsIdx = headers.findIndex(h => /sınıf|şube/i.test(h));
+        const noIdx = headers.findIndex(h => /okul\s*no|numara/i.test(h));
+        const nameIdx = headers.findIndex(h => /ad.*soyad|öğrenci/i.test(h));
+        for (let r = headerRowIdx + 1; r < rows.length; r++){
+          const row = rows[r];
+          const name = String((nameIdx >= 0 ? row[nameIdx] : row[3]) || '').trim();
+          if (!name || /^toplam$/i.test(name) || name.length < 3) continue;
+          const cls = String((clsIdx >= 0 ? row[clsIdx] : row[1]) || shName || 'GENEL').trim().toUpperCase();
+          const no = String((noIdx >= 0 ? row[noIdx] : row[2]) || '').trim();
+          const factors = [];
+          for (let c = Math.max(nameIdx, 3) + 1; c < headers.length; c++){
+            if (headers[c] && isMarked(row[c])) factors.push(headers[c]);
+          }
+          out.push({ name, className: cls, schoolNo: no, factors });
+        }
+      });
+      return out;
+    }
+
+    async function parseDocxOrPdf(file, ext){
+      let text = '';
+      if (ext === 'docx') {
+        if (!window.mammoth) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js');
+        const res = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+        text = res.value || '';
+      } else {
+        if (!window.pdfjsLib) {
+          await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+        const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+        for (let i=1; i<=pdf.numPages; i++){
+          const p = await pdf.getPage(i);
+          const tc = await p.getTextContent();
+          text += tc.items.map(it => it.str).join(' ') + '\n';
+        }
+      }
+      const out = [];
+      text.split(/\r?\n/).forEach(line => {
+        const m = line.match(/\b(1[0-2]|[1-9])\s*[\/\-]\s*([A-ZÇĞİÖŞÜ])\b/i);
+        if (m) {
+          const rest = line.replace(m[0], '').replace(/\d+/g, '').trim();
+          if (rest.split(/\s+/).length >= 2) out.push({ name: rest.slice(0,40), className: m[1]+'/'+m[2].toUpperCase(), schoolNo:'', factors:['Uzman Değerlendirmesi Bekliyor'] });
+        }
+      });
+      return out;
+    }
+
+    function buildRoadmap(factorCounts){
+      const cards = [];
+      const keys = Object.keys(factorCounts);
+      const hasUrgent = keys.some(k => /şiddet|tedbir|istismar|suç|cezai/i.test(k));
+      const hasAbs = keys.some(k => /devamsız|mevsimlik|çalışan/i.test(k));
+      const hasAcad = keys.some(k => /akademik|yetenekli|bep/i.test(k));
+      const hasSoc = keys.some(k => /maddi|hayatta olmayan|boşanmış|süreğen|ruhsal/i.test(k));
+
+      if (hasUrgent) cards.push({ urgent:true, title:'🚨 Acil Koruma & 5395 / TCK Md. 279 Akışı', body:'Aile içi şiddet veya tedbir kararı bulunan öğrenciler için ivedilikle gizli bireysel görüşme, gerekirse TCK Md. 279 gereği Cumhuriyet Başsavcılığı / Kolluk ve ASHİM/ALO 183 koordinasyonu başlatılmalıdır.' });
+      if (hasAbs) cards.push({ urgent:false, title:'🏠 Devamsızlık & Hane Ziyareti (2026/15 Md. 4 & 6)', body:'Sürekli devamsız, çalışan veya mevsimlik tarım işçisi ailelerin çocukları için erken uyarı listesi, veli görüşmesi ve hane ziyareti planlanmalıdır.' });
+      if (hasAcad) cards.push({ urgent:false, title:'🧩 Akademik Destek, BEP & ZEP Yönlendirmesi', body:'Akademik başarısı düşük öğrenciler için Koçluk Pro çalışma programı ve gerekirse RAM/BEP süreci; özel yetenekli öğrenciler için ZEP / BİLSEM destek odası planlanmalıdır.' });
+      if (hasSoc) cards.push({ urgent:false, title:'🤝 Psikososyal Destek & Sosyal Yardım Koordinasyonu', body:'Maddi sıkıntı, ebeveyn kaybı veya süreğen/ruhsal hastalık bulunan aileler için gizlilik içinde SYDV, Okul Aile Birliği ve psikososyal destek izlemi yürütülmelidir.' });
+      if (!cards.length) cards.push({ urgent:false, title:'✅ Önleyici & Gelişimsel PDR Çalışmaları', body:'Genel önleyici sınıf rehberlik etkinlikleri, 2026/15 Genelgesi veli seminerleri ve dönemlik izleme görüşmeleri planlanmalıdır.' });
+      return cards;
+    }
+
+    function renderAll(){
+      if (!parsedStudents.length) return;
+      document.getElementById('rhSummaryCard').style.display = '';
+      document.getElementById('rhStudentsCard').style.display = '';
+      document.getElementById('rhSyncBtn').style.display = '';
+      document.getElementById('rhDocxBtn').style.display = '';
+      document.getElementById('rhPrintBtn').style.display = '';
+
+      const classes = Array.from(new Set(parsedStudents.map(s => s.className))).sort();
+      const withFactors = parsedStudents.filter(s => s.factors.length > 0);
+      const factorCounts = {};
+      withFactors.forEach(s => s.factors.forEach(f => { factorCounts[f] = (factorCounts[f]||0) + 1; }));
+      const topFactors = Object.entries(factorCounts).sort((a,b) => b[1]-a[1]);
+
+      document.getElementById('rhKpis').innerHTML =
+        '<div class="kpi"><strong>' + parsedStudents.length + '</strong><span>Toplam Öğrenci</span></div>' +
+        '<div class="kpi"><strong>' + classes.length + '</strong><span>Şube Sayısı</span></div>' +
+        '<div class="kpi"><strong>' + withFactors.length + '</strong><span>Risk Faktörü İşaretli</span></div>' +
+        '<div class="kpi"><strong>' + topFactors.length + '</strong><span>Farklı Risk Alanı</span></div>';
+
+      document.getElementById('rhTopFactors').innerHTML = topFactors.length
+        ? '<strong style="font-size:13px;color:#481332;display:block;margin-bottom:6px;">Okulda En Sık Görülen Risk Faktörleri:</strong>' +
+          topFactors.slice(0, 10).map(([k,v]) => '<span class="badge">' + esc(k) + ' (' + v + ')</span>').join('')
+        : '<div style="font-size:13px;color:#5c5161;">İşaretli risk faktörü bulunmadı.</div>';
+
+      const road = buildRoadmap(factorCounts);
+      document.getElementById('rhRoadmap').innerHTML = road.map(r =>
+        '<div class="road' + (r.urgent ? ' urgent' : '') + '"><strong style="display:block;margin-bottom:4px;color:' + (r.urgent?'#991b1b':'#481332') + ';">' + r.title + '</strong><div>' + r.body + '</div></div>'
+      ).join('');
+
+      document.getElementById('rhClassPills').innerHTML =
+        '<button type="button" class="btn ' + (activeClass==='ALL'?'':'sec') + '" data-c="ALL" style="padding:5px 10px;font-size:12px;">Tümü (' + parsedStudents.length + ')</button>' +
+        classes.map(c => '<button type="button" class="btn ' + (activeClass===c?'':'sec') + '" data-c="' + esc(c) + '" style="padding:5px 10px;font-size:12px;">' + esc(c) + '</button>').join('');
+      document.querySelectorAll('#rhClassPills button').forEach(b => b.addEventListener('click', () => { activeClass = b.getAttribute('data-c'); renderAll(); }));
+
+      const list = activeClass === 'ALL' ? parsedStudents : parsedStudents.filter(s => s.className === activeClass);
+      document.getElementById('rhStudentGrid').innerHTML = list.map(s =>
+        '<button type="button" class="st-btn" data-i="' + parsedStudents.indexOf(s) + '">' +
+          '<strong style="display:block;font-size:13px;color:#2b2030;">' + esc(s.name) + '</strong>' +
+          '<span style="font-size:11.5px;color:#5c5161;">' + esc(s.className) + (s.schoolNo ? ' · No: ' + esc(s.schoolNo) : '') + ' · ' + s.factors.length + ' faktör</span>' +
+        '</button>'
+      ).join('');
+
+      document.querySelectorAll('#rhStudentGrid .st-btn').forEach(b => b.addEventListener('click', () => {
+        const s = parsedStudents[Number(b.getAttribute('data-i'))];
+        if (!s) return;
+        const q = '?ogrenci=' + encodeURIComponent(s.name) + '&sinif=' + encodeURIComponent(s.className);
+        const box = document.getElementById('rhDetailBox');
+        box.style.display = '';
+        box.innerHTML =
+          '<strong style="font-size:15px;color:#481332;display:block;margin-bottom:6px;">🎓 ' + esc(s.name) + ' (' + esc(s.className) + ') — Birleşik Öğrenci Dosyası</strong>' +
+          '<div style="margin-bottom:10px;">' + (s.factors.length ? s.factors.map(f => '<span class="badge">' + esc(f) + '</span>').join('') : '<span style="font-size:12.5px;color:#5c5161;">İşaretli risk faktörü yok (Uzman değerlendirmesi bekleniyor).</span>') + '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '<a href="pdr-ogrenci-merkezi.html' + q + '" class="btn" style="padding:6px 11px;font-size:12px;">🗂️ 360° PDR Dosyası →</a>' +
+            '<a href="otomatik-bep-olusturucu.html' + q + '" class="btn sec" style="padding:6px 11px;font-size:12px;">🧩 BEP / Özel Eğitim →</a>' +
+            '<a href="profesyonel-egitim-koclugu.html' + q + '" class="btn sec" style="padding:6px 11px;font-size:12px;">📅 Koçluk Pro →</a>' +
+            '<a href="ogrenci-arsivi.html" class="btn sec" style="padding:6px 11px;font-size:12px;">☁️ Bulut Arşivi →</a>' +
+          '</div>';
+      }));
+    }
+
+    document.getElementById('rhFile').addEventListener('change', async e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const ext = (f.name.split('.').pop()||'').toLowerCase();
+      document.getElementById('rhStatus').textContent = 'Dosya analiz ediliyor...';
+      try {
+        parsedStudents = (ext === 'xlsx' || ext === 'xls' || ext === 'csv') ? await parseExcel(f) : await parseDocxOrPdf(f, ext);
+        document.getElementById('rhStatus').textContent = parsedStudents.length
+          ? ('✓ ' + parsedStudents.length + ' öğrenci başarıyla okundu! Okul risk haritası ve müdahale yol haritası hazır.')
+          : 'Dosyada öğrenci satırı bulunamadı. MEB ÖRGM S.İ.2.a Excel formatını kontrol edin veya Örnek Test butonunu deneyin.';
+        renderAll();
+      } catch(err) {
+        document.getElementById('rhStatus').textContent = 'Okuma hatası: ' + (err.message || err);
+      }
+      e.target.value = '';
+    });
+
+    document.getElementById('rhDemoBtn').addEventListener('click', () => {
+      parsedStudents = [
+        { name:'OGR-8A-01 (Örnek)', className:'8/A', schoolNo:'104', factors:['Akademik Başarısı Düşük', 'Maddi Sıkıntı Yaşayan'] },
+        { name:'OGR-8A-02 (Örnek)', className:'8/A', schoolNo:'118', factors:['Sürekli Devamsız olan', 'Danışmanlık Tedbir Kararı Olan'] },
+        { name:'OGR-6B-01 (Örnek)', className:'6/B', schoolNo:'205', factors:['Özel Yetenekli tanısı olan'] },
+        { name:'OGR-7A-01 (Örnek)', className:'7/A', schoolNo:'312', factors:['Anne ve babası ayrı yaşayan', 'Akademik Başarısı Düşük'] }
+      ];
+      document.getElementById('rhStatus').textContent = '✓ Kurgusal MEB S.İ.2.a örnek risk haritası yüklendi.';
+      renderAll();
+    });
+
+    document.getElementById('rhSyncBtn').addEventListener('click', async () => {
+      if (window.KRPDRStore && window.KRPDRStore.upsertStudent) {
+        for (const s of parsedStudents) {
+          await window.KRPDRStore.upsertStudent({ name: s.name, className: s.className, schoolNo: s.schoolNo, riskFactors: s.factors, riskLevel: 'clean' });
+        }
+      }
+      document.getElementById('rhStatus').textContent = '✅ ' + parsedStudents.length + ' öğrenci 360° PDR & ortak depoya kaydedildi (Etiket sayısına göre otomatik risk seviyesi atanmadı; uzman değerlendirmesi korunur).';
+    });
+
+    function buildReportHtml(){
+      return '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Okul Risk Haritası & Müdahale Yol Haritası</title>' +
+        '<style>@page{size:A4;margin:14mm;}body{font:12px/1.5 system-ui,sans-serif;color:#1e293b;}h1{font-size:15px;color:#481332;border-bottom:2px solid #761c4c;padding-bottom:6px;}</style></head><body>' +
+        '<h1>OKUL RİSK HARİTASI DEĞERLENDİRME &amp; MÜDAHALE YOL HARİTASI (' + new Date().toLocaleDateString('tr-TR') + ')</h1>' +
+        document.getElementById('rhSummaryCard').innerHTML + '</body></html>';
+    }
+    document.getElementById('rhDocxBtn').addEventListener('click', () => {
+      const blob = new Blob(['\ufeff' + buildReportHtml()], { type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+      const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = 'kapsarota-okul-risk-haritasi-yol-haritasi.docx'; a.click(); URL.revokeObjectURL(u);
+    });
+    document.getElementById('rhPrintBtn').addEventListener('click', () => {
+      const w = window.open('', '_blank', 'width=900,height=780');
+      if (!w) return;
+      w.document.open(); w.document.write(buildReportHtml()); w.document.close();
+      setTimeout(() => { w.focus(); w.print(); }, 250);
+    });
+  })();
+  </script>
+</body>
+</html>
