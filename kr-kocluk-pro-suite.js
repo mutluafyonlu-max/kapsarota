@@ -325,6 +325,7 @@
     box.innerHTML =
       '<div class="krp-title">📊 Akademik Gelişim: Branş Bazlı Deneme, Gelişim Grafiği &amp; Erken Uyarı Sistemi</div>' +
       '<div class="krp-grid" style="margin-bottom:8px;">' +
+        '<div><label style="font-size:12px;font-weight:700;color:#5c5161;">Sınav / Hedef Modu</label><select id="krExamModeSel" class="krp-inp"><option value="LGS">LGS (Liseler)</option><option value="YKS">YKS / Lise Ara Sınıf (Üniversiteler)</option><option value="KPSS">KPSS (Atama Puanları)</option></select></div>' +
         '<div><label style="font-size:12px;font-weight:700;color:#5c5161;">Deneme Adı</label><input id="krTrialName" type="text" class="krp-inp" placeholder="Örn: 3. Kurumsal Deneme" /></div>' +
         '<div><label style="font-size:12px;font-weight:700;color:#5c5161;">Hedef Toplam Net</label><input id="krTargetNet" type="number" class="krp-inp" value="75" min="10" max="120" /></div>' +
         '<div><label style="font-size:12px;font-weight:700;color:#5c5161;">Hesaplanan Net</label><input id="krCurrentNet" type="text" class="krp-inp" value="0.00" readonly style="background:#faeef4;font-weight:800;color:#481332;" /></div>' +
@@ -384,22 +385,42 @@
       const target = Math.max(1, Number(document.getElementById('krTargetNet').value) || 75);
       const pct = Math.min(100, Math.round((total / target) * 100));
       const diff = Math.max(0, target - total).toFixed(2);
-      // Tahmini LGS Puanı (Türkçe/Mat/Fen x4, İnkılap/İng/Din x1; max 270 ağırlıklı net -> 190..500 bandı)
-      const wNet = (branches['Türkçe'].net * 4) + (branches['Matematik'].net * 4) + (branches['Fen Bilimleri'].net * 4) +
-                   (branches['İnkılap Tarihi'].net * 1) + (branches['İngilizce'].net * 1) + (branches['Din Kültürü'].net * 1);
-      const lgsEst = total > 0 ? Math.min(500, Math.max(190, 190 + (wNet / 270) * 310)) : 0;
-      let band = '';
-      if (lgsEst >= 465) band = 'Afyonkarahisar Süleyman Demirel Fen Lisesi bandı';
-      else if (lgsEst >= 435) band = 'Kamil Miras AL bandı (Fen Lisesi için +' + (465 - lgsEst).toFixed(1) + ' puan)';
-      else if (lgsEst >= 405) band = 'Osman Gazi AL bandı (Kamil Miras için +' + (435 - lgsEst).toFixed(1) + ' puan)';
-      else if (lgsEst >= 375) band = 'Recep Tayyip Erdoğan AL / Proje AİHL bandı';
-      else if (lgsEst > 0) band = 'Temel güçlendirme & OBP destekli yerleştirme bandı';
+      const modeEl = document.getElementById('krExamModeSel');
+      const mode = modeEl ? modeEl.value : 'LGS';
+      let estHtml = '';
+      if (total > 0) {
+        if (mode === 'LGS') {
+          const wNet = (branches['Türkçe'].net * 4) + (branches['Matematik'].net * 4) + (branches['Fen Bilimleri'].net * 4) +
+                       (branches['İnkılap Tarihi'].net * 1) + (branches['İngilizce'].net * 1) + (branches['Din Kültürü'].net * 1);
+          const lgsEst = Math.min(500, Math.max(190, 190 + (wNet / 270) * 310));
+          let band = 'Temel güçlendirme & OBP destekli yerleştirme bandı';
+          if (lgsEst >= 465) band = 'Afyonkarahisar Süleyman Demirel Fen Lisesi bandı';
+          else if (lgsEst >= 435) band = 'Kamil Miras AL bandı (Fen Lisesi için +' + (465 - lgsEst).toFixed(1) + ' puan)';
+          else if (lgsEst >= 405) band = 'Osman Gazi AL bandı (Kamil Miras için +' + (435 - lgsEst).toFixed(1) + ' puan)';
+          else if (lgsEst >= 375) band = 'Recep Tayyip Erdoğan AL / Proje AİHL bandı';
+          estHtml = '<br><span style="color:#761c4c;">🏫 Tahmini LGS Puanı: <strong>' + lgsEst.toFixed(1) + ' / 500</strong> · ' + band + ' <em style="color:#5c5161;font-weight:500;">(yaklaşık)</em></span>';
+        } else if (mode === 'YKS') {
+          const yksEst = Math.min(500, Math.max(180, 180 + (total / 120) * 320));
+          let uni = 'Ön Lisans / Temel Lisans geliştirme bandı';
+          if (yksEst >= 475) uni = 'Tıp / Diş Hekimliği / ODTÜ-İTÜ-Boğaziçi Mühendislik bandı';
+          else if (yksEst >= 425) uni = 'Bilgisayar-Elektrik Müh. / Hukuk / Psikoloji bandı';
+          else if (yksEst >= 375) uni = 'PDR / Öğretmenlikler / Mimarlık / İşletme-İktisat bandı';
+          else if (yksEst >= 325) uni = 'Devlet Üniversitesi Lisans (İİBF / Fen-Edebiyat) bandı';
+          estHtml = '<br><span style="color:#761c4c;">🎓 Tahmini YKS (TYT/AYT) Bandı: <strong>' + yksEst.toFixed(1) + ' / 500</strong> · ' + uni + ' <em style="color:#5c5161;font-weight:500;">(OBP hariç yaklaşık)</em></span>';
+        } else {
+          const kpssEst = Math.min(100, Math.max(50, 50 + (total / 120) * 50));
+          let atama = 'Atama eşiği altı — temel konu & hız artırımı gerekli';
+          if (kpssEst >= 86) atama = 'B Grubu Memurluk (86+) · PDR (81+) · Sınıf (78+) · Özel Eğitim (74+) atama bandı';
+          else if (kpssEst >= 81) atama = 'PDR (81+) · Sınıf Öğrt. (78+) · Özel Eğitim (74+) · Hemşirelik (76+) bandı';
+          else if (kpssEst >= 74) atama = 'Özel Eğitim Öğretmenliği (74+) / Sağlık Teknikerliği referans bandı';
+          estHtml = '<br><span style="color:#761c4c;">🏛️ Tahmini KPSS (P3/P10) Bandı: <strong>' + kpssEst.toFixed(1) + ' / 100</strong> · ' + atama + ' <em style="color:#5c5161;font-weight:500;">(referans aralığı)</em></span>';
+        }
+      }
       document.getElementById('krCurrentNet').value = total.toFixed(2);
       document.getElementById('krNetBar').style.width = pct + '%';
       document.getElementById('krNetStat').innerHTML =
-        'Hedef Net: <strong>' + target + '</strong> | Güncel Net: <strong>' + total.toFixed(2) + '</strong> (%' + pct + ') — Hedefe Kalan: <strong>' + diff + ' net</strong>' +
-        (lgsEst > 0 ? '<br><span style="color:#761c4c;">🧮 Tahmini LGS Puanı: <strong>' + lgsEst.toFixed(1) + ' / 500</strong> · ' + band + ' <em style="color:#5c5161;font-weight:500;">(MEB standart sapmasına göre yaklaşıktır)</em></span>' : '');
-      return { total: Number(total.toFixed(2)), target: target, lgsEst: Number(lgsEst.toFixed(1)), branches: branches };
+        'Hedef Net: <strong>' + target + '</strong> | Güncel Net: <strong>' + total.toFixed(2) + '</strong> (%' + pct + ') — Hedefe Kalan: <strong>' + diff + ' net</strong>' + estHtml;
+      return { total: Number(total.toFixed(2)), target: target, mode: mode, branches: branches };
     }
     box.querySelectorAll('.kr-bd,.kr-by,.kr-bb,#krTargetNet').forEach(function (inp) { inp.addEventListener('input', calcNets); });
 
@@ -1339,6 +1360,42 @@
     renderAg();
   }
 
+  // 14) Üye Ol / Giriş Yap Butonu + Sayfa En Altında "Ders Çalışma Programı Oluştur" Çubuğu
+  function mountBottomPlanCtaAndAuthLink() {
+    const quickBar = document.getElementById('krCoachQuickBar');
+    if (quickBar && !document.getElementById('krQuickSignupBtn')) {
+      const a = document.createElement('a');
+      a.id = 'krQuickSignupBtn';
+      a.href = 'panel.html';
+      a.className = 'krp-btn sec';
+      a.style.cssText = 'text-decoration:none;display:inline-flex;align-items:center;gap:5px;margin-left:6px;margin-bottom:8px;';
+      a.textContent = '👤 Üye Ol / Giriş Yap (PDF·Word·Excel Arşiv)';
+      const modalBtn = document.getElementById('krOpenStuModalBtn');
+      if (modalBtn && modalBtn.parentNode) modalBtn.parentNode.insertBefore(a, modalBtn.nextSibling);
+    }
+
+    const mainWrap = document.querySelector('main.kr-wrap');
+    if (mainWrap && !document.getElementById('krBottomCreatePlanBar')) {
+      const bar = document.createElement('div');
+      bar.id = 'krBottomCreatePlanBar';
+      bar.style.cssText = 'margin:20px 0 12px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#481332,#761c4c);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;';
+      bar.innerHTML =
+        '<div><strong style="font-size:15.5px;display:block;">📅 Kişiye Özel Ders Çalışma Programını Oluştur</strong><span style="font-size:12.5px;opacity:.92;">Seçili öğrenci, yazılı notları ve sınav hedefine (LGS / YKS / KPSS) göre planı anında oluşturup ön-arka A4 çıktı alın.</span></div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" id="krBottomGoPlanBtn" style="padding:9px 16px;border-radius:10px;border:none;background:#fff;color:#481332;font-size:13px;font-weight:800;cursor:pointer;">📅 Ders Çalışma Programı Oluştur →</button>' +
+          '<button type="button" id="krBottomDuplexBtn" style="padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font-size:13px;font-weight:700;cursor:pointer;">🖨️ Ön-Arka Kurumsal Çıktı</button>' +
+        '</div>';
+      mainWrap.appendChild(bar);
+      document.getElementById('krBottomGoPlanBtn').addEventListener('click', function () {
+        const tab2 = document.querySelector('.kr-tab-btn[data-tab="calisma-plani"]');
+        if (tab2) tab2.click();
+      });
+      document.getElementById('krBottomDuplexBtn').addEventListener('click', function () {
+        if (global.KRKurumsalPlanCikti) global.KRKurumsalPlanCikti.openPrintPreview();
+      });
+    }
+  }
+
   function init() {
     injectStyles();
     enhanceWorkspaceTabs();
@@ -1355,6 +1412,7 @@
     mountCoachingProcessAndPresets();
     mountCoachingAgenda();
     mountCorporatePlanFooter();
+    mountBottomPlanCtaAndAuthLink();
     enableBlockQuickEdit();
     if (!isolated && global.KRActivityLog) {
       global.KRActivityLog.mountBar('main.kr-wrap', 4);

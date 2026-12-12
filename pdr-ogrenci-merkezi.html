@@ -745,7 +745,7 @@
         if (name.length < 2) return;
         const factors = riskStr ? riskStr.split(/[,]+/).map(x => x.trim()).filter(Boolean) : [];
         const level = factors.length >= 3 ? 'high' : (factors.length >= 1 ? 'med' : 'clean');
-        out.push({ className: cName, schoolNo: no, name, riskLevel: level, riskScore: factors.length * 2, riskFactors: factors });
+        out.push({ className: cName, schoolNo: no, name, riskLevel: 'clean', riskScore: 0, riskFactors: factors });
       });
       return out;
     }
@@ -800,7 +800,7 @@
         return;
       }
 
-      const lvlLabel = { high: 'Yüksek Risk', med: 'Orta Risk', low: 'Düşük Risk', clean: 'Temiz' };
+      const lvlLabel = { high: 'Yüksek Risk', med: 'Orta Risk', low: 'Düşük Risk', clean: 'Değerlendirilmedi' };
       grid.innerHTML = list.map(s => {
         const doneCnt = Object.values(s.outcomes || {}).filter(v => v === 'tamamlandi').length;
         const mCnt = (s.meetings || []).length;
@@ -1165,7 +1165,7 @@
       const st = appState.students.find(s => s.id === activeStudentId);
       if (!val || !st) return;
       const next = Array.from(new Set([...(st.riskFactors || []), val]));
-      const updated = await Store.updateStudent(st.id, { riskFactors: next, riskScore: next.length * 2, riskLevel: next.length >= 3 ? 'high' : 'med' });
+      const updated = await Store.updateStudent(st.id, { riskFactors: next, riskLevel: st.riskLevel || 'clean' });
       $('pNewRiskTag').value = '';
       appState = await Store.load();
       renderProfileRiskTags(updated);

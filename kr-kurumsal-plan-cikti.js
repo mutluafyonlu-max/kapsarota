@@ -115,34 +115,66 @@
         '<div class="box"><h2>🎯 Düşük Yazılı Notları &amp; Öncelikli Derslere Özel Çalışma Rehberi</h2><ul style="margin:0;padding-left:18px;">' + lowAdviceHtml + '</ul></div>' +
         '<div class="signs"><div><strong>Öğrenci İmza</strong></div><div><strong>Veli İmza</strong></div><div><strong>Koç / Rehber Öğretmen</strong></div></div>' +
       '</div>' +
-      /* ARKA YÜZ */
+      /* ARKA YÜZ — KİŞİYE ÖZEL DİNAMİK VELİ/ÖĞRENCİ BİLGİLENDİRME & SINAV REHBERİ */
       '<div class="page page-break">' +
         '<div class="antet">' +
-          '<div><h1>KapsaRota · Öğrenci &amp; Veli Bilgilendirme Rehberi</h1><small>Kurumsal Antetli Arka Yüz · OBP Önemi &amp; Afyonkarahisar Nitelikli Liseler</small></div>' +
+          '<div><h1>KapsaRota · Kişiye Özel Öğrenci &amp; Veli Bilgilendirme Rehberi</h1><small>Kurumsal Antetli Arka Yüz · ' + esc(student) + ' İçin Özelleştirildi</small></div>' +
           '<div style="text-align:right;font-size:11.5px;color:#5c5161;"><strong>Öğrenci:</strong> ' + esc(student) + '<br>' + esc(today) + '</div>' +
         '</div>' +
-        '<div class="box">' +
-          '<h2>👨‍👩‍👧 Sayın Veli ve Sevgili Öğrencimiz İçin Bilgilendirme</h2>' +
-          '<p style="margin:0 0 6px;">Bu çalışma programı öğrencimizin okul ders saatleri, dinlenme ihtiyacı ve yazılı/deneme performansı gözetilerek hazırlanmıştır. <strong>Aynı gün tekrar</strong> kuralı öğrenilen bilginin kalıcılığını artırır.</p>' +
-          '<ul style="margin:0;padding-left:18px;">' +
-            '<li><strong>Veli Desteği:</strong> Çocuğumuzu başka öğrencilerle kıyaslamadan çabasını takdir etmek, düzenli uyku ve çalışma saatinde ekran/telefon sınırı koymak başarıyı doğrudan artırır.</li>' +
-            '<li><strong>Öğrenci Sorumluluğu:</strong> Tamamlanan her etüt bloğunu işaretlemek, çözülemeyen soruları mutlaka öğretmenine sormak ve dinlenme molalarını korumak esastır.</li>' +
-          '</ul>' +
-        '</div>' +
-        '<div class="box">' +
-          '<h2>📌 OBP (Ortaöğretim / Okul Başarı Puanı) Neden Çok Önemlidir?</h2>' +
-          '<ul style="margin:0;padding-left:18px;">' +
-            '<li><strong>LGS Yerel Yerleştirme:</strong> Sınavsız (adrese dayalı) Anadolu ve proje okullarına yerleştirmede <strong>6., 7. ve 8. sınıf yıl sonu başarı puanlarının ortalaması (OBP)</strong> birinci derecede belirleyicidir.</li>' +
-            '<li><strong>Eşit Puan Durumu:</strong> LGS merkezi yerleştirmede puan eşitliğinde OBP yüksek olan öğrenci öne geçer.</li>' +
-            '<li><strong>YKS Katkısı:</strong> Lise 9–12. sınıf OBP puanı YKS yerleştirme puanına <strong>+30 ile +60 puan</strong> arası eklenir; yazılı notlarını yükseltmek sıralamada binlerce kişi öne geçirir.</li>' +
-          '</ul>' +
-        '</div>' +
-        '<div class="box">' +
-          '<h2>🏫 Afyonkarahisar Nitelikli (Sınavla Öğrenci Alan) Liseler Rehberi</h2>' +
-          '<table><thead><tr><th>Okul Adı</th><th>İlçe</th><th>Okul Türü</th></tr></thead><tbody>' + afyonRows + '</tbody></table>' +
-          '<div style="font-size:10.5px;color:#5c5161;margin-top:5px;">* Güncel kontenjan, taban puan ve yüzdelik dilimler her yıl MEB LGS Tercih ve Yerleştirme Kılavuzu ile güncellenir.</div>' +
-        '</div>' +
-        '<div class="quote">✨ “Büyük başarılar, her gün küçük ama kararlı adımlarla tekrarlanan alışkanlıkların sonucudur. Kendine inan, planına sadık kal!”</div>' +
+        (function () {
+          const modeEl = document.getElementById('krExamModeSel');
+          const mode = (ctx && ctx.mode) || (modeEl && modeEl.value) || 'LGS';
+          const pedEl = document.getElementById('krPedagogySel');
+          const ped = (pedEl && pedEl.value) || 'Genel';
+          const focusNames = lowSubjects.map(function (x) { return x.subject; }).join(', ');
+          const pedNote = ped === 'DEHB'
+            ? 'Dikkat süresini korumak için 25 dk Pomodoro + 5 dk hareket molası uygulanması kritik önem taşır.'
+            : (ped === 'OOG'
+              ? 'Uzun metinler yerine renkli özet kartları, sesli tekrar ve 20 dakikalık kısa etütler tercih edilmelidir.'
+              : 'Okulda işlenen konuların aynı gün 20–40 dk tekrar edilmesi kalıcılığı en üst düzeye çıkarır.');
+
+          let guideHtml = '';
+          if (mode === 'YKS') {
+            guideHtml =
+              '<div class="box"><h2>🎓 YKS / Lise Ara Sınıf Hedef Üniversite &amp; Bölüm Referans Bantları</h2>' +
+              '<table><thead><tr><th>Bölüm / Alan Grubu</th><th>Tahmini Puan Bandı</th><th>Önerilen Odak</th></tr></thead><tbody>' +
+                '<tr><td style="padding:5px 8px;border:1px solid #e4c7d8;"><strong>Tıp / Diş Hekimliği / Üst Mühendislik</strong></td><td style="padding:5px 8px;border:1px solid #e4c7d8;">475 – 530+</td><td style="padding:5px 8px;border:1px solid #e4c7d8;">TYT 95+ net, AYT 65+ net, yüksek OBP</td></tr>' +
+                '<tr><td style="padding:5px 8px;border:1px solid #e4c7d8;"><strong>Bilgisayar-Elektrik Müh. / Hukuk / Psikoloji</strong></td><td style="padding:5px 8px;border:1px solid #e4c7d8;">425 – 475</td><td style="padding:5px 8px;border:1px solid #e4c7d8;">TYT 80+ net, AYT 50+ net</td></tr>' +
+                '<tr><td style="padding:5px 8px;border:1px solid #e4c7d8;"><strong>PDR / Öğretmenlikler / Mimarlık / İşletme</strong></td><td style="padding:5px 8px;border:1px solid #e4c7d8;">365 – 425</td><td style="padding:5px 8px;border:1px solid #e4c7d8;">TYT 65+ net, AYT 38+ net</td></tr>' +
+                '<tr><td style="padding:5px 8px;border:1px solid #e4c7d8;"><strong>Devlet Üniversitesi Lisans (İİBF / Fen-Edb.)</strong></td><td style="padding:5px 8px;border:1px solid #e4c7d8;">310 – 365</td><td style="padding:5px 8px;border:1px solid #e4c7d8;">Düzenli TYT + temel AYT net artışı</td></tr>' +
+              '</tbody></table><div style="font-size:10.5px;color:#5c5161;margin-top:5px;">* Referans aralığıdır; güncel sıralamalar YÖK Atlas ve ÖSYM YKS kılavuzuna göre değişir.</div></div>';
+          } else if (mode === 'KPSS') {
+            guideHtml =
+              '<div class="box"><h2>🏛️ KPSS Referans Atama Puan Bantları (P3 / P10 / ÖABT)</h2>' +
+              '<table><thead><tr><th>Kadro / Branş</th><th>Referans Puan Bandı</th><th>Sınav Türü</th></tr></thead><tbody>' +
+                '<tr><td style="padding:5px 8px;border:1px solid #e4c7d8;"><strong>B Grubu Memurluk (Lisans)</strong></td><td style="padding:5px 8px;border:1px solid #e4c7d8;">86 – 92+</td><td style="padding:5px 8px;border:1px solid #e4c7d8;">KPSS P3 (GY–GK)</td></tr>' +
+                '<tr><td style="padding:5px 8px;border:1px solid #e4c7d8;"><strong>Rehberlik / PDR Öğretmenliği</strong></td><td style="padding:5px 8px;border:1px solid #e4c7d8;">81 – 85+</td><td style="padding:5px 8px;border:1px solid #e4c7d8;">KPSS P121 (GY-GK + EB + ÖABT)</td></tr>' +
+                '<tr><td style="padding:5px 8px;border:1px solid #e4c7d8;"><strong>Sınıf Öğretmenliği</strong></td><td style="padding:5px 8px;border:1px solid #e4c7d8;">78 – 82+</td><td style="padding:5px 8px;border:1px solid #e4c7d8;">KPSS P121</td></tr>' +
+                '<tr><td style="padding:5px 8px;border:1px solid #e4c7d8;"><strong>Özel Eğitim Öğretmenliği</strong></td><td style="padding:5px 8px;border:1px solid #e4c7d8;">74 – 78+</td><td style="padding:5px 8px;border:1px solid #e4c7d8;">KPSS P121</td></tr>' +
+                '<tr><td style="padding:5px 8px;border:1px solid #e4c7d8;"><strong>Hemşirelik / Sağlık Personeli</strong></td><td style="padding:5px 8px;border:1px solid #e4c7d8;">76 – 82+</td><td style="padding:5px 8px;border:1px solid #e4c7d8;">KPSS P3 / P93</td></tr>' +
+              '</tbody></table><div style="font-size:10.5px;color:#5c5161;margin-top:5px;">* Referans aralığıdır; kesin taban puanlar ÖSYM ve MEB atama kılavuzlarına göre belirlenir.</div></div>';
+          } else {
+            guideHtml =
+              '<div class="box"><h2>🏫 Afyonkarahisar Nitelikli (Sınavla Öğrenci Alan) Liseler Rehberi</h2>' +
+              '<table><thead><tr><th>Okul Adı</th><th>İlçe</th><th>Okul Türü</th></tr></thead><tbody>' + afyonRows + '</tbody></table>' +
+              '<div style="font-size:10.5px;color:#5c5161;margin-top:5px;">* Güncel kontenjan, taban puan ve yüzdelik dilimler her yıl MEB LGS Tercih ve Yerleştirme Kılavuzu ile güncellenir.</div></div>';
+          }
+
+          return '<div class="box">' +
+            '<h2>👨‍👩‍👧 ' + esc(student) + ' İçin Kişiye Özel Veli &amp; Öğrenci Bilgilendirmesi</h2>' +
+            '<p style="margin:0 0 6px;">Sevgili <strong>' + esc(student) + '</strong> ve sayın velimiz; bu plan özellikle <strong>' + esc(focusNames) + '</strong> alanlarındaki gelişimi hızlandırmak ve <strong>' + esc(goal) + '</strong> hedefine düzenli ilerlemek üzere hazırlanmıştır.</p>' +
+            '<ul style="margin:0;padding-left:18px;">' +
+              '<li><strong>Kişisel Çalışma Ritmi:</strong> ' + esc(pedNote) + '</li>' +
+              '<li><strong>Veli Desteği:</strong> ' + esc(student) + ' için kıyaslama yapmadan haftalık çabayı takdir etmek, uyku ve ekran düzenini korumak en yüksek akademik katkıyı sağlar.</li>' +
+            '</ul></div>' +
+            '<div class="box"><h2>📌 OBP (Okul / Ortaöğretim Başarı Puanı) Neden Çok Önemlidir?</h2>' +
+            '<ul style="margin:0;padding-left:18px;">' +
+              '<li><strong>LGS Yerel Yerleştirme:</strong> Sınavsız Anadolu ve proje okullarına yerleştirmede <strong>6., 7. ve 8. sınıf OBP ortalaması</strong> birinci derecede belirleyicidir.</li>' +
+              '<li><strong>YKS Katkısı:</strong> Lise 9–12. sınıf OBP puanı YKS yerleştirme puanına <strong>+30 ile +60 puan</strong> arası eklenir; yazılı notlarını 10 puan yükseltmek sıralamada binlerce kişi öne geçirir.</li>' +
+            '</ul></div>' +
+            guideHtml;
+        })() +
+        '<div class="quote">✨ “' + esc(student) + ', büyük başarılar her gün küçük ama kararlı adımlarla tekrarlanan alışkanlıkların sonucudur. Planına sadık kal!”</div>' +
       '</div>' +
       '</body></html>';
   }
