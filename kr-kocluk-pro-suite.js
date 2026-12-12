@@ -11,8 +11,29 @@
   'use strict';
 
   const COACH_KEY = 'kr_kocluk_ogrenciler_v1';
-  const STUDIO_KEY = 'kapsarota_kocluk_v1';
+  const STUDIO_KEY = 'kapsarota_kocluk_studyo_v1';
   const TRACK_KEY = 'kr_akademik_gelisim_v1';
+  const AGENDA_KEY_GLOBAL = 'kr_kocluk_ajanda_v1';
+
+  const EXAM_BRANCHES = {
+    'LGS': ['Türkçe', 'Matematik', 'Fen Bilimleri', 'İnkılap Tarihi', 'İngilizce', 'Din Kültürü'],
+    'YKS': ['TYT Türkçe', 'TYT Matematik', 'TYT Sosyal', 'TYT Fen', 'AYT Matematik / Edebiyat', 'AYT Fen / Sosyal'],
+    'KPSS': ['Genel Yetenek (Türkçe)', 'Genel Yetenek (Matematik)', 'Genel Kültür (Tarih)', 'Genel Kültür (Coğ./Vat.)', 'Eğitim Bilimleri', 'ÖABT / Alan']
+  };
+
+  function showProToast(msg) {
+    let t = document.getElementById('krProToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'krProToast';
+      t.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999;background:#481332;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;transition:opacity .2s;pointer-events:none;max-width:340px;';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function () { t.style.opacity = '0'; }, 3000);
+  }
 
   const MEB_TOPICS = {
     'Matematik': ['Çarpanlar ve Katlar (EBOB-EKOK)', 'Üslü İfadeler', 'Kareköklü İfadeler', 'Veri Analizi ve Olasılık', 'Cebirsel İfadeler ve Özdeşlikler', 'Doğrusal Denklemler ve Eğim', 'Üçgenler ve Pisagor', 'Fonksiyonlar', 'Trigonometri', 'Limit - Türev - İntegral'],
@@ -369,13 +390,37 @@
 
     view3.insertBefore(box, view3.firstChild);
 
+    function getModeSubjects() {
+      const m = (document.getElementById('krExamModeSel') && document.getElementById('krExamModeSel').value) || 'LGS';
+      return EXAM_BRANCHES[m] || EXAM_BRANCHES.LGS;
+    }
+
+    function renderBranchRows() {
+      const tbody = box.querySelector('.krp-branch-tbl tbody');
+      if (!tbody) return;
+      const subs = getModeSubjects();
+      tbody.innerHTML = subs.map(function (s, i) {
+        return '<tr><td><strong>' + esc(s) + '</strong></td>' +
+          '<td><input type="number" min="0" max="40" value="0" class="kr-bd" data-i="' + i + '" /></td>' +
+          '<td><input type="number" min="0" max="40" value="0" class="kr-by" data-i="' + i + '" /></td>' +
+          '<td><input type="number" min="0" max="40" value="0" class="kr-bb" data-i="' + i + '" /></td>' +
+          '<td class="kr-bn" id="kr_bn_' + i + '">0.00</td></tr>';
+      }).join('');
+      tbody.querySelectorAll('.kr-bd,.kr-by,.kr-bb').forEach(function (inp) { inp.addEventListener('input', calcNets); });
+      calcNets();
+    }
+
     function calcNets() {
       let total = 0;
       const branches = {};
-      subjects.forEach(function (s, i) {
-        const d = Number(box.querySelector('.kr-bd[data-i="' + i + '"]').value) || 0;
-        const y = Number(box.querySelector('.kr-by[data-i="' + i + '"]').value) || 0;
-        const b = Number(box.querySelector('.kr-bb[data-i="' + i + '"]').value) || 0;
+      const subs = getModeSubjects();
+      subs.forEach(function (s, i) {
+        const dEl = box.querySelector('.kr-bd[data-i="' + i + '"]');
+        const yEl = box.querySelector('.kr-by[data-i="' + i + '"]');
+        const bEl = box.querySelector('.kr-bb[data-i="' + i + '"]');
+        const d = Number(dEl && dEl.value) || 0;
+        const y = Number(yEl && yEl.value) || 0;
+        const b = Number(bEl && bEl.value) || 0;
         const net = Math.max(0, d - y / 3);
         branches[s] = { d: d, y: y, b: b, net: Number(net.toFixed(2)) };
         total += net;
@@ -390,8 +435,12 @@
       let estHtml = '';
       if (total > 0) {
         if (mode === 'LGS') {
-          const wNet = (branches['Türkçe'].net * 4) + (branches['Matematik'].net * 4) + (branches['Fen Bilimleri'].net * 4) +
-                       (branches['İnkılap Tarihi'].net * 1) + (branches['İngilizce'].net * 1) + (branches['Din Kültürü'].net * 1);
+          const wNet = ((branches['Türkçe'] ? branches['Türkçe'].net : 0) * 4) +
+                       ((branches['Matematik'] ? branches['Matematik'].net : 0) * 4) +
+                       ((branches['Fen Bilimleri'] ? branches['Fen Bilimleri'].net : 0) * 4) +
+                       ((branches['İnkılap Tarihi'] ? branches['İnkılap Tarihi'].net : 0) * 1) +
+                       ((branches['İngilizce'] ? branches['İngilizce'].net : 0) * 1) +
+                       ((branches['Din Kültürü'] ? branches['Din Kültürü'].net : 0) * 1);
           const lgsEst = Math.min(500, Math.max(190, 190 + (wNet / 270) * 310));
           let band = 'Temel güçlendirme & OBP destekli yerleştirme bandı';
           if (lgsEst >= 465) band = 'Afyonkarahisar Süleyman Demirel Fen Lisesi bandı';
@@ -423,6 +472,8 @@
       return { total: Number(total.toFixed(2)), target: target, mode: mode, branches: branches };
     }
     box.querySelectorAll('.kr-bd,.kr-by,.kr-bb,#krTargetNet').forEach(function (inp) { inp.addEventListener('input', calcNets); });
+    const modeSelEl = document.getElementById('krExamModeSel');
+    if (modeSelEl) modeSelEl.addEventListener('change', renderBranchRows);
 
     function getBranchNet(trial, subj) {
       if (!trial || !trial.branches || trial.branches[subj] == null) return 0;
@@ -1346,7 +1397,7 @@
     document.getElementById('krAgAddBtn').addEventListener('click', function () {
       const stu = (document.getElementById('krAgStu').value || '').trim() ||
                   (document.getElementById('stName') && document.getElementById('stName').value.trim()) || 'Öğrenci';
-      if (document.body.dataset.academicCoaching && (!/^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{2,28}$/.test(stu) || /\d{11}/.test(stu))) { alert('Gerçek ad veya numara yerine OGR-8A-01 gibi bir kod kullanın.'); return; }
+      if (document.body.dataset.academicCoaching && (!/^(?=.*[a-zA-Z])[a-zA-Z0-9_-]{2,28}$/.test(stu) || /\d{11}/.test(stu))) { showProToast('Gerçek ad yerine OGR-8A-01 gibi bir öğrenci kodu kullanın.'); return; }
       const date = document.getElementById('krAgDate').value || new Date().toISOString().slice(0, 10);
       const time = document.getElementById('krAgTime').value || '14:30';
       const note = (document.getElementById('krAgNote').value || '').trim();
@@ -1455,26 +1506,60 @@
     updateGap();
   }
 
+  // 16) Üstte Sabit Aktif Öğrenci Özet Şeridi (4 sekmede de görünür)
+  function mountStickyStudentSummaryBar() {
+    const mainWrap = document.querySelector('main.kr-wrap');
+    if (!mainWrap || document.getElementById('krStickySummaryBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'krStickySummaryBar';
+    bar.style.cssText = 'position:sticky;top:6px;z-index:30;background:rgba(255,252,253,.96);backdrop-filter:blur(6px);border:1.5px solid #e4c7d8;border-radius:12px;padding:8px 14px;margin:0 0 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 4px 14px rgba(72,19,50,.08);font-size:12.5px;';
+    mainWrap.insertBefore(bar, mainWrap.firstChild);
+
+    function refresh() {
+      const stName = (document.getElementById('stName') && document.getElementById('stName').value.trim()) ||
+                     (document.getElementById('qcName') && document.getElementById('qcName').value.trim()) || 'OGR-8A-01';
+      const rec = getStudentTrack();
+      const lastT = rec.trials && rec.trials.length ? rec.trials[rec.trials.length - 1] : null;
+      const ciCnt = rec.checkin && Array.isArray(rec.checkin.days) ? rec.checkin.days.filter(Boolean).length : 0;
+      const tgt = rec.targetNet || 75;
+      bar.innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
+          '<strong style="color:#481332;">🎓 ' + esc(stName) + '</strong>' +
+          '<span style="color:#5c5161;">🎯 Hedef: <strong>' + esc(tgt) + ' net</strong></span>' +
+          '<span style="color:#5c5161;">📊 Son Deneme: <strong>' + (lastT ? (lastT.total + ' net') : 'Henüz yok') + '</strong></span>' +
+          '<span style="color:#761c4c;font-weight:700;">🔥 Check-In: ' + ciCnt + '/7</span>' +
+        '</div>' +
+        '<span style="font-size:11px;color:#5c5161;">1. Profil → 2. Plan → 3. Deneme → 4. Karne</span>';
+    }
+    refresh();
+    global.addEventListener('kr:activeStudentChanged', refresh);
+    global.addEventListener('kr:trackUpdated', refresh);
+    const stEl = document.getElementById('stName');
+    if (stEl) stEl.addEventListener('change', refresh);
+  }
+
   function init() {
     injectStyles();
     enhanceWorkspaceTabs();
     const isolated = document.body.dataset.academicCoaching === 'true';
+    // Hassas PDR senkronizasyonu yalnizca isolated=false iken calisir; akademik kocluk araclari her zaman aktiftir.
     if (!isolated) {
       syncUnifiedStudentPool();
       syncQuickBarWithKpis();
-      mountPrepStudentPickerAndPedagogy();
-      mountParentReportAndSelfEval();
       enhanceQuickStudentSelector();
-      mountBackupAndPngButtons();
     }
+    mountStickyStudentSummaryBar();
+    mountPrepStudentPickerAndPedagogy();
     mountAfyonTargetGapEngine();
     mountAcademicTrackingSuite();
+    mountParentReportAndSelfEval();
     mountCoachingProcessAndPresets();
     mountCoachingAgenda();
     mountCorporatePlanFooter();
     mountBottomPlanCtaAndAuthLink();
     enableBlockQuickEdit();
-    if (!isolated && global.KRActivityLog) {
+    mountBackupAndPngButtons();
+    if (global.KRActivityLog) {
       global.KRActivityLog.mountBar('main.kr-wrap', 4);
     }
   }
