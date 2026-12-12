@@ -553,6 +553,29 @@
   }
 
   global.KRListImporter = {
+    readAcademicRows: async function(file,onStatus) {
+      onStatus('Excel / CSV okunuyor...');
+      if (!global.XLSX) await loadScript(CDN.xlsx);
+      const wb=global.XLSX.read(await file.arrayBuffer(),{type:'array',raw:true});
+      const result=[];
+      for(const name of wb.SheetNames){
+        const rows=global.XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:'',raw:false});
+        if(!rows.length)continue;
+        if(result.length && JSON.stringify(result[0])!==JSON.stringify(rows[0]))throw Error('Excel sayfalarında aynı sütun başlıklarını kullanın.');
+        result.push(...(result.length?rows.slice(1):rows));
+      }
+      return result;
+    },
+    readAcademicList: async function(file,group,onStatus) {
+      if(/\.pdf$/i.test(file.name)) {
+        const rows=await parsePDF(file,group,onStatus);
+        if(!rows.length)throw Error('PDF metni okunamadı. Taranmış sayfaları fotoğraf olarak yükleyin.');
+        return rows;
+      }
+      if(/\.docx$/i.test(file.name))return parseDocx(file,group,onStatus);
+      if(/^image\/(jpeg|png|webp)$/.test(file.type))return parseImageOCR(file,group,onStatus);
+      throw Error('Desteklenen dosya: PDF, DOCX, Excel, CSV veya fotoğraf.');
+    },
     mount: mount,
     parseTextToStudents: parseTextToStudents,
     saveToAllStores: saveToAllStores
