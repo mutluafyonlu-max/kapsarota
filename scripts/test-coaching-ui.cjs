@@ -41,6 +41,22 @@ async function main(){
  click('Rapor');click('Veli akademik özeti önizle');assert.doesNotMatch(d.querySelector('#kcw pre').textContent,/Koça özel not|Yöntemi birlikte değiştir/);
  assert.ok(id('krAgendaBox'),'legacy agenda remains');
  assert.equal(id('krCoachQuickBar'),null);
+ w.localStorage.setItem('kr_risk_haritasi_saved_v1',JSON.stringify({students:[{id:'s1',name:'TEST PRIVATE NAME',className:'8/A',rawText:'PRIVATE RISK',factorIds:['secret']},{id:'d1',name:'DEMO NAME',className:'8/B'}]}));
+ const panel=id('kcw-import-panel');panel.open=true;await wait();
+ panel.querySelector('[data-source=risk]').click();await wait(80);
+ assert.match(panel.querySelector('[data-list]').textContent,/TEST PRIVATE NAME/);
+ assert.doesNotMatch(panel.querySelector('[data-list]').textContent,/PRIVATE RISK|DEMO NAME|secret/);
+ panel.querySelector('[data-list] input').click();
+ assert.equal(panel.querySelector('[data-import]').disabled,false);
+ panel.querySelector('[data-import]').click();
+ let imported=JSON.parse(w.localStorage.getItem('kr_academic_coaching_v1'));
+ assert.equal(imported.length,2);assert.equal(imported[1].className,'8/A');
+ assert.doesNotMatch(JSON.stringify(imported),/TEST PRIVATE NAME|PRIVATE RISK|secret/);
+ panel.querySelector('[data-source=risk]').click();await wait(80);
+ panel.querySelector('[data-all]').click();panel.querySelector('[data-import]').click();
+ assert.equal(JSON.parse(w.localStorage.getItem('kr_academic_coaching_v1')).length,2);
+ assert.equal(w.KRAcademicRoster.gradeRows([['Öğrenci Kodu','Ders','Yazılı Notu'],['OGR-COACH-01','Matematik','40']])[0].grade,40);
+ assert.throws(()=>w.KRAcademicRoster.gradeRows([['Öğrenci Kodu','Ders','Yazılı Notu'],['OGR-COACH-01','Matematik','101']]));
  assert.deepEqual(errors,[]);w.close();
 
  const [x,errs]=await load('ogrenci-kocluk-paneli.html');
