@@ -18,7 +18,8 @@ function config(a){
 }
 function weights(a){
  let rows=a.scores.normalize(a.s.assessments);
- if(!rows.length)rows=modes(a.trackOf(a.s)).flatMap(m=>subjects[m]).map(subject=>({subject}));
+ const known=new Set(rows.map(r=>key(r.subject)));
+ for(const subject of modes(a.trackOf(a.s)).flatMap(m=>subjects[m]))if(!known.has(key(subject))){rows.push({subject});known.add(key(subject));}
  return rows.map(r=>{
    const weight=r.grade==null?1:1+2*(100-r.grade)/100;
    const deficit=r.net!=null&&r.total?Math.min(1,Math.max(0,((r.goal??r.total/2)-r.net)/r.total)):0;

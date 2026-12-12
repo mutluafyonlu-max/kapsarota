@@ -32,3 +32,9 @@ jobs:
 
       - name: Run SEO, Sitemap, Link, JSON & PWA verification
         run: python3 scripts/verify-site.py
+
+      - name: Install browser test runtime
+        run: npm install --no-save --no-package-lock jsdom@26.1.0
+
+      - name: Run coaching browser regression tests
+        run: node scripts/test-coaching-ui.cjs

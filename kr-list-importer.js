@@ -553,6 +553,49 @@
   }
 
   global.KRListImporter = {
+    readAcademicRows: async function(file,onStatus) {
+      onStatus('Excel / CSV okunuyor...');
+      if(/\.csv$/i.test(file.name)){
+        const input=new TextDecoder().decode(await file.arrayBuffer()).replace(/^\uFEFF/,'');
+        const first=input.split(/\r?\n/,1)[0];
+        const sep=first.includes(';')?';':first.includes('\t')?'\t':',';
+        const rows=[];let row=[],field='',quoted=false;
+        for(let i=0;i<input.length;i++){
+          const ch=input[i];
+          if(ch==='"'){
+            if(quoted&&input[i+1]==='"'){field+='"';i++;}
+            else quoted=!quoted;
+          }else if(!quoted&&ch===sep){row.push(field);field='';}
+          else if(!quoted&&(ch==='\n'||ch==='\r')){
+            if(ch==='\r'&&input[i+1]==='\n')i++;
+            row.push(field);if(row.some(x=>x.trim()))rows.push(row);row=[];field='';
+          }else field+=ch;
+        }
+        if(quoted)throw Error('CSV dosyasında kapanmamış tırnak var.');
+        row.push(field);if(row.some(x=>x.trim()))rows.push(row);
+        return rows;
+      }
+      if (!global.XLSX) await loadScript(CDN.xlsx);
+      const wb=global.XLSX.read(await file.arrayBuffer(),{type:'array',raw:true});
+      const result=[];
+      for(const name of wb.SheetNames){
+        const rows=global.XLSX.utils.sheet_to_json(wb.Sheets[name],{header:1,defval:'',raw:false});
+        if(!rows.length)continue;
+        if(result.length && JSON.stringify(result[0])!==JSON.stringify(rows[0]))throw Error('Excel sayfalarında aynı sütun başlıklarını kullanın.');
+        result.push(...(result.length?rows.slice(1):rows));
+      }
+      return result;
+    },
+    readAcademicList: async function(file,group,onStatus) {
+      if(/\.pdf$/i.test(file.name)) {
+        const rows=await parsePDF(file,group,onStatus);
+        if(!rows.length)throw Error('PDF metni okunamadı. Taranmış sayfaları fotoğraf olarak yükleyin.');
+        return rows;
+      }
+      if(/\.docx$/i.test(file.name))return parseDocx(file,group,onStatus);
+      if(/^image\/(jpeg|png|webp)$/.test(file.type))return parseImageOCR(file,group,onStatus);
+      throw Error('Desteklenen dosya: PDF, DOCX, Excel, CSV veya fotoğraf.');
+    },
     mount: mount,
     parseTextToStudents: parseTextToStudents,
     saveToAllStores: saveToAllStores
