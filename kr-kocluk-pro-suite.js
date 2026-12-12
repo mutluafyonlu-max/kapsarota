@@ -411,6 +411,9 @@
     }
 
     function calcNets() {
+      const modeEl = document.getElementById('krExamModeSel');
+      const mode = modeEl ? modeEl.value : 'LGS';
+      const wrongAnswerDivisor = mode === 'YKS' ? 4 : 3;
       let total = 0;
       const branches = {};
       const subs = getModeSubjects();
@@ -421,7 +424,7 @@
         const d = Number(dEl && dEl.value) || 0;
         const y = Number(yEl && yEl.value) || 0;
         const b = Number(bEl && bEl.value) || 0;
-        const net = Math.max(0, d - y / 3);
+        const net = Math.max(0, d - y / wrongAnswerDivisor);
         branches[s] = { d: d, y: y, b: b, net: Number(net.toFixed(2)) };
         total += net;
         const cell = document.getElementById('kr_bn_' + i);
@@ -430,8 +433,6 @@
       const target = Math.max(1, Number(document.getElementById('krTargetNet').value) || 75);
       const pct = Math.min(100, Math.round((total / target) * 100));
       const diff = Math.max(0, target - total).toFixed(2);
-      const modeEl = document.getElementById('krExamModeSel');
-      const mode = modeEl ? modeEl.value : 'LGS';
       let estHtml = '';
       if (total > 0) {
         if (mode === 'LGS') {
