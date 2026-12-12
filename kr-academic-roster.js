@@ -93,7 +93,7 @@ function mount(host,api){
   const list=q('[data-list]');list.replaceChildren();
   for(const x of view()){
    const label=document.createElement('label');label.style.display='flex';label.style.alignItems='center';
-   const box=document.createElement('input');box.type='checkbox';box.style.width='auto';box.checked=chosen.has(x.code);box.onchange=()=>{box.checked?chosen.add(x.code):chosen.delete(x.code);q('[data-import]').textContent='Seçilenleri koçluğa aktar ('+chosen.size+')';};
+   const box=document.createElement('input');box.type='checkbox';box.style.width='auto';box.checked=chosen.has(x.code);box.onchange=()=>{box.checked?chosen.add(x.code):chosen.delete(x.code);q('[data-import]').textContent='Seçilenleri koçluğa aktar ('+chosen.size+')';q('[data-import]').disabled=!chosen.size;};
    label.append(box,document.createTextNode(x.className+' · '+x.code+(x.name?' · '+x.name:'')+(x.rows.length?' · '+x.rows.length+' akademik sonuç':'')+(api.exists(x.code)?' · Kayıtlı':'')));list.append(label);
   }
   q('[data-import]').textContent='Seçilenleri koçluğa aktar ('+chosen.size+')';q('[data-import]').disabled=!chosen.size;
