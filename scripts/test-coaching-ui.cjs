@@ -57,6 +57,20 @@ async function main(){
  assert.equal(JSON.parse(w.localStorage.getItem('kr_academic_coaching_v1')).length,2);
  assert.equal(w.KRAcademicRoster.gradeRows([['Öğrenci Kodu','Ders','Yazılı Notu'],['OGR-COACH-01','Matematik','40']])[0].grade,40);
  assert.throws(()=>w.KRAcademicRoster.gradeRows([['Öğrenci Kodu','Ders','Yazılı Notu'],['OGR-COACH-01','Matematik','101']]));
+ const rosterInput=panel.querySelector('[data-file]');
+ Object.defineProperty(rosterInput,'files',{configurable:true,value:[new w.File(['Öğrenci Kodu;Sınıf;Şube;Ad Soyad\nOGR-CSV-01;7;B;NOT SAVED\n'],'roster.csv')]});
+ rosterInput.dispatchEvent(new w.Event('change',{bubbles:true}));await wait(50);
+ assert.match(panel.querySelector('[data-list]').textContent,/7\/B · OGR-CSV-01/);
+ panel.querySelector('[data-all]').click();panel.querySelector('[data-import]').click();
+ const gradeInput=panel.querySelector('[data-grades]');
+ Object.defineProperty(gradeInput,'files',{configurable:true,value:[new w.File(['Öğrenci Kodu;Ders;Yazılı Notu\nOGR-CSV-01;Matematik;0\nOGR-COACH-01;Türkçe;85\n'],'grades.csv')]});
+ gradeInput.dispatchEvent(new w.Event('change',{bubbles:true}));await wait(50);
+ assert.equal(panel.querySelector('[data-grade-save]').disabled,false);
+ panel.querySelector('[data-grade-save]').click();
+ const finalRecords=JSON.parse(w.localStorage.getItem('kr_academic_coaching_v1'));
+ assert.equal(finalRecords.find(r=>r.code==='OGR-CSV-01').assessments[0].grade,0);
+ assert.equal(finalRecords.find(r=>r.code==='OGR-COACH-01').assessments.find(r=>r.subject==='Türkçe').grade,85);
+ assert.doesNotMatch(JSON.stringify(finalRecords),/NOT SAVED|PRIVATE RISK|secret/);
  assert.deepEqual(errors,[]);w.close();
 
  const [x,errs]=await load('ogrenci-kocluk-paneli.html');
