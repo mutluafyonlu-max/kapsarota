@@ -111,6 +111,11 @@
           '<div><strong>Öğrenci:</strong> ' + esc(student) + '</div>' +
           '<div><strong>Dönem Hedefi:</strong> ' + esc(goal) + '</div>' +
         '</div>' +
+        (function () {
+          let gap = '';
+          try { gap = localStorage.getItem('kr_active_target_gap_v1') || ''; } catch (_) {}
+          return gap ? '<div style="background:#fff8fc;border:1.5px solid #761c4c;border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px;font-weight:700;color:#481332;">' + esc(gap) + '</div>' : '';
+        })() +
         '<div class="box"><h2>📅 Haftalık Çalışma Planı</h2>' + planHtml + '</div>' +
         '<div class="box"><h2>🎯 Düşük Yazılı Notları &amp; Öncelikli Derslere Özel Çalışma Rehberi</h2><ul style="margin:0;padding-left:18px;">' + lowAdviceHtml + '</ul></div>' +
         '<div class="signs"><div><strong>Öğrenci İmza</strong></div><div><strong>Veli İmza</strong></div><div><strong>Koç / Rehber Öğretmen</strong></div></div>' +

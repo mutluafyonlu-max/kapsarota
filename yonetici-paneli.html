@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yönetici Paneli — Belge, Sunum ve Sayfa Yönetimi | KapsaRota</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root{--ink:#2b2030;--wine:#761c4c;--plum:#481332;--rose:#faeef4;--muted:#5c5161;--line:#e8dce4;--paper:#fffcfd;}
+    *{box-sizing:border-box}
+    body{margin:0;font:15px/1.6 system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);}
+    header{background:linear-gradient(135deg,var(--plum),var(--wine));color:#fff;padding:18px 20px;}
+    .wrap{max-width:980px;margin:0 auto;padding:0 16px;}
+    h1{margin:0 0 4px;font-size:24px;}
+    .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 4px 14px rgba(72,19,50,.04);}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px;}
+    .inp{width:100%;padding:9px 11px;border:1px solid #d9c3d1;border-radius:9px;font-size:13.5px;background:#fff;color:var(--ink);}
+    .btn{padding:9px 15px;border-radius:9px;border:1px solid var(--wine);background:var(--wine);color:#fff;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+    .btn.sec{background:#fff;color:var(--wine);}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px;border-bottom:1px solid #f1e6ed;}
+    .quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;}
+    .quick-grid a{display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fffcfd;color:var(--plum);font-weight:700;font-size:13px;text-decoration:none;}
+    .quick-grid a:hover{background:var(--rose);border-color:var(--wine);}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h1>🔐 KapsaRota Yönetici Paneli</h1>
+        <div style="font-size:13px;opacity:.9;">Belge / Sunum / Slayt Yükleme &amp; Tüm Sayfalar Hızlı Yönetim Merkezi</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a href="belgeler-ve-araclar.html" class="btn sec">📂 Belgeler &amp; Araçlar</a>
+        <a href="index.html" class="btn sec">🏠 Ana Sayfa</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Yönetici Kilidi -->
+    <section id="authCard" class="card">
+      <h2 style="margin:0 0 8px;color:var(--plum);font-size:18px;">Yönetici Yetki Doğrulaması</h2>
+      <p id="authHint" style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">İlk girişte kendi yönetici parolanızı belirleyin (parolanız yalnızca bu cihazda SHA-256 özetiyle saklanır).</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;max-width:460px;">
+        <input id="adminPass" type="password" class="inp" style="flex:1;" placeholder="Yönetici parolası (en az 4 karakter)..." />
+        <button type="button" id="adminLoginBtn" class="btn">Giriş Yap / Yetki Aç</button>
+      </div>
+      <div id="authMsg" style="margin-top:8px;font-size:13px;font-weight:700;color:#b91c1c;"></div>
+    </section>
+
+    <!-- Yönetici İçeriği -->
+    <div id="adminWorkspace" style="display:none;">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <h2 style="margin:0;color:var(--plum);font-size:18px;">➕ Yeni Sunum, Slayt, PDF, Word veya Araç Ekle</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" id="expJsonBtn" class="btn sec">💾 Listeyi .json Yedekle</button>
+            <label class="btn sec" style="cursor:pointer;">📂 .json İçe Aktar <input id="impJsonInp" type="file" accept=".json" style="display:none;" /></label>
+          </div>
+        </div>
+        <div class="grid">
+          <input id="dTitle" class="inp" placeholder="Belge / Sunum Başlığı (ör. LGS Veli Semineri Slaytı)" />
+          <select id="dCat" class="inp">
+            <option value="Sunum / Slayt">Sunum / Slayt</option>
+            <option value="BEP / Özel Eğitim">BEP / Özel Eğitim</option>
+            <option value="PDR / Rehberlik">PDR / Rehberlik</option>
+            <option value="Koçluk / Sınav">Koçluk / Sınav</option>
+            <option value="İdari Evrak">İdari Evrak</option>
+          </select>
+          <input id="dFormat" class="inp" placeholder="Format (ör. PPTX / PDF / Word .docx / Canva)" value="Sunum / PDF" />
+        </div>
+        <div class="grid">
+          <input id="dUrl" class="inp" placeholder="İndirme / Google Drive / Canva / Sayfa Linki (https://...)" />
+          <input id="dDesc" class="inp" placeholder="Kısa açıklama (öğretmenler için kullanım notu)" />
+        </div>
+        <button type="button" id="addDocBtn" class="btn">✅ Belgeler &amp; Araçlar Sayfasına Yayınla</button>
+        <span id="addMsg" style="margin-left:10px;font-size:13px;font-weight:700;color:#166534;"></span>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px;color:var(--plum);font-size:18px;">📚 Yayınladığınız Belgeler &amp; Sunumlar</h2>
+        <div id="adminDocList"></div>
+      </section>
+
+      <section class="card">
+        <h2 style="margin:0 0 10px;color:var(--plum);font-size:18px;">🧭 Tüm Çekirdek Sayfalara Hızlı Yönetim Geçişi</h2>
+        <div class="quick-grid">
+          <a href="belgeler-ve-araclar.html">📂 Belgeler &amp; Araçlar</a>
+          <a href="otomatik-bep-olusturucu.html">🧩 BEP &amp; ZEP Oluşturucu</a>
+          <a href="profesyonel-egitim-koclugu.html">📅 Pro Eğitim Koçluğu</a>
+          <a href="ogrenci-kocluk-paneli.html">🎯 Uzman Koçluk Paneli</a>
+          <a href="pdr-ogrenci-merkezi.html">🗂️ 360° PDR Merkezi</a>
+          <a href="risk-haritasi.html">⚠️ Risk Haritası &amp; OCR</a>
+          <a href="rehberlik-ve-tedbir.html">🏛️ Rehberlik &amp; 5395</a>
+          <a href="danismanlik-tedbiri-formlari.html">⚖️ 5395 Tedbir Formları</a>
+          <a href="pdr-toplanti-ve-mevzuat.html">📜 12 Mevzuat Matrisi</a>
+          <a href="veli-brosurleri-ve-sunumlar.html">👨‍👩‍👧 Veli Broşürleri</a>
+          <a href="ogretmen-idari-evraklari.html">📝 Öğretmen İdari Evrakları</a>
+          <a href="panel.html">👤 Üyelik &amp; Bulut Paneli</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+  (function(){
+    const HASH_KEY = 'kr_admin_pass_hash_v1';
+    const DOCS_KEY = 'kr_admin_docs_v1';
+    const esc = s => String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    async function sha256(str){
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+
+    const savedHash = localStorage.getItem(HASH_KEY);
+    if (savedHash) document.getElementById('authHint').textContent = 'Yönetici parolanızı girerek belge ve sayfa yönetim panelini açın.';
+
+    document.getElementById('adminLoginBtn').addEventListener('click', async () => {
+      const pw = document.getElementById('adminPass').value;
+      if (!pw || pw.length < 4) { document.getElementById('authMsg').textContent = 'En az 4 karakterli parola girin.'; return; }
+      const h = await sha256(pw);
+      const existing = localStorage.getItem(HASH_KEY);
+      if (!existing) {
+        localStorage.setItem(HASH_KEY, h);
+      } else if (existing !== h) {
+        document.getElementById('authMsg').textContent = 'Parola hatalı.';
+        return;
+      }
+      document.getElementById('authCard').style.display = 'none';
+      document.getElementById('adminWorkspace').style.display = '';
+      renderList();
+    });
+
+    function loadDocs(){ try { const a = JSON.parse(localStorage.getItem(DOCS_KEY)||'[]'); return Array.isArray(a)?a:[]; } catch(_){ return []; } }
+    function saveDocs(a){ localStorage.setItem(DOCS_KEY, JSON.stringify(a)); }
+
+    function renderList(){
+      const list = loadDocs();
+      const el = document.getElementById('adminDocList');
+      if (!list.length) {
+        el.innerHTML = '<div style="color:#5c5161;font-size:13px;">Henüz özel belge/sunum eklenmedi. Yukarıdaki formdan eklediğinizde Belgeler &amp; Araçlar sayfasında hemen görünür.</div>';
+        return;
+      }
+      el.innerHTML = list.map((d, i) =>
+        '<div class="row">' +
+          '<div><strong>' + esc(d.title) + '</strong> <span style="font-size:11.5px;color:#761c4c;background:#faeef4;padding:2px 7px;border-radius:999px;font-weight:700;">' + esc(d.cat) + '</span>' +
+          '<div style="font-size:12px;color:#5c5161;">' + esc(d.desc) + ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">Bağlantı</a></div></div>' +
+          '<button type="button" class="btn sec del-doc" data-i="' + i + '" style="color:#b91c1c;border-color:#fca5a5;">Sil</button>' +
+        '</div>'
+      ).join('');
+      el.querySelectorAll('.del-doc').forEach(b => b.addEventListener('click', () => {
+        const a = loadDocs(); a.splice(Number(b.getAttribute('data-i')), 1); saveDocs(a); renderList();
+      }));
+    }
+
+    document.getElementById('addDocBtn').addEventListener('click', () => {
+      const title = document.getElementById('dTitle').value.trim();
+      const url = document.getElementById('dUrl').value.trim();
+      if (!title || !url) { document.getElementById('addMsg').textContent = 'Başlık ve bağlantı zorunludur.'; return; }
+      const a = loadDocs();
+      a.unshift({
+        id: 'adm_' + Date.now(),
+        title,
+        cat: document.getElementById('dCat').value,
+        format: document.getElementById('dFormat').value.trim() || 'Belge',
+        url,
+        desc: document.getElementById('dDesc').value.trim() || 'Öğretmenler için paylaşılan kaynak.'
+      });
+      saveDocs(a);
+      document.getElementById('dTitle').value = '';
+      document.getElementById('dUrl').value = '';
+      document.getElementById('dDesc').value = '';
+      document.getElementById('addMsg').textContent = '✓ Yayınlandı! Belgeler & Araçlar sayfasında görebilirsiniz.';
+      renderList();
+    });
+
+    document.getElementById('expJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(loadDocs(), null, 2)], { type:'application/json' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = u; a.download = 'kapsarota-belgeler.json'; a.click(); URL.revokeObjectURL(u);
+    });
+    document.getElementById('impJsonInp').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { const d = JSON.parse(r.result); if (Array.isArray(d)) { saveDocs(d); renderList(); alert('✓ Belge listesi içe aktarıldı!'); } } catch(_){ alert('Geçersiz JSON.'); } };
+      r.readAsText(f); e.target.value = '';
+    });
+  })();
+  </script>
+</body>
+</html>

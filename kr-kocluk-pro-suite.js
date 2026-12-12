@@ -1396,6 +1396,65 @@
     }
   }
 
+  // 15) Afyonkarahisar Tüm Liseler & Bölümler + Hedef Okul/Üniversite "Kaç Net & Kaç Saat Daha?" Motoru
+  function mountAfyonTargetGapEngine() {
+    const view1 = document.getElementById('view-ders-programi');
+    if (!view1 || document.getElementById('krTargetGapBox')) return;
+
+    const TARGETS = [
+      { label: 'Afyonkarahisar Süleyman Demirel Fen Lisesi (Merkez)', net: 82, info: 'Fen Lisesi · Sayısal & Fen-Matematik yoğunluklu' },
+      { label: 'Afyonkarahisar Kamil Miras Anadolu Lisesi (Merkez)', net: 75, info: 'Anadolu Lisesi · Sınavlı (LGS)' },
+      { label: 'Afyonkarahisar Osman Gazi Anadolu Lisesi (Merkez)', net: 68, info: 'Anadolu Lisesi · Sınavlı (LGS)' },
+      { label: 'Afyonkarahisar Recep Tayyip Erdoğan Anadolu Lisesi (Merkez)', net: 63, info: 'Anadolu Lisesi · Sınavlı (LGS)' },
+      { label: 'Afyonkarahisar TOBB Kız AİHL (Fen & Sosyal Bilimler)', net: 60, info: 'Proje AİHL · Sınavlı (LGS)' },
+      { label: 'Sandıklı / Bolvadin / Dinar / Emirdağ Fen Liseleri', net: 64, info: 'İlçe Fen Liseleri · Sınavlı (LGS)' },
+      { label: 'Afyonkarahisar MTAL — Bilişim / Elektrik-Elektronik / Makine', net: 45, info: 'Mesleki ve Teknik Anadolu Lisesi (Sınavlı/OBP)' },
+      { label: 'Afyonkarahisar Emir Murat Özdilek MTAL — Turizm / Aşçılık', net: 42, info: 'Turizm & Otelcilik · Uygulamalı Eğitim' },
+      { label: 'Afyonkarahisar Güzel Sanatlar / Spor Lisesi', net: 45, info: 'Özel Yetenek Sınavı + OBP' },
+      { label: 'YKS Hedef: Tıp / Diş Hekimliği / Üst Mühendislik', net: 95, info: 'TYT 95+ Net & AYT 65+ Net' },
+      { label: 'YKS Hedef: Bilgisayar-Elektrik Müh. / Hukuk / Psikoloji', net: 80, info: 'TYT 80+ Net & AYT 50+ Net' },
+      { label: 'YKS Hedef: PDR / Öğretmenlikler / İİBF', net: 65, info: 'TYT 65+ Net & AYT 38+ Net' }
+    ];
+
+    const box = document.createElement('div');
+    box.id = 'krTargetGapBox';
+    box.className = 'krp-box';
+    box.innerHTML =
+      '<div class="krp-title">🎯 Hedef Lise (Afyonkarahisar Tüm Liseler &amp; Bölümler) / Hedef Üniversite &amp; Net Farkı Motoru</div>' +
+      '<div class="krp-grid" style="margin-bottom:8px;">' +
+        '<div style="grid-column:span 2;"><label style="font-size:12px;font-weight:700;color:#5c5161;">Hedef Okul / Bölüm Seçin</label>' +
+          '<select id="krTargetSchoolSel" class="krp-inp">' +
+            TARGETS.map(function (t, i) { return '<option value="' + i + '">' + esc(t.label + ' (~' + t.net + ' Net)') + '</option>'; }).join('') +
+          '</select>' +
+        '</div>' +
+        '<div><label style="font-size:12px;font-weight:700;color:#5c5161;">Mevcut Deneme Neti</label><input id="krMyCurNet" type="number" min="0" max="120" value="55" class="krp-inp" /></div>' +
+      '</div>' +
+      '<div id="krTargetGapResult" class="krp-tip"></div>';
+
+    const prep = document.getElementById('krPrepPickerBox');
+    if (prep && prep.nextSibling) view1.insertBefore(box, prep.nextSibling);
+    else view1.insertBefore(box, view1.firstChild);
+
+    function updateGap() {
+      const t = TARGETS[Number(document.getElementById('krTargetSchoolSel').value)] || TARGETS[0];
+      const cur = Number(document.getElementById('krMyCurNet').value) || 0;
+      const gap = Math.max(0, t.net - cur);
+      const extraMin = gap > 0 ? Math.min(90, Math.max(20, Math.round(gap * 2.5))) : 0;
+      const extraQ = gap > 0 ? Math.min(80, Math.max(15, Math.round(gap * 2))) : 0;
+      const summary = gap > 0
+        ? ('🎯 Hedef: ' + t.label + ' (' + t.info + ') | Mevcut: ' + cur + ' Net → Hedef: ' + t.net + ' Net (+' + gap + ' net daha gerekli · Günde +' + extraMin + ' dk odak etüt ve +' + extraQ + ' soru önerilir)')
+        : ('🏆 Tebrikler! Mevcut netiniz (' + cur + ') ' + t.label + ' hedef bandında (~' + t.net + ' net). Düzenli deneme ve tekrar ile bu seviyeyi koruyun!');
+      document.getElementById('krTargetGapResult').textContent = summary;
+      try { localStorage.setItem('kr_active_target_gap_v1', summary); } catch (_) {}
+      const tgtNetEl = document.getElementById('krTargetNet');
+      if (tgtNetEl) { tgtNetEl.value = String(t.net); }
+    }
+
+    document.getElementById('krTargetSchoolSel').addEventListener('change', updateGap);
+    document.getElementById('krMyCurNet').addEventListener('input', updateGap);
+    updateGap();
+  }
+
   function init() {
     injectStyles();
     enhanceWorkspaceTabs();
@@ -1408,6 +1467,7 @@
       enhanceQuickStudentSelector();
       mountBackupAndPngButtons();
     }
+    mountAfyonTargetGapEngine();
     mountAcademicTrackingSuite();
     mountCoachingProcessAndPresets();
     mountCoachingAgenda();
