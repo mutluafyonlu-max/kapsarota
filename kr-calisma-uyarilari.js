@@ -102,6 +102,11 @@
       if(raw.grade===''&&raw.net===''){status.textContent='Yazılı notu veya branş neti girin.';return;}
       if(raw.total!==''&&((raw.net!==''&&Math.abs(+raw.net)>+raw.total)||(raw.goal!==''&&+raw.goal>+raw.total))){status.textContent='Net veya hedef branş soru sayısını aşamaz.';return;}
       if(rows.length>=40&&!rows.some(row=>key(row.subject)===key(raw.subject))){status.textContent='En fazla 40 ders kaydedilebilir.';return;}
+      if(options.keepMissing){
+        const old=rows.find(r=>key(r.subject)===key(raw.subject));
+        if(old)for(const n of ['net','total','goal','grade'])if(raw[n]==='')raw[n]=old[n];
+        if(raw.total!=null&&raw.total!==''&&(Math.abs(+raw.net)>+raw.total||+raw.goal>+raw.total)){status.textContent='Önceki net ve soru sayısını kontrol edin.';return;}
+      }
       persist(merge(rows,raw),'Sonuç kaydedildi; öneriler güncellendi.');
       for(const v of Object.values(fields))v.value='';
     });

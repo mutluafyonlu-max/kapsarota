@@ -1,0 +1,139 @@
+/* Explicit academic handoff. Private fields are never copied into a package. */
+window.KRShare=(()=>{
+ const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ const requested=new URLSearchParams(location.search).get('panel');
+ const role=['ogrenci','veli'].includes(requested)?requested:'koc';
+ const table='kr_coach_exchange_v1';
+ const download=(obj,file)=>{
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));
+  link.download=file+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+ };
+ let client;
+ async function auth(){
+  const c=window.KAPSA_AUTH;
+  client??=(await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')).createClient(c.url,c.publishableKey);
+  const {data}=await client.auth.getUser();
+  if(!data?.user?.email_confirmed_at)throw Error('login');
+  return data.user.id;
+ }
+ async function fetchItems(column,id){
+  const {data,error}=await client.from(table).select('*').eq(column,id).order('created_at',{ascending:false});
+  if(error)throw error;
+  return data;
+ }
+ function fail(e){$('connection').textContent=e.message==='login'?'Önce Üye girişi bağlantısından doğrulanmış hesabınızla oturum açın.':'Çevrim içi eşleşme kullanılamıyor. JSON dosyasıyla çalışabilirsiniz.';}
+ function deliver(a,role){
+  const db=a.s.studio[a.trackOf(a.s)],tasks=a.ordered(a.weekly(a.s)),meet=a.s.meetings[0]?.nextDate;
+  return {type:'kr-plan-v1',role,code:a.s.code,week:a.weekStart,track:a.trackOf(a.s),next:meet||'',
+    progress:a.done(a.s),duration:a.planned(a.s),results:a.scores.normalize(a.s.assessments).map(({subject,grade,net,total,goal})=>({subject,grade,net,total,goal})),
+    tasks:role==='ogrenci'?tasks.map(({id,topic,time,date,minutes,done})=>({id,topic,time,date,minutes,done})):[],
+    focus:role==='ogrenci'?db.habits[a.weekStart]?.goal||'':'',id:a.uid()};
+ }
+ function renderPortal(x,row){
+  if(x?.type!=='kr-plan-v1'||x.role!==role||!Array.isArray(x.tasks)||!Array.isArray(x.results))throw Error();
+  const view=$('view');
+  view.innerHTML=`<h2>${esc(x.code)} · ${esc(x.track)}</h2><p>${esc(x.week)} haftası · Sonraki görüşme ${esc(x.next||'belirlenmedi')}</p><h3 id="stat"></h3><meter id="progress" max="100"></meter><p>${esc(x.focus)}</p>
+  ${x.results.map(r=>`<p>${esc(r.subject)} · Yazılı ${esc(r.grade??'—')}/100 · Net ${esc(r.net??'—')} / ${esc(r.total??'—')} · Hedef ${esc(r.goal??'—')}</p>`).join('')}`;
+  if(role==='ogrenci'){
+   for(const t of x.tasks){
+    const lab=document.createElement('label');lab.className='checktask';
+    const input=document.createElement('input');input.type='checkbox';input.checked=!!t.done||!!row?.completed?.includes(t.id);input.onchange=refresh;
+    lab.append(input,document.createTextNode([t.date,t.time,t.topic,t.minutes+' dk'].filter(Boolean).join(' · ')));view.append(lab);
+   }
+   view.insertAdjacentHTML('beforeend','<p>Tamamlanan görevler koça iletilir. Koç kaydındaki işaretler geri alınmaz.</p><button id="return" class="kcw-primary">İlerlemeyi '+(row?'ilet':'indir')+'</button>');
+   if(!row&&x.results.length)$('return').insertAdjacentHTML('beforebegin',`<fieldset><legend>Yeni deneme netim · isteğe bağlı</legend><label>Ders<select id="branch">${x.results.map((r,i)=>`<option value="${i}">${esc(r.subject)}</option>`).join('')}</select></label><label>Soru sayısı<input type="number" id="questions" min="1" max="180"></label><label>Net<input type="number" step="any" id="newnet"></label><p>Neti dosyaya eklerseniz koçunuz onayladıktan sonra dersin güncel neti değişir.</p></fieldset>`);
+   $('return').onclick=async()=>{
+    let result;
+    if($('newnet')&&($('newnet').value||$('questions').value)){
+     const total=$('questions').valueAsNumber,net=$('newnet').valueAsNumber;
+     if(!Number.isInteger(total)||total<1||total>180||!Number.isFinite(net)||net>total||net< -total/(x.track.toLowerCase()==='lgs'?3:4))return alert('Soru sayısını ve neti kontrol edin.');
+     result={subject:x.results[+$('branch').value].subject,total,net};
+    }
+    const completed=x.tasks.filter((t,i)=>view.querySelectorAll('.checktask input')[i].checked).map(t=>t.id);
+    if(row){
+     try{const {error}=await client.from(table).update({completed}).eq('id',row.id).select().single();if(error)throw error;$('connection').textContent='İlerleme paylaşıldı.';}catch(e){fail(e);}
+    }else download({type:'kr-progress-v1',code:x.code,week:x.week,track:x.track,completed,result},'haftalik-ilerleme');
+   };
+  }else view.insertAdjacentHTML('beforeend','<p>Hafta sonunda öğrenciyle birlikte bir ilerleme örneği ve gelecek hafta için bir destek adımı seçin.</p>');
+  function refresh(){
+   let n=role==='veli'?x.progress:Array.from(view.querySelectorAll('.checktask input')).reduce((n,el,i)=>n+(el.checked?Number(x.tasks[i].minutes):0),0);
+   $('stat').textContent=n+' / '+x.duration+' dk tamamlandı';$('progress').value=x.duration?n/x.duration*100:0;
+  }refresh();
+ }
+ async function importFile(file){
+  if(!file||file.size>800000)throw Error();
+  return JSON.parse(await file.text());
+ }
+ function start(){
+  document.querySelector('.roles a[href="?panel='+role+'"]').setAttribute('aria-current','page');
+  if(role==='koc')return false;
+  const area=$('portal');area.hidden=false;
+  area.innerHTML=`<h2>${role==='ogrenci'?'Öğrenci':'Veli'} paneli</h2><section class="block"><p>Koçun sizin için hazırladığı haftalık JSON dosyasını kendi cihazınızda açın. Veriler bu ekran kapatılınca temizlenir.</p><label>Akademik dosya<input id="open" type="file" accept=".json"></label><button id="connect">Üye hesabımdan kontrol et</button><div id="connection" role="status"></div><section id="view"></section></section>`;
+  $('open').onchange=async e=>{try{renderPortal(await importFile(e.target.files[0]));}catch{$('view').textContent='Bu panel için geçerli bir paylaşım dosyası seçin.';}};
+  $('connect').onclick=async()=>{
+   try{const id=await auth();$('connection').textContent='Koçunuza ileteceğiniz hesap kodu '+id;
+    const items=await fetchItems('recipient',id);
+    for(const row of items.filter(r=>r.role===role)){
+     const b=document.createElement('button');b.textContent=row.payload.code+' · '+row.payload.week;b.onclick=()=>renderPortal(row.payload,row);$('connection').append(b);
+    }
+   }catch(e){fail(e);}
+  };return true;
+ }
+ function controls(a,p){
+  if(a.demo){p.insertAdjacentHTML('beforeend','<p>Örnek dosya paylaşılamaz. Paylaşım için bir öğrenci kodu oluşturun.</p>');return;}
+  const panel=document.createElement('section');panel.className='block';p.append(panel);
+  panel.innerHTML=`<h3>Öğrenci ve veli panelleri</h3><p>Öğrenci görevleri işaretleyip ilerleme dosyasını geri verebilir. Veli yalnızca akademik özeti alır. Alıcı kendi cihazında bu sayfadaki ilgili paneli açmalıdır.</p>
+  <label>Alıcı<select id="recipient"><option value="ogrenci">Öğrenci</option><option value="veli">Veli</option></select></label><pre id="summary"></pre><button id="package">Kontrol ettim · JSON indir</button>
+  <label>Öğrencinin ilerlemesini al<input type="file" accept=".json" id="receive"></label>
+  <details><summary>Hesaplar arası paylaşım · Kurulum gerektirir</summary><p>Alıcının doğrulanmış hesap kodunu kontrol edin. Paylaşımlar anlık kopyadır. Yerel kayıt silinmeden önce paylaşımı kaldırın.</p><input placeholder="Alıcının hesap kodu" id="account"><button id="send">Kopyayı paylaş</button><button id="sync">Paylaşımları ve ilerlemeyi kontrol et</button></details><div id="connection" role="status"></div>`;
+  let x;
+  function preview(){
+   x=deliver(a,$('recipient').value);$('summary').textContent=[
+    x.code+' · '+x.track+' · '+x.week+' haftası',
+    'Tamamlanan süre '+x.progress+' / '+x.duration+' dk',
+    'Sonraki görüşme '+(x.next||'belirlenmedi'),x.focus,
+    ...x.results.map(r=>r.subject+' · Yazılı '+(r.grade??'—')+' · Net '+(r.net??'—')+' / '+(r.total??'—')+' · Hedef '+(r.goal??'—')),
+    ...x.tasks.map(t=>[t.done?'✓':'○',t.date,t.time,t.topic,t.minutes+' dk'].join(' '))
+   ].filter(Boolean).join('\n');
+  }
+  preview();$('recipient').onchange=preview;
+  $('package').onclick=()=>download(x,x.role+'-hafta');
+  function accept(data){
+   if(data.type!=='kr-progress-v1'||data.week!==a.weekStart||data.code!==a.s.code||data.track!==a.trackOf(a.s)||!Array.isArray(data.completed))throw Error();
+   const done=a.weekly(a.s).filter(t=>!t.done&&data.completed.includes(t.id));
+   const proposal=data.result;
+   let changed=false;
+   if(proposal){
+    const {subject,total,net}=proposal;
+    const prior=a.s.assessments?.find(r=>r.subject===subject);
+    if(!prior||!Number.isInteger(total)||total<1||total>180||!Number.isFinite(net)||net>total||net< -total/(data.track.toLowerCase()==='lgs'?3:4)||prior.goal>total)throw Error();
+    if(confirm(subject+' için güncel net '+(prior.net??'—')+' yerine '+net+' / '+total+' kaydedilsin mi? Tam deneme grafiği değişmez.')){
+     prior.net=net;prior.total=total;changed=true;
+    }
+   }
+   if(!done.length&&!proposal){alert('Yeni tamamlanan eşleşmiş görev yok.');return;}
+   if(done.length&&confirm(done.length+' görev tamamlandı olarak işaretlensin mi?')){done.forEach(t=>t.done=true);changed=true;}
+   if(changed)a.update('İlerleme işlendi.');
+  }
+  $('receive').onchange=async e=>{try{accept(await importFile(e.target.files[0]));}catch{alert('Kod, hafta, sınav veya dosya biçimi uyuşmuyor.');}};
+  $('send').onclick=async()=>{
+   const recipient=$('account').value.trim();if(!/^[0-9a-f-]{36}$/i.test(recipient)||!confirm(x.code+' için '+x.role+' dosyası '+recipient+' hesabına gönderilsin mi?'))return;
+   try{
+    const owner=await auth();const {error}=await client.from(table).insert({owner,recipient,role:x.role,payload:x});
+    if(error)throw error;$('connection').textContent='Paylaşıldı.';
+   }catch(e){fail(e);}
+  };
+  $('sync').onclick=async()=>{
+   try{const id=await auth();const items=await fetchItems('owner',id);$('connection').textContent='Paylaşım sayısı '+items.length;
+    for(const r of items){
+     const b=document.createElement('button');b.textContent=r.payload.code+' · '+r.payload.week+' · '+r.role+' · Kaldır';
+     b.onclick=async()=>{if(confirm('Bu paylaşım kaldırılsın mı?')){const {error}=await client.from(table).delete().eq('id',r.id);if(error)fail(error);else b.remove();}};$('connection').append(b);
+     if(r.role==='ogrenci'&&r.payload.code===a.s.code&&r.payload.week===a.weekStart&&r.payload.track===a.trackOf(a.s)){
+      const get=document.createElement('button');get.textContent='İlerlemeyi al';get.onclick=()=>accept({...r.payload,type:'kr-progress-v1',completed:r.completed});$('connection').append(get);
+     }
+    }
+   }catch(e){fail(e);}
+  };
+ }
+ return {start,controls};
+})();

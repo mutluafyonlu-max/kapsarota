@@ -3,10 +3,11 @@
   'use strict';
   const host = document.getElementById('kcw');
   if (!host) return;
+  if (window.KRShare.start()) {host.hidden=true;return;}
   const scores = window.KR_CALISMA_UYARILARI;
   const KEY = 'kr_academic_coaching_v1';
   const categories = ['Konu eksiği', 'İşlem hatası', 'Soru okuma', 'Süre yönetimi'];
-  const labels = ['Bu hafta', 'Analiz', 'Görüşme', 'Rapor'];
+  const labels = ['Bu hafta', 'Analiz', 'Görüşme', 'Rapor', 'Program', 'Denemeler', 'Rehberlik'];
   const dateFmt = d => d ? d.split('-').reverse().join('.') : 'Belirlenmedi';
   const uid = () => crypto.randomUUID?.() || Math.random().toString(36).slice(2);
   const today = () => {
@@ -23,29 +24,30 @@
   let records=[], current=null, demo=null, tab=0, edit='', reportText='';
   try { const saved=JSON.parse(localStorage.getItem(KEY) || '[]'); if(Array.isArray(saved)) records=saved; } catch(_) {}
   host.innerHTML = `
-    <h2>Öğrenci çalışma dosyası</h2>
-    <p class="kcw-note">Haftalık dosya bu tarayıcıda kalır; buluta veya PDR dosyasına otomatik aktarılmaz. Aynı kod ve sınavdaki yazılı ve netler gelişmiş planla ortaktır. Gerçek ad, kimlik numarası ve özel bilgi yazmayın.</p>
-    <div class="kcw-actions"><button class="kcw-primary" type="button" id="kcw-add">Öğrenci ekle</button><button type="button" id="kcw-demo">Örnek öğrenciyle dene</button></div>
+    <div class="welcome"><div><small id="today"></small><h2 class="headline">Koçluk panosu</h2></div>
+    <div class="kcw-actions"><button class="kcw-primary" type="button" id="kcw-add">Öğrenci ekle</button><button type="button" id="kcw-demo">Örnek öğrenciyle dene</button></div></div>
+    <p class="privacy">Bu cihazda çalışıyorsunuz. Gerçek isim yerine öğrenci kodu kullanın. Özel görüşme bilgilerini paylaşmayın.</p>
     <form id="kcw-student-form" hidden><label>Öğrenci kodu (örn. OGR-8A-01)<input name="code" required maxlength="28" autocomplete="off"></label>
       <div class="kcw-actions"><button type="submit" class="kcw-primary">Kodu kaydet</button><button type="button" id="kcw-cancel-student">Vazgeç</button></div>
     </form>
     <p id="kcw-status" role="status"></p>
-    <p id="kcw-empty">Henüz öğrenci seçilmedi.</p>
+    <div id="dash"></div><div id="kcw-empty"><div class="intro"><div><small>YAZILIYA GÖRE PLANLAMA</small><h2>Hangi derse kaç dakika?</h2><p>Notları girin, çalışma saatlerini seçin. Ders sürelerini ve molaları birlikte düzenleyin.</p><button id="tryplan" class="kcw-primary">Örnek haftayı incele →</button></div><section><strong>Örnek · 18 × 10 dk</strong><p>Matematik · 40 <b>110 dk</b></p><meter min="0" max="180" value="110"></meter><p>Türkçe · 80 <b>70 dk</b></p><meter min="0" max="180" value="70"></meter></section></div></div>
     <div class="kcw-grid" id="kcw-grid" hidden>
-      <aside class="kcw-side">
+      <aside class="kcw-side" id="profile">
         <label>Öğrenci dosyası <select id="kcw-roster"></select></label>
-        <label>Sınav grubu<select id="kcw-track"><option value="LGS">LGS</option><option value="YKS_SAY">YKS Sayısal</option><option value="YKS_EA">YKS Eşit Ağırlık</option><option value="YKS_SOZ">YKS Sözel</option></select></label>
-        <button type="button" id="kcw-plan">Gelişmiş planı aç</button>
-        <small>Sonuçlar sınav grubuna göre ayrılır. Görevler ve görüşmeler öğrenci dosyasında kalır.</small>
+        <label>Sınav grubu<select id="kcw-track"><option value="LGS">LGS</option><option value="YKS_SAY">YKS Sayısal</option><option value="YKS_EA">YKS Eşit Ağırlık</option><option value="YKS_SOZ">YKS Sözel</option><option value="ARA">Ara sınıf</option><option value="KPSS">KPSS</option></select></label>
+        <button type="button" id="kcw-plan">Program oluştur</button>
+        <small>Ölçümler ve programlar sınav grubuna göre ayrılır.</small>
         <span id="kcw-demo-label" class="kcw-demo" hidden>Örnek öğrenci · kaydedilmez</span>
-        <button type="button" id="kcw-delete">Bu cihazdaki dosyayı sil</button>
+        <div id="nextbox">Sonraki görüşme <b id="kcw-next"></b></div><details><summary>Dosya işlemleri</summary><label>Kodla hızlı geçiş<input id="stName" maxlength="28"></label><small>Yeni kod yeni bir dosya açar.</small><button type="button" id="kcw-delete">Yerel dosyayı sil</button></details>
       </aside>
       <div>
-        <nav aria-label="Öğrenci dosyası bölümleri">${labels.map((l,i)=>`<button type="button" data-kcw-tab="${i}" aria-pressed="false">${l}</button>`).join('')}</nav>
+        <nav aria-label="Öğrenci dosyası bölümleri">${[0,4,1,5,2,6,3].map(i=>`<button type="button" data-kcw-tab="${i}" aria-pressed="false">${labels[i]}</button>`).join('')}</nav>
         <div class="kcw-pane" id="kcw-pane"></div>
       </div>
-      <aside class="kcw-side"><strong>Sonraki görüşme</strong><p id="kcw-next">Belirlenmedi</p></aside>
+
     </div>`;
+  document.querySelector('.headline').replaceWith(document.getElementById('headline'));
   const $ = id => document.getElementById('kcw-'+id);
   const active = () => current==='demo' ? demo : records.find(s=>s.id===current);
   const str = (v,max=200) => String(v||'').trim().slice(0,max);
@@ -89,25 +91,29 @@
       window.krPlanSync?.(s.code,s.track,true);
     }
     render(); }
+  const trackOf=s=>s.track||'LGS';
+  const same=(t,s)=>(t.track||s.firstTrack||'LGS')===trackOf(s);
   function render() {
+    window.KRPro.dashboard(api());
     const s=active(); $('grid').hidden=!s; $('empty').hidden=!!s;
     if(!s) return;
     const roster=$('roster');
     roster.replaceChildren(...records.map(r=>new Option(r.code,r.id)));
     if (demo) roster.append(new Option('Örnek öğrenci', 'demo'));
     roster.value=current;
-    $('track').value=s.track||'LGS';$('track').disabled=$('plan').disabled=current==='demo';
+    $('track').value=s.track||'LGS';$('track').disabled=false;$('plan').disabled=false;document.getElementById('stName').value=s.code;
     $('demo-label').hidden=current!=='demo';
     $('delete').hidden=current==='demo';
     $('next').textContent=dateFmt(s.meetings[0]?.nextDate);
     host.querySelectorAll('[data-kcw-tab]').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.kcwTab===tab)));
     const pane=$('pane'); pane.replaceChildren();
-    [week,analysis,meeting,reports][tab](pane,s);
+    if(tab<4)[week,analysis,meeting,reports][tab](pane,s);
+    window.KRPro.draw(api(),pane,tab);
   }
   function update(msg){ if(save()) say(msg); render(); }
   const date = () => today();
-  const ordered = tasks => tasks.slice().sort((a,b)=>a.date.localeCompare(b.date));
-  const weekly = s => s.tasks.filter(t=>t.date>=weekStart&&t.date<=shifted(weekStart,6));
+  const ordered = tasks => tasks.slice().sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")));
+  const weekly = s => s.tasks.filter(t=>same(t,s)&&t.date>=weekStart&&t.date<=shifted(weekStart,6));
   const planned = s=>weekly(s).reduce((n,x)=>n+x.minutes,0);
   const done = s=>weekly(s).filter(x=>x.done).reduce((n,x)=>n+x.minutes,0);
   function week(p,s) {
@@ -117,7 +123,7 @@
       html('strong',dateFmt(weekStart)+' – '+dateFmt(shifted(weekStart,6))),
       button('Sonraki hafta',()=>{weekStart=shifted(weekStart,7);edit='';render();}));
     p.append(dates,html('p',weekly(s).length? `Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`:'Henüz plan yok.'));
-    const prev=s.tasks.filter(t=>t.date>=shifted(weekStart,-7)&&t.date<weekStart);
+    const prev=s.tasks.filter(t=>same(t,s)&&t.date>=shifted(weekStart,-7)&&t.date<weekStart);
     if(prev.length){
       const sum=prev.reduce((n,t)=>n+(t.done?t.minutes:0),0);
       p.append(html('p','Önceki hafta '+sum+' dk tamamlandı. Bu hafta farkı '+(done(s)-sum)+' dk.','kcw-note'));
@@ -126,13 +132,13 @@
     const result = scores.analyze(s.assessments);
     const panel=html('section','','kcw-card');
     panel.append(html('h4','Son yazılı ve denemeye göre çalışma uyarıları'));
-    const warnings=html('div','');scores.warnings(warnings,result);panel.append(warnings);
+    const warnings=html('div','');warnings.id='legacyScoreWarnings';scores.warnings(warnings,result);panel.append(warnings);
     result.alerts.slice(0,3).forEach(a=>panel.append(button(a.subject+' için görev hazırla',()=>{
       edit='score:'+a.subject;render();$('task-form')?.elements.topic.focus();
     })));
     panel.append(button('Yazılı ve net gir',()=>{tab=1;edit='';render();$('pane').querySelector('[data-score="subject"]')?.focus();}));
     p.append(panel,open);
-    ordered(weekly(s)).forEach(t=>{
+    ordered(weekly(s)).filter(t=>!t.generated).forEach(t=>{
       const card=html('article','','kcw-card');
       card.append(html('strong',t.topic),html('span',`${dateFmt(t.date)} · ${t.minutes} dk · ${t.done ? 'Tamamlandı' : 'Planlandı'}`));
       if(t.check) card.append(html('span',`Kontrol: ${t.check}`));
@@ -157,10 +163,10 @@
     form.elements.check.value=existing?.check || (scoreAlert ? 'Hafta sonunda kısa yoklama ve yanlış analizi.' : '');
     form.addEventListener('submit', e=>{
       e.preventDefault();
-      if(s.tasks.filter(t=>t.id!==existing?.id&&monday(t.date)===monday(form.elements.day.value)).length>=3){say('En fazla üç öncelikli görev belirleyin. Yeni görev için önce birini düzenleyin veya kaldırın.');return;}
+      if(s.tasks.filter(t=>!t.generated&&same(t,s)&&t.id!==existing?.id&&monday(t.date)===monday(form.elements.day.value)).length>=14){say('En fazla 14 ek görev belirleyin. Yeni görev için önce birini düzenleyin veya kaldırın.');return;}
       const topic=str(form.elements.topic.value,120);
       if(!topic){say('Görev adı boş bırakılamaz.');return;}
-      const t={id:existing?.id || uid(),topic,date:form.elements.day.value,minutes:Number(form.elements.minutes.value),check:str(form.elements.check.value,90),done:existing?.done||false};
+      const t={track:trackOf(s),id:existing?.id || uid(),topic,date:form.elements.day.value,minutes:Number(form.elements.minutes.value),check:str(form.elements.check.value,90),done:existing?.done||false};
       if(existing) Object.assign(existing,t); else s.tasks.push(t);
       edit=''; weekStart=monday(t.date); update('Haftalık görev kaydedildi.');
     });
@@ -180,11 +186,13 @@
         const key=scores.key(row.subject), prior=previous.get(key);
         if(row.net!==null&&(!prior||prior.net!==row.net||prior.total!==row.total||prior.goal!==row.goal))s.assessmentExamDates['ders:'+key]=today();
       }
-      if(save()){trend();return true;}s.assessments=prev;s.assessmentExamDates=dates;return false;
-    }, {open:true});
+      if(save()){trend();window.KRPro.dashboard(api());return true;}s.assessments=prev;s.assessmentExamDates=dates;return false;
+    }, {open:true,keepMissing:true});
     p.append(editor);
+    const alerts=html('div','');alerts.id='legacyScoreWarnings';p.append(alerts);
     const summary=html('section','','kcw-card');p.append(summary);
     const trend=()=>{
+      scores.warnings(alerts,scores.analyze(s.assessments));
       summary.replaceChildren(html('strong','Son iki kayıt · '+(s.track||'LGS').replace('_',' ')));
       const history=(s.scoreHistory||[]).filter(x=>x.track===(s.track||'LGS'));
       for(const r of scores.normalize(s.assessments)){
@@ -195,7 +203,7 @@
       if(!s.assessments?.length)summary.append(html('p','İlk ölçümünüz burada görünecek.'));
     };
     trend();
-    s.findings.forEach(f=>{
+    s.findings.filter(f=>same(f,s)).forEach(f=>{
       const card=html('article','','kcw-card');
       card.append(html('strong',f.subject+' · '+f.topic),html('span',[f.examDate&&dateFmt(f.examDate),f.net!==undefined&&f.net!==''?f.net+' net':'',f.kind,f.evidence].filter(Boolean).join(' · ')));
       card.append(button('Plana görev ekle',()=>{tab=0; edit='finding:'+f.id; render(); $('task-form')?.elements.topic.focus();}));
@@ -213,7 +221,7 @@
       const net=form.elements.net.value, total=form.elements.examTotal.value, goal=form.elements.examGoal.value;
       if(total && ((net!=='' && Math.abs(+net)>+total)||(goal!=='' && +goal>+total))){say('Net veya hedef branş soru sayısını aşamaz.');return;}
       const examDate=form.elements.examDate.value;
-      s.findings.unshift({id:uid(),subject,topic,kind:form.elements.kind.value,examDate,net,evidence:str(form.elements.evidence.value,130)});
+      s.findings.unshift({id:uid(),track:trackOf(s),subject,topic,kind:form.elements.kind.value,examDate,net,evidence:str(form.elements.evidence.value,130)});
       if(net!==''){
         const rows=scores.normalize(s.assessments), prior=rows.find(r=>scores.key(r.subject)===scores.key(subject));
         s.assessmentExamDates ||= {};
@@ -253,7 +261,7 @@
   }
   function academic(s) {
     return [`Öğrenci kodu: ${s.code}`,`Hafta: ${dateFmt(weekStart)} – ${dateFmt(shifted(weekStart,6))}`,`Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`,
-      ...ordered(weekly(s)).map(t=>`${dateFmt(t.date)} · ${t.topic} · ${t.minutes} dk${t.done?' · Tamamlandı':''}`),
+      ...ordered(weekly(s)).map(t=>`${dateFmt(t.date)} ${t.time||''} · ${t.topic} · ${t.minutes} dk${t.done?' · Tamamlandı':''}`),
       `Sonraki görüşme: ${dateFmt(s.meetings[0]?.nextDate)}`].join('\n');
   }
   function reports(p,s) {
@@ -300,8 +308,8 @@
   });
   $('demo').addEventListener('click',()=>{
     if(!demo){
-      demo=newStudent('ORNEK-8A-01');
-      demo.assessments=[{subject:'Matematik',grade:48,net:5,total:20,goal:10}];
+      demo=newStudent('ORNEK-8A-01');demo.id='demo';
+      window.KRPro.seed(demo,api());
       demo.findings.push({id:uid(),subject:'Matematik',topic:'Kesirlerde payda eşitleme',kind:'İşlem hatası',evidence:'Örnek denemede 5 sorunun 3’ünde payda eşitleme hatası.'});
       demo.meetings.push({date:date(),nextDate:shifted(today(),7),decision:'Sonraki görüşmede kısa yoklamayı birlikte gözden geçir.',adjust:'Mevcut hedefi sürdür',confirmed:false});
     }
@@ -313,13 +321,10 @@
     window.krForgetPlan?.(s.code);records=records.filter(r=>r.id!==s.id);select(records[0]?.id||null);update('Yerel dosya silindi.');
   });
   host.querySelectorAll('[data-kcw-tab]').forEach(b=>b.addEventListener('click',()=>{tab=+b.dataset.kcwTab;edit='';reportText='';render();}));
-  $('plan').onclick=()=>{
-    const s=active();if(!s||current==='demo')return;
-    window.krPlanSync?.(s.code,s.track||'LGS',true);
-    const box=document.getElementById('gelismis-araclar');box.open=true;box.scrollIntoView({block:'start'});
-  };
+  $('plan').onclick=()=>go(4);
   $('track').onchange=e=>{
-    const s=active();if(!s||current==='demo')return;
+    const s=active();if(!s)return;
+    s.firstTrack ||= trackOf(s);
     s.byTrack=s.byTrack||{};
     s.byTrack[s.track||'LGS']={rows:s.assessments||[],dates:s.assessmentExamDates||{}};
     s.track=e.target.value;
@@ -338,6 +343,20 @@
     if(active()===s){reportText='';render();}
     return true;
   };
+  function go(i){tab=i;edit='';render();$('pane').scrollIntoView({block:'start'});}
+  function api(){return {s:active(),records,demo:current==='demo',weekStart,weekly,today,shifted,monday,uid,say,go,save,update,select,render,scores,done,planned,dateFmt,trackOf,same,ordered,
+    changeWeek:w=>{weekStart=w;go(0);}};}
+  document.getElementById('tryplan').onclick=()=>{$('demo').click();go(4);};
+  document.getElementById('stName').onchange=e=>{
+    const code=e.target.value.trim().toUpperCase();
+    const existing=records.find(r=>r.code===code);
+    if(existing)select(existing.id);
+    else if(/^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(code)&&!(/\\d{11}|^ORNEK-/.test(code))&&confirm('Yeni öğrenci dosyası açılsın mı?')){
+      const s=newStudent(code);records.push(s);select(s.id);save();
+    }else {render();return;}
+    go(4);
+  };
+  window.addEventListener('storage',e=>{if(e.key===KEY){host.inert=true;alert('Başka sekmede dosya değişti. Güncel kayıtları görmek için sayfayı yenileyin.');}});
   if(records.length) select(records[0].id);
   else render();
 })();
