@@ -692,7 +692,7 @@
       <div class="kr-hero-top">
         <div>
           <span class="kr-eyebrow">MEB e-Rehberlik Uyumlu · %100 Cihaz İçi PDF Analizi</span>
-          <h1>PDF Okuyuculu Sınıf Bazlı Risk Haritası</h1>
+          <h1>PDF Okuyuculu Sınıf Bazlı Risk Haritası</h1><p>Bu araç yalnız kurgusal verilerle anahtar sözcük eşleşmelerini gruplar. Puan bir risk ölçümü değildir. Tek bir belirti bile acil değerlendirme gerektirebilir. 360° listesine yalnız gözlem etiketleri ve örnek kayıt bilgileri aktarılır.</p>
           <p class="kr-lead">
             Okul veya sınıf risk haritası PDF dosyalarınızı yükleyin; sistem otomatik okuyarak öğrencileri <strong>sınıflara ayırsın</strong>, her sınıfın ayrı risk profilini çıkarsın ve öncelikli müdahale gereken öğrencileri tespit etsin.
           </p>
@@ -720,7 +720,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn sm" id="btnSaveAnalysis">Analizi Kaydet</button>
-          <button type="button" class="btn sm secondary" id="btnSyncPdr">Orta/Yüksek Risklileri 360° Yerel Listeye Aktar</button>
+          <button type="button" class="btn sm secondary" id="btnSyncPdr">Orta/Öncelikli incelemelileri 360° Yerel Listeye Aktar</button>
           <button type="button" class="btn sm secondary" id="btnSyncPdrAll">Tüm Listeyi 360° Yerel Arşive Aktar</button>
           <a class="btn sm secondary" href="profesyonel-egitim-koclugu.html">Koçluğa Geç (Veri Aktarmaz) →</a>
           <button type="button" class="btn sm secondary" id="btnLoadDemo">Örnek Kurgusal Veri Yükle</button>
@@ -740,7 +740,7 @@
             </svg>
           </div>
           <h3>PDF veya Tarama Dosyalarını Buraya Bırakın</h3>
-          <p>e-Rehberlik PDF’lerini ve <strong>taranmış kâğıt/fotoğraf</strong> risk haritalarını tarayıcınızda yerel Türkçe OCR ile okur, sınıflara (5/A, 8-B, 10/C vb.) ayırır ve riskli öğrencileri tespit eder.</p>
+          <p>Kurgusal PDF’leri ve <strong>taranmış kâğıt/fotoğraf</strong> risk haritalarını tarayıcınızda yerel Türkçe OCR ile okur, sınıflara (5/A, 8-B, 10/C vb.) ayırır ve riskli öğrencileri tespit eder.</p>
           <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple hidden />
           <input type="file" id="scanInput" accept="image/*,.pdf,application/pdf" multiple hidden />
           <div class="dropzone-actions">
@@ -787,17 +787,17 @@
           <div class="kpi-sub" id="kpiClasses">0 sınıf analiz edildi</div>
         </div>
         <div class="kpi-card high">
-          <div class="kpi-label">Yüksek Risk (Acil)</div>
+          <div class="kpi-label">Öncelikli inceleme (Acil)</div>
           <div class="kpi-val" id="kpiHigh">0</div>
           <div class="kpi-sub" id="kpiHighPct">%0 · Öncelikli müdahale</div>
         </div>
         <div class="kpi-card med">
-          <div class="kpi-label">Orta Risk (İzleme)</div>
+          <div class="kpi-label">İnceleme bekliyor (İzleme)</div>
           <div class="kpi-val" id="kpiMed">0</div>
           <div class="kpi-sub" id="kpiMedPct">%0 · Düzenli takip</div>
         </div>
         <div class="kpi-card low">
-          <div class="kpi-label">Düşük Risk (Önleyici)</div>
+          <div class="kpi-label">Eşleşme yok (Önleyici)</div>
           <div class="kpi-val" id="kpiLow">0</div>
           <div class="kpi-sub" id="kpiLowPct">%0 · Sınıf rehberliği</div>
         </div>
@@ -854,7 +854,7 @@
       <div class="panel-head">
         <div>
           <h2 id="studentTableTitle">3. Tespit Edilen Öğrenciler ve Risk Detayları</h2>
-          <p class="panel-sub">Öğrenciler yüksek riskten düşüğe doğru sıralanır; sınıf, risk düzeyi veya risk alanına göre süzebilirsiniz.</p>
+          <p class="panel-sub">Kayıtlar inceleme önceliğine göre gösterilir; sınıf, risk düzeyi veya risk alanına göre süzebilirsiniz.</p>
         </div>
       </div>
 
@@ -863,9 +863,9 @@
           <input type="search" id="searchInput" class="input-control" placeholder="Öğrenci adı, sınıf veya risk ara..." />
           <select id="levelFilter" class="input-control" aria-label="Risk düzeyi filtresi">
             <option value="all">Tüm Risk Düzeyleri</option>
-            <option value="high">Yalnızca Yüksek Risk</option>
-            <option value="med">Yalnızca Orta Risk</option>
-            <option value="low">Yalnızca Düşük Risk</option>
+            <option value="high">Yalnızca Öncelikli inceleme</option>
+            <option value="med">Yalnızca İnceleme bekliyor</option>
+            <option value="low">Yalnızca Eşleşme yok</option>
           </select>
           <select id="domainFilter" class="input-control" aria-label="Risk alanı filtresi">
             <option value="all">Tüm Risk Alanları</option>
@@ -889,7 +889,7 @@
             <tr>
               <th>Sınıf</th>
               <th>Öğrenci</th>
-              <th>Risk Düzeyi</th>
+              <th>İnceleme sırası</th>
               <th>Puan</th>
               <th>Tespit Edilen Risk Faktörleri</th>
               <th>Önerilen İlk Adım</th>
@@ -983,7 +983,7 @@
 
       const DOMAIN_ACTIONS = {
         akademik: [
-          { title: 'Devamsızlık & Erken Uyarı Takibi', desc: 'Yüksek riskli öğrenciler için 5 iş günü içinde veli görüşmesi planlayın ve devamsızlık izleme çizelgesi başlatın.' },
+          { title: 'Devamsızlık & Erken Uyarı Takibi', desc: 'Öncelikli kayıtlar için 5 iş günü içinde veli görüşmesi planlayın ve devamsızlık izleme çizelgesi başlatın.' },
           { title: 'Sınıf Öğretmeni & BEP Eşgüdümü', desc: 'Öğrenme güçlüğü veya akademik gerilik gösteren öğrenciler için destek eğitim odası / kaba değerlendirme taraması yapın.' }
         ],
         ailevi: [
@@ -992,7 +992,7 @@
         ],
         psikososyal: [
           { title: 'Sınıf İçi Önleyici Rehberlik Oturumu', desc: 'Akran zorbalığı, öfke yönetimi ve sağlıklı iletişim temalı sınıf rehberlik etkinliklerini önceliklendirin.' },
-          { title: 'Bireysel Psikolojik Danışma Planı', desc: 'Yüksek riskli öğrencilerle yapılandırılmış bireysel görüşme takvimi oluşturun ve veliye yapıcı geri bildirim sunun.' }
+          { title: 'Bireysel Psikolojik Danışma Planı', desc: 'Öncelikli kayıtlarle yapılandırılmış bireysel görüşme takvimi oluşturun ve veliye yapıcı geri bildirim sunun.' }
         ],
         saglik: [
           { title: '5395 Tedbir & BEP Geliştirme Birimi Kontrolü', desc: 'Tedbir kararı veya BEP/RAM kaydı bulunan öğrencilerin 3 aylık rapor ve dönem içi izleme tarihlerini takvime işleyin.' },
@@ -1134,22 +1134,9 @@
           }
         }
 
-        let level = 'low';
-        if (score >= 5 || (hasCritical && matched.length >= 2) || matched.length >= 3) {
-          level = 'high';
-        } else if (score >= 2 || matched.length >= 1) {
-          level = 'med';
-        }
-
-        let recommendation = 'Önleyici sınıf rehberliği takibi';
-        if (level === 'high') {
-          if (domainHits.saglik > 0) recommendation = 'Acil PDR + BEP/5395 süreç kontrolü & veli görüşmesi';
-          else if (domainHits.akademik > 0) recommendation = 'Acil devamsızlık/akademik veli görüşmesi & izleme planı';
-          else if (domainHits.psikososyal > 0) recommendation = 'Acil bireysel psikolojik danışma & akran/veli müdahalesi';
-          else recommendation = 'Öncelikli bireysel görüşme & sosyal destek değerlendirmesi';
-        } else if (level === 'med') {
-          recommendation = '2 hafta içinde bireysel tanıma ve veli bilgilendirme görüşmesi';
-        }
+        // Workflow priority only. A keyword match is never a risk assessment.
+        const level=matched.some(f=>f.critical)?'high':matched.length?'med':'low';
+        const recommendation=level==='low'?'Eşleşme yok. Gerekiyorsa ayrıca değerlendirin.':'Gözlemi ve güvenlik ihtiyacını yetkili uzmanla inceleyin. Acil durumda incelemeyi beklemeyin.';
 
         return {
           id: rawItem.id || 's_' + Math.random().toString(36).slice(2, 9),
@@ -1655,7 +1642,7 @@
             const hW = Math.round((c.high / tot) * 100);
             const mW = Math.round((c.med / tot) * 100);
             const lW = Math.max(0, 100 - hW - mW);
-            const priLabel = c.priority === 'high' ? 'Yüksek Öncelik' : (c.priority === 'med' ? 'Orta Öncelik' : 'Düşük Risk');
+            const priLabel = c.priority === 'high' ? 'Yüksek Öncelik' : (c.priority === 'med' ? 'Orta Öncelik' : 'Eşleşme yok');
             return (
               '<div class="class-summary-card' + (state.selectedClass === c.className ? ' selected' : '') + '" data-cls="' + escapeHtml(c.className) + '">' +
                 '<div class="cs-top">' +
@@ -1742,7 +1729,7 @@
         } else {
           tbody.innerHTML = filtered.map((s, idx) => {
             const dispName = state.anonymize ? maskName(s.name, idx) : s.name;
-            const lvlText = s.level === 'high' ? 'Yüksek Risk' : (s.level === 'med' ? 'Orta Risk' : 'Düşük Risk');
+            const lvlText = s.level === 'high' ? 'Öncelikli inceleme' : (s.level === 'med' ? 'İnceleme bekliyor' : 'Eşleşme yok');
             const tagsHtml = s.factors.length
               ? s.factors.map(f => '<span class="risk-tag' + (f.critical ? ' crit' : '') + '">' + escapeHtml(f.label) + '</span>').join('')
               : '<span class="risk-tag">Belirgin risk etiketi yok</span>';
@@ -1830,7 +1817,7 @@
           .sort((a, b) => b.score - a.score)
           .map((s, idx) => {
             const nm = state.anonymize ? maskName(s.name, idx) : s.name;
-            const lvl = s.level === 'high' ? 'Yüksek Risk' : (s.level === 'med' ? 'Orta Risk' : 'Düşük Risk');
+            const lvl = s.level === 'high' ? 'Öncelikli inceleme' : (s.level === 'med' ? 'İnceleme bekliyor' : 'Eşleşme yok');
             const fTxt = s.factors.map(f => f.label).join(', ') || 'Önleyici takip';
             return '<tr><td>' + escapeHtml(s.className) + '</td><td>' + escapeHtml(nm) + '</td><td><strong>' + lvl + '</strong></td><td>' + escapeHtml(fTxt) + '</td><td>' + escapeHtml(s.recommendation) + '</td></tr>';
           }).join('');
@@ -1843,7 +1830,7 @@
           '<h1>' + scopeTitle + ' RİSK HARİTASI ANALİZ RAPORU</h1>' +
           '<p><strong>Tarih:</strong> ' + today + ' &nbsp;|&nbsp; <strong>Toplam Öğrenci:</strong> ' + scoped.length + ' &nbsp;|&nbsp; <strong>Kaynak:</strong> KapsaRota</p>' +
           '<h2>1. Sınıf Bazlı Risk Özeti</h2>' +
-          '<table><thead><tr><th>Sınıf</th><th>Öğrenci</th><th>Yüksek Risk</th><th>Orta Risk</th><th>Düşük Risk</th><th>Baskın Risk Alanı</th></tr></thead><tbody>' + classRows + '</tbody></table>' +
+          '<table><thead><tr><th>Sınıf</th><th>Öğrenci</th><th>Öncelikli inceleme</th><th>İnceleme bekliyor</th><th>Eşleşme yok</th><th>Baskın Risk Alanı</th></tr></thead><tbody>' + classRows + '</tbody></table>' +
           '<h2>2. Tespit Edilen Öğrenciler ve Önerilen İlk Adımlar</h2>' +
           '<table><thead><tr><th>Sınıf</th><th>Öğrenci</th><th>Düzey</th><th>Tespit Edilen Riskler</th><th>Önerilen İlk Adım</th></tr></thead><tbody>' + studentRows + '</tbody></table>' +
           '<table class="sign"><tr><td><strong>Sınıf Rehber Öğretmeni</strong><br><br>İmza</td><td><strong>Okul Psikolojik Danışmanı</strong><br><br>İmza</td><td><strong>Okul Müdürü</strong><br><br>İmza / Onay</td></tr></table>' +
@@ -1873,7 +1860,7 @@
         const rows = [['Sinif', 'Ogrenci', 'Risk Duzeyi', 'Puan', 'Tespit Edilen Riskler', 'Onerilen Ilk Adim']];
         scoped.slice().sort((a, b) => b.score - a.score).forEach((s, idx) => {
           const nm = state.anonymize ? maskName(s.name, idx) : s.name;
-          const lvl = s.level === 'high' ? 'Yüksek Risk' : (s.level === 'med' ? 'Orta Risk' : 'Düşük Risk');
+          const lvl = s.level === 'high' ? 'Öncelikli inceleme' : (s.level === 'med' ? 'İnceleme bekliyor' : 'Eşleşme yok');
           rows.push([s.className, nm, lvl, String(s.score), s.factors.map(f => f.label).join(' | '), s.recommendation]);
         });
         const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\n');
@@ -2027,7 +2014,7 @@
 
         box.innerHTML =
           '<div style="' + cardStyle + '">' +
-            '<strong style="color:#b91c1c;display:block;margin-bottom:4px;">1. Acil Müdahale (' + highList.length + ' Yüksek Riskli Öğrenci)</strong>' +
+            '<strong style="color:#b91c1c;display:block;margin-bottom:4px;">1. Acil Müdahale (' + highList.length + ' Öncelikli incelemeli Öğrenci)</strong>' +
             'Öncelikli sınıflar: <strong>' + escapeHtml(topClasses || 'Henüz yok') + '</strong>. ' +
             (hasTedbir ? '5395 tedbir/şiddet/bağımlılık kayıtları için okul idaresi ve RAM/sosyal hizmet koordinasyonunu başlatın. ' : '') +
             (hasBep ? 'BEP/özel eğitim raporu bulunan öğrenciler için BEP kurul takibini yapın.' : 'İlk 1 hafta içinde bireysel PDR ve veli görüşmesi planlayın.') +
@@ -2037,7 +2024,7 @@
             '</div>' +
           '</div>' +
           '<div style="' + cardStyle + '">' +
-            '<strong style="color:#b45309;display:block;margin-bottom:4px;">2. Akademik & Düzenli İzleme (' + medList.length + ' Orta Riskli)</strong>' +
+            '<strong style="color:#b45309;display:block;margin-bottom:4px;">2. Akademik & Düzenli İzleme (' + medList.length + ' İnceleme bekliyorli)</strong>' +
             '2 hafta içinde sınıf rehber öğretmenleriyle eşgüdüm sağlayın; akademik başarısı düşük veya devamsızlık riski olan öğrencilere haftalık takip programı oluşturun.' +
             '<div><a href="calisma-programi-olustur.html" style="' + linkStyle + '">Akıllı Çalışma Programı →</a></div>' +
           '</div>' +
@@ -2091,8 +2078,8 @@
       }
 
       async function transferToLocalPdr(onlyRisk){
-        const records=state.students.filter(s=>!/^d\d+$/.test(String(s.id||'')) && (!onlyRisk || ['high','med'].includes(s.level)));
-        if(!records.length){showToast(onlyRisk?'Aktarılacak orta/yüksek riskli kayıt yok. Örnek kayıtlar aktarılmaz.':'Aktarılacak kayıt yok. Örnek kayıtlar aktarılmaz.');return;}
+        const records=state.students.filter(s=>!/^d\d+$/.test(String(s.id||'')) && (!onlyRisk || s.factors?.length>0));
+        if(!records.length){showToast(onlyRisk?'Aktarılacak inceleme bekleyen kayıt yok. Örnek kayıtlar aktarılmaz.':'Aktarılacak kayıt yok. Örnek kayıtlar aktarılmaz.');return;}
         if(!window.KapsaPdrStore){showToast('Yerel 360° deposu yüklenemedi.');return;}
         if(!window.confirm(records.length+' kayıt bu tarayıcıdaki 360° listesine kaydedilsin mi? Buluta veya koçluk alanına gönderilmez.'))return;
         const buttons=['btnSyncPdr','btnSyncPdrAll'].map(id=>document.getElementById(id));
@@ -2104,7 +2091,7 @@
           const index=new Map(saved.students.map(row=>[store.normTr(store.normalizeClass(row.className))+'|'+store.normTr(row.name),row]));
           if(!records.every(row=>{
             const entry=index.get(store.normTr(store.normalizeClass(row.className))+'|'+store.normTr(row.name));
-            return entry && (!onlyRisk || ['high','med'].includes(entry.riskLevel));
+            return entry && (!onlyRisk || entry.riskFactors?.length>0);
           }))throw Error('Kayıt doğrulanamadı');
           window.location.assign('pdr-ogrenci-merkezi.html'+(onlyRisk?'#risk-izleme':'#ogrenci-listesi'));
         }catch(_){showToast('Yerel aktarım yapılamadı. Tarayıcı depolamasını kontrol edin.');}

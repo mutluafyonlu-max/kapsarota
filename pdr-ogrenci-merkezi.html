@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <title>Sınıf Listesi &amp; 360° Öğrenci PDR Takip Merkezi | KapsaRota</title>
-  <meta name="description" content="Sınıf bazlı öğrenci listesi oluşturun, risk haritasını otomatik eşleştirin, 1–12. sınıf kazanımlarıyla çalışma programı ve tarihli veli görüşme tutanakları (.docx) hazırlayın." />
+  <meta name="description" content="Kurgusal kodlarla gözlemleri ve takip kararlarını izleyin, 1–12. sınıf kazanımlarıyla çalışma programı ve tarihli veli görüşme tutanakları (.docx) hazırlayın." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kapsarota.com/pdr-ogrenci-merkezi.html" />
   <link rel="icon" href="logo.png" />
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:site_name" content="KapsaRota" />
   <meta property="og:title" content="Sınıf Listesi &amp; 360° Öğrenci PDR Takip Merkezi | KapsaRota" />
-  <meta property="og:description" content="Tarayıcı içi KVKK uyumlu sınıf listesi, otomatik risk eşleşmesi, 1–12. sınıf kazanım/koçluk programı ve imza satırlı veli görüşme tutanakları (.docx)." />
+  <meta property="og:description" content="Yerel örnek sınıf listesi, tarihli uzman değerlendirmesi, 1–12. sınıf kazanım/koçluk programı ve imza satırlı veli görüşme tutanakları (.docx)." />
   <meta property="og:url" content="https://www.kapsarota.com/pdr-ogrenci-merkezi.html" />
   <meta property="og:image" content="https://www.kapsarota.com/logo.png" />
   <script type="application/ld+json">
@@ -354,12 +354,12 @@
   <main class="wrap">
     <section class="hero">
       <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9;">KapsaRota · 360° Okul PDR &amp; Koçluk Yönetim Merkezi</div>
-      <h1>Sınıf Bazlı Öğrenci Listesi, Otomatik Risk &amp; 360° PDR Takip Merkezi</h1>
-      <p>Sınıf sınıf öğrenci listesi oluşturun (OCR, PDF, Word/Excel veya manuel), risk haritasını otomatik eşleştirin; 1–12. sınıf MEB/TYMM kazanımlarıyla kişisel çalışma programı ve imza satırlı veli görüşme tutanakları (<code>.docx</code>) hazırlayın.</p>
+      <h1>360° öğrenci takibi</h1><p>Öğrenci dosyasını açın, gözlem ve takip kararlarını kaydedin. Akademik sonuçlarla haftalık çalışma planı hazırlayın.</p>
+      <nav style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn sm" href="#ogrenci-listesi">Öğrenci listesi</a><a class="btn sm" href="#risk-izleme">İzlem listesi</a><a class="btn sm" href="rehber-pdr-dokumanlari.html#kriz-akisi">Acil durum adımları</a></nav>
     </section>
 
     <div class="kvkk-bar">
-      <div><strong>KVKK &amp; Yerel Veri Güvencesi:</strong> Tüm öğrenci listeleri, OCR taramaları, kazanım planları ve veli görüşmeleri <strong>%100 tarayıcınızda (IndexedDB / yerel depolama)</strong> işlenir; hiçbir veri sunucuya gönderilmez.</div>
+      <div><strong>Yerel kayıt</strong> · Aynı tarayıcı profilini kullananlar kayıtlara erişebilir.</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button type="button" class="btn sm sec" id="btnExportJson">Yedek Al (JSON)</button>
         <button type="button" class="btn sm sec" id="btnImportJson">Yedekten Yükle</button>
@@ -368,7 +368,11 @@
       </div>
     </div>
 
-    <!-- 1. ÖĞRENCİ / SINIF LİSTESİ EKLEME (4 YÖNTEM) -->
+    <section style="padding:14px 16px;border-left:4px solid #15766e;background:#edfaf6;margin:12px 0;border-radius:10px;line-height:1.55">
+<strong>Gizli dosyalar için kurumun yetkili sistemini kullanın.</strong> Yalnızca kurgusal kod ve örnek veri girin. Gerçek e-Okul listesi, sağlık kaydı veya görüşme metni yüklemeyin. Bu cihazdaki yedekleri ayrıca silmeniz gerekir.
+<p>Etiketler gözlem ipucudur. Sayıları risk düzeyi belirlemez. Değerlendirme tarihi bulunmayan eski kayıtları gözden geçirin. Acil durumda kayıt işlemlerini beklemeden güvenliği sağlayın.</p>
+<a href="rehber-pdr-dokumanlari.html#kriz-akisi">Kriz, güvenlik ve bildirim adımlarını aç</a></section>
+<!-- 1. ÖĞRENCİ / SINIF LİSTESİ EKLEME (4 YÖNTEM) -->
     <section class="panel no-print">
       <div class="panel-head">
         <h2>1. Öğrenci / Sınıf Listesi Ekle (4 Yöntem)</h2>
@@ -387,7 +391,7 @@
         </div>
 
         <div class="import-card">
-          <strong>2. PDF'den Ekle (e-Okul / Risk PDF)</strong>
+          <strong>2. PDF'den Ekle (Kurgusal PDF)</strong>
           <span>PDF sınıf listesini veya risk haritasını okuyup şube (5/A, 8/B, 10/C) bazlı ayırır.</span>
           <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" multiple hidden />
           <button type="button" class="btn sm sec" id="btnPickPdf">PDF Dosyası Seç</button>
@@ -395,7 +399,7 @@
 
         <div class="import-card">
           <strong>3. Word (.docx) &amp; Excel (.xlsx / .csv)</strong>
-          <span>Sınıf, okul no, ad-soyad ve risk sütunlarını otomatik eşleştirir.</span>
+          <span>Şube, örnek numara, kurgusal kod ve gözlem etiketlerini kontrol edin.</span>
           <input type="file" id="docXlsInput" accept=".docx,.xlsx,.xls,.csv" multiple hidden />
           <button type="button" class="btn sm sec" id="btnPickDocXls">Word / Excel Seç</button>
         </div>
@@ -423,7 +427,7 @@
     <section class="kpi-row">
       <div class="kpi"><div class="k-lbl">Toplam Öğrenci</div><div class="k-val" id="kpiStudents">0</div></div>
       <div class="kpi"><div class="k-lbl">Toplam Şube</div><div class="k-val" id="kpiClasses">0</div></div>
-      <div class="kpi"><div class="k-lbl">Yüksek / Orta Riskli</div><div class="k-val" id="kpiRisky" style="color:var(--high-tx);">0</div></div>
+      <div class="kpi"><div class="k-lbl">İzlem ve inceleme</div><div class="k-val" id="kpiRisky" style="color:var(--high-tx);">0</div></div>
       <div class="kpi"><div class="k-lbl">Kayıtlı PDR Görüşmesi</div><div class="k-val" id="kpiMeetings">0</div></div>
     </section>
 
@@ -440,22 +444,22 @@
       </nav>
       <section id="risk-izleme" hidden style="scroll-margin-top:5rem;margin-bottom:.6rem" aria-labelledby="riskListHeading" tabindex="-1">
         <h3 id="riskListHeading">Risk izleme listesi</h3>
-        <p>360° dosyasında orta veya yüksek risk olarak işaretlenen kayıtlar. Risk sınıfı bir tanı değildir; okul ekibinin değerlendirmesinin yerine geçmez. Liste şifreli bulut arşivine kopyalanmaz. Aynı tarayıcı profilini kullanan kişiler yerel kayıtları görebilir.</p>
+        <p>Acil işaretli, orta veya yüksek düzeydeki kayıtlar ve değerlendirme bekleyen gözlemler. Tarihsiz eski sınıflamaları ayrıca inceleyin.</p>
       </section>
       <div class="tabs" id="classTabs"></div>
 
       <div class="filters">
-        <input type="search" id="searchInput" class="input grow" placeholder="Öğrenci adı, okul no, şube veya risk ara..." />
+        <input type="search" id="searchInput" class="input grow" placeholder="Kod, örnek no, şube veya etiket ara..." />
         <select id="riskFilter" aria-label="Risk düzeyi filtresi">
           <option value="all">Tüm Risk Düzeyleri</option>
-          <option value="watch">Orta ve Yüksek Risk</option>
+          <option value="watch">İzlem ve inceleme</option><option value="urgent">Acil takip</option>
           <option value="high">Yüksek Risk</option>
           <option value="med">Orta Risk</option>
           <option value="low">Düşük Risk</option>
-          <option value="clean">Temiz / Risksiz</option>
+          <option value="clean">Değerlendirilmedi</option>
         </select>
         <select id="sortSelect">
-          <option value="risk">Risk Puanına Göre (Yüksek → Düşük)</option>
+          <option value="risk">Önce acil takip, sonra değerlendirme</option>
           <option value="name">Ada Göre (A → Z)</option>
           <option value="class">Şubeye Göre</option>
         </select>
@@ -476,10 +480,10 @@
       <form id="singleStudentForm">
         <div class="form-grid">
           <input type="text" id="mClass" class="input" placeholder="Şube (ör. 6/A)" required />
-          <input type="text" id="mNo" class="input" placeholder="Okul No (isteğe bağlı)" />
-          <input type="text" id="mName" class="input" placeholder="Ad Soyad" required />
+          <input type="text" id="mNo" class="input" placeholder="Örnek No (isteğe bağlı)" />
+          <input type="text" id="mName" class="input" placeholder="Kurgusal kod (OGR-01)" required />
           <select id="mRiskLevel">
-            <option value="clean">Risk: Temiz</option>
+            <option value="clean">Değerlendirilmedi</option>
             <option value="low">Risk: Düşük</option>
             <option value="med">Risk: Orta</option>
             <option value="high">Risk: Yüksek</option>
@@ -489,8 +493,8 @@
         <button type="submit" class="btn sm">Öğrenciyi Ekle</button>
       </form>
       <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
-      <strong style="font-size:13.5px;color:var(--plum);display:block;margin-bottom:6px;">Toplu Satır Yapıştır (<code>Şube ; Okul No ; Ad Soyad ; Riskler</code>)</strong>
-      <textarea id="bulkPasteInput" rows="4" style="width:100%;margin-bottom:8px;" placeholder="6/A ; 102 ; Deniz Kaya ; Devamsızlık, Akademik başarısı düşük&#10;8/A ; 214 ; Kerem Arslan ; Sınav kaygısı"></textarea>
+      <strong style="font-size:13.5px;color:var(--plum);display:block;margin-bottom:6px;">Toplu Satır Yapıştır (<code>Şube ; Örnek no ; Kurgusal kod ; Etiketler</code>)</strong>
+      <textarea id="bulkPasteInput" rows="4" style="width:100%;margin-bottom:8px;" placeholder="6/A ; 102 ; OGR-01 ; Devamsızlık, Akademik başarısı düşük&#10;8/A ; 214 ; Kerem Arslan ; Sınav kaygısı"></textarea>
       <button type="button" class="btn sm sec" id="btnBulkAdd">Toplu Ekle</button>
     </div>
   </div>
@@ -501,7 +505,7 @@
       <div class="drawer-head">
         <div>
           <h2 id="pTitle" style="margin:0;font-size:19px;color:var(--plum);">Öğrenci Adı</h2>
-          <div id="pSub" style="font-size:12.5px;color:var(--muted);">Şube · Okul No</div>
+          <div id="pSub" style="font-size:12.5px;color:var(--muted);">Şube · Örnek No</div>
         </div>
         <button type="button" class="btn sm ghost" id="btnCloseProfile">Kapat</button>
       </div>
@@ -517,18 +521,23 @@
       <div class="dtab-panel active" id="dtab-risk">
         <div class="form-grid">
           <input type="text" id="pEditClass" class="input" placeholder="Şube (ör. 8/A)" />
-          <input type="text" id="pEditNo" class="input" placeholder="Okul No" />
-          <input type="text" id="pEditName" class="input" placeholder="Ad Soyad" />
+          <input type="text" id="pEditNo" class="input" placeholder="Örnek No" />
+          <input type="text" id="pEditName" class="input" placeholder="Kurgusal kod (OGR-01)" />
           <select id="pEditRiskLevel">
-            <option value="clean">Risk: Temiz</option>
+            <option value="clean">Değerlendirilmedi</option>
             <option value="low">Risk: Düşük</option>
             <option value="med">Risk: Orta</option>
             <option value="high">Risk: Yüksek</option>
           </select>
         </div>
         <div style="margin-bottom:10px;">
-          <strong style="font-size:13px;color:var(--plum);display:block;margin-bottom:4px;">Eşleşen Risk Maddeleri</strong>
-          <div id="pRiskTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
+          <strong style="font-size:13px;color:var(--plum);display:block;margin-bottom:4px;">Gözlem etiketleri</strong>
+          <div style="background:#fff6ec;padding:12px;border-radius:10px;margin-bottom:10px"><p id="reviewStatus"></p>
+<label><input type="checkbox" id="reviewConfirm"> Seçtiğim düzeyi mesleki değerlendirmemle bugün doğruladım.</label><br>
+<label><input type="checkbox" id="pUrgent"> Acil takip listesinde göster</label>
+<p id="urgentPrompt" role="alert" hidden>Öğrenciyi yalnız bırakmayın. Yakın tehlikede derhâl 112’ye başvurun. Güvenli devri, gerekli bildirimleri ve sevk teyidini kurumun yetkili ortamında belgeleyin. Bu işaret kimseye bildirim göndermez.</p>
+<label>Sonraki izlem tarihi <input id="followUp" class="input" type="date"></label><br><small>Değişiklikleri profil kaydı ile onaylayın.</small></div>
+<div id="pRiskTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
           <div style="display:flex;gap:6px;">
             <input type="text" id="pNewRiskTag" class="input grow" placeholder="Manuel risk etiketi ekle (ör. Sürekli devamsızlık)" />
             <button type="button" class="btn sm sec" id="btnAddRiskTag">Etiket Ekle</button>
@@ -550,7 +559,11 @@
           <select id="pSubjectSelect"></select>
         </div>
         <div id="pOutcomeList" style="max-height:240px;overflow-y:auto;margin-bottom:12px;"></div>
-        <div id="pAcademicScores" style="margin-bottom:10px;padding:10px;border:1px solid #e4c7d8;border-radius:12px"></div>
+        <details style="margin:10px 0;padding:12px;background:#f7f4fc;border-radius:10px"><summary>Pro koçluktan yazılı ve netleri getir</summary>
+<p>Bu cihazda kayıtlı kodu kendiniz eşleştirin. Tek seferlik aktarım yalnızca ders, yazılı, net, soru sayısı ve hedefi içerir. PDR notları ve etiketler paylaşılmaz.</p>
+<label>Koçluk kodu <input id="academicKey" class="input" autocomplete="off" placeholder="OGR-8A-01" maxlength="28"></label>
+<button type="button" class="btn sec" id="pullAcademic">Sonuçları kontrol et</button></details>
+<div id="pAcademicScores" style="margin-bottom:10px;padding:10px;border:1px solid #e4c7d8;border-radius:12px"></div>
         <div id="pAcademicWarnings" aria-live="polite" style="margin-bottom:10px"></div>
         <div style="background:#fff8fb;border:1px solid #e4c7d8;border-radius:12px;padding:12px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
@@ -737,25 +750,27 @@
             name = parts[0]; riskStr = parts.slice(1).join(', ');
           }
         } else {
-          const m = line.match(/^(?:(\d{1,5})[\.\)\s]+)?([A-ZÇĞİÖŞÜa-zçğıöşü\.\s]{3,40})$/);
+          const m = line.match(/^(?:(\d{1,5})[\.\)\s]+)?([A-ZÇĞİÖŞÜa-zçğıöşü0-9_-]{2,32})$/);
           if (!m) return;
           no = m[1] || '';
           name = m[2].trim();
         }
         if (name.length < 2) return;
         const factors = riskStr ? riskStr.split(/[,]+/).map(x => x.trim()).filter(Boolean) : [];
-        const level = factors.length >= 3 ? 'high' : (factors.length >= 1 ? 'med' : 'clean');
-        out.push({ className: cName, schoolNo: no, name, riskLevel: 'clean', riskScore: 0, riskFactors: factors });
+        const level = 'clean';
+        out.push({ className: cName, schoolNo: no, name, riskLevel: level, riskScore: 0, riskFactors: factors });
       });
       return out;
     }
 
+    function validAlias(code){return /^(?=.*[0-9])(?=.*[A-Za-zÇÖÜĞİŞçöüğış])[A-Za-zÇÖÜĞİŞçöüğış0-9_-]{2,32}$/.test(code.trim())&&!/\d{10}/.test(code);}
+    function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(!s.reviewedAt&&s.riskFactors?.length));}
     function renderAll() {
       const students = appState.students || [];
       const classes = Array.from(new Set(students.map(s => s.className))).sort();
       $('kpiStudents').textContent = students.length;
       $('kpiClasses').textContent = classes.length;
-      $('kpiRisky').textContent = students.filter(s => s.riskLevel === 'high' || s.riskLevel === 'med').length;
+      $('kpiRisky').textContent = students.filter(inReview).length;
       $('kpiMeetings').textContent = students.reduce((a, s) => a + (s.meetings ? s.meetings.length : 0), 0);
 
       // Class tabs
@@ -778,17 +793,18 @@
 
       const list = students.filter(s => {
         if (selectedClass !== 'ALL' && s.className !== selectedClass) return false;
-        if (rf === 'watch' && s.riskLevel !== 'high' && s.riskLevel !== 'med') return false;
-        if (rf !== 'watch' && rf !== 'all' && s.riskLevel !== rf) return false;
+        if ((rf==='watch'&&!inReview(s))||(rf==='urgent'&&!s.urgent))return false;
+        if (rf!=='urgent' && rf !== 'watch' && rf !== 'all' && s.riskLevel !== rf) return false;
         if (q) {
           const hay = Store.normTr(s.className + ' ' + s.schoolNo + ' ' + s.name + ' ' + (s.riskFactors || []).join(' '));
           if (!hay.includes(q)) return false;
         }
         return true;
       }).sort((a, b) => {
+        if(!!a.urgent!==!!b.urgent)return a.urgent?-1:1;
         if (sortBy === 'name') return a.name.localeCompare(b.name, 'tr');
         if (sortBy === 'class') return a.className.localeCompare(b.className, 'tr') || a.name.localeCompare(b.name, 'tr');
-        return (rank[b.riskLevel] - rank[a.riskLevel]) || (b.riskScore - a.riskScore) || a.name.localeCompare(b.name, 'tr');
+        return ((b.reviewedAt?rank[b.riskLevel]:0) - (a.reviewedAt?rank[a.riskLevel]:0)) || a.name.localeCompare(b.name, 'tr');
       });
 
       const grid = $('studentGrid');
@@ -808,10 +824,10 @@
           '<article class="st-card" data-open="' + esc(s.id) + '">' +
             '<div class="st-top">' +
               '<div><div class="st-name">' + esc(s.name) + '</div><div class="st-sub">' + esc(s.className) + (s.schoolNo ? ' · No: ' + esc(s.schoolNo) : '') + '</div></div>' +
-              '<span class="badge ' + esc(s.riskLevel) + '">' + esc(lvlLabel[s.riskLevel] || 'Temiz') + '</span>' +
+              '<span class="badge ' + esc(s.riskLevel) + '">' + esc((s.urgent?'ACİL · ':'')+(s.reviewedAt?(lvlLabel[s.riskLevel]+' · '+s.reviewedAt.slice(0,10)):s.riskLevel!=='clean'?'Eski kayıt · teyit bekliyor':s.riskFactors?.length?'İnceleme bekliyor':'Değerlendirilmedi')) + '</span>' +
             '</div>' +
             '<div class="st-meta">' +
-              '<span>Risk: <strong>' + (s.riskFactors || []).length + '</strong></span>' +
+              '<span>Etiket: <strong>' + (s.riskFactors || []).length + '</strong></span>' +
               '<span>Görüşme: <strong>' + mCnt + '</strong></span>' +
               '<span>Tamamlanan Kazanım: <strong>' + doneCnt + '</strong></span>' +
             '</div>' +
@@ -845,22 +861,28 @@
       if (!st) return;
       activeStudentId = st.id;
       $('pTitle').textContent = st.name;
-      $('pSub').textContent = st.className + (st.schoolNo ? ' · Okul No: ' + st.schoolNo : '') + ' · ' + st.grade + '. Sınıf';
+      $('pSub').textContent = st.className + (st.schoolNo ? ' · Örnek No: ' + st.schoolNo : '') + ' · ' + st.grade + '. Sınıf';
       $('pEditClass').value = st.className;
       $('pEditNo').value = st.schoolNo || '';
       $('pEditName').value = st.name;
-      $('pEditRiskLevel').value = st.riskLevel || 'clean';
+      $('pEditRiskLevel').value = st.reviewedAt?st.riskLevel:'clean';
+      $('reviewConfirm').checked=false;
+      $('reviewStatus').textContent=st.reviewedAt?'Son değerlendirme · '+new Date(st.reviewedAt).toLocaleDateString('tr-TR'):st.riskLevel!=='clean'?'Önceki sınıflama teyitsiz. Yeni bir değerlendirme yapın.':'Henüz değerlendirilmedi.';
+      $('pUrgent').checked=!!st.urgent;$('urgentPrompt').hidden=!st.urgent;
+      $('pUrgent').onchange=()=>{$('urgentPrompt').hidden=!$('pUrgent').checked;};
+      $('followUp').value=st.followUp||'';
+      $('academicKey').value='';
       $('pNote').value = st.pdrNote || '';
       $('pPlanText').value = st.studyPlan || '';
       scores.warnings($('pAcademicWarnings'), scores.analyze(st.academicScores));
       scores.mount($('pAcademicScores'), st.academicScores, async next => {
-        const saved=await Store.updateStudent(st.id, {academicScores:next});
+        const saved=await Store.updateStudent(st.id, {academicScores:next,studyPlan:null});
         if(!saved)return false;
         const i=appState.students.findIndex(x=>x.id===st.id);
         if(i!==-1)appState.students[i]=saved;
         if(activeStudentId===st.id){
           scores.warnings($('pAcademicWarnings'), scores.analyze(next));
-          if(saved.studyPlan) $('pAcademicWarnings').append(document.createTextNode('Kaydedilmiş planı bu sonuçlarla yeniden oluşturabilirsiniz.'));
+          $('pPlanText').value='';if(st.studyPlan) $('pAcademicWarnings').append(document.createTextNode('Kaydedilmiş planı bu sonuçlarla yeniden oluşturabilirsiniz.'));
         }
         return true;
       });
@@ -888,7 +910,7 @@
         b.addEventListener('click', async () => {
           const idx = Number(b.getAttribute('data-rmtag'));
           const next = (st.riskFactors || []).filter((_, i) => i !== idx);
-          const updated = await Store.updateStudent(st.id, { riskFactors: next, riskScore: next.length * 2 });
+          const updated = await Store.updateStudent(st.id, { riskFactors: next, riskScore: 0 });
           appState = await Store.load();
           renderProfileRiskTags(updated);
           renderAll();
@@ -953,7 +975,7 @@
           '<div style="font-size:13px;color:var(--muted);margin-bottom:8px;">' + esc(m.decisions || '') + '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
             '<button type="button" class="btn sm sec" data-mtdocx="' + esc(m.id) + '">Veli Görüşme Tutanağı (.docx)</button>' +
-            '<button type="button" class="btn sm ghost" data-mtwa="' + esc(m.id) + '">WhatsApp Özeti Kopyala</button>' +
+            '<button type="button" class="btn sm ghost" data-mtwa="' + esc(m.id) + '">Görüşme daveti Kopyala</button>' +
             '<button type="button" class="btn sm danger" data-mtdel="' + esc(m.id) + '">Sil</button>' +
           '</div>' +
         '</div>'
@@ -963,7 +985,7 @@
         const m = (st.meetings || []).find(x => x.id === b.getAttribute('data-mtdocx'));
         if (!m) return;
         downloadDocx('Veli_Gorusme_Tutanagi_' + st.name.replace(/\s+/g, '_') + '.docx', 'VELİ / PDR GÖRÜŞME TUTANAĞI', [
-          'Öğrenci Adı Soyadı: ' + st.name + '   |   Şube: ' + st.className + (st.schoolNo ? '   |   Okul No: ' + st.schoolNo : ''),
+          'Öğrenci kodu: ' + st.name + '   |   Şube: ' + st.className + (st.schoolNo ? '   |   Örnek No: ' + st.schoolNo : ''),
           'Görüşme Türü: ' + m.type + '   |   Tarih: ' + m.date,
           'Katılımcı / Veli: ' + (m.participant || '—'),
           'Görüşme Konusu: ' + m.topic,
@@ -976,8 +998,9 @@
       box.querySelectorAll('[data-mtwa]').forEach(b => b.addEventListener('click', () => {
         const m = (st.meetings || []).find(x => x.id === b.getAttribute('data-mtwa'));
         if (!m) return;
-        const msg = 'Sayın Veli, ' + st.name + ' (' + st.className + ') için ' + m.date + ' tarihli ' + m.type + ' özetimiz: Konu: ' + m.topic + '. Kararlar: ' + (m.decisions || '-') + (m.nextDate ? '. Sonraki takip: ' + m.nextDate : '') + '.';
-        navigator.clipboard.writeText(msg).then(() => toast('WhatsApp özeti kopyalandı!'));
+        const msg='Sayın Veli, öğrencimizin okul çalışmaları hakkında görüşmek istiyoruz.'+(m.nextDate?' Önerilen görüşme tarihi: '+m.nextDate+'.':'')+' Uygunluğunuzu okul rehberlik servisine bildirir misiniz?';
+        if(!confirm('Yalnız randevu daveti kopyalanacak.\n\n'+msg))return;
+        navigator.clipboard.writeText(msg).then(() => toast('Görüşme daveti kopyalandı!'));
       }));
       box.querySelectorAll('[data-mtdel]').forEach(b => b.addEventListener('click', async () => {
         const updated = await Store.deleteMeeting(st.id, b.getAttribute('data-mtdel'));
@@ -1038,13 +1061,14 @@
 
     $('singleStudentForm').addEventListener('submit', async e => {
       e.preventDefault();
+      if(!validAlias($('mName').value)){toast('Ad yerine OGR-01 gibi kurgusal bir kod girin.');return;}
       const factors = $('mRiskText').value.split(',').map(x => x.trim()).filter(Boolean);
       const res = await Store.upsertStudents([{
         className: $('mClass').value,
         schoolNo: $('mNo').value,
         name: $('mName').value,
-        riskLevel: $('mRiskLevel').value,
-        riskScore: factors.length * 2,
+        riskLevel: $('mRiskLevel').value, reviewedAt:$('mRiskLevel').value==='clean'?'':new Date().toISOString(),
+        riskScore: 0,
         riskFactors: factors
       }]);
       appState = res.state;
@@ -1057,6 +1081,7 @@
     $('btnBulkAdd').addEventListener('click', async () => {
       const list = parseRawLinesToStudents($('bulkPasteInput').value, 'Genel');
       if (!list.length) { toast('Geçerli satır bulunamadı.'); return; }
+      if(list.some(s=>!validAlias(s.name))){toast('Ad yerine OGR-01 gibi kurgusal kodlar kullanın.');return;}
       const res = await Store.upsertStudents(list, { mergeRisk: true });
       appState = res.state;
       $('bulkPasteInput').value = '';
@@ -1068,6 +1093,7 @@
     $('btnConfirmImport').addEventListener('click', async () => {
       const list = parseRawLinesToStudents($('importPreviewText').value, 'Genel');
       if (!list.length) { toast('Onaylanacak geçerli satır bulunamadı.'); return; }
+      if(list.some(s=>!validAlias(s.name))){toast('Ad yerine OGR-01 gibi kurgusal kodlar kullanın.');return;}
       const res = await Store.upsertStudents(list, { mergeRisk: true });
       appState = res.state;
       $('importPreviewBox').style.display = 'none';
@@ -1145,19 +1171,37 @@
       } catch (err) { toast('Dosya okuma hatası: ' + err.message); }
     });
 
+    $('pullAcademic').onclick=async()=>{
+      const id=activeStudentId;
+      const code=$('academicKey').value.trim().toUpperCase();
+      let src;
+      try{src=JSON.parse(localStorage.getItem('kr_academic_coaching_v1')||'[]').find(r=>r.code===code);}catch(_){}
+      const rows=scores.normalize(src?.assessments);
+      if(!id||!code||!rows.length){toast('Bu kod için kayıtlı akademik sonuç yok.');return;}
+      if(!confirm(code+' · '+(src.track||'LGS')+' · '+rows.map(r=>r.subject).join(', ')+' sonuçları seçili dosyanın akademik ölçümlerinin yerini alsın mı? Çalışma planı yeniden oluşturulmalıdır.'))return;
+      await Store.updateStudent(id,{academicScores:rows,studyPlan:null});
+      appState=await Store.load();if(id===activeStudentId)openProfile(id);toast('Ölçümler aktarıldı. Planınızı oluşturabilirsiniz.');
+    };
     // Profile actions
     $('btnSaveProfile').addEventListener('click', async () => {
       if (!activeStudentId) return;
+      const st=appState.students.find(s=>s.id===activeStudentId);
+      if(st.name!==$('pEditName').value&&!validAlias($('pEditName').value)){toast('Kurgusal bir kod girin.');return;}
+      const level=$('pEditRiskLevel').value;
+      const confirmed=$('reviewConfirm').checked;
+      if(!confirmed&&level!==(st.reviewedAt?st.riskLevel:'clean')){toast('Düzey değişikliğini değerlendirme kutusuyla doğrulayın.');return;}
       await Store.updateStudent(activeStudentId, {
         className: $('pEditClass').value,
         schoolNo: $('pEditNo').value,
         name: $('pEditName').value,
-        riskLevel: $('pEditRiskLevel').value,
+        ...(confirmed?{riskLevel:level,reviewedAt:level==='clean'?'':new Date().toISOString()}:{}),
+        urgent:$('pUrgent').checked,urgentAt:$('pUrgent').checked?(st.urgentAt||new Date().toISOString()):'',
+        followUp:$('followUp').value,
         pdrNote: $('pNote').value
       });
       appState = await Store.load();
       renderAll();
-      toast('Öğrenci profili kaydedildi.');
+      openProfile(activeStudentId);toast('Öğrenci profili kaydedildi.');
     });
 
     $('btnAddRiskTag').addEventListener('click', async () => {
@@ -1165,7 +1209,7 @@
       const st = appState.students.find(s => s.id === activeStudentId);
       if (!val || !st) return;
       const next = Array.from(new Set([...(st.riskFactors || []), val]));
-      const updated = await Store.updateStudent(st.id, { riskFactors: next, riskLevel: st.riskLevel || 'clean' });
+      const updated = await Store.updateStudent(st.id, { riskFactors: next, riskScore: 0 });
       $('pNewRiskTag').value = '';
       appState = await Store.load();
       renderProfileRiskTags(updated);

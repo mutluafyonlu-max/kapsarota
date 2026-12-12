@@ -22,7 +22,7 @@
   }
 
   const EXAM_ITEMS = [
-    { key: 'ek_sure', label: 'Ek Sınav Süresi (%25 – %50)', desc: 'Sınav süresine BEP Birimi kararıyla ek süre (en az +15–20 dk) eklenir.' },
+    { key: 'ek_sure', label: 'Ek sınav süresi', desc: 'İhtiyacı ve ilgili sınav kılavuzunu kontrol edin. Uygun görülen süre ___ dakika.' },
     { key: 'buyuk_punto', label: 'Büyük Punto (16–18 pt) ve Yüksek Kontrastlı Mat Kâğıt', desc: 'Parlamayan kâğıtta geniş satır aralıklı, okunaklı ve sade sayfa düzeni kullanılır.' },
     { key: 'braille_kabartma', label: 'Braille Alfabesi / Kabartma Şekil / Ekran Okuyucu Uyarlaması', desc: 'Sorular Braille, kabartma grafik veya erişilebilir dijital metin olarak sunulur.' },
     { key: 'okuyucu_kodlayici', label: 'Okuyucu / Kodlayıcı Öğretmen Desteği', desc: 'Soruların sesli okunması ve/veya optik form/kâğıt işaretlemesinde görevli desteği sağlanır.' },
@@ -150,16 +150,16 @@
   // 1. BEP Dosya Kapağı ve İçindekiler Kontrol Listesi
   function buildCover(ctx) {
     const checklist = [
-      ['1', 'BEP Dosya Kapağı ve İçindekiler Kontrol Listesi', 'Hazır (Bu belge)', '[✓]'],
+      ['1', 'BEP Dosya Kapağı ve İçindekiler Kontrol Listesi', 'Hazır (Bu belge)', '[ ]'],
       ['2', 'RAM Eğitsel Değerlendirme ve Tanılama Raporu (Kurum Arşivi)', 'Okul dosyasına eklenecek', '[ ]'],
-      ['3', 'Kaba Değerlendirme Formu (KDF) ve Başlangıç Performansı Kaydı', 'KDF aracı / BEP 1. Bölüm', '[✓]'],
-      ['4', 'Bireyselleştirilmiş Eğitim Programı (BEP / ZEP) Planı (UDA–KDA)', 'Hazır (Ana Plan)', '[✓]'],
-      ['5', 'BEP Geliştirme Birimi Toplantı Tutanakları (Sene Başı / Dönem / Yıl Sonu)', 'Hazır (Ek Evrak 2)', '[✓]'],
-      ['6', 'Veli Bilgilendirme, Görüş ve Onam Formu', 'Hazır (Ek Evrak 3)', '[✓]'],
-      ['7', 'BEP İzleme ve Dönem Sonu Değerlendirme Formu', 'Hazır (Ek Evrak 4)', '[✓]'],
-      ['8', 'Destek Eğitim Odası (DEO) Haftalık Programı ve Takip Çizelgesi (%40)', 'Hazır (Ek Evrak 5)', '[✓]'],
-      ['9', 'BEP Sınav Uyarlama Karar Tutanağı (17 Tanıya Özel Matris)', 'Hazır (Ek Evrak 6)', '[✓]'],
-      ['10', 'Öğrenciye Özel BEP Yazılı Sınav Kâğıdı ve Puanlama Anahtarı (100 Puan)', 'Hazır (Ek Evrak 7)', '[✓]'],
+      ['3', 'Kaba Değerlendirme Formu (KDF) ve Başlangıç Performansı Kaydı', 'KDF aracı / BEP 1. Bölüm', '[ ]'],
+      ['4', 'Bireyselleştirilmiş Eğitim Programı (BEP / ZEP) Planı (UDA–KDA)', 'Hazır (Ana Plan)', '[ ]'],
+      ['5', 'BEP Geliştirme Birimi Toplantı Tutanakları (Sene Başı / Dönem / Yıl Sonu)', 'Taslak (Ek Evrak 2)', '[ ]'],
+      ['6', 'Veli Bilgilendirme, Görüş ve Onam Formu', 'Taslak (Ek Evrak 3)', '[ ]'],
+      ['7', 'BEP İzleme ve Dönem Sonu Değerlendirme Formu', 'Taslak (Ek Evrak 4)', '[ ]'],
+      ['8', 'Destek Eğitim Odası (DEO) Haftalık Programı ve Takip Çizelgesi (%40)', 'Taslak (Ek Evrak 5)', '[ ]'],
+      ['9', 'BEP Sınav Uyarlama Karar Tutanağı (Örnek uyarlamalar)', 'Taslak (Ek Evrak 6)', '[ ]'],
+      ['10', 'Öğrenciye Özel BEP Yazılı Sınav Kâğıdı ve Puanlama Anahtarı (100 Puan)', 'Taslak (Ek Evrak 7)', '[ ]'],
       ['11', 'Varsa Bireyselleştirilmiş Öğretim Planı (BÖP) ve Öğrenci Ürün Dosyası', 'Süreç içinde eklenecek', '[ ]']
     ];
 
@@ -335,21 +335,13 @@
 
   // 5. Destek Eğitim Odası (DEO) Haftalık Program ve Takip Çizelgesi
   function buildDeoSchedule(ctx) {
-    const h = Math.max(10, Math.min(45, Number(ctx.weeklyHours) || defaultHoursByGrade(ctx.gradeVal)));
+    const h = Number(ctx.weeklyHours);
+    if(!ctx.deoConfirmed || !Number.isInteger(h) || h<10 || h>45){
+      return docHeader(ctx,'DESTEK EĞİTİM ODASI · TEYİT BEKLENİYOR','Uygunluk ve haftalık toplam ders saati doğrulanmadan çizelge oluşturulmadı.')+metaStrip(ctx);
+    }
     const maxD = Math.floor(h * 0.4);
-    const days = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
-    const baseH = Math.floor(maxD / 5);
-    const remH = maxD % 5;
-
-    const weekRows = days.map((day, idx) => {
-      const dh = baseH + (idx < remH ? 1 : 0);
-      const t = ctx.targets[idx % ctx.targets.length];
-      const focus = dh > 0
-        ? (idx === 4 ? 'Haftalık Yoklama ve Genelleme (' + esc(t.tag) + ')' : esc(t.name))
-        : 'Planlanmadı';
-      return '<tr><th>' + day + '</th><td style="text-align:center"><strong>' + dh + ' Saat</strong></td><td>[__. – __. Ders]</td><td>' + focus + '</td><td>[Görevli Öğretmen]</td></tr>';
-    }).join('');
-
+    const weekRows=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'].map(day=>
+      '<tr><th>'+day+'</th><td>___ saat</td><td>___</td><td>___</td><td>___</td></tr>').join('');
     const trackRows = Array.from({ length: 8 }, (_, i) =>
       '<tr><td style="text-align:center">' + (i + 1) + '</td><td>__.__.202__</td><td></td><td>[ ] Katıldı · [ ] Mazeretli</td><td>[ ] B · [ ] İpucu · [ ] Destek</td><td></td></tr>'
     ).join('');
@@ -361,7 +353,7 @@
         '<strong>MEB Md. 25/1 (%40 Yasal Üst Sınır Hesabı):</strong> Öğrencinin haftalık toplam ders saati <strong>' + h + ' saat</strong> üzerinden destek eğitim odasında alabileceği azami süre <strong>en fazla ' + maxD + ' saat</strong>tir (%' + Math.round((maxD / h) * 100) + '). <em>%40 zorunlu kota değil üst sınırdır; kesin saat dağılımı BEP Geliştirme Birimi kararıyla belirlenir.</em>' +
       '</div>' +
       '<h3>1. Haftalık Destek Eğitim Odası Planı</h3>' +
-      '<div class="table-scroll"><table><thead><tr><th style="width:14%">Gün</th><th style="width:12%">Önerilen Süre</th><th style="width:16%">Ders Saati Aralığı</th><th>Çalışılacak Öncelikli KDA</th><th style="width:20%">Görevli Öğretmen</th></tr></thead><tbody>' +
+      '<div class="table-scroll"><table><thead><tr><th style="width:14%">Gün</th><th style="width:12%">Kararlaştırılan süre</th><th style="width:16%">Ders Saati Aralığı</th><th>Çalışılacak Öncelikli KDA</th><th style="width:20%">Görevli Öğretmen</th></tr></thead><tbody>' +
         weekRows +
         '<tr><th>Toplam Üst Sınır</th><td style="text-align:center"><strong>' + maxD + ' / ' + h + ' Saat</strong></td><td colspan="3"><strong>Kayıtlı Destek Planı:</strong> ' + esc(ctx.supportSvc) + '</td></tr>' +
       '</tbody></table></div>' +
@@ -385,7 +377,7 @@
         '<tr' + (isOn ? ' style="background:#fdf5f9"' : '') + '>' +
           '<td style="text-align:center">' + (idx + 1) + '</td>' +
           '<td><strong>' + esc(item.label) + '</strong><br><small style="color:#5d4e63">' + esc(item.desc) + '</small></td>' +
-          '<td style="text-align:center;font-weight:800;color:' + (isOn ? '#761c4c' : '#6c6170') + '">' + (isOn ? '[✓] Uygulanır' : '[ ] Gerekirse') + '</td>' +
+          '<td style="text-align:center;font-weight:800;color:' + (isOn ? '#761c4c' : '#6c6170') + '">' + (isOn ? 'İnceleme önerisi · Karar ___' : 'Karar ___') + '</td>' +
         '</tr>'
       );
     }).join('');
@@ -409,7 +401,7 @@
         goalExamRows +
       '</tbody></table></div>' +
       '<h3>4. Kurul Onayı</h3>' +
-      '<p style="font-size:13px">Öğrencinin ' + esc(ctx.year) + ' eğitim-öğretim yılı yazılı, uygulamalı ve ortak sınavlarında yukarıda işaretlenen uyarlamaların uygulanmasına BEP Geliştirme Birimi tarafından oy birliği ile karar verilmiştir.</p>' +
+      '<p style="font-size:13px">Öğrencinin ' + esc(ctx.year) + ' eğitim-öğretim yılı yazılı, uygulamalı ve ortak sınavlarında uygulanabilecek düzenlemeler için birim kararı, tarih ve gerekçe ___________________ .</p>' +
       boardSignatureTable(true) +
       legalDisclaimer()
     );

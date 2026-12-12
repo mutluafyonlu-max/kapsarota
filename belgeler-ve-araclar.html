@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root{--ink:#2b2030;--wine:#761c4c;--plum:#481332;--rose:#faeef4;--muted:#5c5161;--line:#e8dce4;--paper:#fffcfd;}
-    *{box-sizing:border-box}
+    *{box-sizing:border-box;min-width:0}body{overflow-wrap:anywhere}header .wrap>div{flex-wrap:wrap}.grid,.card,.toolbar{max-width:100%}input,select,button{max-width:100%}
     body{margin:0;font:15px/1.6 system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);}
     header{background:linear-gradient(135deg,var(--plum),var(--wine));color:#fff;padding:18px 20px;}
     .wrap{max-width:1080px;margin:0 auto;padding:0 16px;}
@@ -36,6 +36,7 @@
     .btn.sec{background:#fff;color:var(--wine);border:1px solid var(--wine);}
     footer{border-top:1px solid var(--line);padding:18px 0;text-align:center;font-size:13px;color:var(--muted);}
     footer a{color:var(--wine);}
+    @media(max-width:550px){.grid,.quick-grid,.toolbar,#docGrid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.toolbar input{min-width:0}}
   </style>
 </head>
 <body>
@@ -59,7 +60,7 @@
   <main class="wrap">
     <div class="toolbar">
       <input id="docSearch" class="search" type="search" placeholder="Sunum, slayt, BEP, veli toplantısı, LGS veya evrak ara..." aria-label="Belge ara" />
-      <a href="yonetici-paneli.html" class="btn sec">+ Yeni Belge / Sunum Ekle (Yönetici)</a>
+      <a href="yonetici-paneli.html" class="btn sec">+ Bu tarayıcıya bağlantı ekle</a>
     </div>
 
     <div class="pills" id="catPills">
@@ -95,18 +96,26 @@
     const esc = s => String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let activeCat = 'ALL';
 
+    function resourceLink(value) {
+      if (typeof value !== 'string' || !value.trim()) return '';
+      try {
+        const url = new URL(value, document.baseURI);
+        if (url.protocol !== 'https:' && url.origin !== location.origin) return '';
+        return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
+      } catch {return '';}
+    }
     function loadDocs(){
       let custom = [];
       try { custom = JSON.parse(localStorage.getItem(ADMIN_KEY) || '[]'); } catch(_){}
       if (!Array.isArray(custom)) custom = [];
-      return custom.concat(BUILTIN);
+      return custom.filter(d=>d && resourceLink(d.url)).map(d=>({...d,format:'Yerel · '+String(d.format||'Bağlantı')})).concat(BUILTIN);
     }
 
     function render(){
-      const q = (document.getElementById('docSearch').value || '').trim().toLowerCase();
+      const q = (document.getElementById('docSearch').value || '').trim().toLocaleLowerCase('tr-TR');
       const all = loadDocs().filter(d => {
         if (activeCat !== 'ALL' && d.cat !== activeCat) return false;
-        if (q && !(d.title + ' ' + d.desc + ' ' + d.cat + ' ' + (d.format||'')).toLowerCase().includes(q)) return false;
+        if (q && !(d.title + ' ' + d.desc + ' ' + d.cat + ' ' + (d.format||'')).toLocaleLowerCase('tr-TR').includes(q)) return false;
         return true;
       });
       const grid = document.getElementById('docGrid');
@@ -124,7 +133,7 @@
           '</div>' +
           '<h2>' + esc(d.title) + '</h2>' +
           '<p>' + esc(d.desc) + '</p>' +
-          '<a class="btn" href="' + esc(d.url || '#') + '"' + attrs + '>Aç / İndir →</a>' +
+          '<a class="btn" href="' + esc(resourceLink(d.url) || '#') + '"' + attrs + '>Aç / İndir →</a>' +
         '</article>';
       }).join('');
     }

@@ -36,6 +36,12 @@ async function main(){
   assert.match(id('kcw-pane').textContent,/düşük performans varsayılmadı/);
   doc.querySelector('[data-kcw-tab="1"]').click();
   score(w,'#kcw-pane',{subject:'Matematik',grade:'48',net:'4',total:'20',goal:'12'});
+  assert.equal(id('stName').value,'OGR-UI-01');
+  assert.match(id('legacyScoreWarnings').textContent,/48\/100/);
+  id('kcw-track').value='YKS_SAY';id('kcw-track').dispatchEvent(new w.Event('change'));
+  assert.doesNotMatch(id('legacyScoreWarnings').textContent,/48\/100/);
+  id('kcw-track').value='LGS';id('kcw-track').dispatchEvent(new w.Event('change'));
+  assert.match(id('legacyScoreWarnings').textContent,/48\/100/);
   const form=doc.querySelector('#kcw-pane form');
   form.elements.subject.value='Matematik';form.elements.topic.value='Kesir';form.elements.net.value='0';form.elements.examTotal.value='20';form.elements.examGoal.value='12';form.querySelector('button[type=submit]').click();
   doc.querySelector('[data-kcw-tab="0"]').click();

@@ -24,7 +24,7 @@
   try { const saved=JSON.parse(localStorage.getItem(KEY) || '[]'); if(Array.isArray(saved)) records=saved; } catch(_) {}
   host.innerHTML = `
     <h2>Öğrenci çalışma dosyası</h2>
-    <p class="kcw-note">Haftalık dosya bu tarayıcıda kalır; buluta veya PDR dosyasına aktarılmaz. Gerçek ad, kimlik numarası ve özel bilgi yazmayın.</p>
+    <p class="kcw-note">Haftalık dosya bu tarayıcıda kalır; buluta veya PDR dosyasına otomatik aktarılmaz. Aynı kod ve sınavdaki yazılı ve netler gelişmiş planla ortaktır. Gerçek ad, kimlik numarası ve özel bilgi yazmayın.</p>
     <div class="kcw-actions"><button class="kcw-primary" type="button" id="kcw-add">Öğrenci ekle</button><button type="button" id="kcw-demo">Örnek öğrenciyle dene</button></div>
     <form id="kcw-student-form" hidden><label>Öğrenci kodu (örn. OGR-8A-01)<input name="code" required maxlength="28" autocomplete="off"></label>
       <div class="kcw-actions"><button type="submit" class="kcw-primary">Kodu kaydet</button><button type="button" id="kcw-cancel-student">Vazgeç</button></div>
@@ -34,6 +34,9 @@
     <div class="kcw-grid" id="kcw-grid" hidden>
       <aside class="kcw-side">
         <label>Öğrenci dosyası <select id="kcw-roster"></select></label>
+        <label>Sınav grubu<select id="kcw-track"><option value="LGS">LGS</option><option value="YKS_SAY">YKS Sayısal</option><option value="YKS_EA">YKS Eşit Ağırlık</option><option value="YKS_SOZ">YKS Sözel</option></select></label>
+        <button type="button" id="kcw-plan">Gelişmiş planı aç</button>
+        <small>Sonuçlar sınav grubuna göre ayrılır. Görevler ve görüşmeler öğrenci dosyasında kalır.</small>
         <span id="kcw-demo-label" class="kcw-demo" hidden>Örnek öğrenci · kaydedilmez</span>
         <button type="button" id="kcw-delete">Bu cihazdaki dosyayı sil</button>
       </aside>
@@ -47,9 +50,24 @@
   const active = () => current==='demo' ? demo : records.find(s=>s.id===current);
   const str = (v,max=200) => String(v||'').trim().slice(0,max);
   function say(msg) { $('status').textContent = msg; }
+  function capture(s){
+    const rows=scores.normalize(s.assessments);
+    const track=s.track||'LGS';
+    const history=(s.scoreHistory||[]).filter(h=>h.track!==track||rows.some(r=>scores.key(r.subject)===scores.key(h.subject)));
+    for(const r of rows){
+      const prev=history.find(h=>h.track===track&&scores.key(r.subject)===scores.key(h.subject));
+      if(!prev||['net','grade','goal','total'].some(k=>prev[k]!==r[k]))history.unshift({...r,track,date:today()});
+    }
+    s.scoreHistory=history.slice(0,160);
+  }
   function save() {
     if (current==='demo') return true;
-    try { localStorage.setItem(KEY, JSON.stringify(records)); return true; }
+    try {
+      if(active())capture(active());
+      localStorage.setItem(KEY, JSON.stringify(records));
+      if(active())window.krPlanSync?.(active().code,active().track||'LGS',false);
+      return true;
+    }
     catch (_) { say('Tarayıcı depolamasına yazılamadı. Bu değişiklik sayfa kapanınca kaybolabilir.'); return false; }
   }
   function html(tag,text,cls) {
@@ -63,7 +81,14 @@
     b.type='button'; b.addEventListener('click',fn);
     return b;
   }
-  function select(id) {current=id; tab=0; weekStart=monday(today()); edit=''; reportText=''; render(); }
+  function select(id) {current=id; tab=0; weekStart=monday(today()); edit=''; reportText='';
+    const s=active();
+    if(s&&current!=='demo'){
+      s.track=s.track||'LGS';
+      if(!s.assessments?.length)s.assessments=window.krPreviousRows?.(s.code,s.track)||[];
+      window.krPlanSync?.(s.code,s.track,true);
+    }
+    render(); }
   function render() {
     const s=active(); $('grid').hidden=!s; $('empty').hidden=!!s;
     if(!s) return;
@@ -71,6 +96,7 @@
     roster.replaceChildren(...records.map(r=>new Option(r.code,r.id)));
     if (demo) roster.append(new Option('Örnek öğrenci', 'demo'));
     roster.value=current;
+    $('track').value=s.track||'LGS';$('track').disabled=$('plan').disabled=current==='demo';
     $('demo-label').hidden=current!=='demo';
     $('delete').hidden=current==='demo';
     $('next').textContent=dateFmt(s.meetings[0]?.nextDate);
@@ -91,6 +117,11 @@
       html('strong',dateFmt(weekStart)+' – '+dateFmt(shifted(weekStart,6))),
       button('Sonraki hafta',()=>{weekStart=shifted(weekStart,7);edit='';render();}));
     p.append(dates,html('p',weekly(s).length? `Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`:'Henüz plan yok.'));
+    const prev=s.tasks.filter(t=>t.date>=shifted(weekStart,-7)&&t.date<weekStart);
+    if(prev.length){
+      const sum=prev.reduce((n,t)=>n+(t.done?t.minutes:0),0);
+      p.append(html('p','Önceki hafta '+sum+' dk tamamlandı. Bu hafta farkı '+(done(s)-sum)+' dk.','kcw-note'));
+    }
     const open = button('Haftalık planı düzenle',()=>{edit='new'; render(); $('task-form')?.elements.topic.focus();},'kcw-primary');
     const result = scores.analyze(s.assessments);
     const panel=html('section','','kcw-card');
@@ -149,9 +180,21 @@
         const key=scores.key(row.subject), prior=previous.get(key);
         if(row.net!==null&&(!prior||prior.net!==row.net||prior.total!==row.total||prior.goal!==row.goal))s.assessmentExamDates['ders:'+key]=today();
       }
-      if(save())return true;s.assessments=prev;s.assessmentExamDates=dates;return false;
+      if(save()){trend();return true;}s.assessments=prev;s.assessmentExamDates=dates;return false;
     }, {open:true});
     p.append(editor);
+    const summary=html('section','','kcw-card');p.append(summary);
+    const trend=()=>{
+      summary.replaceChildren(html('strong','Son iki kayıt · '+(s.track||'LGS').replace('_',' ')));
+      const history=(s.scoreHistory||[]).filter(x=>x.track===(s.track||'LGS'));
+      for(const r of scores.normalize(s.assessments)){
+        const pair=history.filter(x=>scores.key(x.subject)===scores.key(r.subject)).slice(0,2).reverse();
+        const values=(pair.length?pair:[r]).map(x=>(x.date?dateFmt(x.date)+' · ':'')+[x.grade!=null?'Yazılı '+x.grade+'/100':'',x.net!=null?'Net '+x.net+(x.total?'/'+x.total:''):'',x.goal!=null?'Hedef '+x.goal:''].filter(Boolean).join(' · '));
+        summary.append(html('p',r.subject+' — '+values.join(' → ')));
+      }
+      if(!s.assessments?.length)summary.append(html('p','İlk ölçümünüz burada görünecek.'));
+    };
+    trend();
     s.findings.forEach(f=>{
       const card=html('article','','kcw-card');
       card.append(html('strong',f.subject+' · '+f.topic),html('span',[f.examDate&&dateFmt(f.examDate),f.net!==undefined&&f.net!==''?f.net+' net':'',f.kind,f.evidence].filter(Boolean).join(' · ')));
@@ -267,9 +310,34 @@
   $('roster').addEventListener('change',e=>select(e.target.value));
   $('delete').addEventListener('click',()=>{
     const s=active();if(!s||current==='demo'||!confirm(s.code+' kodlu yerel koçluk dosyası silinsin mi?'))return;
-    records=records.filter(r=>r.id!==s.id);select(records[0]?.id||null);update('Yerel dosya silindi.');
+    window.krForgetPlan?.(s.code);records=records.filter(r=>r.id!==s.id);select(records[0]?.id||null);update('Yerel dosya silindi.');
   });
   host.querySelectorAll('[data-kcw-tab]').forEach(b=>b.addEventListener('click',()=>{tab=+b.dataset.kcwTab;edit='';reportText='';render();}));
+  $('plan').onclick=()=>{
+    const s=active();if(!s||current==='demo')return;
+    window.krPlanSync?.(s.code,s.track||'LGS',true);
+    const box=document.getElementById('gelismis-araclar');box.open=true;box.scrollIntoView({block:'start'});
+  };
+  $('track').onchange=e=>{
+    const s=active();if(!s||current==='demo')return;
+    s.byTrack=s.byTrack||{};
+    s.byTrack[s.track||'LGS']={rows:s.assessments||[],dates:s.assessmentExamDates||{}};
+    s.track=e.target.value;
+    s.assessments=s.byTrack[s.track]?.rows||window.krPreviousRows?.(s.code,s.track)||[];
+    s.assessmentExamDates=s.byTrack[s.track]?.dates||{};
+    edit='';reportText='';window.krPlanSync?.(s.code,s.track,true);update('Sınav grubu değişti. Önceki grubun ölçümleri korundu.');
+  };
+  window.krAcademicFile=(code,track,rows)=>{
+    const s=records.find(r=>r.code===code);
+    if(!s||(s.track||'LGS')!==track)return null;
+    if(rows===undefined)return scores.normalize(s.assessments);
+    const prev=s.assessments;
+    s.assessments=scores.normalize(rows);s.assessmentExamDates=Object.fromEntries(s.assessments.filter(r=>r.net!=null).map(r=>['ders:'+scores.key(r.subject),today()]));
+    capture(s);
+    try{localStorage.setItem(KEY,JSON.stringify(records));}catch(_){s.assessments=prev;return false;}
+    if(active()===s){reportText='';render();}
+    return true;
+  };
   if(records.length) select(records[0].id);
   else render();
 })();

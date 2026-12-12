@@ -584,11 +584,32 @@ function mount() {
 
   const GREET_KEY = 'kr_visne_greet_closed';
   try { if (sessionStorage.getItem(GREET_KEY) === '1') greet.hidden = true; } catch (_) {}
-  /* Keep greeting bubble visible above bottom-right launcher even when centered cookie bar is open */
-  if (!greet.hidden) {
-    setTimeout(() => { if (panel.hidden) greet.hidden = true; }, 8000);
+  // Keep the assistant reachable without covering an action or the virtual keyboard.
+  greet.hidden=true;
+  if(!full){
+    const fab=q('.fab-wrap');
+    let queued=false;
+    const layout=()=>{
+      queued=false;
+      if(!panel.hidden)return;
+      const editing=document.activeElement?.matches('input,select,textarea,[contenteditable="true"]');
+      if(editing||document.querySelector('dialog[open],.kr-cookie:not([hidden]),.modal.open')){fab.style.visibility='hidden';return;}
+      fab.style.visibility='visible';
+      const b=launcher.getBoundingClientRect();
+      const actions=Array.from(document.querySelectorAll('button,a,input,textarea,select,summary,[role="button"]')).filter(el=>el.getClientRects().length).map(el=>el.getBoundingClientRect());
+      for(const dy of [0,68,136]){
+        if(b.bottom+Number(fab.dataset.dy||0)-dy<100)break;
+        const y=b.top+Number(fab.dataset.dy||0)-dy;
+        if(actions.every(r=>r.right<b.left-4||r.left>b.right+4||r.bottom<y-4||r.top>y+b.height+4)){
+          fab.style.transform='translateY(-'+dy+'px)';fab.dataset.dy=dy;return;
+        }
+      }
+      fab.style.visibility='hidden';
+    };
+    const refresh=()=>{if(!queued){queued=true;(window.requestAnimationFrame||window.setTimeout)(layout);}};
+    ['scroll','resize','focusin','focusout','click','load'].forEach(ev=>window.addEventListener(ev,refresh,{passive:true}));
+    refresh();
   }
-
   function dismissGreet(e) {
     if (e) e.stopPropagation();
     greet.hidden = true;

@@ -76,6 +76,8 @@ async function main(){
  assert.equal(risk.__next,'pdr-ogrenci-merkezi.html#risk-izleme');
  const saved=(await risk.KapsaPdrStore.load()).students;
  assert.deepEqual([...saved.map(s=>s.name)],['ORNEK-AKTAR']);
+ assert.equal(saved[0].riskLevel,'clean','Imported factors require review');
+ assert.equal(saved[0].reviewedAt,'');
  assert.equal(risk.localStorage.getItem('kr_kocluk_ogrenciler_v1'),null);risk.close();
  console.log('Member gate, archive links, risk filtering, synthetic data isolation, and browser-local transfer passed.');
 }

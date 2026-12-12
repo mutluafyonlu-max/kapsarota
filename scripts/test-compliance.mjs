@@ -55,3 +55,26 @@ assert.match(c(6),/Cumhuriyet Başsavcılığına veya adli kolluğa/);
 assert.match(c(7),/Bu, adli tedbirin süresini değiştirmez/);
 assert.match(c(8),/yönlendirmenin gerçekleştiğini teyit/);
 console.log('Plan-3 önizleme, Word/Excel/PDF çıkış verisi, sıklık denetimi; %40 hesabı ve vaka içerikleri doğrulandı.');
+
+for(const [input,max] of [['30',12],['32',12],['40',16],['0',null],['',null],['31.5',null],['46',null]]){
+  const result=vm.runInNewContext(calc+'; updateCalc()',{hEl:{value:input},deoEligibleEl:{checked:true},calcEl:{}});
+  assert.equal(result.maxD,max);if(max===null)assert.equal(result.eligible,false);
+}
+const sandbox={window:{}};
+vm.runInNewContext(read('kr-tymm-codes.js'),sandbox);
+const math=JSON.parse(read('bep-data-ortaokul.json'))['5']['Matematik'];
+const codes=math.map(([domain,topic],i)=>sandbox.window.KR_TYMM.code('5','Matematik',i,domain,topic));
+assert.equal(codes[1],'MAT.5.1.1');
+assert.equal(codes.at(-1),'MAT.5.1.2');
+for(const i of [2,3])assert.match(codes[i],/^KR-/);
+assert.ok(JSON.parse(read('bep-data-profiller.json'))._map.zihin_orta.length);
+const form=read('veli-brosurleri-ve-sunumlar.html');
+const packs=JSON.parse(read('veli-brosurleri-data.json')).PACKS;
+for(const [key,content] of Object.entries(packs)){
+  assert.ok(form.includes('data-t="'+key+'"')&&form.includes('data-jump="'+key+'"'));
+  assert.equal(content.slides.length,6);
+}
+assert.equal(Object.keys(packs).length,15);
+assert.ok(!plan.includes('||recMap.devam'));
+assert.ok(!JSON.parse(read('ssdp-160-data.json')).SSDP_CODES.some(row=>row.ret));
+console.log('Geçersiz ders saatleri, kaynaklı ve yerel hedefler, modüller, broşürler, UDR ve EBYS varsayılanları doğrulandı.');

@@ -320,7 +320,7 @@ function makeTymmCode(g, areaName, idx, item, allItems){
   if(window.KR_TYMM && typeof window.KR_TYMM.code==='function'){
     return window.KR_TYMM.code(g, areaName, idx, item&&item[0], item&&item[1], allItems);
   }
-  return 'TYMM.'+String(g)+'.'+(Math.floor(idx/3)+1)+'.'+((idx%3)+1);
+  return 'KR-'+g+'-'+(idx+1);
 }
 
 async function loadBand(band){
@@ -388,7 +388,7 @@ function buildCalendarWeeks(items){
 
 function buildAnnualTableHtml(termMode){
   const isTymm=TYMM_GRADES.has($('pGrade').value);
-  const outCol=isTymm?'TTKB TYMM Kodu, Alan &amp; Haftalık Alt Odak':'Kazanım Kodu &amp; Haftalık Alt Odak';
+  const outCol=isTymm?'Hedef kodu (KR = yerel), Alan &amp; Haftalık Alt Odak':'Yerel hedef kodu &amp; Haftalık Alt Odak';
   const filtered=termMode==='all'?currentRows:currentRows.filter(r=>r.term===termMode);
   const rowsHtml=filtered.map(r=>{
     if(r.isHol) return '<tr class="hol-row"><td>TATİL</td><td>'+esc(r.rng)+'</td><td colspan="5">'+esc(r.label)+'</td></tr>';
@@ -428,7 +428,7 @@ function buildDailyHtml(){
     +'<table><tbody>'
     +'<tr><th style="width:22%">Sınıf / Kademe</th><td style="width:28%">'+esc(getLevelLabel(g))+'</td><th style="width:22%">Ders</th><td style="width:28%">'+esc(subj)+'</td></tr>'
     +'<tr><th>Hafta &amp; Tarih</th><td>'+w.weekNo+'. Hafta ('+esc(w.rng)+')</td><th>Süre</th><td>40 + 40 Dakika (2 Ders Saati)</td></tr>'
-    +'<tr><th>Ünite / Tema</th><td>'+esc(w.unit)+' ('+esc(w.phase)+')</td><th>TTKB TYMM Kodu</th><td><strong>'+esc(w.code)+'</strong></td></tr>'
+    +'<tr><th>Ünite / Tema</th><td>'+esc(w.unit)+' ('+esc(w.phase)+')</td><th>Hedef kodu (KR = yerel)</th><td><strong>'+esc(w.code)+'</strong></td></tr>'
     +'<tr><th>Haftalık Alt Odak</th><td colspan="3"><strong>'+esc(w.focusLine)+'</strong> — '+esc(w.outcome)+'</td></tr>'
     +'<tr><th>SDB, Değerler &amp; Belirli Gün</th><td colspan="3">Öz düzenleme, iş birliği, sorumluluk ve saygı değerleri.'+(w.sp?' <strong>Belirli Gün/Atatürkçülük:</strong> '+esc(w.sp):'')+'</td></tr>'
     +'</tbody></table>'
@@ -499,7 +499,7 @@ if(dlAnnualXlsx){
   dlAnnualXlsx.addEventListener('click',()=>{
     if(!window.KR_XLSX) return;
     const g=$('pGrade').value, subj=$('pSubject').value;
-    const rows=[['Hafta','Tarih Aralığı','Ders Saati','TTKB TYMM Kodu','Ünite / Tema & Aşama','Haftalık Alt Odak & Öğrenme Çıktısı','Öğrenme Yaşantıları & Materyal','BEP Destekleme','ZEP Zenginleştirme','Ölçme-Değerlendirme','Belirli Gün / Tatil']];
+    const rows=[['Hafta','Tarih Aralığı','Ders Saati','Hedef kodu (KR = yerel)','Ünite / Tema & Aşama','Haftalık Alt Odak & Öğrenme Çıktısı','Öğrenme Yaşantıları & Materyal','BEP Destekleme','ZEP Zenginleştirme','Ölçme-Değerlendirme','Belirli Gün / Tatil']];
     currentRows.forEach(r=>{
       if(r.isHol) rows.push(['TATİL', r.rng, 0, '', r.label, '', '', '', '', '', r.label]);
       else rows.push([r.weekNo+'. Hafta', r.rng, r.hours, r.code, r.unit+' · '+r.phase, r.focusLine+' — '+r.outcome, r.method+' | Materyal: '+r.mat, r.support, r.enrich, r.assess, r.sp||'']);

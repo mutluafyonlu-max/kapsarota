@@ -559,8 +559,9 @@
   </style>
 <link rel="stylesheet" href="kr-kocluk-workspace.css">
 <script src="kr-calisma-uyarilari.js?v=1"></script>
-<script src="kr-kocluk-workspace.js?v=2" defer></script>
-</head>
+<script src="kr-kocluk-workspace.js?v=3" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KapsaRota Eğitim Koçluğu","url":"https://www.kapsarota.com/profesyonel-egitim-koclugu.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr-TR","description":"Öğrenci koduyla haftalık çalışma planı, yazılı ve deneme analizi ve veliye akademik geri bildirim."}</script>
+<style>#kcw select{min-width:0;max-width:100%}#kcw .kcw-card{overflow-wrap:anywhere}#kcw .kcw-side small{color:#574659;line-height:1.55}#kcw-plan{background:#10574f;color:white}#kcw .kcw-pane,#kcw .kcw-grid>*{min-width:0}</style><style>@media(max-width:650px){header.kr-header,header.kr-header .kr-nav{height:auto!important;min-height:0;padding:6px 0}header.kr-header nav{width:100%;justify-content:space-between;gap:5px!important;font-size:13px}header.kr-header .kr-brand small{display:none}header.kr-header nav a{display:inline-flex;align-items:center;min-height:36px}#kcw .kcw-grid{grid-template-columns:minmax(0,1fr)}}#kcw .kcw-actions button{min-height:44px}.kcw-side select{display:block;margin:5px 0 10px;width:100%;padding:9px;border:1px solid #bfa8b8;border-radius:8px}</style></head>
 <body data-academic-coaching="true">
 
   <header class="kr-header">
@@ -572,7 +573,7 @@
             <polyline points="12 6 12 12 16 14"/>
           </svg>
         </div>
-        <div>KapsaRota<small>PROFESYONEL EĞİTİM KOÇLUĞU · BY MYS</small></div>
+        <div>KapsaRota<small>EĞİTİM KOÇLUĞU</small></div>
       </a>
       <nav aria-label="Çalışma alanı geçişleri" style="display:flex;gap:12px;flex-wrap:wrap"><a href="sinav-ve-kocluk.html" style="color:inherit">Sınav ve Koçluk Merkezi</a><a href="panel.html#ogrenci-merkezi">Üye Paneli · Öğrenci Merkezi</a></nav>
     </div>
@@ -1118,13 +1119,52 @@
         notes: {goal:'', coach:'', parent:'', nextDate:'', coachName:''}
       };
 
+      const initialPlan=JSON.parse(JSON.stringify(state));
       let mountedScoreKey=null;
+      // Keep legacy planner settings isolated by code and exam track.
+      function loadPlanner(code,track){
+        const prior=legacyKey(), key=code+'|'+track;
+        if(prior===key)return;
+        const plans=state.savedPlans||{};
+        if(prior){
+          const {savedPlans,scoreProfiles,...rest}=state;
+          plans[prior]=JSON.parse(JSON.stringify(rest));
+        }
+        const profile=JSON.parse(JSON.stringify(plans[key]||initialPlan));
+        Object.assign(state,profile,{savedPlans:plans});
+        state.profile.name=code;state.profile.track=track;
+        if(!plans[key]&&track!=='LGS'){
+          const subjects=TRACK_SUBJECTS[track]||TRACK_SUBJECTS.LGS;
+          state.prioritySubjects=subjects.slice(0,2);
+          state.weekend.satSubjects=[subjects[0]];state.weekend.sunSubjects=[subjects[1]];
+          WEEKDAYS.forEach((day,i)=>state.schoolSchedule[day]={subjects:[0,1,2].map(n=>subjects[(n+i)%subjects.length]),hasCourse:false});
+        }
+        mountedScoreKey=null;
+      }
+      window.krPreviousRows=(code,track)=>scores.normalize(state.scoreProfiles?.find(x=>x.key===code+'|'+track)?.rows||[]);
+      window.krPlanSync=(code,track,force)=>{
+        if(!force&&legacyKey()!==code+'|'+track)return;
+        const before=legacyKey()===code+'|'+track?JSON.stringify(state.lastSyncedRows):null;
+        loadPlanner(code,track);
+        const rows=legacyRows();
+        if(!force&&before===JSON.stringify(rows))return;
+        state.lastSyncedRows=rows;mountedScoreKey=null;
+        generateWeeklyPlan();renderAll();saveState();
+      };
+      window.krForgetPlan=code=>{
+        window.krForgetTracking?.(code);
+        if(legacyKey().startsWith(code+'|'))loadPlanner('','LGS');
+        state.scoreProfiles=(state.scoreProfiles||[]).filter(x=>!x.key.startsWith(code+'|'));
+        for(const key of Object.keys(state.savedPlans||{}))if(key.startsWith(code+'|'))delete state.savedPlans[key];
+        mountedScoreKey=null;renderAll();saveState();
+      };
       function legacyKey(){
         const name=String(state.profile.name||'').trim().toUpperCase();
         return /^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(name)&&!/\d{11}/.test(name) ? name+'|'+state.profile.track : '';
       }
       function legacyRows(){
-        return (Array.isArray(state.scoreProfiles) ? state.scoreProfiles : []).find(x=>x.key===legacyKey())?.rows || [];
+        const [code,track]=legacyKey().split('|');
+        return window.krAcademicFile?.(code,track)??window.krPreviousRows(code,track);
       }
       function mountLegacyScores(){
         const target=document.getElementById('legacyScoreEditor'), current=legacyKey();
@@ -1133,6 +1173,9 @@
         if(!current){target.textContent='Yazılı ve deneme sonucu eklemek için OGR-8A-01 gibi bir öğrenci kodu girin.';return;}
         scores.mount(target,legacyRows(),next=>{
           if(legacyKey()!==current)return false;
+          const linked=window.krAcademicFile?.(...current.split('|'),next);
+          if(linked===false)return false;
+          if(linked===true){state.lastSyncedRows=next;generateWeeklyPlan();renderAll();return true;}
           const old=state.scoreProfiles;
           state.scoreProfiles=(Array.isArray(old)?old:[]).filter(x=>x.key!==current).concat({key:current,rows:next});
           try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(_){state.scoreProfiles=old;return false;}
@@ -1948,6 +1991,8 @@
         if (tabId === 'deneme' && netTrendChart) netTrendChart.resize();
       }
 
+      let lastActiveProfile = '';
+      window.krCurrentAssessments = () => legacyKey() ? legacyRows() : [];
       function renderAll() {
         mountLegacyScores();
         renderProfileAndSchool();
@@ -1955,6 +2000,11 @@
         renderExams();
         renderNotesAndWa();
         renderKpis();
+        const nextProfile = legacyKey() || '|' + state.profile.track;
+        if(nextProfile !== lastActiveProfile){
+          lastActiveProfile = nextProfile;
+          window.dispatchEvent(new Event('kr:plannerProfileChanged'));
+        }
       }
 
       // Wire events
@@ -1965,6 +2015,11 @@
       ['stName', 'stGoal', 'stPeriod', 'stSchoolEnd', 'stBlockLen', 'stDailyBlocks', 'stRoutine'].forEach(id => {
         document.getElementById(id).addEventListener('change', e => {
           const map = { stName: 'name', stGoal: 'goal', stPeriod: 'period', stSchoolEnd: 'schoolEnd', stBlockLen: 'blockLen', stDailyBlocks: 'dailyBlocks', stRoutine: 'routine' };
+          if(id==='stName'){
+            const code=e.target.value.trim().toUpperCase();
+            if(code&&(!/^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(code)||/\d{11}/.test(code))){e.target.value=state.profile.name;showToast('Yalnız kurgusal öğrenci kodu girin.');return;}
+            loadPlanner(code,state.profile.track);e.target.value=code;
+          }
           state.profile[map[id]] = (id === 'stBlockLen' || id === 'stDailyBlocks') ? Number(e.target.value) : e.target.value;
           generateWeeklyPlan();
           renderAll();
@@ -1973,23 +2028,14 @@
 
       document.getElementById('stTrack').addEventListener('change', e => {
         const track = e.target.value;
-        state.profile.track = track;
-        const subjs = TRACK_SUBJECTS[track] || TRACK_SUBJECTS.LGS;
-        state.prioritySubjects = [subjs[0], subjs[1]];
-        state.weekend.satSubjects = [subjs[0]];
-        state.weekend.sunSubjects = [subjs[1] || subjs[0]];
-        WEEKDAYS.forEach((d, idx) => {
-          state.schoolSchedule[d] = {
-            subjects: [subjs[idx % subjs.length], subjs[(idx + 1) % subjs.length], subjs[(idx + 2) % subjs.length]],
-            hasCourse: idx === 1 || idx === 3
-          };
-        });
+        loadPlanner(state.profile.name,track);
         generateWeeklyPlan();
         renderAll();
         showToast('Ders listesi ' + track.replace('_', ' ') + ' müfredatına uyarlandı.');
       });
 
       document.getElementById('btnPresetLgs').addEventListener('click', () => {
+        loadPlanner('ORNEK-LGS','LGS');
         state.profile = { name: 'ORNEK-LGS', track: 'LGS', goal: 'Fen Lisesi · %3 Dilim · 80+ Net', period: 'karma', schoolEnd: '16:30', blockLen: 40, dailyBlocks: 4, routine: 'paragraf' };
         state.prioritySubjects = ['Matematik', 'Fen Bilimleri'];
         state.schoolSchedule = {
@@ -2005,6 +2051,7 @@
       });
 
       document.getElementById('btnPresetYks').addEventListener('click', () => {
+        loadPlanner('ORNEK-YKS','YKS_SAY');
         state.profile = { name: 'ORNEK-YKS', track: 'YKS_SAY', goal: 'Bilgisayar Müh. · İlk 25.000', period: 'karma', schoolEnd: '16:30', blockLen: 50, dailyBlocks: 4, routine: 'prob_para' };
         state.prioritySubjects = ['AYT Matematik', 'Fizik'];
         state.schoolSchedule = {

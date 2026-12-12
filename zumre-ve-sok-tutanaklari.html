@@ -264,8 +264,12 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         <input type="text" id="tYear" value="2026–2027">
       </label>
       <label class="field">Tarih, Saat ve Yer
-        <input type="text" id="tDate" value="[__.__.2026] · 15:30 · Öğretmenler Odası">
-      </label>
+        <input type="text" id="tDate" placeholder="GG.AA.YYYY · Saat · Yer">
+      </label><div class="note" id="sokReview" hidden style="grid-column:1/-1">
+<p>ŞÖK tutanağı için tarih, saat ve yeri girin. Ortaokulda ekim, şubat ve haziran, lisede kasım ve nisan aylarını yıllık çalışma takvimiyle kontrol edin. <a href="https://mevzuat.meb.gov.tr/dosyalar/1865.pdf">MEB Yönergesi m. 10/2</a></p>
+<p>Zorunlu hâller dışında tarih, yer ve gündemi en az 5 gün önce duyurun. <a href="https://dhgm.meb.gov.tr/meb_iys_dosyalar/2025_02/10155803_subattebligler.pdf#page=44">EK-1</a> · <a href="https://www.meb.gov.tr/2026-2027-egitim-ogretim-yili-takvimi-aciklandi/haber/41057/tr">2026–2027 çalışma takvimi</a></p>
+<p id="sokExample"></p><label>İhtiyaç hâlinde gerekçe<input id="sokReason" maxlength="180" placeholder="Öğrenci adı yazmayın"></label>
+<label><input type="checkbox" id="sokConfirmed"> Yıllık çalışma takvimini ve varsa toplantı gerekçesini kontrol ettim.</label></div>
       <label class="field">Toplantı Başkanı / Danışman Öğretmen
         <input type="text" id="tChair" value="[Adı Soyadı]">
       </label>
@@ -638,7 +642,8 @@ function renderClubPreview(){
 
 const standardTerms=Array.from(termEl.options, o=>[o.value,o.textContent]);
 function syncSokTerm(preferred=termEl.value){
-  const isSok=typeEl.value==='sok';
+  const isSok=typeEl.value==='sok';$('sokReview').hidden=!isSok;
+  $('sokExample').textContent=gradeEl.value==='Lise'?'Lise örneği · Alan ve ders seçimi gündemi. Sınıf rehber öğretmeni iki hafta içinde bireysel hedef görüşmelerini planlar.':'Ortaokul örneği · Derslere katılım gündemi. Şube rehber öğretmeni iki hafta boyunca katılım kayıtlarını izler ve sonuçları kurula bildirir.';
   const desired=isSok
     ? (gradeEl.value==='Lise'?['Kasım','Nisan','İhtiyaç hâli']:['Ekim','Şubat','Haziran','İhtiyaç hâli']).map(x=>[x,x])
     : standardTerms;
@@ -777,7 +782,7 @@ $('resetDraftBtn').addEventListener('click',()=>{
   $('tSchool').value='[OKUL / KURUM ADI] MÜDÜRLÜĞÜ';
   typeEl.value='zumre'; branchPresetEl.value='turkce'; clubPresetEl.value='kultur';
   termEl.value='Sene Başı (1. Dönem)'; gradeEl.value='Ortaokul'; branchEl.value='Türkçe';
-  $('tYear').value='2026–2027'; $('tDate').value='[__.__.2026] · 15:30 · Öğretmenler Odası';
+  $('tYear').value='2026–2027'; $('tDate').value='';
   $('tChair').value='[Adı Soyadı]'; $('tPrincipal').value='[Okul Müdürü Adı Soyadı]';
   $('minResult').hidden=true;
   syncSokGrade(); renderAgendas();
@@ -785,6 +790,9 @@ $('resetDraftBtn').addEventListener('click',()=>{
 });
 
 let metaObj={};
+for(const el of [typeEl,termEl,gradeEl,$('tDate'),$('sokReason'),$('sokConfirmed')]){
+  el.addEventListener('input',()=>{if(el!==$('sokConfirmed'))$('sokConfirmed').checked=false;$('minResult').hidden=true;$('minBox').value='';});
+}
 $('buildMinBtn').addEventListener('click',()=>{
   const mode=typeEl.value;
   const term=termEl.value, grade=gradeEl.value;
@@ -792,7 +800,17 @@ $('buildMinBtn').addEventListener('click',()=>{
   const school=$('tSchool').value.trim()||'[OKUL / KURUM ADI] MÜDÜRLÜĞÜ';
   const branch=branchEl.value.trim()||'[Ders / Şube / Kulüp]';
   const year=$('tYear').value.trim()||'2026–2027';
-  const dt=$('tDate').value.trim()||'[Tarih · Saat · Yer]';
+  let dt=$('tDate').value.trim()||'[Tarih · Saat · Yer]';
+  if(mode==='sok'){
+    const match=dt.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})(?!\d)/);
+    const date=match&&new Date(+match[3],+match[2]-1,+match[1]);
+    if(!date||date.getMonth()+1!==+match[2]||date.getDate()!==+match[1]){notify('Tarihi GG.AA.YYYY biçiminde girin.');$('tDate').focus();return;}
+    const month=['','Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][+match[2]];
+    if(term!=='İhtiyaç hâli'&&term!==month){notify('Ay ve tarih uyuşmuyor. Dönemi düzeltin veya ihtiyaç hâlini seçin.');termEl.focus();return;}
+    if(term==='İhtiyaç hâli'&&!$('sokReason').value.trim()){notify('İhtiyaç gerekçesini yazın.');$('sokReason').focus();return;}
+    if(!$('sokConfirmed').checked){notify('Yıllık çalışma takvimini kontrol edin.');$('sokConfirmed').focus();return;}
+    if(term==='İhtiyaç hâli')dt+=' · Gerekçe: '+$('sokReason').value.trim();
+  }
   const chair=$('tChair').value.trim()||'[Adı Soyadı]';
   const principal=$('tPrincipal').value.trim()||'[Okul Müdürü Adı Soyadı]';
 
@@ -841,7 +859,7 @@ $('buildMinBtn').addEventListener('click',()=>{
       year+' EĞİTİM-ÖĞRETİM YILI',
       grade.toLocaleUpperCase('tr-TR')+' '+branch.toLocaleUpperCase('tr-TR')+' '+term.toLocaleUpperCase('tr-TR')+' '+board,
       '',
-      'Toplantı No: 1 | Tarih / Saat / Yer: '+dt,
+      'Toplantı No: ___ | Tarih / Saat / Yer: '+dt,
       (mode==='veli'?'Sınıf Rehber Öğretmeni: ':'Toplantı Başkanı: ')+chair+' | Okul Müdürü: '+principal,
       'Yasal Dayanak: '+legal,
       '',
@@ -855,6 +873,7 @@ $('buildMinBtn').addEventListener('click',()=>{
       ...chosen.map(c=>'• '+c[2])
     ];
   }
+  lines.unshift('TASLAK · Kararları toplantı sonucuna göre düzenleyin.');
   $('minBox').value=lines.join('\n');
   const sec=$('minResult');
   sec.hidden=false;

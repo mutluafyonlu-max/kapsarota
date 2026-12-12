@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'kapsarota-offline-v2';
+const CACHE_NAME = 'kapsarota-offline-v3';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -79,7 +79,7 @@ self.addEventListener('fetch', event => {
 
   // Stale-while-revalidate for local JS, CSS, PNG and static assets
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(cached => {
+    caches.match(req).then(cached => {
       const net = fetch(req)
         .then(res => {
           if (res && res.ok) {

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Yönetici Paneli — Belge, Sunum ve Sayfa Yönetimi | KapsaRota</title>
+  <title>Yerel Belge Yönetimi | KapsaRota</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root{--ink:#2b2030;--wine:#761c4c;--plum:#481332;--rose:#faeef4;--muted:#5c5161;--line:#e8dce4;--paper:#fffcfd;}
-    *{box-sizing:border-box}
+    *{box-sizing:border-box;min-width:0}body{overflow-wrap:anywhere}header .wrap>div{flex-wrap:wrap}.grid,.card,.toolbar{max-width:100%}input,select,button{max-width:100%}
     body{margin:0;font:15px/1.6 system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);}
     header{background:linear-gradient(135deg,var(--plum),var(--wine));color:#fff;padding:18px 20px;}
     .wrap{max-width:980px;margin:0 auto;padding:0 16px;}
@@ -22,6 +22,7 @@
     .quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;}
     .quick-grid a{display:block;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fffcfd;color:var(--plum);font-weight:700;font-size:13px;text-decoration:none;}
     .quick-grid a:hover{background:var(--rose);border-color:var(--wine);}
+    @media(max-width:550px){.grid,.quick-grid,.toolbar,#docGrid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.toolbar input{min-width:0}}
   </style>
 </head>
 <body>
@@ -29,7 +30,7 @@
     <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
       <div>
         <h1>🔐 KapsaRota Yönetici Paneli</h1>
-        <div style="font-size:13px;opacity:.9;">Belge / Sunum / Slayt Yükleme &amp; Tüm Sayfalar Hızlı Yönetim Merkezi</div>
+        <div style="font-size:13px;opacity:.9;">Bu tarayıcıya özel bağlantı listesi</div>
       </div>
       <div style="display:flex;gap:8px;">
         <a href="belgeler-ve-araclar.html" class="btn sec">📂 Belgeler &amp; Araçlar</a>
@@ -39,13 +40,13 @@
   </header>
 
   <main class="wrap">
-    <!-- Yönetici Kilidi -->
+    <p class="card"><strong>Yalnız bu tarayıcıda çalışır.</strong> Eklediğiniz bağlantılar site ziyaretçileriyle paylaşılmaz. Parola yalnızca bu düzenleme ekranını kilitler. Belgeler ve Araçlar sayfasında liste aynı tarayıcıda okunabilir. Kişisel veya gizli veri eklemeyin.</p>
     <section id="authCard" class="card">
-      <h2 style="margin:0 0 8px;color:var(--plum);font-size:18px;">Yönetici Yetki Doğrulaması</h2>
+      <h2 style="margin:0 0 8px;color:var(--plum);font-size:18px;">Yerel liste kilidi</h2>
       <p id="authHint" style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">İlk girişte kendi yönetici parolanızı belirleyin (parolanız yalnızca bu cihazda SHA-256 özetiyle saklanır).</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;max-width:460px;">
         <input id="adminPass" type="password" class="inp" style="flex:1;" placeholder="Yönetici parolası (en az 4 karakter)..." />
-        <button type="button" id="adminLoginBtn" class="btn">Giriş Yap / Yetki Aç</button>
+        <button type="button" id="adminLoginBtn" class="btn">Listeyi aç</button>
       </div>
       <div id="authMsg" style="margin-top:8px;font-size:13px;font-weight:700;color:#b91c1c;"></div>
     </section>
@@ -75,12 +76,12 @@
           <input id="dUrl" class="inp" placeholder="İndirme / Google Drive / Canva / Sayfa Linki (https://...)" />
           <input id="dDesc" class="inp" placeholder="Kısa açıklama (öğretmenler için kullanım notu)" />
         </div>
-        <button type="button" id="addDocBtn" class="btn">✅ Belgeler &amp; Araçlar Sayfasına Yayınla</button>
+        <button type="button" id="addDocBtn" class="btn">✅ Bu tarayıcıya kaydet</button>
         <span id="addMsg" style="margin-left:10px;font-size:13px;font-weight:700;color:#166534;"></span>
       </section>
 
       <section class="card">
-        <h2 style="margin:0 0 10px;color:var(--plum);font-size:18px;">📚 Yayınladığınız Belgeler &amp; Sunumlar</h2>
+        <h2 style="margin:0 0 10px;color:var(--plum);font-size:18px;">📚 Yerel bağlantılarınız</h2>
         <div id="adminDocList"></div>
       </section>
 
@@ -134,6 +135,14 @@
       renderList();
     });
 
+    function resourceLink(value) {
+      if (typeof value !== 'string' || !value.trim()) return '';
+      try {
+        const url = new URL(value, document.baseURI);
+        if (url.protocol !== 'https:' && url.origin !== location.origin) return '';
+        return ['http:', 'https:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
+      } catch {return '';}
+    }
     function loadDocs(){ try { const a = JSON.parse(localStorage.getItem(DOCS_KEY)||'[]'); return Array.isArray(a)?a:[]; } catch(_){ return []; } }
     function saveDocs(a){ localStorage.setItem(DOCS_KEY, JSON.stringify(a)); }
 
@@ -147,7 +156,7 @@
       el.innerHTML = list.map((d, i) =>
         '<div class="row">' +
           '<div><strong>' + esc(d.title) + '</strong> <span style="font-size:11.5px;color:#761c4c;background:#faeef4;padding:2px 7px;border-radius:999px;font-weight:700;">' + esc(d.cat) + '</span>' +
-          '<div style="font-size:12px;color:#5c5161;">' + esc(d.desc) + ' · <a href="' + esc(d.url) + '" target="_blank" rel="noopener noreferrer">Bağlantı</a></div></div>' +
+          '<div style="font-size:12px;color:#5c5161;">' + esc(d.desc) + ' · <a href="' + esc(resourceLink(d.url)||'#') + '" target="_blank" rel="noopener noreferrer">Bağlantı</a></div></div>' +
           '<button type="button" class="btn sec del-doc" data-i="' + i + '" style="color:#b91c1c;border-color:#fca5a5;">Sil</button>' +
         '</div>'
       ).join('');
@@ -158,8 +167,8 @@
 
     document.getElementById('addDocBtn').addEventListener('click', () => {
       const title = document.getElementById('dTitle').value.trim();
-      const url = document.getElementById('dUrl').value.trim();
-      if (!title || !url) { document.getElementById('addMsg').textContent = 'Başlık ve bağlantı zorunludur.'; return; }
+      const url = resourceLink(document.getElementById('dUrl').value.trim());
+      if (!title || !url) { document.getElementById('addMsg').textContent = 'Başlık ile geçerli bir HTTPS bağlantısı veya site içi adres girin.'; return; }
       const a = loadDocs();
       a.unshift({
         id: 'adm_' + Date.now(),
@@ -167,13 +176,13 @@
         cat: document.getElementById('dCat').value,
         format: document.getElementById('dFormat').value.trim() || 'Belge',
         url,
-        desc: document.getElementById('dDesc').value.trim() || 'Öğretmenler için paylaşılan kaynak.'
+        desc: document.getElementById('dDesc').value.trim() || 'Yerel kaynak.'
       });
       saveDocs(a);
       document.getElementById('dTitle').value = '';
       document.getElementById('dUrl').value = '';
       document.getElementById('dDesc').value = '';
-      document.getElementById('addMsg').textContent = '✓ Yayınlandı! Belgeler & Araçlar sayfasında görebilirsiniz.';
+      document.getElementById('addMsg').textContent = 'Kaydedildi. Bu tarayıcıda Belgeler ve Araçlar sayfasında görünecek.';
       renderList();
     });
 
@@ -185,7 +194,7 @@
     document.getElementById('impJsonInp').addEventListener('change', e => {
       const f = e.target.files && e.target.files[0]; if (!f) return;
       const r = new FileReader();
-      r.onload = () => { try { const d = JSON.parse(r.result); if (Array.isArray(d)) { saveDocs(d); renderList(); alert('✓ Belge listesi içe aktarıldı!'); } } catch(_){ alert('Geçersiz JSON.'); } };
+      r.onload = () => { try { const d = JSON.parse(r.result); if (!Array.isArray(d) || !d.every(x=>x && typeof x.title==='string' && resourceLink(x.url))) throw Error(); if (confirm('Bu tarayıcıdaki bağlantı listesini içe aktarılan listeyle değiştirmek istiyor musunuz?')) { saveDocs(d); renderList(); alert('✓ Bağlantı listesi içe aktarıldı!'); } } catch(_){ alert('Geçersiz JSON.'); } };
       r.readAsText(f); e.target.value = '';
     });
   })();

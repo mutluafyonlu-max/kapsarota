@@ -113,7 +113,10 @@
       schoolNo: String(raw.schoolNo || raw.okulNo || '').trim(),
       name: String(raw.name || raw.adSoyad || 'İsimsiz Öğrenci').trim(),
       riskLevel: raw.riskLevel || 'clean', // high | med | low | clean
-      riskScore: Number(raw.riskScore) || 0,
+      riskScore: 0,
+      reviewedAt: String(raw.reviewedAt||''),
+      urgent: raw.urgent===true, urgentAt:String(raw.urgentAt||''),
+      followUp: String(raw.followUp||''),
       riskFactors: Array.isArray(raw.riskFactors) ? raw.riskFactors : [],
       pdrNote: String(raw.pdrNote || ''),
       outcomes: raw.outcomes && typeof raw.outcomes === 'object' ? raw.outcomes : {},
@@ -153,10 +156,10 @@
         if (options.mergeRisk || shaped.riskFactors.length) {
           const mergedFactors = Array.from(new Set([...(existing.riskFactors || []), ...shaped.riskFactors]));
           existing.riskFactors = mergedFactors;
-          if (shaped.riskScore > (existing.riskScore || 0)) existing.riskScore = shaped.riskScore;
-          const rank = { clean: 0, low: 1, med: 2, high: 3 };
-          if ((rank[shaped.riskLevel] || 0) >= (rank[existing.riskLevel] || 0)) {
-            existing.riskLevel = shaped.riskLevel;
+          // Imported observations cannot assign or supersede a professional decision.
+          if(shaped.reviewedAt && !existing.reviewedAt){
+            existing.riskLevel=shaped.riskLevel;
+            existing.reviewedAt=shaped.reviewedAt;
           }
         }
         if (shaped.pdrNote && !existing.pdrNote) existing.pdrNote = shaped.pdrNote;
@@ -183,10 +186,7 @@
         className: s.className || s.sinif || 'Genel',
         schoolNo: s.schoolNo || '',
         name: s.name || s.adSoyad || '',
-        riskLevel: s.level || s.riskLevel || (factors.length ? 'med' : 'clean'),
-        riskScore: Number(s.score || s.riskScore) || factors.length * 2,
-        riskFactors: factors,
-        pdrNote: s.recommendation ? 'Risk Haritası Önerisi: ' + s.recommendation : ''
+        riskLevel:'clean', riskScore:0, riskFactors:factors
       };
     });
     return upsertStudents(mapped, { mergeRisk: true });

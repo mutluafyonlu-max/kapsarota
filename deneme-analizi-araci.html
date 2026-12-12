@@ -51,7 +51,7 @@
           "name": "600 mevcutlu bir okulun deneme sonuçları kişi kişi nasıl eşleştirilir?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sistem önce Öğrenci No / Anonim Kod sütununa göre birebir eşleştirme yapar; numara sütunu yoksa Ad Soyad + Şube bilgisini Türkçe karakter uyumlu olarak birleştirerek her öğrencinin tüm denemelerini tek profilde toplar."
+            "text": "Aynı kurgusal kodu kullanan satırlar tek profilde toplanır. Gerçek ad veya kimlik numarası içeren dosyaları yüklemeyin."
           }
         },
         {
@@ -218,7 +218,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <main id="icerik">
   <div class="hero no-print">
     <div class="eyebrow">KapsaRota · Öğrenci &amp; Koçluk Çalışma Merkezi · 600 Mevcutlu Okul Deneme Motoru</div>
-    <h1>Okul Denemesi Yükleme, Kişi Kişi Ayırma ve Koçluk Analiz Motoru</h1>
+    <h1>Deneme analizi ve bireysel gelişim takibi</h1><p>Öğrencinin kendi önceki sonucuyla karşılaştırma yapın. Bu aracı öğrencileri veya sınıfları yarıştırmak, başarı sırası yayımlamak ya da ailelere ek mali yük getiren sınavlar düzenlemek için kullanmayın.</p>
     <p>Tek tek veri girmek yerine <strong>PDF (.pdf), Excel (.xlsx, .xls, .csv, .tsv) veya Word (.docx, .doc)</strong> okul deneme sonuçlarınızı yükleyin; 600 mevcutlu bir okulun kayıtlarını saniyeler içinde kişi kişi ayırıp koçluk öncelik etiketleriyle A4 Word (.docx) raporuna dönüştürün.</p>
     <div class="hero-badges">
       <span class="hero-badge">🔒 %100 Tarayıcınızda İşlenir · Harici Sunucuya Gönderilmez</span>
@@ -286,8 +286,8 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       <p style="margin:0 0 10px;font-size:13px;color:#5c5161">Yayınevi/optik dosyanız farklı kısaltmalar (ör. <code>OGR.AD</code>, <code>T.NET</code>, <code>SNF</code>) kullanıyorsa aşağıdan başlık satırını ve sütunları seçip tek tıkla yeniden eşleştirebilirsiniz.</p>
       <div class="meta-grid" style="margin-bottom:10px">
         <label class="field">Başlık Satırı (1’den başlar)<select id="mapHeaderRow"></select></label>
-        <label class="field">Öğrenci No / Kod<select id="mapColId"></select></label>
-        <label class="field">Ad Soyad<select id="mapColName"></select></label>
+        <label class="field">Kurgusal kod<select id="mapColId"></select></label>
+        <label class="field">İkinci kod (isteğe bağlı)<select id="mapColName"></select></label>
         <label class="field">Şube / Sınıf<select id="mapColBranch"></select></label>
         <label class="field">Deneme Adı<select id="mapColExam"></select></label>
         <label class="field">Toplam Net<select id="mapColNet"></select></label>
@@ -301,14 +301,14 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       </div>
     </div>
 
-    <div class="note warn"><strong>KVKK ve Yerel İşleme Güvencesi:</strong> Yüklediğiniz tüm deneme listeleri yalnızca kendi tarayıcınızın belleğinde işlenir; harici bir sunucuya gönderilmez. KVKK uyumu için mümkünse açık ad-soyad yerine <strong>Öğrenci No / Anonim Kod</strong> içeren listeler kullanınız.</div>
+    <div class="note warn"><strong>Yalnız örnek veriler kullanın.</strong> Gerçek ad, okul numarası, kimlik veya iletişim bilgisi yüklemeyin. Her örnek öğrenci için OGR-01 gibi benzersiz bir kod kullanın. İndirdiğiniz belgeler cihazda kalır.</div>
 
     <!-- KPI ÖZET BANDI -->
     <div id="analyticsArea" hidden>
       <div class="kpi-grid" id="kpiGrid"></div>
 
       <div class="filter-row">
-        <input type="search" id="stuSearch" placeholder="Ara: Ad Soyad, Öğrenci No/Kod veya Şube (ör. 8/A, 1042)..." aria-label="Öğrenci ara">
+        <input type="search" id="stuSearch" placeholder="Kurgusal kod veya şube (ör. 8/A, 1042)..." aria-label="Öğrenci ara">
         <select id="branchFilter" aria-label="Şube filtresi"><option value="all">Tüm Şubeler</option></select>
         <select id="priorityFilter" aria-label="Koçluk önceliği filtresi">
           <option value="all">Tüm Öncelikler</option>
@@ -318,12 +318,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
           <option value="İstikrarlı">🔵 İstikrarlı</option>
         </select>
         <select id="sortBy" aria-label="Sıralama">
-          <option value="lastDesc">Sırala: Son Net (Yüksek → Düşük)</option>
-          <option value="lastAsc">Sırala: Son Net (Düşük → Yüksek)</option>
-          <option value="deltaDesc">Sırala: Net Artışı (En Çok Artan)</option>
-          <option value="deltaAsc">Sırala: Net Düşüşü (En Çok Düşen)</option>
-          <option value="nameAsc">Sırala: Ad Soyad (A → Z)</option>
-        </select>
+          <option value="nameAsc">Kurgusal kod (A → Z)</option></select>
       </div>
 
       <div class="actions" style="margin-top:6px">
@@ -466,7 +461,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     </details>
     <details class="faq-item">
       <summary>2. 600 mevcutlu bir okulun deneme sonuçları kişi kişi nasıl eşleştirilir?</summary>
-      <p>Sistem önce Öğrenci No / Anonim Kod sütununa göre birebir eşleştirme yapar; numara sütunu yoksa Ad Soyad + Şube bilgisini Türkçe karakter uyumlu olarak birleştirerek her öğrencinin tüm denemelerini tek profilde toplar.</p>
+      <p>Aynı kurgusal kodu kullanan satırlar tek profilde toplanır. Gerçek ad veya kimlik numarası içeren dosyaları yüklemeyin.</p>
     </details>
     <details class="faq-item">
       <summary>3. Taranmış (görüntü tabanlı) PDF yüklenirse ne olur?</summary>
@@ -914,7 +909,7 @@ function autoDetectColumnMap(rows, forcedHeaderIdx){
 
   let cId=findCol(['ogrenci no','ogr no','okul no','numara','ogr.no','kod']);
   if(cId<0) cId=head.findIndex(h=>h==='no'||h==='s.no');
-  let cName=findCol(['ad soyad','adi soyadi','ogrenci adi','ogrenci','ogr.ad','isim','ad_soyad'],[cId]);
+  let cName=findCol(['ogrenci kodu','ad soyad','adi soyadi','ogrenci adi','ogrenci','ogr.ad','isim','ad_soyad'],[cId]);
   if(cName<0) cName=head.findIndex((h,i)=>i!==cId&&(h==='ad'||h==='adi'));
   let cBranch=findCol(['sube','sinif','snf','s/s'],[cId,cName]);
   let cExam=findCol(['deneme','sinav','tarih','oturum'],[cId,cName,cBranch]);
@@ -967,8 +962,10 @@ function mapRowsToRecords(rows, defaultExamName, manualMap){
   for(let i=startRow;i<rows.length;i++){
     const r=rows[i];
     if(!r||r.length<2) continue;
-    const idVal=cId>=0?(r[cId]||'').trim():'';
-    const nameVal=cName>=0?(r[cName]||'').trim():(idVal?'Öğrenci '+idVal:'');
+    const codeFields=[cName,cId].filter(i=>i>=0).map(i=>String(r[i]||'').trim());
+    const idVal=codeFields.find(x=>/^(?=.*[a-zA-ZÖĞÇŞİÜöğçşıü])(?=.*\d)[a-zA-Z0-9ÖĞÇŞİÜöğçşıü_-]{2,32}$/.test(x)&&!/[0-9]{10}/.test(x));
+    if(!idVal)continue;
+    const nameVal=idVal;
     const branchVal=cBranch>=0?(r[cBranch]||'').trim():'Genel';
     const examVal=cExam>=0&&r[cExam]?r[cExam].trim():defaultExamName;
     if(!idVal&&!nameVal) continue;
@@ -1000,7 +997,7 @@ function mapRowsToRecords(rows, defaultExamName, manualMap){
       branch:branchVal||'Genel',
       exam:examVal||defaultExamName,
       net:netVal,
-      score:Number.isFinite(scoreVal)?scoreVal:Math.round((200+netVal*3.3)*10)/10,
+      score:Number.isFinite(scoreVal)?scoreVal:null,
       subjects
     });
   }
@@ -1098,10 +1095,6 @@ function applyFilters(){
   });
 
   filtered.sort((a,b)=>{
-    if(sort==='lastDesc') return b.last-a.last;
-    if(sort==='lastAsc') return a.last-b.last;
-    if(sort==='deltaDesc') return b.delta-a.delta;
-    if(sort==='deltaAsc') return a.delta-b.delta;
     return a.name.localeCompare(b.name,'tr');
   });
 
@@ -1175,8 +1168,8 @@ function renderStudentDetail(s){
       const h=Math.max(12,Math.round((e.net/maxBar)*90));
       return '<div class="t-bar"><strong>'+fmt(e.net)+'</strong><div class="t-bar-fill" style="height:'+h+'px"></div><span>'+esc(e.exam)+'</span></div>';
     }).join('')+'</div>'+
-    '<div class="table-scroll"><table class="school-table" style="min-width:520px"><thead><tr><th>Deneme</th><th>Toplam Net</th><th>Yaklaşık Puan</th><th>Ders Dağılımı</th></tr></thead><tbody>'+
-      s.exams.map(e=>'<tr><td><strong>'+esc(e.exam)+'</strong></td><td><strong>'+fmt(e.net)+'</strong></td><td>'+fmt(e.score)+'</td><td>'+
+    '<div class="table-scroll"><table class="school-table" style="min-width:520px"><thead><tr><th>Deneme</th><th>Toplam Net</th><th>Dosyadaki puan</th><th>Ders Dağılımı</th></tr></thead><tbody>'+
+      s.exams.map(e=>'<tr><td><strong>'+esc(e.exam)+'</strong></td><td><strong>'+fmt(e.net)+'</strong></td><td>'+(e.score==null?'—':fmt(e.score))+'</td><td>'+
         (Object.keys(e.subjects||{}).length?Object.entries(e.subjects).map(([k,v])=>esc(k)+': '+fmt(v)).join(' · '):'Genel net kaydı')+
       '</td></tr>').join('')+
     '</tbody></table></div>'+
@@ -1212,8 +1205,8 @@ function downloadStudentWord(s, advice){
     '<tr><th>En Zayıf Ders</th><td>'+esc(s.weakest)+'</td><th>Koçluk Önceliği</th><td><strong>'+esc(s.priority)+'</strong></td></tr>'+
     '</tbody></table>'+
     '<h4 style="color:#481332;margin:10pt 0 4pt">1. DENEME GEÇMİŞİ VE DERS DAĞILIMI</h4>'+
-    '<table><thead><tr><th>Deneme</th><th>Toplam Net</th><th>Yaklaşık Puan</th><th>Ders Netleri</th></tr></thead><tbody>'+
-    s.exams.map(e=>'<tr><td>'+esc(e.exam)+'</td><td><strong>'+fmt(e.net)+'</strong></td><td>'+fmt(e.score)+'</td><td>'+
+    '<table><thead><tr><th>Deneme</th><th>Toplam Net</th><th>Dosyadaki puan</th><th>Ders Netleri</th></tr></thead><tbody>'+
+    s.exams.map(e=>'<tr><td>'+esc(e.exam)+'</td><td><strong>'+fmt(e.net)+'</strong></td><td>'+(e.score==null?'—':fmt(e.score))+'</td><td>'+
       (Object.keys(e.subjects||{}).length?Object.entries(e.subjects).map(([k,v])=>esc(k)+': '+fmt(v)).join(' · '):'—')+'</td></tr>').join('')+
     '</tbody></table>'+
     '<h4 style="color:#481332;margin:10pt 0 4pt">2. KOÇLUK DEĞERLENDİRMESİ VE 1 HAFTALIK EYLEM</h4>'+
@@ -1403,7 +1396,7 @@ async function handleFiles(fileList){
   }else if(warnings.length){
     showAlert(warnings.join('<br>'),'err');
   }else{
-    showAlert('Dosyada geçerli öğrenci/net satırı bulunamadı. Başlık satırında <code>Öğrenci No;Ad Soyad;Şube;Deneme;Net</code> sütunlarını kullanabilir veya yukarıdaki Sütun Eşleştirme panelinden manuel seçim yapabilirsiniz.','warn');
+    showAlert('Geçerli kod ve net bulunamadı. OGR-01 gibi harf ve rakam içeren kurgusal kodlar girin. Başlık satırında <code>Kod;Öğrenci Kodu;Şube;Deneme;Net</code> sütunlarını kullanabilir veya yukarıdaki Sütun Eşleştirme panelinden manuel seçim yapabilirsiniz.','warn');
   }
   els.fileInput.value='';
 }
@@ -1518,7 +1511,7 @@ document.getElementById('importJsonInput').addEventListener('change',async e=>{
   e.target.value='';
 });
 document.getElementById('dlSampleCsv').addEventListener('click',()=>{
-  const csv='\ufeffÖğrenci No;Ad Soyad;Şube;Deneme;Türkçe;Matematik;Fen Bilimleri;İnkılap / Sosyal;Din Kültürü;İngilizce;Toplam Net\n1001;ÖĞR-1001;8/A;1. Deneme;16;12;15;8;9;7;67\n1001;ÖĞR-1001;8/A;2. Deneme;17;14;16;9;9;8;73\n1002;ÖĞR-1002;8/A;1. Deneme;14;11;13;7;8;6;59\n1002;ÖĞR-1002;8/A;2. Deneme;13;8;11;7;8;6;53\n';
+  const csv='\ufeffKod;Öğrenci Kodu;Şube;Deneme;Türkçe;Matematik;Fen Bilimleri;İnkılap / Sosyal;Din Kültürü;İngilizce;Toplam Net\nÖĞR-1001;ÖĞR-1001;8/A;1. Deneme;16;12;15;8;9;7;67\nÖĞR-1001;ÖĞR-1001;8/A;2. Deneme;17;14;16;9;9;8;73\nÖĞR-1002;ÖĞR-1002;8/A;1. Deneme;14;11;13;7;8;6;59\nÖĞR-1002;ÖĞR-1002;8/A;2. Deneme;13;8;11;7;8;6;53\n';
   const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   const a=document.createElement('a');a.href=url;a.download='KapsaRota-Ornek-Okul-Deneme-Sablonu.csv';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2026–2027 LGS &amp; YKS Çalışma Programı ve LGS Veli Sunumu (A4 Word / PDF) | KapsaRota</title>
+<title>LGS Çalışma Programı ve YKS Haftalık Planı | Word ve PDF | KapsaRota</title>
 <meta name="description" content="2026–2027 LGS ve YKS (TYT/AYT) için zayıf derslere göre odak bloklu haftalık çalışma programı oluşturun; 6 slaytlık LGS veli sunumu ve tek tıkla A4 Word (.docx) veli destek özeti indirin.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.kapsarota.com/lgs-yks-calisma-programi-pdf.html">
@@ -119,7 +119,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <main>
   <div class="hero no-print">
     <div class="eyebrow">KapsaRota · 2026–2027 Sınav Koçluğu &amp; Veli Bilgilendirme</div>
-    <h1>2026–2027 LGS &amp; YKS Çalışma Programı + LGS Veli Sunumu (A4 Word / PDF)</h1>
+    <h1>2026–2027 LGS &amp; YKS Çalışma Programı + LGS Veli Sunumu (A4 Word / PDF)</h1><details style="margin:12px 0"><summary>Örnek LGS çalışma programı · Kesirler</summary><p>Matematik yazılısı 45/100, deneme sonucu 6/20 net olan kurgusal bir öğrenci önce hata türünü belirler. Pazartesi 20 dakika tekrar, 10 dakika çözümlü örnek, 10 dakika bağımsız çalışma yapar. Cuma beş yeni soru çözer. En az dört doğru varsa farklı soru türüne geçer. Aksi hâlde zorlandığı adımı yeniden çalışır.</p></details>
     <p>Zayıf iki dersinize göre odak bloklu haftalık çalışma programı oluşturun; veli toplantıları için 6 slaytlık LGS veli sunumunu yansıtın ve kurum antetli A4 Word (.docx) veli destek bültenini tek tıkla dağıtın.</p>
     <div class="hero-links">
       <a href="#planSec">2026–2027 Haftalık Program (.docx)</a>
@@ -134,7 +134,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <div class="form-grid">
       <label class="field">Okul / Kurum Adı (A4 Antet)<input type="text" id="pSchool" value="[OKUL / KURUM ADI] MÜDÜRLÜĞÜ" maxlength="90"></label>
       <label class="field">Öğrenci Kodu (Ad-Soyad Yazmayın)<input type="text" id="pStudent" value="ÖĞR-01" maxlength="40"></label>
-      <label class="field">Sınıf / Hafta Aralığı<input type="text" id="pWeek" value="8. Sınıf · 1. Hafta" maxlength="40"></label>
+      <label class="field">Sınıf<select id="pClass"></select></label><label class="field">Hafta Aralığı<input type="text" id="pWeek" value="1. Hafta" maxlength="40"></label>
       <label class="field">Hedef Sınav<select id="pExam"><option value="LGS">LGS (8. Sınıf)</option><option value="TYT">YKS · TYT Hazırlık</option><option value="SAY">YKS · Sayısal (TYT + AYT)</option><option value="EA">YKS · Eşit Ağırlık (TYT + AYT)</option></select></label>
       <label class="field">Günlük Çalışma Süresi<select id="pHours"><option value="2">2 Saat (4 Odak Bloku)</option><option value="3" selected>3 Saat (6 Odak Bloku)</option><option value="4">4 Saat (8 Odak Bloku)</option></select></label>
       <label class="field">1. Öncelikli Ders<select id="pWeak1"><option>Matematik</option><option>Türkçe / Paragraf</option><option>Fen Bilimleri</option><option>Fizik</option><option>Kimya</option><option>Biyoloji</option><option>Yabancı Dil (İngilizce / YDT)</option><option>Tarih / İnkılap / Edebiyat</option></select></label>
@@ -172,7 +172,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="btn dark" id="dlVeliDoc">📄 LGS Veli Destek Özetini A4 Word (.docx) İndir</button>
-        <a class="btn" href="veli-brosurleri-ve-sunumlar.html">9 Temalı Veli Broşürleri &amp; Sunumlar →</a>
+        <a class="btn" href="veli-brosurleri-ve-sunumlar.html">15 Temalı Veli Broşürleri &amp; Sunumlar →</a>
       </div>
     </div>
   </section>
@@ -191,7 +191,22 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <script>
 (function(){'use strict';
 const KEY='kapsarota_lgsyks_pdf_v1';
-const ids=['pSchool','pStudent','pWeek','pExam','pHours','pWeak1','pWeak2','pError','pErrorTopic'];
+const $plan=id=>document.getElementById(id);
+const subjects={
+ LGS:['Matematik','Türkçe / Paragraf','Fen Bilimleri','T.C. İnkılap Tarihi','Din Kültürü ve Ahlak Bilgisi','Yabancı Dil'],
+ TYT:['TYT Matematik','TYT Türkçe','TYT Sosyal Bilimler','TYT Fen Bilimleri','Geometri'],
+ SAY:['AYT Matematik','Fizik','Kimya','Biyoloji','Geometri','TYT Matematik','TYT Türkçe','TYT Fen Bilimleri','TYT Sosyal Bilimler'],
+ EA:['AYT Matematik','Türk Dili ve Edebiyatı','Tarih-1','Coğrafya-1','Geometri','TYT Matematik','TYT Türkçe','TYT Fen Bilimleri','TYT Sosyal Bilimler']
+};
+function resetCourses(saved={}){
+ const exam=$plan('pExam').value||'LGS';$plan('pExam').value=exam;
+ const options=subjects[exam];
+ for(const [id,items,index] of [['pWeak1',options,0],['pWeak2',options,1],['pClass',exam==='LGS'?['8. Sınıf']:['12. Sınıf','11. Sınıf','10. Sınıf','9. Sınıf','Mezun'],0]]){
+   const sel=$plan(id);sel.replaceChildren(...items.map(v=>new Option(v,v)));sel.value=items.includes(saved[id])?saved[id]:items[index];
+ }
+ if($plan('pWeak1').value===$plan('pWeak2').value)$plan('pWeak2').value=options.find(x=>x!==$plan('pWeak1').value);
+}
+const ids=['pClass','pSchool','pStudent','pWeek','pExam','pHours','pWeak1','pWeak2','pError','pErrorTopic'];
 const SLIDES=[
   {n:1,t:'Bugünkü Hedefimiz: Çocuğun Yerine Değil, Çocuğunla Plan Kurmak',b:'LGS yılı bir yarış pisti değil, sürdürülebilir çalışma alışkanlığı inşa etme yılıdır. Amaç çocuğun yerine plan yapmak değil, kendi planını yürütebilmesine alan açmaktır.',note:'Konuşmacı notu: Velilere sorun — Bu hafta evde çalışma düzeninde hangi tek küçük iyileştirme yapılabilir?'},
   {n:2,t:'Bir Haftayı Birlikte Tasarlayın (1 Güçlü + 1 Öncelikli Ders)',b:'Öğrenci her hafta 1 güçlü dersini ve 1 geliştirilecek öncelikli dersini seçsin. Okul, uyku (en az 8 saat) ve dinlenme saatleri baştan plana koruma altına alınarak yerleştirilsin.',note:'Konuşmacı notu: Örnek — Salı ve Perşembe matematikte zorlanılan 1 konuda 20 dk tekrar + 15 soru.'},
@@ -204,14 +219,15 @@ let curSlide=0, lastHtml='', tt;
 const toast=document.getElementById('krToast');
 function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2500);}
-function loadDraft(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(id=>{if(typeof d[id]==='string') document.getElementById(id).value=d[id];});}catch(_){}}
+function loadDraft(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');ids.forEach(id=>{if(typeof d[id]==='string') document.getElementById(id).value=d[id];});
+resetCourses(d);$plan('pWeek').value=$plan('pWeek').value.replace(/^\d+\.\s*Sınıf\s*·?\s*/i,'');}catch(_){}}
 function saveDraft(){try{const d={};ids.forEach(id=>{d[id]=document.getElementById(id).value;});localStorage.setItem(KEY,JSON.stringify(d));}catch(_){}}
 
 function build(){
   const school=esc(document.getElementById('pSchool').value.trim()||'[OKUL ADI]');
   const ex=document.getElementById('pExam').value, hrs=Number(document.getElementById('pHours').value);
   const w1=document.getElementById('pWeak1').value, w2=document.getElementById('pWeak2').value;
-  const blocks=hrs*2, stName=esc(document.getElementById('pStudent').value.trim()||'ÖĞR-01'), wkTxt=esc(document.getElementById('pWeek').value.trim()||'Haftalık Plan');
+  const blocks=hrs*2, stName=esc(document.getElementById('pStudent').value.trim()||'ÖĞR-01'), wkTxt=esc($plan('pClass').value+' · ')+esc(document.getElementById('pWeek').value.trim()||'Haftalık Plan');
   const sessionBlocks=Array.from({length:3},(_,i)=>Math.floor(blocks/3)+(i<blocks%3?1:0));
   const examLabel=document.getElementById('pExam').selectedOptions[0].textContent;
   const pref=document.getElementById('pError').value;
@@ -225,20 +241,21 @@ function build(){
   const chosenTask=nextAction ? topic+' — '+nextAction : w1+' — Konu tekrarı ve örnek sorular';
   const sec=ex==='LGS'?'İnkılap / Din / İngilizce':ex==='SAY'?'Fizik / Kimya / Biyoloji':ex==='EA'?'Edebiyat / Tarih / Coğrafya':'Sosyal / Fen Temel';
   const days=[
-    ['Pazartesi',chosenTask,w2+' — Paragraf / Uygulama','Yanlış Defteri Kontrolü (15 dk)'],
+    ['Pazartesi',chosenTask,w2+' — Örnek soru uygulaması','15 dk yanlış defteri, kalan sürede benzer sorularla yeniden deneme'],
     ['Salı',w2+' — Konu Çalışması + Test',sec+' — Kısa Tekrar + Soru','Günlük 20 Paragraf / Problem'],
     ['Çarşamba',w1+' — Zor Konu Derinleştirme','Önceki Hataların Tekrar Çözümü',sec+' — Mini Test'],
     ['Perşembe',w2+' — Zamanlı Soru Seti',w1+' — Yeni Nesil Soru Pratiği','Özet Kart Gözden Geçirme'],
     ['Cuma','Süreli Branş Denemesi ('+w1+' / '+w2+')','Deneme Hata Analizi (Bilgi/Dikkat/Süre)','Hafta İçi Eksik Kapatma'],
-    ['Cumartesi','Genel Deneme Provası (Gerçek Sınav Saati)','Deneme Çözüm & Yanlış Defteri','Serbest Tekrar / Eksik Konu'],
-    ['Pazar','Dinlenme ve Sosyal Etkinlik','Haftalık Değerlendirme (20 dk)',nextAction ? topic+' — İlk denemeyle karşılaştır ve yeni kararı yaz' : 'Gelecek Hafta İçin İki Öncelik Belirle']
+    ['Cumartesi','Oturum süresine uygun kısa bireysel deneme','Deneme Çözüm & Yanlış Defteri','Serbest Tekrar / Eksik Konu'],
+    ['Pazar','Dinlenme ve Sosyal Etkinlik','Haftalık değerlendirme',nextAction ? topic+' — İlk denemeyle karşılaştır ve yeni kararı yaz' : 'Gelecek Hafta İçin İki Öncelik Belirle']
   ];
+  const rest=days.pop();
   const rows=days.map(d=>'<tr><th scope="row">'+esc(d[0])+'</th><td>'+esc(d[1])+'</td><td>'+esc(d[2])+'</td><td>'+esc(d[3])+'</td><td>☐</td></tr>').join('');
   const headings=sessionBlocks.map((count,i)=>'<th scope="col">'+(i+1)+'. Oturum ('+(count*30)+' dk · '+count+' blok)</th>').join('');
   lastHtml='<div style="text-align:center;border-bottom:1.5px solid #222;padding-bottom:8px;margin-bottom:10px"><strong>'+school+'</strong><h2 style="margin:6px 0 0;font-size:18px;color:#1d2d50">2026–2027 '+esc(examLabel)+' Haftalık Çalışma Planı</h2></div>'
     +'<p style="max-width:none"><strong>Öğrenci kodu / dönem:</strong> '+stName+' · '+wkTxt+' · <strong>Öncelikli dersler:</strong> '+esc(w1)+' ve '+esc(w2)+'</p>'
     +'<p><strong>Günlük plan:</strong> '+(blocks*30)+' dakika ('+blocks+' × 30 dakikalık blok). Bu süre pazartesi–cumartesi için planlama bütçesidir; pazar satırı dinlenme ve kısa değerlendirme içindir.</p>'
-    +'<div class="table-scroll"><table><thead><tr><th scope="col">Gün</th>'+headings+'<th scope="col">Takip</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+    +'<div class="table-scroll"><table><thead><tr><th scope="col">Gün</th>'+headings+'<th scope="col">Takip</th></tr></thead><tbody>'+rows+'</tbody></table></div><p><strong>Pazar · 20 dakika</strong> '+esc(rest[2])+' — '+esc(rest[3])+'. Günün geri kalanı dinlenme ve sosyal etkinlik içindir.</p>'
     +'<p style="font-size:13.2px;color:#55485a;margin-top:8px"><strong>Koçluk notu:</strong> 30 dakikalık blokta kısa molaya yer açın. Haftalık yükü öğrencinin okul, dinlenme ve uyku düzenine göre ayarlayın.</p>';
   document.getElementById('planSheet').innerHTML=lastHtml;
 }
@@ -260,7 +277,18 @@ function dlWord(filename,title,body){
   return true;
 }
 
-ids.forEach(id=>document.getElementById(id).addEventListener('input',()=>{build();saveDraft();}));
+ids.forEach(id=>document.getElementById(id).addEventListener('input',()=>{
+ if(id==='pExam'){
+   resetCourses();$plan('pErrorTopic').value='';$plan('pWeek').value='1. Hafta';$plan('pError').selectedIndex=0;
+   notify('Sınav değişti. Sınıf, hafta, ders ve hata alanlarını yeniden kontrol edin.');
+ }
+ if($plan('pWeak1').value===$plan('pWeak2').value){
+   const other=$plan(id==='pWeak2'?'pWeak1':'pWeak2');
+   other.value=subjects[$plan('pExam').value].find(x=>x!==other.value);
+   notify('İki farklı ders seçin. Diğer öncelik güncellendi.');
+ }
+ build();saveDraft();
+}));
 document.getElementById('printPlan').addEventListener('click',()=>window.print());
 document.getElementById('dlPlanDoc').addEventListener('click',()=>{if(dlWord('KapsaRota-2026-2027-Calisma-Programi.docx','2026–2027 Çalışma Programı',lastHtml)) notify('Haftalık çalışma programı (.docx) indirilmeye hazır.');});
 document.getElementById('prevSlide').addEventListener('click',()=>{if(curSlide>0){curSlide--;renderSlide();}});
@@ -274,7 +302,7 @@ document.getElementById('dlVeliDoc').addEventListener('click',()=>{
   if(dlWord('KapsaRota-LGS-Veli-Destek-Ozeti.docx','LGS Veli Destek Özeti',body)) notify('LGS veli özeti (.docx) indirilmeye hazır.');
 });
 
-loadDraft();build();renderSlide();
+resetCourses();loadDraft();build();renderSlide();
 })();
 </script>
 <script src="rotaai.js" defer></script>

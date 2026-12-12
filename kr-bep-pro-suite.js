@@ -1,9 +1,4 @@
-/* KapsaRota BEP & ZEP Pro Suite — BEP Oluştur & ErbaaBEP Ötesi Tam Evrak, KDF/BÖP, %40 Destek Odası & ÖEHY Md. 20/47 Uyum Modülü
- * - 8'li Resmi BEP Evrak Takımı (BEP, KDF, BÖP, Birim Tutanağı, %40 Destek Odası, Sınav Uyarlama, İzleme, Veli Onam) -> Tek Tıkla A4 Word (.docx) & Yazdır
- * - ÖEHY Md. 25/1-a %40 Destek Eğitim Odası Hesaplayıcı (tam saat aşağı yuvarlama: 30->12, 32->12, 35->14, 40->16; geçersiz girdide hesap yapmaz)
- * - ÖEHY Md. 20 (Destek türü/süresi/uygulayıcısı/yöntemi) & Md. 47 (Öğrenci görüşü/katılımı) zorunlu alanları
- * - Genişletilmiş Ölçülebilir UDA/KDA/Ölçüt/Materyal Bankası (Okul Öncesi, İlkokul, Ortaokul, Lise, Özel Eğitim Uygulama, ZEP/BİLSEM)
- */
+/* Öğretmen seçimine dayalı altı ek belge taslağı. */
 (function (global) {
   'use strict';
 
@@ -43,9 +38,9 @@
     const s = document.createElement('style');
     s.id = 'kr-bep-pro-style';
     s.textContent = [
-      '.kbp-card{background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px 18px;margin:16px 0;box-shadow:0 4px 16px rgba(72,19,50,.05);}',
+      '.kbp-card,.kbp-card *{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}.kbp-card{background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px 18px;margin:16px 0;box-shadow:0 4px 16px rgba(72,19,50,.05);}',
       '.kbp-title{margin:0 0 8px;font-size:16px;font-weight:800;color:#481332;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}',
-      '.kbp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;margin-bottom:10px;}',
+      '.kbp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:8px;margin-bottom:10px;}',
       '.kbp-inp{width:100%;padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;background:#fff;color:#2b2030;box-sizing:border-box;}',
       '.kbp-btn{padding:8px 13px;border-radius:9px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;}',
       '.kbp-btn.sec{background:#fff;color:#761c4c;}',
@@ -55,21 +50,37 @@
     document.head.appendChild(s);
   }
 
-  function buildOfficialPacketHtml(docType, selectedGoals) {
-    const code = (document.getElementById('bepCode') && document.getElementById('bepCode').value) || 'ÖĞR-01';
-    const gradeEl = document.getElementById('bepGrade');
-    const grade = gradeEl ? gradeEl.options[gradeEl.selectedIndex].text : 'Sınıf';
-    const diagEl = document.getElementById('bepDiag');
-    const diag = diagEl ? diagEl.options[diagEl.selectedIndex].text : 'Özel Gereksinim';
-    const envEl = document.getElementById('bepEnv');
-    const env = envEl ? envEl.options[envEl.selectedIndex].text : 'Kaynaştırma';
-    const supType = (document.getElementById('kbpSupType') && document.getElementById('kbpSupType').value) || 'Destek Eğitim Odası';
-    const supHours = (document.getElementById('kbpSupHours') && document.getElementById('kbpSupHours').value) || '—';
-    const supPerson = (document.getElementById('kbpSupPerson') && document.getElementById('kbpSupPerson').value) || 'Branş / Özel Eğitim Öğretmeni';
-    const supMethod = (document.getElementById('kbpSupMethod') && document.getElementById('kbpSupMethod').value) || 'Birebir / Küçük Grup Destekleme';
-    const stuView = (document.getElementById('kbpStuView') && document.getElementById('kbpStuView').value) || 'Öğrenci görüşü birim toplantısında alınacaktır.';
-    const startD = (document.getElementById('kbpStartDate') && document.getElementById('kbpStartDate').value) || new Date().toISOString().slice(0, 10);
-    const endD = (document.getElementById('kbpEndDate') && document.getElementById('kbpEndDate').value) || '';
+  function buildPacketHtml(docType, selectedGoals) {
+    const field = id => document.getElementById(id);
+    const read = id => field(id).value.trim();
+    const code = read('bepCode');
+    const grade = field('bepGrade').selectedOptions[0]?.text || '—';
+    const diag = field('bepDiag').selectedOptions[0]?.text || '—';
+    const env = read('bepEnv') || '—';
+    const supType = read('kbpSupType');
+    const room = supType === 'Destek Eğitim Odası';
+    const weekly = Number(read('kbpWeeklyHours'));
+    const ceiling = Number.isInteger(weekly) && weekly >= 10 && weekly <= 45 ? Math.floor(weekly * 0.4) : 0;
+    const supHours = read('kbpActualHours');
+    const supPerson = read('kbpSupPerson') || '—';
+    const supMethod = read('kbpSupMethod') || '—';
+    const stuView = read('kbpStuView') || '—';
+    const startD = read('kbpStartDate');
+    const endD = read('kbpEndDate');
+    const error = (id, msg) => {
+      field('kbpMessage').textContent = msg;
+      field(id).focus();
+      return null;
+    };
+    field('kbpMessage').textContent = '';
+    if (!code || /\s|\d{11}/.test(code)) return error('bepCode', 'Gerçek ad yerine yalnızca öğrenci kodu girin.');
+    if (startD && endD && endD < startD) return error('kbpEndDate', 'Bitiş tarihi başlangıçtan önce olamaz.');
+    if (docType === 'destek' && !room) return error('kbpSupType', 'Oda planı için destek hizmeti türünü açıkça seçin.');
+    if (room && !ceiling) return error('kbpWeeklyHours', 'Haftalık toplam ders saatini kontrol edin.');
+    if (room && !field('kbpConfirmed').checked) return error('kbpConfirmed', 'Destek odası uygunluğunu ve saati doğrulayın.');
+    if (supHours && !supType) return error('kbpSupType', 'Süreyi kullanmak için destek türünü seçin.');
+    if ((room || supHours) && (!Number.isInteger(+supHours) || +supHours < 1 || +supHours > (room ? ceiling : 45))) return error('kbpActualHours', 'Planlanan tam saati girin. Üst sınır ' + (room ? ceiling : 45) + ' saattir.');
+    const support = supType ? supType + (supHours ? ' · Planlanan ' + supHours + ' saat/hafta' : '') + (room ? ' · Üst sınır ' + ceiling + ' saat (' + weekly + ' ders üzerinden)' : '') : 'Belirtilmedi';
     const today = new Date().toLocaleDateString('tr-TR');
 
     const corr = (document.getElementById('bepCorrectCount') && document.getElementById('bepCorrectCount').value) || '—';
@@ -79,14 +90,15 @@
     const gen = (document.getElementById('bepGeneralization') && document.getElementById('bepGeneralization').value) || '—';
     const ret = (document.getElementById('bepRetention') && document.getElementById('bepRetention').value) || '—';
 
-    const goalsRows = (selectedGoals.length ? selectedGoals : GOAL_BANK['Okuma-Yazma & Türkçe'].slice(0, 2)).map(function (g, i) {
-      return '<tr><td>' + (i + 1) + '</td><td>' + esc(g.code) + '</td><td><strong>' + esc(g.uda) + '</strong><br><em>KDA:</em> ' + esc(g.kda) + '</td><td>' + esc(g.olcut) + '</td><td>' + esc(g.yontem) + ' / ' + esc(g.materyal) + '</td><td>' + esc(startD) + (endD ? ' – ' + esc(endD) : '') + '</td></tr>';
-    }).join('');
+    if ((corr !== '—' || tri !== '—') && (!Number.isInteger(+corr) || !Number.isInteger(+tri) || +tri < 1 || +corr < 0 || +corr > +tri)) return error('bepCorrectCount', 'Doğru tepki ve toplam deneme sayılarını birlikte kontrol edin.');
+    const goalsRows = selectedGoals.map(function (g, i) {
+      return '<tr><td>' + (i + 1) + '</td><td>' + esc(g.code) + '</td><td><strong>' + esc(g.uda) + '</strong><br><em>KDA:</em> ' + esc(g.kda) + '</td><td>' + esc(g.olcut) + '</td><td>' + esc(g.yontem) + ' / ' + esc(g.materyal) + '</td><td>' + esc(startD || '—') + ' / ' + esc(endD || '—') + '</td></tr>';
+    }).join('') || '<tr><td colspan="6">Bu taslak için amaç seçilmedi.</td></tr>';
 
     const titles = {
-      'bep': 'BİREYSELLEŞTİRİLMİŞ EĞİTİM PROGRAMI (BEP) — ÖEHY MD. 20 & 47 UYUMLU',
+      'bep': 'BİREYSELLEŞTİRİLMİŞ EĞİTİM PROGRAMI (BEP)',
       'bop': 'BİREYSELLEŞTİRİLMİŞ ÖĞRETİM PLANI (BÖP) — ADIM ADIM DERS PLANI',
-      'kdf': 'KABA DEĞERLENDİRME FORMU (KDF) — 6 BOYUTLU GERÇEK GÖZLEM KAYDI',
+      'kdf': 'KABA DEĞERLENDİRME FORMU (KDF) — GÖZLEM KAYDI',
       'sinav': 'BEP SINAV VE ÖLÇME-DEĞERLENDİRME UYARLAMA TUTANAĞI',
       'birim': 'BEP GELİŞTİRME BİRİMİ TOPLANTI TUTANAĞI & KARAR FORMU',
       'destek': 'DESTEK EĞİTİM ODASI PLANI (ÖEHY MD. 25/1-a · %40 ÜST SINIR)'
@@ -94,25 +106,28 @@
 
     let extraBody = '';
     if (docType === 'bop') {
-      extraBody = '<h3>BÖP Öğretim Basamakları</h3><ol><li><strong>Ön Koşul &amp; Dikkat Çekme:</strong> Materyaller hazırlanır, öğrenciye hedef davranış görsel kartla sunulur.</li><li><strong>Model Olma:</strong> Öğretmen hedef beceriyi sesli düşünerek 2 kez uygular.</li><li><strong>Rehberli Uygulama:</strong> Sözel/görsel ipucuyla öğrenciyle birlikte 3 deneme yapılır.</li><li><strong>Bağımsız Uygulama &amp; Ölçüm:</strong> Öğrencinin doğru tepki / toplam deneme oranı kaydedilir.</li><li><strong>Genelleme &amp; Kalıcılık:</strong> Farklı materyal ve ortamda pekiştirme ödevi verilir.</li></ol>';
+      extraBody = '<h3>Örnek BÖP öğretim basamakları</h3><ol><li><strong>Ön Koşul &amp; Dikkat Çekme:</strong> Materyaller hazırlanır, öğrenciye hedef davranış görsel kartla sunulur.</li><li><strong>Model Olma:</strong> Öğretmen hedef beceriyi sesli düşünerek 2 kez uygular.</li><li><strong>Rehberli Uygulama:</strong> Sözel/görsel ipucuyla öğrenciyle birlikte 3 deneme yapılır.</li><li><strong>Bağımsız Uygulama &amp; Ölçüm:</strong> Öğrencinin doğru tepki / toplam deneme oranı kaydedilir.</li><li><strong>Genelleme &amp; Kalıcılık:</strong> Farklı materyal ve ortamda pekiştirme ödevi verilir.</li></ol>';
     } else if (docType === 'sinav') {
-      extraBody = '<h3>Ölçme ve Değerlendirme Uyarlamaları (ÖEHY Md. 24)</h3><ul><li>[ ] Ek sınav süresi verilmesi (+15 / +20 dk)</li><li>[ ] Tek kişilik veya az mevcutlu sessiz sınav ortamı</li><li>[ ] Büyük puntolu, sadeleştirilmiş ve görsel destekli soru kâğıdı</li><li>[ ] Okuyucu / kodlayıcı veya sözlü sınav desteği</li><li>[ ] BEP amaçlarına uygun uyarlanmış yazılı sınav soruları</li></ul>';
+      extraBody = '<h3>Ölçme ve Değerlendirme Uyarlamaları (ÖEHY Md. 24)</h3><ul><li>[ ] Ek sınav süresi verilmesi (süre ve dayanak ………………)</li><li>[ ] Tek kişilik veya az mevcutlu sessiz sınav ortamı</li><li>[ ] Büyük puntolu, sadeleştirilmiş ve görsel destekli soru kâğıdı</li><li>[ ] Okuyucu / kodlayıcı veya sözlü sınav desteği</li><li>[ ] BEP amaçlarına uygun uyarlanmış yazılı sınav soruları</li></ul>';
     } else if (docType === 'birim') {
-      extraBody = '<h3>BEP Geliştirme Birimi Kararları (ÖEHY Md. 47)</h3><ul><li>Öğrencinin 6 boyutlu gerçek gözlem verileri incelenmiş, hedef ekleme/değiştirme/kaldırma kararlarının öğretmen gözlemi ve birim kararıyla yürütülmesine karar verilmiştir.</li><li>Destek Hizmeti (ÖEHY Md. 20): <strong>' + esc(supType) + '</strong> · Haftalık Süre: <strong>' + esc(supHours) + ' saat</strong> · Uygulayıcı: <strong>' + esc(supPerson) + '</strong> · Yöntem: <strong>' + esc(supMethod) + '</strong>.</li><li>Öğrenci Görüşü ve Katılımı (ÖEHY Md. 47): <em>' + esc(stuView) + '</em></li></ul>';
+      extraBody = '<h3>BEP Geliştirme Birimi Kararları (ÖEHY Md. 47)</h3><ul><li>İncelenen veriler ……………… · Karar ve gerekçesi ……………… · Yeniden değerlendirme tarihi ………………</li><li>Destek Hizmeti (ÖEHY Md. 20): <strong>' + esc(support) + '</strong> · Uygulayıcı: <strong>' + esc(supPerson) + '</strong> · Yöntem: <strong>' + esc(supMethod) + '</strong>.</li><li>Öğrenci Görüşü ve Katılımı (ÖEHY Md. 47): <em>' + esc(stuView) + '</em></li></ul>';
     }
 
     return '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>' + esc(titles[docType] || titles.bep) + '</title>' +
       '<style>@page{size:A4;margin:14mm;}body{font:12px/1.5 "Segoe UI",system-ui,sans-serif;color:#1e293b;margin:0;}h1{font-size:15px;color:#481332;border-bottom:2px solid #761c4c;padding-bottom:6px;margin:0 0 10px;}h3{font-size:13px;color:#481332;margin:12px 0 6px;}table{width:100%;border-collapse:collapse;margin:8px 0;font-size:11.5px;}th,td{border:1px solid #cbd5e1;padding:6px 7px;text-align:left;vertical-align:top;}th{background:#faeef4;color:#481332;}.meta{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;background:#f8fafc;border:1px solid #e2e8f0;padding:8px 10px;border-radius:6px;margin-bottom:10px;font-size:11.5px;}.signs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px;text-align:center;font-size:11px;}.signs div{border-top:1px solid #475569;padding-top:4px;}</style></head><body>' +
       '<h1>' + esc(titles[docType] || titles.bep) + '</h1>' +
+      '<p><strong>TASLAK</strong> · Birim kararı yerine geçmez. KR kodları yerel amaç örnekleridir.</p>' +
+      '<p>Uygulama dönemi ' + esc(startD || '—') + ' / ' + esc(endD || '—') + '</p>' +
       '<div class="meta">' +
-        '<div><strong>Öğrenci Kodu / Adı:</strong> ' + esc(code) + '</div>' +
-        '<div><strong>Tarih:</strong> ' + esc(today) + '</div>' +
+        '<div><strong>Öğrenci Kodu:</strong> ' + esc(code) + '</div>' +
+        '<div><strong>Taslak oluşturma tarihi</strong> ' + esc(today) + '</div>' +
         '<div><strong>Sınıf / Kademe:</strong> ' + esc(grade) + '</div>' +
         '<div><strong>Eğitsel Gereksinim:</strong> ' + esc(diag) + '</div>' +
         '<div><strong>Eğitim Ortamı:</strong> ' + esc(env) + '</div>' +
-        '<div><strong>Destek Hizmeti (Md. 20):</strong> ' + esc(supType) + ' (' + esc(supHours) + ' saat · ' + esc(supPerson) + ')</div>' +
+        '<div><strong>Destek Hizmeti (Md. 20):</strong> ' + esc(support) + '</div>' +
+        '<div><strong>Sorumlu ve yöntem</strong> ' + esc(supPerson) + ' · ' + esc(supMethod) + '</div>' +
       '</div>' +
-      '<h3>6 Boyutlu Gerçek Performans &amp; Gözlem Özeti</h3>' +
+      '<h3>Öğretmenin girdiği performans ve gözlem verileri</h3>' +
       '<table><thead><tr><th>Doğru Tepki / Deneme</th><th>Bağımsızlık Düzeyi</th><th>İpucu İhtiyacı</th><th>Genelleme</th><th>Kalıcılık</th></tr></thead>' +
       '<tbody><tr><td>' + esc(corr) + ' / ' + esc(tri) + '</td><td>' + esc(indep) + '</td><td>' + esc(promptNeed) + '</td><td>' + esc(gen) + '</td><td>' + esc(ret) + '</td></tr></tbody></table>' +
       '<h3>Seçili UDA / KDA, Ölçüt, Yöntem ve Materyal Tablosu</h3>' +
@@ -132,18 +147,21 @@
     sec.id = 'krBepProSuite';
     sec.className = 'kbp-card';
     sec.innerHTML =
-      '<div class="kbp-title">🏆 BEP &amp; ZEP Pro Evrak Paketi (KDF · BÖP · %40 Destek Odası · ÖEHY Md. 20/47 · 6’lı Resmi Çıktı)</div>' +
+      '<div class="kbp-title">Ek belge taslakları · Altı form ve örnek amaçlar</div>' +
+      '<p>Bu bölüm ana BEP formundaki öğrenci kodunu, sınıfı, gereksinimi, ortamı ve gözlemi kullanır. Ek amaçlar ile destek kararını ayrıca seçin. KR kodları yerel örnektir.</p>' +
       '<div class="kbp-grid">' +
-        '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Haftalık Toplam Ders Saati (%40 Hesabı)</label><input id="kbpWeeklyHours" type="number" min="1" max="50" class="kbp-inp" placeholder="Örn: 30, 32, 35, 40" /></div>' +
+        '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Haftalık Toplam Ders Saati (%40 Hesabı)</label><input id="kbpWeeklyHours" type="number" min="10" max="45" class="kbp-inp" placeholder="Örn: 30, 32, 35, 40" /></div>' +
         '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Destek Odası Üst Sınırı (ÖEHY Md. 25/1-a)</label><input id="kbpSupHours" type="text" class="kbp-inp" readonly placeholder="Geçerli saat girin..." style="background:#faeef4;font-weight:800;color:#481332;" /></div>' +
-        '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Destek Hizmeti Türü (ÖEHY Md. 20)</label><select id="kbpSupType" class="kbp-inp"><option value="Destek Eğitim Odası">Destek Eğitim Odası</option><option value="Sınıf İçi Uyarlama">Sınıf İçi Uyarlama</option><option value="Özel Eğitim Danışmanlığı">Özel Eğitim Danışmanlığı</option><option value="ZEP Zenginleştirme">ZEP Zenginleştirme</option></select></div>' +
+        '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Destek Hizmeti Türü (ÖEHY Md. 20)</label><select id="kbpSupType" class="kbp-inp"><option value="">Belirtilmedi</option><option value="Destek Eğitim Odası">Destek Eğitim Odası</option><option value="Sınıf İçi Uyarlama">Sınıf İçi Uyarlama</option><option value="Özel Eğitim Danışmanlığı">Özel Eğitim Danışmanlığı</option><option value="ZEP Zenginleştirme">ZEP Zenginleştirme</option></select></div>' +
+        '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Planlanan saat / hafta</label><input id="kbpActualHours" class="kbp-inp" type="number" min="1" max="45" /></div>' +
+        '<label><input type="checkbox" id="kbpConfirmed"> Oda uygunluğunu ve planlanan süreyi doğruladım.</label>' +
         '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Uygulayıcı &amp; Sorumlu Kişi</label><input id="kbpSupPerson" class="kbp-inp" placeholder="Örn: Sınıf / Matematik Öğretmeni" /></div>' +
         '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Başlangıç Tarihi</label><input id="kbpStartDate" type="date" class="kbp-inp" /></div>' +
         '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Bitiş Tarihi</label><input id="kbpEndDate" type="date" class="kbp-inp" /></div>' +
       '</div>' +
       '<div class="kbp-grid">' +
-        '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Uygulama Yöntemi (ÖEHY Md. 20)</label><input id="kbpSupMethod" class="kbp-inp" value="Birebir / Küçük Grup Doğrudan Öğretim" /></div>' +
-        '<div style="grid-column:span 2;"><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Öğrenci Görüşü ve Katılımı (ÖEHY Md. 47)</label><input id="kbpStuView" class="kbp-inp" placeholder="Öğrencinin ilgi alanları, tercihleri ve süreç hakkındaki görüşü..." /></div>' +
+        '<div><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Uygulama Yöntemi (ÖEHY Md. 20)</label><input id="kbpSupMethod" class="kbp-inp" placeholder="Örn. doğrudan öğretim" /></div>' +
+        '<div style="grid-column:1/-1;"><label style="font-size:11.5px;font-weight:700;color:#5c5161;">Öğrenci Görüşü ve Katılımı (ÖEHY Md. 47)</label><input id="kbpStuView" class="kbp-inp" placeholder="Öğrencinin ilgi alanları, tercihleri ve süreç hakkındaki görüşü..." /></div>' +
       '</div>' +
       '<div style="margin:10px 0;padding-top:10px;border-top:1px solid #f1e6ed;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
@@ -154,7 +172,7 @@
       '</div>' +
       '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid #f1e6ed;">' +
         '<select id="kbpDocType" class="kbp-inp" style="width:auto;font-weight:700;">' +
-          '<option value="bep">1. Resmi BEP Planı (UDA/KDA)</option>' +
+          '<option value="bep">1. BEP taslağı (UDA/KDA)</option>' +
           '<option value="bop">2. BÖP (Bireyselleştirilmiş Öğretim Planı)</option>' +
           '<option value="kdf">3. Kaba Değerlendirme Formu (KDF)</option>' +
           '<option value="birim">4. BEP Geliştirme Birimi Tutanağı (Md. 47)</option>' +
@@ -163,16 +181,20 @@
         '</select>' +
         '<button type="button" id="kbpExportDocx" class="kbp-btn">📄 Seçili Evrakı Word (.docx) İndir</button>' +
         '<button type="button" id="kbpPrintBtn" class="kbp-btn sec">🖨️ A4 Yazdır / PDF</button>' +
-      '</div>';
-
-    target.parentNode.insertBefore(sec, target.nextSibling);
+      '</div><p role="alert" id="kbpMessage" style="color:#9a183f"></p>';
+    sec.querySelectorAll('label + input, label + select').forEach(el => el.previousElementSibling.htmlFor = el.id);
+    const details = document.createElement('details');
+    details.innerHTML = '<summary style="cursor:pointer;font-weight:700;padding:.9rem;color:#61153f">Ek belge hazırlayın · KDF, BÖP, BEP, tutanak, sınav ve destek odası</summary>';
+    details.appendChild(sec);
+    target.parentNode.insertBefore(details, target.nextSibling);
 
     // %40 Destek Eğitim Odası Hesabı (geçersiz/0/boş girişte hesap üretmez; tam saat aşağı yuvarlar)
     const wkInp = document.getElementById('kbpWeeklyHours');
     const supOut = document.getElementById('kbpSupHours');
     wkInp.addEventListener('input', function () {
       const v = Number(wkInp.value);
-      if (!wkInp.value || isNaN(v) || v < 1 || v > 50) {
+      document.getElementById('kbpConfirmed').checked = false;
+      if (!Number.isInteger(v) || v < 10 || v > 45) {
         supOut.value = '';
         return;
       }
@@ -183,6 +205,17 @@
     const areaSel = document.getElementById('kbpAreaSel');
     const listEl = document.getElementById('kbpGoalList');
 
+    ['kbpSupType','kbpActualHours'].forEach(id => document.getElementById(id).addEventListener('input', () => document.getElementById('kbpConfirmed').checked = false));
+    const resetExtras = () => {
+      selected.length = 0;
+      sec.querySelectorAll('input:not([type=checkbox])').forEach(el => el.value = '');
+      document.getElementById('kbpSupType').value = '';
+      document.getElementById('kbpConfirmed').checked = false;
+      document.getElementById('kbpMessage').textContent = '';
+      renderGoals();
+    };
+    document.getElementById('bepCode').addEventListener('input', resetExtras);
+    global.addEventListener('kr:bepRecordChanged', resetExtras);
     function renderGoals() {
       const arr = GOAL_BANK[areaSel.value] || [];
       listEl.innerHTML = arr.map(function (g) {
@@ -210,21 +243,16 @@
 
     document.getElementById('kbpExportDocx').addEventListener('click', function () {
       const dt = document.getElementById('kbpDocType').value;
-      const html = buildOfficialPacketHtml(dt, selected);
-      const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'kapsarota-' + dt + '-evrak.docx';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      const html = buildPacketHtml(dt, selected);
+      if (!html) return;
+      if (!global.KR_DOCX) { document.getElementById('kbpMessage').textContent = 'Word bileşeni yüklenemedi. A4 yazdır seçeneğini kullanabilirsiniz.'; return; }
+      global.KR_DOCX.downloadHtmlAsDocx('kapsarota-' + dt + '-taslak.docx', 'KapsaRota · Belge taslağı', html);
     });
 
     document.getElementById('kbpPrintBtn').addEventListener('click', function () {
       const dt = document.getElementById('kbpDocType').value;
-      const html = buildOfficialPacketHtml(dt, selected);
+      const html = buildPacketHtml(dt, selected);
+      if (!html) return;
       const w = window.open('', '_blank', 'width=900,height=780');
       if (!w) { alert('Lütfen açılır pencere izni verin.'); return; }
       w.document.open();

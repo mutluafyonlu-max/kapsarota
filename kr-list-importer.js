@@ -71,6 +71,13 @@
     const seen = new Set();
 
     lines.forEach(function (line) {
+      const alias=line.match(/^(?:(1[0-2]|[1-9])[\/-]([A-Z])(?:\s+-\s+|[;,\s]+))?(?:(\d{1,5})(?:\s+-\s+|[;,\s]+))?([A-ZÖĞİÜŞÇ][A-ZÖĞİÜŞÇ0-9_-]*-\d{1,6})$/i);
+      if(alias){
+        const cls=alias[1]?alias[1]+'/'+alias[2].toUpperCase():currentClass;
+        const key=(cls+'|'+alias[4]).toLowerCase();
+        if(!seen.has(key))results.push({className:cls,grade:extractGrade(cls),name:alias[4],schoolNo:alias[3]||''});
+        seen.add(key);return;
+      }
       // Satırda belirgin şube başlığı var mı? (örn: "8/A SINIFI", "Sınıf: 6/B", "10-C")
       const clsHeader = line.match(/(?:SINIF|ŞUBE|SUBE)?\s*:?\s*\b(1[0-2]|[1-9])\s*[\/\-\.]\s*([A-ZÇĞİÖŞÜ])\b/i);
       if (clsHeader && line.length <= 42 && !/[a-zçğıöşü]{3,}\s+[a-zçğıöşü]{3,}/.test(line.replace(/sınıf|şube|listesi|öğrenci|risk/gi, ''))) {
@@ -243,22 +250,12 @@
         }
       });
       localStorage.setItem(COACH_KEY, JSON.stringify(existing));
-    } catch (_) {}
+    } catch (err) {throw err;}
 
-    // 2) 360° PDR deposu (window.KRPDRStore)
-    try {
-      if (global.KRPDRStore && typeof global.KRPDRStore.upsertStudent === 'function') {
-        for (let i = 0; i < students.length; i++) {
-          const st = students[i];
-          await global.KRPDRStore.upsertStudent({
-            name: st.name,
-            className: normClass(st.className),
-            grade: st.grade || extractGrade(st.className),
-            schoolNo: st.schoolNo || ''
-          });
-        }
-      }
-    } catch (_) {}
+    // Only an explicit, local copy of class and synthetic code. Never transfer notes.
+    if(global.KapsaPdrStore&&confirm('Kurgusal kod ve şubeleri bu tarayıcının 360° listesine de eklemek ister misiniz?')){
+      await global.KapsaPdrStore.upsertStudents(students.map(st=>({className:normClass(st.className),name:st.name})));
+    }
 
     const classes = Array.from(new Set(students.map(function (s) { return s.className; }))).sort();
     global.dispatchEvent(new CustomEvent('kr:studentsImported', {
@@ -331,7 +328,7 @@
               '<label class="kri-drop" style="width:100%;padding:10px 14px;display:block;">' +
                 '<input id="' + uid + '_file" type="file" accept=".pdf,.docx,.xlsx,.xls,.csv,image/*" style="display:none;" />' +
                 '<strong style="color:#761c4c;font-size:13px;">📂 Dosya Seçin (PDF, Taranmış Fotoğraf JPG/PNG, Word .docx, Excel .xlsx)</strong>' +
-                '<div style="font-size:11.5px;color:#5c5161;margin-top:2px;">e-Okul sınıf listesi, taranmış liste veya Word tablosu otomatik şubelere ayrılır.</div>' +
+                '<div style="font-size:11.5px;color:#5c5161;margin-top:2px;">Yalnızca kurgusal liste kullanın. Gerçek e-Okul kayıtlarını yüklemeyin. Önizlemede ad yerine OGR-01 gibi örnek kodlar girin.</div>' +
               '</label>' +
             '</div>' +
           '</div>' +
@@ -339,11 +336,11 @@
         '<div id="' + uid + '_tab_manual" style="display:none;">' +
           '<div class="kri-row">' +
             '<input id="' + uid + '_mCls" class="kri-inp" placeholder="Şube (örn. 8/A)" value="8/A" />' +
-            '<input id="' + uid + '_mNo" class="kri-inp" placeholder="Okul No (opsiyonel)" />' +
-            '<input id="' + uid + '_mName" class="kri-inp" placeholder="Öğrenci Adı Soyadı" />' +
+            '<input id="' + uid + '_mNo" class="kri-inp" placeholder="Örnek numara" />' +
+            '<input id="' + uid + '_mName" class="kri-inp" placeholder="Kurgusal kod (OGR-01)" />' +
             '<button type="button" id="' + uid + '_mAddOne" class="kri-btn">+ Tek Ekle</button>' +
           '</div>' +
-          '<textarea id="' + uid + '_mBulk" class="kri-inp" rows="3" placeholder="Toplu yapıştır (her satıra bir öğrenci — örn:&#10;8/A - 104 - Ahmet Yılmaz&#10;8/A - 112 - Zeynep Kaya&#10;8/B - 205 - Mert Demir)"></textarea>' +
+          '<textarea id="' + uid + '_mBulk" class="kri-inp" rows="3" placeholder="Toplu yapıştır (her satıra bir öğrenci — örn:&#10;8/A - 104 - OGR-01&#10;8/A - 112 - OGR-02&#10;8/B - 205 - OGR-03)"></textarea>' +
           '<div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;">' +
             '<button type="button" id="' + uid + '_mParseBulk" class="kri-btn sec">📋 Yapıştırılan Listeyi Ayrıştır</button>' +
           '</div>' +
@@ -357,7 +354,7 @@
               '<button type="button" id="' + uid + '_saveAll" class="kri-btn">✅ Tüm Sınıfları Kaydet &amp; Listeye Aktar</button>' +
             '</div>' +
           '</div>' +
-          '<div class="kri-table-wrap"><table class="kri-table"><thead><tr><th>Şube</th><th>No</th><th>Ad Soyad</th><th></th></tr></thead><tbody id="' + uid + '_tbody"></tbody></table></div>' +
+          '<div class="kri-table-wrap"><table class="kri-table"><thead><tr><th>Şube</th><th>No</th><th>Kurgusal kod</th><th></th></tr></thead><tbody id="' + uid + '_tbody"></tbody></table></div>' +
         '</div>' +
         (showRoster ? '<div id="' + uid + '_roster" class="kri-roster" style="display:none;"></div>' : '') +
       '</div>';
@@ -452,8 +449,8 @@
 
     // Manuel tek ekle
     $('mAddOne').addEventListener('click', function () {
-      const name = cleanName($('mName').value);
-      if (!name) { setStatus('Lütfen öğrenci adını yazın.', true); return; }
+      const name = $('mName').value.trim();
+      if (!name) { setStatus('Kurgusal öğrenci kodunu yazın.', true); return; }
       const cls = normClass($('mCls').value || '8/A');
       staged.push({ className: cls, grade: extractGrade(cls), schoolNo: $('mNo').value.trim(), name: name });
       $('mName').value = '';
@@ -481,10 +478,14 @@
 
     $('saveAll').addEventListener('click', async function () {
       if (!staged.length) return;
-      const n = await saveToAllStores(staged);
+      if(staged.some(s=>!(/^(?=.*[A-Za-zÖĞİÇÜŞöğiçüş])(?=.*\d)[A-Za-zÖĞİÇÜŞöğiçüş0-9_-]{2,32}$/.test(s.name))||/\d{10}/.test(s.name))){
+        setStatus('Önizlemede gerçek ad yerine OGR-01 biçiminde kurgusal kod kullanın.');return;
+      }
+      let n;
+      try{n=await saveToAllStores(staged);}catch(_){setStatus('Yerel listeye yazılamadı. Tarayıcı depolamasını kontrol edin.',true);return;}
       staged = [];
       renderPreview();
-      setStatus('✅ ' + n + ' öğrenci tüm sınıflarıyla kaydedildi! Ders çalışma programı, koçluk ve PDR görüşme listelerine otomatik aktarıldı.');
+      setStatus(n+' örnek kayıt yerel listeye eklendi.');
       if (showRoster) renderRoster();
     });
 
@@ -522,16 +523,15 @@
         '</div>' +
         '<div class="kri-grid">' +
           filtered.slice(0, 24).map(function (s) {
-            const q = 'ogrenci=' + encodeURIComponent(s.name) + '&sinif=' + encodeURIComponent(normClass(s.className));
             return '<div class="kri-st">' +
               '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
                 '<strong style="font-size:13px;color:#2b2030;">' + esc(s.name) + '</strong>' +
                 '<span class="kri-badge">' + esc(normClass(s.className)) + '</span>' +
               '</div>' +
               '<div class="kri-st-acts">' +
-                '<a class="primary" href="profesyonel-egitim-koclugu.html?' + q + '">📅 Koçluk &amp; Program</a>' +
-                '<a href="pdr-ogrenci-merkezi.html?' + q + '">🗂️ Görüşme / 360°</a>' +
-                '<a href="otomatik-bep-olusturucu.html?' + q + '">🧩 BEP</a>' +
+                '<a class="primary" href="profesyonel-egitim-koclugu.html">📅 Koçluk &amp; Program</a>' +
+                '<a href="pdr-ogrenci-merkezi.html">🗂️ Görüşme / 360°</a>' +
+                '<a href="otomatik-bep-olusturucu.html">🧩 BEP</a>' +
               '</div>' +
             '</div>';
           }).join('') +
