@@ -131,6 +131,45 @@ function planner(a,p){
 }
 
 
+function legacy(a,p){
+ if(a.demo)return;
+ const read=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch{return {}}};
+ const st=read('kapsarota_kocluk_studyo_v1'),all=read('kr_akademik_gelisim_v1'),ag=read('kr_kocluk_ajanda_v1');
+ const {s,weekStart}=a,track=a.trackOf(s),id=s.code+'|'+track,db=get(a);
+ const plan=st.profile?.name?.trim?.().toUpperCase()===s.code&&st.profile?.track===track?st:st.savedPlans?.[id];
+ const arr=x=>Array.isArray(x)?x:[];
+ const rows=a.scores.normalize(arr(st.scoreProfiles).find(r=>r?.key===id)?.rows).filter(r=>!s.assessments?.some(b=>key(b.subject)===key(r.subject)));
+ const blocks=[];
+ if(!a.weekly(s).length&&!db.importedWeek&&(!plan?.assessmentPlanKey||plan.assessmentPlanKey===id)){
+  for(const d of arr(plan?.weeklyPlan)){
+   const index=days.indexOf(d?.day);if(index<0)continue;
+   for(const b of arr(d.blocks)){
+    const t=/^([01]\d|2[0-3]):[0-5]\d/.exec(b?.time)?.[0];
+    if(!t||!Number.isInteger(b.minutes)||b.minutes<=0||mins(t)+b.minutes>1440||typeof b.subject!=='string')continue;
+    const subject=b.subject.slice(0,70),date=a.shifted(weekStart,index);
+    if(blocks.some(x=>x.date===date&&mins(t)<mins(x.time)+x.minutes&&mins(t)+b.minutes>mins(x.time)))continue;
+    blocks.push({track,generated:true,id:a.uid(),subject,topic:subject+' · '+String(b.typeLabel||'Çalışma').slice(0,45),minutes:b.minutes,time:t,date,done:!!plan.doneMap?.[b.id],check:''});
+   }
+  }
+ }
+ const agenda=arr(ag).filter(x=>String(x?.student).trim().toUpperCase()===s.code&&/^\d{4}-\d\d-\d\d$/.test(x.date));
+ const past=Object.entries(all).filter(([k])=>k.startsWith(id+'|')).flatMap(([k,v])=>arr(v?.trials).map(t=>({...t,mode:k.split('|')[2]})));
+ if(!rows.length&&!blocks.length&&!past.length&&!agenda.length&&!db.importedWeek)return;
+ const det=document.createElement('details');p.append(det);
+ det.innerHTML=`<summary>Eski stüdyo · ${E(s.code)} · ${E(track)}</summary><p>Yalnızca bu tarayıcıdaki eşleşen kayıtlar gösterilir. Mevcut notlar korunur. Programı almak için boş bir hafta seçin. Eski ajanda tarihleri ve denemeler arşivde kalır. Görüşme notları taşınmaz.</p>`;
+ if(rows.length||blocks.length){
+  det.append(document.createTextNode(rows.map(r=>r.subject+' · '+(r.grade??'—')+'/100').join(' / ')));
+  det.append(btn('Aktar · '+rows.length+' ders ve '+blocks.length+' blok',()=>{
+   if(!confirm(s.code+' · '+track+' için '+rows.length+' ölçüm ve '+blocks.length+' çalışma bloğu '+a.dateFmt(weekStart)+' haftasına aktarılsın mı?'))return;
+   s.assessments=a.scores.normalize([...(s.assessments||[]),...rows]);s.tasks.push(...blocks);
+   if(blocks.length)db.importedWeek=weekStart;
+   a.update('Eski kayıtlar aktarıldı.');
+  }));
+ }
+ if(db.importedWeek)det.append(btn('Aktarılan haftaya git',()=>a.changeWeek(db.importedWeek)));
+ for(const t of past){const el=document.createElement('p');el.textContent=[t.date,t.mode,t.total+' net'].join(' · ');det.append(el);}
+ for(const v of agenda){const el=document.createElement('p');el.textContent='Eski ajanda · '+a.dateFmt(v.date)+' '+(v.time||'')+(v.done?' · tamamlandı':'');det.append(el);}
+}
 function board(a,p){
  const {s,weekStart:w}=a,db=get(a),cfg=db.plans?.[w]||config(a);
  const tasks=a.ordered(a.weekly(s)),auto=tasks.filter(t=>t.generated);
@@ -143,6 +182,7 @@ function board(a,p){
  if(missed.length)wrap.append(btn('Geçen haftadan '+missed.length+' görevi taşı',()=>{
  if(!confirm('Tamamlanmayan görevler aynı günlere saatsiz ek görev olarak taşınacak. Onaylıyor musunuz?'))return;
  missed.forEach(t=>{t.date=a.shifted(t.date,7);t.generated=false;delete t.time;});a.update('Görevler taşındı.');}));
+ legacy(a,wrap);
  if(!auto.length)return;
  const grid=box(wrap,'','days');grid.id='planGrid';
  let dragging;
@@ -218,6 +258,80 @@ async function readResults(file){
  }
  return rows;
 }
+function optical(form,names,max,input,calc,mode){
+ const el=document.createElement('details');form.before(el);
+ el.innerHTML=`<summary>Fotoğraftan oku · KapsaRota formu (deneysel)</summary>
+ <p>Bir ders için boş formu indirin ve A4’e sığdırarak yazdırın. Her satırda tek dairenin içini koyu renkle doldurun. Formun tamamını gölgesiz çekin. Yalnızca buradan indirilen şablon desteklenir. Fotoğraf cihazınızda işlenir.</p>
+ <label>Ders<select id="omCourse">${names.map((n,i)=>`<option value="${i}">${E(n)} · ${max[i]} soru</option>`).join('')}</select></label>
+ <button id="omSheet">Boş formu indir · PNG</button>
+ <label>Cevap anahtarı<input id="omKey" autocomplete="off" placeholder="ABCD…"></label>
+ <label>Form fotoğrafı<input id="omFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+ <p id="omStatus" role="status"></p><canvas hidden id="omImage" style="width:100%;max-width:660px;cursor:crosshair"></canvas>
+ <button id="omReset" hidden>Köşeleri yeniden seç</button><div id="omReview"></div>`;
+ const cv=$('omImage'),ctx=cv.getContext('2d',{willReadFrequently:true}),letters=mode==='LGS'?'ABCD':'ABCDE';
+ const course=()=>+$('omCourse').value,loc=(i,j)=>[115+320*Math.floor(i/20)+48*j,90+(i%20)*44];
+ let points=[],version=0;
+ const status=t=>$('omStatus').textContent=t;
+ $('omSheet').onclick=()=>{
+  const c=document.createElement('canvas');c.width=1520;c.height=2160;
+  const g=c.getContext('2d');g.scale(2,2);g.fillStyle='white';g.fillRect(0,0,760,1080);g.fillStyle='#111';g.font='bold 18px sans-serif';
+  g.fillText('KapsaRota    /    '+name(mode)+'    /    '+names[course()]+'    ·    '+max[course()]+' soru',60,41);g.translate(60,70);
+  for(let x of [0,640])for(let y of [0,940])g.fillRect(x-9,y-9,18,18);
+  g.textAlign='center';g.font='16px sans-serif';
+  for(let i=0;i<max[course()];i++){
+   let [x,y]=loc(i,0);g.fillText(String(i+1),x-51,y+5);
+   [...letters].forEach((l,j)=>{const [u,v]=loc(i,j);if(i%20===0)g.fillText(l,u,49);g.beginPath();g.arc(u,v,15,0,Math.PI*2);g.stroke();});
+  }
+  g.fillText('Her soruda yalnız bir daireyi tamamen doldurun. Dört kareyi boşta bırakın.',320,984);
+  const link=document.createElement('a');link.href=c.toDataURL();link.download='KapsaRota-'+mode+'-'+names[course()]+'.png';link.click();
+ };
+ const hint=()=>status(['Sol üst','Sağ üst','Sağ alt','Sol alt'][points.length]+' siyah karenin merkezine dokunun.');
+ function reset(){points=[];$('omReview').replaceChildren();if(!cv.hidden)hint();}
+ $('omReset').onclick=reset;
+ $('omCourse').onchange=()=>{version++;cv.hidden=$('omReset').hidden=true;$('omKey').value=$('omFile').value='';status('');reset();};
+ $('omFile').onchange=async e=>{
+  const f=e.target.files[0],n=++version;cv.hidden=$('omReset').hidden=true;reset();
+  try{
+   if(!f||f.size>15000000||!/^image\/(jpeg|png|webp)$/.test(f.type))throw Error();
+   const img=await createImageBitmap(f);
+   if(n!==version){img.close();return;}
+   const scale=Math.min(1,2000/Math.max(img.width,img.height));cv.width=img.width*scale;cv.height=img.height*scale;
+   ctx.drawImage(img,0,0,cv.width,cv.height);img.close();cv.hidden=$('omReset').hidden=false;hint();
+  }catch{status('Görsel açılamadı. En fazla 15 MB PNG, JPEG veya WebP kullanın.');}
+ };
+ cv.onclick=e=>{
+  if(points.length>=4)return;
+  const r=cv.getBoundingClientRect();points.push([(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]);
+  if(points.length<4)return hint();
+  const [a,b,c,d]=points;
+  const sub=(p,q)=>p.map((x,i)=>x-q[i]),cross=(p,q)=>p[0]*q[1]-p[1]*q[0];
+  if(points.some((p,i)=>cross(sub(points[(i+1)%4],p),sub(points[(i+3)%4],p))<80000)){reset();return status('Form çok küçük veya sıralama hatalı. Sol üst köşeden saat yönünde tekrar başlayın.');}
+  const u=sub(b,c),v=sub(d,c),w=sub(sub(a,b),sub(d,c)),g=cross(w,v)/cross(u,v),h=cross(u,w)/cross(u,v);
+  function dark(x,y){
+   x/=640;y/=940;
+   const [i,j]=a.map((z,k)=>Math.round((z*(1-x-y)+b[k]*(1+g)*x+d[k]*(1+h)*y)/(1+g*x+h*y)));
+   const rgb=ctx.getImageData(i,j,1,1).data;return (rgb[0]+rgb[1]+rgb[2])/3;
+  }
+  const answers=Array.from({length:max[course()]},(_,i)=>{
+   const values=[...letters].map((_,j)=>{
+    const [x,y]=loc(i,j);let sum=0;
+    for(let p of [-6,0,6])for(let q of [-6,0,6])sum+=dark(x+p,y+q);
+    return sum/9;
+   });
+   const hits=values.filter(t=>t<145);
+   return values.some(t=>t>=145&&t<185)||hits.length>1?'?':hits.length?letters[values.indexOf(hits[0])]:'-';
+  });
+  status('Her cevabı form ile karşılaştırın. Belirsiz okumaları (?) düzeltin. Boş için - kullanın.');
+  const rev=$('omReview');rev.innerHTML='<label>Okunan yanıtlar<input id="omAnswers" autocomplete="off"></label>';$('omAnswers').value=answers.join('');
+  rev.append(btn('Kontrol ettim · Tabloya aktar',()=>{
+   const read=id=>$(id).value.toUpperCase().replace(/\s/g,''),k=read('omKey'),z=read('omAnswers'),i=course();
+   if([k,z].some(t=>t.length!==max[i])||[...k].some(t=>!letters.includes(t))||[...z].some(t=>!(letters+'-').includes(t)))return status('Anahtar ve yanıtlar '+max[i]+' karakter olmalı. Seçenekler '+letters+'. Yanıtlarda boş için - girin.');
+   const ok=[...k].filter((t,j)=>t===z[j]).length,blank=[...z].filter(t=>t==='-').length;
+   if(!confirm(names[i]+' · '+ok+' doğru, '+(k.length-ok-blank)+' yanlış, '+blank+' boş. Bu dersin satırı güncellensin mi?'))return;
+   [ok,k.length-ok-blank,blank].forEach((v,j)=>input(i,j).value=v);calc();status('Tabloya aktarıldı. Kaydetmeden önce netleri kontrol edin.');
+  }));
+ };
+}
 function exams(a,p){
  const db=get(a),s=a.s,group=a.trackOf(s),list=modes(group),m=db.mode||list[0],names=subjects[m],max=caps[m],limit=max.reduce((n,x)=>n+x,0);
  const div=m==='LGS'?3:m==='ARA'?(db.divisor??0):4;
@@ -233,6 +347,7 @@ function exams(a,p){
  $('mode').onchange=e=>{db.mode=e.target.value;a.update('Oturum değişti.');};
  $('setGoal').onclick=()=>{if(!$('target').reportValidity()||($('divisor')&&!$('divisor').reportValidity()))return;db.goals[m]=$('target').value===''?null:+$('target').value;db.examDate=$('examDate').value;if($('divisor'))db.divisor=+$('divisor').value;a.update('Hedef ve tarih kaydedildi.');};
  const form=$('trial'),input=(i,j)=>form.elements['r'+i+j];
+ optical(form,names,max,input,calc,m);
  $('template').onclick=()=>KR_XLSX.downloadWorkbook('Deneme.xlsx',[{name:'Deneme',rows:[['Ders','Doğru','Yanlış','Boş'],...names.map(n=>[n,'','',''])]}]);
  $('import').onchange=async e=>{
   try{
