@@ -1,0 +1,224 @@
+/* KapsaRota Koçluk Pro — Bütünleşik Manuel Yazılı, Deneme, Ara Sınıflar, Detaylı Profil & Kişiye Özel Veli/Öğrenci Rehberi
+ * - Sınav grubuna ara sınıfları (5, 6, 7, 9, 10, 11. Sınıf) ve KPSS'yi ekler
+ * - Aynı ekranda Manuel Yazılı Notları (0-100) + Deneme (D/Y -> Net) girişiyle bütünleşik ağırlıklı çalışma programı üretir
+ * - Detaylı Öğrenci Profili (Şube, Risk, Anne/Baba İletişim, Engel Türü, Kardeş Sayısı) + Bulut Arşivi & BEP/PDR ortak köprü
+ * - Her öğrenciye göre farklılaşan yol gösterici Veli & Öğrenci notları + Word (.docx) / A4 Yazdır
+ */
+(function (global) {
+  'use strict';
+
+  const PROF_KEY = 'kr_kocluk_detay_profil_v1';
+  const SUBJS = ['Türkçe', 'Matematik', 'Fen Bilimleri', 'Sosyal / İnkılap', 'İngilizce', 'Din Kültürü'];
+
+  const SUBJ_GUIDE = {
+    'Türkçe': { stu: 'Günde 15 paragraf + 20 dk okuma ile okuduğunu anlama hızını artır.', par: 'Evde günlük 20 dk sessiz okuma saati oluşturarak sözel hızı destekleyin.' },
+    'Matematik': { stu: 'Önce çözümlü 3 örnek incele, ardından kolaydan zora 15–20 soru çöz; yanlışları hata defterine yaz.', par: 'Matematikte hız değil adım adım düzen önemlidir; yapamadığı soruda sabırla destek olun.' },
+    'Fen Bilimleri': { stu: 'Ünite kavram haritası çıkar; deney ve şekilli sorularda önce soru kökünü oku.', par: 'Günlük yaşam olaylarını fen konularıyla ilişkilendirerek merakını canlı tutun.' },
+    'Sosyal / İnkılap': { stu: 'Kronoloji ve neden-sonuç özet kartlarıyla 10 dk günlük tekrar yap.', par: 'Tarih ve gündem üzerine kısa sohbetlerle kalıcı öğrenmeyi pekiştirin.' },
+    'İngilizce': { stu: 'Her gün 10 ünite kelimesini kartlarla tekrar et ve kısa diyalog oku.', par: 'Kelime tekrarlarında küçük sözlü oyunlarla motivasyonunu artırın.' },
+    'Din Kültürü': { stu: 'Temel kavram ve ünite özetlerini haftada 2 kısa tekrar bloğuyla pekiştir.', par: 'Değerler ve kavramlar üzerine kısa sohbetlerle destek olun.' }
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function loadProfiles() {
+    try { return JSON.parse(localStorage.getItem(PROF_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function saveProfiles(obj) {
+    try { localStorage.setItem(PROF_KEY, JSON.stringify(obj)); } catch (_) {}
+  }
+
+  function extendExamSelects() {
+    const extras = ['5. Sınıf', '6. Sınıf', '7. Sınıf', '9. Sınıf', '10. Sınıf', '11. Sınıf', 'KPSS'];
+    document.querySelectorAll('select').forEach(function (sel) {
+      const hasLgs = Array.from(sel.options).some(function (o) { return /LGS/i.test(o.textContent || ''); });
+      if (!hasLgs) return;
+      extras.forEach(function (ex) {
+        if (!Array.from(sel.options).some(function (o) { return (o.value === ex || o.textContent === ex); })) {
+          const opt = document.createElement('option');
+          opt.value = ex;
+          opt.textContent = ex;
+          sel.appendChild(opt);
+        }
+      });
+    });
+  }
+
+  function mount() {
+    const main = document.querySelector('main.shell');
+    if (!main || document.getElementById('krButunlesikPanel')) return;
+
+    extendExamSelects();
+    setTimeout(extendExamSelects, 600);
+
+    const sec = document.createElement('section');
+    sec.id = 'krButunlesikPanel';
+    sec.style.cssText = 'background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:18px;margin:18px 0;box-shadow:0 4px 16px rgba(72,19,50,.05);font-family:system-ui,sans-serif;';
+    sec.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+        '<h2 style="margin:0;font-size:17px;color:#481332;">🧩 Bütünleşik Profil, Manuel Yazılı &amp; Deneme Odaklı Program Stüdyosu</h2>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+          '<a href="ogrenci-arsivi.html" style="padding:6px 11px;border-radius:8px;background:#761c4c;color:#fff;font-size:12px;font-weight:700;text-decoration:none;">☁️ Bulut Arşivi</a>' +
+          '<a href="pdr-ogrenci-merkezi.html" style="padding:6px 11px;border-radius:8px;border:1px solid #761c4c;color:#761c4c;font-size:12px;font-weight:700;text-decoration:none;background:#fff;">🗂️ 360° PDR</a>' +
+          '<a href="otomatik-bep-olusturucu.html" style="padding:6px 11px;border-radius:8px;border:1px solid #d9c3d1;color:#481332;font-size:12px;font-weight:700;text-decoration:none;background:#faeef4;">🧩 BEP / Özel Eğitim</a>' +
+        '</div>' +
+      '</div>' +
+      /* 1) DETAYLI ÖĞRENCİ PROFİLİ */
+      '<details open style="border:1px solid #e8dce4;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff;">' +
+        '<summary style="font-weight:800;color:#481332;cursor:pointer;font-size:14px;">1. Öğrenci Bilgileri, Şube, Risk &amp; Aile Profili (Ortak Kayıt)</summary>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px;">' +
+          '<input id="kbCode" placeholder="Öğrenci Kodu / Adı (ör. OGR-8A-01)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
+          '<select id="kbClass" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
+            ['5/A','5/B','6/A','6/B','7/A','7/B','8/A','8/B','8/C','9/A','9/B','10/A','10/B','11/A','11/B','12/A','12/B'].map(function (c) { return '<option value="' + c + '"' + (c === '8/A' ? ' selected' : '') + '>Şube: ' + c + '</option>'; }).join('') +
+          '</select>' +
+          '<select id="kbTrack" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
+            ['LGS (8. Sınıf)','YKS (12. Sınıf)','5. Sınıf Ara Kademe','6. Sınıf Ara Kademe','7. Sınıf Ara Kademe','9. Sınıf Ara Kademe','10. Sınıf Ara Kademe','11. Sınıf Ara Kademe','KPSS'].map(function (t) { return '<option value="' + t + '">' + t + '</option>'; }).join('') +
+          '</select>' +
+          '<select id="kbRisk" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
+            '<option value="Değerlendirilmedi">Risk: Değerlendirilmedi</option><option value="Düşük">Risk: Düşük</option><option value="Orta">Risk: Orta</option><option value="Yüksek">Risk: Yüksek</option>' +
+          '</select>' +
+          '<select id="kbNeed" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
+            '<option value="Yok / Genel">Engel / Özel Gereksinim: Yok</option><option value="DEHB">DEHB (25 dk Pomodoro)</option><option value="ÖÖG (Disleksi/Diskalkuli)">ÖÖG (20 dk Kısa Blok)</option><option value="Hafif Zihinsel">Hafif Zihinsel (BEP)</option><option value="ZEP / Özel Yetenekli">ZEP / Özel Yetenekli</option>' +
+          '</select>' +
+          '<input id="kbSiblings" type="number" min="0" max="15" placeholder="Kardeş Sayısı" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
+          '<input id="kbParent" placeholder="Anne/Baba İletişim (Opsiyonel)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
+        '</div>' +
+        '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
+          '<button type="button" id="kbSaveProfBtn" style="padding:7px 13px;border-radius:8px;border:none;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">💾 Profili Kaydet (Ortak Depo)</button>' +
+          '<span id="kbSaveMsg" style="font-size:12px;font-weight:700;color:#166534;"></span>' +
+        '</div>' +
+      '</details>' +
+      /* 2) MANUEL YAZILI + DENEME AYNI EKRANDA */
+      '<div style="border:1px solid #e8dce4;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff;">' +
+        '<strong style="color:#481332;font-size:14px;display:block;margin-bottom:8px;">2. Manuel Yazılı Notları (0–100) &amp; Deneme Netleri (Bütünleşik Ağırlıklandırma)</strong>' +
+        '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:12.5px;">' +
+          '<thead><tr style="background:#faeef4;color:#481332;"><th style="padding:6px;text-align:left;">Ders</th><th style="padding:6px;">Yazılı (0–100)</th><th style="padding:6px;">Deneme D</th><th style="padding:6px;">Deneme Y</th><th style="padding:6px;">Net</th><th style="padding:6px;">Öncelik</th></tr></thead>' +
+          '<tbody>' +
+            SUBJS.map(function (s, i) {
+              return '<tr><td style="padding:6px;border-bottom:1px solid #f1e6ed;"><strong>' + esc(s) + '</strong></td>' +
+                '<td style="padding:6px;border-bottom:1px solid #f1e6ed;text-align:center;"><input type="number" min="0" max="100" placeholder="0-100" class="kb-w" data-i="' + i + '" style="width:66px;padding:4px 6px;border:1px solid #d9c3d1;border-radius:6px;" /></td>' +
+                '<td style="padding:6px;border-bottom:1px solid #f1e6ed;text-align:center;"><input type="number" min="0" max="40" value="0" class="kb-d" data-i="' + i + '" style="width:56px;padding:4px 6px;border:1px solid #d9c3d1;border-radius:6px;" /></td>' +
+                '<td style="padding:6px;border-bottom:1px solid #f1e6ed;text-align:center;"><input type="number" min="0" max="40" value="0" class="kb-y" data-i="' + i + '" style="width:56px;padding:4px 6px;border:1px solid #d9c3d1;border-radius:6px;" /></td>' +
+                '<td id="kb_n_' + i + '" style="padding:6px;border-bottom:1px solid #f1e6ed;text-align:center;font-weight:700;">0.00</td>' +
+                '<td id="kb_p_' + i + '" style="padding:6px;border-bottom:1px solid #f1e6ed;text-align:center;font-size:11.5px;font-weight:700;">Dengeli</td></tr>';
+            }).join('') +
+          '</tbody></table></div>' +
+        '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+          '<button type="button" id="kbBuildPlanBtn" style="padding:8px 14px;border-radius:9px;border:none;background:#481332;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">📅 Bütünleşik Program &amp; Kişiye Özel Yol Gösterici Oluştur</button>' +
+          '<button type="button" id="kbPrintBtn" style="padding:8px 13px;border-radius:9px;border:1px solid #761c4c;background:#fff;color:#761c4c;font-size:12.5px;font-weight:700;cursor:pointer;">🖨️ A4 Yazdır / PDF</button>' +
+          '<button type="button" id="kbDocxBtn" style="padding:8px 13px;border-radius:9px;border:1px solid #761c4c;background:#fff;color:#761c4c;font-size:12.5px;font-weight:700;cursor:pointer;">📄 Word (.docx) İndir</button>' +
+        '</div>' +
+      '</div>' +
+      '<div id="kbOutputBox" style="display:none;background:#faeef4;border:1.5px solid #d9b6ca;border-radius:12px;padding:14px;"></div>';
+
+    main.appendChild(sec);
+
+    function evaluate() {
+      let totalNet = 0;
+      const rows = SUBJS.map(function (s, i) {
+        const wRaw = sec.querySelector('.kb-w[data-i="' + i + '"]').value;
+        const w = wRaw === '' ? null : Number(wRaw);
+        const d = Number(sec.querySelector('.kb-d[data-i="' + i + '"]').value) || 0;
+        const y = Number(sec.querySelector('.kb-y[data-i="' + i + '"]').value) || 0;
+        const net = Math.max(0, d - y / 3);
+        totalNet += net;
+        document.getElementById('kb_n_' + i).textContent = net.toFixed(2);
+        const pEl = document.getElementById('kb_p_' + i);
+        let priority = 'Dengeli', color = '#1d4ed8';
+        if ((w !== null && w < 55) || (d > 0 && net < 7)) { priority = '🔴 Kritik Ağırlık'; color = '#b91c1c'; }
+        else if ((w !== null && w < 70) || (d > 0 && net < 12)) { priority = '🟠 Yüksek Ağırlık'; color = '#c2410c'; }
+        else if (w !== null && w >= 85) { priority = '🟢 Güçlü'; color = '#15803d'; }
+        pEl.textContent = priority;
+        pEl.style.color = color;
+        return { subject: s, written: w, net: Number(net.toFixed(2)), priority: priority, isWeak: priority.indexOf('Kritik') >= 0 || priority.indexOf('Yüksek') >= 0 };
+      });
+      return { totalNet: Number(totalNet.toFixed(2)), rows: rows };
+    }
+
+    sec.querySelectorAll('.kb-w,.kb-d,.kb-y').forEach(function (inp) { inp.addEventListener('input', evaluate); });
+
+    document.getElementById('kbSaveProfBtn').addEventListener('click', async function () {
+      const code = (document.getElementById('kbCode').value || '').trim() || 'OGR-8A-01';
+      const cls = document.getElementById('kbClass').value;
+      const prof = {
+        code: code, className: cls, track: document.getElementById('kbTrack').value,
+        risk: document.getElementById('kbRisk').value, need: document.getElementById('kbNeed').value,
+        siblings: document.getElementById('kbSiblings').value, parent: document.getElementById('kbParent').value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+      const all = loadProfiles();
+      all[code.toLowerCase()] = prof;
+      saveProfiles(all);
+      try {
+        if (global.KRPDRStore && typeof global.KRPDRStore.upsertStudent === 'function') {
+          await global.KRPDRStore.upsertStudent({ name: code, className: cls, grade: Number((cls.match(/\d+/) || [8])[0]) });
+        }
+      } catch (_) {}
+      document.getElementById('kbSaveMsg').textContent = '✓ ' + code + ' (' + cls + ') ortak depoya kaydedildi! Bulut Arşivi ve 360° PDR/BEP ile senkronize edilebilir.';
+    });
+
+    function buildOutputHtml() {
+      const ev = evaluate();
+      const code = (document.getElementById('kbCode').value || '').trim() || 'Öğrenci';
+      const cls = document.getElementById('kbClass').value;
+      const track = document.getElementById('kbTrack').value;
+      const need = document.getElementById('kbNeed').value;
+      const blockMin = /ÖÖG/i.test(need) ? 20 : (/DEHB/i.test(need) ? 25 : 35);
+      const weak = ev.rows.filter(function (r) { return r.isWeak; });
+      const focus = weak.length ? weak : ev.rows.slice(0, 2);
+
+      const stuTips = focus.map(function (r) {
+        const g = SUBJ_GUIDE[r.subject] || { stu: 'Günlük kısa tekrar ve düzenli soru çözümü yap.' };
+        return '<li><strong>' + esc(r.subject) + (r.written !== null ? ' (Yazılı: ' + r.written + ')' : '') + ':</strong> ' + esc(g.stu) + '</li>';
+      }).join('');
+      const parTips = focus.map(function (r) {
+        const g = SUBJ_GUIDE[r.subject] || { par: 'Kıyaslama yapmadan düzenli çalışma ortamını destekleyin.' };
+        return '<li><strong>' + esc(r.subject) + ':</strong> ' + esc(g.par) + '</li>';
+      }).join('');
+
+      return '<h3 style="margin:0 0 8px;color:#481332;font-size:15.5px;">📅 ' + esc(code) + ' (' + esc(cls) + ' · ' + esc(track) + ') — Bütünleşik Çalışma Programı &amp; Kişiye Özel Yol Gösterici</h3>' +
+        '<div style="font-size:12.5px;color:#2b2030;margin-bottom:8px;"><strong>Önerilen Etüt Ritmi:</strong> ' + blockMin + ' dk çalışma + 5–10 dk mola (' + esc(need) + ') · <strong>Toplam Deneme Neti:</strong> ' + ev.totalNet + '</div>' +
+        '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px;">' +
+          '<strong>Haftalık Öncelikli Dağılım:</strong> Pazartesi–Cuma her gün okul dersleri aynı gün tekrar + <strong>' + focus.map(function (x) { return esc(x.subject); }).join(', ') + '</strong> ağırlıklı ' + blockMin + ' dk soru/telafi bloğu; Cumartesi genel deneme; Pazar hata defteri &amp; eksik konu telafisi.' +
+        '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;font-size:12.5px;">' +
+          '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;"><strong style="color:#481332;">🎓 ' + esc(code) + ' İçin Kişiye Özel Öğrenci Yol Göstericisi</strong><ul style="margin:6px 0 0;padding-left:18px;">' + stuTips + '</ul></div>' +
+          '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;"><strong style="color:#481332;">👨‍👩‍👧 Veliye Özel Destek Rehberi</strong><ul style="margin:6px 0 0;padding-left:18px;">' + parTips + '</ul></div>' +
+        '</div>';
+    }
+
+    document.getElementById('kbBuildPlanBtn').addEventListener('click', function () {
+      const out = document.getElementById('kbOutputBox');
+      out.style.display = '';
+      out.innerHTML = buildOutputHtml();
+      out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    document.getElementById('kbPrintBtn').addEventListener('click', function () {
+      const html = buildOutputHtml();
+      const w = window.open('', '_blank', 'width=900,height=760');
+      if (!w) { alert('Lütfen açılır pencere izni verin.'); return; }
+      w.document.open();
+      w.document.write('<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>KapsaRota Bütünleşik Çalışma Programı</title><style>@page{size:A4;margin:14mm;}body{font:12.5px/1.55 system-ui,sans-serif;color:#2b2030;}</style></head><body>' + html + '</body></html>');
+      w.document.close();
+      setTimeout(function () { w.focus(); w.print(); }, 250);
+    });
+
+    document.getElementById('kbDocxBtn').addEventListener('click', function () {
+      const html = '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"></head><body>' + buildOutputHtml() + '</body></html>';
+      const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+      const u = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = u; a.download = 'kapsarota-butunlesik-calisma-plani.docx'; a.click(); URL.revokeObjectURL(u);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})(window);
