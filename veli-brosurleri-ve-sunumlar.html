@@ -532,13 +532,27 @@ document.getElementById('copyTopicLink').addEventListener('click',()=>{
 function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
 
 bSheet.innerHTML='<p style="padding:18px;text-align:center;color:#5c4d63">Veli broşürü ve sunum içerikleri yükleniyor…</p>';
-fetch('veli-brosurleri-data.json?v=2').then(r=>{
+fetch('veli-brosurleri-data.json?v=3').then(r=>{
   if(!r.ok) throw new Error('HTTP '+r.status);
   return r.json();
 }).then(data=>{
   PACKS=data.PACKS||{};
   META=data.META||{};
   CROSS_LINKS=data.CROSS_LINKS||{};
+  const chipWrap = document.querySelector('.topic-chips, .chips, #topicChips');
+  if (chipWrap) {
+    Object.keys(PACKS).forEach(k => {
+      if (!chipWrap.querySelector('[data-topic="' + k + '"]')) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip';
+        b.dataset.topic = k;
+        b.textContent = PACKS[k].title + ' (15 Slayt)';
+        b.addEventListener('click', () => { activeTopic = k; slideIdx = 0; syncChips(); renderBrosur(); renderSlide(); });
+        chipWrap.appendChild(b);
+      }
+    });
+  }
   hasUrlTopic=Object.hasOwn(PACKS,urlTopic);
   if(hasUrlTopic) { activeTopic=urlTopic; activeMode='brosur'; }
   else if(savedTopicFromDraft && Object.hasOwn(PACKS,savedTopicFromDraft)) activeTopic=savedTopicFromDraft;
