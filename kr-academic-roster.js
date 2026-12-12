@@ -19,15 +19,15 @@ function item(raw,source,academic=false){
  const code=codeFor(name,group);
  if(!validCode(code))return null;
  const rows=academic?window.KR_CALISMA_UYARILARI.normalize(raw.academicScores).filter(r=>allowedSubject(r.subject)):[];
- return {code,className:group,name:explicit(name)?'':name,rows,source};
+ return {code,className:group,name:explicit(name)?'':name,schoolNo:/^\d{1,8}$/.test(String(raw.schoolNo??''))?String(raw.schoolNo):'',rows,source};
 }
 const subjectNames=['Türkçe','Matematik','Fen Bilimleri','İnkılap Tarihi','Din Kültürü','Din Kültürü ve Ahlak Bilgisi','İngilizce','Sosyal Bilimler','Sosyal Bilgiler','AYT Matematik','Fizik','Kimya','Biyoloji','Edebiyat','Türk Dili ve Edebiyatı','Tarih','Tarih 1','Tarih 2','Coğrafya','Coğrafya 1','Coğrafya 2','Felsefe','Vatandaşlık','Güncel Bilgiler','Hayat Bilgisi','Almanca','Geometri','Bilişim Teknolojileri','Müzik','Görsel Sanatlar','Beden Eğitimi'];
 const allowedSubject=v=>subjectNames.find(x=>norm(x)===norm(v));
 function combine(items){
  const out=new Map();
  for(const x of items.filter(Boolean)){const old=out.get(x.code);if(!old)out.set(x.code,x);
- else if(old.name!==x.name&&old.name&&x.name)throw Error('Aynı kod farklı öğrencilerle eşleşti; listeyi düzeltin.');
- else out.set(x.code,{...old,rows:old.rows.length?old.rows:x.rows});}
+ else if((old.name&&x.name&&norm(old.name)!==norm(x.name))||(old.schoolNo&&x.schoolNo&&old.schoolNo!==x.schoolNo)||(old.className!=='Genel'&&x.className!=='Genel'&&old.className!==x.className))throw Error('Aynı kod farklı öğrencilerle veya sınıflarla eşleşti; listeyi düzeltin.');
+ else out.set(x.code,{...old,className:old.className==='Genel'?x.className:old.className,schoolNo:old.schoolNo||x.schoolNo,rows:old.rows.length?old.rows:x.rows});}
  return [...out.values()].sort((a,b)=>a.className.localeCompare(b.className,'tr',{numeric:true})||a.code.localeCompare(b.code));
 }
 async function localSource(source){
@@ -39,14 +39,14 @@ async function localSource(source){
  if(source==='pdr')return combine(pitems);
  const selected=risk.map(s=>item(s,'risk')).filter(Boolean);
  for(const s of p){if(s.riskFactors?.length||s.riskLevel&&s.riskLevel!=='clean'){const x=item(s,'risk',true);if(x)selected.push(x);}}
- const byCode=new Map(pitems.map(x=>[x.code,x]));
- return combine(selected.map(x=>({...x,rows:byCode.get(x.code)?.rows||x.rows})));
+ const byCode=new Map(combine(pitems).map(x=>[x.code,x]));
+ return combine(selected.map(x=>{const p=byCode.get(x.code);if(p&&((p.schoolNo&&x.schoolNo&&p.schoolNo!==x.schoolNo)||(p.name&&x.name&&norm(p.name)!==norm(x.name))))throw Error('Öğrenci eşleştirmesi belirsiz.');return {...x,rows:p?.rows||x.rows};}));
 }
 function tableRows(rows,group){
  const h=(rows[0]||[]).map(norm), find=(...names)=>h.findIndex(x=>names.includes(x));
- const ci=find('ogrenci kodu','kod','student code'), ni=find('ad soyad','adi soyadi','ad ve soyad','ogrenci','isim'), gi=find('sinif','sube','sinif/sube','sinif / sube');
+ const ci=find('ogrenci kodu','kod','student code'), ni=find('ad soyad','adi soyadi','ad ve soyad','ogrenci','isim'), gi=find('sinif/sube','sinif / sube','sinif'), si=find('sube'), no=find('okul no','ogrenci no','okul numarasi');
  if(ci<0&&ni<0)return null;
- return rows.slice(1).map(r=>item({name:r[ci]||r[ni],className:gi<0?group:r[gi]},'file')).filter(Boolean);
+ return rows.slice(1).map(r=>{const given=String(r[ci]??'').trim();if(given&&!validCode(given.toUpperCase()))throw Error('Geçersiz öğrenci kodu; kod sütununu kontrol edin.');return item({name:given||r[ni],className:gi<0?(si<0?group:r[si]):(si>=0&&/^\d+$/.test(String(r[gi]))?r[gi]+'/'+r[si]:r[gi]),schoolNo:r[no]},'file');}).filter(Boolean);
 }
 function pasted(text,group){
  const lines=String(text).split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
@@ -100,7 +100,7 @@ function mount(host,api){
  }
  function clear(){seq++;items=[];chosen.clear();q('[data-preview]').hidden=true;q('[data-list]').replaceChildren();q('[data-search]').value='';q('[data-paste]').value='';q('[data-file]').value='';}
  function preview(rows){items=rows.slice(0,2000);chosen.clear();q('[data-filter]').replaceChildren(new Option('Tüm sınıflar',''),...Array.from(new Set(items.map(x=>x.className))).map(x=>new Option(x,x)));q('[data-preview]').hidden=false;draw();status(items.length+' öğrenci bulundu. Doğru kayıtları seçin; aynı kod tekrar açılmaz.'+(rows.length>2000?' İlk 2000 kayıt gösterildi.':''));}
- panel.querySelectorAll('[data-source]').forEach(b=>b.onclick=async()=>{clear();if(!confirm('Bu cihazdaki rehberlik listesine erişim yetkiniz var mı? İsimler yalnızca seçim önizlemesinde kullanılır.'))return;const run=seq;try{const rows=await localSource(b.dataset.source);if(run===seq)preview(rows);}catch(_){if(run===seq)status('Yerel öğrenci listesi okunamadı.');}});
+ panel.querySelectorAll('[data-source]').forEach(b=>b.onclick=async()=>{clear();if(!confirm('Bu cihazdaki rehberlik listesine erişim yetkiniz var mı? İsimler yalnızca seçim önizlemesinde kullanılır.'))return;const run=seq;try{const rows=await localSource(b.dataset.source);if(run===seq)preview(rows);}catch(_){if(run===seq)status('Yerel öğrenci listesi okunamadı veya aynı kod birden fazla öğrenciyle eşleşiyor.');}});
  q('[data-clear]').onclick=()=>{clear();status('Seçim temizlendi.');};
  q('[data-filter]').onchange=draw;q('[data-search]').oninput=draw;
  q('[data-all]').onclick=()=>{view().forEach(x=>chosen.add(x.code));draw();};
@@ -120,7 +120,7 @@ function mount(host,api){
   grades=parsed;q('[data-grade-preview]').textContent=grades.length+' geçerli not · '+grades.slice(0,8).map(r=>r.code+' / '+r.subject+' / '+r.grade).join(' · ');q('[data-grade-save]').disabled=!grades.length;status('Not önizlemesini kontrol edin.');
  }catch(e){if(run===gradeSeq)status(e.message);}};
  q('[data-grade-save]').onclick=()=>{if(!grades.length||!confirm('Seçili yazılı notları kaydedilsin mi?'))return;if(api.grades(grades)!==false){status(grades.length+' yazılı notu kaydedildi. Program sekmesinde yeni ağırlıkları inceleyebilirsiniz.');grades=[];q('[data-grade-preview]').textContent='';q('[data-grades]').value='';q('[data-grade-save]').disabled=true;}};
- panel.addEventListener('toggle',()=>{if(!panel.open)clear();});
+ panel.addEventListener('toggle',()=>{if(!panel.open){clear();gradeSeq++;grades=[];q('[data-grades]').value='';q('[data-grade-preview]').textContent='';q('[data-grade-save]').disabled=true;}});
 }
 return {mount,localSource,pasted,gradeRows};
 })();
