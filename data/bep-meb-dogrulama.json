@@ -1693,8 +1693,144 @@
       "code": "COĞ.10.5.2",
       "url": "https://tymm.meb.gov.tr/cografya-dersi/unite/89",
       "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Matematik",
+      "topic": "Temel sayma ilkesi ve basit olasılık hesabı",
+      "code": "MAT.10.5.1",
+      "url": "https://tymm.meb.gov.tr/matematik-dersi/unite/251",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Matematik",
+      "topic": "Fonksiyon kavramı, değer bulma ve grafik okuma",
+      "code": "MAT.10.4.1",
+      "url": "https://tymm.meb.gov.tr/matematik-dersi/unite/250",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Matematik",
+      "topic": "f(x) = ax + b biçimindeki basit doğrusal fonksiyonların tersini ve (f∘g)(x) değerini bulma",
+      "code": "MAT.10.4.5",
+      "url": "https://tymm.meb.gov.tr/matematik-dersi/unite/250",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Mustafa Kemal'in okuduğu 4 temel okul ve fikrini etkileyen şehir/olayları kronolojik eşleştirme",
+      "code": "İTA.8.1.2",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/372",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "1. Dünya Savaşı, Mondros ve yararlı-zararlı cemiyetler",
+      "code": "İTA.8.3.1",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/384",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Millî Mücadele temel kronolojisini sıralama",
+      "code": "İTA.8.3.2",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/384",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Kongreler ve cephelerde neden-sonuç ilişkisi",
+      "code": "İTA.8.3.3",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/384",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Temel ilkeleri günlük/tarihî örneklerle eşleştirme",
+      "code": "İTA.8.4.3",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/386",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Siyasi, hukuk, eğitim ve ekonomik alandaki inkılaplar",
+      "code": "İTA.8.4.2",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/386",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "4",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "Besmele, şükür, hamd ve dua ifadelerini uygun 5 günlük durumla eşleştirme",
+      "code": "DKAB.4.2.3",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/6",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "4",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "İslam'ın temel inanç ve ibadet kavramlarını (namaz, oruç, zekât, hac) tanıma",
+      "code": "DKAB.4.2.4",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/6",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "4",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "İhtiyaç sahibine yardım ve paylaşma davranışlarını 5 senaryoda belirleme",
+      "code": "DKAB.4.4.3",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/44",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "4",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "Canlılara ve doğaya karşı merhamet",
+      "code": "DKAB.4.2.2",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/6",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "6",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "Millî birlik, şehitlik-gazilik saygısı ve ortak değerleri 5 örnekle ilişkilendirme",
+      "code": "DKAB.6.3.4",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/79",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "6",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "Adalet, empati, sorumluluk ve yardımlaşma",
+      "code": "DKAB.6.3.1",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/79",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "8",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "Hz. Muhammed'in hakkı gözetme, danışma (istişare) ve kararlılık örneklerini metinden çıkarma",
+      "code": "DKAB.8.4.3",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/135",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "8",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "Kur'an'ın ana konularını (inanç, ibadet, ahlak, sosyal hayat, kıssalar) ve akla/bilime önemini ayırma",
+      "code": "DKAB.8.4.2",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/135",
+      "checked": "2026-12-13"
     }
   ],
-  "verifiedCount": 209,
+  "verifiedCount": 226,
   "updated": "2026-12-13"
 }
