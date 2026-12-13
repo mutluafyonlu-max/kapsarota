@@ -281,7 +281,17 @@ const reviewed = [
   {grade:"12",course:"Biyoloji",topic:"Genetik mühendisliği, aşı, insülin üretimi ve etik",code:"BİY.12.2.9",url:"https://tymm.meb.gov.tr/biyoloji-dersi/unite/22",checked:"2026-12-13"},
   {grade:"12",course:"Biyoloji",topic:"Tozlaşma, tohum oluşumu ve çimlenme için gerekli 3 koşulu (su, oksijen, uygun sıcaklık — ışık gerekmez) ayırt etme",code:"BİY.12.1.9",url:"https://tymm.meb.gov.tr/biyoloji-dersi/unite/19",checked:"2026-12-13"},
   {grade:"12",course:"Türk Dili ve Edebiyatı",topic:"Paragrafta yapı, ana düşünce ve çıkarım soruları",code:"TDE2.2",url:"https://tymm.meb.gov.tr/turk-dili-ve-edebiyati-dersi/unite/351",checked:"2026-12-13"},
-  {grade:"12",course:"Türk Dili ve Edebiyatı",topic:"Deneme, söylev (nutuk) ve inceleme türleri",code:"TDE2.3",url:"https://tymm.meb.gov.tr/turk-dili-ve-edebiyati-dersi/unite/335",checked:"2026-12-13"}
+  {grade:"12",course:"Türk Dili ve Edebiyatı",topic:"Deneme, söylev (nutuk) ve inceleme türleri",code:"TDE2.3",url:"https://tymm.meb.gov.tr/turk-dili-ve-edebiyati-dersi/unite/335",checked:"2026-12-13"},
+  {grade:"0",course:"Dil ve Erken Okuryazarlık",topic:"İhtiyaç ve duygusunu 2–3 kelimelik cümleyle ifade etme",code:"TAKB.1.a",url:"https://tymm.meb.gov.tr/okul-oncesi/unite/482",checked:"2026-12-13"},
+  {grade:"0",course:"Dil ve Erken Okuryazarlık",topic:"Kısa öyküyü dinleyip görsel eşleştirme",code:"TADB.1.b",url:"https://tymm.meb.gov.tr/okul-oncesi/unite/446",checked:"2026-12-13"},
+  {grade:"0",course:"Dil ve Erken Okuryazarlık",topic:"Dinlediği kısa öyküdeki 'Kim?' ve 'Nerede?' sorularını yanıtlama",code:"TADB.2.c",url:"https://tymm.meb.gov.tr/okul-oncesi/unite/446",checked:"2026-12-13"},
+  {grade:"0",course:"Erken Matematik ve Kavramlar",topic:"1–10 arası ritmik sayma ve nesne eşleştirme",code:"MAB.1.a",url:"https://tymm.meb.gov.tr/okul-oncesi/unite/483",checked:"2026-12-13"},
+  {grade:"3",course:"İngilizce",topic:"Temel selamlaşma ve sınıf içi yönergeler",code:"ENG.3.1.L2",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/765",checked:"2026-12-13"},
+  {grade:"3",course:"İngilizce",topic:"Adını, yaşını ve duygusunu kısa kalıpla söyleme",code:"ENG.3.1.S6",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/765",checked:"2026-12-13"},
+  {grade:"5",course:"İngilizce",topic:"Kısa diyalogda zaman, yer ve kişi bilgisini yakalama",code:"ENG.5.3.L2",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/724",checked:"2026-12-13"},
+  {grade:"6",course:"İngilizce",topic:"Kısa diyalogda zaman, yer ve kişi bilgisini yakalama",code:"ENG.6.4.L2",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/759",checked:"2026-12-13"},
+  {grade:"8",course:"İngilizce",topic:"Kısa diyalogda zaman, yer ve kişi bilgisini yakalama",code:"ENG.8.2.L1",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/715",checked:"2026-12-13"},
+  {grade:"8",course:"İngilizce",topic:"Günlük rutinler, müzik/kitap tercihleri ('prefer ... to ... / be fond of / can't stand') ifadelerini çözme",code:"ENG.8.2.S5",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/715",checked:"2026-12-13"}
 ];
 
 function courseUrl(g, course){
