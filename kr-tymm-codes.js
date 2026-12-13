@@ -321,7 +321,17 @@ const reviewed = [
   {"grade":"4","course":"Beden Eğitimi ve Oyun","topic":"Koşma, sıçrama, denge ve yön değiştirmeyi tek parkurda tamamlama","code":"BEO.4.4.2","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/731","checked":"2026-12-13"},
   {"grade":"5","course":"Beden Eğitimi ve Spor","topic":"Kendi düzeyine uygun ısınma ve esnetme rutini","code":"BES.5.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-temel-egitim/unite/696","checked":"2026-12-13"},
   {"grade":"6","course":"Beden Eğitimi ve Spor","topic":"5 dakikalık tempolu yürüyüş-hafif koşu döngüsünde kendi nefes hızını ayarlama","code":"BES.6.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-temel-egitim/unite/704","checked":"2026-12-13"},
-  {"grade":"8","course":"Beden Eğitimi ve Spor","topic":"Kendi vücut ağırlığıyla 4 temel egzersizi (duvar şınavı, plank, squat, esneme) doğru formda uygulama","code":"BES.8.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-temel-egitim/unite/719","checked":"2026-12-13"}
+  {"grade":"8","course":"Beden Eğitimi ve Spor","topic":"Kendi vücut ağırlığıyla 4 temel egzersizi (duvar şınavı, plank, squat, esneme) doğru formda uygulama","code":"BES.8.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-temel-egitim/unite/719","checked":"2026-12-13"},
+  {"grade":"2","course":"Görsel Sanatlar","topic":"Sıcak (kırmızı-sarı-turuncu) ve soğuk (mavi-yeşil-mor) renkleri ayırma","code":"GS.2.1.1","url":"https://tymm.meb.gov.tr/gorsel-sanatlar-dersi-temel-egitim/unite/829","checked":"2026-12-13"},
+  {"grade":"3","course":"Görsel Sanatlar","topic":"Temel renk ve çizgilerle duygu/düşünce ifade etme","code":"GS.3.1.1","url":"https://tymm.meb.gov.tr/gorsel-sanatlar-dersi-temel-egitim/unite/836","checked":"2026-12-13"},
+  {"grade":"2","course":"Müzik","topic":"Şarkı söylerken bağırmadan, nefes yerlerine uyarak söyleme","code":"MÜZ.2.1.5","url":"https://tymm.meb.gov.tr/muzik-dersi-temel-egitim/unite/636","checked":"2026-12-13"},
+  {"grade":"2","course":"Müzik","topic":"İki ve dört vuruşlu basit ritmi alkışla tekrarlama","code":"MÜZ.2.1.6","url":"https://tymm.meb.gov.tr/muzik-dersi-temel-egitim/unite/636","checked":"2026-12-13"},
+  {"grade":"3","course":"Müzik","topic":"Ses kaynaklarını (doğal/yapay, ince/kalın) ayırt etme","code":"MÜZ.3.1.2","url":"https://tymm.meb.gov.tr/muzik-dersi-temel-egitim/unite/640","checked":"2026-12-13"},
+  {"grade":"3","course":"Müzik","topic":"İki ve dört vuruşlu basit ritmi alkışla tekrarlama","code":"MÜZ.3.1.6","url":"https://tymm.meb.gov.tr/muzik-dersi-temel-egitim/unite/640","checked":"2026-12-13"},
+  {"grade":"1","course":"Beden Eğitimi ve Oyun","topic":"İşaretli alanda çarpışmadan yürüme, yavaş koşma ve durma","code":"BEO.1.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/613","checked":"2026-12-13"},
+  {"grade":"1","course":"Beden Eğitimi ve Oyun","topic":"Çizgi üzerinde yürüme, sıçrama ve tek ayak denge","code":"BEO.1.1.4","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/613","checked":"2026-12-13"},
+  {"grade":"2","course":"Beden Eğitimi ve Oyun","topic":"Çizgi üzerinde yürüme, sıçrama ve tek ayak denge","code":"BEO.2.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/619","checked":"2026-12-13"},
+  {"grade":"3","course":"Beden Eğitimi ve Oyun","topic":"Çizgi üzerinde yürüme, sıçrama ve tek ayak denge","code":"BEO.3.1.2","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/625","checked":"2026-12-13"}
 ];
 
 function courseUrl(g, course){
