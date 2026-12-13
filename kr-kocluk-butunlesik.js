@@ -119,6 +119,22 @@
           '<button type="button" id="kbDocxBtn" style="padding:8px 13px;border-radius:9px;border:1px solid #761c4c;background:#fff;color:#761c4c;font-size:12.5px;font-weight:700;cursor:pointer;">📄 Word (.docx) İndir</button>' +
         '</div>' +
       '</div>' +
+      /* 3) TÜM DERSLERİN KAZANIM TAKİBİ (1–12. SINIF MEB / TYMM) */
+      '<details id="kbKazanimPanel" open style="border:1px solid #e8dce4;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff;">' +
+        '<summary style="cursor:pointer;font-weight:800;color:#481332;font-size:14px;">3. Tüm Derslerin Kazanım Takibi (1–12. Sınıf MEB / TYMM — Tek Tıkla Durum İşaretleme)</summary>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;">' +
+          '<label style="font-size:12px;font-weight:700;color:#5c5161;">Sınıf Düzeyi: ' +
+            '<select id="kbKazGrade" style="padding:6px 8px;border:1px solid #d9c3d1;border-radius:8px;font-size:12.5px;background:#fff;">' +
+              [1,2,3,4,5,6,7,8,9,10,11,12].map(function (g) { return '<option value="' + g + '"' + (g === 8 ? ' selected' : '') + '>' + g + '. Sınıf</option>'; }).join('') +
+            '</select>' +
+          '</label>' +
+          '<input id="kbKazSearch" placeholder="Kazanım veya konu ara (örn. karekök, paragraf)..." style="flex:1;min-width:190px;padding:6px 10px;border:1px solid #d9c3d1;border-radius:8px;font-size:12.5px;" />' +
+          '<span id="kbKazStats" style="font-size:12px;font-weight:700;color:#481332;background:#faeef4;padding:5px 10px;border-radius:999px;">Yükleniyor...</span>' +
+        '</div>' +
+        '<div id="kbKazTabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;"></div>' +
+        '<div id="kbKazList" style="margin-top:8px;max-height:290px;overflow-y:auto;border:1px solid #f1e6ed;border-radius:10px;padding:8px;background:#fffcfd;"></div>' +
+        '<div style="margin-top:6px;font-size:11.5px;color:#5c5161;">İpucu: Kazanımlara tıklayarak durumunu değiştirin (<strong>⬜ Başlanmadı</strong> → <strong>🟠 Çalışılıyor / Eksik</strong> → <strong>✅ Tamamlandı</strong>). <em>Çalışılıyor / Eksik</em> işaretlenen kazanımlar programa ve Word/PDF çıktısına otomatik eklenir.</div>' +
+      '</details>' +
       '<div id="kbOutputBox" style="display:none;background:#faeef4;border:1.5px solid #d9b6ca;border-radius:12px;padding:14px;"></div>';
 
     main.appendChild(sec);
@@ -167,6 +183,134 @@
       document.getElementById('kbSaveMsg').textContent = '✓ ' + code + ' (' + cls + ') ortak depoya kaydedildi! Bulut Arşivi ve 360° PDR/BEP ile senkronize edilebilir.';
     });
 
+    /* ---- TÜM DERSLERİN KAZANIM TAKİBİ MANTIĞI ---- */
+    const KAZ_STORE_KEY = 'kapsarota_kocluk_kazanim_v1';
+    let kazData = null;
+    let activeKazSubj = '';
+
+    function loadKazAll() {
+      try { return JSON.parse(localStorage.getItem(KAZ_STORE_KEY) || '{}') || {}; } catch (_) { return {}; }
+    }
+    function saveKazAll(obj) {
+      try { localStorage.setItem(KAZ_STORE_KEY, JSON.stringify(obj)); } catch (_) {}
+    }
+    function getStudentKazKey() {
+      const code = ((document.getElementById('kbCode') && document.getElementById('kbCode').value) || 'genel').trim().toLowerCase() || 'genel';
+      const gr = (document.getElementById('kbKazGrade') && document.getElementById('kbKazGrade').value) || '8';
+      return code + '__g' + gr;
+    }
+    function getStudentKazMap() {
+      const all = loadKazAll();
+      return all[getStudentKazKey()] || {};
+    }
+    function cycleKazStatus(itemKey) {
+      const all = loadKazAll();
+      const sk = getStudentKazKey();
+      const map = all[sk] || {};
+      const cur = map[itemKey] || 0; // 0: Başlanmadı, 1: Çalışılıyor/Eksik, 2: Tamamlandı
+      map[itemKey] = (cur + 1) % 3;
+      all[sk] = map;
+      saveKazAll(all);
+      renderKazanimUI();
+    }
+
+    function renderKazanimUI() {
+      const tabsEl = document.getElementById('kbKazTabs');
+      const listEl = document.getElementById('kbKazList');
+      const statsEl = document.getElementById('kbKazStats');
+      if (!tabsEl || !listEl || !statsEl) return;
+      if (!kazData || !kazData.grades) {
+        statsEl.textContent = 'Kazanım verisi yükleniyor...';
+        return;
+      }
+      const gr = (document.getElementById('kbKazGrade') && document.getElementById('kbKazGrade').value) || '8';
+      const gObj = kazData.grades[gr] || kazData.grades['8'];
+      const subjects = Object.keys((gObj && gObj.subjects) || {});
+      if (!subjects.length) { listEl.innerHTML = '<div style="font-size:12px;color:#5c5161;">Bu sınıf için kazanım bulunamadı.</div>'; return; }
+      if (!activeKazSubj || subjects.indexOf(activeKazSubj) === -1) activeKazSubj = subjects[0];
+
+      const map = getStudentKazMap();
+      let totalAll = 0, doneAll = 0, focusAll = 0;
+      subjects.forEach(function (subj) {
+        (gObj.subjects[subj] || []).forEach(function (txt, idx) {
+          totalAll++;
+          const st = map[subj + '::' + idx] || 0;
+          if (st === 2) doneAll++;
+          else if (st === 1) focusAll++;
+        });
+      });
+      const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+      statsEl.textContent = '✅ ' + doneAll + '/' + totalAll + ' (%' + pct + ') · 🟠 Öncelikli: ' + focusAll;
+
+      tabsEl.innerHTML = subjects.map(function (subj) {
+        const items = gObj.subjects[subj] || [];
+        let fCnt = 0, dCnt = 0;
+        items.forEach(function (_, idx) {
+          const st = map[subj + '::' + idx] || 0;
+          if (st === 1) fCnt++;
+          else if (st === 2) dCnt++;
+        });
+        const isAct = subj === activeKazSubj;
+        return '<button type="button" class="kb-kaz-tab" data-subj="' + esc(subj) + '" style="padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid ' + (isAct ? '#761c4c' : '#d9c3d1') + ';background:' + (isAct ? '#761c4c' : '#fff') + ';color:' + (isAct ? '#fff' : '#481332') + ';">' +
+          esc(subj) + ' <span style="opacity:.85;font-weight:600;">(' + dCnt + '/' + items.length + (fCnt ? ' · 🟠' + fCnt : '') + ')</span></button>';
+      }).join('');
+
+      tabsEl.querySelectorAll('.kb-kaz-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeKazSubj = btn.getAttribute('data-subj');
+          renderKazanimUI();
+        });
+      });
+
+      const q = ((document.getElementById('kbKazSearch') && document.getElementById('kbKazSearch').value) || '').trim().toLowerCase();
+      const curItems = gObj.subjects[activeKazSubj] || [];
+      const filtered = curItems.map(function (txt, idx) { return { txt: txt, idx: idx }; }).filter(function (o) {
+        return !q || o.txt.toLowerCase().indexOf(q) >= 0;
+      });
+      if (!filtered.length) {
+        listEl.innerHTML = '<div style="font-size:12px;color:#5c5161;padding:6px;">Aramayla eşleşen kazanım bulunamadı.</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(function (o) {
+        const k = activeKazSubj + '::' + o.idx;
+        const st = map[k] || 0;
+        const badge = st === 2 ? '✅ Tamamlandı' : (st === 1 ? '🟠 Çalışılıyor / Eksik' : '⬜ Başlanmadı');
+        const bg = st === 2 ? '#ecfdf5' : (st === 1 ? '#fff7ed' : '#fff');
+        const brd = st === 2 ? '#86efac' : (st === 1 ? '#fdba74' : '#e8dce4');
+        const clr = st === 2 ? '#166534' : (st === 1 ? '#c2410c' : '#5c5161');
+        return '<div class="kb-kaz-row" data-k="' + esc(k) + '" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;margin-bottom:5px;border-radius:8px;border:1px solid ' + brd + ';background:' + bg + ';cursor:pointer;font-size:12.2px;">' +
+          '<span style="color:#2b2030;line-height:1.35;">' + esc(o.txt) + '</span>' +
+          '<span style="white-space:nowrap;font-size:11.5px;font-weight:700;color:' + clr + ';">' + badge + '</span>' +
+        '</div>';
+      }).join('');
+
+      listEl.querySelectorAll('.kb-kaz-row').forEach(function (row) {
+        row.addEventListener('click', function () { cycleKazStatus(row.getAttribute('data-k')); });
+      });
+    }
+
+    function syncGradeFromClass() {
+      const cls = (document.getElementById('kbClass') && document.getElementById('kbClass').value) || '';
+      const m = cls.match(/^(\d+)/);
+      if (m && document.getElementById('kbKazGrade')) {
+        document.getElementById('kbKazGrade').value = m[1];
+        activeKazSubj = '';
+        renderKazanimUI();
+      }
+    }
+    if (document.getElementById('kbClass')) document.getElementById('kbClass').addEventListener('change', syncGradeFromClass);
+    if (document.getElementById('kbCode')) document.getElementById('kbCode').addEventListener('change', renderKazanimUI);
+    if (document.getElementById('kbKazGrade')) document.getElementById('kbKazGrade').addEventListener('change', function () { activeKazSubj = ''; renderKazanimUI(); });
+    if (document.getElementById('kbKazSearch')) document.getElementById('kbKazSearch').addEventListener('input', renderKazanimUI);
+
+    fetch('data/kademe-kazanimlari.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { kazData = j; renderKazanimUI(); })
+      .catch(function () {
+        const statsEl = document.getElementById('kbKazStats');
+        if (statsEl) statsEl.textContent = 'Kazanım verisi yüklenemedi.';
+      });
+
     function buildOutputHtml() {
       const ev = evaluate();
       const code = (document.getElementById('kbCode').value || '').trim() || 'Öğrenci';
@@ -212,12 +356,39 @@
         qualHtml = '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #d9b6ca;"><strong>🎯 Nitelikli (Sınavlı) Lise Hedefi Aktif — Yakın Okullar (' + esc(city + ' / ' + dist) + '):</strong> ' + esc(schoolSuggest) + '</div>';
       }
 
+      /* Seçili / Çalışılıyor kazanımları programa dahil et */
+      let kazHtml = '';
+      if (kazData && kazData.grades) {
+        const gr = (document.getElementById('kbKazGrade') && document.getElementById('kbKazGrade').value) || '8';
+        const gObj = kazData.grades[gr];
+        const map = getStudentKazMap();
+        const focusKaz = [];
+        let doneCnt = 0, totCnt = 0;
+        if (gObj && gObj.subjects) {
+          Object.keys(gObj.subjects).forEach(function (subj) {
+            (gObj.subjects[subj] || []).forEach(function (txt, idx) {
+              totCnt++;
+              const st = map[subj + '::' + idx] || 0;
+              if (st === 2) doneCnt++;
+              else if (st === 1) focusKaz.push('<li><strong>' + esc(subj) + ':</strong> ' + esc(txt) + '</li>');
+            });
+          });
+        }
+        if (focusKaz.length || doneCnt > 0) {
+          kazHtml = '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px;">' +
+            '<strong style="color:#481332;">📚 ' + esc(gr) + '. Sınıf Kazanım Takibi (Tamamlanan: ' + doneCnt + '/' + totCnt + ')</strong>' +
+            (focusKaz.length ? '<ul style="margin:6px 0 0;padding-left:18px;">' + focusKaz.slice(0, 10).join('') + '</ul>' : '<div style="margin-top:4px;color:#166534;">Öncelikli eksik kazanım işaretlenmedi; tamamlanan kazanımlar takip ediliyor.</div>') +
+          '</div>';
+        }
+      }
+
       return '<h3 style="margin:0 0 8px;color:#481332;font-size:15.5px;">📅 ' + esc(code) + ' (' + esc(cls) + ' · ' + esc(track) + ') — Bütünleşik Çalışma Programı &amp; Kişiye Özel Yol Gösterici</h3>' +
         '<div style="font-size:12.5px;color:#2b2030;margin-bottom:8px;"><strong>Önerilen Etüt Ritmi:</strong> ' + blockMin + ' dk çalışma + 5–10 dk mola (' + esc(need) + ') · <strong>Toplam Deneme Neti:</strong> ' + ev.totalNet + ' · <strong>OBP:</strong> ' + obp + '</div>' +
         '<div style="background:#fff;border:1.5px solid #761c4c;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px;color:#2b2030;">' +
           '<div><strong>🏫 Yerel Yerleştirme (OBP ' + obp + ' · ' + esc(city + ' / ' + dist) + '):</strong> ' + esc(yerelText) + '</div>' +
           qualHtml +
         '</div>' +
+        kazHtml +
         '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px;">' +
           '<strong>Haftalık Öncelikli Dağılım:</strong> Pazartesi–Cuma her gün okul dersleri aynı gün tekrar + <strong>' + focus.map(function (x) { return esc(x.subject); }).join(', ') + '</strong> ağırlıklı ' + blockMin + ' dk soru/telafi bloğu; Cumartesi genel deneme; Pazar hata defteri &amp; eksik konu telafisi.' +
         '</div>' +
