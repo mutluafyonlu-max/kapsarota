@@ -310,7 +310,18 @@ const reviewed = [
   {"grade":"9","course":"Görsel Sanatlar / Müzik","topic":"Farklı boya/çizim tekniklerini güvenli kullanma","code":"GS.9.1.2","url":"https://tymm.meb.gov.tr/gorsel-sanatlar-dersi/unite/567","checked":"2026-12-13"},
   {"grade":"9","course":"Beden Eğitimi ve Spor","topic":"Kendi düzeyine uygun ısınma ve esnetme rutini","code":"BES.9.1.2","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-dersi/unite/601","checked":"2026-12-13"},
   {"grade":"9","course":"Beden Eğitimi ve Spor","topic":"Esneklik, denge ve mekik/plank gibi 3 temel fiziksel uygunluk ölçütünü kendi gelişimiyle izleme","code":"BES.9.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-dersi/unite/601","checked":"2026-12-13"},
-  {"grade":"10","course":"Beden Eğitimi ve Spor","topic":"Haftalık egzersiz programında kardiyo, temel kuvvet ve esnetme günlerini dengeli planlama","code":"BES.10.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-dersi/unite/604","checked":"2026-12-13"}
+  {"grade":"10","course":"Beden Eğitimi ve Spor","topic":"Haftalık egzersiz programında kardiyo, temel kuvvet ve esnetme günlerini dengeli planlama","code":"BES.10.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-dersi/unite/604","checked":"2026-12-13"},
+  {"grade":"4","course":"Görsel Sanatlar","topic":"Basit bir küre veya silindir çiziminde ışık yönüne göre gölgeleme yapma","code":"GS.4.1.1","url":"https://tymm.meb.gov.tr/gorsel-sanatlar-dersi-temel-egitim/unite/888","checked":"2026-12-13"},
+  {"grade":"4","course":"Görsel Sanatlar","topic":"Temel renk ve çizgilerle duygu/düşünce ifade etme","code":"GS.4.1.2","url":"https://tymm.meb.gov.tr/gorsel-sanatlar-dersi-temel-egitim/unite/888","checked":"2026-12-13"},
+  {"grade":"5","course":"Görsel Sanatlar","topic":"Farklı boya/çizim tekniklerini güvenli kullanma","code":"GS.5.4.1","url":"https://tymm.meb.gov.tr/gorsel-sanatlar-dersi-temel-egitim/unite/898","checked":"2026-12-13"},
+  {"grade":"7","course":"Görsel Sanatlar","topic":"Oran, perspektif veya renk uyumunu çalışmada uygulama","code":"GS.7.1.1","url":"https://tymm.meb.gov.tr/gorsel-sanatlar-dersi-temel-egitim/unite/909","checked":"2026-12-13"},
+  {"grade":"8","course":"Görsel Sanatlar","topic":"Oran, perspektif veya renk uyumunu çalışmada uygulama","code":"GS.8.1.1","url":"https://tymm.meb.gov.tr/gorsel-sanatlar-dersi-temel-egitim/unite/916","checked":"2026-12-13"},
+  {"grade":"6","course":"Müzik","topic":"İstiklâl Marşı ve temel marş/şarkıları doğru söyleme","code":"MÜZ.6.1.1","url":"https://tymm.meb.gov.tr/muzik-dersi-temel-egitim/unite/661","checked":"2026-12-13"},
+  {"grade":"6","course":"Müzik","topic":"Temel nota değerleri ve dinamik işaretleri tanıma","code":"MÜZ.6.1.6","url":"https://tymm.meb.gov.tr/muzik-dersi-temel-egitim/unite/661","checked":"2026-12-13"},
+  {"grade":"4","course":"Beden Eğitimi ve Oyun","topic":"Koşma, sıçrama, denge ve yön değiştirmeyi tek parkurda tamamlama","code":"BEO.4.4.2","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/731","checked":"2026-12-13"},
+  {"grade":"5","course":"Beden Eğitimi ve Spor","topic":"Kendi düzeyine uygun ısınma ve esnetme rutini","code":"BES.5.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-temel-egitim/unite/696","checked":"2026-12-13"},
+  {"grade":"6","course":"Beden Eğitimi ve Spor","topic":"5 dakikalık tempolu yürüyüş-hafif koşu döngüsünde kendi nefes hızını ayarlama","code":"BES.6.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-temel-egitim/unite/704","checked":"2026-12-13"},
+  {"grade":"8","course":"Beden Eğitimi ve Spor","topic":"Kendi vücut ağırlığıyla 4 temel egzersizi (duvar şınavı, plank, squat, esneme) doğru formda uygulama","code":"BES.8.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-spor-temel-egitim/unite/719","checked":"2026-12-13"}
 ];
 
 function courseUrl(g, course){
