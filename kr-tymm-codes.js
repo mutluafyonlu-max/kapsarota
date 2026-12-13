@@ -331,7 +331,18 @@ const reviewed = [
   {"grade":"1","course":"Beden Eğitimi ve Oyun","topic":"İşaretli alanda çarpışmadan yürüme, yavaş koşma ve durma","code":"BEO.1.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/613","checked":"2026-12-13"},
   {"grade":"1","course":"Beden Eğitimi ve Oyun","topic":"Çizgi üzerinde yürüme, sıçrama ve tek ayak denge","code":"BEO.1.1.4","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/613","checked":"2026-12-13"},
   {"grade":"2","course":"Beden Eğitimi ve Oyun","topic":"Çizgi üzerinde yürüme, sıçrama ve tek ayak denge","code":"BEO.2.1.1","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/619","checked":"2026-12-13"},
-  {"grade":"3","course":"Beden Eğitimi ve Oyun","topic":"Çizgi üzerinde yürüme, sıçrama ve tek ayak denge","code":"BEO.3.1.2","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/625","checked":"2026-12-13"}
+  {"grade":"3","course":"Beden Eğitimi ve Oyun","topic":"Çizgi üzerinde yürüme, sıçrama ve tek ayak denge","code":"BEO.3.1.2","url":"https://tymm.meb.gov.tr/beden-egitimi-ve-oyun-dersi/unite/625","checked":"2026-12-13"},
+  {"grade":"5","course":"Bilişim Teknolojileri ve Yazılım","topic":"Temel donanım/yazılım ve dosya klasör düzeni","code":"BTY.5.1.6","url":"https://tymm.meb.gov.tr/bilisim-teknolojileri-ve-yazilim-dersi/unite/674","checked":"2026-12-13"},
+  {"grade":"5","course":"Bilişim Teknolojileri ve Yazılım","topic":"Klasör oluşturma, dosya adlandırma ve temel klavye kısayollarını (Ctrl+C/V/Z/S) kullanma","code":"BTY.5.1.6","url":"https://tymm.meb.gov.tr/bilisim-teknolojileri-ve-yazilim-dersi/unite/674","checked":"2026-12-13"},
+  {"grade":"5","course":"Bilişim Teknolojileri ve Yazılım","topic":"İnternet etiği ve kaynak gösterme bilinci","code":"BTY.5.4.1","url":"https://tymm.meb.gov.tr/bilisim-teknolojileri-ve-yazilim-dersi/unite/677","checked":"2026-12-13"},
+  {"grade":"6","course":"Bilişim Teknolojileri ve Yazılım","topic":"Güçlü parola, kişisel veri ve siber zorbalıktan korunma","code":"BTY.6.4.1","url":"https://tymm.meb.gov.tr/bilisim-teknolojileri-ve-yazilim-dersi/unite/685","checked":"2026-12-13"},
+  {"grade":"6","course":"Bilişim Teknolojileri ve Yazılım","topic":"Sahte çekiliş/şifre sıfırlama bağlantısı ile gerçek site adresini ayırt etme","code":"BTY.6.4.3","url":"https://tymm.meb.gov.tr/bilisim-teknolojileri-ve-yazilim-dersi/unite/685","checked":"2026-12-13"},
+  {"grade":"6","course":"Bilişim Teknolojileri ve Yazılım","topic":"İnternet etiği ve kaynak gösterme bilinci","code":"BTY.6.4.2","url":"https://tymm.meb.gov.tr/bilisim-teknolojileri-ve-yazilim-dersi/unite/685","checked":"2026-12-13"},
+  {"grade":"7","course":"Teknoloji ve Tasarım","topic":"Günlük yaşamda bir tasarım ihtiyacını belirleme","code":"TT.7.3.1","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1439","checked":"2026-12-13"},
+  {"grade":"7","course":"Teknoloji ve Tasarım","topic":"Doğadaki bir canlı/yapı özelliğinden (ör. dulavrat otu → cırt cırt) tasarım fikri geliştirme","code":"TT.7.6.1","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1442","checked":"2026-12-13"},
+  {"grade":"8","course":"Teknoloji ve Tasarım","topic":"Günlük yaşamda bir tasarım ihtiyacını belirleme","code":"TT.8.7.1","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1452","checked":"2026-12-13"},
+  {"grade":"8","course":"Teknoloji ve Tasarım","topic":"Engelli erişimine uygun (rampa eğimi, geniş kapı, dokunsal zemin) 1 sınıf/park krokisi çizme","code":"TT.8.7.1","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1452","checked":"2026-12-13"},
+  {"grade":"8","course":"Teknoloji ve Tasarım","topic":"Ürüne uygun ve geri dönüştürülebilir malzeme seçimi","code":"TT.8.7.2","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1452","checked":"2026-12-13"}
 ];
 
 function courseUrl(g, course){
