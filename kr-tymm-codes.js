@@ -291,7 +291,17 @@ const reviewed = [
   {grade:"5",course:"İngilizce",topic:"Kısa diyalogda zaman, yer ve kişi bilgisini yakalama",code:"ENG.5.3.L2",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/724",checked:"2026-12-13"},
   {grade:"6",course:"İngilizce",topic:"Kısa diyalogda zaman, yer ve kişi bilgisini yakalama",code:"ENG.6.4.L2",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/759",checked:"2026-12-13"},
   {grade:"8",course:"İngilizce",topic:"Kısa diyalogda zaman, yer ve kişi bilgisini yakalama",code:"ENG.8.2.L1",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/715",checked:"2026-12-13"},
-  {grade:"8",course:"İngilizce",topic:"Günlük rutinler, müzik/kitap tercihleri ('prefer ... to ... / be fond of / can't stand') ifadelerini çözme",code:"ENG.8.2.S5",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/715",checked:"2026-12-13"}
+  {grade:"8",course:"İngilizce",topic:"Günlük rutinler, müzik/kitap tercihleri ('prefer ... to ... / be fond of / can't stand') ifadelerini çözme",code:"ENG.8.2.S5",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/715",checked:"2026-12-13"},
+  {grade:"9",course:"Din Kültürü ve Ahlak Bilgisi",topic:"Ünite temel inanç, ibadet ve ahlak kavramları",code:"DKAB.9.5.1",url:"https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi-2/unite/143",checked:"2026-12-13"},
+  {grade:"10",course:"Din Kültürü ve Ahlak Bilgisi",topic:"Aile bağları, akraba ziyareti (sıla-i rahim), komşu hakkı ve çevre ahlakını 6 örnekle eşleştirme",code:"DKAB.10.4.1",url:"https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi-2/unite/147",checked:"2026-12-13"},
+  {grade:"11",course:"Din Kültürü ve Ahlak Bilgisi",topic:"Bilim, sanat ve medeniyet katkılarını tanıma",code:"DKAB.11.2.2",url:"https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi-2/unite/150",checked:"2026-12-13"},
+  {grade:"11",course:"Din Kültürü ve Ahlak Bilgisi",topic:"Ünite temel inanç, ibadet ve ahlak kavramları",code:"DKAB.11.2.1",url:"https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi-2/unite/150",checked:"2026-12-13"},
+  {grade:"12",course:"Din Kültürü ve Ahlak Bilgisi",topic:"İnsan hakları, adalet ve toplumsal sorumluluk",code:"DKAB.12.2.3",url:"https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi-2/unite/155",checked:"2026-12-13"},
+  {grade:"2",course:"İngilizce",topic:"Temel selamlaşma ve sınıf içi yönergeler",code:"ENG.2.1.S5",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/629",checked:"2026-12-13"},
+  {grade:"2",course:"İngilizce",topic:"Adını, yaşını ve duygusunu kısa kalıpla söyleme",code:"ENG.2.1.S6",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/629",checked:"2026-12-13"},
+  {grade:"4",course:"İngilizce",topic:"Temel selamlaşma ve sınıf içi yönergeler",code:"ENG.4.2.L2",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/639",checked:"2026-12-13"},
+  {grade:"4",course:"İngilizce",topic:"'I can / I can't' kalıbıyla 6 temel beceriyi ('swim, ride a bike, sing' vb.) ifade etme",code:"ENG.4.3.L2",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/648",checked:"2026-12-13"},
+  {grade:"7",course:"İngilizce",topic:"Kısa diyalogda zaman, yer ve kişi bilgisini yakalama",code:"ENG.7.4.P1",url:"https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/745",checked:"2026-12-13"}
 ];
 
 function courseUrl(g, course){
