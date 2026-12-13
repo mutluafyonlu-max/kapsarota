@@ -19,12 +19,82 @@ function gradeTag(g){
 
 // Only explicit, reviewed relationships are shown. Local IDs never imply official alignment.
 const reviewed = [
-  {grade:'5',course:'Matematik',topic:'7–9 basamaklı sayıları milyonlar-binler-birler bölüğüne ayırıp okuma',code:'MAT.5.1.1'},
-  {grade:'5',course:'Matematik',topic:'Çok adımlı günlük yaşam problemlerini çözme',code:'MAT.5.1.2'}
+  {grade:'5',course:'Matematik',topic:'7–9 basamaklı sayıları milyonlar-binler-birler bölüğüne ayırıp okuma',code:'MAT.5.1.1',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/447',checked:'2026-12-13'},
+  {grade:'5',course:'Matematik',topic:'Çok adımlı günlük yaşam problemlerini çözme',code:'MAT.5.1.2',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/447',checked:'2026-12-13'},
+  {grade:'5',course:'Matematik',topic:'Birim, denk ve bileşik kesirleri modelleme',code:'MAT.5.1.3',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/449',checked:'2026-12-13'},
+  {grade:'5',course:'Matematik',topic:'Ondalık gösterim ve temel yüzde (%10, %25, %50)',code:'MAT.5.1.3',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/449',checked:'2026-12-13'},
+  {grade:'5',course:'Matematik',topic:'Paydası 10, 20, 25, 50, 100 olan kesirleri ondalık ve yüzdeyle eşleştirme',code:'MAT.5.1.3',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/449',checked:'2026-12-13'},
+  {grade:'5',course:'Matematik',topic:'Parantez içeren 2 adımlı doğal sayı işlemlerini sırasıyla çözme',code:'MAT.5.2.2',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/450',checked:'2026-12-13'},
+  {grade:'5',course:'Matematik',topic:'Sayı ve şekil örüntüsünün kuralını bulup devam ettirme',code:'MAT.5.2.3',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/450',checked:'2026-12-13'},
+  {grade:'5',course:'Matematik',topic:'Açı türleri, üçgen-dörtgen özellikleri ve çevre/alan',code:'MAT.5.3.2',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/448',checked:'2026-12-13'},
+  {grade:'5',course:'Türkçe',topic:'120–140 kelimelik metni noktalama vurgusuyla akıcı okuma',code:'T.O.5.2',url:'https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/54',checked:'2026-12-13'},
+  {grade:'5',course:'Türkçe',topic:'Bağlamdan sözcük, deyim ve atasözü anlamı çıkarma',code:'T.Y.5.13',url:'https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/54',checked:'2026-12-13'},
+  {grade:'5',course:'Türkçe',topic:'Dinlediği metinden 3 anahtar not çıkarıp sunma',code:'T.K.5.1',url:'https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/54',checked:'2026-12-13'},
+  {grade:'5',course:'Türkçe',topic:'Planlı giriş-gelişme-sonuç paragrafı yazma',code:'T.Y.5.1',url:'https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/54',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:'0–10 arası rakamları okuma, yazma ve nesneyle eşleştirme',code:'MAT.1.1.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/45',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:'1–20 arası doğal sayıları okuma, yazma ve sıralama',code:'MAT.1.1.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/45',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:'20 içinde az-çok, büyük-küçük ve sayı sıralama',code:'MAT.1.1.4',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/45',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:"Küp, silindir, küre modelleri ve 3'lü şekil örüntüsü kurma",code:'MAT.1.1.6',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/45',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:'Standart olmayan birimlerle (karış, adım) ölçme',code:'MAT.1.1.8',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/86',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:'1, 5, 10 ve 20 TL banknot/madeni paraları tanıma',code:'MAT.1.1.9',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/95',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:"Toplamı 20'yi geçmeyen eldesiz toplama",code:'MAT.1.2.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:'20 içinde onluk bozmadan çıkarma',code:'MAT.1.2.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:'20 içinde somut görselle tek adımlı toplama/çıkarma problemi',code:'MAT.1.2.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:'10 içinde somut nesneyle verilmeyen toplananı bulma',code:'MAT.1.2.4',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99',checked:'2026-12-13'},
+  {grade:'1',course:'Matematik',topic:'Aynı 3 sayıyla (ör. 3, 5, 8) toplama ve çıkarma bağı kurma',code:'MAT.1.2.4',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Verilen sözcükte hedef sesin yerini (baş-orta-son) belirleme',code:'T.D.1.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Sınıf içi konuşmada söz alarak dinleme kuralına uyma',code:'T.D.1.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Sesleri tanıma ve harf-ses eşleştirme',code:'T.D.1.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Resimden hareketle öykü konusunu tahmin etme',code:'T.D.1.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Açık ve kapalı heceleri birleştirip okuma',code:'T.O.1.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'İki ve üç heceli 10 temel sözcüğü birleştirerek okuma',code:'T.O.1.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'3–4 sözcüklü basit cümleleri anlamlı biçimde okuma',code:'T.O.1.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Kısa 20–30 kelimelik metni okuma',code:'T.O.1.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Kılavuz çizgili deftere kısa cümle yazma',code:'T.Y.1.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Söylenen 8 iki heceli sözcüğü bakmadan yazma',code:'T.Y.1.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Cümle yazarken sözcükler arasında bir parmak boşluk bırakma',code:'T.Y.1.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'},
+  {grade:'1',course:'Türkçe',topic:'Cümle başında büyük harf ve sonunda nokta kullanımı',code:'T.Y.1.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265',checked:'2026-12-13'}
 ];
+
+function courseUrl(g, course){
+  const gs = String(g || '');
+  const c = norm(course);
+  if(gs === '0') return 'https://tymm.meb.gov.tr/ogretim-programlari/okul-oncesi';
+  if(gs.startsWith('oe')) return 'https://orgm.meb.gov.tr/';
+  if(gs.startsWith('mtal')) return 'https://meslek.eba.gov.tr/';
+  const n = Number(gs);
+  if(n >= 1 && n <= 4){
+    if(c.includes('türkçe')) return 'https://tymm.meb.gov.tr/ogretim-programlari/ders/ilkokul-turkce-dersi';
+    if(c.includes('matematik')) return 'https://tymm.meb.gov.tr/ogretim-programlari/ders/ilkokul-matematik-dersi';
+    if(c.includes('hayat')) return 'https://tymm.meb.gov.tr/ogretim-programlari/ders/hayat-bilgisi-dersi';
+    if(c.includes('fen')) return 'https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi';
+    return 'https://tymm.meb.gov.tr/ogretim-programlari/temel-egitim';
+  }
+  if(n >= 5 && n <= 8){
+    if(c.includes('türkçe')) return 'https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi';
+    if(c.includes('matematik')) return 'https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi';
+    if(c.includes('fen')) return 'https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi';
+    if(c.includes('sosyal')) return 'https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi';
+    return 'https://tymm.meb.gov.tr/ogretim-programlari/temel-egitim';
+  }
+  if(n >= 9 && n <= 12) return 'https://tymm.meb.gov.tr/ogretim-programlari/ortaogretim';
+  return 'https://tymm.meb.gov.tr/';
+}
+
+if(typeof fetch === 'function'){
+  fetch('data/bep-meb-dogrulama.json').then(r=>r.ok?r.json():null).then(j=>{
+    if(!j || !Array.isArray(j.verified)) return;
+    j.verified.forEach(v=>{
+      if(!reviewed.some(x=>x.grade===String(v.grade)&&x.course===v.course&&x.topic===v.topic)){
+        reviewed.push(v);
+      }
+    });
+  }).catch(()=>{});
+}
+
 function reference(g, course, topic){
   const item=reviewed.find(x=>x.grade===String(g)&&x.course===course&&x.topic===topic);
-  return item ? {...item,url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/447?kod=D3.3',checked:'2026-12-12'} : null;
+  return item ? {...item,url:item.url||courseUrl(g,course),checked:item.checked||'2026-12-13'} : null;
 }
 function makeCode(g,course,idx,domain,topic){
   const ref=reference(g,course,topic);
@@ -154,7 +224,7 @@ function weekDetail(item, slotIdx, slotTotal, weekNo, courseName, grade){
 }
 
 global.KR_TYMM = {
-  code: makeCode, reference,
+  code: makeCode, reference, courseUrl,
   weekDetail: weekDetail,
   gradeTag: gradeTag
 };

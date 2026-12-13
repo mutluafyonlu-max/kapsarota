@@ -1258,10 +1258,11 @@ function renderSkills(){
       const a=document.createElement('a');a.href=ref.url;a.target='_blank';a.rel='noopener';a.textContent=ref.code+' · MEB kaynağı ↗';
       row.querySelector('.skill-tag').replaceChildren(a);
     }
+    const fallbackUrl=window.KR_TYMM?.courseUrl?.(gVal,aVal)||'https://tymm.meb.gov.tr/';
     const target=document.createElement('button');target.type='button';target.textContent='Dönem izlemi';
-    target.onclick=()=>window.dispatchEvent(new CustomEvent('kr-target',{detail:{topic:gVal+' / '+aVal+' / '+item[1],ref:ref?.code||'',url:ref?.url||'https://tymm.meb.gov.tr/'}}));
+    target.onclick=()=>window.dispatchEvent(new CustomEvent('kr-target',{detail:{topic:gVal+' / '+aVal+' / '+item[1],ref:ref?.code||'',url:ref?.url||fallbackUrl}}));
     const text=row.querySelector('.skill-text');
-    if(!ref){const source=document.createElement('a');source.href='https://tymm.meb.gov.tr/';source.target='_blank';source.rel='noopener';source.textContent='Yerel beceri · resmî eşleştirme bekliyor · MEB ↗';text.append(source)}
+    if(!ref){const source=document.createElement('a');source.href=fallbackUrl;source.target='_blank';source.rel='noopener';source.textContent='Yerel beceri · resmî eşleştirme bekliyor · MEB ('+aVal+') ↗';text.append(source)}
     text.append(target);
     const decision=document.createElement('label');
     decision.className='kr-decision';
