@@ -329,6 +329,14 @@ controls.forEach(el=>el.addEventListener('change',()=>{
  if(el.closest('#kr-secondary'))window.scrollBy({top:el.getBoundingClientRect().top-y,behavior:'instant'});
  try{if(el.value)localStorage.setItem(key,el.value);else localStorage.removeItem(key)}catch{}
 }));
+const brand=q('header a.brand');
+if(brand){
+ brand.title='Ana sayfa · Tüm roller';
+ brand.addEventListener('click',()=>{
+  try{localStorage.removeItem(key)}catch{}
+  show('');
+ });
+}
 function restore(){let id='';try{id=localStorage.getItem(key)||''}catch{}show(id)}
 restore();window.addEventListener('pageshow',restore);
 q('.kr-start').hidden=false;q('#kr-secondary').hidden=false;
