@@ -91,7 +91,27 @@ const reviewed = [
   {grade:'9',course:'Matematik',topic:'Doğrusal ilişki ve grafik yorumlama',code:'MAT.9.2.1',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/23',checked:'2026-12-13'},
   {grade:'9',course:'Matematik',topic:'Birinci dereceden denklem ve eşitsizlik çözme',code:'MAT.9.2.3',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/23',checked:'2026-12-13'},
   {grade:'9',course:'Matematik',topic:'2x + y = 10 ve x − y = 2 biçimindeki basit iki bilinmeyenli sistemleri yok etme yöntemiyle çözme',code:'MAT.9.2.3',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/23',checked:'2026-12-13'},
-  {grade:'9',course:'Matematik',topic:'9. sınıf düzeyinde tek değişkenli 6 günlük yaşam (sayı, yaş, etiket yüzde) problemini denkleme dökme',code:'MAT.9.2.3',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/23',checked:'2026-12-13'}
+  {grade:'9',course:'Matematik',topic:'9. sınıf düzeyinde tek değişkenli 6 günlük yaşam (sayı, yaş, etiket yüzde) problemini denkleme dökme',code:'MAT.9.2.3',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/23',checked:'2026-12-13'},
+  {grade:'3',course:'Matematik',topic:'Üç basamaklı doğal sayıları okuma, yazma ve yuvarlama',code:'MAT.3.1.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/249',checked:'2026-12-13'},
+  {grade:'3',course:'Matematik',topic:'Üç basamaklı sayıda yüzler, onlar ve birler basamağı değerini bulma',code:'MAT.3.1.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/249',checked:'2026-12-13'},
+  {grade:'3',course:'Matematik',topic:'Üç basamaklı tek-çift sayıları ayırma ve 1–20 Romen rakamlarını okuma',code:'MAT.3.1.5',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/249',checked:'2026-12-13'},
+  {grade:'3',course:'Matematik',topic:'Saat-dakika dönüşümü ve basit süre hesaplama',code:'MAT.3.1.12',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/254',checked:'2026-12-13'},
+  {grade:'3',course:'Matematik',topic:'Üç basamaklı eldeli toplama ve onluk bozarak çıkarma',code:'MAT.3.2.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/264',checked:'2026-12-13'},
+  {grade:'3',course:'Matematik',topic:'Toplama-çıkarma veya çarpma-toplama içeren 2 adımlı problem çözme',code:'MAT.3.2.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/264',checked:'2026-12-13'},
+  {grade:'3',course:'Matematik',topic:'Küp, prizma, silindir ve koninin temel özellikleri',code:'MAT.3.3.1',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/275',checked:'2026-12-13'},
+  {grade:'3',course:'Matematik',topic:'Metre-santimetre dönüşümü ve çevre uzunluğu',code:'MAT.3.3.4',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/275',checked:'2026-12-13'},
+  {grade:'3',course:'Matematik',topic:'Litre-yarım litre ve kilogram-gram temel ilişkisi',code:'MAT.3.3.5',url:'https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/275',checked:'2026-12-13'},
+  {grade:'7',course:'Matematik',topic:'Tam sayılarla toplama, çıkarma, çarpma ve bölme',code:'MAT.7.1.1',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/463',checked:'2026-12-13'},
+  {grade:'7',course:'Matematik',topic:'Devirli/sonlu ondalık gösterim ve iki adımlı rasyonel sayı işlemlerini çözme',code:'MAT.7.1.2',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/463',checked:'2026-12-13'},
+  {grade:'7',course:'Matematik',topic:'Rasyonel sayıları sıralama ve temel işlemler',code:'MAT.7.1.3',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/463',checked:'2026-12-13'},
+  {grade:'7',course:'Matematik',topic:'Benzer terimleri birleştirme ve bir doğal sayıyı cebirsel ifadeyle çarpma',code:'MAT.7.2.1',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/465',checked:'2026-12-13'},
+  {grade:'7',course:'Matematik',topic:'Birinci dereceden bir bilinmeyenli denklem çözme',code:'MAT.7.2.2',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/465',checked:'2026-12-13'},
+  {grade:'7',course:'Matematik',topic:"'Bir sayının 3 katının 5 fazlası 26'dır' türünden sözel problemleri denkleme dönüştürme",code:'MAT.7.2.2',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/465',checked:'2026-12-13'},
+  {grade:'7',course:'Matematik',topic:'Sayı örüntüsünün kuralını n ile ifade etme',code:'MAT.7.2.3',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/465',checked:'2026-12-13'},
+  {grade:'7',course:'Fen Bilimleri',topic:'Uzay teknolojileri, yıldız yaşamı, galaksi ve ışık yılı',code:'FB.7.1.1',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/416',checked:'2026-12-13'},
+  {grade:'7',course:'Fen Bilimleri',topic:'Yapay uydu işlevlerini (haberleşme/gözlem) ve uzay kirliliğine karşı önlemleri eşleştirme',code:'FB.7.1.3',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/416',checked:'2026-12-13'},
+  {grade:'7',course:'Fen Bilimleri',topic:'Kütle-ağırlık farkı, fiziksel iş, kinetik ve potansiyel enerji',code:'FB.7.2.1',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/429',checked:'2026-12-13'},
+  {grade:'7',course:'Fen Bilimleri',topic:'Sarkaç veya kaykay rampasında potansiyel–kinetik enerji dönüşümünü ve sürtünmenin ısı etkisini yorumlama',code:'FB.7.2.1',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/429',checked:'2026-12-13'}
 ];
 
 function courseUrl(g, course){
