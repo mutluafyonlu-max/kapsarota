@@ -2285,8 +2285,81 @@
       "code": "ENG.7.4.P1",
       "url": "https://tymm.meb.gov.tr/ingilizce-dersi-temel-egitim/unite/745",
       "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "İngilizce",
+      "topic": "100–120 kelimelik metinde ana fikir ve 2 detay",
+      "code": "ENG.10.1.L3",
+      "url": "https://tymm.meb.gov.tr/ingilizce-dersi-hazirlik-12/unite/509",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "İngilizce",
+      "topic": "'used to' geçmiş alışkanlık kalıbı ve seyahat/rezervasyon ifadelerini kullanma",
+      "code": "ENG.10.1.S5",
+      "url": "https://tymm.meb.gov.tr/ingilizce-dersi-hazirlik-12/unite/509",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "11",
+      "course": "İngilizce",
+      "topic": "100–120 kelimelik metinde ana fikir ve 2 detay",
+      "code": "ENG.11.8.L3",
+      "url": "https://tymm.meb.gov.tr/ingilizce-dersi-hazirlik-12/unite/524",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "11",
+      "course": "İngilizce",
+      "topic": "Gerçek (If + present, will) ve hayali (If + past, would) koşul cümlelerini günlük 6 durumda ayırma",
+      "code": "ENG.11.8.S5",
+      "url": "https://tymm.meb.gov.tr/ingilizce-dersi-hazirlik-12/unite/524",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "9",
+      "course": "Görsel Sanatlar / Müzik",
+      "topic": "Çizim veya fotoğrafta odak noktasını üçler kuralı kesişimine yerleştirme",
+      "code": "GS.9.1.3",
+      "url": "https://tymm.meb.gov.tr/gorsel-sanatlar-dersi/unite/567",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "9",
+      "course": "Görsel Sanatlar / Müzik",
+      "topic": "Farklı boya/çizim tekniklerini güvenli kullanma",
+      "code": "GS.9.1.2",
+      "url": "https://tymm.meb.gov.tr/gorsel-sanatlar-dersi/unite/567",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "9",
+      "course": "Beden Eğitimi ve Spor",
+      "topic": "Kendi düzeyine uygun ısınma ve esnetme rutini",
+      "code": "BES.9.1.2",
+      "url": "https://tymm.meb.gov.tr/beden-egitimi-ve-spor-dersi/unite/601",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "9",
+      "course": "Beden Eğitimi ve Spor",
+      "topic": "Esneklik, denge ve mekik/plank gibi 3 temel fiziksel uygunluk ölçütünü kendi gelişimiyle izleme",
+      "code": "BES.9.1.1",
+      "url": "https://tymm.meb.gov.tr/beden-egitimi-ve-spor-dersi/unite/601",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Beden Eğitimi ve Spor",
+      "topic": "Haftalık egzersiz programında kardiyo, temel kuvvet ve esnetme günlerini dengeli planlama",
+      "code": "BES.10.1.1",
+      "url": "https://tymm.meb.gov.tr/beden-egitimi-ve-spor-dersi/unite/604",
+      "checked": "2026-12-13"
     }
   ],
-  "verifiedCount": 283,
-  "updated": "2026-12-13"
+  "verifiedCount": 292,
+  "updated": "2026-12-13",
+  "lastUpdated": "2026-12-13"
 }
