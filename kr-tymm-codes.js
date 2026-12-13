@@ -125,7 +125,25 @@ const reviewed = [
   {grade:'8',course:'Matematik',topic:'Aynı tabanlı/üslü ifadelerde çarpma-bölme ve a⁻ⁿ = 1/aⁿ kuralını uygulama',code:'MAT.8.1.1',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/472',checked:'2026-12-13'},
   {grade:'8',course:'Matematik',topic:'Tam kare sayılar ve temel kareköklü işlemler',code:'MAT.8.1.2',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/472',checked:'2026-12-13'},
   {grade:'8',course:'Matematik',topic:'Koordinat düzleminde (x, y) noktası işaretleme ve x=0, y=0 vererek doğru grafiği çizme',code:'MAT.8.2.1',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/473',checked:'2026-12-13'},
-  {grade:'8',course:'Matematik',topic:'Birinci dereceden denklem, eğim ve grafik',code:'MAT.8.2.1',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/473',checked:'2026-12-13'}
+  {grade:'8',course:'Matematik',topic:'Birinci dereceden denklem, eğim ve grafik',code:'MAT.8.2.1',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/473',checked:'2026-12-13'},
+  {grade:'3',course:'Hayat Bilgisi',topic:'Güçlü ve geliştirmek istediği 2 yönü belirleyip haftalık plan yapma',code:'HB.3.1.1',url:'https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/310',checked:'2026-12-13'},
+  {grade:'3',course:'Hayat Bilgisi',topic:'Ortak alan temizliği ve bulaşıcı hastalıktan korunma',code:'HB.3.2.1',url:'https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/311',checked:'2026-12-13'},
+  {grade:'3',course:'Hayat Bilgisi',topic:'İnternet ve oyun kullanımında 4 temel güvenlik ve süre kuralını uygulama',code:'HB.3.2.2',url:'https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/311',checked:'2026-12-13'},
+  {grade:'3',course:'Hayat Bilgisi',topic:'Trafik levhaları ve acil durum çantası hazırlama',code:'HB.3.2.3',url:'https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/311',checked:'2026-12-13'},
+  {grade:'3',course:'Hayat Bilgisi',topic:'Çevresindeki 8 mesleği topluma katkısı ve çalışma alanıyla eşleştirme',code:'HB.3.3.3',url:'https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/313',checked:'2026-12-13'},
+  {grade:'3',course:'Türkçe',topic:'Kısa metnin konusunu ve ana fikrini belirleme',code:'T.O.3.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/395',checked:'2026-12-13'},
+  {grade:'3',course:'Türkçe',topic:'Metindeki ana karakterin 2 özelliğini metin kanıtıyla söyleme',code:'T.O.3.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/395',checked:'2026-12-13'},
+  {grade:'3',course:'Türkçe',topic:'Eş sesli sözcükleri ve temel deyimleri cümlede kullanma',code:'T.Y.3.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/395',checked:'2026-12-13'},
+  {grade:'3',course:'Türkçe',topic:'Noktalama işaretleri ve hece/satır sonu bölme',code:'T.Y.3.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/395',checked:'2026-12-13'},
+  {grade:'3',course:'Türkçe',topic:'Giriş-gelişme-sonuçlu 4–5 cümlelik paragraf yazma',code:'T.Y.3.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/395',checked:'2026-12-13'},
+  {grade:'3',course:'Türkçe',topic:'Seçtiği bir hayvan veya meslek hakkında 4 cümlelik bilgi kartı yazma',code:'T.Y.3.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/395',checked:'2026-12-13'},
+  {grade:'4',course:'Fen Bilimleri',topic:'Besin içerikleri (karbonhidrat, protein, yağ, vitamin) ve sağlık',code:'FB.4.2.1',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/356',checked:'2026-12-13'},
+  {grade:'4',course:'Fen Bilimleri',topic:"Kayaç, maden, fosil ve Dünya'nın dönme/dolanma hareketi",code:'FB.4.3.3',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/359',checked:'2026-12-13'},
+  {grade:'4',course:'Fen Bilimleri',topic:"Dünya'nın kendi ekseni ve Güneş etrafındaki hareketinin sonucunu ayırma",code:'FB.4.3.3',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/359',checked:'2026-12-13'},
+  {grade:'8',course:'Fen Bilimleri',topic:'Eksen eğikliği, mevsim oluşumu ve iklim-hava olayı farkı',code:'FB.8.1.2',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/435',checked:'2026-12-13'},
+  {grade:'8',course:'Fen Bilimleri',topic:'21 Haziran, 21 Aralık, 21 Mart ve 23 Eylül tarihlerinde yarım küre mevsimlerini eşleştirme',code:'FB.8.1.2',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/435',checked:'2026-12-13'},
+  {grade:'8',course:'Fen Bilimleri',topic:'Kaldıraç, makara ve eğik düzlemde kuvvet kazancı',code:'FB.8.2.1',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/436',checked:'2026-12-13'},
+  {grade:'8',course:'Fen Bilimleri',topic:'DNA, gen, kromozom, çaprazlama, mutasyon ve adaptasyon',code:'FB.8.3.8',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/437',checked:'2026-12-13'}
 ];
 
 function courseUrl(g, course){
