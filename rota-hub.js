@@ -30,9 +30,46 @@ function search(all=false){
  for(const [u] of choices){const d=document.createElement('div'),b=document.createElement('button');d.className='hit';b.dataset.star=u;d.append(anchor(u),b);$('results').append(d)}draw()
 }
 $('finder').onsubmit=e=>{e.preventDefault();search(true)};$('findTool').oninput=()=>search();$('findTool').onkeydown=e=>{if(e.key==='Escape')$('matches').hidden=true};
-const pick=$('rolePick');pick.value=read('role','')||'';
-function arrange(){[...root.querySelectorAll('article')].forEach((el,i)=>el.style.order=String(i)===pick.value?'-1':'0')}
-pick.onchange=()=>{save('role',pick.value);arrange()};arrange();draw();
+const pick=$('rolePick'),grid=root.querySelector('.tiles'),shortcuts=root.querySelector('.shelf');
+const normal=grid.innerHTML,quick=shortcuts.innerHTML,heading=root.querySelector('h1');
+const profiles={
+'0':['Öğretmen çalışma alanı','Öğrencinizin performansını değerlendirin, hedeflerini belirleyin ve dönem sonu gelişimini raporlayın.',[0,4,5],['BEP örnekleri','bep-dosyasi-ornekleri','Sınıf rehberliği','sinif-rehberlik-dosyasi-evraklari','Karne görüşü','karne-gorusu-ve-gelisim-raporu']],
+'1':['Rehberlik ve PDR','Sınıf risk haritasından başlayabilir, öğrenci görüşmelerini ve tedbir çalışmalarını takip edebilirsiniz.',[1,3,4],['RİBA analizi','riba-analiz-ve-rpd-programi','RPD toplantıları','pdr-toplanti-ve-mevzuat','Sınıf etkinlikleri','sinif-rehberlik-etkinlikleri']],
+'2':['Eğitim koçu çalışma alanı','Yazılı notlarını ve deneme sonuçlarını değerlendirin. Haftalık ders planını öğrencinizle birlikte düzenleyin.',[2,1,4],['Öğrenci paneli','ogrenci-kocluk-paneli','Yazılı analizi','yazili-sinav-analizi','Koçluk rehberi','rehber-egitim-koclugu']],
+'5':['Okul yönetimi','Kurul toplantılarını planlayın, okul risklerini değerlendirin ve yerel faaliyet özetini inceleyin.',[5,1,3],['Yönetici paneli','yonetici-paneli','Okul risk değerlendirmesi','okul-risk-haritasi-degerlendirme','2026/15 eylem planı','egitim-sureclerinin-guvenligi-2026-15']],
+'4':['Veli rehberi','Çocuğunuzun okul yaşamını desteklemek için rehberleri, evde çalışma önerilerini ve tercih araçlarını inceleyin.',[4,0,2],['Akran zorbalığı','akran-zorbaligi-veli-brosuru','Mahremiyet','mahremiyet-veli-brosuru','RAM süreci','ram-ogrenci-yonlendirme-sureci']],
+'student':['Öğrenci çalışma alanı','Haftanı planla, deneme sonuçlarını takip et ve hedeflerine uygun okulları keşfet.',[2,1,4],['Öğrenci panelim','ogrenci-kocluk-paneli','LGS net hesaplama','lgs-net-hesaplama','Sınav kaygısı','sinav-kaygisi-veli-brosuru']]
+};
+const personal={
+ student:[['Haftalık planım','Plan oluştur','calisma-programi-olustur','LGS programı','lgs-haftalik-calisma-programi'],['Deneme sonuçlarım','Deneme analizi','deneme-analizi-araci','Analiz rehberi','deneme-analizi-nasil-yapilir'],['Tercihlerim','LGS tercihi','lgs-tercih-robotu','YKS tercihi','yks-tercih-sihirbazi']],
+ '4': [null,['Özel eğitim desteği','BEP rehberi','rehber-bep','Özel eğitim rehberi','rehber-ozel-egitim'],['Sınava hazırlık','Çalışma planı','calisma-programi-olustur','Tercih rehberi','tercih-sihirbazi']]
+};
+const tip=document.createElement('p');tip.id='roleTip';tip.setAttribute('role','status');heading.after(tip);
+function arrange(){
+ const id=pick.value,profile=profiles[id];
+ grid.innerHTML=normal;shortcuts.innerHTML=quick;
+ heading.textContent=profile?.[0]||'Bugün ne yapmak istiyorsunuz?';
+ tip.hidden=!profile;tip.textContent=profile?.[1]||'';
+ $('lookup').closest('details').hidden=['student','4'].includes(id);
+ $('stats').closest('details').hidden=!!id&&id!=='5';
+ if(profile){
+  const cards=[...grid.children];grid.replaceChildren();
+  profile[2].forEach((n,i)=>{
+   const card=cards[n],data=personal[id]?.[i];
+   if(data){
+    card.querySelector('h2').textContent=data[0];
+    card.querySelectorAll('a').forEach((a,j)=>{a.textContent=data[1+j*2];a.href=data[2+j*2]+'.html';index(a.getAttribute('href'),a.textContent)});
+    card.querySelector('button').dataset.star=data[2]+'.html'
+   }
+   grid.append(card)
+  });
+  shortcuts.replaceChildren(Object.assign(document.createElement('b'),{textContent:'Size özel bağlantılar'}));
+  for(let j=0;j<6;j+=2){const a=document.createElement('a');a.href=profile[3][j+1]+'.html';a.textContent=profile[3][j];shortcuts.append(j?' · ':' ',a)}
+ }
+ draw()
+}
+pick.value=read('role','');if(pick.selectedIndex<0)pick.value='';
+pick.addEventListener('change',()=>{save('role',pick.value);$('findTool').value='';$('matches').hidden=true;arrange()});arrange();
 async function records(){
  const get=k=>{const a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))throw Error();return a};
  return [(await window.KapsaPdrStore.load()).students,get('kapsarota_bep_roster_v1'),get('kr_academic_coaching_v1')]

@@ -39,3 +39,7 @@ header .navlinks{display:flex!important;flex-flow:row wrap!important;align-items
 @media(max-width:950px){#hub .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){#hub .tiles,.vids{grid-template-columns:1fr;gap:9px}#hub .toolbar{font-size:16px;flex-wrap:wrap}#hub select{max-width:55%;font-size:13px}#hub .label{font-size:10px;letter-spacing:1px}#hub .welcome{padding:20px 14px}#hub form button{padding:7px 13px}#hub article{padding:12px}#hub .notice summary{font-size:13px}#hub .hint{line-height:1.5}header .kr-guide-link{display:none!important}#hub input{font-size:16px}#hub h2{font-size:17px}}
 .kr-drawer nav details summary{padding:12px;font-weight:700;cursor:pointer}.kr-drawer nav details a{display:block;padding:10px} .hubFold>summary{list-style:revert}
+
+#hub #roleTip{color:#e3f8ff;font-size:16px;margin:-6px 0 18px;max-width:740px}
+#hub [hidden]{display:none!important}
+#hub .toolbar select{border:1px solid #a6bfd6}
