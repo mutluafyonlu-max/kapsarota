@@ -53,6 +53,35 @@
 
     <!-- Yönetici İçeriği -->
     <div id="adminWorkspace" style="display:none;">
+<section class="card">
+<h2>Yerel faaliyet özeti</h2>
+<p>Yalnız bu tarayıcıdaki toplu sayılar. Farklı modüllerde aynı öğrenci bulunabilir.</p>
+<label>Görüşme ayı <input type="month" id="krMonth"></label>
+<button class="btn" id="krCount" type="button">Özeti güncelle</button>
+<p id="krReport" role="status"></p>
+<button class="btn sec" id="krPrint" type="button" hidden>Özeti yazdır</button>
+</section>
+<style media="print">body.krPrint *{visibility:hidden}body.krPrint #krReport{visibility:visible;position:absolute;inset:30px auto auto 25px;white-space:pre-line}</style>
+<script src="kr-pdr-store.js"></script>
+<script>
+(()=>{
+ const get=id=>document.getElementById(id), m=get('krMonth'), report=get('krReport'), print=get('krPrint');
+ m.value=new Date().toLocaleDateString('sv-SE').slice(0,7);
+ m.onchange=()=>{report.textContent='';print.hidden=true};
+ get('krCount').onclick=async()=>{
+  try{
+   const month=m.value;if(!month)return;
+   const p=(await KapsaPdrStore.load()).students;
+   const count=k=>{const a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))throw Error();return a.length};
+   const n=p.flatMap(s=>s.meetings||[]).filter(x=>x.date?.slice(0,7)===month).length;
+   report.textContent=['KapsaRota · Yerel faaliyet özeti',month+' görüşme sayısı '+n,'Güncel toplamlar','PDR dosyası '+p.length,'Çalışma planı '+p.filter(s=>s.studyPlan).length,'BEP kaydı '+count('kapsarota_bep_roster_v1'),'Koçluk kaydı '+count('kr_academic_coaching_v1')].join('  ·  ');
+   print.hidden=false
+  }catch{report.textContent='Yerel kayıtlar okunamadı.';print.hidden=true}
+ };
+ print.onclick=()=>{document.body.classList.add('krPrint');window.print()};
+ window.addEventListener('afterprint',()=>document.body.classList.remove('krPrint'))
+})();
+</script>
       <section class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
           <h2 style="margin:0;color:var(--plum);font-size:18px;">➕ Yeni Sunum, Slayt, PDF, Word veya Araç Ekle</h2>
