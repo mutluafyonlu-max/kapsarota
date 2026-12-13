@@ -25,11 +25,16 @@
     });
   }
 
+    function writeChecked(key,obj){
+      const data=JSON.stringify(obj);
+      localStorage.setItem(key,data);
+      if(localStorage.getItem(key)!==data)throw Error('Kayıt doğrulanamadı');
+    }
   function loadProfiles() {
-    try { return JSON.parse(localStorage.getItem(PROF_KEY) || '{}') || {}; } catch (_) { return {}; }
+    return JSON.parse(localStorage.getItem(PROF_KEY) || '{}');
   }
   function saveProfiles(obj) {
-    try { localStorage.setItem(PROF_KEY, JSON.stringify(obj)); } catch (_) {}
+    writeChecked(PROF_KEY,obj);
   }
 
   function extendExamSelects() {
@@ -50,7 +55,7 @@
 
   function mount() {
     const main = document.querySelector('main.shell');
-    if (!main || document.getElementById('krButunlesikPanel')) return;
+    if (!main || document.getElementById('kcw')?.hidden || !document.getElementById('portal')?.hidden || document.getElementById('krButunlesikPanel')) return;
 
     extendExamSelects();
     setTimeout(extendExamSelects, 600);
@@ -69,23 +74,20 @@
       '</div>' +
       /* 1) DETAYLI ÖĞRENCİ PROFİLİ */
       '<details open style="border:1px solid #e8dce4;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff;">' +
-        '<summary style="font-weight:800;color:#481332;cursor:pointer;font-size:14px;">1. Öğrenci Bilgileri, Şube, Risk &amp; Aile Profili (Ortak Kayıt)</summary>' +
+        '<summary style="font-weight:800;color:#481332;cursor:pointer;font-size:14px;">1. Öğrenci Bilgileri, Şube ve çalışma ritmi</summary>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px;">' +
-          '<input id="kbCode" placeholder="Öğrenci Kodu / Adı (ör. OGR-8A-01)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
+          '<input id="kbCode" placeholder="Kurgusal öğrenci kodu (ör. OGR-8A-01)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
           '<select id="kbClass" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
             ['5/A','5/B','6/A','6/B','7/A','7/B','8/A','8/B','8/C','9/A','9/B','10/A','10/B','11/A','11/B','12/A','12/B'].map(function (c) { return '<option value="' + c + '"' + (c === '8/A' ? ' selected' : '') + '>Şube: ' + c + '</option>'; }).join('') +
           '</select>' +
           '<select id="kbTrack" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
             ['LGS (8. Sınıf)','YKS (12. Sınıf)','5. Sınıf Ara Kademe','6. Sınıf Ara Kademe','7. Sınıf Ara Kademe','9. Sınıf Ara Kademe','10. Sınıf Ara Kademe','11. Sınıf Ara Kademe','KPSS'].map(function (t) { return '<option value="' + t + '">' + t + '</option>'; }).join('') +
           '</select>' +
-          '<select id="kbRisk" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
-            '<option value="Değerlendirilmedi">Risk: Değerlendirilmedi</option><option value="Düşük">Risk: Düşük</option><option value="Orta">Risk: Orta</option><option value="Yüksek">Risk: Yüksek</option>' +
-          '</select>' +
-          '<select id="kbNeed" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
-            '<option value="Yok / Genel">Engel / Özel Gereksinim: Yok</option><option value="DEHB">DEHB (25 dk Pomodoro)</option><option value="ÖÖG (Disleksi/Diskalkuli)">ÖÖG (20 dk Kısa Blok)</option><option value="Hafif Zihinsel">Hafif Zihinsel (BEP)</option><option value="ZEP / Özel Yetenekli">ZEP / Özel Yetenekli</option>' +
-          '</select>' +
-          '<input id="kbSiblings" type="number" min="0" max="15" placeholder="Kardeş Sayısı" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
-          '<input id="kbParent" placeholder="Anne/Baba İletişim (Opsiyonel)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
+          '<label>Öğretmen önerisi (dk)<input type="number" id="kbMinutes" min="5" max="90" value="25"></label>'+
+          '<label>Dikkat süresi (dk)<input type="number" id="kbFocus" min="5" max="90" placeholder="Gözlenen süre"></label>'+
+          '<label>Önceki verimli süre (dk)<input type="number" id="kbPrev" min="5" max="90"></label>'+
+          '<label>Yaş ve göreve uygun üst sınır (dk)<input type="number" id="kbCap" min="5" max="90"></label>'+
+
           '<select id="kbCity" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
             ['Afyonkarahisar','Ankara','İstanbul','İzmir','Bursa','Antalya','Konya','Eskişehir','Kütahya','Isparta','Diğer İl'].map(function (c) { return '<option value="' + c + '">İl: ' + c + '</option>'; }).join('') +
           '</select>' +
@@ -95,7 +97,7 @@
         '</div>' +
         '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
           '<button type="button" id="kbSaveProfBtn" style="padding:7px 13px;border-radius:8px;border:none;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">💾 Profili Kaydet (Yerel)</button>' +
-          '<button type="button" id="kbCloudSaveBtn" style="padding:7px 13px;border-radius:8px;border:none;background:#166534;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">☁️ Buluta Kaydet (Tüm Takip)</button>' +
+          '<button type="button" id="kbCloudSaveBtn" style="padding:7px 13px;border-radius:8px;border:none;background:#166534;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">☁️ Buluta kaydet (akademik profil ve kazanımlar)</button>' +
           '<button type="button" id="kbCloudLoadBtn" style="padding:7px 13px;border-radius:8px;border:1px solid #166534;background:#fff;color:#166534;font-size:12.5px;font-weight:700;cursor:pointer;">☁️ Buluttan Çek</button>' +
           '<span id="kbSaveMsg" style="font-size:12px;font-weight:700;color:#166534;"></span>' +
           '<span id="kbCloudStatus" style="font-size:11.5px;color:#5c5161;margin-left:auto;">☁️ Bulut durumu kontrol ediliyor...</span>' +
@@ -166,25 +168,42 @@
 
     sec.querySelectorAll('.kb-w,.kb-d,.kb-y').forEach(function (inp) { inp.addEventListener('input', evaluate); });
 
-    document.getElementById('kbSaveProfBtn').addEventListener('click', async function () {
-      const code = (document.getElementById('kbCode').value || '').trim() || 'OGR-8A-01';
-      const cls = document.getElementById('kbClass').value;
-      const prof = {
-        code: code, className: cls, track: document.getElementById('kbTrack').value,
-        risk: document.getElementById('kbRisk').value, need: document.getElementById('kbNeed').value,
-        siblings: document.getElementById('kbSiblings').value, parent: document.getElementById('kbParent').value.trim(),
-        updatedAt: new Date().toISOString()
-      };
-      const all = loadProfiles();
-      all[code.toLowerCase()] = prof;
-      saveProfiles(all);
-      try {
-        if (global.KRPDRStore && typeof global.KRPDRStore.upsertStudent === 'function') {
-          await global.KRPDRStore.upsertStudent({ name: code, className: cls, grade: Number((cls.match(/\d+/) || [8])[0]) });
-        }
-      } catch (_) {}
-      document.getElementById('kbSaveMsg').textContent = '✓ ' + code + ' (' + cls + ') ortak depoya kaydedildi! Bulut Arşivi ve 360° PDR/BEP ile senkronize edilebilir.';
+    const validCode=c=>/^[A-Z][A-Z0-9_-]{1,19}$/.test(c)&&/\d/.test(c)&&! /\d{11}/.test(c);
+    function academicOnly(all){
+      return Object.fromEntries(Object.entries(all).filter(([k,v])=>validCode(k.toUpperCase())&&v?.code?.toLowerCase()===k)
+        .map(([k,{code,className,track,updatedAt}])=>[k,{code,className,track,updatedAt}]));
+    }
+    const msg=document.getElementById('kbSaveMsg');
+    msg.setAttribute('role','status');
+    const retry=document.createElement('button');
+    retry.type='button';retry.hidden=true;retry.textContent='Yeniden dene';msg.after(retry);
+    let dirty=false;
+    sec.addEventListener('input',e=>{if(/^kb(Code|Class|Track)$/.test(e.target.id))dirty=true});
+    document.getElementById('kbCode').addEventListener('change',()=>{
+      const code=document.getElementById('kbCode').value.trim().toLowerCase();
+      const p=loadProfiles()[code];
+      sec.querySelectorAll('.kb-w,.kb-d,.kb-y,#kbFocus,#kbCap,#kbPrev,#kbObp,#kbDistrict').forEach(i=>i.value='');
+      document.getElementById('kbMinutes').value=25;
+      document.getElementById('kbOutputBox').replaceChildren();
+      if(document.getElementById('kbMeetNote'))document.getElementById('kbMeetNote').value='';
+      evaluate();
+      if(p){document.getElementById('kbClass').value=p.className;document.getElementById('kbTrack').value=p.track;dirty=false}
+      msg.textContent='';
     });
+    window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+    document.getElementById('kbSaveProfBtn').onclick=function(){
+      retry.hidden=true;
+      const code=document.getElementById('kbCode').value.trim().toUpperCase();
+      if(!validCode(code)){msg.textContent='Harfle başlayan, rakam içeren 2–20 karakterlik kurgusal kod gerekli.';return}
+      try{
+        const className=document.getElementById('kbClass').value, all=loadProfiles(),k=code.toLowerCase();
+        if(all[k]&&!confirm(code+' mevcut. Akademik profil güncellensin mi?'))return;
+        window.KRDirectory?.add([{code,className}]);
+        all[k]={code,className,track:document.getElementById('kbTrack').value,updatedAt:new Date().toISOString()};
+        saveProfiles(all);dirty=false;
+        msg.textContent='Yerel profil doğrulandı · Buluta gönderilmedi';
+      }catch(e){dirty=true;msg.textContent='Yerel profil kaydedilemedi. '+e.message;retry.hidden=false;retry.onclick=()=>this.click()}
+    };
 
     /* ---- TÜM DERSLERİN KAZANIM TAKİBİ MANTIĞI ---- */
     const KAZ_STORE_KEY = 'kapsarota_kocluk_kazanim_v1';
@@ -195,7 +214,7 @@
       try { return JSON.parse(localStorage.getItem(KAZ_STORE_KEY) || '{}') || {}; } catch (_) { return {}; }
     }
     function saveKazAll(obj) {
-      try { localStorage.setItem(KAZ_STORE_KEY, JSON.stringify(obj)); } catch (_) {}
+      writeChecked(KAZ_STORE_KEY,obj);
     }
     function getStudentKazKey() {
       const code = ((document.getElementById('kbCode') && document.getElementById('kbCode').value) || 'genel').trim().toLowerCase() || 'genel';
@@ -213,7 +232,7 @@
       const cur = map[itemKey] || 0; // 0: Başlanmadı, 1: Çalışılıyor/Eksik, 2: Tamamlandı
       map[itemKey] = (cur + 1) % 3;
       all[sk] = map;
-      saveKazAll(all);
+      if(!validCode(document.getElementById('kbCode').value.trim().toUpperCase()))return alert('Önce geçerli öğrenci kodunu girin.');try{saveKazAll(all)}catch(e){return alert('Kazanım kaydedilemedi. Tekrar deneyin.')}
       renderKazanimUI();
     }
 
@@ -282,12 +301,12 @@
         const brd = st === 2 ? '#86efac' : (st === 1 ? '#fdba74' : '#e8dce4');
         const clr = st === 2 ? '#166534' : (st === 1 ? '#c2410c' : '#5c5161');
         return '<div class="kb-kaz-row" data-k="' + esc(k) + '" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;margin-bottom:5px;border-radius:8px;border:1px solid ' + brd + ';background:' + bg + ';cursor:pointer;font-size:12.2px;">' +
-          '<span style="color:#2b2030;line-height:1.35;">' + esc(o.txt) + '</span>' +
+          '<span style="color:#2b2030;line-height:1.35;">' + esc(o.txt) + '<br><a href="https://tymm.meb.gov.tr/" target="_blank" rel="noopener">MEB programında kontrol et · yerel hedef</a></span>' +
           '<span style="white-space:nowrap;font-size:11.5px;font-weight:700;color:' + clr + ';">' + badge + '</span>' +
         '</div>';
       }).join('');
 
-      listEl.querySelectorAll('.kb-kaz-row').forEach(function (row) {
+      listEl.querySelectorAll('a').forEach(a=>a.onclick=e=>e.stopPropagation());listEl.querySelectorAll('.kb-kaz-row').forEach(function (row) {
         row.addEventListener('click', function () { cycleKazStatus(row.getAttribute('data-k')); });
       });
     }
@@ -341,7 +360,7 @@
         }
         const saved = user.user_metadata && user.user_metadata.kr_kocluk_takip_v1;
         if (autoPullIfEmpty && saved && typeof saved === 'object') {
-          if (saved.profiles && !Object.keys(loadProfiles()).length) saveProfiles(saved.profiles);
+          if (saved.profiles && !Object.keys(loadProfiles()).length) saveProfiles(academicOnly(saved.profiles));
           if (saved.kazanim && !Object.keys(loadKazAll()).length) { saveKazAll(saved.kazanim); renderKazanimUI(); }
         }
         const ts = saved && saved.updatedAt ? new Date(saved.updatedAt).toLocaleString('tr-TR') : 'henüz kayıt yok';
@@ -363,34 +382,24 @@
             msgEl.textContent = '⚠️ Buluta kaydetmek için önce panel.html üzerinden üye girişi yapın.';
             return;
           }
-          // Mevcut ekrandaki profili de otomatik ekle
-          const code = (document.getElementById('kbCode').value || '').trim();
-          const allP = loadProfiles();
-          if (code) {
-            allP[code.toLowerCase()] = {
-              code: code, className: document.getElementById('kbClass').value,
-              track: document.getElementById('kbTrack').value, risk: document.getElementById('kbRisk').value,
-              need: document.getElementById('kbNeed').value, siblings: document.getElementById('kbSiblings').value,
-              parent: document.getElementById('kbParent').value.trim(),
-              city: (document.getElementById('kbCity') && document.getElementById('kbCity').value) || 'Afyonkarahisar',
-              district: (document.getElementById('kbDistrict') && document.getElementById('kbDistrict').value.trim()) || '',
-              obp: (document.getElementById('kbObp') && document.getElementById('kbObp').value) || '',
-              wantQual: !!(document.getElementById('kbWantQual') && document.getElementById('kbWantQual').checked),
-              updatedAt: new Date().toISOString()
-            };
-            saveProfiles(allP);
-          }
+          const code=document.getElementById('kbCode').value.trim().toUpperCase();
+          if(!validCode(code)||dirty)throw Error('Önce geçerli profili yerel olarak kaydedin.');
+          const allP=academicOnly(loadProfiles());
+          if(!allP[code.toLowerCase()])throw Error('Yerel profil bulunamadı.');
+          if(!confirm('Kayıtlı akademik kodlar, sınıf, sınav türü ve kazanım durumları hesabınıza gönderilsin mi?'))return msgEl.textContent='Bulut aktarımı iptal edildi.';
+
           const payload = {
             profiles: allP,
-            kazanim: loadKazAll(),
+            kazanim:Object.fromEntries(Object.entries(loadKazAll()).filter(([k])=>Object.hasOwn(allP,k.split('__g')[0]))),
             updatedAt: new Date().toISOString()
           };
           const upd = await ctx.client.auth.updateUser({ data: { kr_kocluk_takip_v1: payload } });
-          if (upd && upd.error) throw upd.error;
-          msgEl.textContent = '✅ Tüm öğrenci profilleri ve kazanım takibi buluta kaydedildi! Başka cihazdan girişte otomatik çekebilirsiniz.';
+          if(upd?.error||upd?.data?.user?.user_metadata?.kr_kocluk_takip_v1?.updatedAt!==payload.updatedAt)throw Error('Bulut kaydı doğrulanamadı.');
+          msgEl.textContent='Bulut kaydı doğrulandı.';retry.hidden=true;
+
           refreshCloudStatus(false);
         } catch (err) {
-          msgEl.textContent = '⚠️ Bulut kaydı başarısız: ' + (err && err.message ? err.message : 'Bağlantı hatası');
+          msgEl.textContent = '⚠️ Bulut kaydı başarısız: ' + (err && err.message ? err.message : 'Bağlantı hatası'); retry.hidden=false;retry.onclick=()=>document.getElementById('kbCloudSaveBtn').click();
         }
       });
     }
@@ -410,7 +419,8 @@
             msgEl.textContent = 'ℹ️ Bulutta henüz kayıtlı koçluk/kazanım verisi bulunmuyor.';
             return;
           }
-          if (saved.profiles) saveProfiles(Object.assign({}, loadProfiles(), saved.profiles));
+          if (!confirm('Buluttaki akademik alanlar yerel kayıtlarla birleştirilecek. Çakışan kayıtlar değişebilir. Devam edilsin mi?'))return;
+          if (saved.profiles) saveProfiles(Object.assign({}, loadProfiles(), academicOnly(saved.profiles)));
           if (saved.kazanim) saveKazAll(Object.assign({}, loadKazAll(), saved.kazanim));
           renderKazanimUI();
           const pCnt = saved.profiles ? Object.keys(saved.profiles).length : 0;
@@ -422,15 +432,19 @@
       });
     }
 
-    refreshCloudStatus(true);
+    refreshCloudStatus(false);
 
     function buildOutputHtml() {
+      if(!validCode(document.getElementById('kbCode').value.trim().toUpperCase()))return alert('Önce öğrenci kodunu girin.');
       const ev = evaluate();
       const code = (document.getElementById('kbCode').value || '').trim() || 'Öğrenci';
       const cls = document.getElementById('kbClass').value;
       const track = document.getElementById('kbTrack').value;
-      const need = document.getElementById('kbNeed').value;
-      const blockMin = /ÖÖG/i.test(need) ? 20 : (/DEHB/i.test(need) ? 25 : 35);
+      const need='Öğretmen değerlendirmesi ve bireysel gözlem';
+      const limits=['kbMinutes','kbFocus','kbPrev','kbCap'].map(id=>document.getElementById(id).value).filter(Boolean).map(Number);
+      if(!limits.length||limits.some(n=>!Number.isInteger(n)||n<5||n>90))return alert('Çalışma süresini 5–90 dakika arasında girin.');
+      const blockMin=Math.min(...limits);
+
       const weak = ev.rows.filter(function (r) { return r.isWeak; });
       const focus = weak.length ? weak : ev.rows.slice(0, 2);
 
@@ -514,12 +528,12 @@
     document.getElementById('kbBuildPlanBtn').addEventListener('click', function () {
       const out = document.getElementById('kbOutputBox');
       out.style.display = '';
-      out.innerHTML = buildOutputHtml();
+      out.innerHTML = buildOutputHtml()||'';
       out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
     document.getElementById('kbPrintBtn').addEventListener('click', function () {
-      const html = buildOutputHtml();
+      const html = buildOutputHtml();if(!html)return;
       const w = window.open('', '_blank', 'width=900,height=760');
       if (!w) { alert('Lütfen açılır pencere izni verin.'); return; }
       w.document.open();
@@ -529,11 +543,10 @@
     });
 
     document.getElementById('kbDocxBtn').addEventListener('click', function () {
-      const html = '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"></head><body>' + buildOutputHtml() + '</body></html>';
-      const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-      const u = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = u; a.download = 'kapsarota-butunlesik-calisma-plani.docx'; a.click(); URL.revokeObjectURL(u);
-      logWork('Word (.docx) çalışma programı indirildi');
+      const html=buildOutputHtml();if(!html)return;
+      if(!window.KR_DOCX)return alert('Belge bileşeni yüklenemedi.');
+      window.KR_DOCX.downloadHtmlAsDocx('kapsarota-calisma-plani.docx','Haftalık çalışma planı',html);
+      logWork('Word indirme isteği oluşturuldu');
     });
 
     // 3) Yapılan Çalışmalar & En Son Kimle Görüşüldü (Yerel + Bulut Kayıt)
@@ -542,6 +555,7 @@
       try { const a = JSON.parse(localStorage.getItem(WORK_LOG_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (_) { return []; }
     }
     function logWork(actionText) {
+      if(!validCode(document.getElementById('kbCode').value.trim().toUpperCase()))return alert('Önce öğrenci kodunu girin.');
       const code = (document.getElementById('kbCode').value || '').trim() || 'Öğrenci';
       const cls = document.getElementById('kbClass').value;
       const arr = loadWorkLog();
@@ -555,8 +569,8 @@
         href: 'profesyonel-egitim-koclugu.html',
         at: new Date().toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
       });
-      try { localStorage.setItem(WORK_LOG_KEY, JSON.stringify(arr.slice(0, 30))); } catch (_) {}
-      renderWorkLog();
+      try{writeChecked(WORK_LOG_KEY,arr.slice(0,30))}catch(e){return alert('Günlük kaydedilemedi. Yeniden deneyin.')}
+      renderWorkLog();return true;
     }
 
     const logBox = document.createElement('div');
@@ -564,11 +578,11 @@
     logBox.style.cssText = 'margin-top:14px;padding:12px 14px;background:#fff;border:1px solid #e8dce4;border-radius:12px;';
     logBox.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
-        '<strong style="color:#481332;font-size:13.5px;">🔔 Son Yapılan Çalışmalar &amp; Görüşme Kayıtları (Bulut + Yerel)</strong>' +
+        '<strong style="color:#481332;font-size:13.5px;">🔔 Son Yapılan Çalışmalar &amp; Akademik Çalışmalar (Yalnız cihazda)</strong>' +
         '<a href="ogrenci-arsivi.html" style="font-size:12px;font-weight:700;color:#761c4c;text-decoration:underline;">☁️ Bulut Arşivine Kaydet / Aç →</a>' +
       '</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
-        '<input id="kbMeetNote" placeholder="Görüşme / çalışma notu (ör. Deneme analizi + veli görüşmesi yapıldı)" style="flex:1;min-width:200px;padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:12.5px;" />' +
+        '<input id="kbMeetNote" placeholder="Yalnız akademik işlem. Görüşme içeriği yazmayın." style="flex:1;min-width:200px;padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:12.5px;" />' +
         '<button type="button" id="kbLogMeetBtn" style="padding:7px 12px;border-radius:8px;border:none;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">+ Çalışmayı Kaydet</button>' +
       '</div>' +
       '<div id="kbWorkLogList" style="font-size:12.5px;color:#5c5161;"></div>';
@@ -593,7 +607,7 @@
     document.getElementById('kbLogMeetBtn').addEventListener('click', function () {
       const note = (document.getElementById('kbMeetNote').value || '').trim();
       if (!note) return;
-      logWork(note);
+      if(!logWork(note))return;
       document.getElementById('kbMeetNote').value = '';
     });
 
@@ -611,7 +625,7 @@
 
     document.getElementById('kbFooterPrintBtn').addEventListener('click', function () {
       document.getElementById('kbPrintBtn').click();
-      logWork('Çalışma programı yazdırıldı');
+
     });
     document.getElementById('kbFooterDocxBtn').addEventListener('click', function () {
       document.getElementById('kbDocxBtn').click();

@@ -337,6 +337,8 @@
       .drawer { max-height: none; box-shadow: none; }
     }
   </style>
+<link rel="stylesheet" href="kr-donem.css">
+<script defer src="kr-donem.js"></script>
 </head>
 <body>
   <header>
@@ -361,7 +363,7 @@
     <div class="kvkk-bar">
       <div><strong>Yerel kayıt</strong> · Aynı tarayıcı profilini kullananlar kayıtlara erişebilir.</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <button type="button" class="btn sm sec" id="btnExportJson">Yedek Al (JSON)</button>
+        <button type="button" class="btn sm sec" id="btnExportJson">Şifreli öğrenci yedeği</button>
         <button type="button" class="btn sm sec" id="btnImportJson">Yedekten Yükle</button>
         <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
         <button type="button" class="btn sm danger" id="btnClearStore">Yerel Verileri Temizle</button>
@@ -1298,12 +1300,12 @@
 
     // Backup / Restore / Clear
     $('btnExportJson').addEventListener('click', async () => {
-      const json = await Store.exportJson();
+      let json;try{json=await window.KRBackup.wrap(await Store.exportJson(),'pdr-students')}catch(err){return toast(err.message)}
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
       a.download = 'kapsarota-pdr-yedek-' + new Date().toISOString().slice(0, 10) + '.json';
       a.click();
-      toast('JSON yedeği indirildi.');
+      setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Şifreli yedek indirme isteği oluşturuldu.');
     });
     $('btnImportJson').addEventListener('click', () => $('jsonFileInput').click());
     $('jsonFileInput').addEventListener('change', async e => {
@@ -1311,7 +1313,9 @@
       e.target.value = '';
       if (!f) return;
       try {
-        appState = await Store.importJson(await f.text());
+        const raw=await window.KRBackup.unwrap(await f.text(),'pdr-students');
+        if(!confirm('Öğrenci listesi yedekle değiştirilsin mi?'))return;
+        appState = await Store.importJson(raw);
         renderAll();
         toast('Yedek başarıyla geri yüklendi.');
       } catch (err) { toast('Yedek yükleme hatası: ' + err.message); }

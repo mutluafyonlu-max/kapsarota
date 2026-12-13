@@ -618,6 +618,8 @@ function mount() {
 
   function openPanel() {
     panel.hidden = false;
+    panel.style.maxHeight='min(65dvh,620px)';
+    panel.style.overflowY='auto';
     greet.hidden = true;
     launcher.setAttribute('aria-expanded', 'true');
     searchIn.focus();
@@ -629,6 +631,13 @@ function mount() {
     launcher.focus();
   }
 
+  if(!full){
+    const dock=document.createElement('button');
+    dock.type='button';dock.textContent='Diğer tarafa taşı';dock.style.cssText='display:block;margin:6px auto;padding:7px 14px;border:1px solid #ccc;border-radius:20px;cursor:pointer';
+    dock.onclick=()=>{const left=!panel.style.left;panel.style.left=left?'10px':'';panel.style.right=left?'auto':'';panel.style.bottom=left?'auto':'';panel.style.top=left?'10px':''};
+    panel.prepend(dock);
+    document.addEventListener('focusin',e=>{if(!panel.hidden&&!e.composedPath().includes(panel)&&e.target.matches('input,select,textarea,button'))panel.hidden=true});
+  }
   greetClose.addEventListener('click', dismissGreet);
   greet.addEventListener('click', openPanel);
   greet.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPanel(); } });

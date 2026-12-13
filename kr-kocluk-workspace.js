@@ -67,10 +67,12 @@
     try {
       if(active())capture(active());
       localStorage.setItem(KEY, JSON.stringify(records));
+      if(localStorage.getItem(KEY)!==JSON.stringify(records))throw Error();
+      window.krWritePending=false;
       if(active())window.krPlanSync?.(active().code,active().track||'LGS',false);
       return true;
     }
-    catch (_) { say('Tarayıcı depolamasına yazılamadı. Bu değişiklik sayfa kapanınca kaybolabilir.'); return false; }
+    catch (_) { window.krWritePending=true; $('status').after(button('Yeniden kaydet',function(){if(save()){say('Yerel kayıt doğrulandı');this.remove()}})); say('Tarayıcı depolamasına yazılamadı. Bu değişiklik sayfa kapanınca kaybolabilir.'); return false; }
   }
   function html(tag,text,cls) {
     const n=document.createElement(tag);
@@ -90,7 +92,9 @@
       if(!s.assessments?.length)s.assessments=window.krPreviousRows?.(s.code,s.track)||[];
       window.krPlanSync?.(s.code,s.track,true);
     }
-    render(); }
+    render();
+    if(s&&current!=='demo')window.dispatchEvent(new CustomEvent('kr-coach-selected',{detail:{code:s.code,className:s.className}}));
+  }
   const trackOf=s=>s.track||'LGS';
   const same=(t,s)=>(t.track||s.firstTrack||'LGS')===trackOf(s);
   function render() {
@@ -351,6 +355,15 @@
     return true;
   };
   function go(i){tab=i;edit='';render();$('pane').scrollIntoView({block:'start'});}
+  window.krAcademicDesk={
+    list:()=>records.map(({code,className})=>({code,className})),
+    open(code,group){
+      let student=records.find(s=>s.code.toUpperCase()===code);
+      if(!student){student=newStudent(code);student.className=group;records.push(student);if(!save()){records.pop();throw Error('Koçluk dosyası yazılamadı')}}
+      select(student.id);
+    },
+    go,active
+  };
   function api(){return {s:active(),records,demo:current==='demo',weekStart,weekly,today,shifted,monday,uid,say,go,save,update,select,render,scores,done,planned,dateFmt,trackOf,same,ordered,
     changeWeek:w=>{weekStart=w;go(0);}};}
   document.getElementById('tryplan').onclick=()=>{$('demo').click();go(4);};

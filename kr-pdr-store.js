@@ -73,6 +73,7 @@
       const tx = db.transaction(STORE_NAME, 'readwrite');
       tx.objectStore(STORE_NAME).put(val, RECORD_KEY);
       tx.oncomplete = () => resolve(true);
+      tx.onabort = () => reject(tx.error);
       tx.onerror = () => reject(tx.error);
     });
   }
@@ -98,8 +99,22 @@
       updatedAt: new Date().toISOString(),
       students: Array.isArray(data && data.students) ? data.students : []
     };
-    try { await idbSet(clean); } catch (_) {}
-    try { global.localStorage.setItem(LS_KEY, JSON.stringify(clean)); } catch (_) {}
+    try {
+      if(global.indexedDB){
+        await idbSet(clean);
+        if((await idbGet())?.updatedAt!==clean.updatedAt)throw Error('Sürüm uyuşmazlığı');
+        try { global.localStorage.removeItem(LS_KEY) } catch {}
+      }else{
+        const raw=JSON.stringify(clean);
+        global.localStorage.setItem(LS_KEY,raw);
+        if(global.localStorage.getItem(LS_KEY)!==raw)throw Error('Depolama sorunu');
+      }
+      global.krWritePending=false;
+    }catch(err){
+      global.krWritePending=true;
+      global.alert('PDR kaydı doğrulanamadı. Sayfadan ayrılmadan depolamayı kontrol edip işlemi yeniden deneyin.');
+      throw err;
+    }
     return clean;
   }
 

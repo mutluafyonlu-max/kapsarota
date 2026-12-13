@@ -134,7 +134,9 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 .kr-decision{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;margin-top:6px}.kr-decision input{width:18px;height:18px;accent-color:#176757}
 #krBepObsEvidence *, .form-grid>*,.skill-row>*,.skill-text,main input,main select{min-width:0;max-width:100%;box-sizing:border-box} .skill-text{overflow-wrap:anywhere}
 @media(max-width:580px){#krBepObsEvidence>div,.form-grid{grid-template-columns:minmax(0,1fr)!important}#krBepObsEvidence input,#krBepObsEvidence select,#ubArea{width:100%}.score-btns{flex-wrap:wrap}}
-</style></head>
+</style><link rel="stylesheet" href="kr-donem.css">
+<script defer src="kr-donem.js"></script>
+</head>
 <body>
 <header>
   <nav aria-label="Ana menü">
@@ -302,7 +304,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
         document.getElementById('krLoadToBepBtn').addEventListener('click',()=>{
           const codeEl=document.getElementById('bepCode');
           const gradeEl=document.getElementById('bepGrade');
-          if(codeEl) codeEl.value=/\s/.test(s.name)?'OGR-01':s.name.slice(0,20);
+          if(codeEl) codeEl.value=/\s/.test(s.name)?'':s.name.slice(0,20);
           if(gradeEl){
             const m=String(s.className||'').match(/(1[0-2]|[1-9])/);
             if(m){ gradeEl.value=m[1]; gradeEl.dispatchEvent(new Event('change')); }
@@ -420,7 +422,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
         }
         st.steps=st.steps||{};
         window.dispatchEvent(new Event('kr:bepRecordChanged'));
-        const id=$('bepCode');if(id)id.value=/\s/.test(st.name)?'OGR-01':st.name.slice(0,20);
+        const id=$('bepCode');if(id)id.value=/\s/.test(st.name)?'':st.name.slice(0,20);
         save(); render();
         gSel?.scrollIntoView({behavior:'smooth',block:'center'});
       }));
@@ -680,7 +682,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
         <input type="text" id="bepSchool" value="T.C. [İL/İLÇE] [OKUL ADI] MÜDÜRLÜĞÜ" maxlength="90">
       </label>
       <label class="field">Kurgusal öğrenci kodu
-        <input type="text" id="bepCode" value="ÖĞR-01" maxlength="20" placeholder="Gerçek ad girmeyin">
+        <input type="text" id="bepCode" value="" maxlength="20" placeholder="Gerçek ad girmeyin">
       </label>
       <label class="field">Eğitim-Öğretim Yılı
         <input type="text" id="bepYear" value="2026-2027" maxlength="15">
@@ -1115,7 +1117,13 @@ function makeTymmCode(g, areaName, idx, itemTag, itemTopic){
 const ROSTER_KEY='kapsarota_bep_roster_v1';
 const MAX_ROSTER=50;
 function getRoster(){try{const r=JSON.parse(localStorage.getItem(ROSTER_KEY)||'[]');return Array.isArray(r)?r:[];}catch(_){return [];}}
-function setRoster(arr){try{localStorage.setItem(ROSTER_KEY,JSON.stringify(arr.slice(0,MAX_ROSTER)));}catch(_){}}
+function setRoster(arr){
+ try{
+  if(arr.length>MAX_ROSTER)throw Error('Klasör sınırı aşıldı. Önce yedek alın.');
+  const raw=JSON.stringify(arr);localStorage.setItem(ROSTER_KEY,raw);
+  if(localStorage.getItem(ROSTER_KEY)!==raw)throw Error('Yazma doğrulanamadı.');
+ }catch(e){alert('Klasör kaydedilemedi. '+e.message);throw e}
+}
 function escR(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function renderRoster(){
   const box=document.getElementById('rosterList');
@@ -1178,14 +1186,16 @@ if(rNew) rNew.addEventListener('click',()=>{
   setEvidence();reviewWeeks=[];
   const nextNo=String(getRoster().length+1).padStart(2,'0');
   const codeEl=document.getElementById('bepCode');
-  if(codeEl){ codeEl.value='ÖĞR-'+nextNo; codeEl.focus(); }
+  if(codeEl){ codeEl.value='OGR-'+crypto.randomUUID().slice(0,8).toUpperCase(); codeEl.focus(); }
   scores=currentItems.map(()=>0);selectedTargets=scores.map(n=>n>0&&n<=3);
   renderSkills(); renderRoster();
-  if(typeof notify==='function') notify('Yeni öğrenci formu açıldı ('+'ÖĞR-'+nextNo+'). Puanlayıp "Kaydet / Güncelle"ye basın.');
+  if(typeof notify==='function') notify('Yeni öğrenci formu açıldı ('+codeEl.value+'). Puanlayıp "Kaydet / Güncelle"ye basın.');
 });
 if(rSave) rSave.addEventListener('click',()=>{
-  const code=(document.getElementById('bepCode').value||'ÖĞR-01').trim();
-  const list=getRoster().filter(x=>!(x.code===code && x.grade===gradeEl.value && x.area===areaEl.value));
+  const code=document.getElementById('bepCode').value.trim().toUpperCase();
+  if(!code||/\s|\d{11}/.test(code))return alert('Kurgusal öğrenci kodu gerekli.');
+  if(getRoster().some(x=>x.code.toUpperCase()===code&&x.grade===gradeEl.value&&x.area===areaEl.value)&&!confirm('Bu öğrencinin mevcut ders kaydı güncellensin mi?'))return;
+  const list=getRoster().filter(x=>!(x.code.toUpperCase()===code && x.grade===gradeEl.value && x.area===areaEl.value));
   list.unshift({
     code, type:typeEl.value, grade:gradeEl.value, gradeLabel:getLevelLabel(gradeEl.value),
     diag:diagEl.value, area:areaEl.value,evidence:readEvidence(),reviewWeeks, scores:scores.slice(),selectedTargets:selectedTargets.slice(),
@@ -1248,6 +1258,11 @@ function renderSkills(){
       const a=document.createElement('a');a.href=ref.url;a.target='_blank';a.rel='noopener';a.textContent=ref.code+' · MEB kaynağı ↗';
       row.querySelector('.skill-tag').replaceChildren(a);
     }
+    const target=document.createElement('button');target.type='button';target.textContent='Dönem izlemi';
+    target.onclick=()=>window.dispatchEvent(new CustomEvent('kr-target',{detail:{topic:gVal+' / '+aVal+' / '+item[1],ref:ref?.code||'',url:ref?.url||'https://tymm.meb.gov.tr/'}}));
+    const text=row.querySelector('.skill-text');
+    if(!ref){const source=document.createElement('a');source.href='https://tymm.meb.gov.tr/';source.target='_blank';source.rel='noopener';source.textContent='Yerel beceri · resmî eşleştirme bekliyor · MEB ↗';text.append(source)}
+    text.append(target);
     const decision=document.createElement('label');
     decision.className='kr-decision';
     const box=document.createElement('input');box.type='checkbox';box.disabled=!sc;box.checked=!!sc&&!!selectedTargets[i];
@@ -1298,6 +1313,11 @@ document.getElementById('allThree').addEventListener('click',()=>{scores=current
 document.getElementById('allReset').addEventListener('click',()=>{scores=currentItems.map(()=>0);selectedTargets=scores.map(n=>n>0&&n<=3);renderSkills();onDraftChange(true);});
 
 let lastTitle='',lastHtml='',lastPlain='';
+window.addEventListener('kr-switch-bep',()=>{
+  setEvidence();reviewWeeks=[];scores=currentItems.map(()=>0);selectedTargets=scores.map(()=>false);
+  ['bepBehav','bepMat','bepSupportSvc'].forEach(id=>{if(document.getElementById(id))document.getElementById(id).value=''});
+  renderSkills();renderRoster();
+});
 document.getElementById('bepCode').addEventListener('input',()=>{
   document.getElementById('bepEligible').checked=false;
 });
@@ -1647,11 +1667,11 @@ document.getElementById('copyBep').addEventListener('click',()=>{
   }
   function saveDraftNow(){
     if(isRestoring) return;
-    try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(snapshotDraft())); }catch(_){}
+    try{ const raw=JSON.stringify(snapshotDraft());localStorage.setItem(DRAFT_KEY,raw);window.krWritePending=localStorage.getItem(DRAFT_KEY)!==raw; }catch(_){window.krWritePending=true;const status=document.getElementById('thStatus');if(status)status.textContent='BEP taslağı kaydedilemedi. Depolamayı kontrol edip değişikliği tekrarlayın.'}
   }
   function scheduleSaveDraft(immediate){
     if(isRestoring) return;
-    clearTimeout(saveTimer);
+    clearTimeout(saveTimer);window.krWritePending=true;
     if(immediate){ saveDraftNow(); return; }
     saveTimer=setTimeout(saveDraftNow, 150);
   }
