@@ -258,7 +258,21 @@ const reviewed = [
   {grade:"10",course:"Felsefe",topic:"Doğru bilginin kaynağında akılcılık (rasyonalizm) ile deneycilik (empirizm) farkını 5 örnekte ayırma",code:"FEL.10.4.1",url:"https://tymm.meb.gov.tr/felsefe-dersi/unite/38",checked:"2026-12-13"},
   {grade:"10",course:"Felsefe",topic:"İdealizm (düşünce) ve materyalizm (madde) yaklaşımlarını 4 sade örnekle karşılaştırma",code:"FEL.10.3.1",url:"https://tymm.meb.gov.tr/felsefe-dersi/unite/35",checked:"2026-12-13"},
   {grade:"10",course:"Felsefe",topic:"İyi-kötü, vicdan, ödev ve özgürlük-sorumluluk bağını 5 etik ikilemde tartışma",code:"FEL.10.5.1",url:"https://tymm.meb.gov.tr/felsefe-dersi/unite/41",checked:"2026-12-13"},
-  {grade:"10",course:"Felsefe",topic:"Estetik yargı ile beğeni farkını ve siyaset felsefesinde hak, adalet, hukuk devleti kavramlarını ayırma",code:"FEL.10.6.1",url:"https://tymm.meb.gov.tr/felsefe-dersi/unite/46",checked:"2026-12-13"}
+  {grade:"10",course:"Felsefe",topic:"Estetik yargı ile beğeni farkını ve siyaset felsefesinde hak, adalet, hukuk devleti kavramlarını ayırma",code:"FEL.10.6.1",url:"https://tymm.meb.gov.tr/felsefe-dersi/unite/46",checked:"2026-12-13"},
+  {grade:"11",course:"Fizik",topic:"Eğik düzlem ve sürtünmeli yüzeyde temel kuvvetler",code:"FİZ.11.1.4",url:"https://tymm.meb.gov.tr/fizik-dersi/unite/243",checked:"2026-12-13"},
+  {grade:"11",course:"Kimya",topic:"Endotermik ve ekzotermik tepkime grafiği yorumlama",code:"KİM.11.1.1",url:"https://tymm.meb.gov.tr/kimya-dersi/unite/161",checked:"2026-12-13"},
+  {grade:"11",course:"Kimya",topic:"Sıcaklık, derişim, temas yüzeyi ve katalizörün hıza etkisi",code:"KİM.11.1.7",url:"https://tymm.meb.gov.tr/kimya-dersi/unite/161",checked:"2026-12-13"},
+  {grade:"11",course:"Kimya",topic:"Asit-baz nötralleşmesinde tam eşdeğerlik noktasını (n_H⁺ = n_OH⁻) ve az çözünen tuzun denge ifadesini tanıma",code:"KİM.11.2.10",url:"https://tymm.meb.gov.tr/kimya-dersi/unite/162",checked:"2026-12-13"},
+  {grade:"11",course:"Biyoloji",topic:"Kemik, kıkırdak ve kas çeşitlerinin temel görevleri",code:"BİY.11.1.9",url:"https://tymm.meb.gov.tr/biyoloji-dersi/unite/13",checked:"2026-12-13"},
+  {grade:"11",course:"Biyoloji",topic:"Kalp, damar türleri, kan hücreleri ve aşı-serum farkı",code:"BİY.11.1.11",url:"https://tymm.meb.gov.tr/biyoloji-dersi/unite/13",checked:"2026-12-13"},
+  {grade:"11",course:"Biyoloji",topic:"Alveol gaz değişimi ve böbrek (nefron) temel görevi",code:"BİY.11.2.1",url:"https://tymm.meb.gov.tr/biyoloji-dersi/unite/16",checked:"2026-12-13"},
+  {grade:"11",course:"Tarih",topic:"17. ve 18. yüzyılda Osmanlı-Avrupa ilişkileri ve Karlofça",code:"TAR.11.1.1",url:"https://tymm.meb.gov.tr/tarih-dersi/unite/68",checked:"2026-12-13"},
+  {grade:"11",course:"Tarih",topic:"Aydınlanma Çağı, Sanayi İnkılabı ve Fransız İhtilali",code:"TAR.11.2.1",url:"https://tymm.meb.gov.tr/tarih-dersi/unite/72",checked:"2026-12-13"},
+  {grade:"11",course:"Tarih",topic:"Lale Devri, Nizam-ı Cedid ve II. Mahmut yenilikleri",code:"TAR.11.1.2",url:"https://tymm.meb.gov.tr/tarih-dersi/unite/68",checked:"2026-12-13"},
+  {grade:"11",course:"Tarih",topic:"Tanzimat, Islahat Fermanı ve Kanun-ı Esasi'nin anlamı",code:"TAR.11.2.2",url:"https://tymm.meb.gov.tr/tarih-dersi/unite/72",checked:"2026-12-13"},
+  {grade:"11",course:"Tarih",topic:"Kırım, 93 Harbi, Trablusgarp ve Balkan Savaşları",code:"TAR.11.3.1",url:"https://tymm.meb.gov.tr/tarih-dersi/unite/80",checked:"2026-12-13"},
+  {grade:"11",course:"Türk Dili ve Edebiyatı",topic:"Cumhuriyet dönemi hikâye/roman eğilimleri",code:"TDE2.2",url:"https://tymm.meb.gov.tr/turk-dili-ve-edebiyati-dersi/unite/322",checked:"2026-12-13"},
+  {grade:"11",course:"Türk Dili ve Edebiyatı",topic:"Öğretici metinlerde üslup ve düşünce akışı",code:"TDE2.3",url:"https://tymm.meb.gov.tr/turk-dili-ve-edebiyati-dersi/unite/267",checked:"2026-12-13"}
 ];
 
 function courseUrl(g, course){
