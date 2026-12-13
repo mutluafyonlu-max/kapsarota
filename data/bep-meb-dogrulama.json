@@ -190,6 +190,25 @@
     {"grade":"7","course":"Türkçe","topic":"Kısa araştırma konusunu 3 dakikalık sunumla aktarma","code":"T.K.7.10","url":"https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/312","checked":"2026-12-13"},
     {"grade":"8","course":"Türkçe","topic":"Harita, tablo ve metin içeren çoklu bilgi kaynağından 4 çıkarım sorusunu çözme","code":"T.O.8.6","url":"https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/323","checked":"2026-12-13"},
     {"grade":"8","course":"Türkçe","topic":"Sık karıştırılan yazım kuralları ve noktalama","code":"T.Y.8.21","url":"https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/350","checked":"2026-12-13"},
-    {"grade":"8","course":"Türkçe","topic":"Okuduğu metinle ilgili değerlendirme paragrafı","code":"T.Y.8.13","url":"https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/345","checked":"2026-12-13"}
+    {"grade":"8","course":"Türkçe","topic":"Okuduğu metinle ilgili değerlendirme paragrafı","code":"T.Y.8.13","url":"https://tymm.meb.gov.tr/ortaokul-turkce-dersi/unite/345","checked":"2026-12-13"},
+    {"grade":"9","course":"Fizik","topic":"Temel-türetilmiş ve skaler-vektörel büyüklükler","code":"FİZ.9.1.1","url":"https://tymm.meb.gov.tr/fizik-dersi/unite/43","checked":"2026-12-13"},
+    {"grade":"9","course":"Fizik","topic":"7 temel büyüklüğü (KISA MUZ) SI birimi ve ölçüm aracıyla eşleştirme","code":"FİZ.9.2.1","url":"https://tymm.meb.gov.tr/fizik-dersi/unite/57","checked":"2026-12-13"},
+    {"grade":"9","course":"Fizik","topic":"Konum, yer değiştirme, sürat, hız ve ivme kavramları","code":"FİZ.9.2.1","url":"https://tymm.meb.gov.tr/fizik-dersi/unite/57","checked":"2026-12-13"},
+    {"grade":"9","course":"Kimya","topic":"Kimya alt disiplinleri, ilk 20 element ve yaygın bileşikler","code":"KİM.9.1.1","url":"https://tymm.meb.gov.tr/kimya-dersi/unite/92","checked":"2026-12-13"},
+    {"grade":"9","course":"Kimya","topic":"Laboratuvar güvenlik sembolleri ve temel cam malzemeler","code":"KİM.9.1.2","url":"https://tymm.meb.gov.tr/kimya-dersi/unite/92","checked":"2026-12-13"},
+    {"grade":"9","course":"Kimya","topic":"Basit iyonik ve kovalent bileşiklerin (NaCl, MgO, H₂O, CO₂) formülünü adıyla eşleştirme","code":"KİM.9.2.1","url":"https://tymm.meb.gov.tr/kimya-dersi/unite/121","checked":"2026-12-13"},
+    {"grade":"9","course":"Kimya","topic":"İyonik, kovalent ve metalik bağ temel ayrımı","code":"KİM.9.2.1","url":"https://tymm.meb.gov.tr/kimya-dersi/unite/121","checked":"2026-12-13"},
+    {"grade":"9","course":"Kimya","topic":"Sıvılarda viskozite (bal–su) ve sıcaklığın akışkanlığa etkisini günlük örneklerle yorumlama","code":"KİM.9.2.12","url":"https://tymm.meb.gov.tr/kimya-dersi/unite/121","checked":"2026-12-13"},
+    {"grade":"9","course":"Kimya","topic":"Hidrojen bağı ve fiziksel-kimyasal değişim farkı","code":"KİM.9.2.12","url":"https://tymm.meb.gov.tr/kimya-dersi/unite/121","checked":"2026-12-13"},
+    {"grade":"9","course":"Biyoloji","topic":"Gözlem, hipotez, kontrollü deney ve sonuç basamakları","code":"BİY.9.1.1","url":"https://tymm.meb.gov.tr/biyoloji-dersi/unite/2","checked":"2026-12-13"},
+    {"grade":"9","course":"Biyoloji","topic":"Hücresel yapı, metabolizma, homeostazi ve adaptasyon","code":"BİY.9.1.3","url":"https://tymm.meb.gov.tr/biyoloji-dersi/unite/2","checked":"2026-12-13"},
+    {"grade":"9","course":"Biyoloji","topic":"Virüslerin canlı/cansız ara özelliklerini, antibiyotiğin virüse etki etmediğini ve aşı korumasını açıklama","code":"BİY.9.1.3","url":"https://tymm.meb.gov.tr/biyoloji-dersi/unite/2","checked":"2026-12-13"},
+    {"grade":"9","course":"Biyoloji","topic":"Su, mineraller, asit-baz ve tuzların canlıdaki görevi","code":"BİY.9.1.4","url":"https://tymm.meb.gov.tr/biyoloji-dersi/unite/2","checked":"2026-12-13"},
+    {"grade":"9","course":"Biyoloji","topic":"Karbonhidrat, yağ, protein, enzim ve vitaminler","code":"BİY.9.1.4","url":"https://tymm.meb.gov.tr/biyoloji-dersi/unite/2","checked":"2026-12-13"},
+    {"grade":"9","course":"Biyoloji","topic":"Prokaryot-ökaryot farkı ve temel organel görevleri","code":"BİY.9.2.1","url":"https://tymm.meb.gov.tr/biyoloji-dersi/unite/3","checked":"2026-12-13"},
+    {"grade":"9","course":"Biyoloji","topic":"Difüzyon, osmoz, aktif taşıma, endositoz ve ekzositoz","code":"BİY.9.2.1","url":"https://tymm.meb.gov.tr/biyoloji-dersi/unite/3","checked":"2026-12-13"},
+    {"grade":"9","course":"Tarih","topic":"Tarihin konusu, kaynak türleri (birincil/ikincil) ve takvimler","code":"TAR.9.1.2","url":"https://tymm.meb.gov.tr/tarih-dersi/unite/26","checked":"2026-12-13"},
+    {"grade":"9","course":"Tarih","topic":"Kısa tarihî metinden neden-sonuç ilişkisi çıkarma","code":"TAR.9.1.3","url":"https://tymm.meb.gov.tr/tarih-dersi/unite/26","checked":"2026-12-13"},
+    {"grade":"9","course":"Coğrafya","topic":"Coğrafyanın bölümleri (fiziki/beşerî) ve doğa-insan etkileşimi","code":"COĞ.9.1.1","url":"https://tymm.meb.gov.tr/cografya-dersi/unite/28","checked":"2026-12-13"}
   ]
 }
