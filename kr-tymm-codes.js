@@ -342,7 +342,22 @@ const reviewed = [
   {"grade":"7","course":"Teknoloji ve Tasarım","topic":"Doğadaki bir canlı/yapı özelliğinden (ör. dulavrat otu → cırt cırt) tasarım fikri geliştirme","code":"TT.7.6.1","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1442","checked":"2026-12-13"},
   {"grade":"8","course":"Teknoloji ve Tasarım","topic":"Günlük yaşamda bir tasarım ihtiyacını belirleme","code":"TT.8.7.1","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1452","checked":"2026-12-13"},
   {"grade":"8","course":"Teknoloji ve Tasarım","topic":"Engelli erişimine uygun (rampa eğimi, geniş kapı, dokunsal zemin) 1 sınıf/park krokisi çizme","code":"TT.8.7.1","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1452","checked":"2026-12-13"},
-  {"grade":"8","course":"Teknoloji ve Tasarım","topic":"Ürüne uygun ve geri dönüştürülebilir malzeme seçimi","code":"TT.8.7.2","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1452","checked":"2026-12-13"}
+  {"grade":"8","course":"Teknoloji ve Tasarım","topic":"Ürüne uygun ve geri dönüştürülebilir malzeme seçimi","code":"TT.8.7.2","url":"https://tymm.meb.gov.tr/teknoloji-tasarim-dersi/unite/1452","checked":"2026-12-13"},
+  {"grade":"1","course":"Hayat Bilgisi","topic":"Sağlıklı ve paketli/şekerli atıştırmalıkları ayırt etme","code":"HB.1.2.1","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/102","checked":"2026-12-13"},
+  {"grade":"1","course":"Hayat Bilgisi","topic":"Priz, kesici araç ve temizlik maddelerinde güvenli davranış seçme","code":"HB.1.2.4","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/102","checked":"2026-12-13"},
+  {"grade":"1","course":"Hayat Bilgisi","topic":"Bayrağımız, İstiklâl Marşı ve Atatürk'ü tanıma","code":"HB.1.4.2","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/117","checked":"2026-12-13"},
+  {"grade":"1","course":"Hayat Bilgisi","topic":"Okul bahçesindeki 4 bitki ve hayvanı tanıyıp zarar vermeme","code":"HB.1.5.1","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/126","checked":"2026-12-13"},
+  {"grade":"1","course":"Hayat Bilgisi","topic":"Su, elektrik ve okul araçlarını özenli kullanma","code":"HB.1.1.3","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/96","checked":"2026-12-13"},
+  {"grade":"2","course":"Hayat Bilgisi","topic":"Kendinin ve arkadaşlarının güçlü yönlerini fark etme","code":"HB.2.1.3","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/238","checked":"2026-12-13"},
+  {"grade":"2","course":"Hayat Bilgisi","topic":"Millî ve dinî bayramların anlam ve coşkusu","code":"HB.2.4.4","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/245","checked":"2026-12-13"},
+  {"grade":"2","course":"Hayat Bilgisi","topic":"Bitki ve hayvan bakım sorumluluğu, geri dönüşüm","code":"HB.2.5.4","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/246","checked":"2026-12-13"},
+  {"grade":"2","course":"Hayat Bilgisi","topic":"Güneşe göre basit yön bulma ve doğal afet önlemi","code":"HB.2.5.2","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/246","checked":"2026-12-13"},
+  {"grade":"3","course":"Hayat Bilgisi","topic":"Olumlu arkadaşlık özellikleri ve empati kurma","code":"HB.3.1.1","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/310","checked":"2026-12-13"},
+  {"grade":"3","course":"Hayat Bilgisi","topic":"Yaşadığı il ve ülkemizdeki 4 tarihî/doğal mekânı tanıma","code":"HB.3.4.1","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/320","checked":"2026-12-13"},
+  {"grade":"3","course":"Hayat Bilgisi","topic":"Cumhuriyet yönetiminin temel hak ve eşitlik katkısını 3 örnekle eşleştirme","code":"HB.3.4.2","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/320","checked":"2026-12-13"},
+  {"grade":"3","course":"Hayat Bilgisi","topic":"Evde ve okulda su, enerji ve gıda israfını önleme","code":"HB.3.5.4","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/324","checked":"2026-12-13"},
+  {"grade":"3","course":"Hayat Bilgisi","topic":"Kâğıt, plastik, cam, metal ve pil atıklarını 5 doğru kutuya ayırma","code":"HB.3.5.4","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/324","checked":"2026-12-13"},
+  {"grade":"3","course":"Hayat Bilgisi","topic":"Doğada yön bulma yöntemleri ve çevre koruma","code":"HB.3.5.1","url":"https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/324","checked":"2026-12-13"}
 ];
 
 function courseUrl(g, course){
