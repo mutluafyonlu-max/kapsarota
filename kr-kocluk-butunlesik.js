@@ -346,6 +346,31 @@
       return sbClient;
     }
 
+    function restoreCloudSession(saved) {
+      if (!saved || typeof saved !== 'object') return false;
+      if (saved.profiles) saveProfiles(Object.assign({}, loadProfiles(), academicOnly(saved.profiles)));
+      if (saved.kazanim) saveKazAll(Object.assign({}, loadKazAll(), saved.kazanim));
+      const ls = saved.lastSession;
+      if (ls && ls.code) {
+        const setVal = function (id, val) { const el = document.getElementById(id); if (el && val != null && val !== '') el.value = val; };
+        setVal('kbCode', ls.code);
+        setVal('kbClass', ls.cls);
+        setVal('kbTrack', ls.track);
+        setVal('kbCity', ls.city);
+        setVal('kbDist', ls.dist);
+        setVal('kbObp', ls.obp);
+        const nitEl = document.getElementById('kbNitelikli');
+        if (nitEl && typeof ls.nitelikli === 'boolean') nitEl.checked = ls.nitelikli;
+        dirty = false;
+      }
+      renderKazanimUI();
+      const msgEl = document.getElementById('kbSaveMsg');
+      if (msgEl && ls && ls.code) {
+        msgEl.textContent = '▶️ Yarım kalan çalışma buluttan geri yüklendi: ' + ls.code + (ls.cls ? ' (' + ls.cls + ')' : '');
+      }
+      return true;
+    }
+
     async function refreshCloudStatus(autoPullIfEmpty) {
       const stEl = document.getElementById('kbCloudStatus');
       if (!stEl) return null;
@@ -364,7 +389,19 @@
           if (saved.kazanim && !Object.keys(loadKazAll()).length) { saveKazAll(saved.kazanim); renderKazanimUI(); }
         }
         const ts = saved && saved.updatedAt ? new Date(saved.updatedAt).toLocaleString('tr-TR') : 'henüz kayıt yok';
-        stEl.textContent = '🟢 Bulut Aktif (' + (user.email || 'Üye') + ') · Son kayıt: ' + ts;
+        const ls = saved && saved.lastSession && saved.lastSession.code ? saved.lastSession : null;
+        const resumeHtml = ls
+          ? ' <button type="button" id="kbCloudResumeBtn" style="margin-left:8px;padding:4px 10px;border-radius:7px;border:1px solid #761c4c;background:#761c4c;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">▶️ Devam Et (' + esc(ls.code) + (ls.cls ? ' · ' + esc(ls.cls) : '') + ')</button>'
+          : '';
+        stEl.innerHTML = '🟢 Bulut Aktif (' + esc(user.email || 'Üye') + ') · Son kayıt: ' + esc(ts) + resumeHtml;
+        const resumeBtn = document.getElementById('kbCloudResumeBtn');
+        if (resumeBtn) {
+          resumeBtn.onclick = function () { restoreCloudSession(saved); };
+        }
+        if (ls && /[?&]devam=1\b/.test(window.location.search) && !window.__krDevamRestored) {
+          window.__krDevamRestored = true;
+          restoreCloudSession(saved);
+        }
         return { client: c, user: user };
       } catch (_) {
         stEl.textContent = '⚪ Bulut bağlantısı kurulamadı (yerel kayıt aktif).';
@@ -388,14 +425,26 @@
           if(!allP[code.toLowerCase()])throw Error('Yerel profil bulunamadı.');
           if(!confirm('Kayıtlı akademik kodlar, sınıf, sınav türü ve kazanım durumları hesabınıza gönderilsin mi?'))return msgEl.textContent='Bulut aktarımı iptal edildi.';
 
+          const nowIso = new Date().toISOString();
           const payload = {
             profiles: allP,
             kazanim:Object.fromEntries(Object.entries(loadKazAll()).filter(([k])=>Object.hasOwn(allP,k.split('__g')[0]))),
-            updatedAt: new Date().toISOString()
+            lastSession: {
+              code: code,
+              cls: (document.getElementById('kbClass') && document.getElementById('kbClass').value) || '',
+              track: (document.getElementById('kbTrack') && document.getElementById('kbTrack').value) || '',
+              city: (document.getElementById('kbCity') && document.getElementById('kbCity').value) || '',
+              dist: (document.getElementById('kbDist') && document.getElementById('kbDist').value) || '',
+              obp: (document.getElementById('kbObp') && document.getElementById('kbObp').value) || '',
+              nitelikli: !!(document.getElementById('kbNitelikli') && document.getElementById('kbNitelikli').checked),
+              page: 'profesyonel-egitim-koclugu.html',
+              updatedAt: nowIso
+            },
+            updatedAt: nowIso
           };
           const upd = await ctx.client.auth.updateUser({ data: { kr_kocluk_takip_v1: payload } });
           if(upd?.error||upd?.data?.user?.user_metadata?.kr_kocluk_takip_v1?.updatedAt!==payload.updatedAt)throw Error('Bulut kaydı doğrulanamadı.');
-          msgEl.textContent='Bulut kaydı doğrulandı.';retry.hidden=true;
+          msgEl.textContent='✅ Bulut kaydı doğrulandı. Yarım kalan çalışmanıza üye girişi ile her yerden devam edebilirsiniz.';retry.hidden=true;
 
           refreshCloudStatus(false);
         } catch (err) {
