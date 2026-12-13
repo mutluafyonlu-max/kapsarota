@@ -2053,8 +2053,80 @@
       "code": "TDE2.3",
       "url": "https://tymm.meb.gov.tr/turk-dili-ve-edebiyati-dersi/unite/267",
       "checked": "2026-12-13"
+    },
+    {
+      "grade": "12",
+      "course": "Fizik",
+      "topic": "Buz patencisinin kollarını kapatınca dönüş hızının artmasını I·ω = sabit bağıntısıyla açıklama",
+      "code": "FİZ.12.1.6",
+      "url": "https://tymm.meb.gov.tr/fizik-dersi/unite/266",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "12",
+      "course": "Kimya",
+      "topic": "Yükseltgenme basamağı bulma ve indirgenme-yükseltgenme",
+      "code": "KİM.12.1.1",
+      "url": "https://tymm.meb.gov.tr/kimya-dersi/unite/167",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "12",
+      "course": "Kimya",
+      "topic": "Verilen basit redoks tepkimesinde elektron veren (yükseltgenen) ve alan (indirgenen) maddeyi belirleme",
+      "code": "KİM.12.1.1",
+      "url": "https://tymm.meb.gov.tr/kimya-dersi/unite/167",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "12",
+      "course": "Biyoloji",
+      "topic": "DNA ve RNA yapısı, baz eşleşmesi (A-T, G-S) ve farkları",
+      "code": "BİY.12.1.2",
+      "url": "https://tymm.meb.gov.tr/biyoloji-dersi/unite/19",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "12",
+      "course": "Biyoloji",
+      "topic": "DNA'nın kendini yarı korunumlu eşleme aşamalarını (helikaz açma, DNA polimeraz eşleme) ve tamamlayıcı zincir yazımını uygulama",
+      "code": "BİY.12.2.2",
+      "url": "https://tymm.meb.gov.tr/biyoloji-dersi/unite/22",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "12",
+      "course": "Biyoloji",
+      "topic": "Genetik mühendisliği, aşı, insülin üretimi ve etik",
+      "code": "BİY.12.2.9",
+      "url": "https://tymm.meb.gov.tr/biyoloji-dersi/unite/22",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "12",
+      "course": "Biyoloji",
+      "topic": "Tozlaşma, tohum oluşumu ve çimlenme için gerekli 3 koşulu (su, oksijen, uygun sıcaklık — ışık gerekmez) ayırt etme",
+      "code": "BİY.12.1.9",
+      "url": "https://tymm.meb.gov.tr/biyoloji-dersi/unite/19",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "12",
+      "course": "Türk Dili ve Edebiyatı",
+      "topic": "Paragrafta yapı, ana düşünce ve çıkarım soruları",
+      "code": "TDE2.2",
+      "url": "https://tymm.meb.gov.tr/turk-dili-ve-edebiyati-dersi/unite/351",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "12",
+      "course": "Türk Dili ve Edebiyatı",
+      "topic": "Deneme, söylev (nutuk) ve inceleme türleri",
+      "code": "TDE2.3",
+      "url": "https://tymm.meb.gov.tr/turk-dili-ve-edebiyati-dersi/unite/335",
+      "checked": "2026-12-13"
     }
   ],
-  "verifiedCount": 254,
+  "verifiedCount": 263,
   "updated": "2026-12-13"
 }
