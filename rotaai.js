@@ -585,42 +585,14 @@ function mount() {
   const GREET_KEY = 'kr_visne_greet_closed';
   try { if (sessionStorage.getItem(GREET_KEY) === '1') greet.hidden = true; } catch (_) {}
   // Keep the assistant reachable without covering an action or the virtual keyboard.
-  const homeRole=document.getElementById('rolePick');
-  greet.hidden=!homeRole||greet.hidden;
-  if(homeRole&&!full){
-    const picker=homeRole.cloneNode(true);
-    picker.removeAttribute('id');picker.setAttribute('aria-label','Asistandan rol seç');
-    picker.style.cssText='width:100%;padding:9px;border-radius:9px;background:white;color:#143957;border:1px solid #9ebacb;font-size:16px';
-    const box=document.createElement('div'),note=document.createElement('p');
-    box.style.cssText='margin:8px 0;padding:10px;background:#f1f7fb;border-radius:12px';
-    note.style.cssText='margin:6px 0 0;font-size:14px';
-    box.append(picker,note);q('.body').prepend(box);
-    const hello=document.createElement('strong'),msg=document.createElement('span');
-    greet.replaceChildren(greetClose,hello,msg);greet.setAttribute('aria-live','polite');
-    const syncRole=()=>{
-      picker.value=homeRole.value;
-      const title=document.querySelector('#hub h1').textContent;
-      hello.textContent='Hoş geldiniz! 👋';
-      msg.textContent=picker.value?title+' hazır. Size nasıl yardımcı olabilirim?':'Ben Rota. Rolünüzü seçin, size uygun araçları göstereyim.';
-      greet.setAttribute('aria-label',hello.textContent+' '+msg.textContent);
-      note.textContent=document.getElementById('roleTip')?.textContent||'Rol seçtiğinizde ana sayfanız otomatik düzenlenir.';
-    };
-    syncRole();
-    homeRole.addEventListener('change',()=>{syncRole();greet.hidden=true});
-    picker.onchange=()=>{
-      homeRole.value=picker.value;homeRole.dispatchEvent(new Event('change',{bubbles:true}));
-      closePanel();homeRole.focus({preventScroll:true});document.querySelector('#hub .welcome').scrollIntoView({block:'start'});
-    };
-    window.addEventListener('scroll',()=>{if(scrollY>60)greet.hidden=true},{passive:true});
-    greetClose.addEventListener('keydown',e=>e.stopPropagation());
-  }
+  greet.hidden=true;
   if(!full){
     const fab=q('.fab-wrap');
-    let queued=false,helloTimer;
+    let queued=false;
     const layout=()=>{
       queued=false;
       if(!panel.hidden)return;
-      const editing=document.activeElement!==homeRole&&document.activeElement?.matches('input,select,textarea,[contenteditable="true"]');
+      const editing=document.activeElement?.matches('input,select,textarea,[contenteditable="true"]');
       if(editing||document.querySelector('dialog[open],.kr-cookie:not([hidden]),.modal.open')){fab.style.visibility='hidden';return;}
       fab.style.visibility='visible';
       const b=launcher.getBoundingClientRect();
@@ -629,7 +601,7 @@ function mount() {
         if(b.bottom+Number(fab.dataset.dy||0)-dy<100)break;
         const y=b.top+Number(fab.dataset.dy||0)-dy;
         if(actions.every(r=>r.right<b.left-4||r.left>b.right+4||r.bottom<y-4||r.top>y+b.height+4)){
-          fab.style.transform='translateY(-'+dy+'px)';fab.dataset.dy=dy;if(!greet.hidden&&!helloTimer)helloTimer=setTimeout(()=>{if(!greet.matches(':focus-within,:hover'))greet.hidden=true},8500);return;
+          fab.style.transform='translateY(-'+dy+'px)';fab.dataset.dy=dy;return;
         }
       }
       fab.style.visibility='hidden';
@@ -650,7 +622,7 @@ function mount() {
     panel.style.overflowY='auto';
     greet.hidden = true;
     launcher.setAttribute('aria-expanded', 'true');
-    if(homeRole&&!homeRole.value)q('[aria-label="Asistandan rol seç"]').focus();else searchIn.focus();
+    searchIn.focus();
   }
   function closePanel() {
     if (full) return;
