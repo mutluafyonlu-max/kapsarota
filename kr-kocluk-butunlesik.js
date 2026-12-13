@@ -86,6 +86,12 @@
           '</select>' +
           '<input id="kbSiblings" type="number" min="0" max="15" placeholder="Kardeş Sayısı" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
           '<input id="kbParent" placeholder="Anne/Baba İletişim (Opsiyonel)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
+          '<select id="kbCity" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
+            ['Afyonkarahisar','Ankara','İstanbul','İzmir','Bursa','Antalya','Konya','Eskişehir','Kütahya','Isparta','Diğer İl'].map(function (c) { return '<option value="' + c + '">İl: ' + c + '</option>'; }).join('') +
+          '</select>' +
+          '<input id="kbDistrict" value="Merkez" placeholder="İlçe (ör. Merkez, Sandıklı, Bolvadin)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
+          '<input id="kbObp" type="number" min="0" max="100" step="0.1" placeholder="OBP Puanı (0–100)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
+          '<label style="display:flex;align-items:center;gap:6px;padding:7px 10px;border:1.5px solid #761c4c;border-radius:8px;background:#faeef4;color:#481332;font-size:12.5px;font-weight:700;cursor:pointer;"><input id="kbWantQual" type="checkbox" checked /> 🎯 Nitelikli (Sınavlı) Lise İstiyorum</label>' +
         '</div>' +
         '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
           '<button type="button" id="kbSaveProfBtn" style="padding:7px 13px;border-radius:8px;border:none;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">💾 Profili Kaydet (Ortak Depo)</button>' +
@@ -180,8 +186,38 @@
         return '<li><strong>' + esc(r.subject) + ':</strong> ' + esc(g.par) + '</li>';
       }).join('');
 
+      const city = (document.getElementById('kbCity') && document.getElementById('kbCity').value) || 'Afyonkarahisar';
+      const dist = (document.getElementById('kbDistrict') && document.getElementById('kbDistrict').value.trim()) || 'Merkez';
+      const wVals = ev.rows.map(function (r) { return r.written; }).filter(function (v) { return v !== null; });
+      const autoObp = wVals.length ? (wVals.reduce(function (a, b) { return a + b; }, 0) / wVals.length) : null;
+      const obpRaw = document.getElementById('kbObp') && document.getElementById('kbObp').value;
+      const obp = obpRaw !== '' && obpRaw != null ? Number(obpRaw) : (autoObp !== null ? Number(autoObp.toFixed(1)) : 80);
+      const wantQual = !!(document.getElementById('kbWantQual') && document.getElementById('kbWantQual').checked);
+
+      let yerelText = '';
+      if (obp >= 90) yerelText = city + ' / ' + dist + ' kayıt alanında en yüksek OBP’li Anadolu Liseleri (yerel yerleştirmede çok güçlü avantaj).';
+      else if (obp >= 75) yerelText = city + ' / ' + dist + ' kayıt alanı Anadolu Liseleri ve Proje AİHL bandı (yazılı notlarını +8 puan artırmak üst tercihlere taşır).';
+      else yerelText = city + ' / ' + dist + ' kayıt alanı Anadolu / MTAL bandı (OBP’yi 80+ seviyesine taşımak için düşük yazılı derslerine öncelik verilmeli).';
+
+      let qualHtml = '';
+      if (wantQual) {
+        const afyonList = /sandıklı/i.test(dist) ? 'Sandıklı Fen Lisesi · Afyonkarahisar Süleyman Demirel Fen Lisesi'
+          : (/bolvadin/i.test(dist) ? 'Bolvadin Fen Lisesi · Afyonkarahisar Kamil Miras AL'
+          : (/dinar/i.test(dist) ? 'Dinar Fen Lisesi · Afyonkarahisar Osman Gazi AL'
+          : (/emirdağ/i.test(dist) ? 'Emirdağ Fen Lisesi · Afyonkarahisar Kamil Miras AL'
+          : 'Afyonkarahisar Süleyman Demirel Fen Lisesi (~82 Net) · Kamil Miras AL (~75 Net) · Osman Gazi AL (~68 Net) · Recep Tayyip Erdoğan AL (~63 Net) · TOBB Kız AİHL (~60 Net)')));
+        const schoolSuggest = city === 'Afyonkarahisar'
+          ? afyonList
+          : (city + ' / ' + dist + ' Fen Liseleri (~78–84 Net), Sınavlı Anadolu Liseleri (~65–76 Net) ve Proje AİHL (~58–65 Net)');
+        qualHtml = '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #d9b6ca;"><strong>🎯 Nitelikli (Sınavlı) Lise Hedefi Aktif — Yakın Okullar (' + esc(city + ' / ' + dist) + '):</strong> ' + esc(schoolSuggest) + '</div>';
+      }
+
       return '<h3 style="margin:0 0 8px;color:#481332;font-size:15.5px;">📅 ' + esc(code) + ' (' + esc(cls) + ' · ' + esc(track) + ') — Bütünleşik Çalışma Programı &amp; Kişiye Özel Yol Gösterici</h3>' +
-        '<div style="font-size:12.5px;color:#2b2030;margin-bottom:8px;"><strong>Önerilen Etüt Ritmi:</strong> ' + blockMin + ' dk çalışma + 5–10 dk mola (' + esc(need) + ') · <strong>Toplam Deneme Neti:</strong> ' + ev.totalNet + '</div>' +
+        '<div style="font-size:12.5px;color:#2b2030;margin-bottom:8px;"><strong>Önerilen Etüt Ritmi:</strong> ' + blockMin + ' dk çalışma + 5–10 dk mola (' + esc(need) + ') · <strong>Toplam Deneme Neti:</strong> ' + ev.totalNet + ' · <strong>OBP:</strong> ' + obp + '</div>' +
+        '<div style="background:#fff;border:1.5px solid #761c4c;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px;color:#2b2030;">' +
+          '<div><strong>🏫 Yerel Yerleştirme (OBP ' + obp + ' · ' + esc(city + ' / ' + dist) + '):</strong> ' + esc(yerelText) + '</div>' +
+          qualHtml +
+        '</div>' +
         '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px;">' +
           '<strong>Haftalık Öncelikli Dağılım:</strong> Pazartesi–Cuma her gün okul dersleri aynı gün tekrar + <strong>' + focus.map(function (x) { return esc(x.subject); }).join(', ') + '</strong> ağırlıklı ' + blockMin + ' dk soru/telafi bloğu; Cumartesi genel deneme; Pazar hata defteri &amp; eksik konu telafisi.' +
         '</div>' +
