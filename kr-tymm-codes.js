@@ -74,7 +74,24 @@ const reviewed = [
   {grade:'2',course:'Türkçe',topic:'Metnin başlığı ve görselinden olay tahmini yapma',code:'T.D.2.2',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/353',checked:'2026-12-13'},
   {grade:'2',course:'Türkçe',topic:'Metindeki olayları oluş sırasına koyma',code:'T.D.2.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/353',checked:'2026-12-13'},
   {grade:'2',course:'Türkçe',topic:'Okuduğu kısa öyküde yer, zaman, kişi ve ana olayı belirleme',code:'T.D.2.3',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/353',checked:'2026-12-13'},
-  {grade:'2',course:'Türkçe',topic:'Dinlediği metni kendi cümlesiyle 2 cümlede özetleme',code:'T.K.2.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/357',checked:'2026-12-13'}
+  {grade:'2',course:'Türkçe',topic:'Dinlediği metni kendi cümlesiyle 2 cümlede özetleme',code:'T.K.2.1',url:'https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/357',checked:'2026-12-13'},
+  {grade:'6',course:'Matematik',topic:'2–3 basamaklı sayılarda 4, 6, 9 bölünebilme ve iki sayının ortak katlarını bulma',code:'MAT.6.1.2',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/456',checked:'2026-12-13'},
+  {grade:'6',course:'Matematik',topic:'Asal sayılar, çarpan ağacı ve 2-3-5-10 bölünebilme',code:'MAT.6.1.3',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/456',checked:'2026-12-13'},
+  {grade:'6',course:'Matematik',topic:'Basit oran ve sözel ifadeyi cebirsel yazma',code:'MAT.6.2.1',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/458',checked:'2026-12-13'},
+  {grade:'6',course:'Matematik',topic:"x = 3 veya a = 5 verildiğinde '2x + 4' biçimindeki cebirsel ifadelerin değerini bulma",code:'MAT.6.2.1',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/458',checked:'2026-12-13'},
+  {grade:'6',course:'Matematik',topic:'Tümler, bütünler ve ters açıları hesaplama',code:'MAT.6.3.4',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/459',checked:'2026-12-13'},
+  {grade:'6',course:'Matematik',topic:'Üçgen ve paralelkenar alanı, çember çevresi',code:'MAT.6.3.4',url:'https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/459',checked:'2026-12-13'},
+  {grade:'6',course:'Fen Bilimleri',topic:'Gezegenlerin sırası, iç/dış gezegen ve Güneş-Ay tutulması',code:'FB.6.1.1',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/409',checked:'2026-12-13'},
+  {grade:'6',course:'Fen Bilimleri',topic:'Asteroit, meteor ve gök taşı farkını görsel süreç üzerinde ayırt etme',code:'FB.6.1.4',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/409',checked:'2026-12-13'},
+  {grade:'6',course:'Fen Bilimleri',topic:'Bileşke kuvvet (dengelenmiş/dengelenmemiş) ve sürat hesabı',code:'FB.6.2.1',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/410',checked:'2026-12-13'},
+  {grade:'6',course:'Fen Bilimleri',topic:'Sabit süratli hareketin yol–zaman ve sürat–zaman grafiğinden veri okuma',code:'FB.6.2.3',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/410',checked:'2026-12-13'},
+  {grade:'6',course:'Fen Bilimleri',topic:'Sinir sistemi, duyu organları ve sistem sağlığı',code:'FB.6.3.1',url:'https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/411',checked:'2026-12-13'},
+  {grade:'9',course:'Matematik',topic:'Gerçek sayılar, üslü ve köklü temel özellikler',code:'MAT.9.1.1',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/21',checked:'2026-12-13'},
+  {grade:'9',course:'Matematik',topic:'Gerçek sayı aralıklarını sayı doğrusunda gösterme ve |x − a| = b denklemini çözme',code:'MAT.9.1.2',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/21',checked:'2026-12-13'},
+  {grade:'9',course:'Matematik',topic:'Doğrusal ilişki ve grafik yorumlama',code:'MAT.9.2.1',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/23',checked:'2026-12-13'},
+  {grade:'9',course:'Matematik',topic:'Birinci dereceden denklem ve eşitsizlik çözme',code:'MAT.9.2.3',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/23',checked:'2026-12-13'},
+  {grade:'9',course:'Matematik',topic:'2x + y = 10 ve x − y = 2 biçimindeki basit iki bilinmeyenli sistemleri yok etme yöntemiyle çözme',code:'MAT.9.2.3',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/23',checked:'2026-12-13'},
+  {grade:'9',course:'Matematik',topic:'9. sınıf düzeyinde tek değişkenli 6 günlük yaşam (sayı, yaş, etiket yüzde) problemini denkleme dökme',code:'MAT.9.2.3',url:'https://tymm.meb.gov.tr/matematik-dersi/unite/23',checked:'2026-12-13'}
 ];
 
 function courseUrl(g, course){
