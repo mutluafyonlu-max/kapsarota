@@ -1829,8 +1829,120 @@
       "code": "DKAB.8.4.2",
       "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/135",
       "checked": "2026-12-13"
+    },
+    {
+      "grade": "5",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "Cami bölümleri (mihrap, minber, minare, şadırvan) ve kültürel mirası tanıma",
+      "code": "DKAB.5.5.2",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/71",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "5",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "Temel ibadet ve kültürel gelenekleri tanıma",
+      "code": "DKAB.5.2.1",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/59",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "7",
+      "course": "Din Kültürü ve Ahlak Bilgisi",
+      "topic": "Dört büyük meleğin görevini ve ahiret aşamaları (kıyamet, ba's, mizan) kavramlarını eşleştirme",
+      "code": "DKAB.7.1.1",
+      "url": "https://tymm.meb.gov.tr/din-kulturu-ve-ahlak-bilgisi-dersi/unite/119",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "4",
+      "course": "Sosyal Bilgiler",
+      "topic": "Atatürk ve Millî Mücadele'nin 4 temel dönüm noktasını (19 Mayıs–29 Ekim) sıralama",
+      "code": "SB.4.4.1",
+      "url": "https://tymm.meb.gov.tr/sosyal-bilgiler-dersi/unite/349",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "4",
+      "course": "Sosyal Bilgiler",
+      "topic": "Ana yönler ve basit kroki okuma",
+      "code": "SB.4.2.1",
+      "url": "https://tymm.meb.gov.tr/sosyal-bilgiler-dersi/unite/343",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "4",
+      "course": "Sosyal Bilgiler",
+      "topic": "Deprem, sel ve yangın öncesi/sırası/sonrası önlemler",
+      "code": "SB.4.2.3",
+      "url": "https://tymm.meb.gov.tr/sosyal-bilgiler-dersi/unite/343",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "4",
+      "course": "Sosyal Bilgiler",
+      "topic": "Sınıf içi kurallar ve ortak karar alma",
+      "code": "SB.4.4.3",
+      "url": "https://tymm.meb.gov.tr/sosyal-bilgiler-dersi/unite/349",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Felsefe",
+      "topic": "Felsefi sorunun günlük sorudan farkını ayırt etme",
+      "code": "FEL.10.1.1",
+      "url": "https://tymm.meb.gov.tr/felsefe-dersi/unite/30",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Felsefe",
+      "topic": "Tümdengelim, tümevarım ve tutarlılık kavramları",
+      "code": "FEL.10.2.1",
+      "url": "https://tymm.meb.gov.tr/felsefe-dersi/unite/32",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Felsefe",
+      "topic": "Bilgi, varlık, ahlak ve sanat felsefesi temel soruları",
+      "code": "FEL.10.3.1",
+      "url": "https://tymm.meb.gov.tr/felsefe-dersi/unite/35",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Felsefe",
+      "topic": "Doğru bilginin kaynağında akılcılık (rasyonalizm) ile deneycilik (empirizm) farkını 5 örnekte ayırma",
+      "code": "FEL.10.4.1",
+      "url": "https://tymm.meb.gov.tr/felsefe-dersi/unite/38",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Felsefe",
+      "topic": "İdealizm (düşünce) ve materyalizm (madde) yaklaşımlarını 4 sade örnekle karşılaştırma",
+      "code": "FEL.10.3.1",
+      "url": "https://tymm.meb.gov.tr/felsefe-dersi/unite/35",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Felsefe",
+      "topic": "İyi-kötü, vicdan, ödev ve özgürlük-sorumluluk bağını 5 etik ikilemde tartışma",
+      "code": "FEL.10.5.1",
+      "url": "https://tymm.meb.gov.tr/felsefe-dersi/unite/41",
+      "checked": "2026-12-13"
+    },
+    {
+      "grade": "10",
+      "course": "Felsefe",
+      "topic": "Estetik yargı ile beğeni farkını ve siyaset felsefesinde hak, adalet, hukuk devleti kavramlarını ayırma",
+      "code": "FEL.10.6.1",
+      "url": "https://tymm.meb.gov.tr/felsefe-dersi/unite/46",
+      "checked": "2026-12-13"
     }
   ],
-  "verifiedCount": 226,
+  "verifiedCount": 240,
   "updated": "2026-12-13"
 }
