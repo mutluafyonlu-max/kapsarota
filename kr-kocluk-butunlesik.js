@@ -94,8 +94,11 @@
           '<label style="display:flex;align-items:center;gap:6px;padding:7px 10px;border:1.5px solid #761c4c;border-radius:8px;background:#faeef4;color:#481332;font-size:12.5px;font-weight:700;cursor:pointer;"><input id="kbWantQual" type="checkbox" checked /> 🎯 Nitelikli (Sınavlı) Lise İstiyorum</label>' +
         '</div>' +
         '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">' +
-          '<button type="button" id="kbSaveProfBtn" style="padding:7px 13px;border-radius:8px;border:none;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">💾 Profili Kaydet (Ortak Depo)</button>' +
+          '<button type="button" id="kbSaveProfBtn" style="padding:7px 13px;border-radius:8px;border:none;background:#761c4c;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">💾 Profili Kaydet (Yerel)</button>' +
+          '<button type="button" id="kbCloudSaveBtn" style="padding:7px 13px;border-radius:8px;border:none;background:#166534;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;">☁️ Buluta Kaydet (Tüm Takip)</button>' +
+          '<button type="button" id="kbCloudLoadBtn" style="padding:7px 13px;border-radius:8px;border:1px solid #166534;background:#fff;color:#166534;font-size:12.5px;font-weight:700;cursor:pointer;">☁️ Buluttan Çek</button>' +
           '<span id="kbSaveMsg" style="font-size:12px;font-weight:700;color:#166534;"></span>' +
+          '<span id="kbCloudStatus" style="font-size:11.5px;color:#5c5161;margin-left:auto;">☁️ Bulut durumu kontrol ediliyor...</span>' +
         '</div>' +
       '</details>' +
       /* 2) MANUEL YAZILI + DENEME AYNI EKRANDA */
@@ -310,6 +313,116 @@
         const statsEl = document.getElementById('kbKazStats');
         if (statsEl) statsEl.textContent = 'Kazanım verisi yüklenemedi.';
       });
+
+    /* ---- SUPABASE BULUT SENKRONİZASYONU (PROFİL + KAZANIM TAKİBİ) ---- */
+    let sbClient = null;
+    async function getSupabaseClient() {
+      if (sbClient) return sbClient;
+      const cfg = global.KAPSA_AUTH;
+      if (!cfg || !cfg.url || !cfg.publishableKey) return null;
+      const mod = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm');
+      sbClient = mod.createClient(cfg.url, cfg.publishableKey, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+      });
+      return sbClient;
+    }
+
+    async function refreshCloudStatus(autoPullIfEmpty) {
+      const stEl = document.getElementById('kbCloudStatus');
+      if (!stEl) return null;
+      try {
+        const c = await getSupabaseClient();
+        if (!c) { stEl.textContent = '⚪ Bulut yapılandırması bulunamadı.'; return null; }
+        const res = await c.auth.getUser();
+        const user = res && res.data && res.data.user;
+        if (!user) {
+          stEl.innerHTML = '⚪ Bulut kapalı · <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi Yap →</a>';
+          return null;
+        }
+        const saved = user.user_metadata && user.user_metadata.kr_kocluk_takip_v1;
+        if (autoPullIfEmpty && saved && typeof saved === 'object') {
+          if (saved.profiles && !Object.keys(loadProfiles()).length) saveProfiles(saved.profiles);
+          if (saved.kazanim && !Object.keys(loadKazAll()).length) { saveKazAll(saved.kazanim); renderKazanimUI(); }
+        }
+        const ts = saved && saved.updatedAt ? new Date(saved.updatedAt).toLocaleString('tr-TR') : 'henüz kayıt yok';
+        stEl.textContent = '🟢 Bulut Aktif (' + (user.email || 'Üye') + ') · Son kayıt: ' + ts;
+        return { client: c, user: user };
+      } catch (_) {
+        stEl.textContent = '⚪ Bulut bağlantısı kurulamadı (yerel kayıt aktif).';
+        return null;
+      }
+    }
+
+    if (document.getElementById('kbCloudSaveBtn')) {
+      document.getElementById('kbCloudSaveBtn').addEventListener('click', async function () {
+        const msgEl = document.getElementById('kbSaveMsg');
+        msgEl.textContent = '☁️ Buluta kaydediliyor...';
+        try {
+          const ctx = await refreshCloudStatus(false);
+          if (!ctx) {
+            msgEl.textContent = '⚠️ Buluta kaydetmek için önce panel.html üzerinden üye girişi yapın.';
+            return;
+          }
+          // Mevcut ekrandaki profili de otomatik ekle
+          const code = (document.getElementById('kbCode').value || '').trim();
+          const allP = loadProfiles();
+          if (code) {
+            allP[code.toLowerCase()] = {
+              code: code, className: document.getElementById('kbClass').value,
+              track: document.getElementById('kbTrack').value, risk: document.getElementById('kbRisk').value,
+              need: document.getElementById('kbNeed').value, siblings: document.getElementById('kbSiblings').value,
+              parent: document.getElementById('kbParent').value.trim(),
+              city: (document.getElementById('kbCity') && document.getElementById('kbCity').value) || 'Afyonkarahisar',
+              district: (document.getElementById('kbDistrict') && document.getElementById('kbDistrict').value.trim()) || '',
+              obp: (document.getElementById('kbObp') && document.getElementById('kbObp').value) || '',
+              wantQual: !!(document.getElementById('kbWantQual') && document.getElementById('kbWantQual').checked),
+              updatedAt: new Date().toISOString()
+            };
+            saveProfiles(allP);
+          }
+          const payload = {
+            profiles: allP,
+            kazanim: loadKazAll(),
+            updatedAt: new Date().toISOString()
+          };
+          const upd = await ctx.client.auth.updateUser({ data: { kr_kocluk_takip_v1: payload } });
+          if (upd && upd.error) throw upd.error;
+          msgEl.textContent = '✅ Tüm öğrenci profilleri ve kazanım takibi buluta kaydedildi! Başka cihazdan girişte otomatik çekebilirsiniz.';
+          refreshCloudStatus(false);
+        } catch (err) {
+          msgEl.textContent = '⚠️ Bulut kaydı başarısız: ' + (err && err.message ? err.message : 'Bağlantı hatası');
+        }
+      });
+    }
+
+    if (document.getElementById('kbCloudLoadBtn')) {
+      document.getElementById('kbCloudLoadBtn').addEventListener('click', async function () {
+        const msgEl = document.getElementById('kbSaveMsg');
+        msgEl.textContent = '☁️ Buluttan veriler çekiliyor...';
+        try {
+          const ctx = await refreshCloudStatus(false);
+          if (!ctx) {
+            msgEl.textContent = '⚠️ Buluttan veri çekmek için önce panel.html üzerinden üye girişi yapın.';
+            return;
+          }
+          const saved = ctx.user.user_metadata && ctx.user.user_metadata.kr_kocluk_takip_v1;
+          if (!saved) {
+            msgEl.textContent = 'ℹ️ Bulutta henüz kayıtlı koçluk/kazanım verisi bulunmuyor.';
+            return;
+          }
+          if (saved.profiles) saveProfiles(Object.assign({}, loadProfiles(), saved.profiles));
+          if (saved.kazanim) saveKazAll(Object.assign({}, loadKazAll(), saved.kazanim));
+          renderKazanimUI();
+          const pCnt = saved.profiles ? Object.keys(saved.profiles).length : 0;
+          const kCnt = saved.kazanim ? Object.keys(saved.kazanim).length : 0;
+          msgEl.textContent = '✅ Buluttan yüklendi: ' + pCnt + ' öğrenci profili ve ' + kCnt + ' kazanım takip seti güncellendi.';
+        } catch (err) {
+          msgEl.textContent = '⚠️ Buluttan yükleme hatası: ' + (err && err.message ? err.message : 'Bağlantı hatası');
+        }
+      });
+    }
+
+    refreshCloudStatus(true);
 
     function buildOutputHtml() {
       const ev = evaluate();
