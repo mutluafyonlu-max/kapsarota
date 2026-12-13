@@ -56,6 +56,27 @@
     {"grade":"1","course":"Türkçe","topic":"Kılavuz çizgili deftere kısa cümle yazma","code":"T.Y.1.1","url":"https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265","checked":"2026-12-13"},
     {"grade":"1","course":"Türkçe","topic":"Söylenen 8 iki heceli sözcüğü bakmadan yazma","code":"T.Y.1.1","url":"https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265","checked":"2026-12-13"},
     {"grade":"1","course":"Türkçe","topic":"Cümle yazarken sözcükler arasında bir parmak boşluk bırakma","code":"T.Y.1.3","url":"https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265","checked":"2026-12-13"},
-    {"grade":"1","course":"Türkçe","topic":"Cümle başında büyük harf ve sonunda nokta kullanımı","code":"T.Y.1.3","url":"https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265","checked":"2026-12-13"}
+    {"grade":"1","course":"Türkçe","topic":"Cümle başında büyük harf ve sonunda nokta kullanımı","code":"T.Y.1.3","url":"https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/265","checked":"2026-12-13"},
+    {"grade":"5","course":"Fen Bilimleri","topic":"Güneş, Dünya ve Ay'ın temel özellikleri ve Ay'ın evreleri","code":"FB.5.1.1","url":"https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/367","checked":"2026-12-13"},
+    {"grade":"5","course":"Fen Bilimleri","topic":"Güneş, Dünya ve Ay'ı büyüklük sıralaması ve dönme/dolanma yönüyle modelleme","code":"FB.5.1.1","url":"https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/367","checked":"2026-12-13"},
+    {"grade":"5","course":"Fen Bilimleri","topic":"Dinamometre ile kuvvet ölçme ve sürtünme kuvveti","code":"FB.5.2.1","url":"https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/368","checked":"2026-12-13"},
+    {"grade":"5","course":"Fen Bilimleri","topic":"Günlük yaşamda sürtünmeyi artıran ve azaltan 8 uygulamayı sınıflandırma","code":"FB.5.2.1","url":"https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/368","checked":"2026-12-13"},
+    {"grade":"5","course":"Fen Bilimleri","topic":"Işığın doğrusal yayılması, saydam-opak madde ve tam gölge","code":"FB.5.4.1","url":"https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/399","checked":"2026-12-13"},
+    {"grade":"5","course":"Fen Bilimleri","topic":"Işık kaynağı ve cisim mesafesi değişince gölge boyunun nasıl değiştiğini belirleme","code":"FB.5.4.1","url":"https://tymm.meb.gov.tr/fen-bilimleri-dersi/unite/399","checked":"2026-12-13"},
+    {"grade":"5","course":"Sosyal Bilgiler","topic":"Gruplar, roller ve hak-sorumluluk dengesi","code":"SB.5.1.1","url":"https://tymm.meb.gov.tr/sosyal-bilgiler-dersi/unite/379","checked":"2026-12-13"},
+    {"grade":"5","course":"Sosyal Bilgiler","topic":"Yakın çevrenin göreceli konumu, yer şekilleri ve iklim","code":"SB.5.2.1","url":"https://tymm.meb.gov.tr/sosyal-bilgiler-dersi/unite/383","checked":"2026-12-13"},
+    {"grade":"5","course":"Sosyal Bilgiler","topic":"Doğal afetler ve dayanışma kurumları (AFAD/Kızılay)","code":"SB.5.2.1","url":"https://tymm.meb.gov.tr/sosyal-bilgiler-dersi/unite/383","checked":"2026-12-13"},
+    {"grade":"5","course":"Sosyal Bilgiler","topic":"Anadolu ve Mezopotamya'nın temel uygarlıkları","code":"SB.5.3.1","url":"https://tymm.meb.gov.tr/sosyal-bilgiler-dersi/unite/389","checked":"2026-12-13"},
+    {"grade":"5","course":"Sosyal Bilgiler","topic":"Yaşadığı bölgedeki ve Anadolu'daki 6 kültürel mirası (yemek, mimari, el sanatı) tanıma","code":"SB.5.3.1","url":"https://tymm.meb.gov.tr/sosyal-bilgiler-dersi/unite/389","checked":"2026-12-13"},
+    {"grade":"2","course":"Matematik","topic":"İki basamaklı sayıları onluk-birlik olarak çözümleme","code":"MAT.2.1.2","url":"https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/116","checked":"2026-12-13"},
+    {"grade":"2","course":"Matematik","topic":"Verilen 3 kategorili çetele tablosundan 4 soruyu yanıtlama","code":"MAT.2.1.1","url":"https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/116","checked":"2026-12-13"},
+    {"grade":"2","course":"Matematik","topic":"Basit şekillerde simetri doğrusu ve örüntü","code":"MAT.2.1.5","url":"https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/116","checked":"2026-12-13"},
+    {"grade":"2","course":"Matematik","topic":"Santimetre/metre ile uzunluk ve kilogram ile tartma","code":"MAT.2.1.11","url":"https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/125","checked":"2026-12-13"},
+    {"grade":"2","course":"Matematik","topic":"Kuruş-TL temel hesabı ve çeyrek saat okuma","code":"MAT.2.1.10","url":"https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/125","checked":"2026-12-13"},
+    {"grade":"2","course":"Matematik","topic":"Bütün, yarım ve çeyrek ilişkisini modelleme","code":"MAT.2.1.10","url":"https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/125","checked":"2026-12-13"},
+    {"grade":"2","course":"Türkçe","topic":"Metnin başlığı ve görselinden olay tahmini yapma","code":"T.D.2.2","url":"https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/353","checked":"2026-12-13"},
+    {"grade":"2","course":"Türkçe","topic":"Metindeki olayları oluş sırasına koyma","code":"T.D.2.3","url":"https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/353","checked":"2026-12-13"},
+    {"grade":"2","course":"Türkçe","topic":"Okuduğu kısa öyküde yer, zaman, kişi ve ana olayı belirleme","code":"T.D.2.3","url":"https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/353","checked":"2026-12-13"},
+    {"grade":"2","course":"Türkçe","topic":"Dinlediği metni kendi cümlesiyle 2 cümlede özetleme","code":"T.K.2.1","url":"https://tymm.meb.gov.tr/ilkokul-turkce-dersi/unite/357","checked":"2026-12-13"}
   ]
 }
