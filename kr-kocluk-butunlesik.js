@@ -357,9 +357,9 @@
         setVal('kbClass', ls.cls);
         setVal('kbTrack', ls.track);
         setVal('kbCity', ls.city);
-        setVal('kbDist', ls.dist);
+        setVal('kbDistrict', ls.dist);
         setVal('kbObp', ls.obp);
-        const nitEl = document.getElementById('kbNitelikli');
+        const nitEl = document.getElementById('kbWantQual');
         if (nitEl && typeof ls.nitelikli === 'boolean') nitEl.checked = ls.nitelikli;
         dirty = false;
       }
@@ -434,9 +434,9 @@
               cls: (document.getElementById('kbClass') && document.getElementById('kbClass').value) || '',
               track: (document.getElementById('kbTrack') && document.getElementById('kbTrack').value) || '',
               city: (document.getElementById('kbCity') && document.getElementById('kbCity').value) || '',
-              dist: (document.getElementById('kbDist') && document.getElementById('kbDist').value) || '',
+              dist: (document.getElementById('kbDistrict') && document.getElementById('kbDistrict').value) || '',
               obp: (document.getElementById('kbObp') && document.getElementById('kbObp').value) || '',
-              nitelikli: !!(document.getElementById('kbNitelikli') && document.getElementById('kbNitelikli').checked),
+              nitelikli: !!(document.getElementById('kbWantQual') && document.getElementById('kbWantQual').checked),
               page: 'profesyonel-egitim-koclugu.html',
               updatedAt: nowIso
             },
@@ -521,15 +521,15 @@
 
       let qualHtml = '';
       if (wantQual) {
-        const afyonList = /sandıklı/i.test(dist) ? 'Sandıklı Fen Lisesi · Afyonkarahisar Süleyman Demirel Fen Lisesi'
-          : (/bolvadin/i.test(dist) ? 'Bolvadin Fen Lisesi · Afyonkarahisar Kamil Miras AL'
-          : (/dinar/i.test(dist) ? 'Dinar Fen Lisesi · Afyonkarahisar Osman Gazi AL'
-          : (/emirdağ/i.test(dist) ? 'Emirdağ Fen Lisesi · Afyonkarahisar Kamil Miras AL'
-          : 'Afyonkarahisar Süleyman Demirel Fen Lisesi (~82 Net) · Kamil Miras AL (~75 Net) · Osman Gazi AL (~68 Net) · Recep Tayyip Erdoğan AL (~63 Net) · TOBB Kız AİHL (~60 Net)')));
+        const afyonList = /sandıklı/i.test(dist) ? 'Sandıklı Fen Lisesi (%5–%8 · ~72 Net) · Afyonkarahisar Süleyman Demirel Fen Lisesi (%1–%3 · ~82 Net)'
+          : (/bolvadin/i.test(dist) ? 'Bolvadin Fen Lisesi (%6–%9 · ~70 Net) · Afyonkarahisar Kamil Miras AL (%3–%6 · ~75 Net)'
+          : (/dinar/i.test(dist) ? 'Dinar Fen Lisesi (%6–%10 · ~69 Net) · Afyonkarahisar Osman Gazi AL (%7–%11 · ~68 Net)'
+          : (/emirdağ/i.test(dist) ? 'Emirdağ Fen Lisesi (%7–%11 · ~68 Net) · Afyonkarahisar Kamil Miras AL (%3–%6 · ~75 Net)'
+          : 'Afyonkarahisar Süleyman Demirel Fen Lisesi (%1–%3 · ~82 Net) · Kamil Miras AL (%3–%6 · ~75 Net) · Osman Gazi AL (%7–%11 · ~68 Net) · Recep Tayyip Erdoğan AL (%11–%15 · ~63 Net) · TOBB Kız AİHL (%12–%17 · ~60 Net)')));
         const schoolSuggest = city === 'Afyonkarahisar'
           ? afyonList
-          : (city + ' / ' + dist + ' Fen Liseleri (~78–84 Net), Sınavlı Anadolu Liseleri (~65–76 Net) ve Proje AİHL (~58–65 Net)');
-        qualHtml = '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #d9b6ca;"><strong>🎯 Nitelikli (Sınavlı) Lise Hedefi Aktif — Yakın Okullar (' + esc(city + ' / ' + dist) + '):</strong> ' + esc(schoolSuggest) + '</div>';
+          : (city + ' / ' + dist + ' Fen Liseleri (%1–%5 · ~78–84 Net), Sınavlı Anadolu Liseleri (%5–%12 · ~65–76 Net) ve Proje AİHL (%10–%18 · ~58–65 Net)');
+        qualHtml = '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #d9b6ca;"><strong>🎯 Nitelikli (Sınavlı) Lise Hedefi Aktif — Yakın Okullar ve Yüzdelik Dilimler (' + esc(city + ' / ' + dist) + '):</strong> ' + esc(schoolSuggest) + '</div>';
       }
 
       /* Seçili / Çalışılıyor kazanımları programa dahil et */
