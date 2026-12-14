@@ -37,4 +37,6 @@ jobs:
         run: npm install --no-save --no-package-lock jsdom@26.1.0
 
       - name: Run coaching browser regression tests
-        run: node scripts/test-coaching-ui.cjs
+        run: |
+          node scripts/test-coaching-ui.cjs
+          node scripts/test-pdr-cloud.cjs
