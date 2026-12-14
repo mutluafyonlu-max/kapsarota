@@ -1314,7 +1314,7 @@
       $('krPdrCloudSaveBtn').onclick = () => cloudAction(async (sb, status) => {
         const {snapshot, skipped, customSubjects} = cloud.prepare((await Store.load()).students);
         const user = await cloud.signedInUser(sb);
-        const previous = cloud.read(user);
+        const previous = await (cloud.readFromCloud ? cloud.readFromCloud(sb, user) : cloud.read(user));
         const scope = (skipped ? ' ' + skipped + ' kayıt cihazda kalır.' : '') +
           (customSubjects ? ' ' + customSubjects + ' serbest ders adı ve ölçümü cihazda kalır.' : '');
         if (!window.confirm(snapshot.students.length + ' örnek akademik kayıt hesaba yedeklensin mi?' + scope +
@@ -1327,7 +1327,8 @@
         status.textContent = snapshot.students.length + ' örnek kayıt buluta kaydedildi ve doğrulandı.' + scope;
       });
       $('krPdrCloudLoadBtn').onclick = () => cloudAction(async (sb, status) => {
-        const snapshot = cloud.read(await cloud.signedInUser(sb));
+        const user = await cloud.signedInUser(sb);
+        const snapshot = await (cloud.readFromCloud ? cloud.readFromCloud(sb, user) : cloud.read(user));
         if (!snapshot) {
           status.textContent = 'Hesapta akademik yedek yok. Eski işlem geçmişi öğrenci yedeği değildir.';
           return;

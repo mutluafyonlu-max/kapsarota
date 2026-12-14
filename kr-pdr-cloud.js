@@ -2,8 +2,9 @@
   'use strict';
 
   const KEY = 'kr_pdr360_academic_backup_v1';
-  // This demo backup is carried in auth metadata, also returned in the account token.
-  const MAX_BYTES = 4 * 1024;
+  const SYNC_TABLE = 'kapsarota_user_sync_v1';
+  const MAX_BYTES = 512 * 1024;
+  const META_MAX_BYTES = 4 * 1024;
   const byteSize = value => new TextEncoder().encode(JSON.stringify(value)).length;
   const fields = ['grade', 'net', 'total', 'goal'];
   const subjects = new Set(['Türkçe', 'Türk Dili ve Edebiyatı', 'Matematik', 'Geometri',
@@ -59,8 +60,7 @@
     return {snapshot, skipped: students.length - byCode.size, customSubjects};
   }
 
-  function read(user) {
-    const value = user?.user_metadata?.[KEY];
+  function parseSnapshot(value) {
     if (!value) return null;
     if (value.version !== 1 || !Array.isArray(value.students) || !value.students.length ||
         typeof value.savedAt !== 'string' || Number.isNaN(Date.parse(value.savedAt))) {
@@ -76,6 +76,22 @@
     return {version: 1, savedAt: value.savedAt, students};
   }
 
+  function read(user) {
+    return parseSnapshot(user?.user_metadata?.[KEY]);
+  }
+
+  async function readFromCloud(client, user) {
+    try {
+      if (client && typeof client.from === 'function' && user?.id) {
+        const res = await client.from(SYNC_TABLE).select('payload').eq('user_id', user.id).eq('module', 'pdr').maybeSingle();
+        if (!res?.error && res?.data?.payload) {
+          return parseSnapshot(res.data.payload);
+        }
+      }
+    } catch (_) {}
+    return read(user);
+  }
+
   async function signedInUser(client) {
     const result = await client.auth.getUser();
     const user = result?.data?.user;
@@ -86,10 +102,22 @@
   async function save(client, snapshot, user) {
     const current = await signedInUser(client);
     if (current.id !== user.id) throw Error('Hesap değişti. İşlemi yeniden başlatın.');
+    if (typeof client.from === 'function') {
+      const up = await client.from(SYNC_TABLE).upsert({
+        user_id: current.id,
+        module: 'pdr',
+        payload: snapshot,
+        updated_at: new Date().toISOString()
+      }, { onConflict: 'user_id,module' });
+      if (!up?.error) {
+        const check = await readFromCloud(client, current);
+        if (JSON.stringify(check) === JSON.stringify(snapshot)) return;
+      }
+    }
     if (read(current)?.savedAt !== read(user)?.savedAt) {
       throw Error('Bulut yedeği başka bir oturumda değişti. İşlemi yeniden başlatın.');
     }
-    if (byteSize({...current.user_metadata, [KEY]: snapshot}) > MAX_BYTES) {
+    if (byteSize({...current.user_metadata, [KEY]: snapshot}) > META_MAX_BYTES) {
       throw Error('Hesabın bulut yedeği boyut sınırı aşılıyor. Hiçbir kayıt gönderilmedi; yerel yedeği kullanın.');
     }
     const result = await client.auth.updateUser({data: {[KEY]: snapshot}});
@@ -129,5 +157,5 @@
     return {added, updated, skipped: Math.max(0, snapshot.students.length - added - updated)};
   }
 
-  global.KapsaPdrCloud = {KEY, prepare, read, save, restore, signedInUser};
+  global.KapsaPdrCloud = {KEY, prepare, read, readFromCloud, save, restore, signedInUser};
 })(window);

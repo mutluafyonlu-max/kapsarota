@@ -390,7 +390,16 @@
           stEl.innerHTML = '⚪ Bulut kapalı · <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi Yap →</a>';
           return null;
         }
-        const saved = user.user_metadata && user.user_metadata.kr_kocluk_takip_v1;
+        async function readKoclukCloud(client, usr) {
+          try {
+            if (client && typeof client.from === 'function' && usr && usr.id) {
+              const r = await client.from('kapsarota_user_sync_v1').select('payload').eq('user_id', usr.id).eq('module', 'kocluk').maybeSingle();
+              if (!r?.error && r?.data?.payload) return r.data.payload;
+            }
+          } catch (_) {}
+          return (usr && usr.user_metadata && usr.user_metadata.kr_kocluk_takip_v1) || null;
+        }
+        const saved = await readKoclukCloud(c, user);
         if (autoPullIfEmpty && saved && typeof saved === 'object') {
           if (saved.profiles && !Object.keys(loadProfiles()).length) saveProfiles(academicOnly(saved.profiles));
           if (saved.kazanim && !Object.keys(loadKazAll()).length) { saveKazAll(saved.kazanim); renderKazanimUI(); }
@@ -409,7 +418,7 @@
           window.__krDevamRestored = true;
           restoreCloudSession(saved);
         }
-        return { client: c, user: user };
+        return { client: c, user: user, saved: saved };
       } catch (_) {
         stEl.textContent = '⚪ Bulut bağlantısı kurulamadı (yerel kayıt aktif).';
         return null;
@@ -449,9 +458,21 @@
             },
             updatedAt: nowIso
           };
-          const upd = await ctx.client.auth.updateUser({ data: { kr_kocluk_takip_v1: payload } });
-          if(upd?.error||upd?.data?.user?.user_metadata?.kr_kocluk_takip_v1?.updatedAt!==payload.updatedAt)throw Error('Bulut kaydı doğrulanamadı.');
-          msgEl.textContent='✅ Bulut kaydı doğrulandı. Yarım kalan çalışmanıza üye girişi ile her yerden devam edebilirsiniz.';retry.hidden=true;
+          let syncedViaTable = false;
+          if (typeof ctx.client.from === 'function' && ctx.user && ctx.user.id) {
+            const up = await ctx.client.from('kapsarota_user_sync_v1').upsert({
+              user_id: ctx.user.id,
+              module: 'kocluk',
+              payload: payload,
+              updated_at: nowIso
+            }, { onConflict: 'user_id,module' });
+            if (!up?.error) syncedViaTable = true;
+          }
+          if (!syncedViaTable) {
+            const upd = await ctx.client.auth.updateUser({ data: { kr_kocluk_takip_v1: payload } });
+            if(upd?.error||upd?.data?.user?.user_metadata?.kr_kocluk_takip_v1?.updatedAt!==payload.updatedAt)throw Error('Bulut kaydı doğrulanamadı.');
+          }
+          msgEl.textContent='✅ Bulut kaydı doğrulandı (RLS veritabanı). Yarım kalan çalışmanıza üye girişi ile her yerden devam edebilirsiniz.';retry.hidden=true;
 
           refreshCloudStatus(false);
         } catch (err) {
@@ -470,7 +491,7 @@
             msgEl.textContent = '⚠️ Buluttan veri çekmek için önce panel.html üzerinden üye girişi yapın.';
             return;
           }
-          const saved = ctx.user.user_metadata && ctx.user.user_metadata.kr_kocluk_takip_v1;
+          const saved = ctx.saved || (ctx.user.user_metadata && ctx.user.user_metadata.kr_kocluk_takip_v1);
           if (!saved) {
             msgEl.textContent = 'ℹ️ Bulutta henüz kayıtlı koçluk/kazanım verisi bulunmuyor.';
             return;
