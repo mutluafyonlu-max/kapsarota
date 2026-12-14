@@ -100,6 +100,7 @@
 }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana Sayfa","item":"https://www.kapsarota.com/"},{"@type":"ListItem","position":2,"name":"BEP ve Özel Eğitim","item":"https://www.kapsarota.com/bep-ve-ozel-egitim.html"},{"@type":"ListItem","position":3,"name":"Kaba Değerlendirme (KDF) ve BÖP","item":"https://www.kapsarota.com/kaba-degerlendirme-ve-bop.html"}]}</script>
+<script src="kr-student-code.js"></script>
 <script src="kr-tymm-codes.js"></script></head>
 <body>
 <header>
@@ -127,7 +128,7 @@
   <section class="no-print">
     <h2>1. Adım · Öğrenci Kodu, Kademe, Tanı Profili ve Destek Odası Hesabı</h2>
     <div class="form-grid">
-      <label class="field">Öğrenci Kodu (Anonim)<input type="text" id="kCode" value="ÖĞR-01" maxlength="20" placeholder="Gerçek ad girmeyin"></label>
+      <label class="field">Öğrenci Kodu (Anonim)<input type="text" id="kCode" value="ÖĞR-01" maxlength="32" placeholder="Gerçek ad girmeyin"></label>
       <label class="field">Kademe / Sınıf Düzeyi (2026–2027)
         <select id="kGrade">
           <optgroup label="Okul Öncesi">
@@ -658,6 +659,7 @@ function observationsComplete(){
 }
 document.getElementById('genKdfBtn').addEventListener('click',()=>{
   const code=codeEl.value.trim()||'ÖĞR-01';
+  if(!window.KRStudentCode.valid(code))return alert(window.KRStudentCode.message);
   const gradeLabel=gradeEl.options[gradeEl.selectedIndex].text;
   const diagLabel=diagEl.options[diagEl.selectedIndex].text;
   const areaName=areaEl.options[areaEl.selectedIndex]?areaEl.options[areaEl.selectedIndex].text:areaEl.value;
@@ -789,6 +791,7 @@ document.getElementById('printKdf').addEventListener('click',()=>window.print())
 
 function collectKdfPayload(){
   const code=(codeEl.value||'ÖĞR-01').trim();
+  if(!window.KRStudentCode.valid(code))return alert(window.KRStudentCode.message);
   const grade=gradeEl.value;
   const gradeLabel=gradeEl.options[gradeEl.selectedIndex]?gradeEl.options[gradeEl.selectedIndex].text:grade;
   const diag=diagEl.value;

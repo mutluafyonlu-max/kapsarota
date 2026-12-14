@@ -19,7 +19,7 @@
   function saveAlt(list) { try { localStorage.setItem(ALT_KEY, JSON.stringify(list)); } catch {} }
 
   const GRADE_FILES = {
-    '0': 'bep-data-ilkokul.json',
+    '0': 'bep-data-okuloncesi.json',
     '1': 'bep-data-ilkokul.json',
     '2': 'bep-data-ilkokul.json',
     '3': 'bep-data-ilkokul.json',
@@ -39,6 +39,7 @@
     const file = GRADE_FILES[grade] || 'bep-data-ilkokul.json';
     if (!fileCache[file]) {
       const r = await fetch(file);
+      if(!r.ok) throw new Error('Kazanım dosyası yüklenemedi.');
       fileCache[file] = await r.json();
     }
     return fileCache[file][grade] || {};

@@ -53,6 +53,7 @@
     });
   }
 
+  const validCode=c=>window.KRStudentCode.valid(c);
   function mount() {
     const main = document.querySelector('main.shell');
     if (!main || document.getElementById('kcw')?.hidden || !document.getElementById('portal')?.hidden || document.getElementById('krButunlesikPanel')) return;
@@ -175,9 +176,9 @@
 
     sec.querySelectorAll('.kb-w,.kb-d,.kb-y').forEach(function (inp) { inp.addEventListener('input', evaluate); });
 
-    const validCode=c=>/^[A-Z][A-Z0-9_-]{1,19}$/.test(c)&&/\d/.test(c)&&! /\d{11}/.test(c);
+
     function academicOnly(all){
-      return Object.fromEntries(Object.entries(all).filter(([k,v])=>validCode(k.toUpperCase())&&v?.code?.toLowerCase()===k)
+      return Object.fromEntries(Object.entries(all).filter(([k,v])=>validCode(k)&&v?.code?.toLowerCase()===k)
         .map(([k,{code,className,track,updatedAt}])=>[k,{code,className,track,updatedAt}]));
     }
     const msg=document.getElementById('kbSaveMsg');
@@ -187,7 +188,7 @@
     let dirty=false;
     sec.addEventListener('input',e=>{if(/^kb(Code|Class|Track)$/.test(e.target.id))dirty=true});
     document.getElementById('kbCode').addEventListener('change',()=>{
-      const code=document.getElementById('kbCode').value.trim().toLowerCase();
+      const code=window.KRStudentCode.normalize(document.getElementById('kbCode').value).toLowerCase();
       const p=loadProfiles()[code];
       sec.querySelectorAll('.kb-w,.kb-d,.kb-y,#kbFocus,#kbCap,#kbPrev,#kbObp,#kbDistrict').forEach(i=>i.value='');
       document.getElementById('kbMinutes').value=25;
@@ -201,7 +202,7 @@
     document.getElementById('kbSaveProfBtn').onclick=function(){
       retry.hidden=true;
       const code=document.getElementById('kbCode').value.trim().toUpperCase();
-      if(!validCode(code)){msg.textContent='Harfle başlayan, rakam içeren 2–20 karakterlik kurgusal kod gerekli.';return}
+      if(!validCode(code)){msg.textContent=window.KRStudentCode.message;return}
       try{
         const className=document.getElementById('kbClass').value, all=loadProfiles(),k=code.toLowerCase();
         if(all[k]&&!confirm(code+' mevcut. Akademik profil güncellensin mi?'))return;
@@ -224,7 +225,7 @@
       writeChecked(KAZ_STORE_KEY,obj);
     }
     function getStudentKazKey() {
-      const code = ((document.getElementById('kbCode') && document.getElementById('kbCode').value) || 'genel').trim().toLowerCase() || 'genel';
+      const code = ((document.getElementById('kbCode') && document.getElementById('kbCode').value) || 'genel').trim().toUpperCase().toLowerCase() || 'genel';
       const gr = (document.getElementById('kbKazGrade') && document.getElementById('kbKazGrade').value) || '8';
       return code + '__g' + gr;
     }
@@ -516,8 +517,9 @@
           const obpEl = document.getElementById('kbObp');
           const trackEl = document.getElementById('kbTrack');
           if (codeEl) {
-            const rawCode = (s.name || '').trim();
-            codeEl.value = rawCode || ('OGR-' + String(s.className || '8A').replace(/[^A-Z0-9]/gi, '') + '-01');
+            const rawCode = window.KRStudentCode.read(s.name);
+            if(!rawCode){sel.value='';alert(window.KRStudentCode.message);return;}
+            codeEl.value=rawCode;
           }
           if (clsEl && s.className) {
             const norm = String(s.className).trim().toUpperCase();

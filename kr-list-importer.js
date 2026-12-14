@@ -478,7 +478,7 @@
 
     $('saveAll').addEventListener('click', async function () {
       if (!staged.length) return;
-      if(staged.some(s=>!(/^(?=.*[A-Za-zÖĞİÇÜŞöğiçüş])(?=.*\d)[A-Za-zÖĞİÇÜŞöğiçüş0-9_-]{2,32}$/.test(s.name))||/\d{10}/.test(s.name))){
+      if(staged.some(s=>!window.KRStudentCode.valid(s.name))){
         setStatus('Önizlemede gerçek ad yerine OGR-01 biçiminde kurgusal kod kullanın.');return;
       }
       let n;

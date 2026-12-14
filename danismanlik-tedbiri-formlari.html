@@ -176,7 +176,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
           <label class="field">Uygulayıcıya tebliğ tarihi<input type="date" id="staffDate"></label>
           <label class="field">Aileye bildirim tarihi<input type="date" id="familyDate"></label>
           <label class="field">Çocuk ve aileyle ilk görüşme<input type="date" id="interviewDate"></label>
-        <label class="field">Danışan Kodu (Anonim)<input type="text" id="tCode"></label>
+        <label class="field">Danışan Kodu (Anonim)<input type="text" id="tCode" maxlength="32" placeholder="ÖĞR-01"></label>
         <label class="field">Uygulayıcı Danışman (PDR)<input type="text" id="tCounselor" value="[Psikolojik Danışman Adı Soyadı]"></label>
         <label class="field">Okul Müdürü<input type="text" id="tPrincipal" value="[Okul Müdürü Adı Soyadı]"></label>
         <label class="field">160 SSDP Dosya Kodu (kurum EBYS’de teyit edildikten sonra)
@@ -300,6 +300,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <footer>KapsaRota · By MYS · <a href="index.html">Ana sayfa</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395 Merkezi</a> · <a href="standart-dosya-kodlari-160.html">160 Dosya Kodu</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
+<script src="kr-student-code.js"></script>
 <script src="kr-docx.js" defer></script>
 <script src="kr-xlsx.js" defer></script>
 <script>
@@ -406,6 +407,7 @@ let lastPlanRows=[];
 function buildPlan3Html(){
   const gov=$('tGov').value.trim(), sc=$('tSchool').value.trim(), court=$('tCourt').value.trim();
   const nDate=fmtDate($('tNotifyDate').value), code=$('tCode').value.trim()||'[Kod]';
+
   const couns=$('tCounselor').value.trim(), princ=$('tPrincipal').value.trim(), ssdp=$('tSsdp').value;
   const themeKey=$('p3Theme').value, th=PLAN3_THEMES[themeKey]||PLAN3_THEMES.ofke;
   const startRaw=$('p3Start').value;
@@ -451,6 +453,7 @@ function buildPlan3Html(){
 function buildUdrHtml(){
   const gov=$('tGov').value.trim(), sc=$('tSchool').value.trim(), court=$('tCourt').value.trim();
   const nDate=fmtDate($('tNotifyDate').value), code=$('tCode').value.trim()||'[Kod]';
+
   const couns=$('tCounselor').value.trim(), princ=$('tPrincipal').value.trim(), ssdp=$('tSsdp').value;
   const period=$('uPeriod').value, uDate=fmtDate($('uDate').value);
   const cSess=$('uChildSess').value, fSess=$('uFamSess').value, attend=$('uAttend').value;
@@ -491,6 +494,7 @@ function buildUdrHtml(){
 
 function buildTextDoc(){
   const sc=$('tSchool').value.trim(), court=$('tCourt').value.trim(), dt=fmtDate($('tNotifyDate').value), code=$('tCode').value.trim(), ssdp=$('tSsdp').value, princ=$('tPrincipal').value.trim();
+
   const childLine=code;
   if(activeMode==='zarf'){
     lastTitle='5395 Kapalı Zarf Teslim Tutanağı — '+code;
@@ -501,6 +505,10 @@ function buildTextDoc(){
 }
 
 function render(){
+  const entry=$('tCode'),bad=!!entry.value.trim()&&!window.KRStudentCode.valid(entry.value);
+  entry.setCustomValidity(bad?window.KRStudentCode.message:'');
+  for(const id of ['dlWordBtn','dlXlsxBtn','printPdfBtn','copyBtn'])$(id).disabled=bad;
+  if(bad){$('richPreviewWrap').textContent=window.KRStudentCode.message;$('docBox').value='';lastHtml='';return;}
   const isRich=(activeMode==='plan3'||activeMode==='udr');
   $('plan3Controls').hidden=(activeMode!=='plan3');
   $('udrControls').hidden=(activeMode!=='udr');

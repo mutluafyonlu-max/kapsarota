@@ -11,7 +11,7 @@
     'Tarih', 'İnkılap Tarihi', 'T.C. İnkılap Tarihi ve Atatürkçülük', 'Coğrafya',
     'Felsefe', 'İngilizce', 'Yabancı Dil', 'Din Kültürü', 'Din Kültürü ve Ahlak Bilgisi']);
   const codeFor = name => {
-    const value = typeof name === 'string' ? name.trim().toLocaleUpperCase('tr-TR') : '';
+    const value = global.KRStudentCode.read(name);
     return /^(?:ÖĞR|OGR|DEMO|TEST)-[0-9]{2,8}$/.test(value) ? value : '';
   };
   const number = (v, min, max) => typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max ? v : null;

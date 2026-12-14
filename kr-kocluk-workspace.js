@@ -27,7 +27,7 @@
     <div class="welcome"><div><small id="today"></small><h2 class="headline">Koçluk panosu</h2></div>
     <div class="kcw-actions"><button class="kcw-primary" type="button" id="kcw-add">Öğrenci ekle</button><button type="button" id="kcw-demo">Örnek öğrenciyle dene</button></div></div>
     <p class="privacy">Bu cihazda çalışıyorsunuz. Gerçek isim yerine öğrenci kodu kullanın. Özel görüşme bilgilerini paylaşmayın.</p>
-    <form id="kcw-student-form" hidden><label>Öğrenci kodu (örn. OGR-8A-01)<input name="code" required maxlength="28" autocomplete="off"></label>
+    <form id="kcw-student-form" hidden><label>Öğrenci kodu (örn. OGR-8A-01)<input name="code" required maxlength="32" autocomplete="off"></label>
       <div class="kcw-actions"><button type="submit" class="kcw-primary">Kodu kaydet</button><button type="button" id="kcw-cancel-student">Vazgeç</button></div>
     </form>
     <p id="kcw-status" role="status"></p>
@@ -39,7 +39,7 @@
         <button type="button" id="kcw-plan">Program oluştur</button>
         <small>Ölçümler ve programlar sınav grubuna göre ayrılır.</small>
         <span id="kcw-demo-label" class="kcw-demo" hidden>Örnek öğrenci · kaydedilmez</span>
-        <div id="nextbox">Sonraki görüşme <b id="kcw-next"></b></div><details><summary>Dosya işlemleri</summary><label>Kodla hızlı geçiş<input id="stName" maxlength="28"></label><small>Yeni kod yeni bir dosya açar.</small><button type="button" id="kcw-delete">Yerel dosyayı sil</button></details>
+        <div id="nextbox">Sonraki görüşme <b id="kcw-next"></b></div><details><summary>Dosya işlemleri</summary><label>Kodla hızlı geçiş<input id="stName" maxlength="32"></label><small>Yeni kod yeni bir dosya açar.</small><button type="button" id="kcw-delete">Yerel dosyayı sil</button></details>
       </aside>
       <div>
         <nav aria-label="Öğrenci dosyası bölümleri">${[0,4,1,5,2,6,3].map(i=>`<button type="button" data-kcw-tab="${i}" aria-pressed="false">${labels[i]}</button>`).join('')}</nav>
@@ -312,7 +312,7 @@
   $('student-form').addEventListener('submit',e=>{
     e.preventDefault();
     const code=e.currentTarget.elements.code.value.trim().toUpperCase();
-    if(!/^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(code)||/\d{11}/.test(code)){say('Ad veya T.C. kimlik numarası yazmayın. OGR-8A-01 gibi bir kod kullanın.');return;}
+    if(!window.KRStudentCode.valid(code)){say(window.KRStudentCode.message);return;}
     if(records.some(s=>s.code===code)){say('Bu kod zaten var.');return;}
     const s=newStudent(code);records.push(s);
     e.currentTarget.reset();e.currentTarget.hidden=true;select(s.id);update('Öğrenci dosyası bu cihazda oluşturuldu.');
@@ -371,9 +371,9 @@
     const code=e.target.value.trim().toUpperCase();
     const existing=records.find(r=>r.code===code);
     if(existing)select(existing.id);
-    else if(/^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(code)&&!(/\\d{11}|^ORNEK-/.test(code))&&confirm('Yeni öğrenci dosyası açılsın mı?')){
+    else if(window.KRStudentCode.valid(code)&&confirm('Yeni öğrenci dosyası açılsın mı?')){
       const s=newStudent(code);records.push(s);select(s.id);save();
-    }else {render();return;}
+    }else {render();if(!window.KRStudentCode.valid(code))say(window.KRStudentCode.message);return;}
     go(4);
   };
   window.addEventListener('storage',e=>{if(e.key===KEY){host.inert=true;alert('Başka sekmede dosya değişti. Güncel kayıtları görmek için sayfayı yenileyin.');}});

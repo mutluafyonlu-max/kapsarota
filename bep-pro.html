@@ -8,6 +8,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px;bord
 <a href="bep-materyal.html">Materyal kütüphanesi →</a><div id="picker"></div><button onclick="add()">+ Öğrenci</button><button onclick="add(true)">Örnekle dene</button><span id="localtools"><button onclick="backup()">Tümünü yedekle</button><button onclick="$('file').click()">Yedek aç</button><input hidden id="file" type="file" accept=".json"></span><button onclick="removeStudent()">Kaydı sil</button></section>
 <nav id="tabs"></nav><section id="body"></section>
 <footer><a href="otomatik-bep-olusturucu.html">BEP ve ZEP oluşturucu</a> · <a href="bep-ve-ozel-egitim.html">Özel eğitim merkezi</a><button type="button" onclick="prepareOffline(this)">Çevrimdışı hazırla</button><p id="offlineState" role="status">Çevrimdışı erişim denetleniyor…</p><p>Telefonda tarayıcı menüsünden “Ana ekrana ekle”yi seçebilirsiniz. Çevrimdışı mod yalnızca yerel çalışmaları kapsar. Hesap ve şifreli arşiv için internet gerekir.</p></footer>
+<script src="kr-student-code.js"></script>
 <script src="kr-docx.js"></script><script src="kr-pwa.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),key='kr.bep.pro.1',today=()=>new Date().toLocaleDateString('sv-SE'),pages=['Plan','Oturum','Gelişim','Raporlar','Materyaller','Takvim','RotaAI'];
@@ -33,8 +34,8 @@ try{if(locked||localStorage.getItem(key)!==raw){locked=true;throw Error('Başka 
 let s=JSON.stringify(db);localStorage.setItem(key,s);raw=s;$('status').textContent='✓ Bu cihazda kaydedildi · '+new Date().toLocaleTimeString('tr');return true}
 catch(e){$('status').textContent='Kaydedilemedi. Yedek alın. '+e.message;return false}}
 function goal(title='Yeni hedef'){return {title,method:0,limit:80,direction:0,count:10,phase:'Öğretim',date:today(),rows:[],review:'',decision:0}}
-function add(demo=false,imported){
-let code=demo?'DEMO '+(db.list.length+1):imported?.code||prompt('Kurgusal öğrenci kodu');if(!code?.trim())return;
+function add(demo=false,imported,fromArchive=false){
+let code=demo?'DEMO-'+(db.list.length+1):imported?.code||prompt('Kurgusal öğrenci kodu');if(!code?.trim())return;if(!fromArchive){if(!window.KRStudentCode.valid(code))return alert(window.KRStudentCode.message);code=window.KRStudentCode.normalize(code)}
 let a={code,j:0,goals:[goal()],...imported};if(demo){let b=goal('Beş yeni sayıyı bağımsız okuma');Object.assign(b,{base:'5 denemede 2 bağımsız doğru',plan:'Bölük kartıyla model ol. Kartı giderek kaldır.',rows:[2,3,4,4].map((n,i)=>({date:new Date(Date.now()-(3-i)*86400000).toLocaleDateString('sv-SE'),phase:i?'Öğretim':'Başlangıç',value:n*20,note:n+' bağımsız, '+(5-n)+' sözel ipuçlu'}))});a.goals=[b]}
 db.i=db.list.push(a)-1;go(0)}
 function removeStudent(){if(p&&confirm(p.code+' ve tüm çalışmaları silinsin mi?')){db.list.splice(db.i,1);db.i=0;go(0)}}
@@ -180,7 +181,7 @@ function directPDF(i){
 }
 function outputs(i){return btn('PDF indir','directPDF('+i+')')+btn('Word','KR_DOCX.downloadHtmlAsDocx("BEP-PRO.docx","BEP PRO",doc('+i+'))')+btn('PDF / Yazdır','KR_DOCX.exportPdf("BEP PRO",doc('+i+'))')}
 function archive(){(p.history??=[]).push({date:new Date().toLocaleString('tr'),data:JSON.stringify({code:p.code,j:p.j,goals:p.goals,family:p.family})});go(3)}
-function previous(i){let x=JSON.parse(p.history[i].data);if(!Array.isArray(x.goals)||!x.goals[x.j]||!x.goals.every(b=>b&&Array.isArray(b.rows)&&Number.isInteger(b.method)&&methods[b.method]))return;x.code+=' · arşiv';add(false,x)}
+function previous(i){let x=JSON.parse(p.history[i].data);if(!Array.isArray(x.goals)||!x.goals[x.j]||!x.goals.every(b=>b&&Array.isArray(b.rows)&&Number.isInteger(b.method)&&methods[b.method]))return;x.code+=' · arşiv';add(false,x,true)}
 function reports(){return '<h2>Rapor ve arşiv</h2><p>Oturum çizelgesi seçili hedefi, aşağıdaki dört rapor tüm hedefleri kapsar.</p><details><summary>BÖP çizelgesi • seçili hedef</summary>'+bop()+'</details>'+outputs(9)+'<hr>'+btn('Tüm hedeflerin tarihli kopyasını sakla','archive()')+(p.history||[]).map((x,i)=>btn(esc(x.date)+' · ayrı aç','previous('+i+')')).join('')+field('home','Seçili hedef için aileye öneri','area')+choice26('home')+['BEP ve BÖP','Veli gelişim raporu','Dönem sonu','Oturum kayıtları'].map((s,i)=>'<article><details><summary>'+s+' · Önizle</summary>'+doc(i)+'</details>'+outputs(i)+'</article>').join('')}
 const bank=['Eşleme • İki örneği modelleyin. Benzer kartlar arasından eşini bulmasını isteyin.','Sıralama • Üç görseli karıştırın. Önce ve sonra olanı anlattırın.','Okuma • Kısa bir metin okuyun. Kim, nerede, ne yaptı sorularını sorun.','Matematik • Nesneleri gruplandırın. Grupları sayıp sayı kartıyla eşleyin.','İletişim • İki seçenek sunun. İşaret, kart veya sözle seçim yapması için bekleyin.','Öz bakım • Rutini fotoğraflara ayırın. Tamamlanan adımı işaretletin.','Duygu • Yüz kartı seçtirin. Bu duyguyu yaşadığı bir durumu çizmesini isteyin.','Sosyal beceri • Sırayla bir kule kurun. Sıra kartını el değiştirerek kullanın.'];
 function receive(){let t=sessionStorage.getItem('kr.mat.send');if(!t||!g)return;g.activity=(g.activity?g.activity+'\n\n':'')+t;if(save())sessionStorage.removeItem('kr.mat.send');go(4)}
@@ -201,7 +202,7 @@ async function prepareOffline(button){
  if(!navigator.onLine)throw Error('İlk hazırlık için internete bağlanın.');
  let reg=await navigator.serviceWorker.register('/sw.js');await reg.update();
  let c=await caches.open('kapsarota-offline-v6');
- for(let path of ['/bep-pro.html','/kr-docx.js','/kr-pwa.js','/bep-materyal.html','/rotaai.js']){
+ for(let path of ['/bep-pro.html','/kr-student-code.js','/kr-docx.js','/kr-pwa.js','/bep-materyal.html','/rotaai.js']){
  let res=await fetch(path+'?offline=6',{cache:'reload'});
  if(!res.ok||res.redirected)throw Error('İndirilemedi: '+path);
  let body=await res.clone().text();
@@ -216,7 +217,7 @@ async function checkOffline(){
  try{if(!('serviceWorker' in navigator))throw Error();
  let reg=await navigator.serviceWorker.ready;
  let c=await caches.open('kapsarota-offline-v6');
- let items=await Promise.all(['/bep-pro.html','/kr-docx.js','/kr-pwa.js','/bep-materyal.html'].map(x=>c.match(x)));
+ let items=await Promise.all(['/bep-pro.html','/kr-student-code.js','/kr-docx.js','/kr-pwa.js','/bep-materyal.html'].map(x=>c.match(x)));
  if(!reg.active||items.some(x=>!x?.ok)||!(await items[0].text()).includes('function directPDF'))throw Error();
  el.textContent='✓ BEP PRO, materyaller ve belge araçları bu cihazda çevrimdışı kullanıma hazır.'
  }catch{el.textContent='Çevrimdışı hazırlık doğrulanamadı. İnternete bağlanıp “Çevrimdışı hazırla”yı seçin.'}}

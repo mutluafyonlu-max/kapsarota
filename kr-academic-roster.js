@@ -3,8 +3,8 @@ window.KRAcademicRoster=(()=>{
 'use strict';
 const norm=v=>String(v??'').trim().toLocaleLowerCase('tr-TR').replace(/ı/g,'i').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ');
 const cls=v=>{const m=String(v??'').trim().toUpperCase().match(/^(1[0-2]|[1-9])(?:\s*[\/.\- ]?\s*([A-ZÇĞİÖŞÜ]))?$/);return m?m[1]+(m[2]?'/'+m[2]:''):'Genel';};
-const validCode=v=>/^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(v)&&!/\d{11}|^ORNEK-/.test(v);
-const explicit=v=>{const c=String(v??'').trim().toUpperCase();return validCode(c)&&/\d/.test(c)?c:'';};
+const validCode=v=>window.KRStudentCode.valid(v);
+const explicit=v=>window.KRStudentCode.read(v);
 const hash=v=>{let h=2166136261;for(const c of v){h=Math.imul(h^c.charCodeAt(0),16777619);}return (h>>>0).toString(36).toUpperCase().padStart(7,'0');};
 function codeFor(name,group){
  const coded=explicit(name);if(coded)return coded;

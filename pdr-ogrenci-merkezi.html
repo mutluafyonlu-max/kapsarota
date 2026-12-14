@@ -28,8 +28,9 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
   }
   </script>
-  <script src="kr-pdr-store.js?v=pdr-backup-1"></script>
-  <script src="kr-pdr-cloud.js?v=pdr-backup-1"></script>
+  <script src="kr-student-code.js"></script>
+<script src="kr-pdr-store.js?v=code32a"></script>
+  <script src="kr-pdr-cloud.js?v=code32a"></script>
   <script src="kr-calisma-uyarilari.js?v=1"></script>
   <style>
     :root {
@@ -803,7 +804,7 @@
       return out;
     }
 
-    function validAlias(code){return /^(?=.*[0-9])(?=.*[A-Za-zÇÖÜĞİŞçöüğış])[A-Za-zÇÖÜĞİŞçöüğış0-9_-]{2,32}$/.test(code.trim())&&!/\d{10}/.test(code);}
+    function validAlias(code){return window.KRStudentCode.valid(code);}
     function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(!s.reviewedAt&&s.riskFactors?.length));}
     function renderAll() {
       const students = appState.students || [];

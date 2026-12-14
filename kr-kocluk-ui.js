@@ -16,7 +16,7 @@
   let pendingBulk = null;
   let bulkGeneration = 0;
   const demoId = id => /^(stu_demo_|stu_600_)/.test(id || '');
-  const validAcademicCode = code => /^(?=.*[A-Z])[A-Z0-9][A-Z0-9_-]{1,27}$/.test(code) && !/\d{11}/.test(code);
+  const validAcademicCode = code => window.KRStudentCode.valid(code);
   function renderDemoState() {
     $('advancedDemoBanner').hidden = !demoMode;
     $('exitAdvancedDemo').hidden = !previousLocal;

@@ -135,6 +135,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 #krBepObsEvidence *, .form-grid>*,.skill-row>*,.skill-text,main input,main select{min-width:0;max-width:100%;box-sizing:border-box} .skill-text{overflow-wrap:anywhere}
 @media(max-width:580px){#krBepObsEvidence>div,.form-grid{grid-template-columns:minmax(0,1fr)!important}#krBepObsEvidence input,#krBepObsEvidence select,#ubArea{width:100%}.score-btns{flex-wrap:wrap}}
 </style><link rel="stylesheet" href="kr-donem.css">
+<script src="kr-student-code.js"></script>
 <script defer src="kr-donem.js"></script>
 </head>
 <body>
@@ -207,10 +208,10 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 
     <div id="btList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;"></div>
   </section>
-  <script src="kr-pdr-store.js"></script>
-  <script src="kr-list-importer.js"></script>
+  <script src="kr-pdr-store.js?v=code32a"></script>
+  <script src="kr-list-importer.js?v=code32a"></script>
   <script src="kr-activity-log.js"></script>
-  <script src="kr-bep-pro-suite.js"></script>
+  <script src="kr-bep-pro-suite.js?v=code32a"></script>
   <section id="krBepSchoolHub" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px 18px;margin:14px 0;">
     <div id="krBepListImporter"></div>
     <div id="krBepRosterWrap" style="margin-top:12px;"></div>
@@ -241,8 +242,6 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
       let list=[];
       try{ list=JSON.parse(localStorage.getItem(COACH_KEY)||'[]'); }catch(_){}
       if(!Array.isArray(list)) list=[];
-      let pdrList=[];
-      try{ if(window.KRPDRStore && window.KRPDRStore.getAll) pdrList=await window.KRPDRStore.getAll(); }catch(_){}
       let trackAll={};
       try{ trackAll=JSON.parse(localStorage.getItem(TRACK_KEY)||'{}')||{}; }catch(_){}
       const doneMap=getDoneMap();
@@ -304,7 +303,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
         document.getElementById('krLoadToBepBtn').addEventListener('click',()=>{
           const codeEl=document.getElementById('bepCode');
           const gradeEl=document.getElementById('bepGrade');
-          if(codeEl) codeEl.value=/\s/.test(s.name)?'':s.name.slice(0,20);
+          if(codeEl) codeEl.value=window.KRStudentCode.read(s.name);
           if(gradeEl){
             const m=String(s.className||'').match(/(1[0-2]|[1-9])/);
             if(m){ gradeEl.value=m[1]; gradeEl.dispatchEvent(new Event('change')); }
@@ -422,7 +421,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
         }
         st.steps=st.steps||{};
         window.dispatchEvent(new Event('kr:bepRecordChanged'));
-        const id=$('bepCode');if(id)id.value=/\s/.test(st.name)?'':st.name.slice(0,20);
+        const id=$('bepCode');if(id)id.value=window.KRStudentCode.read(st.name);
         save(); render();
         gSel?.scrollIntoView({behavior:'smooth',block:'center'});
       }));
@@ -431,7 +430,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     function addStudents(items){
       items.forEach(it=>{
         const name=String(it.name||'').trim();
-        if(!name||(!it.steps&&(/\s|\d{10}/.test(name)||!/[0-9]/.test(name)))) return;
+        if(!window.KRStudentCode.valid(name)) return;
         const cls=String(it.className||'Genel').trim().toUpperCase();
         if(!list.some(x=>x.name.toLowerCase()===name.toLowerCase() && x.className===cls)){
           list.push({id:'b_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6), className:cls, name, diag:String(it.diag||'').trim(), steps:it.steps||{}});
@@ -472,7 +471,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
     $('btPullPdr')?.addEventListener('click',async()=>{
       if(!window.KapsaPdrStore) return;
       const st=await window.KapsaPdrStore.load();
-      const target=(st.students||[]).filter(s=>/^[A-Za-zÖĞŞÇÜİ0-9_-]+-\d{1,6}$/.test(s.name));
+      const target=(st.students||[]).filter(s=>window.KRStudentCode.valid(s.name));
       if(!target.length){alert('Aktarılabilir kurgusal kod yok. OGR-01 biçiminde örnek kod kullanın.');return;}
       if(!confirm(target.length+' kurgusal kod ve şube alınacak. Etiketler ve görüşmeler taşınmaz. Devam edilsin mi?'))return;
       addStudents(target.map(s=>({className:s.className,name:s.name})));
@@ -682,7 +681,7 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
         <input type="text" id="bepSchool" value="T.C. [İL/İLÇE] [OKUL ADI] MÜDÜRLÜĞÜ" maxlength="90">
       </label>
       <label class="field">Kurgusal öğrenci kodu
-        <input type="text" id="bepCode" value="" maxlength="20" placeholder="Gerçek ad girmeyin">
+        <input type="text" id="bepCode" value="" maxlength="32" placeholder="Gerçek ad girmeyin">
       </label>
       <label class="field">Eğitim-Öğretim Yılı
         <input type="text" id="bepYear" value="2026-2027" maxlength="15">
@@ -1188,14 +1187,14 @@ if(rNew) rNew.addEventListener('click',()=>{
   setEvidence();reviewWeeks=[];
   const nextNo=String(getRoster().length+1).padStart(2,'0');
   const codeEl=document.getElementById('bepCode');
-  if(codeEl){ codeEl.value='OGR-'+crypto.randomUUID().slice(0,8).toUpperCase(); codeEl.focus(); }
+  if(codeEl){ codeEl.value='OGR-1'+crypto.randomUUID().slice(0,8).toUpperCase(); codeEl.focus(); }
   scores=currentItems.map(()=>0);selectedTargets=scores.map(n=>n>0&&n<=3);
   renderSkills(); renderRoster();
   if(typeof notify==='function') notify('Yeni öğrenci formu açıldı ('+codeEl.value+'). Puanlayıp "Kaydet / Güncelle"ye basın.');
 });
 if(rSave) rSave.addEventListener('click',()=>{
   const code=document.getElementById('bepCode').value.trim().toUpperCase();
-  if(!code||/\s|\d{11}/.test(code))return alert('Kurgusal öğrenci kodu gerekli.');
+  if(!window.KRStudentCode.valid(code))return alert(window.KRStudentCode.message);
   if(getRoster().some(x=>x.code.toUpperCase()===code&&x.grade===gradeEl.value&&x.area===areaEl.value)&&!confirm('Bu öğrencinin mevcut ders kaydı güncellensin mi?'))return;
   const list=getRoster().filter(x=>!(x.code.toUpperCase()===code && x.grade===gradeEl.value && x.area===areaEl.value));
   list.unshift({
@@ -1334,7 +1333,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const curLabel=isTymm?'Türkiye Yüzyılı Maarif Modeli (TYMM) — sınıf çerçevesi; hedef kodları taslak':'Mevcut MEB Öğretim Programı — sınıf çerçevesi; hedef kodları taslak';
   const diffLabel=pType==='ZEP'?'Farklılaştırma: Zenginleştirme':'Farklılaştırma: Destekleme';
   const code=document.getElementById('bepCode').value.trim()||'ÖĞR-01';
-  if(/\s|\d{10}/.test(code)){notify('Öğrenci için yalnızca OGR-01 gibi kurgusal bir kod kullanın.');return;}
+  if(!window.KRStudentCode.valid(code)){notify(window.KRStudentCode.message);return;}
   const year=document.getElementById('bepYear').value.trim()||'2026-2027';
   const startRaw=document.getElementById('bepStart').value;
   const endRaw=document.getElementById('bepEnd').value;
@@ -1932,6 +1931,6 @@ function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.p
 <script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 <script src="kr-docx.js" defer></script>
 <script src="kr-xlsx.js" defer></script>
-<script defer src="kr-pwa.js"></script><script defer src="kr-bep-pro-ekler.js"></script>
+<script defer src="kr-pwa.js"></script><script defer src="kr-bep-pro-ekler.js?v=code32a"></script>
 </body>
 </html>

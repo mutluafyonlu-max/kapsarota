@@ -73,7 +73,7 @@
       return null;
     };
     field('kbpMessage').textContent = '';
-    if (!code || /\s|\d{11}/.test(code)) return error('bepCode', 'Gerçek ad yerine yalnızca öğrenci kodu girin.');
+    if (!window.KRStudentCode.valid(code)) return error('bepCode', 'Gerçek ad yerine yalnızca öğrenci kodu girin.');
     if (startD && endD && endD < startD) return error('kbpEndDate', 'Bitiş tarihi başlangıçtan önce olamaz.');
     if (docType === 'destek' && !room) return error('kbpSupType', 'Oda planı için destek hizmeti türünü açıkça seçin.');
     if (room && !ceiling) return error('kbpWeeklyHours', 'Haftalık toplam ders saatini kontrol edin.');

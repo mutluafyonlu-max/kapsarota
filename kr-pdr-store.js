@@ -161,7 +161,7 @@
   }
 
   function studentMatchKey(className, name) {
-    return normTr(normalizeClass(className)) + '::' + normTr(name);
+    return normTr(normalizeClass(className)) + '::' + (global.KRStudentCode?.read(name)||normTr(name));
   }
 
   async function upsertStudents(incomingList, opts) {

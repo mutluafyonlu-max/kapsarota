@@ -12,9 +12,10 @@
   <meta property="og:description" content="PDF risk haritasını tarayıcı içinde KVKK uyumlu analiz edin; şube bazlı risk profilleri, öncelikli öğrenciler ve Word/CSV çıktıları üretin." />
 
   <meta name="description" content="Okul ve sınıf risk haritası PDF dosyalarını tarayıcınızda güvenle okuyun, otomatik sınıflara ayırın, her sınıfın risk profiline göre öncelikli öğrencileri tespit edin ve Word/PDF rapor alın." />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="kr-student-code.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="kr-pdr-store.js"></script>
+  <script src="kr-pdr-store.js?v=code32a"></script>
   <style>
     :root {
       --ink: #2b2030;
@@ -2080,6 +2081,7 @@
       async function transferToLocalPdr(onlyRisk){
         const records=state.students.filter(s=>!/^d\d+$/.test(String(s.id||'')) && (!onlyRisk || s.factors?.length>0));
         if(!records.length){showToast(onlyRisk?'Aktarılacak inceleme bekleyen kayıt yok. Örnek kayıtlar aktarılmaz.':'Aktarılacak kayıt yok. Örnek kayıtlar aktarılmaz.');return;}
+        if(records.some(row=>!window.KRStudentCode.valid(row.name))){showToast('360° aktarımı için '+window.KRStudentCode.message);return;}
         if(!window.KapsaPdrStore){showToast('Yerel 360° deposu yüklenemedi.');return;}
         if(!window.confirm(records.length+' kayıt bu tarayıcıdaki 360° listesine kaydedilsin mi? Buluta veya koçluk alanına gönderilmez.'))return;
         const buttons=['btnSyncPdr','btnSyncPdrAll'].map(id=>document.getElementById(id));
@@ -2088,9 +2090,9 @@
           const store=window.KapsaPdrStore;
           await store.syncFromRiskMap(records);
           const saved=await store.load();
-          const index=new Map(saved.students.map(row=>[store.normTr(store.normalizeClass(row.className))+'|'+store.normTr(row.name),row]));
+          const index=new Map(saved.students.map(row=>[store.normTr(store.normalizeClass(row.className))+'|'+window.KRStudentCode.read(row.name),row]));
           if(!records.every(row=>{
-            const entry=index.get(store.normTr(store.normalizeClass(row.className))+'|'+store.normTr(row.name));
+            const entry=index.get(store.normTr(store.normalizeClass(row.className))+'|'+window.KRStudentCode.read(row.name));
             return entry && (!onlyRisk || entry.riskFactors?.length>0);
           }))throw Error('Kayıt doğrulanamadı');
           window.location.assign('pdr-ogrenci-merkezi.html'+(onlyRisk?'#risk-izleme':'#ogrenci-listesi'));
