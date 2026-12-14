@@ -176,7 +176,6 @@
 
     sec.querySelectorAll('.kb-w,.kb-d,.kb-y').forEach(function (inp) { inp.addEventListener('input', evaluate); });
 
-
     function academicOnly(all){
       return Object.fromEntries(Object.entries(all).filter(([k,v])=>validCode(k)&&v?.code?.toLowerCase()===k)
         .map(([k,{code,className,track,updatedAt}])=>[k,{code,className,track,updatedAt}]));
