@@ -75,6 +75,13 @@
       /* 1) DETAYLI ÖĞRENCİ PROFİLİ */
       '<details open style="border:1px solid #e8dce4;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff;">' +
         '<summary style="font-weight:800;color:#481332;cursor:pointer;font-size:14px;">1. Öğrenci Bilgileri, Şube ve çalışma ritmi</summary>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 10px;border-radius:10px;background:#faf5f8;border:1px solid #e6d5e0;">' +
+          '<strong style="font-size:12.5px;color:#481332;">🔗 360° PDR Köprüsü:</strong>' +
+          '<select id="kbPdr360Select" style="flex:1;min-width:200px;padding:6px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:12.5px;background:#fff;">' +
+            '<option value="">— 360° PDR\'den öğrenci seçin (otomatik doldurur) —</option>' +
+          '</select>' +
+          '<a href="pdr-ogrenci-merkezi.html" style="padding:6px 10px;border-radius:8px;background:#761c4c;color:#fff;font-size:12px;font-weight:700;text-decoration:none;">🗂️ 360° PDR\'ye Git →</a>' +
+        '</div>' +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px;">' +
           '<input id="kbCode" placeholder="Kurgusal öğrenci kodu (ör. OGR-8A-01)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
           '<select id="kbClass" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
@@ -482,6 +489,62 @@
     }
 
     refreshCloudStatus(false);
+
+    /* 360° PDR Öğrenci Köprüsü */
+    (async function populatePdr360Bridge() {
+      const sel = document.getElementById('kbPdr360Select');
+      if (!sel || !window.KapsaPdrStore || typeof window.KapsaPdrStore.load !== 'function') return;
+      try {
+        const st = await window.KapsaPdrStore.load();
+        const students = (st && Array.isArray(st.students)) ? st.students : [];
+        if (!students.length) {
+          sel.innerHTML = '<option value="">— 360° PDR\'de henüz kayıtlı öğrenci yok —</option>';
+          return;
+        }
+        window.__krPdr360Map = {};
+        sel.innerHTML = '<option value="">— 360° PDR\'den öğrenci seçin (' + students.length + ' kayıt) —</option>' +
+          students.map(function (s) {
+            window.__krPdr360Map[s.id] = s;
+            const extra = [s.writtenAvg != null ? 'OBP:' + s.writtenAvg : '', s.examNet != null ? s.examNet + ' net' : ''].filter(Boolean).join(' · ');
+            return '<option value="' + esc(s.id) + '">' + esc((s.className || 'Genel') + ' · ' + (s.name || 'Öğrenci') + (extra ? ' (' + extra + ')' : '')) + '</option>';
+          }).join('');
+        sel.addEventListener('change', function () {
+          const s = window.__krPdr360Map && window.__krPdr360Map[sel.value];
+          if (!s) return;
+          const codeEl = document.getElementById('kbCode');
+          const clsEl = document.getElementById('kbClass');
+          const obpEl = document.getElementById('kbObp');
+          const trackEl = document.getElementById('kbTrack');
+          if (codeEl) {
+            const rawCode = (s.name || '').trim();
+            codeEl.value = rawCode || ('OGR-' + String(s.className || '8A').replace(/[^A-Z0-9]/gi, '') + '-01');
+          }
+          if (clsEl && s.className) {
+            const norm = String(s.className).trim().toUpperCase();
+            let matched = false;
+            Array.from(clsEl.options).forEach(function (o) {
+              if (o.value.toUpperCase() === norm) { clsEl.value = o.value; matched = true; }
+            });
+            if (!matched) {
+              const opt = document.createElement('option');
+              opt.value = norm; opt.textContent = 'Şube: ' + norm;
+              clsEl.appendChild(opt); clsEl.value = norm;
+            }
+          }
+          if (obpEl && s.writtenAvg != null) obpEl.value = s.writtenAvg;
+          if (trackEl && s.className) {
+            const gm = String(s.className).match(/\d+/);
+            const g = gm ? parseInt(gm[0], 10) : 8;
+            if (g === 8) trackEl.value = 'LGS (8. Sınıf)';
+            else if (g === 12) trackEl.value = 'YKS (12. Sınıf)';
+            else if (g >= 5 && g <= 11) trackEl.value = g + '. Sınıf Ara Kademe';
+          }
+          const msgEl = document.getElementById('kbSaveMsg');
+          if (msgEl) msgEl.textContent = '✅ 360° PDR\'den aktarıldı: ' + (s.name || '') + ' (' + (s.className || '') + ')';
+          if (typeof renderKazanimUI === 'function') renderKazanimUI();
+        });
+      } catch (_) {}
+    })();
 
     function buildOutputHtml() {
       if(!validCode(document.getElementById('kbCode').value.trim().toUpperCase()))return alert('Önce öğrenci kodunu girin.');
