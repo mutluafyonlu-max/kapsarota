@@ -66,6 +66,9 @@ async function open() {
   await w.KapsaPdrStore.updateStudent(example.id,{parentContact:'PRIVATE_CONTACT',pdrNote:'PRIVATE_NOTE'});
   await w.KapsaPdrStore.upsertStudents([{name:'Named Fixture',className:'7/A',writtenAvg:85}]);
   assert.throws(()=>w.KapsaPdrCloud.prepare([{name:'Named Fixture'}]),/örnek kayıt yok/);
+  assert.throws(() => w.KapsaPdrCloud.prepare(Array.from({length:100},(_,i)=>({
+    name:'TEST-'+(100+i),grade:7,writtenAvg:80
+  }))), /boyut sınırını aşıyor/);
   deny=true;
   $('krPdrCloudSaveBtn').click();
   await wait(() => status().includes('iptal'));

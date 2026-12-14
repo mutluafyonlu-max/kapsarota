@@ -2,7 +2,9 @@
   'use strict';
 
   const KEY = 'kr_pdr360_academic_backup_v1';
-  const MAX_BYTES = 12 * 1024;
+  // This demo backup is carried in auth metadata, also returned in the account token.
+  const MAX_BYTES = 4 * 1024;
+  const byteSize = value => new TextEncoder().encode(JSON.stringify(value)).length;
   const fields = ['grade', 'net', 'total', 'goal'];
   const subjects = new Set(['Türkçe', 'Türk Dili ve Edebiyatı', 'Matematik', 'Geometri',
     'Fen Bilimleri', 'Fizik', 'Kimya', 'Biyoloji', 'Sosyal / İnkılap', 'Sosyal Bilgiler',
@@ -51,7 +53,7 @@
     }
     if (!byCode.size) throw Error('Yedeklenebilir örnek kayıt yok. Öğrenci adı alanında ÖĞR-01 gibi, gerçek öğrenciyle ilişkisiz bir kod kullanın.');
     const snapshot = {version: 1, savedAt: new Date().toISOString(), students: [...byCode.values()]};
-    if (new TextEncoder().encode(JSON.stringify(snapshot)).length > MAX_BYTES) {
+    if (byteSize(snapshot) > MAX_BYTES) {
       throw Error('Bulut yedeği boyut sınırını aşıyor. Hiçbir kayıt gönderilmedi; yerel JSON yedeğini kullanın.');
     }
     return {snapshot, skipped: students.length - byCode.size, customSubjects};
@@ -86,6 +88,9 @@
     if (current.id !== user.id) throw Error('Hesap değişti. İşlemi yeniden başlatın.');
     if (read(current)?.savedAt !== read(user)?.savedAt) {
       throw Error('Bulut yedeği başka bir oturumda değişti. İşlemi yeniden başlatın.');
+    }
+    if (byteSize({...current.user_metadata, [KEY]: snapshot}) > MAX_BYTES) {
+      throw Error('Hesabın bulut yedeği boyut sınırı aşılıyor. Hiçbir kayıt gönderilmedi; yerel yedeği kullanın.');
     }
     const result = await client.auth.updateUser({data: {[KEY]: snapshot}});
     if (result?.error) throw Error('Bulut kaydı tamamlanamadı. Bağlantıyı kontrol edip yeniden deneyin.');
