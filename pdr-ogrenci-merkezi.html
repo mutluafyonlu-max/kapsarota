@@ -481,18 +481,27 @@
       </div>
       <form id="singleStudentForm">
         <div class="form-grid">
-          <input type="text" id="mClass" class="input" placeholder="Şube (ör. 6/A)" required />
-          <input type="text" id="mNo" class="input" placeholder="Örnek No (isteğe bağlı)" />
-          <input type="text" id="mName" class="input" placeholder="Kurgusal kod (OGR-01)" required />
+          <input type="text" id="mClass" class="input" placeholder="Şube (ör. 8/A veya 11/B)" required />
+          <input type="text" id="mNo" class="input" placeholder="Okul No (isteğe bağlı)" />
+          <input type="text" id="mName" class="input" placeholder="Öğrenci Adı Soyadı / Kod" required />
           <select id="mRiskLevel">
-            <option value="clean">Değerlendirilmedi</option>
+            <option value="clean">Risk: Değerlendirilmedi</option>
             <option value="low">Risk: Düşük</option>
             <option value="med">Risk: Orta</option>
             <option value="high">Risk: Yüksek</option>
           </select>
+          <input type="text" id="mParentContact" class="input" placeholder="Veli Adı &amp; İletişim (05XX...)" />
+          <input type="text" id="mParentJob" class="input" placeholder="Veli İş / Meslek" />
+          <input type="number" id="mSiblings" class="input" min="0" max="15" placeholder="Kardeş Sayısı" />
+          <input type="number" id="mWrittenAvg" class="input" min="0" max="100" step="0.1" placeholder="Yazılı Ort. / OBP (0–100)" />
+          <input type="number" id="mExamNet" class="input" min="0" max="120" step="0.25" placeholder="Deneme Neti (LGS/YKS)" />
         </div>
         <input type="text" id="mRiskText" class="input" style="width:100%;margin-bottom:10px;" placeholder="Risk maddeleri (virgülle ayırın, isteğe bağlı)" />
-        <button type="submit" class="btn sm">Öğrenciyi Ekle</button>
+        <div id="mPlacementPreview" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fff7fb;border:1px solid #d9b8cb;font-size:12.5px;color:#3d1b30;line-height:1.5;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button type="submit" class="btn sm">360° PDR'ye Kaydet</button>
+          <span style="font-size:12px;color:var(--muted);">Bilgiler 360° PDR dosyasına ve Son İşlemler listesine eklenir.</span>
+        </div>
       </form>
       <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
       <strong style="font-size:13.5px;color:var(--plum);display:block;margin-bottom:6px;">Toplu Satır Yapıştır (<code>Şube ; Örnek no ; Kurgusal kod ; Etiketler</code>)</strong>
@@ -1061,23 +1070,209 @@
       });
     });
 
+    function computePlacementPreview(clsStr, writtenVal, netVal) {
+      const m = String(clsStr || '').match(/\d+/);
+      const grade = m ? parseInt(m[0], 10) : 8;
+      const obp = writtenVal !== '' && writtenVal != null ? Number(writtenVal) : null;
+      const net = netVal !== '' && netVal != null ? Number(netVal) : null;
+      if (obp === null && net === null) return '';
+      if (grade >= 9) {
+        let uni = 'Ön Lisans / MYO ve açıköğretim programları (temel net artırımı önerilir)';
+        if (net !== null && net >= 85) uni = 'Tıp, Diş Hekimliği, İTÜ/ODTÜ/Boğaziçi Mühendislik, Hukuk (İlk 10–30 bin bandı)';
+        else if (net !== null && net >= 65) uni = 'Hukuk, PDR, Psikoloji, Bilgisayar/Elektrik Mühendisliği, Eczacılık (30–90 bin bandı)';
+        else if (net !== null && net >= 45) uni = 'Öğretmenlikler, Hemşirelik, İİBF, Mühendislik (90–220 bin bandı)';
+        else if (obp !== null && obp >= 85) uni = 'Yüksek OBP avantajıyla EA/SAY lisans programları (deneme neti ile hedef netleştirilebilir)';
+        return '<strong>🎓 Tahmini Üniversite / YKS Öngörüsü (' + grade + '. Sınıf):</strong> ' + uni +
+          (obp !== null ? ' · <strong>OBP:</strong> ' + obp : '') +
+          (net !== null ? ' · <strong>Deneme:</strong> ' + net + ' Net' : '');
+      }
+      let lise = '';
+      if (net !== null) {
+        if (net >= 78) lise = 'Afyonkarahisar Süleyman Demirel Fen Lisesi (%1–%3) · Türkiye geneli Fen Liseleri';
+        else if (net >= 70) lise = 'Kamil Miras AL (%3–%6) · Sandıklı/Bolvadin Fen Lisesi (%5–%9)';
+        else if (net >= 62) lise = 'Osman Gazi AL (%7–%11) · Recep Tayyip Erdoğan AL (%11–%15) · TOBB Kız AİHL (%12–%17)';
+        else lise = 'Proje AİHL / Sınavlı Anadolu & Yerel Yerleştirme Anadolu Liseleri';
+      }
+      let yerel = '';
+      if (obp !== null) {
+        if (obp >= 90) yerel = 'OBP ' + obp + ' → Kayıt alanında en yüksek OBP\'li Anadolu Liseleri';
+        else if (obp >= 75) yerel = 'OBP ' + obp + ' → Kayıt alanı Anadolu Liseleri / Proje AİHL';
+        else yerel = 'OBP ' + obp + ' → Kayıt alanı Anadolu / MTAL (yazılı takviyesi önerilir)';
+      }
+      return '<strong>🏫 Tahmini Lise / LGS Öngörüsü (' + grade + '. Sınıf):</strong> ' +
+        [lise, yerel].filter(Boolean).join(' · ');
+    }
+
+    function updateManualPlacementPreview() {
+      const box = $('mPlacementPreview');
+      if (!box) return;
+      const html = computePlacementPreview($('mClass').value, $('mWrittenAvg').value, $('mExamNet').value);
+      if (html) { box.innerHTML = html; box.style.display = 'block'; }
+      else { box.innerHTML = ''; box.style.display = 'none'; }
+    }
+    ['mClass', 'mWrittenAvg', 'mExamNet'].forEach(id => {
+      const el = $(id);
+      if (el) el.addEventListener('input', updateManualPlacementPreview);
+    });
+
+    const RECENT_OPS_KEY = 'kr_pdr360_recent_ops_v1';
+    function loadRecentOps() {
+      try { return JSON.parse(localStorage.getItem(RECENT_OPS_KEY) || '[]'); } catch { return []; }
+    }
+    function addRecentOp(entry) {
+      const list = loadRecentOps();
+      list.unshift(Object.assign({ ts: new Date().toISOString() }, entry));
+      try { localStorage.setItem(RECENT_OPS_KEY, JSON.stringify(list.slice(0, 12))); } catch {}
+      renderRecentOpsCard();
+    }
+
+    async function getPdrSupabase() {
+      if (window.__krPdrSb) return window.__krPdrSb;
+      if (!window.KAPSA_AUTH) {
+        await new Promise(res => {
+          const s = document.createElement('script');
+          s.src = 'auth-config.js'; s.onload = res; s.onerror = res;
+          document.head.appendChild(s);
+        });
+      }
+      if (!window.supabase) {
+        await new Promise(res => {
+          const s = document.createElement('script');
+          s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+          s.onload = res; s.onerror = res;
+          document.head.appendChild(s);
+        });
+      }
+      if (!window.KAPSA_AUTH || !window.supabase) return null;
+      window.__krPdrSb = window.supabase.createClient(window.KAPSA_AUTH.url, window.KAPSA_AUTH.publishableKey);
+      return window.__krPdrSb;
+    }
+
+    function renderRecentOpsCard() {
+      const main = document.querySelector('main');
+      if (!main) return;
+      let card = $('krPdrRecentOpsCard');
+      if (!card) {
+        card = document.createElement('section');
+        card.id = 'krPdrRecentOpsCard';
+        card.style.cssText = 'margin:0 0 18px;padding:14px 16px;border-radius:14px;background:#fff;border:1.5px solid #e2d5e0;box-shadow:0 4px 14px rgba(72,19,50,.04);';
+        main.prepend(card);
+      }
+      const ops = loadRecentOps();
+      const rows = ops.length
+        ? ops.slice(0, 5).map(o =>
+            '<li style="padding:4px 0;border-bottom:1px dashed #eee;font-size:12.5px;color:#3b2d3f;">' +
+            '<strong>' + new Date(o.ts).toLocaleString('tr-TR') + '</strong> · ' +
+            '<span>' + (o.label || '') + '</span>' +
+            (o.detail ? ' <span style="color:#6d5b73;">(' + o.detail + ')</span>' : '') +
+            '</li>'
+          ).join('')
+        : '<li style="font-size:12.5px;color:#6d5b73;">Henüz kayıtlı işlem yok. Manuel öğrenci eklediğinizde veya buluta kaydettiğinizde burada görünür.</li>';
+      card.innerHTML =
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
+          '<strong style="font-size:14px;color:#481332;">🕒 En Son Yapılan İşlemler (360° PDR &amp; Bulut)</strong>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+            '<span id="krPdrCloudState" style="font-size:12px;color:#6d5b73;">⚪ Bulut kontrol ediliyor...</span>' +
+            '<button type="button" id="krPdrCloudSaveBtn" class="btn sm" style="padding:5px 10px;font-size:12px;">☁️ Buluta Kaydet</button>' +
+            '<button type="button" id="krPdrCloudLoadBtn" class="btn sm sec" style="padding:5px 10px;font-size:12px;">📥 Buluttan Getir</button>' +
+          '</div>' +
+        '</div>' +
+        '<ul style="margin:0;padding-left:18px;list-style:disc;">' + rows + '</ul>';
+
+      $('krPdrCloudSaveBtn').onclick = async () => {
+        const st = $('krPdrCloudState');
+        st.textContent = '☁️ Buluta kaydediliyor...';
+        try {
+          const sb = await getPdrSupabase();
+          if (!sb) { st.textContent = '⚠️ Bulut bağlantısı yok.'; return; }
+          const uRes = await sb.auth.getUser();
+          const user = uRes?.data?.user;
+          if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Önce Üye Girişi Yapın →</a>'; return; }
+          const payload = { recentOps: loadRecentOps().slice(0, 12), studentCount: (appState?.students || []).length, updatedAt: new Date().toISOString() };
+          const upd = await sb.auth.updateUser({ data: { kr_pdr360_hub_v1: payload } });
+          if (upd?.error) throw upd.error;
+          st.textContent = '🟢 Buluta kaydedildi (' + new Date(payload.updatedAt).toLocaleTimeString('tr-TR') + ')';
+          toast('360° PDR son işlemler buluta kaydedildi.');
+        } catch (err) {
+          st.textContent = '⚠️ Bulut hatası: ' + (err?.message || 'bağlantı yok');
+        }
+      };
+
+      $('krPdrCloudLoadBtn').onclick = async () => {
+        const st = $('krPdrCloudState');
+        st.textContent = '☁️ Buluttan çekiliyor...';
+        try {
+          const sb = await getPdrSupabase();
+          if (!sb) { st.textContent = '⚠️ Bulut bağlantısı yok.'; return; }
+          const uRes = await sb.auth.getUser();
+          const user = uRes?.data?.user;
+          if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Önce Üye Girişi Yapın →</a>'; return; }
+          const saved = user.user_metadata?.kr_pdr360_hub_v1;
+          if (!saved || !Array.isArray(saved.recentOps)) { st.textContent = 'ℹ️ Bulutta henüz 360° PDR kaydı yok.'; return; }
+          try { localStorage.setItem(RECENT_OPS_KEY, JSON.stringify(saved.recentOps)); } catch {}
+          renderRecentOpsCard();
+          toast('Buluttaki son işlemler geri yüklendi.');
+        } catch (err) {
+          st.textContent = '⚠️ Bulut hatası: ' + (err?.message || 'bağlantı yok');
+        }
+      };
+
+      getPdrSupabase().then(async sb => {
+        const st = $('krPdrCloudState');
+        if (!st) return;
+        if (!sb) { st.textContent = '⚪ Yerel kayıt aktif'; return; }
+        const uRes = await sb.auth.getUser();
+        const user = uRes?.data?.user;
+        if (!user) { st.innerHTML = '⚪ Bulut kapalı · <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi →</a>'; return; }
+        const saved = user.user_metadata?.kr_pdr360_hub_v1;
+        if (saved?.recentOps?.length && !loadRecentOps().length) {
+          try { localStorage.setItem(RECENT_OPS_KEY, JSON.stringify(saved.recentOps)); } catch {}
+          renderRecentOpsCard();
+          return;
+        }
+        const ts = saved?.updatedAt ? new Date(saved.updatedAt).toLocaleString('tr-TR') : 'henüz kayıt yok';
+        st.textContent = '🟢 Bulut Aktif (' + (user.email || 'Üye') + ') · Son: ' + ts;
+      }).catch(() => {});
+    }
+    renderRecentOpsCard();
+
     $('singleStudentForm').addEventListener('submit', async e => {
       e.preventDefault();
-      if(!validAlias($('mName').value)){toast('Ad yerine OGR-01 gibi kurgusal bir kod girin.');return;}
+      const studentName = ($('mName').value || '').trim();
+      if (!studentName) { toast('Öğrenci adı veya kodu girin.'); return; }
       const factors = $('mRiskText').value.split(',').map(x => x.trim()).filter(Boolean);
+      const writtenVal = $('mWrittenAvg') ? $('mWrittenAvg').value : '';
+      const netVal = $('mExamNet') ? $('mExamNet').value : '';
+      const placementHtml = computePlacementPreview($('mClass').value, writtenVal, netVal);
+      const placementPlain = placementHtml.replace(/<[^>]+>/g, '');
       const res = await Store.upsertStudents([{
         className: $('mClass').value,
         schoolNo: $('mNo').value,
-        name: $('mName').value,
+        name: studentName,
         riskLevel: $('mRiskLevel').value, reviewedAt:$('mRiskLevel').value==='clean'?'':new Date().toISOString(),
         riskScore: 0,
-        riskFactors: factors
+        riskFactors: factors,
+        parentContact: ($('mParentContact') && $('mParentContact').value.trim()) || '',
+        parentJob: ($('mParentJob') && $('mParentJob').value.trim()) || '',
+        siblings: ($('mSiblings') && $('mSiblings').value !== '') ? Number($('mSiblings').value) : null,
+        writtenAvg: writtenVal !== '' ? Number(writtenVal) : null,
+        examNet: netVal !== '' ? Number(netVal) : null,
+        placementSummary: placementPlain
       }]);
       appState = res.state;
+      addRecentOp({
+        label: studentName + ' (' + $('mClass').value + ') — 360° PDR\'ye kaydedildi',
+        detail: [
+          writtenVal !== '' ? 'Yazılı/OBP: ' + writtenVal : '',
+          netVal !== '' ? 'Deneme: ' + netVal + ' net' : '',
+          placementPlain ? placementPlain.slice(0, 90) : ''
+        ].filter(Boolean).join(' · ')
+      });
       e.target.reset();
+      updateManualPlacementPreview();
       $('manualModal').classList.remove('open');
       renderAll();
-      toast('Öğrenci eklendi.');
+      toast('Öğrenci 360° PDR dosyasına kaydedildi.');
     });
 
     $('btnBulkAdd').addEventListener('click', async () => {
