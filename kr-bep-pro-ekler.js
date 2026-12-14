@@ -398,10 +398,15 @@
         var uRes = await sb.auth.getUser();
         var user = uRes && uRes.data && uRes.data.user;
         if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi →</a>'; return; }
-        var payload = { alt: loadAlt().slice(0, 25), vt: loadVT().slice(-25), updatedAt: new Date().toISOString() };
-        var upd = await sb.auth.updateUser({ data: { kr_bep_pro_sync_v1: payload } });
-        if (upd && upd.error) throw upd.error;
-        st.textContent = '🟢 Buluta kaydedildi (' + new Date(payload.updatedAt).toLocaleTimeString('tr-TR') + ')';
+        var payload = { alt: loadAlt(), vt: loadVT(), updatedAt: new Date().toISOString() };
+        var tblRes = await sb.from('kapsarota_user_sync_v1').upsert({
+          user_id: user.id, module: 'bep', payload: payload, updated_at: payload.updatedAt
+        }, { onConflict: 'user_id,module' });
+        if (tblRes && tblRes.error) {
+          var upd = await sb.auth.updateUser({ data: { kr_bep_pro_sync_v1: { alt: payload.alt.slice(0, 25), vt: payload.vt.slice(-25), updatedAt: payload.updatedAt } } });
+          if (upd && upd.error) throw upd.error;
+        }
+        st.textContent = '🟢 RLS Buluta kaydedildi (' + new Date(payload.updatedAt).toLocaleTimeString('tr-TR') + ')';
       } catch (err) {
         st.textContent = '⚠️ Hata: ' + (err && err.message ? err.message : 'bağlantı yok');
       }
@@ -416,7 +421,10 @@
         var uRes = await sb.auth.getUser();
         var user = uRes && uRes.data && uRes.data.user;
         if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi →</a>'; return; }
-        var saved = user.user_metadata && user.user_metadata.kr_bep_pro_sync_v1;
+        var saved = null;
+        var tblRes = await sb.from('kapsarota_user_sync_v1').select('payload').eq('user_id', user.id).eq('module', 'bep').maybeSingle();
+        if (tblRes && !tblRes.error && tblRes.data && tblRes.data.payload) saved = tblRes.data.payload;
+        if (!saved) saved = user.user_metadata && user.user_metadata.kr_bep_pro_sync_v1;
         if (!saved) { st.textContent = 'ℹ️ Bulutta BEP kaydı yok'; return; }
         if (Array.isArray(saved.alt)) { saveAlt(saved.alt); renderAltSelected(); renderAltItems(currentCourseItems); }
         if (Array.isArray(saved.vt)) { saveVT(saved.vt); renderVT(); }

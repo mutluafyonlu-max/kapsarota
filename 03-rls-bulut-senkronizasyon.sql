@@ -63,3 +63,8 @@ create policy "kapsarota_ortak_bep_update"
   on public.kapsarota_ortak_bep_v1 for update
   using (true)
   with check (char_length(room_code) >= 8);
+
+-- Yetki tanımları (PostgREST erişimi için zorunlu)
+grant select, insert, update, delete on public.kapsarota_user_sync_v1 to authenticated;
+grant select, insert, update on public.kapsarota_ortak_bep_v1 to anon, authenticated;
+
