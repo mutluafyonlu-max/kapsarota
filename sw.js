@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'kapsarota-offline-v5';
+const CACHE_NAME = 'kapsarota-offline-v6';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -37,7 +37,7 @@ const PRECACHE_URLS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
-      Promise.allSettled(PRECACHE_URLS.map(u => cache.add(u)))
+      Promise.allSettled(PRECACHE_URLS.map(u => cache.add(new Request(u,{cache:'reload'}))))
     ).then(() => self.skipWaiting())
   );
 });
@@ -56,6 +56,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  if(url.pathname==='/ogrenci-arsivi.html'||url.pathname==='/panel.html'||url.searchParams.has('arsiv'))return;
   const isDocOrData =
     req.mode === 'navigate' ||
     url.pathname.endsWith('.html') ||
@@ -69,7 +70,7 @@ self.addEventListener('fetch', event => {
         .then(res => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
+            caches.open(CACHE_NAME).then(c => c.put(url.pathname==='/bep-pro.html'?url.pathname:req, copy)).catch(() => {});
           }
           return res;
         })
