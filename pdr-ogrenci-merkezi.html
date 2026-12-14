@@ -496,6 +496,17 @@
           <input type="number" id="mWrittenAvg" class="input" min="0" max="100" step="0.1" placeholder="Yazılı Ort. / OBP (0–100)" />
           <input type="number" id="mExamNet" class="input" min="0" max="120" step="0.25" placeholder="Deneme Neti (LGS/YKS)" />
         </div>
+        <div style="margin:10px 0;padding:10px;border-radius:10px;background:#faf5f8;border:1px solid #e6d5e0;">
+          <div style="font-size:12px;font-weight:700;color:var(--plum);margin-bottom:6px;">📝 Ders Bazlı Yazılı Notları (0–100 · girdikçe OBP otomatik hesaplanır)</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;">
+            <input type="number" class="input m-subj-grade" data-subj="Türkçe" min="0" max="100" placeholder="Türkçe / Edeb." />
+            <input type="number" class="input m-subj-grade" data-subj="Matematik" min="0" max="100" placeholder="Matematik" />
+            <input type="number" class="input m-subj-grade" data-subj="Fen Bilimleri" min="0" max="100" placeholder="Fen / F-K-B" />
+            <input type="number" class="input m-subj-grade" data-subj="Sosyal / İnkılap" min="0" max="100" placeholder="Sosyal / İnk." />
+            <input type="number" class="input m-subj-grade" data-subj="İngilizce" min="0" max="100" placeholder="İngilizce" />
+            <input type="number" class="input m-subj-grade" data-subj="Din Kültürü" min="0" max="100" placeholder="Din Kültürü" />
+          </div>
+        </div>
         <input type="text" id="mRiskText" class="input" style="width:100%;margin-bottom:10px;" placeholder="Risk maddeleri (virgülle ayırın, isteğe bağlı)" />
         <div id="mPlacementPreview" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fff7fb;border:1px solid #d9b8cb;font-size:12.5px;color:#3d1b30;line-height:1.5;"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -1114,6 +1125,17 @@
       const el = $(id);
       if (el) el.addEventListener('input', updateManualPlacementPreview);
     });
+    document.querySelectorAll('.m-subj-grade').forEach(el => {
+      el.addEventListener('input', () => {
+        const vals = Array.from(document.querySelectorAll('.m-subj-grade'))
+          .map(inp => inp.value !== '' ? Number(inp.value) : null)
+          .filter(v => v !== null && !Number.isNaN(v));
+        if (vals.length && $('mWrittenAvg')) {
+          $('mWrittenAvg').value = (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+        }
+        updateManualPlacementPreview();
+      });
+    });
 
     const RECENT_OPS_KEY = 'kr_pdr360_recent_ops_v1';
     function loadRecentOps() {
@@ -1245,6 +1267,10 @@
       const netVal = $('mExamNet') ? $('mExamNet').value : '';
       const placementHtml = computePlacementPreview($('mClass').value, writtenVal, netVal);
       const placementPlain = placementHtml.replace(/<[^>]+>/g, '');
+      const academicScores = {};
+      document.querySelectorAll('.m-subj-grade').forEach(inp => {
+        if (inp.value !== '') academicScores[inp.getAttribute('data-subj')] = Number(inp.value);
+      });
       const res = await Store.upsertStudents([{
         className: $('mClass').value,
         schoolNo: $('mNo').value,
@@ -1257,6 +1283,7 @@
         siblings: ($('mSiblings') && $('mSiblings').value !== '') ? Number($('mSiblings').value) : null,
         writtenAvg: writtenVal !== '' ? Number(writtenVal) : null,
         examNet: netVal !== '' ? Number(netVal) : null,
+        academicScores: Object.keys(academicScores).length ? academicScores : undefined,
         placementSummary: placementPlain
       }]);
       appState = res.state;
