@@ -28,7 +28,8 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" }
   }
   </script>
-  <script src="kr-pdr-store.js"></script>
+  <script src="kr-pdr-store.js?v=pdr-backup-1"></script>
+  <script src="kr-pdr-cloud.js?v=pdr-backup-1"></script>
   <script src="kr-calisma-uyarilari.js?v=1"></script>
   <style>
     :root {
@@ -912,7 +913,7 @@
       if ($('pEditExamNet')) $('pEditExamNet').value = st.examNet != null ? st.examNet : '';
       document.querySelectorAll('.p-subj-grade').forEach(inp => {
         const sKey = inp.getAttribute('data-subj');
-        const val = st.academicScores && st.academicScores[sKey] != null ? st.academicScores[sKey] : '';
+        const val = Store.normalizeAcademicScores(st.academicScores).find(row => row.subject === sKey)?.grade ?? '';
         inp.value = val;
       });
       if (typeof updateProfilePlacementPreview === 'function') updateProfilePlacementPreview();
@@ -1213,76 +1214,69 @@
         ? ops.slice(0, 5).map(o =>
             '<li style="padding:4px 0;border-bottom:1px dashed #eee;font-size:12.5px;color:#3b2d3f;">' +
             '<strong>' + new Date(o.ts).toLocaleString('tr-TR') + '</strong> · ' +
-            '<span>' + (o.label || '') + '</span>' +
-            (o.detail ? ' <span style="color:#6d5b73;">(' + o.detail + ')</span>' : '') +
+            '<span>' + esc(o.label || '') + '</span>' +
+            (o.detail ? ' <span style="color:#6d5b73;">(' + esc(o.detail) + ')</span>' : '') +
             '</li>'
           ).join('')
-        : '<li style="font-size:12.5px;color:#6d5b73;">Henüz kayıtlı işlem yok. Manuel öğrenci eklediğinizde veya buluta kaydettiğinizde burada görünür.</li>';
+        : '<li style="font-size:12.5px;color:#6d5b73;">Henüz bu tarayıcıda kayıtlı işlem yok.</li>';
       card.innerHTML =
         '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
-          '<strong style="font-size:14px;color:#481332;">🕒 En Son Yapılan İşlemler (360° PDR &amp; Bulut)</strong>' +
+          '<strong style="font-size:14px;color:#481332;">🕒 360° PDR · Yerel İşlem Geçmişi</strong>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
-            '<span id="krPdrCloudState" style="font-size:12px;color:#6d5b73;">⚪ Bulut kontrol ediliyor...</span>' +
+            '<span id="krPdrCloudState" role="status" aria-live="polite" style="font-size:12px;color:#6d5b73;"></span>' +
             '<button type="button" id="krPdrCloudSaveBtn" class="btn sm" style="padding:5px 10px;font-size:12px;">☁️ Buluta Kaydet</button>' +
             '<button type="button" id="krPdrCloudLoadBtn" class="btn sm sec" style="padding:5px 10px;font-size:12px;">📥 Buluttan Getir</button>' +
           '</div>' +
         '</div>' +
+        '<p style="font-size:12px;margin:2px 0 8px;">Bulut yedeğine yalnızca gerçek kişiyle ilişkisiz örnek kodlar (ÖĞR-01 gibi), sınıf düzeyi ve not/net alınır. Adlar, şube, okul numarası, veli bilgisi, rehberlik notu, risk işareti ve işlem geçmişi gönderilmez. Diğer kayıtlar için yerel yedeği kullanın. <a href="veri-guvenligi.html">Veri güvenliği</a></p>' +
         '<ul style="margin:0;padding-left:18px;list-style:disc;">' + rows + '</ul>';
 
-      $('krPdrCloudSaveBtn').onclick = async () => {
-        const st = $('krPdrCloudState');
-        st.textContent = '☁️ Buluta kaydediliyor...';
+      const cloud = window.KapsaPdrCloud;
+      async function cloudAction(action) {
+        const status = $('krPdrCloudState');
+        const buttons = [$('krPdrCloudSaveBtn'), $('krPdrCloudLoadBtn')];
+        buttons.forEach(btn => btn.disabled = true);
+        status.textContent = 'Bağlantı kuruluyor…';
         try {
           const sb = await getPdrSupabase();
-          if (!sb) { st.textContent = '⚠️ Bulut bağlantısı yok.'; return; }
-          const uRes = await sb.auth.getUser();
-          const user = uRes?.data?.user;
-          if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Önce Üye Girişi Yapın →</a>'; return; }
-          const payload = { recentOps: loadRecentOps().slice(0, 12), studentCount: (appState?.students || []).length, updatedAt: new Date().toISOString() };
-          const upd = await sb.auth.updateUser({ data: { kr_pdr360_hub_v1: payload } });
-          if (upd?.error) throw upd.error;
-          st.textContent = '🟢 Buluta kaydedildi (' + new Date(payload.updatedAt).toLocaleTimeString('tr-TR') + ')';
-          toast('360° PDR son işlemler buluta kaydedildi.');
+          if (!sb || !cloud) throw Error('Bulut bağlantısı açılamadı. Sayfayı yenileyip tekrar deneyin.');
+          await action(sb, status);
         } catch (err) {
-          st.textContent = '⚠️ Bulut hatası: ' + (err?.message || 'bağlantı yok');
+          status.textContent = err?.message || 'Bulut işlemi tamamlanamadı.';
+        } finally {
+          buttons.forEach(btn => btn.disabled = false);
         }
-      };
-
-      $('krPdrCloudLoadBtn').onclick = async () => {
-        const st = $('krPdrCloudState');
-        st.textContent = '☁️ Buluttan çekiliyor...';
-        try {
-          const sb = await getPdrSupabase();
-          if (!sb) { st.textContent = '⚠️ Bulut bağlantısı yok.'; return; }
-          const uRes = await sb.auth.getUser();
-          const user = uRes?.data?.user;
-          if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Önce Üye Girişi Yapın →</a>'; return; }
-          const saved = user.user_metadata?.kr_pdr360_hub_v1;
-          if (!saved || !Array.isArray(saved.recentOps)) { st.textContent = 'ℹ️ Bulutta henüz 360° PDR kaydı yok.'; return; }
-          try { localStorage.setItem(RECENT_OPS_KEY, JSON.stringify(saved.recentOps)); } catch {}
-          renderRecentOpsCard();
-          toast('Buluttaki son işlemler geri yüklendi.');
-        } catch (err) {
-          st.textContent = '⚠️ Bulut hatası: ' + (err?.message || 'bağlantı yok');
-        }
-      };
-
-      getPdrSupabase().then(async sb => {
-        const st = $('krPdrCloudState');
-        if (!st) return;
-        if (!sb) { st.textContent = '⚪ Yerel kayıt aktif'; return; }
-        const uRes = await sb.auth.getUser();
-        const user = uRes?.data?.user;
-        if (!user) { st.innerHTML = '⚪ Bulut kapalı · <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi →</a>'; return; }
-        const saved = user.user_metadata?.kr_pdr360_hub_v1;
-        if (saved?.recentOps?.length && !loadRecentOps().length) {
-          try { localStorage.setItem(RECENT_OPS_KEY, JSON.stringify(saved.recentOps)); } catch {}
-          renderRecentOpsCard();
+      }
+      $('krPdrCloudSaveBtn').onclick = () => cloudAction(async (sb, status) => {
+        const {snapshot, skipped, customSubjects} = cloud.prepare((await Store.load()).students);
+        const user = await cloud.signedInUser(sb);
+        const previous = cloud.read(user);
+        const scope = (skipped ? ' ' + skipped + ' kayıt cihazda kalır.' : '') +
+          (customSubjects ? ' ' + customSubjects + ' serbest ders adı ve ölçümü cihazda kalır.' : '');
+        if (!window.confirm(snapshot.students.length + ' örnek akademik kayıt hesaba yedeklensin mi?' + scope +
+            (previous ? ' Önceki bulut yedeği değiştirilecek.' : '') +
+            ' Yedekteki hiçbir kodun gerçek bir öğrenciyle ilişkilendirilmediğini doğrulayın.')) {
+          status.textContent = 'Bulut kaydı iptal edildi.';
           return;
         }
-        const ts = saved?.updatedAt ? new Date(saved.updatedAt).toLocaleString('tr-TR') : 'henüz kayıt yok';
-        st.textContent = '🟢 Bulut Aktif (' + (user.email || 'Üye') + ') · Son: ' + ts;
-      }).catch(() => {});
+        await cloud.save(sb, snapshot, user);
+        status.textContent = snapshot.students.length + ' örnek kayıt buluta kaydedildi ve doğrulandı.' + scope;
+      });
+      $('krPdrCloudLoadBtn').onclick = () => cloudAction(async (sb, status) => {
+        const snapshot = cloud.read(await cloud.signedInUser(sb));
+        if (!snapshot) {
+          status.textContent = 'Hesapta akademik yedek yok. Eski işlem geçmişi öğrenci yedeği değildir.';
+          return;
+        }
+        if (!window.confirm(snapshot.students.length + ' örnek kayıttan yalnızca bu cihazda olmayanlar eklensin mi? Yerel kayıtlar değiştirilmez.')) {
+          status.textContent = 'Geri yükleme iptal edildi.';
+          return;
+        }
+        const restored = await cloud.restore(Store, snapshot);
+        appState = await Store.load();
+        renderAll();
+        status.textContent = restored.added + ' kayıt geri yüklendi. ' + restored.skipped + ' mevcut kayıt korundu.';
+      });
     }
     renderRecentOpsCard();
 
@@ -1313,7 +1307,7 @@
         examNet: netVal !== '' ? Number(netVal) : null,
         academicScores: Object.keys(academicScores).length ? academicScores : undefined,
         placementSummary: placementPlain
-      }]);
+      }], {updateAcademic: true});
       appState = res.state;
       addRecentOp({
         label: studentName + ' (' + $('mClass').value + ') — 360° PDR\'ye kaydedildi',
@@ -1469,10 +1463,14 @@
       const writtenVal = $('pEditWrittenAvg') ? $('pEditWrittenAvg').value : '';
       const netVal = $('pEditExamNet') ? $('pEditExamNet').value : '';
       const placementPlain = computePlacementPreview($('pEditClass').value, writtenVal, netVal).replace(/<[^>]+>/g, '');
-      const nextScores = Object.assign({}, st.academicScores || {});
+      const gradeRows = new Map(Store.normalizeAcademicScores(st.academicScores).map(row => [row.subject, row]));
       document.querySelectorAll('.p-subj-grade').forEach(inp => {
         const k = inp.getAttribute('data-subj');
-        if (inp.value !== '') nextScores[k] = Number(inp.value);
+        const row = {...gradeRows.get(k), subject:k};
+        if (inp.value !== '') row.grade = Number(inp.value);
+        else delete row.grade;
+        if (Object.keys(row).length > 1) gradeRows.set(k,row);
+        else gradeRows.delete(k);
       });
       await Store.updateStudent(activeStudentId, {
         className: $('pEditClass').value,
@@ -1487,7 +1485,7 @@
         siblings: ($('pEditSiblings') && $('pEditSiblings').value !== '') ? Number($('pEditSiblings').value) : null,
         writtenAvg: writtenVal !== '' ? Number(writtenVal) : null,
         examNet: netVal !== '' ? Number(netVal) : null,
-        academicScores: Object.keys(nextScores).length ? nextScores : st.academicScores,
+        academicScores: [...gradeRows.values()],
         placementSummary: placementPlain
       });
       addRecentOp({

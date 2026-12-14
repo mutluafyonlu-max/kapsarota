@@ -118,6 +118,21 @@
     return clean;
   }
 
+  const scoreNumber = value => typeof value === 'number' && Number.isFinite(value) ? value : null;
+  function normalizeAcademicScores(value) {
+    const rows = Array.isArray(value) ? value :
+      value && typeof value === 'object' ? Object.entries(value).map(([subject, grade]) => ({subject, grade})) : [];
+    return rows.slice(0, 40).flatMap(row => {
+      if (typeof row?.subject !== 'string' || !row.subject.trim()) return [];
+      const out = {subject: row.subject.trim().slice(0, 80)};
+      for (const key of ['grade', 'net', 'total', 'goal']) {
+        const n = scoreNumber(row[key]);
+        if (n !== null) out[key] = n;
+      }
+      return Object.keys(out).length > 1 ? [out] : [];
+    });
+  }
+
   function ensureStudentShape(raw) {
     const className = normalizeClass(raw.className || raw.sinif || 'Genel');
     const grade = Number(raw.grade) || extractGrade(className);
@@ -136,7 +151,9 @@
       pdrNote: String(raw.pdrNote || ''),
       outcomes: raw.outcomes && typeof raw.outcomes === 'object' ? raw.outcomes : {},
       studyPlan: raw.studyPlan || null,
-      academicScores: Array.isArray(raw.academicScores) ? raw.academicScores.slice(0,40).map(x=>({subject:x?.subject,grade:x?.grade,net:x?.net,total:x?.total,goal:x?.goal})) : [],
+      academicScores: normalizeAcademicScores(raw.academicScores),
+      writtenAvg: scoreNumber(raw.writtenAvg),
+      examNet: scoreNumber(raw.examNet),
       meetings: Array.isArray(raw.meetings) ? raw.meetings : [],
       createdAt: raw.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString()
@@ -178,6 +195,12 @@
           }
         }
         if (shaped.pdrNote && !existing.pdrNote) existing.pdrNote = shaped.pdrNote;
+        if (options.updateAcademic) {
+          existing.academicScores = shaped.academicScores;
+          existing.writtenAvg = shaped.writtenAvg;
+          existing.examNet = shaped.examNet;
+          existing.studyPlan = null;
+        }
         existing.updatedAt = new Date().toISOString();
         updated++;
       } else {
@@ -213,6 +236,7 @@
     if (idx === -1) return null;
     const cur = state.students[idx];
     const next = Object.assign({}, cur, patch, { updatedAt: new Date().toISOString() });
+    if (Object.hasOwn(patch, 'academicScores')) next.academicScores = normalizeAcademicScores(patch.academicScores);
     if (patch.className) {
       next.className = normalizeClass(patch.className);
       next.grade = Number(patch.grade) || extractGrade(next.className);
@@ -298,6 +322,7 @@
     clearAll,
     normalizeClass,
     extractGrade,
-    normTr
+    normTr,
+    normalizeAcademicScores
   };
 })(window);
