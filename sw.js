@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'kapsarota-offline-v4';
+const CACHE_NAME = 'kapsarota-offline-v5';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   '/logo.png',
   '/kr-docx.js',
   '/bep-pro.html',
+  '/bep-materyal.html',
   '/rotaai.js',
   '/kr-xlsx.js',
   '/kr-tymm-codes.js',
