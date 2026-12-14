@@ -4,16 +4,30 @@
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px;border-bottom:1px solid #cee0e6;text-align:left;overflow-wrap:anywhere}th{background:#e7f5f3}td{min-width:72px}td:last-child{min-width:180px}summary{padding:10px}article{border-left:4px solid #0a8279}</style>
 <header><a href="/">KapsaRota</a>　/　Özel eğitim<h1>BEP PRO</h1>Öğrenci gelişim merkezi • Plan, oturum ve dönem değerlendirmesi</header>
 <div id="status" role="status"></div>
-<section><small>Yalnızca kurgusal kod ve veriler kullanın. Kayıtlar bu tarayıcı profilinde tutulur. Ortak cihaz kullanmayın. Tarayıcı verilerini silmeden önce yedek alın.</small>
-<a href="bep-materyal.html">Materyal kütüphanesi →</a><div id="picker"></div><button onclick="add()">+ Öğrenci</button><button onclick="add(true)">Örnekle dene</button><button onclick="backup()">Tümünü yedekle</button><button onclick="$('file').click()">Yedek aç</button><input hidden id="file" type="file" accept=".json"><button onclick="removeStudent()">Kaydı sil</button></section>
+<section id="access"><a href="ogrenci-arsivi.html#bep-pro">☁ Bulut arşivim · Son işlemlerim</a>　<a href="panel.html">Üye girişi</a><p>Farklı cihazda sürdürmek için bulut arşivini açın. İlk aktarımda “Bu cihazdan çalışma ekle” ile kaydınızı seçip buluta kaydedin.</p><details><summary>Bu cihazdaki son işlemlerim</summary><div id="recent"></div></details></section><section><small id="notice">Yalnızca kurgusal kod ve veriler kullanın. Kayıtlar bu tarayıcı profilinde tutulur. Ortak cihaz kullanmayın. Tarayıcı verilerini silmeden önce yedek alın.</small>
+<a href="bep-materyal.html">Materyal kütüphanesi →</a><div id="picker"></div><button onclick="add()">+ Öğrenci</button><button onclick="add(true)">Örnekle dene</button><span id="localtools"><button onclick="backup()">Tümünü yedekle</button><button onclick="$('file').click()">Yedek aç</button><input hidden id="file" type="file" accept=".json"></span><button onclick="removeStudent()">Kaydı sil</button></section>
 <nav id="tabs"></nav><section id="body"></section>
-<footer><a href="otomatik-bep-olusturucu.html">BEP ve ZEP oluşturucu</a> · <a href="bep-ve-ozel-egitim.html">Özel eğitim merkezi</a><p>Telefonda tarayıcı menüsünden “Ana ekrana ekle”yi seçebilirsiniz. İlk çevrimiçi açılıştan sonra bu ekran çevrimdışı kullanılabilir.</p></footer>
+<footer><a href="otomatik-bep-olusturucu.html">BEP ve ZEP oluşturucu</a> · <a href="bep-ve-ozel-egitim.html">Özel eğitim merkezi</a><p id="offlineState" role="status">Çevrimdışı erişim denetleniyor…</p><p>Telefonda tarayıcı menüsünden “Ana ekrana ekle”yi seçebilirsiniz. Çevrimdışı mod yalnızca yerel çalışmaları kapsar. Hesap ve şifreli arşiv için internet gerekir.</p></footer>
 <script src="kr-docx.js"></script><script src="kr-pwa.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),key='kr.bep.pro.1',today=()=>new Date().toLocaleDateString('sv-SE'),pages=['Plan','Oturum','Gelişim','Raporlar','Materyaller','Takvim','RotaAI'];
 const methods=['Ayrık deneme','Sıklık','Süre','Tepki gecikmesi','Tüm aralık','Kısmi aralık','Anlık zaman örneklemi','ABC davranış kaydı'];
-let raw=localStorage.getItem(key),db=JSON.parse(raw||'{"list":[],"i":0}'),p,g,tab=0,locked=false;
-function save(){
+const cloud=new URLSearchParams(location.search).has("arsiv");if(cloud&&window===parent){location.replace('ogrenci-arsivi.html#bep-pro');throw Error('Arşivden açın')}let raw=cloud?null:localStorage.getItem(key),db=cloud?parent.krProVault.read(window):JSON.parse(raw||'{"list":[],"i":0}'),p,g,tab=0,locked=false;
+function recent(){
+ if(cloud)return;
+ $('recent').innerHTML=db.list.map((a,i)=>({a,i})).sort((a,b)=>(b.a.updated||0)-(a.a.updated||0)).map(({a,i})=>btn(esc(a.code+' · '+a.goals[a.j].title+(a.updated?' · '+new Date(a.updated).toLocaleString('tr-TR'):'')),'db.i='+i+';go(0)')).join('')||'Henüz kayıt yok.'
+}
+if(cloud){
+ $('access').innerHTML=btn('Şifrele ve buluta kaydet','parent.krProVault.save(window)','on');
+ $('notice').textContent='Şifreli arşiv açık. Değişiklikleri kaydetmeden sayfadan ayrılmayın.';
+ $('localtools').hidden=true;
+ document.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+ window.krProSaved=()=>{$('status').textContent='✓ Şifreli arşiv buluta kaydedildi.'}
+}
+function save(stamp=true){
+ if(stamp&&db.list[db.i])db.list[db.i].updated=Date.now();
+ if(cloud){let ok=parent.krProVault.change(window,db);$('status').textContent=ok?'Taslak · Buluta kaydetmeyi unutmayın':'Kaydedilemedi. Arşiv durumunu kontrol edin.';return ok}
+ recent();
 try{if(locked||localStorage.getItem(key)!==raw){locked=true;throw Error('Başka sekmede değişiklik var. Yedek alıp yenileyin.')}
 let s=JSON.stringify(db);localStorage.setItem(key,s);raw=s;$('status').textContent='✓ Bu cihazda kaydedildi · '+new Date().toLocaleTimeString('tr');return true}
 catch(e){$('status').textContent='Kaydedilemedi. Yedek alın. '+e.message;return false}}
@@ -24,14 +38,14 @@ let a={code,j:0,goals:[goal()],...imported};if(demo){let b=goal('Beş yeni sayı
 db.i=db.list.push(a)-1;go(0)}
 function removeStudent(){if(p&&confirm(p.code+' ve tüm çalışmaları silinsin mi?')){db.list.splice(db.i,1);db.i=0;go(0)}}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,list:db.list,materials:Object.fromEntries(Object.keys(localStorage).filter(k=>/^kr\.mat\.v1\.\d+$/.test(k)).map(k=>[k,localStorage.getItem(k)]))})],{type:'application/json'}));a.download='BEP-PRO-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
-$('file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(x.version!==1||!Array.isArray(x.list)||!x.list.every(a=>a&&typeof a.code==='string'&&(!a.history||Array.isArray(a.history)&&a.history.every(h=>typeof h?.data==='string'))&&Array.isArray(a.goals)&&a.goals[a.j]&&a.goals.every(b=>b&&typeof b.title==='string'&&Number.isInteger(b.method)&&methods[b.method]&&Array.isArray(b.rows)&&b.rows.every(r=>r&&typeof r.date==='string'&&(r.value===null||Number.isFinite(r.value))))))throw Error();if(x.materials&&Object.keys(x.materials).length&&confirm('Eksik materyal taslakları da yüklensin mi?'))for(let [k,v] of Object.entries(x.materials))if(/^kr\.mat\.v1\.\d+$/.test(k)&&typeof v==='string'&&localStorage.getItem(k)===null)localStorage.setItem(k,v);if(x.list.length&&confirm(x.list.length+' kayıt ayrı kopyalar olarak eklensin mi?')){db.i=db.list.length;db.list=db.list.concat(x.list);go(0)}}catch{alert('Yedek okunamadı')}e.target.value=''}
+$('file').onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(x.version!==1||!Array.isArray(x.list)||!x.list.every(a=>a&&typeof a.code==='string'&&(!a.history||Array.isArray(a.history)&&a.history.every(h=>typeof h?.data==='string'))&&Array.isArray(a.goals)&&a.goals[a.j]&&a.goals.every(b=>b&&typeof b.title==='string'&&Number.isInteger(b.method)&&methods[b.method]&&Array.isArray(b.rows)&&b.rows.every(r=>r&&typeof r.date==='string'&&(r.value===null||Number.isFinite(r.value))))))throw Error();if(x.materials&&Object.keys(x.materials).length&&confirm('Eksik materyal taslakları da yüklensin mi?'))for(let [k,v] of Object.entries(x.materials))if(/^kr\.mat\.v1\.\d+$/.test(k)&&typeof v==='string'&&localStorage.getItem(k)===null)localStorage.setItem(k,v);if(x.list.length&&confirm(x.list.length+' kayıt ayrı kopyalar olarak eklensin mi?')){db.i=db.list.length;db.list=db.list.concat(x.list);tab=0;save(false);render()}}catch{alert('Yedek okunamadı')}e.target.value=''}
 const btn=(s,fn,c='')=>'<button class="'+c+'" onclick="'+esc(fn)+'">'+s+'</button>',opts=(arr,i)=>arr.map((x,j)=>'<option value="'+j+'" '+(i==j?'selected':'')+'>'+esc(x)+'</option>').join('');
 function field(k,label,t='text',o='g'){let v=(o==='p'?p:g)[k]??'',a=' data-key="'+k+'" data-owner="'+o+'"';return '<label>'+label+(Array.isArray(t)?'<select'+a+'>'+opts(t,v)+'</select>':t==='area'?'<textarea'+a+'>'+esc(v)+'</textarea>':'<input type="'+t+'"'+a+' value="'+esc(v)+'">')+'</label>'}
 $('body').oninput=e=>{let a=e.target,k=a.dataset.key;if(!k)return;let b=a.dataset.owner==='p'?p:g;b[k]=a.tagName==='SELECT'?+a.value:a.value;save();if(a.tagName==='SELECT')render()}
 $('body').onchange=e=>{if(e.target.dataset.key==='title')renderPicker()}
 function go(i){tab=i;save();render()}
 function renderPicker(){$('picker').innerHTML=p?'<div class="grid"><label>Öğrenci<select onchange="db.i=+this.value;go(0)">'+opts(db.list.map((a,i)=>(i+1)+' · '+a.code),db.i)+'</select></label><label>Hedef<select onchange="p.j=+this.value;go(tab)">'+opts(p.goals.map(a=>a.title),p.j)+'</select></label></div>'+btn('+ Hedef','p.j=p.goals.push(goal())-1;go(0)'):''}
-function render(){p=db.list[db.i];g=p?.goals[p.j];renderPicker();$('tabs').innerHTML=p?pages.map((s,i)=>btn(s,'go('+i+')',tab===i?'on':'')).join(''):'';$('body').innerHTML=(sessionStorage.getItem('kr.mat.send')?'<article>Materyal hazır. Öğrenci ve hedef seçin. '+(p?btn('Seçili hedefe ekle','receive()','on'):'')+'</article>':'')+(p?[plan,session,progress,reports,materials,calendar,ai][tab]():'<h2>İlk çalışmanızı başlatın</h2>Yeni bir öğrenci ekleyin veya dört oturumluk örneği inceleyin. Mevcut BEP oluşturucudan seçili hedefleri de aktarabilirsiniz.')}
+function render(){recent();p=db.list[db.i];g=p?.goals[p.j];renderPicker();$('tabs').innerHTML=p?pages.map((s,i)=>btn(s,'go('+i+')',tab===i?'on':'')).join(''):'';$('body').innerHTML=(!cloud&&sessionStorage.getItem('kr.mat.send')?'<article>Materyal hazır. Öğrenci ve hedef seçin. '+(p?btn('Seçili hedefe ekle','receive()','on'):'')+'</article>':'')+(p?[plan,session,progress,reports,materials,calendar,ai][tab]():'<h2>İlk çalışmanızı başlatın</h2>Yeni bir öğrenci ekleyin veya dört oturumluk örneği inceleyin. Mevcut BEP oluşturucudan seçili hedefleri de aktarabilirsiniz.')}
 const unit=b=>['%','kez','sn','sn','%','%','%',''][b.method],decisions=['İzlemeyi sürdür','Yöntemi değiştir','Kalıcılığı değerlendir','Hedefi tamamla'];
 function plan(){return '<h2>Başlangıç ve BEP</h2>'+field('title','Gözlenebilir hedef')+field('base','Kaba değerlendirme ve başlangıç performansı','area')+field('condition','Koşul, destek düzeyi ve başarı için gerekli oturum sayısı')+'<div class="grid">'+(g.rows.length?'<p>'+methods[g.method]+' · Ölçüm türünü değiştirmek için yeni hedef açın.</p>':field('method','Veri toplama',methods))+(g.method===7?'':field('limit','Ölçüt ('+unit(g)+')','number')+field('direction','Başarı yönü',['En az','En çok']))+field('review','Gözden geçirme','date')+'</div><h3>BÖP ve destek eğitim odası</h3>'+field('plan','Öğretim adımları, materyal ve ipucu azaltma','area')+field('room','Haftalık destek günü, saati ve sorumlu')+'<label>Planlanan oturum sayısı<select data-key="count" data-owner="g">'+Array.from({length:16},(_,i)=>'<option '+(g.count==i+5?'selected':'')+'>'+(i+5)+'</option>').join('')+'</select></label>'+field('family','Öğrenci ve veli görüşü','area','p')+btn('Oturuma geç','go(1)','on')+btn('Planı indir','go(3)')}
 const labels=[['Bağımsız doğru','Sözel ipucu','Fiziksel yardım','Diğer ipucu','Yanlış','Tepkisiz'],['Olay sayısı','Gözlem süresi (dk)'],['Davranış süresi (sn)'],['Uyaran ile tepki arası (sn)'],['Tümünde görülen aralık','Toplam aralık'],['Bir bölümünde görülen aralık','Toplam aralık'],['Görülen an','Toplam örnek'],['Öncül','Davranış','Sonuç']];
@@ -74,7 +88,35 @@ function compare(){g.firstIndex=+$("cmp0").value;g.lastIndex=+$("cmp1").value;sa
 function doc(i){if(i===9)return bop();if(i===10)return compareReport();let a=['BEP ve BÖP','Veli gelişim raporu','Dönem sonu','Oturum kayıtları','Sosyal öykü','Çalışma kâğıdı','Etkinlik','Takvim çalışması','RotaAI taslağı'][i],s=i>=4?g[['story','sheet','activity','event','assistant'][i-4]]:p.goals.map(b=>{
 let plan=[b.title,b.base,b.condition,b.method===7?'ABC':(b.direction?'En çok ':'En az ')+b.limit+' '+unit(b),b.plan,b.room,'Gözden geçirme '+b.review];
 return (i===0?[...plan,'Planlanan oturum '+b.count,p.family]:i===1?[summary(b),b.home]:i===2?[...plan,summary(b),decisions[b.decision],b.team]:[summary(b),...b.rows.map((r,j)=>(j+1)+'. '+r.date+' · '+r.phase+' · '+score(r,b)+' '+r.note)]).filter(Boolean).join('\n')}).join('\n\n');return '<h1>'+esc(a)+'</h1><p>'+esc(p.code)+' · '+today()+'</p>'+String(s||'').split('\n').map(l=>'<p>'+esc(l||' ')+'</p>').join('')}
-function outputs(i){return btn('Word','KR_DOCX.downloadHtmlAsDocx("BEP-PRO.docx","BEP PRO",doc('+i+'))')+btn('PDF / Yazdır','KR_DOCX.exportPdf("BEP PRO",doc('+i+'))')}
+function directPDF(i){
+ try{
+ const root=document.createElement('div');root.innerHTML=doc(i);
+ const canvas=document.createElement('canvas');canvas.width=1240;canvas.height=1754;
+ const c=canvas.getContext('2d'),images=[];let y;
+ function start(){c.fillStyle='#fff';c.fillRect(0,0,1240,1754);c.fillStyle='#096961';c.font='bold 26px Arial';c.fillText('KapsaRota   /   BEP PRO',82,78);c.font='22px Arial';c.fillText(today()+'     •     '+(images.length+1),890,78);c.fillRect(82,100,1076,3);y=165}
+ function finish(){images.push(atob(canvas.toDataURL('image/jpeg',0.94).split(',')[1]))}
+ start();
+ function line(t,bold){if(y>1640){finish();start()}c.fillStyle=bold?'#103f53':'#172e41';c.font=bold?'bold 33px Arial':'26px Arial';c.fillText(t,82,y,1076);y+=bold?55:39}
+ for(let el of root.querySelectorAll('h1,h2,h3,p,tr')){
+ let heading=/^H/.test(el.tagName),txt=el.tagName==='TR'?Array.from(el.cells,e=>e.textContent).join('   |   '):el.textContent;
+ if(el.tagName==='TR'&&y<1590){c.fillStyle='#dde8ec';c.fillRect(82,y-30,1076,2)}
+ for(let para of txt.split('\n')){
+ let row='';c.font=heading?'bold 33px Arial':'26px Arial';
+ for(let ch of para){if(c.measureText(row+ch).width>1070){let k=row.lastIndexOf(' ');if(k>25){line(row.slice(0,k),heading);row=row.slice(k+1)}else{line(row,heading);row=''}}row+=ch}
+ line(row,heading)
+ }y+=9
+ }
+ finish();
+ const objects=['','<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+images.length+' /Kids ['+images.map((_,j)=>(3+3*j)+' 0 R').join(' ')+'] >>'];
+ images.forEach((im,j)=>{let id=3+3*j,draw='q 595 0 0 842 0 0 cm /Im Do Q\n';
+ objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im '+(id+1)+' 0 R >> >> /Contents '+(id+2)+' 0 R >>','<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.length+' >>\nstream\n'+im+'\nendstream','<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream')});
+ let parts=[],size=0,offsets=['0000000000 65535 f '];function append(x){let a=new Uint8Array(x.length);for(let j=0;j<x.length;j++)a[j]=x.charCodeAt(j);parts.push(a);size+=a.length}
+ append('%PDF-1.4\n');for(let j=1;j<objects.length;j++){offsets.push(String(size).padStart(10,'0')+' 00000 n ');append(j+' 0 obj\n'+objects[j]+'\nendobj\n')}
+ append('xref\n0 '+objects.length+'\n'+offsets.join('\n')+'\ntrailer\n<< /Size '+objects.length+' /Root 1 0 R >>\nstartxref\n'+size+'\n%%EOF\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type:'application/pdf'}));a.download='BEP-PRO-'+today()+'-'+i+'.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch{alert('PDF oluşturulamadı. PDF / Yazdır seçeneğini kullanın.')}
+}
+function outputs(i){return btn('PDF indir','directPDF('+i+')')+btn('Word','KR_DOCX.downloadHtmlAsDocx("BEP-PRO.docx","BEP PRO",doc('+i+'))')+btn('PDF / Yazdır','KR_DOCX.exportPdf("BEP PRO",doc('+i+'))')}
 function archive(){(p.history??=[]).push({date:new Date().toLocaleString('tr'),data:JSON.stringify({code:p.code,j:p.j,goals:p.goals,family:p.family})});go(3)}
 function previous(i){let x=JSON.parse(p.history[i].data);if(!Array.isArray(x.goals)||!x.goals[x.j]||!x.goals.every(b=>b&&Array.isArray(b.rows)&&Number.isInteger(b.method)&&methods[b.method]))return;x.code+=' · arşiv';add(false,x)}
 function reports(){return '<details><summary>BÖP çizelgesi • seçili hedef</summary>'+bop()+'</details>'+outputs(9)+'<hr>'+btn('Tüm hedeflerin tarihli kopyasını sakla','archive()')+(p.history||[]).map((x,i)=>btn(esc(x.date)+' · ayrı aç','previous('+i+')')).join('')+field('home','Seçili hedef için aileye öneri','area')+['BEP ve BÖP','Veli gelişim raporu','Dönem sonu','Oturum kayıtları'].map((s,i)=>'<article><details><summary>'+s+' · Önizle</summary>'+doc(i)+'</details>'+outputs(i)+'</article>').join('')}
@@ -89,7 +131,17 @@ function ai(){return '<h2>RotaAI</h2><p>Hedefi kontrol edin, asistanı açıp ta
 function transferAI(read){let s=$('kr-rotaai-host')?.shadowRoot;if(!s)return alert('Asistan yüklenemedi');if(read){let t=s.querySelector('#outputBox').value;if(!t)return alert('Önce taslak üretin');g.assistant=(g.assistant||'')+t+'\n';go(6);return}
 let mod=s.querySelector('#module');mod.value='BEP Akademi';mod.dispatchEvent(new Event('change'));let a=s.querySelector('#detail');a.value=g.title+' · '+(g.condition||'');a.dispatchEvent(new Event('input'));if(s.querySelector('.panel').hidden)s.querySelector('.launcher')?.click()}
 if(location.hash==='#materyal'){tab=4;history.replaceState(null,'',location.pathname)}
-if(location.hash==='#demo'){history.replaceState(null,'',location.pathname);add(true);go(2)}
-if(location.hash==='#aktar'){let x=JSON.parse(sessionStorage.getItem('kr.pro.transfer')||'null');if(x&&confirm(x.code+' için '+x.items.length+' hedef yeni kayıt olarak eklensin mi?')){add(false,{code:x.code,goals:x.items.map(t=>({...goal(t.name),base:t.score+'/5',plan:t.method||'',condition:t.desc||''}))});if(!locked&&raw===JSON.stringify(db))sessionStorage.removeItem('kr.pro.transfer')}history.replaceState(null,'',location.pathname)}
-render();if(!$('status').textContent)$('status').textContent='Yerel arşiv · '+db.list.length+' öğrenci';
+if(!cloud&&location.hash==='#demo'){history.replaceState(null,'',location.pathname);add(true);go(2)}
+if(!cloud&&location.hash==='#aktar'){let x=JSON.parse(sessionStorage.getItem('kr.pro.transfer')||'null');if(x&&confirm(x.code+' için '+x.items.length+' hedef yeni kayıt olarak eklensin mi?')){add(false,{code:x.code,goals:x.items.map(t=>({...goal(t.name),base:t.score+'/5',plan:t.method||'',condition:t.desc||''}))});if(!locked&&raw===JSON.stringify(db))sessionStorage.removeItem('kr.pro.transfer')}history.replaceState(null,'',location.pathname)}
+async function checkOffline(){
+ let el=$('offlineState');
+ try{if(!('serviceWorker' in navigator))throw Error();
+ let reg=await navigator.serviceWorker.ready;
+ let c=await caches.open('kapsarota-offline-v6');
+ let items=await Promise.all(['/bep-pro.html','/kr-docx.js','/kr-pwa.js','/bep-materyal.html'].map(x=>c.match(x)));
+ if(!reg.active||items.some(x=>!x?.ok)||!(await items[0].text()).includes('function directPDF'))throw Error();
+ el.textContent='✓ BEP PRO, materyaller ve belge araçları bu cihazda çevrimdışı kullanıma hazır.'
+ }catch{el.textContent='Çevrimdışı hazırlık doğrulanamadı. İnternet açıkken sayfayı yenileyin.'}}
+window.addEventListener('load',()=>{checkOffline();setTimeout(checkOffline,5500);setTimeout(()=>{let el=$('offlineState');if(el.textContent.includes('denetleniyor'))el.textContent='Çevrimdışı erişim doğrulanamadı.'},12000)});
+render();if(!$('status').textContent)$('status').textContent=(cloud?'Şifreli arşiv · ':'Yerel arşiv · ')+db.list.length+' öğrenci';
 </script><script src="rotaai.js" defer></script></html>
