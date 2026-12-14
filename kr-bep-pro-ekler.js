@@ -289,8 +289,12 @@
         tblEl.innerHTML = '<p style="font-size:13px;color:#6d5b73;">Henüz oturum verisi yok. Yukarıdan bir kayıt türü seçip ilk oturum verisini ekleyin.</p>';
         return;
       }
-      /* SVG Line Chart for numeric records */
-      var numList = list.filter(function (r) { return r.value !== '' && r.value != null && !isNaN(Number(r.value)); }).slice(-12);
+      /* SVG Line Chart — tek öğrenci + tek ölçüm türü (birim karışmasını önler) */
+      var allNum = list.filter(function (r) { return r.type !== 'ABC Kaydı' && r.value !== '' && r.value != null && !isNaN(Number(r.value)); });
+      var latestNum = allNum.length ? allNum[allNum.length - 1] : null;
+      var numList = latestNum
+        ? allNum.filter(function (r) { return r.student === latestNum.student && r.type === latestNum.type; }).slice(-12)
+        : [];
       if (numList.length >= 2) {
         var maxV = Math.max.apply(null, numList.map(function (r) { return Number(r.value); }).concat([100]));
         var w = 640, h = 150, pad = 28;
@@ -300,7 +304,7 @@
           return { x: x, y: y, r: r };
         });
         var poly = pts.map(function (p) { return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
-        chartEl.innerHTML = '<div style="padding:10px;border:1px solid #e6dbe3;border-radius:10px;background:#fcfafc;"><strong style="font-size:12.5px;color:#481332;display:block;margin-bottom:6px;">📈 Oturum Gelişim Grafiği (Son ' + numList.length + ' Ölçüm)</strong>' +
+        chartEl.innerHTML = '<div style="padding:10px;border:1px solid #e6dbe3;border-radius:10px;background:#fcfafc;"><strong style="font-size:12.5px;color:#481332;display:block;margin-bottom:6px;">📈 Oturum Gelişim Grafiği — ' + esc(latestNum.student) + ' · ' + esc(latestNum.type) + ' (Son ' + numList.length + ' Ölçüm)</strong>' +
           '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:680px;height:auto;display:block;">' +
             '<line x1="' + pad + '" y1="' + (h - pad) + '" x2="' + (w - pad) + '" y2="' + (h - pad) + '" stroke="#d9c3d1" stroke-width="1"/>' +
             '<polyline fill="none" stroke="#761c4c" stroke-width="2.5" points="' + poly + '"/>' +

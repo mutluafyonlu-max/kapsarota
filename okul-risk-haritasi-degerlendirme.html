@@ -300,12 +300,14 @@
     });
 
     document.getElementById('rhSyncBtn').addEventListener('click', async () => {
-      if (window.KRPDRStore && window.KRPDRStore.upsertStudent) {
-        for (const s of parsedStudents) {
-          await window.KRPDRStore.upsertStudent({ name: s.name, className: s.className, schoolNo: s.schoolNo, riskFactors: s.factors, riskLevel: 'clean' });
-        }
+      if (!window.KapsaPdrStore || typeof window.KapsaPdrStore.upsertStudents !== 'function') {
+        document.getElementById('rhStatus').textContent = '⚠️ 360° PDR deposu yüklenemedi; sayfayı yenileyip tekrar deneyin.';
+        return;
       }
-      document.getElementById('rhStatus').textContent = '✅ ' + parsedStudents.length + ' öğrenci 360° PDR & ortak depoya kaydedildi (Etiket sayısına göre otomatik risk seviyesi atanmadı; uzman değerlendirmesi korunur).';
+      const res = await window.KapsaPdrStore.upsertStudents(parsedStudents.map(s => ({
+        name: s.name, className: s.className, schoolNo: s.schoolNo, riskFactors: s.factors, riskLevel: 'clean'
+      })), { mergeRisk: true });
+      document.getElementById('rhStatus').textContent = '✅ ' + (res.added + res.updated) + ' öğrenci 360° PDR & ortak depoya kaydedildi (' + res.added + ' yeni, ' + res.updated + ' güncel · otomatik risk düzeyi atanmaz).';
     });
 
     function buildReportHtml(){
