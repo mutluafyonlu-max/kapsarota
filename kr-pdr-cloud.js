@@ -102,15 +102,31 @@
 
   async function restore(store, snapshot) {
     const state = await store.load();
-    const used = new Set(state.students.map(row => codeFor(row.name)).filter(Boolean));
-    const fresh = snapshot.students.filter(row => !used.has(row.code));
+    const byCode = new Map();
+    state.students.forEach(s => { const c = codeFor(s.name); if (c) byCode.set(c, s); });
+    const fresh = [];
+    let updated = 0;
+    for (const row of snapshot.students) {
+      const existing = byCode.get(row.code);
+      if (existing && typeof store.updateStudent === 'function') {
+        const mergedScores = Object.assign({}, existing.academicScores || {}, row.academicScores || {});
+        await store.updateStudent(existing.id, {
+          academicScores: Object.keys(mergedScores).length ? mergedScores : existing.academicScores,
+          writtenAvg: row.writtenAvg != null ? row.writtenAvg : existing.writtenAvg,
+          examNet: row.examNet != null ? row.examNet : existing.examNet
+        });
+        updated++;
+      } else if (!existing) {
+        fresh.push(row);
+      }
+    }
     let added = 0;
     if (fresh.length) ({added} = await store.upsertStudents(fresh.map(row => ({
       name: row.code, className: row.grade ? String(row.grade) : 'Genel',
       grade: row.grade, academicScores: row.academicScores,
       writtenAvg: row.writtenAvg, examNet: row.examNet
     }))));
-    return {added, skipped: snapshot.students.length - added};
+    return {added, updated, skipped: Math.max(0, snapshot.students.length - added - updated)};
   }
 
   global.KapsaPdrCloud = {KEY, prepare, read, save, restore, signedInUser};

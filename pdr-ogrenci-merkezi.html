@@ -338,6 +338,19 @@
       body { background: #fff; }
       .drawer { max-height: none; box-shadow: none; }
     }
+    :focus-visible { outline: 3px solid #761c4c; outline-offset: 2px; }
+    @media (max-width: 768px) {
+      header .top, .shell { padding-left: 12px; padding-right: 12px; }
+      .form-grid, .student-grid, .import-grid { grid-template-columns: 1fr !important; }
+      .drawer { width: 96vw !important; max-width: 96vw !important; padding: 14px !important; }
+      .drawer-tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+      .drawer-tabs .tab-btn { white-space: nowrap; flex-shrink: 0; }
+      .btn { min-height: 40px; }
+    }
+    @media (max-width: 480px) {
+      body { font-size: 14px; }
+      .drawer-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
   </style>
 <link rel="stylesheet" href="kr-donem.css">
 <script defer src="kr-donem.js"></script>
@@ -420,7 +433,7 @@
           <strong style="color:var(--plum);" id="importPreviewTitle">Okunan Liste Önizlemesi (Düzenleyip Onaylayın)</strong>
           <button type="button" class="btn sm ghost" id="btnClosePreview">Kapat</button>
         </div>
-        <textarea id="importPreviewText" rows="5" style="width:100%;" placeholder="Biçim: 6/A ; 104 ; Ahmet Yılmaz ; Devamsızlık"></textarea>
+        <textarea id="importPreviewText" rows="5" style="width:100%;" placeholder="Biçim: 6/A ; 104 ; Ahmet Yılmaz ; Devamsızlık" aria-label="Biçim: 6/A ; 104 ; Ahmet Yılmaz ; Devamsızlık"></textarea>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn sm" id="btnConfirmImport">Listeyi Onayla ve Şubelere Aktar</button>
         </div>
@@ -453,7 +466,7 @@
       <div class="tabs" id="classTabs"></div>
 
       <div class="filters">
-        <input type="search" id="searchInput" class="input grow" placeholder="Kod, örnek no, şube veya etiket ara..." />
+        <input type="search" id="searchInput" class="input grow" placeholder="Kod, örnek no, şube veya etiket ara..."  aria-label="Kod, örnek no, şube veya etiket ara..." />
         <select id="riskFilter" aria-label="Risk düzeyi filtresi">
           <option value="all">Tüm Risk Düzeyleri</option>
           <option value="watch">İzlem ve inceleme</option><option value="urgent">Acil takip</option>
@@ -483,33 +496,33 @@
       </div>
       <form id="singleStudentForm">
         <div class="form-grid">
-          <input type="text" id="mClass" class="input" placeholder="Şube (ör. 8/A veya 11/B)" required />
-          <input type="text" id="mNo" class="input" placeholder="Okul No (isteğe bağlı)" />
-          <input type="text" id="mName" class="input" placeholder="Öğrenci Adı Soyadı / Kod" required />
+          <input type="text" id="mClass" class="input" placeholder="Şube (ör. 8/A veya 11/B)" required  aria-label="Şube (ör. 8/A veya 11/B)" />
+          <input type="text" id="mNo" class="input" placeholder="Okul No (isteğe bağlı)"  aria-label="Okul No (isteğe bağlı)" />
+          <input type="text" id="mName" class="input" placeholder="Öğrenci Adı Soyadı / Kod" required  aria-label="Öğrenci Adı Soyadı / Kod" />
           <select id="mRiskLevel">
             <option value="clean">Risk: Değerlendirilmedi</option>
             <option value="low">Risk: Düşük</option>
             <option value="med">Risk: Orta</option>
             <option value="high">Risk: Yüksek</option>
           </select>
-          <input type="text" id="mParentContact" class="input" placeholder="Veli Adı &amp; İletişim (05XX...)" />
-          <input type="text" id="mParentJob" class="input" placeholder="Veli İş / Meslek" />
-          <input type="number" id="mSiblings" class="input" min="0" max="15" placeholder="Kardeş Sayısı" />
-          <input type="number" id="mWrittenAvg" class="input" min="0" max="100" step="0.1" placeholder="Yazılı Ort. / OBP (0–100)" />
-          <input type="number" id="mExamNet" class="input" min="0" max="120" step="0.25" placeholder="Deneme Neti (LGS/YKS)" />
+          <input type="text" id="mParentContact" class="input" placeholder="Veli Adı &amp; İletişim (05XX...)"  aria-label="Veli Adı &amp; İletişim (05XX...)" />
+          <input type="text" id="mParentJob" class="input" placeholder="Veli İş / Meslek"  aria-label="Veli İş / Meslek" />
+          <input type="number" id="mSiblings" class="input" min="0" max="15" placeholder="Kardeş Sayısı"  aria-label="Kardeş Sayısı" />
+          <input type="number" id="mWrittenAvg" class="input" min="0" max="100" step="0.1" placeholder="Yazılı Ort. / OBP (0–100)"  aria-label="Yazılı Ort. / OBP (0–100)" />
+          <input type="number" id="mExamNet" class="input" min="0" max="120" step="0.25" placeholder="Deneme Neti (LGS/YKS)"  aria-label="Deneme Neti (LGS/YKS)" />
         </div>
         <div style="margin:10px 0;padding:10px;border-radius:10px;background:#faf5f8;border:1px solid #e6d5e0;">
           <div style="font-size:12px;font-weight:700;color:var(--plum);margin-bottom:6px;">📝 Ders Bazlı Yazılı Notları (0–100 · girdikçe OBP otomatik hesaplanır)</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;">
-            <input type="number" class="input m-subj-grade" data-subj="Türkçe" min="0" max="100" placeholder="Türkçe / Edeb." />
-            <input type="number" class="input m-subj-grade" data-subj="Matematik" min="0" max="100" placeholder="Matematik" />
-            <input type="number" class="input m-subj-grade" data-subj="Fen Bilimleri" min="0" max="100" placeholder="Fen / F-K-B" />
-            <input type="number" class="input m-subj-grade" data-subj="Sosyal / İnkılap" min="0" max="100" placeholder="Sosyal / İnk." />
-            <input type="number" class="input m-subj-grade" data-subj="İngilizce" min="0" max="100" placeholder="İngilizce" />
-            <input type="number" class="input m-subj-grade" data-subj="Din Kültürü" min="0" max="100" placeholder="Din Kültürü" />
+            <input type="number" class="input m-subj-grade" data-subj="Türkçe" min="0" max="100" placeholder="Türkçe / Edeb."  aria-label="Türkçe / Edeb." />
+            <input type="number" class="input m-subj-grade" data-subj="Matematik" min="0" max="100" placeholder="Matematik"  aria-label="Matematik" />
+            <input type="number" class="input m-subj-grade" data-subj="Fen Bilimleri" min="0" max="100" placeholder="Fen / F-K-B"  aria-label="Fen / F-K-B" />
+            <input type="number" class="input m-subj-grade" data-subj="Sosyal / İnkılap" min="0" max="100" placeholder="Sosyal / İnk."  aria-label="Sosyal / İnk." />
+            <input type="number" class="input m-subj-grade" data-subj="İngilizce" min="0" max="100" placeholder="İngilizce"  aria-label="İngilizce" />
+            <input type="number" class="input m-subj-grade" data-subj="Din Kültürü" min="0" max="100" placeholder="Din Kültürü"  aria-label="Din Kültürü" />
           </div>
         </div>
-        <input type="text" id="mRiskText" class="input" style="width:100%;margin-bottom:10px;" placeholder="Risk maddeleri (virgülle ayırın, isteğe bağlı)" />
+        <input type="text" id="mRiskText" class="input" style="width:100%;margin-bottom:10px;" placeholder="Risk maddeleri (virgülle ayırın, isteğe bağlı)"  aria-label="Risk maddeleri (virgülle ayırın, isteğe bağlı)" />
         <div id="mPlacementPreview" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fff7fb;border:1px solid #d9b8cb;font-size:12.5px;color:#3d1b30;line-height:1.5;"></div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <button type="submit" class="btn sm">360° PDR'ye Kaydet</button>
@@ -518,7 +531,7 @@
       </form>
       <hr style="border:none;border-top:1px solid var(--line);margin:16px 0;" />
       <strong style="font-size:13.5px;color:var(--plum);display:block;margin-bottom:6px;">Toplu Satır Yapıştır (<code>Şube ; Örnek no ; Kurgusal kod ; Etiketler</code>)</strong>
-      <textarea id="bulkPasteInput" rows="4" style="width:100%;margin-bottom:8px;" placeholder="6/A ; 102 ; OGR-01 ; Devamsızlık, Akademik başarısı düşük&#10;8/A ; 214 ; Kerem Arslan ; Sınav kaygısı"></textarea>
+      <textarea id="bulkPasteInput" rows="4" style="width:100%;margin-bottom:8px;" placeholder="6/A ; 102 ; OGR-01 ; Devamsızlık, Akademik başarısı düşük&#10;8/A ; 214 ; Kerem Arslan ; Sınav kaygısı" aria-label="6/A ; 102 ; OGR-01 ; Devamsızlık, Akademik başarısı düşük&#10;8/A ; 214 ; Kerem Arslan ; Sınav kaygısı"></textarea>
       <button type="button" class="btn sm sec" id="btnBulkAdd">Toplu Ekle</button>
     </div>
   </div>
@@ -544,30 +557,30 @@
       <!-- TAB 1: RİSK & GENEL PROFİL -->
       <div class="dtab-panel active" id="dtab-risk">
         <div class="form-grid">
-          <input type="text" id="pEditClass" class="input" placeholder="Şube (ör. 8/A)" />
-          <input type="text" id="pEditNo" class="input" placeholder="Okul No" />
-          <input type="text" id="pEditName" class="input" placeholder="Öğrenci Adı Soyadı / Kod" />
+          <input type="text" id="pEditClass" class="input" placeholder="Şube (ör. 8/A)"  aria-label="Şube (ör. 8/A)" />
+          <input type="text" id="pEditNo" class="input" placeholder="Okul No"  aria-label="Okul No" />
+          <input type="text" id="pEditName" class="input" placeholder="Öğrenci Adı Soyadı / Kod"  aria-label="Öğrenci Adı Soyadı / Kod" />
           <select id="pEditRiskLevel">
             <option value="clean">Değerlendirilmedi</option>
             <option value="low">Risk: Düşük</option>
             <option value="med">Risk: Orta</option>
             <option value="high">Risk: Yüksek</option>
           </select>
-          <input type="text" id="pEditParentContact" class="input" placeholder="Veli Adı &amp; İletişim (05XX...)" />
-          <input type="text" id="pEditParentJob" class="input" placeholder="Veli İş / Meslek" />
-          <input type="number" id="pEditSiblings" class="input" min="0" max="15" placeholder="Kardeş Sayısı" />
-          <input type="number" id="pEditWrittenAvg" class="input" min="0" max="100" step="0.1" placeholder="Yazılı Ort. / OBP (0–100)" />
-          <input type="number" id="pEditExamNet" class="input" min="0" max="120" step="0.25" placeholder="Deneme Neti (LGS/YKS)" />
+          <input type="text" id="pEditParentContact" class="input" placeholder="Veli Adı &amp; İletişim (05XX...)"  aria-label="Veli Adı &amp; İletişim (05XX...)" />
+          <input type="text" id="pEditParentJob" class="input" placeholder="Veli İş / Meslek"  aria-label="Veli İş / Meslek" />
+          <input type="number" id="pEditSiblings" class="input" min="0" max="15" placeholder="Kardeş Sayısı"  aria-label="Kardeş Sayısı" />
+          <input type="number" id="pEditWrittenAvg" class="input" min="0" max="100" step="0.1" placeholder="Yazılı Ort. / OBP (0–100)"  aria-label="Yazılı Ort. / OBP (0–100)" />
+          <input type="number" id="pEditExamNet" class="input" min="0" max="120" step="0.25" placeholder="Deneme Neti (LGS/YKS)"  aria-label="Deneme Neti (LGS/YKS)" />
         </div>
         <div style="margin:10px 0;padding:10px;border-radius:10px;background:#faf5f8;border:1px solid #e6d5e0;">
           <div style="font-size:12px;font-weight:700;color:var(--plum);margin-bottom:6px;">📝 Ders Bazlı Yazılı Notları (0–100 · girdikçe OBP otomatik hesaplanır)</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px;">
-            <input type="number" class="input p-subj-grade" data-subj="Türkçe" min="0" max="100" placeholder="Türkçe / Edeb." />
-            <input type="number" class="input p-subj-grade" data-subj="Matematik" min="0" max="100" placeholder="Matematik" />
-            <input type="number" class="input p-subj-grade" data-subj="Fen Bilimleri" min="0" max="100" placeholder="Fen / F-K-B" />
-            <input type="number" class="input p-subj-grade" data-subj="Sosyal / İnkılap" min="0" max="100" placeholder="Sosyal / İnk." />
-            <input type="number" class="input p-subj-grade" data-subj="İngilizce" min="0" max="100" placeholder="İngilizce" />
-            <input type="number" class="input p-subj-grade" data-subj="Din Kültürü" min="0" max="100" placeholder="Din Kültürü" />
+            <input type="number" class="input p-subj-grade" data-subj="Türkçe" min="0" max="100" placeholder="Türkçe / Edeb."  aria-label="Türkçe / Edeb." />
+            <input type="number" class="input p-subj-grade" data-subj="Matematik" min="0" max="100" placeholder="Matematik"  aria-label="Matematik" />
+            <input type="number" class="input p-subj-grade" data-subj="Fen Bilimleri" min="0" max="100" placeholder="Fen / F-K-B"  aria-label="Fen / F-K-B" />
+            <input type="number" class="input p-subj-grade" data-subj="Sosyal / İnkılap" min="0" max="100" placeholder="Sosyal / İnk."  aria-label="Sosyal / İnk." />
+            <input type="number" class="input p-subj-grade" data-subj="İngilizce" min="0" max="100" placeholder="İngilizce"  aria-label="İngilizce" />
+            <input type="number" class="input p-subj-grade" data-subj="Din Kültürü" min="0" max="100" placeholder="Din Kültürü"  aria-label="Din Kültürü" />
           </div>
         </div>
         <div id="pPlacementPreview" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fff7fb;border:1px solid #d9b8cb;font-size:12.5px;color:#3d1b30;line-height:1.5;"></div>
@@ -580,13 +593,13 @@
 <label>Sonraki izlem tarihi <input id="followUp" class="input" type="date"></label><br><small>Değişiklikleri profil kaydı ile onaylayın.</small></div>
 <div id="pRiskTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div>
           <div style="display:flex;gap:6px;">
-            <input type="text" id="pNewRiskTag" class="input grow" placeholder="Manuel risk etiketi ekle (ör. Sürekli devamsızlık)" />
+            <input type="text" id="pNewRiskTag" class="input grow" placeholder="Manuel risk etiketi ekle (ör. Sürekli devamsızlık)"  aria-label="Manuel risk etiketi ekle (ör. Sürekli devamsızlık)" />
             <button type="button" class="btn sm sec" id="btnAddRiskTag">Etiket Ekle</button>
           </div>
         </div>
         <div style="margin-bottom:10px;">
           <strong style="font-size:13px;color:var(--plum);display:block;margin-bottom:4px;">Kısa PDR Gözlem Özeti</strong>
-          <textarea id="pNote" rows="3" style="width:100%;" placeholder="Öğrenci hakkında kısa PDR gözlem ve takip notu..."></textarea>
+          <textarea id="pNote" rows="3" style="width:100%;" placeholder="Öğrenci hakkında kısa PDR gözlem ve takip notu..." aria-label="Öğrenci hakkında kısa PDR gözlem ve takip notu..."></textarea>
         </div>
         <button type="button" class="btn sm" id="btnSaveProfile">Profil Değişikliklerini Kaydet</button>
       </div>
@@ -602,7 +615,7 @@
         <div id="pOutcomeList" style="max-height:240px;overflow-y:auto;margin-bottom:12px;"></div>
         <details style="margin:10px 0;padding:12px;background:#f7f4fc;border-radius:10px"><summary>Pro koçluktan yazılı ve netleri getir</summary>
 <p>Bu cihazda kayıtlı kodu kendiniz eşleştirin. Tek seferlik aktarım yalnızca ders, yazılı, net, soru sayısı ve hedefi içerir. PDR notları ve etiketler paylaşılmaz.</p>
-<label>Koçluk kodu <input id="academicKey" class="input" autocomplete="off" placeholder="OGR-8A-01" maxlength="28"></label>
+<label>Koçluk kodu <input id="academicKey" class="input" autocomplete="off" placeholder="OGR-8A-01" maxlength="28" aria-label="OGR-8A-01"></label>
 <button type="button" class="btn sec" id="pullAcademic">Sonuçları kontrol et</button></details>
 <div id="pAcademicScores" style="margin-bottom:10px;padding:10px;border:1px solid #e4c7d8;border-radius:12px"></div>
         <div id="pAcademicWarnings" aria-live="polite" style="margin-bottom:10px"></div>
@@ -615,7 +628,7 @@
               <button type="button" class="btn sm ghost" onclick="window.print()">Yazdır / PDF</button>
             </div>
           </div>
-          <textarea id="pPlanText" rows="6" style="width:100%;" placeholder="Haftalık çalışma programı ve koçluk hedefleri burada oluşur ve öğrenci profiline kaydedilir..."></textarea>
+          <textarea id="pPlanText" rows="6" style="width:100%;" placeholder="Haftalık çalışma programı ve koçluk hedefleri burada oluşur ve öğrenci profiline kaydedilir..." aria-label="Haftalık çalışma programı ve koçluk hedefleri burada oluşur ve öğrenci profiline kaydedilir..."></textarea>
         </div>
       </div>
 
@@ -631,11 +644,11 @@
               <option>Yönlendirme / İzleme Notu</option>
             </select>
             <input type="date" id="mtDate" class="input" required />
-            <input type="text" id="mtParticipant" class="input" placeholder="Katılımcı / Veli Adı (ör. Anne - Ayşe Hanım)" />
+            <input type="text" id="mtParticipant" class="input" placeholder="Katılımcı / Veli Adı (ör. Anne - Ayşe Hanım)"  aria-label="Katılımcı / Veli Adı (ör. Anne - Ayşe Hanım)" />
             <input type="date" id="mtNextDate" class="input" title="Sonraki Takip Tarihi" />
           </div>
-          <input type="text" id="mtTopic" class="input" style="width:100%;margin-bottom:8px;" placeholder="Görüşme Konusu" required />
-          <textarea id="mtDecisions" rows="2" style="width:100%;margin-bottom:8px;" placeholder="Alınan Kararlar ve Eylem Adımları"></textarea>
+          <input type="text" id="mtTopic" class="input" style="width:100%;margin-bottom:8px;" placeholder="Görüşme Konusu" required  aria-label="Görüşme Konusu" />
+          <textarea id="mtDecisions" rows="2" style="width:100%;margin-bottom:8px;" placeholder="Alınan Kararlar ve Eylem Adımları" aria-label="Alınan Kararlar ve Eylem Adımları"></textarea>
           <button type="submit" class="btn sm">Görüşmeyi Kaydet</button>
         </form>
         <div id="pMeetingTimeline"></div>
@@ -1225,12 +1238,62 @@
           '<strong style="font-size:14px;color:#481332;">🕒 360° PDR · Yerel İşlem Geçmişi</strong>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
             '<span id="krPdrCloudState" role="status" aria-live="polite" style="font-size:12px;color:#6d5b73;"></span>' +
+            '<button type="button" id="krPdrERehberlikBtn" class="btn sm sec" style="padding:5px 10px;font-size:12px;">📊 e-Rehberlik Aylık Özet</button>' +
             '<button type="button" id="krPdrCloudSaveBtn" class="btn sm" style="padding:5px 10px;font-size:12px;">☁️ Buluta Kaydet</button>' +
             '<button type="button" id="krPdrCloudLoadBtn" class="btn sm sec" style="padding:5px 10px;font-size:12px;">📥 Buluttan Getir</button>' +
           '</div>' +
         '</div>' +
+        '<div id="krPdrERehberlikBox" style="display:none;margin:8px 0;padding:10px 12px;border-radius:10px;background:#faf5f8;border:1px solid #d9b8cb;font-size:12.5px;color:#3b2d3f;"></div>' +
         '<p style="font-size:12px;margin:2px 0 8px;">Bulut yedeğine yalnızca gerçek kişiyle ilişkisiz örnek kodlar (ÖĞR-01 gibi), sınıf düzeyi ve not/net alınır. Adlar, şube, okul numarası, veli bilgisi, rehberlik notu, risk işareti ve işlem geçmişi gönderilmez. Diğer kayıtlar için yerel yedeği kullanın. <a href="veri-guvenligi.html">Veri güvenliği</a></p>' +
         '<ul style="margin:0;padding-left:18px;list-style:disc;">' + rows + '</ul>';
+
+      $('krPdrERehberlikBtn').onclick = () => {
+        const box = $('krPdrERehberlikBox');
+        if (!box) return;
+        if (box.style.display === 'block') { box.style.display = 'none'; return; }
+        const students = (appState && appState.students) || [];
+        const byType = {};
+        let totalMt = 0, highR = 0, medR = 0, lowR = 0;
+        students.forEach(s => {
+          if (s.riskLevel === 'high') highR++;
+          else if (s.riskLevel === 'med') medR++;
+          else if (s.riskLevel === 'low') lowR++;
+          (s.meetings || []).forEach(m => {
+            totalMt++;
+            const t = m.type || 'Görüşme';
+            byType[t] = (byType[t] || 0) + 1;
+          });
+        });
+        const typeSummary = Object.keys(byType).length
+          ? Object.entries(byType).map(([k, v]) => k + ': ' + v).join(' · ')
+          : 'Henüz görüşme kaydı yok';
+        const summaryText = 'KapsaRota e-Rehberlik Aylık Faaliyet Özeti (' + new Date().toLocaleDateString('tr-TR') + ')\n' +
+          'Toplam Kayıtlı Öğrenci: ' + students.length + ' (Yüksek Risk: ' + highR + ', Orta: ' + medR + ', Düşük: ' + lowR + ')\n' +
+          'Toplam PDR Görüşmesi: ' + totalMt + ' (' + typeSummary + ')';
+        box.innerHTML =
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+            '<strong>📊 e-Rehberlik Aylık Faaliyet İstatistiği</strong>' +
+            '<div style="display:flex;gap:6px;">' +
+              '<button type="button" id="krCopyERehberlik" class="btn sm" style="padding:4px 9px;font-size:11.5px;">📋 Metni Kopyala</button>' +
+              '<button type="button" id="krCsvERehberlik" class="btn sm sec" style="padding:4px 9px;font-size:11.5px;">📥 Excel (.csv) İndir</button>' +
+            '</div>' +
+          '</div>' +
+          '<div><strong>Öğrenci:</strong> ' + students.length + ' (Yüksek: ' + highR + ' · Orta: ' + medR + ' · Düşük: ' + lowR + ') · <strong>Görüşme:</strong> ' + totalMt + ' (' + typeSummary + ')</div>';
+        box.style.display = 'block';
+        $('krCopyERehberlik').onclick = () => {
+          if (navigator.clipboard) navigator.clipboard.writeText(summaryText);
+          toast('e-Rehberlik aylık özeti panoya kopyalandı.');
+        };
+        $('krCsvERehberlik').onclick = () => {
+          const lines = [['Şube','Kod/Ad','Risk','Yazılı/OBP','Deneme Net','Görüşme Sayısı']];
+          students.forEach(s => lines.push([s.className||'', s.name||'', s.riskLevel||'', s.writtenAvg!=null?s.writtenAvg:'', s.examNet!=null?s.examNet:'', (s.meetings||[]).length]));
+          const csv = '\uFEFF' + lines.map(r => r.map(x => '"' + String(x).replace(/"/g,'""') + '"').join(';')).join('\n');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+          a.download = 'kapsarota-erehberlik-aylik-ozet.csv';
+          a.click();
+        };
+      };
 
       const cloud = window.KapsaPdrCloud;
       async function cloudAction(action) {

@@ -84,6 +84,11 @@
       '<div class="kbp-tabs">' +
         '<button type="button" class="kbp-tab active" data-kbp-tab="alt">⬇️ Alt Kademeden Kazanım Al</button>' +
         '<button type="button" class="kbp-tab" data-kbp-tab="veri">📈 8\'li Veri Takibi (ADÖ · Beceri Analizi · ABC · Grafik)</button>' +
+        '<div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+          '<span id="kbpCloudState" style="font-size:11.5px;color:#5c5161;"></span>' +
+          '<button type="button" class="kbp-btn" id="kbpCloudSaveBtn" style="padding:6px 10px;font-size:12px;">☁️ BEP Buluta Kaydet</button>' +
+          '<button type="button" class="kbp-btn sec" id="kbpCloudLoadBtn" style="padding:6px 10px;font-size:12px;">📥 Buluttan Çek</button>' +
+        '</div>' +
       '</div>' +
       '<div class="kbp-body">' +
 
@@ -365,6 +370,57 @@
     });
 
     renderVT();
+
+    /* --- BEP PRO BULUT SENKRONİZASYONU --- */
+    async function getBepSb() {
+      if (window.__krBepSb) return window.__krBepSb;
+      if (!window.KAPSA_AUTH) {
+        await new Promise(function (res) { var s = document.createElement('script'); s.src = 'auth-config.js'; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+      }
+      if (!window.supabase) {
+        await new Promise(function (res) { var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+      }
+      if (!window.KAPSA_AUTH || !window.supabase) return null;
+      window.__krBepSb = window.supabase.createClient(window.KAPSA_AUTH.url, window.KAPSA_AUTH.publishableKey);
+      return window.__krBepSb;
+    }
+
+    document.getElementById('kbpCloudSaveBtn').addEventListener('click', async function () {
+      var st = document.getElementById('kbpCloudState');
+      st.textContent = '☁️ Kaydediliyor...';
+      try {
+        var sb = await getBepSb();
+        if (!sb) { st.textContent = '⚠️ Bulut yok'; return; }
+        var uRes = await sb.auth.getUser();
+        var user = uRes && uRes.data && uRes.data.user;
+        if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi →</a>'; return; }
+        var payload = { alt: loadAlt().slice(0, 25), vt: loadVT().slice(-25), updatedAt: new Date().toISOString() };
+        var upd = await sb.auth.updateUser({ data: { kr_bep_pro_sync_v1: payload } });
+        if (upd && upd.error) throw upd.error;
+        st.textContent = '🟢 Buluta kaydedildi (' + new Date(payload.updatedAt).toLocaleTimeString('tr-TR') + ')';
+      } catch (err) {
+        st.textContent = '⚠️ Hata: ' + (err && err.message ? err.message : 'bağlantı yok');
+      }
+    });
+
+    document.getElementById('kbpCloudLoadBtn').addEventListener('click', async function () {
+      var st = document.getElementById('kbpCloudState');
+      st.textContent = '☁️ Çekiliyor...';
+      try {
+        var sb = await getBepSb();
+        if (!sb) { st.textContent = '⚠️ Bulut yok'; return; }
+        var uRes = await sb.auth.getUser();
+        var user = uRes && uRes.data && uRes.data.user;
+        if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi →</a>'; return; }
+        var saved = user.user_metadata && user.user_metadata.kr_bep_pro_sync_v1;
+        if (!saved) { st.textContent = 'ℹ️ Bulutta BEP kaydı yok'; return; }
+        if (Array.isArray(saved.alt)) { saveAlt(saved.alt); renderAltSelected(); renderAltItems(currentCourseItems); }
+        if (Array.isArray(saved.vt)) { saveVT(saved.vt); renderVT(); }
+        st.textContent = '✅ Buluttan yüklendi (' + (saved.alt ? saved.alt.length : 0) + ' kazanım, ' + (saved.vt ? saved.vt.length : 0) + ' oturum)';
+      } catch (err) {
+        st.textContent = '⚠️ Hata: ' + (err && err.message ? err.message : 'bağlantı yok');
+      }
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
