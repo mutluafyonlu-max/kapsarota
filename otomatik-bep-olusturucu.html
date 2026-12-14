@@ -784,7 +784,9 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 
   <section id="resultSec" hidden>
     <div class="actions no-print" style="margin-top:0;margin-bottom:12px">
-      <button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (8 Evrak · Gerçek .docx)</button>
+      <button type="button" class="btn primary" id="toPro">Hedefleri BEP PRO’ya aktar</button>
+<button type="button" class="btn" id="pdfAllPro">Tam dosya · PDF / Yazdır</button>
+<button type="button" class="btn primary" id="dlFullDossierDoc">📦 Tam BEP Dosyası İndir (8 Evrak · Gerçek .docx)</button>
       <button type="button" class="btn primary" id="dlHolidayBopDoc" style="background:#155e38;border-color:#155e38">📅 Tatil Atlayan Haftalık BÖP Planı (.docx)</button>
       <button type="button" class="btn" id="dlBepDoc">Sadece Ana Plan (.docx)</button>
       <button type="button" class="btn" id="dlBepXlsx" style="border-color:#155e38;color:#155e38">📊 Excel (.xlsx) İzleme ve ölçümler</button>
@@ -1505,6 +1507,14 @@ if(dossierMeetingEl){
     if(activeDocId==='meeting' && lastCtx && lastHtml) previewDossierDoc('meeting');
   });
 }
+document.getElementById('toPro').onclick=()=>{
+ if(!lastCtx?.targets?.length)return notify('Önce hedef seçip plan oluşturun.');
+ try{sessionStorage.setItem('kr.pro.transfer',JSON.stringify({code:lastCtx.anonCode||'Örnek',items:lastCtx.targets.map(({name,score,method,desc})=>({name,score,method,desc}))}));location.href='bep-pro.html#aktar'}catch{notify('Aktarım yapılamadı. Tarayıcı depolamasını kontrol edin.')}
+};
+document.getElementById('pdfAllPro').onclick=()=>{
+ if(!lastCtx?.targets?.length||!lastHtml||!window.KR_DOCX||!window.KAPSA_BEP_DOSSIER)return notify('Hedef seçip plan oluşturun ve belge araçlarının yüklenmesini bekleyin.');
+ window.KR_DOCX.exportPdf('Tam BEP Dosyası',window.KAPSA_BEP_DOSSIER.buildFullDossierHtml(lastCtx,lastHtml,dossierMeetingEl?.value||'senebasi'));
+};
 const dlFullBtn=document.getElementById('dlFullDossierDoc');
 if(dlFullBtn){
   dlFullBtn.addEventListener('click',()=>{
