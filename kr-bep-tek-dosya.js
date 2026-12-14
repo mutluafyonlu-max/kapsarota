@@ -120,6 +120,7 @@
           '<strong style="font-size:13.5px;color:#481332;">🔗 Tek Öğrenci Dosyası (BEP → Sınav → Tutanak → Dönem Sonu)</strong>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
             '<button type="button" id="krSaveTekDosyaBtn" style="padding:6px 11px;border-radius:8px;border:none;background:#761c4c;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">💾 KDA\'ları Tek Dosyaya Aktar</button>' +
+            '<a href="ortak-bep-masasi.html" style="padding:6px 10px;border-radius:8px;background:#faf5f8;border:1px solid #d9c3d1;color:#481332;font-size:12px;font-weight:700;text-decoration:none;">🤝 Ortak BEP Masası →</a>' +
             '<a href="bep-sinavi-hazirlama.html" style="padding:6px 10px;border-radius:8px;background:#faf5f8;border:1px solid #d9c3d1;color:#481332;font-size:12px;font-weight:700;text-decoration:none;">📝 BEP Sınavı →</a>' +
             '<a href="bep-toplanti-tutanaklari.html" style="padding:6px 10px;border-radius:8px;background:#faf5f8;border:1px solid #d9c3d1;color:#481332;font-size:12px;font-weight:700;text-decoration:none;">📋 Toplantı Tutanağı →</a>' +
             '<a href="bep-donem-sonu-paketi.html" style="padding:6px 10px;border-radius:8px;background:#faf5f8;border:1px solid #d9c3d1;color:#481332;font-size:12px;font-weight:700;text-decoration:none;">🎓 Dönem Sonu →</a>' +

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ortak BEP Masası — Tek Linkle Branş Öğretmenleri İş Birliği | KapsaRota</title>
+  <meta name="description" content="PDR veya sınıf öğretmeni öğrenciyi açar, branş öğretmenleri tek linkle kendi derslerinin UDA ve KDA hedeflerini girer; tek birleşik BEP Word (.docx) ve A4 PDF olarak alınır." />
+  <link rel="canonical" href="https://www.kapsarota.com/ortak-bep-masasi.html" />
+  <style>
+    :root { --plum:#481332; --accent:#761c4c; --bg:#fdfafb; --line:#e4d5df; --muted:#5c4b57; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:#1f1620; line-height:1.5; }
+    header { background:#fff; border-bottom:1px solid var(--line); padding:12px 16px; }
+    .shell { max-width:1080px; margin:0 auto; }
+    .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+    .logo { font-weight:800; color:var(--plum); text-decoration:none; font-size:17px; }
+    nav a { margin-left:12px; color:var(--plum); text-decoration:none; font-size:13.5px; font-weight:700; }
+    main { padding:20px 16px 40px; }
+    .hero { background:linear-gradient(135deg,#481332,#761c4c); color:#fff; border-radius:16px; padding:22px; margin-bottom:18px; }
+    .hero h1 { margin:0 0 6px; font-size:22px; }
+    .hero p { margin:0; font-size:13.5px; opacity:.92; }
+    .card { background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px 18px; margin-bottom:16px; }
+    .card h2 { margin:0 0 10px; font-size:16px; color:var(--plum); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-bottom:10px; }
+    input, select, textarea { width:100%; padding:8px 10px; border:1px solid #d9c3d1; border-radius:9px; font-size:13.5px; font-family:inherit; }
+    .btn { padding:9px 14px; border-radius:9px; border:none; background:var(--accent); color:#fff; font-size:13px; font-weight:700; cursor:pointer; }
+    .btn.sec { background:#fff; color:var(--accent); border:1px solid var(--accent); }
+    .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    table { width:100%; border-collapse:collapse; font-size:13px; margin-top:10px; }
+    th, td { border:1px solid var(--line); padding:8px; text-align:left; vertical-align:top; }
+    th { background:#faf5f8; color:var(--plum); }
+    .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; background:#f3e5ee; color:var(--accent); }
+    :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+    @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell top">
+      <a class="logo" href="/">KapsaRota · Ortak BEP Masası</a>
+      <nav>
+        <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
+        <a href="pdr-ogrenci-merkezi.html">360° PDR</a>
+        <a href="panel.html">Üye Paneli</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <h1>🤝 Ortak BEP Masası — Tek Linkle Branş Öğretmenleri İş Birliği</h1>
+      <p>PDR veya sınıf öğretmeni öğrenci odasını açar, tek linkle tüm branş öğretmenlerine gönderir; her öğretmen kendi dersinin UDA/KDA'sını girer ve tek birleşik BEP belgesi (Word / A4 PDF) oluşur.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Ortak BEP Odası Aç veya Mevcut Odaya Katıl</h2>
+      <div class="grid">
+        <input id="obStudent" placeholder="Öğrenci Kodu (ör. ÖĞR-8A-01)" aria-label="Öğrenci Kodu" />
+        <select id="obGrade" aria-label="Sınıf Düzeyi">
+          <option>Okul Öncesi</option><option>1. Sınıf</option><option>2. Sınıf</option><option>3. Sınıf</option><option>4. Sınıf</option>
+          <option>5. Sınıf</option><option>6. Sınıf</option><option>7. Sınıf</option><option selected>8. Sınıf</option>
+          <option>9. Sınıf</option><option>10. Sınıf</option><option>11. Sınıf</option><option>12. Sınıf</option>
+        </select>
+        <input id="obDiag" value="Özel Öğrenme Güçlüğü" placeholder="Eğitsel İhtiyaç / Tanı" aria-label="Eğitsel İhtiyaç veya Tanı" />
+        <input id="obRoomCode" placeholder="Oda Kodu (boşsa otomatik üretilir)" aria-label="Oda Kodu" />
+      </div>
+      <div class="row">
+        <button type="button" class="btn" id="obCreateBtn">🔗 Ortak Oda &amp; Davet Linki Oluştur</button>
+        <button type="button" class="btn sec" id="obJoinBtn">📂 Oda Koduyla Yükle</button>
+        <button type="button" class="btn sec" id="obShareWaBtn" style="display:none;">💬 WhatsApp'ta Öğretmenlere Gönder</button>
+        <span id="obStatus" class="badge" style="display:none;"></span>
+      </div>
+      <div id="obLinkBox" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:#faf5f8;border:1px solid #d9c3d1;font-size:12.5px;word-break:break-all;"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Branş Öğretmeni Ders &amp; UDA/KDA Ekle</h2>
+      <div class="grid">
+        <input id="obTeacher" placeholder="Öğretmen Adı / Branşı (ör. Ayşe K. · Matematik)" aria-label="Öğretmen Adı" />
+        <select id="obCourse" aria-label="Ders">
+          <option>Türkçe</option><option>Matematik</option><option>Fen Bilimleri</option><option>Sosyal Bilgiler / İnkılap</option>
+          <option>İngilizce</option><option>Din Kültürü</option><option>Görsel Sanatlar / Müzik</option><option>Beden Eğitimi</option><option>Diğer</option>
+        </select>
+        <input id="obCriterion" value="%80 (4/5)" placeholder="Başarı Ölçütü (ör. %80)" aria-label="Başarı Ölçütü" />
+        <input id="obDates" value="Ekim 2026 – Ocak 2027" placeholder="Başlama – Bitiş" aria-label="Tarih Aralığı" />
+      </div>
+      <textarea id="obUda" rows="2" placeholder="Uzun Dönemli Amaç (UDA)..." aria-label="Uzun Dönemli Amaç" style="margin-bottom:8px;"></textarea>
+      <textarea id="obKda" rows="2" placeholder="Kısa Dönemli Amaçlar (KDA — her satıra bir alt basamak)..." aria-label="Kısa Dönemli Amaçlar" style="margin-bottom:10px;"></textarea>
+      <div class="row">
+        <button type="button" class="btn" id="obAddLessonBtn">➕ Dersimi Ortak BEP'e Ekle</button>
+        <button type="button" class="btn sec" id="obPrintBtn">🖨️ Birleşik BEP'i Yazdır / PDF</button>
+        <button type="button" class="btn sec" id="obDocxBtn">📄 Birleşik BEP Word (.docx) İndir</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Birleşik BEP Tablosu (<span id="obCount">0</span> Ders)</h2>
+      <div id="obTableWrap" style="overflow-x:auto;">Henüz ders eklenmedi.</div>
+    </section>
+  </main>
+
+  <script src="auth-config.js"></script>
+  <script src="kr-docx.js"></script>
+  <script>
+  (function () {
+    const LOCAL_PREFIX = 'kr_ortak_bep_room_';
+    let currentRoom = { room_code: '', student_code: '', grade: '8. Sınıf', diag: 'Özel Öğrenme Güçlüğü', lessons: [] };
+    let sbClient = null;
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function setStatus(msg) {
+      const el = document.getElementById('obStatus');
+      el.textContent = msg;
+      el.style.display = 'inline-block';
+    }
+    async function getSb() {
+      if (sbClient) return sbClient;
+      if (!window.supabase) {
+        await new Promise(res => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; s.onload = res; s.onerror = res; document.head.appendChild(s); });
+      }
+      if (window.KAPSA_AUTH && window.supabase) {
+        sbClient = window.supabase.createClient(window.KAPSA_AUTH.url, window.KAPSA_AUTH.publishableKey);
+      }
+      return sbClient;
+    }
+
+    async function saveRoom() {
+      if (!currentRoom.room_code) return;
+      try { localStorage.setItem(LOCAL_PREFIX + currentRoom.room_code, JSON.stringify(currentRoom)); } catch {}
+      try {
+        const sb = await getSb();
+        if (sb) {
+          const { error } = await sb.from('kapsarota_ortak_bep_v1').upsert({
+            room_code: currentRoom.room_code,
+            student_code: currentRoom.student_code,
+            grade: currentRoom.grade,
+            diag: currentRoom.diag,
+            lessons: currentRoom.lessons,
+            updated_at: new Date().toISOString()
+          });
+          if (!error) { setStatus('🟢 Canlı Bulut Odası Senkronize'); return; }
+        }
+      } catch {}
+      setStatus('💾 Yerel Oda Kaydedildi');
+    }
+
+    async function loadRoom(code) {
+      if (!code) return;
+      let found = null;
+      try {
+        const sb = await getSb();
+        if (sb) {
+          const { data } = await sb.from('kapsarota_ortak_bep_v1').select('*').eq('room_code', code).maybeSingle();
+          if (data) found = data;
+        }
+      } catch {}
+      if (!found) {
+        try { found = JSON.parse(localStorage.getItem(LOCAL_PREFIX + code) || 'null'); } catch {}
+      }
+      if (!found) { setStatus('ℹ️ Oda bulunamadı; yeni oda oluşturabilirsiniz.'); return; }
+      currentRoom = Object.assign({ lessons: [] }, found);
+      document.getElementById('obRoomCode').value = currentRoom.room_code;
+      document.getElementById('obStudent').value = currentRoom.student_code || '';
+      document.getElementById('obGrade').value = currentRoom.grade || '8. Sınıf';
+      document.getElementById('obDiag').value = currentRoom.diag || '';
+      showInviteLink();
+      renderTable();
+      setStatus('✅ Oda yüklendi (' + currentRoom.lessons.length + ' ders)');
+    }
+
+    function showInviteLink() {
+      const url = window.location.origin + window.location.pathname + '?oda=' + encodeURIComponent(currentRoom.room_code);
+      const box = document.getElementById('obLinkBox');
+      box.innerHTML = '<strong>🔗 Branş Öğretmenleri Davet Linki:</strong> <a href="' + esc(url) + '">' + esc(url) + '</a>';
+      box.style.display = 'block';
+      const wa = document.getElementById('obShareWaBtn');
+      wa.style.display = 'inline-block';
+      wa.onclick = () => {
+        const msg = 'Merhaba, ' + currentRoom.student_code + ' (' + currentRoom.grade + ') için Ortak BEP Masası açıldı. Kendi dersinizin UDA/KDA hedeflerini bu linkten ekleyebilirsiniz: ' + url;
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      };
+    }
+
+    function renderTable() {
+      document.getElementById('obCount').textContent = currentRoom.lessons.length;
+      const wrap = document.getElementById('obTableWrap');
+      if (!currentRoom.lessons.length) { wrap.innerHTML = 'Henüz ders eklenmedi.'; return; }
+      wrap.innerHTML = '<table><thead><tr><th>Ders</th><th>Öğretmen</th><th>UDA</th><th>KDA</th><th>Ölçüt &amp; Tarih</th></tr></thead><tbody>' +
+        currentRoom.lessons.map(l => '<tr><td><strong>' + esc(l.course) + '</strong></td><td>' + esc(l.teacher) + '</td><td>' + esc(l.uda) + '</td><td>' + esc(l.kda).replace(/\n/g,'<br>') + '</td><td>' + esc(l.criterion) + '<br><small>' + esc(l.dates) + '</small></td></tr>').join('') +
+      '</tbody></table>';
+    }
+
+    document.getElementById('obCreateBtn').addEventListener('click', async () => {
+      const st = document.getElementById('obStudent').value.trim();
+      if (!st) return alert('Önce öğrenci kodunu girin (ör. ÖĞR-8A-01).');
+      const code = document.getElementById('obRoomCode').value.trim() || ('BEP-' + Math.random().toString(36).slice(2, 8).toUpperCase());
+      currentRoom = {
+        room_code: code,
+        student_code: st,
+        grade: document.getElementById('obGrade').value,
+        diag: document.getElementById('obDiag').value.trim(),
+        lessons: currentRoom.room_code === code ? currentRoom.lessons : []
+      };
+      document.getElementById('obRoomCode').value = code;
+      await saveRoom();
+      showInviteLink();
+      renderTable();
+    });
+
+    document.getElementById('obJoinBtn').addEventListener('click', () => {
+      const code = document.getElementById('obRoomCode').value.trim();
+      if (!code) return alert('Yüklenecek oda kodunu girin.');
+      loadRoom(code);
+    });
+
+    document.getElementById('obAddLessonBtn').addEventListener('click', async () => {
+      if (!currentRoom.room_code) return alert('Önce yukarıdan Ortak BEP Odası oluşturun veya bir odaya katılın.');
+      const uda = document.getElementById('obUda').value.trim();
+      if (!uda) return alert('Uzun Dönemli Amaç (UDA) alanını doldurun.');
+      currentRoom.lessons.push({
+        teacher: document.getElementById('obTeacher').value.trim() || 'Branş Öğretmeni',
+        course: document.getElementById('obCourse').value,
+        criterion: document.getElementById('obCriterion').value.trim(),
+        dates: document.getElementById('obDates').value.trim(),
+        uda: uda,
+        kda: document.getElementById('obKda').value.trim()
+      });
+      document.getElementById('obUda').value = '';
+      document.getElementById('obKda').value = '';
+      await saveRoom();
+      renderTable();
+    });
+
+    function buildUnifiedHtml() {
+      return '<h1>KapsaRota · Birleşik Ortak BEP Planı</h1>' +
+        '<p><strong>Öğrenci Kodu:</strong> ' + esc(currentRoom.student_code) + ' · <strong>Sınıf:</strong> ' + esc(currentRoom.grade) + ' · <strong>İhtiyaç/Tanı:</strong> ' + esc(currentRoom.diag) + ' · <strong>Oda:</strong> ' + esc(currentRoom.room_code) + '</p>' +
+        document.getElementById('obTableWrap').innerHTML +
+        '<p style="margin-top:24px;"><strong>BEP Geliştirme Birimi Onayı:</strong> Okul Müdürü / PDR Uzmanı / Sınıf &amp; Branş Öğretmenleri / Veli İmza</p>';
+    }
+
+    document.getElementById('obPrintBtn').addEventListener('click', () => {
+      if (!currentRoom.lessons.length) return alert('Önce en az bir ders ekleyin.');
+      const w = window.open('', '_blank');
+      if (!w) return;
+      w.document.write('<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Birleşik Ortak BEP</title><style>body{font-family:Segoe UI,Arial,sans-serif;padding:24px;color:#222;}table{width:100%;border-collapse:collapse;font-size:12px;}th,td{border:1px solid #ccc;padding:7px;text-align:left;}th{background:#f7eef3;}</style></head><body>' + buildUnifiedHtml() + '<script>window.print();<\/script></body></html>');
+      w.document.close();
+    });
+
+    document.getElementById('obDocxBtn').addEventListener('click', () => {
+      if (!currentRoom.lessons.length) return alert('Önce en az bir ders ekleyin.');
+      if (window.KR_DOCX && window.KR_DOCX.downloadHtmlAsDocx) {
+        window.KR_DOCX.downloadHtmlAsDocx('kapsarota-ortak-bep-' + currentRoom.room_code + '.docx', 'Birleşik Ortak BEP', buildUnifiedHtml());
+      } else {
+        window.print();
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('oda')) loadRoom(params.get('oda'));
+  })();
+  </script>
+</body>
+</html>
