@@ -7,7 +7,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px;bord
 <section id="access"><a href="ogrenci-arsivi.html#bep-pro">☁ Bulut arşivim · Son işlemlerim</a>　<a href="panel.html">Üye girişi</a><p>Farklı cihazda sürdürmek için bulut arşivini açın. İlk aktarımda “Bu cihazdan çalışma ekle” ile kaydınızı seçip buluta kaydedin.</p><details><summary>Bu cihazdaki son işlemlerim</summary><div id="recent"></div></details></section><section><small id="notice">Yalnızca kurgusal kod ve veriler kullanın. Kayıtlar bu tarayıcı profilinde tutulur. Ortak cihaz kullanmayın. Tarayıcı verilerini silmeden önce yedek alın.</small>
 <a href="bep-materyal.html">Materyal kütüphanesi →</a><div id="picker"></div><button onclick="add()">+ Öğrenci</button><button onclick="add(true)">Örnekle dene</button><span id="localtools"><button onclick="backup()">Tümünü yedekle</button><button onclick="$('file').click()">Yedek aç</button><input hidden id="file" type="file" accept=".json"></span><button onclick="removeStudent()">Kaydı sil</button></section>
 <nav id="tabs"></nav><section id="body"></section>
-<footer><a href="otomatik-bep-olusturucu.html">BEP ve ZEP oluşturucu</a> · <a href="bep-ve-ozel-egitim.html">Özel eğitim merkezi</a><p id="offlineState" role="status">Çevrimdışı erişim denetleniyor…</p><p>Telefonda tarayıcı menüsünden “Ana ekrana ekle”yi seçebilirsiniz. Çevrimdışı mod yalnızca yerel çalışmaları kapsar. Hesap ve şifreli arşiv için internet gerekir.</p></footer>
+<footer><a href="otomatik-bep-olusturucu.html">BEP ve ZEP oluşturucu</a> · <a href="bep-ve-ozel-egitim.html">Özel eğitim merkezi</a><button type="button" onclick="prepareOffline(this)">Çevrimdışı hazırla</button><p id="offlineState" role="status">Çevrimdışı erişim denetleniyor…</p><p>Telefonda tarayıcı menüsünden “Ana ekrana ekle”yi seçebilirsiniz. Çevrimdışı mod yalnızca yerel çalışmaları kapsar. Hesap ve şifreli arşiv için internet gerekir.</p></footer>
 <script src="kr-docx.js"></script><script src="kr-pwa.js"></script><script>
 'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),key='kr.bep.pro.1',today=()=>new Date().toLocaleDateString('sv-SE'),pages=['Plan','Oturum','Gelişim','Raporlar','Materyaller','Takvim','RotaAI'];
@@ -133,6 +133,22 @@ let mod=s.querySelector('#module');mod.value='BEP Akademi';mod.dispatchEvent(new
 if(location.hash==='#materyal'){tab=4;history.replaceState(null,'',location.pathname)}
 if(!cloud&&location.hash==='#demo'){history.replaceState(null,'',location.pathname);add(true);go(2)}
 if(!cloud&&location.hash==='#aktar'){let x=JSON.parse(sessionStorage.getItem('kr.pro.transfer')||'null');if(x&&confirm(x.code+' için '+x.items.length+' hedef yeni kayıt olarak eklensin mi?')){add(false,{code:x.code,goals:x.items.map(t=>({...goal(t.name),base:t.score+'/5',plan:t.method||'',condition:t.desc||''}))});if(!locked&&raw===JSON.stringify(db))sessionStorage.removeItem('kr.pro.transfer')}history.replaceState(null,'',location.pathname)}
+async function prepareOffline(button){
+ let el=$('offlineState');button.disabled=true;el.textContent='Ders araçları bu cihaza indiriliyor…';
+ try{
+ if(!navigator.onLine)throw Error('İlk hazırlık için internete bağlanın.');
+ let reg=await navigator.serviceWorker.register('/sw.js');await reg.update();
+ let c=await caches.open('kapsarota-offline-v6');
+ for(let path of ['/bep-pro.html','/kr-docx.js','/kr-pwa.js','/bep-materyal.html','/rotaai.js']){
+ let res=await fetch(path+'?offline=6',{cache:'reload'});
+ if(!res.ok||res.redirected)throw Error('İndirilemedi: '+path);
+ let body=await res.clone().text();
+ if(path==='/bep-pro.html'&&!body.includes('function directPDF')||path.endsWith('.js')&&/^\s*</.test(body)||path==='/bep-materyal.html'&&!body.includes('Materyal kütüphanesi'))throw Error('Güncel sürüm bekleniyor: '+path);
+ await c.put(path,res)
+ }
+ await checkOffline();
+ }catch(e){el.textContent='Çevrimdışı hazırlık tamamlanmadı. '+e.message}finally{button.disabled=false}
+}
 async function checkOffline(){
  let el=$('offlineState');
  try{if(!('serviceWorker' in navigator))throw Error();
@@ -141,7 +157,7 @@ async function checkOffline(){
  let items=await Promise.all(['/bep-pro.html','/kr-docx.js','/kr-pwa.js','/bep-materyal.html'].map(x=>c.match(x)));
  if(!reg.active||items.some(x=>!x?.ok)||!(await items[0].text()).includes('function directPDF'))throw Error();
  el.textContent='✓ BEP PRO, materyaller ve belge araçları bu cihazda çevrimdışı kullanıma hazır.'
- }catch{el.textContent='Çevrimdışı hazırlık doğrulanamadı. İnternet açıkken sayfayı yenileyin.'}}
+ }catch{el.textContent='Çevrimdışı hazırlık doğrulanamadı. İnternete bağlanıp “Çevrimdışı hazırla”yı seçin.'}}
 window.addEventListener('load',()=>{checkOffline();setTimeout(checkOffline,5500);setTimeout(()=>{let el=$('offlineState');if(el.textContent.includes('denetleniyor'))el.textContent='Çevrimdışı erişim doğrulanamadı.'},12000)});
 render();if(!$('status').textContent)$('status').textContent=(cloud?'Şifreli arşiv · ':'Yerel arşiv · ')+db.list.length+' öğrenci';
 </script><script src="rotaai.js" defer></script></html>
