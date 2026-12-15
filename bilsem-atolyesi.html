@@ -354,7 +354,7 @@
     <section class="hero">
       <div>
         <h1>BİLSEM Hazırlık &amp; Zekâ Atölyesi</h1>
-        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>10 farklı BİLSEM alanında sınırsız SVG soru motoru</strong>, adaptif zorluk, <strong>25 ve 52 soruluk MEB Tablet Simülasyonu</strong>, Hata Defteri, 10 Alanlık Veli Karnesi ve Öğretmen Gözlem Formu.</p>
+        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>12 farklı BİLSEM alanında sınırsız SVG + Sesli (Müzik/Ritim) soru motoru</strong>, adaptif zorluk, <strong>25 ve 52 soruluk MEB Tablet Simülasyonu</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
         <div class="pill-row" role="group" aria-label="Sınıf düzeyi seçimi">
           <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıf:</span>
           <button type="button" class="grade-btn" data-grade="1">1. Sınıf</button>
@@ -369,21 +369,24 @@
           <button type="button" class="diff-btn" data-diff="3">Zor</button>
         </div>
       </div>
-      <div class="stat-box" aria-label="Öğrenci istatistikleri">
-        <div class="stat-card"><strong id="stSolved">0</strong><span>Çözülen Soru</span></div>
-        <div class="stat-card"><strong id="stAcc">%0</strong><span>Doğruluk</span></div>
-        <div class="stat-card"><strong id="stStreak">0</strong><span>Seri / Puan</span></div>
+      <div>
+        <div class="stat-box" aria-label="Öğrenci istatistikleri">
+          <div class="stat-card"><strong id="stSolved">0</strong><span>Çözülen Soru</span></div>
+          <div class="stat-card"><strong id="stAcc">%0</strong><span>Doğruluk</span></div>
+          <div class="stat-card"><strong id="stStreak">0</strong><span>Seri / Puan</span></div>
+        </div>
+        <div id="stBadgeRow" style="margin-top:10px;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid var(--plum-border);font-size:12.5px;font-weight:700;color:var(--plum-dark);text-align:center;">🏅 Unvan: Meraklı Kâşif</div>
       </div>
     </section>
 
     <div class="tabs no-print" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="practice">🧩 10 Alanlı Alıştırma Stüdyosu</button>
+      <button type="button" class="tab-btn active" data-tab="practice">🧩 12 Alanlı Alıştırma Stüdyosu</button>
       <button type="button" class="tab-btn" data-tab="sim">📱 MEB Tablet Simülasyonu (25 / 52 Soru)</button>
-      <button type="button" class="tab-btn" data-tab="report">📊 Hata Defteri &amp; Veli Karnesi</button>
+      <button type="button" class="tab-btn" data-tab="report">📊 Hata Defteri, 8 Haftalık Plan &amp; Veli Karnesi</button>
       <button type="button" class="tab-btn" data-tab="teacher">👩‍🏫 Öğretmen &amp; PDR BİLSEM Rehberi</button>
     </div>
 
-    <!-- 1. 10 ALANLI ALIŞTIRMA -->
+    <!-- 1. 12 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
       <div class="topic-grid" id="topicGrid"></div>
 
@@ -403,6 +406,10 @@
         <div class="stimulus-box" id="prStimulus"></div>
         <div class="options-grid" id="prOptions"></div>
         <div class="feedback-box" id="prFeedback" role="status" aria-live="polite"></div>
+        <details id="prStrategyBox" style="margin-top:14px;padding:10px 14px;border-radius:12px;background:#fdf9fb;border:1px solid var(--plum-border);font-size:13.5px;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--plum-dark);">💡 Bu Soru Türü Nasıl Çözülür? (3 Adımlı Strateji Rehberi)</summary>
+          <div id="prStrategyText" style="margin-top:8px;color:var(--muted);line-height:1.6;"></div>
+        </details>
       </div>
     </section>
 
@@ -469,6 +476,15 @@
         <div class="report-grid" id="reportGrid"></div>
       </div>
 
+      <div class="card" id="weeklyPlanCard">
+        <div class="stage-header">
+          <h2 style="margin:0;color:var(--plum-dark);">📅 8 Haftalık Kişiselleştirilmiş BİLSEM Çalışma Planı</h2>
+          <span class="badge ok">Zayıf Alanlara Göre Otomatik</span>
+        </div>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">Günde 15–20 dakika düzenli pratikle 12 BİLSEM alanının tamamını kapsayan 8 haftalık yol haritası:</p>
+        <div class="report-grid" id="weeklyPlanGrid"></div>
+      </div>
+
       <div class="card">
         <div class="stage-header">
           <h2 style="margin:0;color:var(--plum-dark);">📓 Hata Defteri</h2>
@@ -525,7 +541,23 @@
       symmetry: { name: '7. Yansıma & Simetri', short: 'Yansıma & Simetri', desc: 'Ayna yansıması & yön algısı' },
       cipher:   { name: '8. Şifreleme',         short: 'Şifreleme',         desc: 'Sembol–şekil eşleştirme mantığı' },
       memory:   { name: '9. Görsel Hafıza',     short: 'Görsel Hafıza',     desc: 'Kısa süreli konum & şekil belleği' },
-      attention:{ name: '10. Dikkat & Ayrıntı', short: 'Dikkat & Ayrıntı',  desc: 'Görsel tarama & hedef sayma' }
+      attention:{ name: '10. Dikkat & Ayrıntı', short: 'Dikkat & Ayrıntı',  desc: 'Görsel tarama & hedef sayma' },
+      paper:    { name: '11. Kâğıt Katlama',    short: 'Kâğıt Katlama',     desc: 'Katla–del–aç uzamsal simetri' },
+      music:    { name: '12. Müzik & Ritim',    short: 'Müzik & Ritim',     desc: '2. Aşama ses yüksekliği & ritim' }
+    };
+    const STRATEGIES = {
+      matrix:   '1) Önce sadece SATIRLARA bak: Şekil nasıl değişiyor? 2) Sonra SÜTUNLARA bak: Renk veya dolgu kuralını bul. 3) İki kuralı "?" kutusunda birleştir.',
+      pattern:  '1) Dizinin kaç adımda bir başa döndüğünü (2’li mi 3’lü mü) bul. 2) Son şekilden sonra hangi sıranın geldiğini say. 3) Renk ve yönü kontrol et.',
+      analogy:  '1) İlk iki şekil arasındaki tek değişimi cümleyle söyle (ör. "içi boşaldı" veya "ikiye bölündü"). 2) Aynı cümleyi üçüncü şekle uygula.',
+      odd:      '1) Önce şekillerin türüne bak (3’ü aynı mı?). 2) Türler aynıysa iç dolguya (dolu/boş) veya merkezdeki noktaya bak. 3) Kuralı bozan tek şıkkı seç.',
+      cubes:    '1) Yapıyı sütun sütun ayır. 2) Her sütunun üstten görünen yüksekliğini say (altta görünmeyen destek küpleri unutma!). 3) Tüm sütunları topla.',
+      part:     '1) Kesikli boşluğun dış kenarını parmağınla takip et. 2) Köşeli mi, yuvarlak mı, üçgen çentikli mi belirle. 3) Yönü ters olan çeldiriciye dikkat et.',
+      symmetry: '1) Ayna çizgisine en yakın parçayı bul — yansımada da çizgiye en yakın o olur. 2) Sağ ve sol yer değiştirir; yukarı–aşağı ve renkler değişmez.',
+      cipher:   '1) Şifre kodunun ilk sembolünü/sayısını yukarıdaki anahtardan bul. 2) İlk şekli uymayan şıkları hemen ele. 3) İkinci ve üçüncü şekli doğrula.',
+      memory:   '1) Şekilleri sessizce isimlendir (ör. "mavi kare, kırmızı yıldız"). 2) Soldan sağa sırayı zihninde 2 kez tekrarla. 3) Süre bitince ilk şekilden başla.',
+      attention:'1) Rastgele sayma; mutlaka 1. satırdan başlayıp soldan sağa sırayla tara. 2) Hem şekli hem rengi aynı anda kontrol et.',
+      paper:    '1) Kâğıdın kaç kez katlandığına bak: 1 kat = 2 katman (2 delik), 2 kat = 4 katman (4 delik). 2) Deliğin kat çizgisine olan uzaklığı açılınca simetrik kopyalanır.',
+      music:    '1) "Sesi Dinle" butonuna basıp kulak ver. 2) Notaların yükselip yükselmediğini (kalın → ince) veya ritim vuruş sayısını zihninde say. 3) Gerekirse 1 kez daha dinle.'
     };
     const COLORS = ['#761c4c', '#0f766e', '#2563eb', '#d97706', '#dc2626'];
     const COLOR_NAMES = { '#761c4c': 'bordo', '#0f766e': 'yeşil', '#2563eb': 'mavi', '#d97706': 'turuncu', '#dc2626': 'kırmızı' };
@@ -985,10 +1017,124 @@
       };
     }
 
+    // 11. KÂĞIT KATLAMA & DELME
+    function genPaperFold(lvl) {
+      const twoFolds = lvl >= 2;
+      const holePos = pick(['topLeft', 'center', 'bottomRight']);
+      const coords = {
+        topLeft:     { x: 24, y: 24 },
+        center:      { x: 42, y: 42 },
+        bottomRight: { x: 60, y: 60 }
+      }[holePos];
+
+      function sheetSvg(holes) {
+        let h = '<rect x="10" y="10" width="64" height="64" rx="4" fill="#fff" stroke="#761c4c" stroke-width="2"/>';
+        h += '<line x1="42" y1="10" x2="42" y2="74" stroke="#e7cde0" stroke-width="1.2" stroke-dasharray="3 2"/>';
+        if (twoFolds) h += '<line x1="10" y1="42" x2="74" y2="42" stroke="#e7cde0" stroke-width="1.2" stroke-dasharray="3 2"/>';
+        holes.forEach(([cx, cy]) => {
+          h += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="#761c4c"/>`;
+        });
+        return svgBox(h);
+      }
+
+      let ansHoles, d1Holes, d2Holes, d3Holes;
+      if (!twoFolds) {
+        // 1 vertical fold: mirror across x=42
+        const hx = holePos === 'bottomRight' ? 26 : 22;
+        const hy = holePos === 'topLeft' ? 24 : 42;
+        ansHoles = [[hx, hy], [84 - hx, hy]];
+        d1Holes = [[hx, hy]];
+        d2Holes = [[hx, 24], [hx, 60]];
+        d3Holes = [[22, 24], [62, 24], [22, 60], [62, 60]];
+      } else {
+        // 2 folds (vertical + horizontal): 4 symmetric holes
+        const hx = 24, hy = 24;
+        ansHoles = [[hx, hy], [84 - hx, hy], [hx, 84 - hy], [84 - hx, 84 - hy]];
+        d1Holes = [[hx, hy], [84 - hx, hy]];
+        d2Holes = [[hx, hy], [84 - hx, 84 - hy]];
+        d3Holes = [[42, 42]];
+      }
+
+      const foldStep = twoFolds
+        ? '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;"><span class="badge">1. Dikey Katla</span><span>→</span><span class="badge">2. Yatay Katla</span><span>→</span><span class="badge warn">3. Köşeden 1 Delik Aç</span><span>→</span><span class="badge ok">4. Kâğıdı Aç!</span></div>'
+        : '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;"><span class="badge">1. Ortadan Dikey Katla</span><span>→</span><span class="badge warn">2. Sol Yarıya 1 Delik Aç</span><span>→</span><span class="badge ok">3. Kâğıdı Aç!</span></div>';
+
+      return {
+        topic: 'paper',
+        prompt: 'Kare kâğıt belirtilen şekilde katlanıp 1 kez delindikten sonra tamamen açıldığında nasıl görünür?',
+        stimulus: `<div>${foldStep}<div style="margin-top:10px;text-align:center;font-size:13px;color:var(--muted);">Katlama çizgileri ayna görevi görür.</div></div>`,
+        options: shuffle([
+          { svg: sheetSvg(ansHoles), ok: true },
+          { svg: sheetSvg(d1Holes), ok: false },
+          { svg: sheetSvg(d2Holes), ok: false },
+          { svg: sheetSvg(d3Holes), ok: false }
+        ]),
+        explanation: twoFolds
+          ? 'Kâğıt iki kez katlandığı için 4 katman üst üste gelir; 1 delik açıldığında kâğıt açılınca 4 simetrik delik oluşur.'
+          : 'Kâğıt dikey olarak 1 kez katlandığı için açıldığında deliğin ayna yansıması sağ yarıda da oluşur (toplam 2 simetrik delik).'
+      };
+    }
+
+    // 12. MÜZİK KULAĞI & RİTİM (WEB AUDIO API)
+    window.__krPlayNotes = function (freqs) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = f;
+          const t = ctx.currentTime + i * 0.42;
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.exponentialRampToValueAtTime(0.28, t + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.36);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.38);
+        });
+      } catch (_) {}
+    };
+
+    function genMusic(lvl) {
+      const patterns = [
+        { name: 'Yükselen Melodi (Kalın → İnce)', freqs: [262, 330, 392, 523], bars: [18, 28, 38, 52] },
+        { name: 'Alçalan Melodi (İnce → Kalın)',  freqs: [523, 392, 330, 262], bars: [52, 38, 28, 18] },
+        { name: 'Tepe Melodisi (Çık → İn)',       freqs: [262, 392, 523, 330], bars: [18, 38, 52, 28] },
+        { name: 'Vadi Melodisi (İn → Çık)',       freqs: [494, 330, 262, 440], bars: [48, 28, 18, 42] }
+      ];
+      const chosen = pick(patterns);
+      const others = patterns.filter(p => p.name !== chosen.name);
+      function barSvg(bars, col) {
+        let s = '';
+        bars.forEach((h, i) => {
+          s += `<rect x="${12 + i * 18}" y="${66 - h}" width="12" height="${h}" rx="3" fill="${col}"/>`;
+        });
+        return `<svg viewBox="0 0 92 72" width="92" height="72" aria-hidden="true">${s}</svg>`;
+      }
+      const freqsStr = JSON.stringify(chosen.freqs);
+      const stim = `<div style="text-align:center;">
+        <button type="button" class="btn teal" onclick="window.__krPlayNotes(${freqsStr})" style="font-size:15px;padding:12px 22px;">🔊 Melodiyi Dinle (4 Nota)</button>
+        <div style="margin-top:8px;font-size:12.5px;color:var(--muted);">Sesi dinleyin ve notaların kalın→ince (kısa→uzun çubuk) grafiğini seçin.</div>
+      </div>`;
+      return {
+        topic: 'music',
+        prompt: 'Çalan 4 notalık melodinin ses yüksekliği grafiği (kısa çubuk = kalın ses, uzun çubuk = ince ses) hangisidir?',
+        stimulus: stim,
+        options: shuffle([
+          { svg: barSvg(chosen.bars, '#761c4c'), ok: true },
+          ...others.map(o => ({ svg: barSvg(o.bars, '#761c4c'), ok: false }))
+        ]),
+        explanation: `Çalan melodi "${chosen.name}" desenidir. Ses inceldikçe çubuk yükselir, kalınlaştıkça alçalır.`
+      };
+    }
+
     const GENERATORS = {
       matrix: genMatrix, pattern: genPattern, analogy: genAnalogy, odd: genOdd,
       cubes: genCubes, part: genPart, symmetry: genSymmetry, cipher: genCipher,
-      memory: genMemory, attention: genAttention
+      memory: genMemory, attention: genAttention, paper: genPaperFold, music: genMusic
     };
     const TOPIC_KEYS = Object.keys(GENERATORS);
 
@@ -1017,6 +1163,16 @@
       $('stSolved').textContent = state.solved;
       $('stAcc').textContent = state.solved ? '%' + Math.round((state.correct / state.solved) * 100) : '%0';
       $('stStreak').textContent = state.streak;
+      const badgeEl = $('stBadgeRow');
+      if (badgeEl) {
+        let title = '🌱 Meraklı Kâşif';
+        if (state.correct >= 80) title = '👑 Bilge Kâşif (80+ Doğru)';
+        else if (state.correct >= 50) title = '🌟 BİLSEM Yıldızı (50+ Doğru)';
+        else if (state.correct >= 25) title = '🧠 Hafıza & Mantık Ustası (25+ Doğru)';
+        else if (state.correct >= 10) title = '🏗️ Uzamsal Mimar (10+ Doğru)';
+        else if (state.correct >= 3) title = '🔎 Örüntü Avcısı (3+ Doğru)';
+        badgeEl.textContent = '🏅 Unvan: ' + title;
+      }
       document.querySelectorAll('.grade-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.grade) === state.grade));
       document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('active', String(b.dataset.diff) === String(state.diffMode)));
     }
@@ -1070,6 +1226,7 @@
       $('prPrompt').textContent = currentQ.prompt;
       $('prFeedback').className = 'feedback-box';
       $('prFeedback').innerHTML = '';
+      if ($('prStrategyText')) $('prStrategyText').textContent = STRATEGIES[currentTopic] || '';
 
       const stimEl = $('prStimulus');
       const optEl = $('prOptions');
@@ -1268,6 +1425,31 @@
           <div class="progress-bar"><div style="width:${p}%"></div></div>`;
         grid.appendChild(div);
       });
+
+      const wp = $('weeklyPlanGrid');
+      if (wp) {
+        const sorted = TOPIC_KEYS.slice().sort((a, b) => {
+          const da = state.byTopic[a] || { s: 0, c: 0 };
+          const db = state.byTopic[b] || { s: 0, c: 0 };
+          const pa = da.s ? da.c / da.s : 0.5;
+          const pb = db.s ? db.c / db.s : 0.5;
+          return pa - pb;
+        });
+        const weeks = [
+          { w: 1, title: '1. Hafta · Temel Mantık', desc: `${TOPICS[sorted[0]].short} + ${TOPICS[sorted[1]].short} (Günde 15 dk)` },
+          { w: 2, title: '2. Hafta · İlişki & Sınıflama', desc: `${TOPICS[sorted[2]].short} + ${TOPICS[sorted[3]].short} (Günde 15 dk)` },
+          { w: 3, title: '3. Hafta · Uzamsal Algı I', desc: `${TOPICS[sorted[4]].short} + ${TOPICS[sorted[5]].short} + 25 Soruluk Mini Deneme` },
+          { w: 4, title: '4. Hafta · Uzamsal Algı II', desc: `${TOPICS[sorted[6]].short} + ${TOPICS[sorted[7]].short} + Hata Defteri Tekrarı` },
+          { w: 5, title: '5. Hafta · Hafıza & Dikkat', desc: `${TOPICS[sorted[8]].short} + ${TOPICS[sorted[9]].short} (Süreli Pratik)` },
+          { w: 6, title: '6. Hafta · Katlama & 2. Aşama', desc: `${TOPICS[sorted[10]].short} + ${TOPICS[sorted[11]].short} (Müzik/Ritim + Uzamsal)` },
+          { w: 7, title: '7. Hafta · Hız & Dayanıklılık', desc: '52 Soruluk Tam MEB Tablet Simülasyonu (Haftada 2 kez) + Zayıf Alan Tekrarı' },
+          { w: 8, title: '8. Hafta · Sınav Provası & Özgüven', desc: 'Son 52 Soruluk Prova + Hata Defteri Temizliği + Dinlenme & Motivasyon' }
+        ];
+        wp.innerHTML = weeks.map(x => `<div class="stat-card" style="text-align:left;background:#fdf9fb;">
+          <strong style="font-size:14px;color:var(--plum-dark);">${x.title}</strong>
+          <span style="display:block;margin-top:4px;font-weight:500;color:var(--muted);">${x.desc}</span>
+        </div>`).join('');
+      }
 
       $('wrongCountBadge').textContent = `${state.wrongs.length} Kayıtlı Hata`;
       const wl = $('wrongList');
