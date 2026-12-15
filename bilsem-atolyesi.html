@@ -655,7 +655,7 @@
       memory:   { name: '9. Görsel Hafıza',     short: 'Görsel Hafıza',     desc: 'Kısa süreli konum & şekil belleği' },
       attention:{ name: '10. Dikkat & Ayrıntı', short: 'Dikkat & Ayrıntı',  desc: 'Görsel tarama & hedef sayma' },
       paper:    { name: '11. Kâğıt Katlama',    short: 'Kâğıt Katlama',     desc: 'Katla–del–aç uzamsal simetri' },
-      music:    { name: '12. Müzik & Ritim',    short: 'Müzik & Ritim',     desc: '2. Aşama ses yüksekliği & ritim' }
+      music:    { name: '12. Melodi Dinleme',   short: 'Melodi Dinleme',    desc: '2. Aşama ses yüksekliği & melodi grafiği' }
     };
     const STRATEGIES = {
       matrix:   '1) Önce sadece SATIRLARA bak: Şekil nasıl değişiyor? 2) Sonra SÜTUNLARA bak: Renk veya dolgu kuralını bul. 3) İki kuralı "?" kutusunda birleştir.',
@@ -669,7 +669,7 @@
       memory:   '1) Şekilleri sessizce isimlendir (ör. "mavi kare, kırmızı yıldız"). 2) Soldan sağa sırayı zihninde 2 kez tekrarla. 3) Süre bitince ilk şekilden başla.',
       attention:'1) Rastgele sayma; mutlaka 1. satırdan başlayıp soldan sağa sırayla tara. 2) Hem şekli hem rengi aynı anda kontrol et.',
       paper:    '1) Kâğıdın kaç kez katlandığına bak: 1 kat = 2 katman (2 delik), 2 kat = 4 katman (4 delik). 2) Deliğin kat çizgisine olan uzaklığı açılınca simetrik kopyalanır.',
-      music:    '1) "Sesi Dinle" butonuna basıp kulak ver. 2) Notaların yükselip yükselmediğini (kalın → ince) veya ritim vuruş sayısını zihninde say. 3) Gerekirse 1 kez daha dinle.'
+      music:    '1) "Melodiyi Dinle" butonuna basıp 4 notaya kulak ver. 2) Notaların kalın→ince (yükselen) veya ince→kalın (alçalan) gidişini takip et. 3) Gerekirse 1 kez daha dinle.'
     };
     const COLORS = ['#761c4c', '#0f766e', '#2563eb', '#d97706', '#dc2626'];
     const COLOR_NAMES = { '#761c4c': 'bordo', '#0f766e': 'yeşil', '#2563eb': 'mavi', '#d97706': 'turuncu', '#dc2626': 'kırmızı' };
@@ -677,13 +677,16 @@
     const SHAPE_NAMES = { circle: 'daire', square: 'kare', triangle: 'üçgen', diamond: 'eşkenar dörtgen', star: 'yıldız' };
     const LABELS = ['A', 'B', 'C', 'D'];
 
-    function loadState() {
+    let currentGrade = Number(localStorage.getItem('kr_bilsem_active_grade') || 2);
+    function gradeStoreKey(g) { return STORE_KEY + '_g' + g; }
+    function loadState(g) {
+      const gr = g || currentGrade;
       try {
-        const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        const s = JSON.parse(localStorage.getItem(gradeStoreKey(gr)) || '{}');
         return {
-          grade: s.grade || 2,
+          grade: gr,
           diffMode: s.diffMode || 'adaptive',
-          adaptiveLvl: s.adaptiveLvl || 2,
+          adaptiveLvl: s.adaptiveLvl || gr,
           solved: s.solved || 0,
           correct: s.correct || 0,
           streak: s.streak || 0,
@@ -692,16 +695,19 @@
           wrongs: Array.isArray(s.wrongs) ? s.wrongs.slice(0, 40) : []
         };
       } catch (_) {
-        return { grade: 2, diffMode: 'adaptive', adaptiveLvl: 2, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [] };
+        return { grade: gr, diffMode: 'adaptive', adaptiveLvl: gr, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [] };
       }
     }
-    let state = loadState();
+    let state = loadState(currentGrade);
     function effectiveLevel() {
       if (state.diffMode !== 'adaptive') return Number(state.diffMode);
       return Math.max(1, Math.min(3, state.adaptiveLvl));
     }
     function saveState() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
+      try {
+        localStorage.setItem('kr_bilsem_active_grade', String(state.grade));
+        localStorage.setItem(gradeStoreKey(state.grade), JSON.stringify(state));
+      } catch (_) {}
       renderStats();
       renderTopicGrid();
       renderReport();
@@ -1062,8 +1068,12 @@
     // 9. GÖRSEL HAFIZA
     function genMemory(lvl) {
       const count = lvl === 1 ? 2 : 3;
-      const sh = shuffle(SHAPES).slice(0, count);
-      const col = shuffle(COLORS).slice(0, count);
+      const shPool = shuffle(SHAPES);
+      const colPool = shuffle(COLORS);
+      const sh = shPool.slice(0, count);
+      const col = colPool.slice(0, count);
+      const extraSh = shPool[count];
+      const extraCol = colPool[count];
       function cardSvg(shapesArr, colsArr) {
         let inner = '';
         const step = 110 / count;
@@ -1072,6 +1082,24 @@
         }
         return `<svg viewBox="0 0 110 72" width="110" height="72" aria-hidden="true">${inner}</svg>`;
       }
+      const keyOf = (sArr, cArr) => sArr.join(',') + '|' + cArr.join(',');
+      const seen = new Set([keyOf(sh, col)]);
+      const candidates = [
+        [sh.slice().reverse(), col],
+        [sh, col.slice().reverse()],
+        [[extraSh, ...sh.slice(1)], col],
+        [sh, [extraCol, ...col.slice(1)]],
+        [[...sh.slice(0, -1), extraSh], col.slice().reverse()]
+      ];
+      const distractors = [];
+      for (const [ds, dc] of candidates) {
+        const k = keyOf(ds, dc);
+        if (!seen.has(k)) {
+          seen.add(k);
+          distractors.push({ svg: cardSvg(ds, dc), ok: false });
+          if (distractors.length === 3) break;
+        }
+      }
       const correctSvg = cardSvg(sh, col);
       return {
         topic: 'memory',
@@ -1079,12 +1107,7 @@
         memoryMs: lvl === 1 ? 5000 : 4000,
         prompt: 'Ekranda gösterilen şekil sırasını dikkatle aklında tut! Süre bitince aynısını seç.',
         stimulus: correctSvg,
-        options: shuffle([
-          { svg: correctSvg, ok: true },
-          { svg: cardSvg(sh.slice().reverse(), col), ok: false },
-          { svg: cardSvg(sh, col.slice().reverse()), ok: false },
-          { svg: cardSvg([sh[1 % count], sh[0], ...(sh.slice(2))], [col[0], col[1 % count], ...(col.slice(2))]), ok: false }
-        ]),
+        options: shuffle([{ svg: correctSvg, ok: true }, ...distractors]),
         explanation: 'Görsel hafızada şekilleri soldan sağa biçim + renk ikilisi olarak kodlamak hatırlamayı kolaylaştırır.'
       };
     }
@@ -1624,7 +1647,12 @@
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
     document.querySelectorAll('.grade-btn').forEach(b => {
-      b.onclick = () => { state.grade = Number(b.dataset.grade); saveState(); loadPractice(currentTopic); };
+      b.onclick = () => {
+        currentGrade = Number(b.dataset.grade);
+        state = loadState(currentGrade);
+        saveState();
+        loadPractice(currentTopic);
+      };
     });
     document.querySelectorAll('.diff-btn[data-diff]').forEach(b => {
       b.onclick = () => { state.diffMode = b.dataset.diff; saveState(); loadPractice(currentTopic); };
@@ -1633,7 +1661,7 @@
     $('btnRandomTopic').onclick = () => loadPractice(pick(TOPIC_KEYS));
     $('btnStartMini').onclick = () => startSim(25, 0);
     $('btnStartFull').onclick = () => startSim(52, 3);
-    $('btnAbortSim').onclick = () => finishSim();
+    $('btnAbortSim').onclick = () => finishSim(true);
     $('btnSimRetry').onclick = () => { $('simResult').style.display = 'none'; $('simIntro').style.display = 'block'; };
     if ($('btnEyeCare')) $('btnEyeCare').onclick = () => document.body.classList.toggle('eye-care');
     if ($('btnDaily10')) $('btnDaily10').onclick = () => { switchTab('sim'); startSim(10, 0); };
@@ -1697,26 +1725,43 @@
     };
     if ($('btnStopSpeak')) $('btnStopSpeak').onclick = () => { try { window.speechSynthesis.cancel(); } catch (_) {} };
 
-    // --- VELİ TAKİP KPI + OTURUM GEÇMİŞİ & TREND ---
-    const SESS_KEY = 'kr_bilsem_sessions_v1';
-    function loadSessions() { try { return JSON.parse(localStorage.getItem(SESS_KEY) || '[]'); } catch (_) { return []; } }
+    // --- VELİ TAKİP KPI + OTURUM GEÇMİŞİ & TREND (SINIF BAZLI) ---
+    const SESS_KEY = 'kr_bilsem_sessions_v2';
+    function loadSessions(g) {
+      try {
+        const all = JSON.parse(localStorage.getItem(SESS_KEY) || '[]');
+        return g ? all.filter(s => s.grade === g) : all;
+      } catch (_) { return []; }
+    }
     function saveSession(entry) {
       const list = loadSessions();
       list.push(entry);
-      try { localStorage.setItem(SESS_KEY, JSON.stringify(list.slice(-15))); } catch (_) {}
+      try { localStorage.setItem(SESS_KEY, JSON.stringify(list.slice(-45))); } catch (_) {}
     }
     const origFinishSim = finishSim;
-    finishSim = function () {
+    finishSim = function (aborted) {
       const scoredTotal = Math.max(1, simQueue.length - simWarmup);
-      const pct = Math.round((simScore / scoredTotal) * 100);
-      saveSession({
-        date: new Date().toLocaleDateString('tr-TR'),
-        label: scoredTotal >= 40 ? 'Tam MEB Simülasyonu' : scoredTotal >= 20 ? 'Mini Deneme (25)' : `Hızlı Pratik (${scoredTotal})`,
-        score: simScore,
-        total: scoredTotal,
-        pct
-      });
+      const answered = Math.max(0, Math.min(scoredTotal, simIdx - simWarmup));
+      const isIncomplete = !!aborted && answered < scoredTotal;
+      if (answered > 0) {
+        const pct = Math.round((simScore / (isIncomplete ? answered : scoredTotal)) * 100);
+        saveSession({
+          grade: state.grade,
+          date: new Date().toLocaleDateString('tr-TR'),
+          label: scoredTotal >= 40 ? 'Tam MEB Simülasyonu' : scoredTotal >= 20 ? 'Mini Deneme (25)' : `Hızlı Pratik (${scoredTotal})`,
+          score: simScore,
+          answered,
+          total: scoredTotal,
+          pct,
+          incomplete: isIncomplete
+        });
+      }
       origFinishSim();
+      if (aborted && answered === 0 && $('simResultBody')) {
+        $('simResultBody').innerHTML = '<p style="padding:12px 14px;border-radius:10px;background:var(--amber-soft);color:#78350f;font-weight:600;">Oturum değerlendirme sorularına geçmeden (ısınma aşamasında) sonlandırıldığı için puan grafiğine eklenmedi.</p>';
+      } else if (isIncomplete && $('simResultBody')) {
+        $('simResultBody').insertAdjacentHTML('afterbegin', `<p style="padding:10px 14px;border-radius:10px;background:var(--amber-soft);color:#78350f;font-weight:600;">⚠️ Bu oturum yarım bırakıldı (${answered}/${scoredTotal} soru yanıtlandı). Geçmiş listesinde "Yarım" olarak işaretlendi ve tamamlanan deneme grafiğini bozmaz.</p>`);
+      }
       renderParentDashboard();
     };
 
@@ -1734,33 +1779,33 @@
       if ($('kpiErrors')) $('kpiErrors').textContent = String(state.wrongs.length);
       if ($('kpiErrorSub')) $('kpiErrorSub').textContent = `${state.wrongs.length} toplam kayıtlı hata`;
 
-      const sessions = loadSessions();
+      const sessions = loadSessions(state.grade);
+      const completed = sessions.filter(s => !s.incomplete);
       const chartBox = $('trendChartBox');
       const histBox = $('sessionHistoryList');
       if (!chartBox || !histBox) return;
-      if (!sessions.length) {
-        chartBox.innerHTML = '<div style="padding:16px;text-align:center;background:#fdf9fb;border:1px dashed var(--plum-border);border-radius:12px;color:var(--muted);font-size:13.5px;">Henüz tamamlanmış deneme oturumu yok. Günlük 10 Soruluk Pratik veya 52 Soruluk MEB Simülasyonu tamamladığınızda doğruluk grafiği ve geçmiş puanlar burada otomatik oluşur.</div>';
-        histBox.innerHTML = '';
-        return;
+      if (!completed.length) {
+        chartBox.innerHTML = `<div style="padding:16px;text-align:center;background:#fdf9fb;border:1px dashed var(--plum-border);border-radius:12px;color:var(--muted);font-size:13.5px;">${state.grade}. Sınıf için henüz tamamlanmış deneme oturumu yok. Tamamlanan oturumlar burada doğruluk grafiği olarak görünür.</div>`;
+      } else {
+        const w = 520, h = 120, pad = 24;
+        const step = completed.length > 1 ? (w - pad * 2) / (completed.length - 1) : 0;
+        const pts = completed.map((s, i) => {
+          const x = completed.length > 1 ? pad + i * step : w / 2;
+          const y = h - pad - ((s.pct / 100) * (h - pad * 2));
+          return { x, y, s };
+        });
+        const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        const dots = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#761c4c"/><text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#541135">%${p.s.pct}</text>`).join('');
+        chartBox.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:560px;height:auto;background:#fdf9fb;border-radius:12px;border:1px solid var(--plum-border);">
+          <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#e7cde0" stroke-width="1"/>
+          ${completed.length > 1 ? `<polyline fill="none" stroke="#761c4c" stroke-width="2.5" points="${poly}"/>` : ''}
+          ${dots}
+        </svg>`;
       }
-      const w = 520, h = 120, pad = 24;
-      const step = sessions.length > 1 ? (w - pad * 2) / (sessions.length - 1) : 0;
-      const pts = sessions.map((s, i) => {
-        const x = sessions.length > 1 ? pad + i * step : w / 2;
-        const y = h - pad - ((s.pct / 100) * (h - pad * 2));
-        return { x, y, s };
-      });
-      const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-      const dots = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#761c4c"/><text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#541135">%${p.s.pct}</text>`).join('');
-      chartBox.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:560px;height:auto;background:#fdf9fb;border-radius:12px;border:1px solid var(--plum-border);">
-        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#e7cde0" stroke-width="1"/>
-        ${sessions.length > 1 ? `<polyline fill="none" stroke="#761c4c" stroke-width="2.5" points="${poly}"/>` : ''}
-        ${dots}
-      </svg>`;
       histBox.innerHTML = sessions.slice().reverse().slice(0, 6).map(s => `
-        <div style="display:flex;justify-content:space-between;padding:8px 12px;border:1px solid var(--plum-border);border-radius:10px;margin-bottom:6px;font-size:13px;">
-          <span><strong>${s.label}</strong> · ${s.date}</span>
-          <strong style="color:var(--plum);">${s.score}/${s.total} (%${s.pct})</strong>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border:1px solid var(--plum-border);border-radius:10px;margin-bottom:6px;font-size:13px;">
+          <span><strong>${s.label}</strong> · ${s.date} ${s.incomplete ? '<span class="badge amber" style="margin-left:6px;">Yarım (' + s.answered + '/' + s.total + ')</span>' : ''}</span>
+          <strong style="color:var(--plum);">${s.score}/${s.incomplete ? s.answered : s.total} (%${s.pct})</strong>
         </div>`).join('');
     }
     const origRenderReport = renderReport;
@@ -1770,9 +1815,12 @@
     };
 
     $('btnResetStats').onclick = () => {
-      if (!confirm('BİLSEM alıştırma istatistikleri, geçmiş oturumlar ve hata defteri sıfırlansın mı?')) return;
-      state = { grade: state.grade, diffMode: state.diffMode, adaptiveLvl: 2, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [] };
-      try { localStorage.removeItem(SESS_KEY); } catch (_) {}
+      if (!confirm(`${state.grade}. Sınıf BİLSEM istatistikleri, geçmiş oturumları ve hata defteri sıfırlansın mı?`)) return;
+      state = { grade: state.grade, diffMode: state.diffMode, adaptiveLvl: state.grade, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [] };
+      try {
+        const rest = loadSessions().filter(s => s.grade !== state.grade);
+        localStorage.setItem(SESS_KEY, JSON.stringify(rest));
+      } catch (_) {}
       saveState();
     };
     $('btnShareWa').onclick = () => {
