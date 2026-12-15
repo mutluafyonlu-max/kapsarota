@@ -337,12 +337,20 @@
       body { background: #fff; }
       .card { box-shadow: none; border-color: #ccc; }
     }
+    body.eye-care { --bg: #f6efe2; --card: #fbf6ec; --plum-soft: #f5eadb; --ink: #2a1e16; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-card { background: var(--card); border: 1px solid var(--plum-border); border-radius: 14px; padding: 14px; }
+    .kpi-card small { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .kpi-card strong { display: block; font-size: 24px; color: var(--plum); margin: 4px 0; }
+    .kpi-card span { font-size: 12px; color: var(--muted); }
+    @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">KapsaRota · BİLSEM Zekâ Atölyesi</a>
     <nav aria-label="Ana gezinme">
+      <button type="button" id="btnEyeCare" style="border:none;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700;background:rgba(255,255,255,0.2);color:#fff;cursor:pointer;">👁️ Göz Koruma</button>
       <a href="index.html">Ana Sayfa</a>
       <a href="otomatik-bep-olusturucu.html">BEP / ZEP Hazırla</a>
       <a href="pdr-ogrenci-merkezi.html">360° PDR</a>
@@ -368,6 +376,10 @@
           <button type="button" class="diff-btn" data-diff="2">Orta</button>
           <button type="button" class="diff-btn" data-diff="3">Zor</button>
         </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn" id="btnDaily10">▶ Günlük 10 Soruluk Pratiğe Başla</button>
+          <button type="button" class="btn secondary" id="btnOpenLessons">🎓 Konu Anlatımına Geç</button>
+        </div>
       </div>
       <div>
         <div class="stat-box" aria-label="Öğrenci istatistikleri">
@@ -381,10 +393,48 @@
 
     <div class="tabs no-print" role="tablist">
       <button type="button" class="tab-btn active" data-tab="practice">🧩 12 Alanlı Alıştırma Stüdyosu</button>
+      <button type="button" class="tab-btn" data-tab="lessons">🎓 Konu Anlatım &amp; Kural Laboratuvarı</button>
       <button type="button" class="tab-btn" data-tab="sim">📱 MEB Tablet Simülasyonu (25 / 52 Soru)</button>
-      <button type="button" class="tab-btn" data-tab="report">📊 Hata Defteri, 8 Haftalık Plan &amp; Veli Karnesi</button>
-      <button type="button" class="tab-btn" data-tab="teacher">👩‍🏫 Öğretmen &amp; PDR BİLSEM Rehberi</button>
+      <button type="button" class="tab-btn" data-tab="report">📊 Veli Takip Paneli &amp; Karne</button>
+      <button type="button" class="tab-btn" data-tab="teacher">👩‍🏫 Öğretmen &amp; PDR Rehberi</button>
     </div>
+
+    <!-- 0. KONU ANLATIM & KURAL LABORATUVARI -->
+    <section id="tab-lessons" class="panel">
+      <div class="card">
+        <div class="stage-header">
+          <div>
+            <span class="badge">KENDİN DENE · BİLSEM KURAL LABORATUVARI</span>
+            <h2 style="margin:6px 0 0;color:var(--plum-dark);font-size:20px;">Görsel Matris &amp; Mantık Canlı Keşif Alanı</h2>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn teal" id="btnSpeakLesson">🔊 Sesli Anlat</button>
+            <button type="button" class="btn secondary" id="btnStopSpeak">⏹ Durdur</button>
+          </div>
+        </div>
+        <div class="pill-row" style="margin-bottom:14px;">
+          <button type="button" class="diff-btn active" data-lab="combine">Birleştirme (1 + 2 = 3)</button>
+          <button type="button" class="diff-btn" data-lab="rotate">Saat Yönü (+90°)</button>
+          <button type="button" class="diff-btn" data-lab="three">Her Satırda 3 Şekil</button>
+          <button type="button" class="btn secondary" id="btnToggleLabQ" style="padding:6px 12px;font-size:12.5px;">? Kutusunu Gizle / Göster</button>
+        </div>
+        <div class="stimulus-box" id="labCanvas" style="min-height:210px;"></div>
+        <div id="labRuleBox" style="padding:12px 14px;border-radius:12px;background:var(--plum-soft);border:1px solid var(--plum-border);font-size:14px;color:var(--plum-dark);margin-bottom:12px;"></div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+          <div style="padding:14px;border-radius:12px;background:var(--teal-soft);border:1px solid #a7f3d0;color:#065f46;font-size:13.5px;">
+            <strong>💡 MEB Sınavı Altın Kuralı</strong><br>
+            Önce sadece 1. satıra soldan sağa, sonra 1. sütuna yukarıdan aşağı bak. İki kural kesiştiğinde doğru şık kendiliğinden ortaya çıkar!
+          </div>
+          <div style="padding:14px;border-radius:12px;background:var(--amber-soft);border:1px solid #fde68a;color:#78350f;font-size:13.5px;">
+            <strong>⚠️ Dikkat! En Sık Yapılan Tuzak</strong><br>
+            Yalnızca dış şekli doğru bulup iç rengini, nokta sayısını veya dönme açısını kontrol etmeden aceleyle işaretlemek.
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn" id="btnLabMiniTest">📝 3 Soruluk Konu Testini Başlat →</button>
+        </div>
+      </div>
+    </section>
 
     <!-- 1. 12 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
@@ -462,6 +512,38 @@
 
     <!-- 3. HATA DEFTERİ & VELİ KARNESİ -->
     <section id="tab-report" class="panel">
+      <div class="kpi-grid" aria-label="Veli takip özet kartları">
+        <div class="kpi-card">
+          <small>Tahmini MEB Neti</small>
+          <strong id="kpiMebNet">— / 49</strong>
+          <span id="kpiBaraj">2. sınıf barajı: 39–42</span>
+        </div>
+        <div class="kpi-card">
+          <small>Genel Doğruluk</small>
+          <strong id="kpiAcc">%0</strong>
+          <span id="kpiAccSub">0 doğru / 0 soru</span>
+        </div>
+        <div class="kpi-card">
+          <small>Çalışılan Alanlar</small>
+          <strong id="kpiAreas">0 / 12</strong>
+          <span id="kpiPoints">0 seri · 0 Puan</span>
+        </div>
+        <div class="kpi-card">
+          <small>Dikkat &amp; Hata Analizi</small>
+          <strong id="kpiErrors">0</strong>
+          <span id="kpiErrorSub">0 aceleci · 0 süre aşımı</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage-header">
+          <h2 style="margin:0;color:var(--plum-dark);">📈 Son Oturumlar Doğruluk Trendi &amp; Geçmiş Puanlar</h2>
+          <button type="button" class="btn secondary no-print" id="btnTrendStartSim" style="padding:6px 12px;font-size:12.5px;">▶ Yeni Deneme Başlat</button>
+        </div>
+        <div id="trendChartBox" style="margin-bottom:10px;"></div>
+        <div id="sessionHistoryList"></div>
+      </div>
+
       <div class="card">
         <div class="stage-header">
           <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (10 Alan Analizi)</h2>
@@ -1514,7 +1596,7 @@
     document.querySelectorAll('.grade-btn').forEach(b => {
       b.onclick = () => { state.grade = Number(b.dataset.grade); saveState(); loadPractice(currentTopic); };
     });
-    document.querySelectorAll('.diff-btn').forEach(b => {
+    document.querySelectorAll('.diff-btn[data-diff]').forEach(b => {
       b.onclick = () => { state.diffMode = b.dataset.diff; saveState(); loadPractice(currentTopic); };
     });
     $('btnNextPractice').onclick = () => loadPractice(currentTopic);
@@ -1523,15 +1605,150 @@
     $('btnStartFull').onclick = () => startSim(52, 3);
     $('btnAbortSim').onclick = () => finishSim();
     $('btnSimRetry').onclick = () => { $('simResult').style.display = 'none'; $('simIntro').style.display = 'block'; };
+    if ($('btnEyeCare')) $('btnEyeCare').onclick = () => document.body.classList.toggle('eye-care');
+    if ($('btnDaily10')) $('btnDaily10').onclick = () => { switchTab('sim'); startSim(10, 0); };
+    if ($('btnOpenLessons')) $('btnOpenLessons').onclick = () => switchTab('lessons');
+    if ($('btnLabMiniTest')) $('btnLabMiniTest').onclick = () => { switchTab('sim'); startSim(3, 0); };
+    if ($('btnTrendStartSim')) $('btnTrendStartSim').onclick = () => switchTab('sim');
+
+    // --- KURAL LABORATUVARI & SESLİ ANLATIM ---
+    let labMode = 'combine', labHideQ = false;
+    const LAB_TEXTS = {
+      combine: 'Kural: 1. Sütun + 2. Sütun = 3. Sütun. Birinci ve ikinci kutudaki parçalar üst üste birleşerek üçüncü kutuyu oluşturur. Son satırda dikey mavi çubuk ile yeşil nokta birleşir!',
+      rotate:  'Kural: Saat Yönü (+90°). Her satırda ok işareti soldan sağa giderken saat yönünde 90 derece döner. Son kutuda ok aşağıya doğru dönmelidir!',
+      three:   'Kural: Her Satırda 3 Farklı Şekil. Daire, kare ve üçgen her satırda mutlaka birer kez yer alır. Son satırda eksik olan şekil üçgendir!'
+    };
+    function renderLab() {
+      const box = $('labCanvas');
+      if (!box) return;
+      let cells = '';
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+          const x = 10 + c * 66, y = 10 + r * 66;
+          const isQ = (r === 2 && c === 2);
+          cells += `<rect x="${x}" y="${y}" width="60" height="60" rx="10" fill="#fff" stroke="${isQ ? '#761c4c' : '#d8bfd0'}" stroke-width="${isQ ? 2.2 : 1.5}" ${isQ ? 'stroke-dasharray="4 3"' : ''}/>`;
+          if (isQ && labHideQ) {
+            cells += `<text x="${x + 30}" y="${y + 39}" text-anchor="middle" font-size="26" font-weight="800" fill="#761c4c">?</text>`;
+          } else if (labMode === 'combine') {
+            const p1 = (r === 0 || r === 2) ? `<rect x="${x+16}" y="${y+16}" width="10" height="28" rx="3" fill="#2563eb"/>` : `<rect x="${x+16}" y="${y+16}" width="28" height="10" rx="3" fill="#d97706"/>`;
+            const p2 = (r === 0) ? `<rect x="${x+16}" y="${y+16}" width="28" height="10" rx="3" fill="#d97706"/>` : `<circle cx="${x+40}" cy="${y+40}" r="7" fill="#0f766e"/>`;
+            if (c === 0) cells += p1;
+            else if (c === 1) cells += p2;
+            else cells += p1 + p2;
+          } else if (labMode === 'rotate') {
+            const ang = (r * 90 + c * 90) % 360;
+            cells += `<g transform="rotate(${ang} ${x+30} ${y+30})"><polygon points="${x+30},${y+12} ${x+44},${y+34} ${x+35},${y+34} ${x+35},${y+48} ${x+25},${y+48} ${x+25},${y+34} ${x+16},${y+34}" fill="#761c4c"/></g>`;
+          } else {
+            const sh = ['circle', 'square', 'triangle'][(c + r) % 3];
+            const col = ['#2563eb', '#0f766e', '#d97706'][r];
+            cells += shapePath(sh, x + 30, y + 30, 16, col, 0, false);
+          }
+        }
+      }
+      box.innerHTML = `<svg viewBox="0 0 218 218" width="218" height="218">${cells}</svg>`;
+      if ($('labRuleBox')) $('labRuleBox').innerHTML = '<strong>' + LAB_TEXTS[labMode] + '</strong>';
+    }
+    document.querySelectorAll('[data-lab]').forEach(b => {
+      b.onclick = () => {
+        labMode = b.dataset.lab;
+        document.querySelectorAll('[data-lab]').forEach(x => x.classList.toggle('active', x === b));
+        renderLab();
+      };
+    });
+    if ($('btnToggleLabQ')) $('btnToggleLabQ').onclick = () => { labHideQ = !labHideQ; renderLab(); };
+    if ($('btnSpeakLesson')) $('btnSpeakLesson').onclick = () => {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(LAB_TEXTS[labMode]);
+        u.lang = 'tr-TR';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    };
+    if ($('btnStopSpeak')) $('btnStopSpeak').onclick = () => { try { window.speechSynthesis.cancel(); } catch (_) {} };
+
+    // --- VELİ TAKİP KPI + OTURUM GEÇMİŞİ & TREND ---
+    const SESS_KEY = 'kr_bilsem_sessions_v1';
+    function loadSessions() { try { return JSON.parse(localStorage.getItem(SESS_KEY) || '[]'); } catch (_) { return []; } }
+    function saveSession(entry) {
+      const list = loadSessions();
+      list.push(entry);
+      try { localStorage.setItem(SESS_KEY, JSON.stringify(list.slice(-15))); } catch (_) {}
+    }
+    const origFinishSim = finishSim;
+    finishSim = function () {
+      const scoredTotal = Math.max(1, simQueue.length - simWarmup);
+      const pct = Math.round((simScore / scoredTotal) * 100);
+      saveSession({
+        date: new Date().toLocaleDateString('tr-TR'),
+        label: scoredTotal >= 40 ? 'Tam MEB Simülasyonu' : scoredTotal >= 20 ? 'Mini Deneme (25)' : `Hızlı Pratik (${scoredTotal})`,
+        score: simScore,
+        total: scoredTotal,
+        pct
+      });
+      origFinishSim();
+      renderParentDashboard();
+    };
+
+    function renderParentDashboard() {
+      const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
+      const barajMap = { 1: '1. sınıf barajı: 38–41', 2: '2. sınıf barajı: 39–42', 3: '3. sınıf barajı: 40–43' };
+      const estNet = state.solved ? Math.round((pct / 100) * 49) : null;
+      if ($('kpiMebNet')) $('kpiMebNet').textContent = estNet != null ? `${estNet} / 49` : '— / 49';
+      if ($('kpiBaraj')) $('kpiBaraj').textContent = barajMap[state.grade] || barajMap[2];
+      if ($('kpiAcc')) $('kpiAcc').textContent = `%${pct}`;
+      if ($('kpiAccSub')) $('kpiAccSub').textContent = `${state.correct} doğru / ${state.solved} soru`;
+      const workedAreas = TOPIC_KEYS.filter(tk => state.byTopic[tk] && state.byTopic[tk].s > 0).length;
+      if ($('kpiAreas')) $('kpiAreas').textContent = `${workedAreas} / ${TOPIC_KEYS.length}`;
+      if ($('kpiPoints')) $('kpiPoints').textContent = `${state.streak} seri · ${state.correct * 20} Puan`;
+      if ($('kpiErrors')) $('kpiErrors').textContent = String(state.wrongs.length);
+      if ($('kpiErrorSub')) $('kpiErrorSub').textContent = `${state.wrongs.length} toplam kayıtlı hata`;
+
+      const sessions = loadSessions();
+      const chartBox = $('trendChartBox');
+      const histBox = $('sessionHistoryList');
+      if (!chartBox || !histBox) return;
+      if (!sessions.length) {
+        chartBox.innerHTML = '<div style="padding:16px;text-align:center;background:#fdf9fb;border:1px dashed var(--plum-border);border-radius:12px;color:var(--muted);font-size:13.5px;">Henüz tamamlanmış deneme oturumu yok. Günlük 10 Soruluk Pratik veya 52 Soruluk MEB Simülasyonu tamamladığınızda doğruluk grafiği ve geçmiş puanlar burada otomatik oluşur.</div>';
+        histBox.innerHTML = '';
+        return;
+      }
+      const w = 520, h = 120, pad = 24;
+      const step = sessions.length > 1 ? (w - pad * 2) / (sessions.length - 1) : 0;
+      const pts = sessions.map((s, i) => {
+        const x = sessions.length > 1 ? pad + i * step : w / 2;
+        const y = h - pad - ((s.pct / 100) * (h - pad * 2));
+        return { x, y, s };
+      });
+      const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const dots = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#761c4c"/><text x="${p.x.toFixed(1)}" y="${(p.y - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#541135">%${p.s.pct}</text>`).join('');
+      chartBox.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:560px;height:auto;background:#fdf9fb;border-radius:12px;border:1px solid var(--plum-border);">
+        <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#e7cde0" stroke-width="1"/>
+        ${sessions.length > 1 ? `<polyline fill="none" stroke="#761c4c" stroke-width="2.5" points="${poly}"/>` : ''}
+        ${dots}
+      </svg>`;
+      histBox.innerHTML = sessions.slice().reverse().slice(0, 6).map(s => `
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;border:1px solid var(--plum-border);border-radius:10px;margin-bottom:6px;font-size:13px;">
+          <span><strong>${s.label}</strong> · ${s.date}</span>
+          <strong style="color:var(--plum);">${s.score}/${s.total} (%${s.pct})</strong>
+        </div>`).join('');
+    }
+    const origRenderReport = renderReport;
+    renderReport = function () {
+      origRenderReport();
+      renderParentDashboard();
+    };
+
     $('btnResetStats').onclick = () => {
-      if (!confirm('BİLSEM alıştırma istatistikleri ve hata defteri sıfırlansın mı?')) return;
+      if (!confirm('BİLSEM alıştırma istatistikleri, geçmiş oturumlar ve hata defteri sıfırlansın mı?')) return;
       state = { grade: state.grade, diffMode: state.diffMode, adaptiveLvl: 2, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [] };
+      try { localStorage.removeItem(SESS_KEY); } catch (_) {}
       saveState();
     };
     $('btnShareWa').onclick = () => {
       const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
       const lines = [
-        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf · 10 Alan)`,
+        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf · 12 Alan)`,
         `Toplam: ${state.solved} soru · ${state.correct} doğru (%${pct})`,
         ...TOPIC_KEYS.map(tk => {
           const d = state.byTopic[tk] || { s: 0, c: 0 };
@@ -1544,6 +1761,7 @@
 
     renderStats();
     renderTopicGrid();
+    renderLab();
     initObs();
     renderReport();
     loadPractice('matrix');
