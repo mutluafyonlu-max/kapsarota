@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BİLSEM Hazırlık &amp; Zekâ Atölyesi (1–3. Sınıf) | KapsaRota</title>
-  <meta name="description" content="İlkokul 1, 2 ve 3. sınıf öğrencileri için ücretsiz BİLSEM hazırlık atölyesi: Görsel Matris, Örüntü, Şifreleme, Görsel Hafıza, MEB Tablet Simülasyonu, Hata Defteri, Veli Karnesi ve Öğretmen Gözlem Formu." />
+  <title>BİLSEM Hazırlık &amp; Zekâ Atölyesi (1–3. Sınıf · 10 Alan · 52 Soruluk MEB Simülasyonu) | KapsaRota</title>
+  <meta name="description" content="İlkokul 1, 2 ve 3. sınıf öğrencileri için 10 alanda sınırsız SVG BİLSEM hazırlık atölyesi: Görsel Matris, 3B Küp Sayma, Parça-Bütün, Analoji, Örüntü, Şifreleme, Görsel Hafıza, Yansıma, Dikkat ve 52 soruluk MEB Tablet Simülasyonu." />
   <link rel="canonical" href="https://www.kapsarota.com/bilsem-atolyesi.html" />
-  <meta property="og:title" content="BİLSEM Hazırlık &amp; Zekâ Atölyesi | KapsaRota" />
-  <meta property="og:description" content="1–3. sınıf BİLSEM alıştırmaları, MEB tablet simülasyonu, veli karnesi ve öğretmen özel yetenek gözlem aracı." />
+  <meta property="og:title" content="BİLSEM Hazırlık &amp; Zekâ Atölyesi (10 Alan) | KapsaRota" />
+  <meta property="og:description" content="1–3. sınıf BİLSEM 10 alan alıştırması, 25 ve 52 soruluk MEB tablet simülasyonu, adaptif zorluk, hata defteri, veli karnesi ve öğretmen gözlem formu." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.kapsarota.com/bilsem-atolyesi.html" />
   <style>
@@ -41,7 +41,7 @@
       outline-offset: 2px;
     }
     .topbar {
-      background: var(--plum);
+      background: linear-gradient(90deg, var(--plum-dark), var(--plum));
       color: #fff;
       padding: 12px 18px;
       display: flex;
@@ -49,6 +49,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
+      box-shadow: 0 2px 10px rgba(84, 17, 53, 0.18);
     }
     .topbar .brand {
       color: #fff;
@@ -57,11 +58,7 @@
       font-size: 18px;
       letter-spacing: -0.02em;
     }
-    .topbar nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .topbar nav { display: flex; gap: 8px; flex-wrap: wrap; }
     .topbar nav a {
       color: #fff;
       text-decoration: none;
@@ -71,51 +68,42 @@
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.14);
     }
-    .topbar nav a:hover { background: rgba(255, 255, 255, 0.25); }
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
+    .topbar nav a:hover { background: rgba(255, 255, 255, 0.26); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 20px 16px 48px; }
     .hero {
-      background: linear-gradient(135deg, #fff 0%, #fdf3f8 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #fdf2f7 65%, #f6e7f0 100%);
       border: 1px solid var(--plum-border);
-      border-radius: 18px;
-      padding: 22px;
+      border-radius: 20px;
+      padding: 22px 24px;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 18px;
       align-items: center;
       margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(118, 28, 76, 0.05);
     }
     .hero h1 {
       margin: 0 0 8px;
       font-size: clamp(22px, 3.2vw, 32px);
       color: var(--plum-dark);
-      line-height: 1.2;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
     }
     .hero p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; }
-    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .grade-btn {
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+    .grade-btn, .diff-btn {
       border: 1.5px solid var(--plum-border);
       background: #fff;
       color: var(--plum-dark);
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       cursor: pointer;
     }
-    .grade-btn.active {
-      background: var(--plum);
-      color: #fff;
-      border-color: var(--plum);
-    }
-    .stat-box {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .grade-btn.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+    .diff-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .stat-box { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .stat-card {
       background: #fff;
       border: 1px solid var(--plum-border);
@@ -123,18 +111,9 @@
       padding: 12px;
       text-align: center;
     }
-    .stat-card strong {
-      display: block;
-      font-size: 22px;
-      color: var(--plum);
-    }
+    .stat-card strong { display: block; font-size: 22px; color: var(--plum); }
     .stat-card span { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
     .tab-btn {
       border: 1.5px solid var(--plum-border);
       background: #fff;
@@ -145,24 +124,20 @@
       font-size: 14px;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: var(--plum);
-      color: #fff;
-      border-color: var(--plum);
-    }
+    .tab-btn.active { background: var(--plum); color: #fff; border-color: var(--plum); }
     .panel { display: none; }
     .panel.active { display: block; }
     .card {
       background: var(--card);
       border: 1px solid var(--plum-border);
-      border-radius: 16px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 14px rgba(118, 28, 76, 0.04);
+      box-shadow: 0 4px 16px rgba(118, 28, 76, 0.04);
     }
     .topic-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 16px;
     }
@@ -170,19 +145,29 @@
       border: 1.5px solid var(--plum-border);
       background: #fff;
       border-radius: 14px;
-      padding: 12px;
+      padding: 11px 12px;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
     }
-    .topic-btn:hover { border-color: var(--plum); background: var(--plum-soft); }
+    .topic-btn:hover { border-color: var(--plum); background: var(--plum-soft); transform: translateY(-1px); }
     .topic-btn.active {
       border-color: var(--plum);
       background: var(--plum-soft);
-      box-shadow: 0 0 0 2px rgba(118, 28, 76, 0.15);
+      box-shadow: 0 0 0 2px rgba(118, 28, 76, 0.16);
     }
-    .topic-btn strong { display: block; font-size: 14px; color: var(--plum-dark); margin-bottom: 3px; }
-    .topic-btn small { font-size: 12px; color: var(--muted); }
+    .topic-btn strong { font-size: 13.5px; color: var(--plum-dark); }
+    .topic-btn small { font-size: 11.5px; color: var(--muted); line-height: 1.3; }
+    .topic-btn .t-meta {
+      margin-top: auto;
+      padding-top: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--teal);
+    }
     .stage-header {
       display: flex;
       justify-content: space-between;
@@ -195,7 +180,7 @@
     }
     .badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -205,21 +190,17 @@
     }
     .badge.warn { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
     .badge.ok { background: var(--teal-soft); color: var(--teal); border-color: #a7f3d0; }
-    .prompt-text {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink);
-      margin: 0 0 12px;
-    }
+    .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    .prompt-text { font-size: 16.5px; font-weight: 700; color: var(--ink); margin: 0 0 12px; }
     .stimulus-box {
       background: #fdf9fb;
       border: 1.5px dashed var(--plum-border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 16px;
+      padding: 18px;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 170px;
+      min-height: 180px;
       margin-bottom: 16px;
     }
     .options-grid {
@@ -231,15 +212,21 @@
       background: #fff;
       border: 2px solid var(--plum-border);
       border-radius: 14px;
-      padding: 10px;
+      padding: 12px 10px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      transition: transform 0.1s, border-color 0.15s;
+      justify-content: center;
+      gap: 8px;
+      min-height: 110px;
+      transition: transform 0.1s, border-color 0.15s, box-shadow 0.15s;
     }
-    .opt-btn:hover:not(:disabled) { border-color: var(--plum); transform: translateY(-1px); }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--plum);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(118, 28, 76, 0.1);
+    }
     .opt-btn .opt-lbl {
       font-weight: 800;
       font-size: 13px;
@@ -296,7 +283,7 @@
     }
     .report-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
       margin: 14px 0;
     }
@@ -312,6 +299,23 @@
       cursor: pointer;
     }
     .obs-item input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--plum); }
+    .sim-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .sim-option {
+      border: 1.5px solid var(--plum-border);
+      border-radius: 16px;
+      padding: 18px;
+      background: #fdf9fb;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sim-option h3 { margin: 0; color: var(--plum-dark); font-size: 17px; }
+    .sim-option p { margin: 0; font-size: 13.5px; color: var(--muted); }
     .notice {
       background: var(--amber-soft);
       border: 1px solid #fde68a;
@@ -320,6 +324,9 @@
       padding: 12px 14px;
       font-size: 13px;
       margin-top: 14px;
+    }
+    @media (max-width: 960px) {
+      .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 780px) {
       .hero { grid-template-columns: 1fr; }
@@ -334,7 +341,7 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="index.html">KapsaRota · BİLSEM Atölyesi</a>
+    <a class="brand" href="index.html">KapsaRota · BİLSEM Zekâ Atölyesi</a>
     <nav aria-label="Ana gezinme">
       <a href="index.html">Ana Sayfa</a>
       <a href="otomatik-bep-olusturucu.html">BEP / ZEP Hazırla</a>
@@ -347,12 +354,19 @@
     <section class="hero">
       <div>
         <h1>BİLSEM Hazırlık &amp; Zekâ Atölyesi</h1>
-        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için sınırsız SVG görsel akıl yürütme alıştırmaları, süreli <strong>MEB Tablet Simülasyonu</strong>, <strong>Hata Defteri</strong>, <strong>Veli Gelişim Karnesi</strong> ve öğretmenler için <strong>BİLSEM Aday Gösterme Gözlem Formu</strong>.</p>
+        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>10 farklı BİLSEM alanında sınırsız SVG soru motoru</strong>, adaptif zorluk, <strong>25 ve 52 soruluk MEB Tablet Simülasyonu</strong>, Hata Defteri, 10 Alanlık Veli Karnesi ve Öğretmen Gözlem Formu.</p>
         <div class="pill-row" role="group" aria-label="Sınıf düzeyi seçimi">
-          <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıf Düzeyi:</span>
+          <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıf:</span>
           <button type="button" class="grade-btn" data-grade="1">1. Sınıf</button>
           <button type="button" class="grade-btn active" data-grade="2">2. Sınıf</button>
           <button type="button" class="grade-btn" data-grade="3">3. Sınıf</button>
+        </div>
+        <div class="pill-row" role="group" aria-label="Zorluk düzeyi seçimi">
+          <span style="font-size:13px;font-weight:700;color:var(--teal);">Zorluk:</span>
+          <button type="button" class="diff-btn active" data-diff="adaptive">⚡ Adaptif</button>
+          <button type="button" class="diff-btn" data-diff="1">Kolay</button>
+          <button type="button" class="diff-btn" data-diff="2">Orta</button>
+          <button type="button" class="diff-btn" data-diff="3">Zor</button>
         </div>
       </div>
       <div class="stat-box" aria-label="Öğrenci istatistikleri">
@@ -363,31 +377,26 @@
     </section>
 
     <div class="tabs no-print" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="practice">🧩 Konu Bazlı Alıştırma</button>
-      <button type="button" class="tab-btn" data-tab="sim">📱 MEB Tablet Simülasyonu</button>
+      <button type="button" class="tab-btn active" data-tab="practice">🧩 10 Alanlı Alıştırma Stüdyosu</button>
+      <button type="button" class="tab-btn" data-tab="sim">📱 MEB Tablet Simülasyonu (25 / 52 Soru)</button>
       <button type="button" class="tab-btn" data-tab="report">📊 Hata Defteri &amp; Veli Karnesi</button>
       <button type="button" class="tab-btn" data-tab="teacher">👩‍🏫 Öğretmen &amp; PDR BİLSEM Rehberi</button>
     </div>
 
-    <!-- 1. KONU BAZLI ALIŞTIRMA -->
+    <!-- 1. 10 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
-      <div class="topic-grid" id="topicGrid">
-        <button type="button" class="topic-btn active" data-topic="matrix"><strong>1. Görsel Matris</strong><small>Satır/sütun şekil &amp; renk kuralı</small></button>
-        <button type="button" class="topic-btn" data-topic="pattern"><strong>2. Örüntü &amp; Dizi</strong><small>Periyodik sıralama &amp; eksik halka</small></button>
-        <button type="button" class="topic-btn" data-topic="odd"><strong>3. Farklı Olanı Bul</strong><small>Sınıflama &amp; ortak özellik analizi</small></button>
-        <button type="button" class="topic-btn" data-topic="cipher"><strong>4. Şifreleme</strong><small>Sembol–şekil eşleştirme mantığı</small></button>
-        <button type="button" class="topic-btn" data-topic="memory"><strong>5. Görsel Hafıza</strong><small>Kısa süreli konum &amp; şekil belleği</small></button>
-        <button type="button" class="topic-btn" data-topic="symmetry"><strong>6. Yansıma &amp; Dikkat</strong><small>Ayna simetrisi &amp; yön algısı</small></button>
-      </div>
+      <div class="topic-grid" id="topicGrid"></div>
 
       <div class="card">
         <div class="stage-header">
-          <div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <span class="badge" id="prTopicBadge">Görsel Matris</span>
-            <span class="badge ok" id="prLevelBadge">2. Sınıf · Orta</span>
+            <span class="badge ok" id="prLevelBadge">2. Sınıf · Adaptif</span>
+            <span class="badge amber" id="prQCounter">Soru #1</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn secondary" id="btnNextPractice">Yeni Soru Üret ↻</button>
+            <button type="button" class="btn secondary" id="btnRandomTopic">🎲 Karma Soru</button>
+            <button type="button" class="btn" id="btnNextPractice">Yeni Soru Üret ↻</button>
           </div>
         </div>
         <p class="prompt-text" id="prPrompt">Soru yükleniyor...</p>
@@ -401,22 +410,31 @@
     <section id="tab-sim" class="panel">
       <div class="card" id="simIntro">
         <h2 style="margin-top:0;color:var(--plum-dark);">📱 MEB BİLSEM Tablet Sınavı Simülasyonu</h2>
-        <p style="color:var(--muted);">Gerçek BİLSEM ön değerlendirme tablet uygulamasına benzer şekilde <strong>geri dönüşsüz akış</strong> ve <strong>soru başına süre sayacı</strong> (son 10 saniyede uyarı) ile 6 alandan karma sorular gelir. Sınav sonunda detaylı alan karnesi oluşturulur.</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;">
-          <button type="button" class="btn" id="btnStartMini">⚡ Mini Deneme Başlat (12 Soru · ~8 dk)</button>
-          <button type="button" class="btn teal" id="btnStartFull">🎯 Tam Deneme Başlat (24 Soru · ~16 dk)</button>
+        <p style="color:var(--muted);">Gerçek BİLSEM ön değerlendirme tablet uygulamasına benzer şekilde <strong>geri dönüşsüz akış</strong> ve <strong>soru başına 40 sn sayaç</strong> (son 10 saniyede kırmızı uyarı) ile 10 alandan dengeli karma sorular gelir.</p>
+        <div class="sim-cards">
+          <div class="sim-option">
+            <h3>⚡ Mini Deneme (25 Soru)</h3>
+            <p>10 farklı alandan karma 25 soru · Ortalama 12–15 dakika · Hızlı seviye tespiti ve alan bazlı karne.</p>
+            <button type="button" class="btn" id="btnStartMini" style="margin-top:auto;">25 Soruluk Mini Denemeyi Başlat →</button>
+          </div>
+          <div class="sim-option" style="border-color:var(--teal);background:#f4fbfa;">
+            <h3 style="color:var(--teal);">🎯 Tam MEB Tablet Simülasyonu (3 Isınma + 49 Soru)</h3>
+            <p>Toplam <strong>52 soru</strong>: İlk 3 soru puan dışı ısınma, ardından 49 değerlendirme sorusu. Gerçek sınav dayanıklılığı ve dikkat testi.</p>
+            <button type="button" class="btn teal" id="btnStartFull" style="margin-top:auto;">52 Soruluk Tam Simülasyonu Başlat →</button>
+          </div>
         </div>
       </div>
 
       <div class="card" id="simStage" style="display:none;">
         <div class="stage-header">
-          <div>
-            <span class="badge" id="simProgress">Soru 1 / 12</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="badge" id="simProgress">Soru 1 / 25</span>
+            <span class="badge ok" id="simPhaseBadge">Değerlendirme</span>
             <span class="badge" id="simTopicLbl">Karma</span>
           </div>
-          <div>
+          <div style="display:flex;gap:8px;align-items:center;">
             <span class="badge" id="simTimer">⏱️ 40 sn</span>
-            <button type="button" class="btn secondary" id="btnAbortSim" style="padding:5px 10px;font-size:12px;">Bitir</button>
+            <button type="button" class="btn secondary" id="btnAbortSim" style="padding:5px 10px;font-size:12px;">Sınavı Bitir</button>
           </div>
         </div>
         <div class="progress-bar"><div id="simBar" style="width:0%"></div></div>
@@ -428,7 +446,7 @@
       <div class="card" id="simResult" style="display:none;">
         <h2 style="margin-top:0;color:var(--plum-dark);">🏆 Simülasyon Sonuç Karnesi</h2>
         <div id="simResultBody"></div>
-        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="no-print" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="btn" id="btnSimRetry">Yeni Simülasyon Başlat</button>
           <button type="button" class="btn secondary" onclick="window.print()">🖨️ Sonucu Yazdır / PDF</button>
         </div>
@@ -439,7 +457,7 @@
     <section id="tab-report" class="panel">
       <div class="card">
         <div class="stage-header">
-          <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (6 Alan Analizi)</h2>
+          <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (10 Alan Analizi)</h2>
           <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn teal" id="btnShareWa">📲 WhatsApp Özet Paylaş</button>
             <button type="button" class="btn secondary" onclick="window.print()">🖨️ PDF / Yazdır</button>
@@ -447,6 +465,7 @@
           </div>
         </div>
         <p id="reportSummary" style="color:var(--muted);margin-top:0;"></p>
+        <div id="reportAdvice" style="display:none;padding:12px 14px;border-radius:12px;background:var(--teal-soft);border:1px solid #a7f3d0;color:#065f46;font-size:13.5px;margin-bottom:12px;"></div>
         <div class="report-grid" id="reportGrid"></div>
       </div>
 
@@ -455,7 +474,7 @@
           <h2 style="margin:0;color:var(--plum-dark);">📓 Hata Defteri</h2>
           <span class="badge warn" id="wrongCountBadge">0 Kayıtlı Hata</span>
         </div>
-        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">Yanlış yapılan soruların konusu ve mantık açıklaması burada birikir. Çocuğunuzla birlikte "Tekrar Çöz" diyerek eksik alanı pekiştirebilirsiniz.</p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">Yanlış yapılan soruların alanı ve mantık açıklaması burada birikir. Çocuğunuzla birlikte "Bu Alanda Tekrar Çöz" diyerek eksik alanı pekiştirebilirsiniz.</p>
         <div id="wrongList"></div>
       </div>
     </section>
@@ -479,7 +498,7 @@
         <h3 style="margin-top:0;color:var(--plum-dark);">📌 MEB BİLSEM Süreç Özeti (Öğretmen &amp; Veli İçin)</h3>
         <ol style="padding-left:20px;color:var(--ink);font-size:14px;line-height:1.7;">
           <li><strong>Aday Gösterme (1., 2. ve 3. Sınıf):</strong> Sınıf öğretmenleri, MEB e-Okul / BİLSEM modülü üzerinden genel zihinsel, resim veya müzik yetenek alanlarında aday gösterme işlemlerini yürütür.</li>
-          <li><strong>Ön Değerlendirme (Tablet Uygulaması):</strong> Aday gösterilen öğrenciler il/ilçe değerlendirme merkezlerinde tablet bilgisayar üzerinden görsel akıl yürütme ve dikkat temelli ön değerlendirmeye katılır.</li>
+          <li><strong>Ön Değerlendirme (Tablet Uygulaması):</strong> Aday gösterilen öğrenciler il/ilçe değerlendirme merkezlerinde tablet bilgisayar üzerinden 3 ısınma + 49 değerlendirme sorusu formatında görsel akıl yürütme ve dikkat uygulamasına katılır.</li>
           <li><strong>Bireysel Değerlendirme:</strong> Ön değerlendirme barajını geçen öğrenciler ilgili yetenek alanında (Genel Zihinsel / Resim / Müzik) bireysel değerlendirmeye alınır.</li>
           <li><strong>Zenginleştirme &amp; Destek Eğitim Odası:</strong> BİLSEM'e yerleşen veya okulda özel yetenek özellikleri gösteren öğrenciler için sınıf içi zenginleştirme etkinlikleri ve <strong>ZEP (Zenginleştirilmiş Eğitim Planı)</strong> uygulanır.</li>
         </ol>
@@ -495,17 +514,23 @@
   (function () {
     'use strict';
 
-    const STORE_KEY = 'kr_bilsem_atolye_v1';
+    const STORE_KEY = 'kr_bilsem_atolye_v2';
     const TOPICS = {
-      matrix:   { name: 'Görsel Matris',     desc: 'Satır ve sütun kurallarına göre eksik parçayı bul.' },
-      pattern:  { name: 'Örüntü & Dizi',     desc: 'Dizideki tekrar eden kuralı çöz ve sıradakini bul.' },
-      odd:      { name: 'Farklı Olanı Bul',  desc: 'Diğer üçünden kural olarak ayrılan şekli seç.' },
-      cipher:   { name: 'Şifreleme',         desc: 'Sembol–şekil eşleştirmesini çözerek yeni kodu bul.' },
-      memory:   { name: 'Görsel Hafıza',     desc: 'Kısa süre gösterilen görseli aklında tut ve doğru eşini seç.' },
-      symmetry: { name: 'Yansıma & Dikkat',  desc: 'Şeklin ayna yansımasını veya döndürülmüş hâlini bul.' }
+      matrix:   { name: '1. Görsel Matris',     short: 'Görsel Matris',     desc: 'Satır & sütun şekil/renk kuralı' },
+      pattern:  { name: '2. Örüntü & Dizi',     short: 'Örüntü & Dizi',     desc: 'Periyodik sıralama & eksik halka' },
+      analogy:  { name: '3. Analoji & İlişki',  short: 'Analoji & İlişki',  desc: 'A → B kuralını C → ? uygula' },
+      odd:      { name: '4. Farklı Olanı Bul',  short: 'Farklı Olanı Bul',  desc: 'Sınıflama & ortak özellik analizi' },
+      cubes:    { name: '5. 3B Küp Sayma',      short: '3B Küp Sayma',      desc: 'Uzamsal algı & gizli küpler' },
+      part:     { name: '6. Parça–Bütün',       short: 'Parça–Bütün',       desc: 'Eksik geometrik parçayı tamamla' },
+      symmetry: { name: '7. Yansıma & Simetri', short: 'Yansıma & Simetri', desc: 'Ayna yansıması & yön algısı' },
+      cipher:   { name: '8. Şifreleme',         short: 'Şifreleme',         desc: 'Sembol–şekil eşleştirme mantığı' },
+      memory:   { name: '9. Görsel Hafıza',     short: 'Görsel Hafıza',     desc: 'Kısa süreli konum & şekil belleği' },
+      attention:{ name: '10. Dikkat & Ayrıntı', short: 'Dikkat & Ayrıntı',  desc: 'Görsel tarama & hedef sayma' }
     };
     const COLORS = ['#761c4c', '#0f766e', '#2563eb', '#d97706', '#dc2626'];
+    const COLOR_NAMES = { '#761c4c': 'bordo', '#0f766e': 'yeşil', '#2563eb': 'mavi', '#d97706': 'turuncu', '#dc2626': 'kırmızı' };
     const SHAPES = ['circle', 'square', 'triangle', 'diamond', 'star'];
+    const SHAPE_NAMES = { circle: 'daire', square: 'kare', triangle: 'üçgen', diamond: 'eşkenar dörtgen', star: 'yıldız' };
     const LABELS = ['A', 'B', 'C', 'D'];
 
     function loadState() {
@@ -513,20 +538,28 @@
         const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
         return {
           grade: s.grade || 2,
+          diffMode: s.diffMode || 'adaptive',
+          adaptiveLvl: s.adaptiveLvl || 2,
           solved: s.solved || 0,
           correct: s.correct || 0,
           streak: s.streak || 0,
+          wrongStreak: s.wrongStreak || 0,
           byTopic: s.byTopic || {},
-          wrongs: Array.isArray(s.wrongs) ? s.wrongs.slice(0, 30) : []
+          wrongs: Array.isArray(s.wrongs) ? s.wrongs.slice(0, 40) : []
         };
       } catch (_) {
-        return { grade: 2, solved: 0, correct: 0, streak: 0, byTopic: {}, wrongs: [] };
+        return { grade: 2, diffMode: 'adaptive', adaptiveLvl: 2, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [] };
       }
     }
     let state = loadState();
+    function effectiveLevel() {
+      if (state.diffMode !== 'adaptive') return Number(state.diffMode);
+      return Math.max(1, Math.min(3, state.adaptiveLvl));
+    }
     function saveState() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {}
       renderStats();
+      renderTopicGrid();
       renderReport();
     }
 
@@ -550,7 +583,7 @@
         return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}"/>`;
       }
       if (shape === 'square') {
-        const s = r * 1.65;
+        const s = r * 1.62;
         return `<rect x="${cx - s/2}" y="${cy - s/2}" width="${s}" height="${s}" rx="4" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}"${tr}/>`;
       }
       if (shape === 'triangle') {
@@ -561,7 +594,6 @@
         const pts = `${cx},${cy - r} ${cx + r * 0.85},${cy} ${cx},${cy + r} ${cx - r * 0.85},${cy}`;
         return `<polygon points="${pts}" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}"${tr}/>`;
       }
-      // star
       let pts = [];
       for (let i = 0; i < 10; i++) {
         const rad = i % 2 === 0 ? r : r * 0.45;
@@ -570,14 +602,13 @@
       }
       return `<polygon points="${pts.join(' ')}" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}"${tr}/>`;
     }
-
     function svgBox(inner, w = 84, h = 84) {
       return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${inner}</svg>`;
     }
 
-    // --- 1. GÖRSEL MATRİS ---
-    function genMatrix(grade) {
-      const dim = grade === 1 ? 2 : 3;
+    // 1. GÖRSEL MATRİS
+    function genMatrix(lvl) {
+      const dim = lvl === 1 ? 2 : 3;
       const sh = shuffle(SHAPES).slice(0, dim);
       const col = shuffle(COLORS).slice(0, dim);
       const cell = 64, pad = 8, size = dim * cell + pad * 2;
@@ -589,80 +620,121 @@
           if (r === dim - 1 && c === dim - 1) {
             cells += `<text x="${x + (cell - 4)/2}" y="${y + (cell - 4)/2 + 9}" text-anchor="middle" font-size="26" font-weight="800" fill="#761c4c">?</text>`;
           } else {
-            const shape = sh[r];
-            const color = col[c];
-            const hollow = grade === 3 && ((r + c) % 2 === 1);
-            cells += shapePath(shape, x + (cell - 4)/2, y + (cell - 4)/2, 18, color, 0, hollow);
+            const hollow = lvl === 3 && ((r + c) % 2 === 1);
+            cells += shapePath(sh[r], x + (cell - 4)/2, y + (cell - 4)/2, 18, col[c], 0, hollow);
           }
         }
       }
       const ansShape = sh[dim - 1], ansCol = col[dim - 1];
-      const ansHollow = grade === 3 && (((dim - 1) + (dim - 1)) % 2 === 1);
+      const ansHollow = lvl === 3 && (((dim - 1) + (dim - 1)) % 2 === 1);
       const correctSvg = svgBox(shapePath(ansShape, 42, 42, 24, ansCol, 0, ansHollow));
       const distractors = [
         svgBox(shapePath(sh[0], 42, 42, 24, ansCol, 0, ansHollow)),
         svgBox(shapePath(ansShape, 42, 42, 24, col[0], 0, ansHollow)),
         svgBox(shapePath(sh[1 % dim], 42, 42, 24, col[1 % dim], 0, !ansHollow))
       ];
-      const opts = shuffle([{ svg: correctSvg, ok: true }, ...distractors.map(svg => ({ svg, ok: false }))]);
       return {
         topic: 'matrix',
         prompt: 'Matristeki satır ve sütun kuralına göre "?" yerine hangi şekil gelmelidir?',
         stimulus: `<svg viewBox="0 0 ${size} ${size}" width="${Math.min(240, size + 20)}" height="${Math.min(240, size + 20)}">${cells}</svg>`,
-        options: opts,
-        explanation: 'Her satırda aynı şekil, her sütunda ise aynı renk kullanılıyor.' + (grade === 3 ? ' Ayrıca dolu/boş deseni çapraz olarak değişiyor.' : '')
+        options: shuffle([{ svg: correctSvg, ok: true }, ...distractors.map(svg => ({ svg, ok: false }))]),
+        explanation: 'Her satırda aynı şekil, her sütunda ise aynı renk yer alır.' + (lvl === 3 ? ' Dolu/boş deseni çapraz olarak değişir.' : '')
       };
     }
 
-    // --- 2. ÖRÜNTÜ & DİZİ ---
-    function genPattern(grade) {
-      const len = grade === 1 ? 2 : 3;
+    // 2. ÖRÜNTÜ & DİZİ
+    function genPattern(lvl) {
+      const len = lvl === 1 ? 2 : 3;
       const sh = shuffle(SHAPES).slice(0, len);
       const col = shuffle(COLORS).slice(0, len);
-      const total = grade === 1 ? 5 : 6;
+      const total = lvl === 1 ? 5 : 6;
       const stepW = 58, w = (total + 1) * stepW + 12, h = 76;
       let inner = '';
       for (let i = 0; i < total; i++) {
         const x = 8 + i * stepW;
         inner += `<rect x="${x}" y="8" width="50" height="60" rx="10" fill="#fff" stroke="#d8bfd0" stroke-width="1.5"/>`;
-        inner += shapePath(sh[i % len], x + 25, 38, 16, col[i % len], grade === 3 ? (i * 45) % 180 : 0, false);
+        inner += shapePath(sh[i % len], x + 25, 38, 16, col[i % len], lvl === 3 ? (i * 45) % 180 : 0, false);
       }
       const qx = 8 + total * stepW;
       inner += `<rect x="${qx}" y="8" width="50" height="60" rx="10" fill="#fdf4f8" stroke="#761c4c" stroke-width="2" stroke-dasharray="4 3"/>`;
       inner += `<text x="${qx + 25}" y="46" text-anchor="middle" font-size="24" font-weight="800" fill="#761c4c">?</text>`;
       const ansIdx = total % len;
-      const ansRot = grade === 3 ? (total * 45) % 180 : 0;
-      const correctSvg = svgBox(shapePath(sh[ansIdx], 42, 42, 22, col[ansIdx], ansRot, false));
-      const d1 = svgBox(shapePath(sh[(ansIdx + 1) % len], 42, 42, 22, col[ansIdx], ansRot, false));
-      const d2 = svgBox(shapePath(sh[ansIdx], 42, 42, 22, col[(ansIdx + 1) % len], ansRot, false));
-      const d3 = svgBox(shapePath(sh[(ansIdx + 1) % len], 42, 42, 22, col[(ansIdx + 1) % len], (ansRot + 90) % 180, true));
+      const ansRot = lvl === 3 ? (total * 45) % 180 : 0;
       return {
         topic: 'pattern',
         prompt: 'Örüntüdeki sırayı takip ettiğimizde "?" kutusuna hangi şekil gelmelidir?',
         stimulus: `<svg viewBox="0 0 ${w} ${h}" style="max-width:100%;height:auto;" width="${w}" height="${h}">${inner}</svg>`,
-        options: shuffle([{ svg: correctSvg, ok: true }, { svg: d1, ok: false }, { svg: d2, ok: false }, { svg: d3, ok: false }]),
-        explanation: `Dizi her ${len} adımda bir aynı şekil ve renk sırasıyla tekrar ediyor. Sıradaki adım ${ansIdx + 1}. öğeye karşılık gelir.`
+        options: shuffle([
+          { svg: svgBox(shapePath(sh[ansIdx], 42, 42, 22, col[ansIdx], ansRot, false)), ok: true },
+          { svg: svgBox(shapePath(sh[(ansIdx + 1) % len], 42, 42, 22, col[ansIdx], ansRot, false)), ok: false },
+          { svg: svgBox(shapePath(sh[ansIdx], 42, 42, 22, col[(ansIdx + 1) % len], ansRot, false)), ok: false },
+          { svg: svgBox(shapePath(sh[(ansIdx + 1) % len], 42, 42, 22, col[(ansIdx + 1) % len], (ansRot + 90) % 180, true)), ok: false }
+        ]),
+        explanation: `Dizi her ${len} adımda bir aynı şekil ve renk sırasıyla tekrar ediyor.`
       };
     }
 
-    // --- 3. FARKLI OLANI BUL ---
-    function genOdd(grade) {
+    // 3. ANALOJİ & İLİŞKİ (A → B ise C → ?)
+    function genAnalogy(lvl) {
+      const sh = shuffle(SHAPES).slice(0, 2);
+      const col = shuffle(COLORS).slice(0, 2);
+      const rule = pick(['hollow', 'double', 'color']);
+      let aSvg, bSvg, cSvg, ansSvg, d1, d2, d3, exp;
+      if (rule === 'hollow') {
+        aSvg = svgBox(shapePath(sh[0], 42, 42, 24, col[0], 0, false), 72, 72);
+        bSvg = svgBox(shapePath(sh[0], 42, 42, 24, col[0], 0, true), 72, 72);
+        cSvg = svgBox(shapePath(sh[1], 42, 42, 24, col[1], 0, false), 72, 72);
+        ansSvg = svgBox(shapePath(sh[1], 42, 42, 24, col[1], 0, true));
+        d1 = svgBox(shapePath(sh[1], 42, 42, 24, col[1], 0, false));
+        d2 = svgBox(shapePath(sh[0], 42, 42, 24, col[1], 0, true));
+        d3 = svgBox(shapePath(sh[1], 42, 42, 24, col[0], 0, true));
+        exp = 'İlk ilişkide dolu şekil, aynı renkte içi boş hâle dönüşmüştür. Aynı kural ikinci şekle uygulanır.';
+      } else if (rule === 'double') {
+        aSvg = svgBox(shapePath(sh[0], 42, 42, 22, col[0], 0, false), 72, 72);
+        bSvg = svgBox(shapePath(sh[0], 24, 42, 14, col[0], 0, false) + shapePath(sh[0], 60, 42, 14, col[0], 0, false), 72, 72);
+        cSvg = svgBox(shapePath(sh[1], 42, 42, 22, col[1], 0, false), 72, 72);
+        ansSvg = svgBox(shapePath(sh[1], 24, 42, 15, col[1], 0, false) + shapePath(sh[1], 60, 42, 15, col[1], 0, false));
+        d1 = svgBox(shapePath(sh[1], 42, 42, 15, col[1], 0, false));
+        d2 = svgBox(shapePath(sh[0], 24, 42, 15, col[1], 0, false) + shapePath(sh[0], 60, 42, 15, col[1], 0, false));
+        d3 = svgBox(shapePath(sh[1], 24, 42, 15, col[0], 0, false) + shapePath(sh[1], 60, 42, 15, col[0], 0, false));
+        exp = 'İlk ilişkide tek büyük şekil, yan yana iki küçük şekle dönüşmüştür.';
+      } else {
+        aSvg = svgBox(shapePath(sh[0], 42, 42, 24, col[0], 0, false), 72, 72);
+        bSvg = svgBox(shapePath(sh[0], 42, 42, 24, col[1], 0, false), 72, 72);
+        cSvg = svgBox(shapePath(sh[1], 42, 42, 24, col[0], 0, false), 72, 72);
+        ansSvg = svgBox(shapePath(sh[1], 42, 42, 24, col[1], 0, false));
+        d1 = svgBox(shapePath(sh[1], 42, 42, 24, col[0], 0, false));
+        d2 = svgBox(shapePath(sh[0], 42, 42, 24, col[1], 0, false));
+        d3 = svgBox(shapePath(sh[1], 42, 42, 24, col[1], 0, true));
+        exp = 'İlk ilişkide şekil sabit kalıp rengi değişmiştir. Aynı renk değişimi ikinci şekle uygulanır.';
+      }
+      const stim = `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <div style="display:flex;align-items:center;gap:6px;background:#fff;padding:8px 12px;border-radius:12px;border:1px solid #d8bfd0;">${aSvg}<strong style="font-size:22px;color:#761c4c;">→</strong>${bSvg}</div>
+        <strong style="font-size:18px;color:#665161;">ise</strong>
+        <div style="display:flex;align-items:center;gap:6px;background:#fff;padding:8px 12px;border-radius:12px;border:1px solid #d8bfd0;">${cSvg}<strong style="font-size:22px;color:#761c4c;">→</strong><div style="width:64px;height:64px;border:2px dashed #761c4c;border-radius:10px;display:grid;place-items:center;font-size:26px;font-weight:800;color:#761c4c;">?</div></div>
+      </div>`;
+      return {
+        topic: 'analogy',
+        prompt: 'İlk iki şekil arasındaki ilişkiyi bulun ve aynı kuralı "?" yerine uygulayın:',
+        stimulus: stim,
+        options: shuffle([{ svg: ansSvg, ok: true }, { svg: d1, ok: false }, { svg: d2, ok: false }, { svg: d3, ok: false }]),
+        explanation: exp
+      };
+    }
+
+    // 4. FARKLI OLANI BUL
+    function genOdd(lvl) {
       const baseShape = pick(SHAPES);
       const otherShape = pick(SHAPES.filter(s => s !== baseShape));
       const col = shuffle(COLORS).slice(0, 4);
-      const mode = grade === 1 ? 'shape' : pick(['shape', 'hollow', 'dot']);
+      const mode = lvl === 1 ? 'shape' : pick(['shape', 'hollow', 'dot']);
       const opts = [];
       for (let i = 0; i < 4; i++) {
         const isOdd = i === 0;
         let inner = '';
-        if (mode === 'shape') {
-          inner = shapePath(isOdd ? otherShape : baseShape, 42, 42, 24, col[i], 0, false);
-        } else if (mode === 'hollow') {
-          inner = shapePath(baseShape, 42, 42, 24, col[i], 0, isOdd);
-        } else {
-          inner = shapePath(baseShape, 42, 42, 24, col[i], 0, false) +
-            `<circle cx="42" cy="42" r="6" fill="${isOdd ? '#111' : '#fff'}"/>`;
-        }
+        if (mode === 'shape') inner = shapePath(isOdd ? otherShape : baseShape, 42, 42, 24, col[i], 0, false);
+        else if (mode === 'hollow') inner = shapePath(baseShape, 42, 42, 24, col[i], 0, isOdd);
+        else inner = shapePath(baseShape, 42, 42, 24, col[i], 0, false) + `<circle cx="42" cy="42" r="6" fill="${isOdd ? '#111' : '#fff'}"/>`;
         opts.push({ svg: svgBox(inner), ok: isOdd });
       }
       const expMap = {
@@ -679,85 +751,102 @@
       };
     }
 
-    // --- 4. ŞİFRELEME ---
-    function genCipher(grade) {
-      const sh = shuffle(SHAPES).slice(0, 3);
-      const col = shuffle(COLORS).slice(0, 3);
-      const syms = shuffle(['★', '▲', '●', '◆', '■', '✦']).slice(0, 3);
-      const nums = shuffle(['1', '2', '3', '4', '5', '6']).slice(0, 3);
-      const useNum = grade >= 2;
-      const tokens = useNum ? nums : syms;
-      const targetOrder = shuffle([0, 1, 2]);
-      let keyHtml = '<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;align-items:center;">';
-      for (let i = 0; i < 3; i++) {
-        keyHtml += `<div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #d8bfd0;border-radius:10px;padding:6px 10px;">
-          ${svgBox(shapePath(sh[i], 22, 22, 14, col[i], 0, false), 44, 44)}
-          <span style="font-weight:800;font-size:18px;color:#761c4c;">= ${tokens[i]}</span>
-        </div>`;
-      }
-      keyHtml += '</div>';
-      const targetStr = targetOrder.map(i => tokens[i]).join('  -  ');
-      const stim = `<div>${keyHtml}<div style="margin-top:14px;text-align:center;font-size:20px;font-weight:800;color:#541135;letter-spacing:2px;">ŞİFRE: ${targetStr}</div></div>`;
-
-      function seqSvg(order) {
-        let s = '';
-        order.forEach((idx, pos) => {
-          s += shapePath(sh[idx], 22 + pos * 34, 34, 13, col[idx], 0, false);
-        });
-        return `<svg viewBox="0 0 112 68" width="112" height="68" aria-hidden="true">${s}</svg>`;
-      }
-      const d1 = [targetOrder[1], targetOrder[0], targetOrder[2]];
-      const d2 = [targetOrder[0], targetOrder[2], targetOrder[1]];
-      const d3 = [targetOrder[2], targetOrder[1], targetOrder[0]];
-      return {
-        topic: 'cipher',
-        prompt: 'Yukarıdaki şifre anahtarına göre verilen kod hangi şekil dizisine karşılık gelir?',
-        stimulus: stim,
-        options: shuffle([
-          { svg: seqSvg(targetOrder), ok: true },
-          { svg: seqSvg(d1), ok: false },
-          { svg: seqSvg(d2), ok: false },
-          { svg: seqSvg(d3), ok: false }
-        ]),
-        explanation: `Her sembol/sayıyı yukarıdaki anahtardan sırayla eşleştirdiğimizde doğru sıralama soldan sağa ${targetStr} kodunu verir.`
-      };
+    // 5. 3B KÜP SAYMA (İZOMETRİK SVG)
+    function drawIsoCube(x, y, z, ox, oy, s) {
+      const px = ox + (x - y) * s * 0.866;
+      const py = oy + (x + y) * s * 0.5 - z * s;
+      const top = `${px},${py - s} ${px + s*0.866},${py - s*0.5} ${px},${py} ${px - s*0.866},${py - s*0.5}`;
+      const left = `${px - s*0.866},${py - s*0.5} ${px},${py} ${px},${py + s} ${px - s*0.866},${py + s*0.5}`;
+      const right = `${px + s*0.866},${py - s*0.5} ${px},${py} ${px},${py + s} ${px + s*0.866},${py + s*0.5}`;
+      return `<polygon points="${top}" fill="#f3d5e5" stroke="#761c4c" stroke-width="1.3"/>
+              <polygon points="${left}" fill="#c97aa5" stroke="#761c4c" stroke-width="1.3"/>
+              <polygon points="${right}" fill="#9b3d70" stroke="#761c4c" stroke-width="1.3"/>`;
     }
-
-    // --- 5. GÖRSEL HAFIZA ---
-    function genMemory(grade) {
-      const count = grade === 1 ? 2 : 3;
-      const sh = shuffle(SHAPES).slice(0, count);
-      const col = shuffle(COLORS).slice(0, count);
-      function cardSvg(shapesArr, colsArr) {
-        let inner = '';
-        const step = 110 / count;
-        for (let i = 0; i < count; i++) {
-          inner += shapePath(shapesArr[i], step * i + step / 2, 36, 15, colsArr[i], 0, false);
+    function genCubes(lvl) {
+      const cols = lvl === 1 ? 2 : 3;
+      const rows = 2;
+      const maxH = lvl === 1 ? 2 : 3;
+      const heights = [];
+      let total = 0;
+      for (let x = 0; x < cols; x++) {
+        heights[x] = [];
+        for (let y = 0; y < rows; y++) {
+          const h = 1 + rand(maxH);
+          heights[x][y] = h;
+          total += h;
         }
-        return `<svg viewBox="0 0 110 72" width="110" height="72" aria-hidden="true">${inner}</svg>`;
       }
-      const correctSvg = cardSvg(sh, col);
-      const d1 = cardSvg(sh.slice().reverse(), col);
-      const d2 = cardSvg(sh, col.slice().reverse());
-      const d3 = cardSvg([sh[1 % count], sh[0], ...(sh.slice(2))], [col[0], col[1 % count], ...(col.slice(2))]);
+      // Painter's algorithm: back to front (x+y ascending, then z ascending)
+      let cubesSvg = '';
+      for (let x = 0; x < cols; x++) {
+        for (let y = 0; y < rows; y++) {
+          for (let z = 0; z < heights[x][y]; z++) {
+            cubesSvg += drawIsoCube(x, y, z, 110, 95, 22);
+          }
+        }
+      }
+      const choices = new Set([total]);
+      while (choices.size < 4) {
+        const cand = total + pick([-2, -1, 1, 2, 3]);
+        if (cand > 1) choices.add(cand);
+      }
+      const opts = shuffle([...choices]).map(num => ({
+        svg: `<div style="font-size:26px;font-weight:800;color:#761c4c;">${num} Küp</div>`,
+        ok: num === total
+      }));
       return {
-        topic: 'memory',
-        isMemory: true,
-        memoryMs: grade === 1 ? 5000 : 4000,
-        prompt: 'Ekranda gösterilen şekil sırasını dikkatle aklında tut! Süre bitince aynısını seç.',
-        stimulus: correctSvg,
-        options: shuffle([
-          { svg: correctSvg, ok: true },
-          { svg: d1, ok: false },
-          { svg: d2, ok: false },
-          { svg: d3, ok: false }
-        ]),
-        explanation: 'Görsel hafıza sorularında şekilleri soldan sağa hem biçim hem renk olarak gruplayarak hatırlamak doğruluğu artırır.'
+        topic: 'cubes',
+        prompt: 'Şekildeki yapıda (görünmeyen alt küpler dahil) TOPLAM kaç adet birim küp vardır?',
+        stimulus: `<svg viewBox="0 0 220 170" width="220" height="170">${cubesSvg}</svg>`,
+        options: opts,
+        explanation: `Her sütundaki küp yüksekliklerini tek tek toplayıp (alttaki görünmeyen destek küpleriyle birlikte) saydığımızda toplam ${total} birim küp elde edilir.`
       };
     }
 
-    // --- 6. YANSIMA & DİKKAT ---
-    function genSymmetry(grade) {
+    // 6. PARÇA–BÜTÜN
+    function genPart(lvl) {
+      const col = pick(COLORS);
+      const cutType = pick(['corner', 'notch', 'circle']);
+      let mainSvg = '', ansSvg = '', d1 = '', d2 = '', d3 = '';
+      if (cutType === 'corner') {
+        mainSvg = `<svg viewBox="0 0 120 120" width="120" height="120">
+          <path d="M15,15 H105 V65 H65 V105 H15 Z" fill="${col}" stroke="#221420" stroke-width="2"/>
+          <rect x="65" y="65" width="40" height="40" fill="none" stroke="#761c4c" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>`;
+        ansSvg = svgBox(`<rect x="22" y="22" width="40" height="40" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+        d1 = svgBox(`<polygon points="42,18 66,64 18,64" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+        d2 = svgBox(`<circle cx="42" cy="42" r="22" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+        d3 = svgBox(`<rect x="14" y="30" width="56" height="24" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+      } else if (cutType === 'notch') {
+        mainSvg = `<svg viewBox="0 0 120 120" width="120" height="120">
+          <path d="M15,15 H105 V105 H15 V80 L45,60 L15,40 Z" fill="${col}" stroke="#221420" stroke-width="2"/>
+          <polygon points="15,40 45,60 15,80" fill="none" stroke="#761c4c" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>`;
+        ansSvg = svgBox(`<polygon points="24,20 60,42 24,64" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+        d1 = svgBox(`<polygon points="60,20 24,42 60,64" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+        d2 = svgBox(`<rect x="24" y="24" width="36" height="36" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+        d3 = svgBox(`<circle cx="42" cy="42" r="20" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+      } else {
+        mainSvg = `<svg viewBox="0 0 120 120" width="120" height="120">
+          <rect x="15" y="15" width="90" height="90" rx="8" fill="${col}" stroke="#221420" stroke-width="2"/>
+          <circle cx="60" cy="60" r="24" fill="#fdf9fb" stroke="#761c4c" stroke-width="2" stroke-dasharray="4 3"/>
+        </svg>`;
+        ansSvg = svgBox(`<circle cx="42" cy="42" r="24" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+        d1 = svgBox(`<rect x="20" y="20" width="44" height="44" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+        d2 = svgBox(`<polygon points="42,16 66,64 18,64" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+        d3 = svgBox(`<ellipse cx="42" cy="42" rx="28" ry="14" fill="${col}" stroke="#221420" stroke-width="2"/>`);
+      }
+      return {
+        topic: 'part',
+        prompt: 'Büyük şekildeki boş (kesikli) alanı tam olarak tamamlayan eksik parça hangisidir?',
+        stimulus: mainSvg,
+        options: shuffle([{ svg: ansSvg, ok: true }, { svg: d1, ok: false }, { svg: d2, ok: false }, { svg: d3, ok: false }]),
+        explanation: 'Eksik parçanın kenar biçimini ve yönünü kesikli boşlukla birebir eşleştirdiğimizde doğru tamamlayıcı parça ortaya çıkar.'
+      };
+    }
+
+    // 7. YANSIMA & SİMETRİ
+    function genSymmetry(lvl) {
       const col1 = pick(COLORS);
       const col2 = pick(COLORS.filter(c => c !== col1));
       function asymSvg(flipX, flipY, swapCol) {
@@ -789,18 +878,147 @@
       };
     }
 
-    const GENERATORS = { matrix: genMatrix, pattern: genPattern, odd: genOdd, cipher: genCipher, memory: genMemory, symmetry: genSymmetry };
+    // 8. ŞİFRELEME
+    function genCipher(lvl) {
+      const sh = shuffle(SHAPES).slice(0, 3);
+      const col = shuffle(COLORS).slice(0, 3);
+      const syms = shuffle(['★', '▲', '●', '◆', '■', '✦']).slice(0, 3);
+      const nums = shuffle(['1', '2', '3', '4', '5', '6']).slice(0, 3);
+      const tokens = lvl >= 2 ? nums : syms;
+      const targetOrder = shuffle([0, 1, 2]);
+      let keyHtml = '<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;">';
+      for (let i = 0; i < 3; i++) {
+        keyHtml += `<div style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #d8bfd0;border-radius:10px;padding:6px 10px;">
+          ${svgBox(shapePath(sh[i], 22, 22, 14, col[i], 0, false), 44, 44)}
+          <span style="font-weight:800;font-size:18px;color:#761c4c;">= ${tokens[i]}</span>
+        </div>`;
+      }
+      keyHtml += '</div>';
+      const targetStr = targetOrder.map(i => tokens[i]).join('  -  ');
+      const stim = `<div>${keyHtml}<div style="margin-top:14px;text-align:center;font-size:20px;font-weight:800;color:#541135;letter-spacing:2px;">ŞİFRE: ${targetStr}</div></div>`;
+      function seqSvg(order) {
+        let s = '';
+        order.forEach((idx, pos) => { s += shapePath(sh[idx], 22 + pos * 34, 34, 13, col[idx], 0, false); });
+        return `<svg viewBox="0 0 112 68" width="112" height="68" aria-hidden="true">${s}</svg>`;
+      }
+      return {
+        topic: 'cipher',
+        prompt: 'Yukarıdaki şifre anahtarına göre verilen kod hangi şekil dizisine karşılık gelir?',
+        stimulus: stim,
+        options: shuffle([
+          { svg: seqSvg(targetOrder), ok: true },
+          { svg: seqSvg([targetOrder[1], targetOrder[0], targetOrder[2]]), ok: false },
+          { svg: seqSvg([targetOrder[0], targetOrder[2], targetOrder[1]]), ok: false },
+          { svg: seqSvg([targetOrder[2], targetOrder[1], targetOrder[0]]), ok: false }
+        ]),
+        explanation: `Her sembolü/sayıyı anahtardan sırayla eşleştirdiğimizde doğru sıralama ${targetStr} kodunu verir.`
+      };
+    }
+
+    // 9. GÖRSEL HAFIZA
+    function genMemory(lvl) {
+      const count = lvl === 1 ? 2 : 3;
+      const sh = shuffle(SHAPES).slice(0, count);
+      const col = shuffle(COLORS).slice(0, count);
+      function cardSvg(shapesArr, colsArr) {
+        let inner = '';
+        const step = 110 / count;
+        for (let i = 0; i < count; i++) {
+          inner += shapePath(shapesArr[i], step * i + step / 2, 36, 15, colsArr[i], 0, false);
+        }
+        return `<svg viewBox="0 0 110 72" width="110" height="72" aria-hidden="true">${inner}</svg>`;
+      }
+      const correctSvg = cardSvg(sh, col);
+      return {
+        topic: 'memory',
+        isMemory: true,
+        memoryMs: lvl === 1 ? 5000 : 4000,
+        prompt: 'Ekranda gösterilen şekil sırasını dikkatle aklında tut! Süre bitince aynısını seç.',
+        stimulus: correctSvg,
+        options: shuffle([
+          { svg: correctSvg, ok: true },
+          { svg: cardSvg(sh.slice().reverse(), col), ok: false },
+          { svg: cardSvg(sh, col.slice().reverse()), ok: false },
+          { svg: cardSvg([sh[1 % count], sh[0], ...(sh.slice(2))], [col[0], col[1 % count], ...(col.slice(2))]), ok: false }
+        ]),
+        explanation: 'Görsel hafızada şekilleri soldan sağa biçim + renk ikilisi olarak kodlamak hatırlamayı kolaylaştırır.'
+      };
+    }
+
+    // 10. DİKKAT & AYRINTI (HEDEF SAYMA)
+    function genAttention(lvl) {
+      const targetShape = pick(SHAPES);
+      const targetCol = pick(COLORS);
+      const gridN = lvl === 1 ? 3 : 4;
+      const cell = 44, size = gridN * cell + 10;
+      let count = 0, inner = '';
+      for (let r = 0; r < gridN; r++) {
+        for (let c = 0; c < gridN; c++) {
+          const isTarget = Math.random() < 0.34;
+          const s = isTarget ? targetShape : pick(SHAPES);
+          const col = isTarget ? targetCol : pick(COLORS);
+          if (s === targetShape && col === targetCol) count++;
+          const cx = 5 + c * cell + cell / 2, cy = 5 + r * cell + cell / 2;
+          inner += `<rect x="${5 + c * cell}" y="${5 + r * cell}" width="${cell - 4}" height="${cell - 4}" rx="6" fill="#fff" stroke="#e7cde0"/>`;
+          inner += shapePath(s, cx - 2, cy - 2, 13, col, 0, false);
+        }
+      }
+      if (count === 0) {
+        count = 1;
+        inner += shapePath(targetShape, 5 + cell / 2 - 2, 5 + cell / 2 - 2, 13, targetCol, 0, false);
+      }
+      const choices = new Set([count]);
+      while (choices.size < 4) {
+        const cand = count + pick([-2, -1, 1, 2, 3]);
+        if (cand >= 0) choices.add(cand);
+      }
+      const opts = shuffle([...choices]).map(num => ({
+        svg: `<div style="font-size:26px;font-weight:800;color:#761c4c;">${num} Adet</div>`,
+        ok: num === count
+      }));
+      return {
+        topic: 'attention',
+        prompt: `Tabloda kaç adet ${COLOR_NAMES[targetCol]} ${SHAPE_NAMES[targetShape]} vardır?`,
+        stimulus: `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}">${inner}</svg>`,
+        options: opts,
+        explanation: `Tabloyu satır satır soldan sağa taradığımızda toplam ${count} adet ${COLOR_NAMES[targetCol]} ${SHAPE_NAMES[targetShape]} bulunur.`
+      };
+    }
+
+    const GENERATORS = {
+      matrix: genMatrix, pattern: genPattern, analogy: genAnalogy, odd: genOdd,
+      cubes: genCubes, part: genPart, symmetry: genSymmetry, cipher: genCipher,
+      memory: genMemory, attention: genAttention
+    };
     const TOPIC_KEYS = Object.keys(GENERATORS);
 
-    // --- UI HELPERS ---
+    // --- UI ---
     const $ = id => document.getElementById(id);
+
+    function renderTopicGrid() {
+      const grid = $('topicGrid');
+      if (!grid) return;
+      grid.innerHTML = TOPIC_KEYS.map(tk => {
+        const t = TOPICS[tk];
+        const d = state.byTopic[tk] || { s: 0, c: 0 };
+        const pct = d.s ? Math.round((d.c / d.s) * 100) : 0;
+        return `<button type="button" class="topic-btn ${currentTopic === tk ? 'active' : ''}" data-topic="${tk}">
+          <strong>${t.name}</strong>
+          <small>${t.desc}</small>
+          <span class="t-meta">${d.s ? `${d.c}/${d.s} doğru (%${pct})` : 'Sınırsız soru'}</span>
+        </button>`;
+      }).join('');
+      grid.querySelectorAll('.topic-btn').forEach(b => {
+        b.onclick = () => loadPractice(b.dataset.topic);
+      });
+    }
+
     function renderStats() {
       $('stSolved').textContent = state.solved;
       $('stAcc').textContent = state.solved ? '%' + Math.round((state.correct / state.solved) * 100) : '%0';
       $('stStreak').textContent = state.streak;
-      document.querySelectorAll('.grade-btn').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.grade) === state.grade);
-      });
+      document.querySelectorAll('.grade-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.grade) === state.grade));
+      document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('active', String(b.dataset.diff) === String(state.diffMode)));
     }
 
     function recordAnswer(q, isOk) {
@@ -808,16 +1026,23 @@
       if (isOk) {
         state.correct++;
         state.streak++;
+        state.wrongStreak = 0;
+        if (state.diffMode === 'adaptive' && state.streak % 3 === 0 && state.adaptiveLvl < 3) state.adaptiveLvl++;
       } else {
         state.streak = 0;
+        state.wrongStreak++;
+        if (state.diffMode === 'adaptive' && state.wrongStreak >= 2 && state.adaptiveLvl > 1) {
+          state.adaptiveLvl--;
+          state.wrongStreak = 0;
+        }
         state.wrongs.unshift({
           topic: q.topic,
-          topicName: TOPICS[q.topic].name,
+          topicName: TOPICS[q.topic].short,
           grade: state.grade,
           explanation: q.explanation,
           date: new Date().toLocaleDateString('tr-TR')
         });
-        state.wrongs = state.wrongs.slice(0, 30);
+        state.wrongs = state.wrongs.slice(0, 40);
       }
       if (!state.byTopic[q.topic]) state.byTopic[q.topic] = { s: 0, c: 0 };
       state.byTopic[q.topic].s++;
@@ -825,18 +1050,23 @@
       saveState();
     }
 
-    // --- PRACTICE MODE ---
+    // --- PRACTICE ---
     let currentTopic = 'matrix';
     let currentQ = null;
     let memTimer = null;
+    let sessionQCount = 0;
 
     function loadPractice(topic) {
       if (memTimer) { clearTimeout(memTimer); memTimer = null; }
       currentTopic = topic || currentTopic;
-      document.querySelectorAll('.topic-btn').forEach(b => b.classList.toggle('active', b.dataset.topic === currentTopic));
-      currentQ = GENERATORS[currentTopic](state.grade);
-      $('prTopicBadge').textContent = TOPICS[currentTopic].name;
-      $('prLevelBadge').textContent = state.grade + '. Sınıf · ' + (state.grade === 1 ? 'Temel' : state.grade === 2 ? 'Orta' : 'İleri');
+      sessionQCount++;
+      renderTopicGrid();
+      const lvl = effectiveLevel();
+      currentQ = GENERATORS[currentTopic](lvl);
+      const lvlName = lvl === 1 ? 'Kolay' : lvl === 2 ? 'Orta' : 'Zor';
+      $('prTopicBadge').textContent = TOPICS[currentTopic].short;
+      $('prLevelBadge').textContent = `${state.grade}. Sınıf · ${state.diffMode === 'adaptive' ? 'Adaptif (' + lvlName + ')' : lvlName}`;
+      $('prQCounter').textContent = `Soru #${sessionQCount}`;
       $('prPrompt').textContent = currentQ.prompt;
       $('prFeedback').className = 'feedback-box';
       $('prFeedback').innerHTML = '';
@@ -883,14 +1113,16 @@
       }
     }
 
-    // --- TABLET SIMULATION MODE ---
-    let simQueue = [], simIdx = 0, simScore = 0, simByTopic = {}, simInterval = null, simSec = 40;
+    // --- MEB TABLET SIMULATION (25 or 3+49=52) ---
+    let simQueue = [], simIdx = 0, simScore = 0, simWarmup = 0, simByTopic = {}, simInterval = null, simSec = 40;
 
-    function startSim(totalQ) {
+    function startSim(totalQ, warmupCount) {
       simQueue = [];
+      simWarmup = warmupCount || 0;
+      const lvl = effectiveLevel();
       for (let i = 0; i < totalQ; i++) {
         const tk = TOPIC_KEYS[i % TOPIC_KEYS.length];
-        simQueue.push(GENERATORS[tk](state.grade));
+        simQueue.push(GENERATORS[tk](lvl));
       }
       simQueue = shuffle(simQueue);
       simIdx = 0;
@@ -913,8 +1145,13 @@
         return;
       }
       const q = simQueue[simIdx];
-      $('simProgress').textContent = `Soru ${simIdx + 1} / ${simQueue.length}`;
-      $('simTopicLbl').textContent = TOPICS[q.topic].name;
+      const isWarmup = simIdx < simWarmup;
+      $('simProgress').textContent = isWarmup
+        ? `Isınma ${simIdx + 1} / ${simWarmup}`
+        : `Soru ${simIdx - simWarmup + 1} / ${simQueue.length - simWarmup}`;
+      $('simPhaseBadge').textContent = isWarmup ? 'Isınma (Puan Dışı)' : 'Değerlendirme';
+      $('simPhaseBadge').className = 'badge ' + (isWarmup ? 'amber' : 'ok');
+      $('simTopicLbl').textContent = TOPICS[q.topic].short;
       $('simBar').style.width = Math.round(((simIdx + 1) / simQueue.length) * 100) + '%';
       $('simPrompt').textContent = q.prompt;
       $('simStimulus').innerHTML = q.stimulus;
@@ -930,9 +1167,11 @@
         if (simSec <= 10) timerEl.className = 'badge warn';
         if (simSec <= 0) {
           stopSimTimer();
-          recordAnswer(q, false);
-          if (!simByTopic[q.topic]) simByTopic[q.topic] = { s: 0, c: 0 };
-          simByTopic[q.topic].s++;
+          if (!isWarmup) {
+            recordAnswer(q, false);
+            if (!simByTopic[q.topic]) simByTopic[q.topic] = { s: 0, c: 0 };
+            simByTopic[q.topic].s++;
+          }
           simIdx++;
           renderSimQuestion();
         }
@@ -947,10 +1186,12 @@
           btn.innerHTML = `<span class="opt-lbl">${LABELS[idx]}</span>${opt.svg}`;
           btn.onclick = () => {
             stopSimTimer();
-            if (!simByTopic[q.topic]) simByTopic[q.topic] = { s: 0, c: 0 };
-            simByTopic[q.topic].s++;
-            if (opt.ok) { simScore++; simByTopic[q.topic].c++; }
-            recordAnswer(q, opt.ok);
+            if (!isWarmup) {
+              if (!simByTopic[q.topic]) simByTopic[q.topic] = { s: 0, c: 0 };
+              simByTopic[q.topic].s++;
+              if (opt.ok) { simScore++; simByTopic[q.topic].c++; }
+              recordAnswer(q, opt.ok);
+            }
             simIdx++;
             renderSimQuestion();
           };
@@ -975,31 +1216,44 @@
       stopSimTimer();
       $('simStage').style.display = 'none';
       $('simResult').style.display = 'block';
-      const pct = simQueue.length ? Math.round((simScore / simQueue.length) * 100) : 0;
+      const scoredTotal = Math.max(1, simQueue.length - simWarmup);
+      const pct = Math.round((simScore / scoredTotal) * 100);
       let levelMsg = pct >= 85 ? '🌟 Çok Güçlü Hazırlık Düzeyi — Düzenli karma denemelerle ivme korunabilir.'
         : pct >= 65 ? '👍 İyi Düzey — Hata Defterindeki alanlara günde 10 dakika odaklanılması önerilir.'
-        : '🌱 Gelişim Aşaması — Konu Bazlı Alıştırma modunda temel kural açıklamalarıyla ilerleyin.';
+        : '🌱 Gelişim Aşaması — 10 Alanlı Alıştırma Stüdyosunda kural açıklamalarıyla ilerleyin.';
       let rows = '<div class="report-grid">';
       Object.keys(simByTopic).forEach(tk => {
         const d = simByTopic[tk];
         const p = d.s ? Math.round((d.c / d.s) * 100) : 0;
         rows += `<div class="stat-card" style="text-align:left;">
-          <strong>${TOPICS[tk].name}</strong>
+          <strong style="font-size:15px;">${TOPICS[tk].short}</strong>
           <span>${d.c} / ${d.s} doğru (%${p})</span>
           <div class="progress-bar"><div style="width:${p}%"></div></div>
         </div>`;
       });
       rows += '</div>';
-      $('simResultBody').innerHTML = `<p style="font-size:17px;"><strong>Toplam Sonuç:</strong> ${simScore} / ${simQueue.length} doğru (<strong>%${pct}</strong>)</p>
+      $('simResultBody').innerHTML = `<p style="font-size:17px;"><strong>Değerlendirme Sonucu:</strong> ${simScore} / ${scoredTotal} doğru (<strong>%${pct}</strong>)</p>
         <p style="padding:10px 14px;border-radius:10px;background:var(--plum-soft);color:var(--plum-dark);font-weight:600;">${levelMsg}</p>${rows}`;
     }
 
-    // --- REPORT & WRONG NOTEBOOK ---
+    // --- REPORT ---
     function renderReport() {
       const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
       $('reportSummary').textContent = state.solved
         ? `${state.grade}. Sınıf profili · Toplam ${state.solved} soru çözüldü, ${state.correct} doğru (%${pct} başarı).`
-        : 'Henüz soru çözülmedi. Alıştırma veya Tablet Simülasyonu çözdükçe 6 alanlık veli karnesi burada otomatik oluşur.';
+        : 'Henüz soru çözülmedi. Alıştırma veya Tablet Simülasyonu çözdükçe 10 alanlık veli karnesi burada otomatik oluşur.';
+
+      const weak = TOPIC_KEYS
+        .map(tk => ({ tk, d: state.byTopic[tk] || { s: 0, c: 0 } }))
+        .filter(x => x.d.s >= 2 && (x.d.c / x.d.s) < 0.7)
+        .map(x => TOPICS[x.tk].short);
+      const adv = $('reportAdvice');
+      if (weak.length) {
+        adv.style.display = 'block';
+        adv.innerHTML = `<strong>🎯 Öncelikli Çalışma Önerisi:</strong> Bu hafta <strong>${weak.join(', ')}</strong> alanlarında günde 10–15 dakikalık alıştırma yapılması başarıyı hızla artıracaktır.`;
+      } else {
+        adv.style.display = 'none';
+      }
 
       const grid = $('reportGrid');
       grid.innerHTML = '';
@@ -1009,7 +1263,7 @@
         const div = document.createElement('div');
         div.className = 'stat-card';
         div.style.textAlign = 'left';
-        div.innerHTML = `<strong style="font-size:15px;">${TOPICS[tk].name}</strong>
+        div.innerHTML = `<strong style="font-size:14.5px;">${TOPICS[tk].short}</strong>
           <span>${d.s ? `${d.c}/${d.s} doğru (%${p})` : 'Henüz çözülmedi'}</span>
           <div class="progress-bar"><div style="width:${p}%"></div></div>`;
         grid.appendChild(div);
@@ -1020,7 +1274,7 @@
       if (!state.wrongs.length) {
         wl.innerHTML = '<p style="color:var(--muted);font-size:13.5px;">Harika! Hata defteriniz şu an boş.</p>';
       } else {
-        wl.innerHTML = state.wrongs.slice(0, 12).map(w => `
+        wl.innerHTML = state.wrongs.slice(0, 15).map(w => `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--plum-border);border-radius:11px;margin-bottom:8px;flex-wrap:wrap;">
             <div>
               <strong style="color:var(--plum-dark);font-size:13.5px;">${w.topicName} (${w.grade}. Sınıf · ${w.date})</strong>
@@ -1029,10 +1283,7 @@
             <button type="button" class="btn secondary" style="padding:6px 12px;font-size:12.5px;" data-retry="${w.topic}">Bu Alanda Tekrar Çöz →</button>
           </div>`).join('');
         wl.querySelectorAll('[data-retry]').forEach(btn => {
-          btn.onclick = () => {
-            switchTab('practice');
-            loadPractice(btn.dataset.retry);
-          };
+          btn.onclick = () => { switchTab('practice'); loadPractice(btn.dataset.retry); };
         });
       }
     }
@@ -1071,7 +1322,7 @@
       });
     }
 
-    // --- TABS & EVENTS ---
+    // --- EVENTS ---
     function switchTab(name) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
@@ -1079,31 +1330,30 @@
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
     document.querySelectorAll('.grade-btn').forEach(b => {
-      b.onclick = () => {
-        state.grade = Number(b.dataset.grade);
-        saveState();
-        loadPractice(currentTopic);
-      };
+      b.onclick = () => { state.grade = Number(b.dataset.grade); saveState(); loadPractice(currentTopic); };
     });
-    document.querySelectorAll('.topic-btn').forEach(b => b.onclick = () => loadPractice(b.dataset.topic));
+    document.querySelectorAll('.diff-btn').forEach(b => {
+      b.onclick = () => { state.diffMode = b.dataset.diff; saveState(); loadPractice(currentTopic); };
+    });
     $('btnNextPractice').onclick = () => loadPractice(currentTopic);
-    $('btnStartMini').onclick = () => startSim(12);
-    $('btnStartFull').onclick = () => startSim(24);
+    $('btnRandomTopic').onclick = () => loadPractice(pick(TOPIC_KEYS));
+    $('btnStartMini').onclick = () => startSim(25, 0);
+    $('btnStartFull').onclick = () => startSim(52, 3);
     $('btnAbortSim').onclick = () => finishSim();
     $('btnSimRetry').onclick = () => { $('simResult').style.display = 'none'; $('simIntro').style.display = 'block'; };
     $('btnResetStats').onclick = () => {
       if (!confirm('BİLSEM alıştırma istatistikleri ve hata defteri sıfırlansın mı?')) return;
-      state = { grade: state.grade, solved: 0, correct: 0, streak: 0, byTopic: {}, wrongs: [] };
+      state = { grade: state.grade, diffMode: state.diffMode, adaptiveLvl: 2, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [] };
       saveState();
     };
     $('btnShareWa').onclick = () => {
       const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
       const lines = [
-        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf)`,
+        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf · 10 Alan)`,
         `Toplam: ${state.solved} soru · ${state.correct} doğru (%${pct})`,
         ...TOPIC_KEYS.map(tk => {
           const d = state.byTopic[tk] || { s: 0, c: 0 };
-          return `- ${TOPICS[tk].name}: ${d.c}/${d.s}`;
+          return `- ${TOPICS[tk].short}: ${d.c}/${d.s}`;
         }),
         'Ücretsiz pratik: https://www.kapsarota.com/bilsem-atolyesi.html'
       ];
@@ -1111,6 +1361,7 @@
     };
 
     renderStats();
+    renderTopicGrid();
     initObs();
     renderReport();
     loadPractice('matrix');
