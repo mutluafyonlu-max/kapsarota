@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>5395 Danışmanlık Tedbiri Planı ve Rapor Taslakları | KapsaRota</title>
+<title>5395 Danışmanlık Tedbiri Planı, Süreç Raporu (UDR) ve Ara Değerlendirme Raporu | KapsaRota</title>
 <meta name="description" content="5395 sayılı Çocuk Koruma Kanunu ve 24 Nisan 2026 Tebliği kapsamında Danışmanlık Tedbiri Uygulama Planı taslağı (Plan-3 · 15 günde bir 8 oturum tablolu), 3 Aylık Dönemlik Uygulama Değerlendirme Raporu (UDR), kapalı zarf teslim tutanağı ve eğitim tedbiri üst yazısı (.docx, .xlsx, A4 PDF).">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.kapsarota.com/danismanlik-tedbiri-formlari.html">
@@ -163,9 +163,15 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       <h2 id="modeHeading">Hazırlamak İstediğiniz 5395 Belgesini Seçin</h2>
       <div class="chips" role="tablist" aria-label="5395 Form Seçimi">
         <button type="button" class="chip" data-mode="plan3" aria-pressed="true">1. Plan-3 Taslağı (8 Oturumluk Uygulama Planı)</button>
-        <button type="button" class="chip" data-mode="udr" aria-pressed="false">2. Dönemlik UDR (3 Aylık / Sonuç Değerlendirme Raporu)</button>
-        <button type="button" class="chip" data-mode="zarf" aria-pressed="false">3. Gizli / Kapalı Zarf Teslim Tutanağı</button>
-        <button type="button" class="chip" data-mode="egitim" aria-pressed="false">4. Eğitim Tedbiri Okul Müdürlüğü Üst Yazısı</button>
+        <button type="button" class="chip" data-mode="udr" aria-pressed="false">2. Danışmanlık Tedbiri Süreç Raporu (3 Aylık Dönemlik UDR)</button>
+        <button type="button" class="chip" data-mode="ara" aria-pressed="false">3. Danışmanlık Tedbiri Ara Değerlendirme Raporu (Dönem İçi)</button>
+        <button type="button" class="chip" data-mode="zarf" aria-pressed="false">4. Gizli / Kapalı Zarf Teslim Tutanağı</button>
+        <button type="button" class="chip" data-mode="egitim" aria-pressed="false">5. Eğitim Tedbiri Okul Müdürlüğü Üst Yazısı</button>
+      </div>
+      <div style="margin:10px 0 12px;padding:11px 14px;border-radius:11px;background:#fdf6fa;border:1px solid #e5cada;font-size:13px;line-height:1.55;color:#2f1e2b;">
+        <strong style="color:#761c4c;">📌 Hangi Raporu Seçmelisiniz? (Süreç Raporu / UDR ile Ara Değerlendirme Farkı)</strong><br>
+        • <strong>Danışmanlık Tedbiri Süreç Raporu (3 Aylık Dönemlik UDR):</strong> 5395 sayılı Kanun ve 24 Nisan 2026 Tebliği gereği <em>her 3 ayda bir düzenli</em> olarak ve tedbir sonunda mahkemeye sunulan resmî Uygulama Değerlendirme Raporudur.<br>
+        • <strong>Danışmanlık Tedbiri Ara Değerlendirme Raporu (Dönem İçi):</strong> 3 aylık süre dolmadan önce mahkeme/savcılığın ara bilgi istemesi, okul/adres değişikliği, devamsızlık veya risk artışı, veli iş birliğinin kopması ya da ek tedbir/kaldırma ihtiyacı doğduğunda hazırlanan <em>bağımsız dönem içi ara rapordur</em>.
       </div>
 
       <div class="form-grid">
@@ -245,6 +251,45 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         <label class="field" style="margin-top:10px">Nesnel Gözlem Özeti ve Öneri Gerekçesi
           <textarea id="uObs" rows="3"></textarea>
         </label>
+      </div>
+
+      <!-- ARA DEĞERLENDİRME RAPORU CONTROLS -->
+      <div id="araControls" hidden style="margin-top:14px;padding-top:12px;border-top:1px solid #efe3eb">
+        <p class="note">3 aylık dönem dolmadan mahkeme/savcılık bilgi talebi, risk artışı, devamsızlık, okul değişikliği veya ek tedbir ihtiyacı için doldurulur. Nihai kararı çocuk hâkimi verir.</p>
+        <h3>Danışmanlık Tedbiri Ara Değerlendirme Raporu (Dönem İçi) Verileri</h3>
+        <div class="form-grid">
+          <label class="field">Ara Değerlendirme Gerekçesi
+            <select id="aReason">
+              <option value="Mahkeme / Savcılık Ara Bilgi Talebi">Mahkeme / Savcılık Ara Bilgi Talebi</option>
+              <option value="Devamsızlık veya Risk Faktörlerinde Artış">Devamsızlık veya Risk Faktörlerinde Artış</option>
+              <option value="Okul / Adres Değişikliği ve Dosya Devri">Okul / Adres Değişikliği ve Dosya Devri</option>
+              <option value="Veli / Bakım Veren İş Birliği Sorunu ve Ulaşamama">Veli / Bakım Veren İş Birliği Sorunu ve Ulaşamama</option>
+              <option value="Acil Koruyucu Tedbir / Kurumlar Arası Sevk İhtiyacı">Acil Koruyucu Tedbir / Kurumlar Arası Sevk İhtiyacı</option>
+              <option value="Hedeflere Erken Ulaşılması — Tedbirin Gözden Geçirilmesi">Hedeflere Erken Ulaşılması — Tedbirin Gözden Geçirilmesi</option>
+            </select>
+          </label>
+          <label class="field">Ara Rapor Tarihi<input type="date" id="aDate"></label>
+          <label class="field">Bugüne Kadar Çocuk Oturumu<input type="number" id="aChildSess" min="0" value="3"></label>
+          <label class="field">Bugüne Kadar Aile Oturumu<input type="number" id="aFamSess" min="0" value="2"></label>
+          <label class="field">Risk Düzeyi Değişimi
+            <select id="aRiskTrend">
+              <option value="Azalma eğiliminde (koruyucu faktörler güçleniyor)">Azalma eğiliminde (koruyucu faktörler güçleniyor)</option>
+              <option value="Stabil (mevcut destek planı ile izlem sürüyor)">Stabil (mevcut destek planı ile izlem sürüyor)</option>
+              <option value="Artış eğiliminde (yakın izlem ve ek önlem gerekli)">Artış eğiliminde (yakın izlem ve ek önlem gerekli)</option>
+            </select>
+          </label>
+          <label class="field">Kurumlar Arası İş Birliği / Sevk Durumu
+            <input type="text" id="aRef" placeholder="Örn: RAM / Sağlık Tedbiri / Sosyal Hizmet / Sınıf Rehberliği eşgüdümü">
+          </label>
+        </div>
+        <div class="form-grid" style="margin-top:10px">
+          <label class="field">Bugüne Kadar Uygulanan Çalışmalar ve Gözlemler
+            <textarea id="aWork" rows="2" placeholder="Örn: Plan-3 kapsamında ilk 3 oturumda duygu düzenleme, okul içi güvenli ilişki ve veli iletişim hedefleri çalışıldı..."></textarea>
+          </label>
+          <label class="field">Acil / Ara Mesleki Kanaat ve Hâkime Arz
+            <textarea id="aRec" rows="2" placeholder="Örn: Mevcut danışmanlık tedbirinin sıklaştırılmış izlemle devamı / ek eğitim tedbiri değerlendirilmesi arz olunur."></textarea>
+          </label>
+        </div>
       </div>
 
       <div class="actions">
@@ -492,6 +537,38 @@ function buildUdrHtml(){
     +'<table style="margin-top:12px"><tr><th style="width:50%">Raporu Düzenleyen · Uygulayıcı Danışman</th><th style="width:50%">ONAY · Okul / Kurum Müdürü</th></tr><tr><td style="height:44px;text-align:center">'+esc(couns)+'<br><small>Psikolojik Danışman · İmza</small></td><td style="text-align:center">'+esc(princ)+'<br><small>İmza &amp; Mühür · '+esc(uDate)+'</small></td></tr></table>';
 }
 
+function buildAraHtml(){
+  const gov=$('tGov').value.trim(), sc=$('tSchool').value.trim(), court=$('tCourt').value.trim();
+  const nDate=fmtDate($('tNotifyDate').value), code=$('tCode').value.trim()||'[Kod]';
+  const couns=$('tCounselor').value.trim(), princ=$('tPrincipal').value.trim(), ssdp=$('tSsdp').value;
+  const reason=$('aReason').value, aDate=fmtDate($('aDate').value);
+  const cSess=$('aChildSess').value||'0', fSess=$('aFamSess').value||'0';
+  const trend=$('aRiskTrend').value;
+  const ref=$('aRef').value.trim()||'Okul rehberlik servisi, sınıf rehber öğretmeni ve ilgili paydaşlarla eşgüdüm sağlanmaktadır.';
+  const work=$('aWork').value.trim()||'Plan-3 kapsamında bugüne kadar gerçekleştirilen bireysel ve aile oturumlarında çocuğun duygu düzenleme, güvenli ilişki kurma ve okula uyum hedefleri üzerinde çalışılmıştır.';
+  const rec=$('aRec').value.trim()||'Belirtilen ara değerlendirme gerekçesi doğrultusunda mevcut danışmanlık tedbirinin izlem planı çerçevesinde sürdürülmesi / gerekli görülmesi hâlinde ek koruyucu tedbirlerin değerlendirilmesi hususu yüksek takdirlerinize arz olunur.';
+  const childShow=code+' (Gerekli kimlik bilgisi kurumun yetkili ortamında eklenir)';
+  lastTitle='5395 Danışmanlık Tedbiri Ara Değerlendirme Raporu — '+code;
+  return '<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:8px;margin-bottom:10px">'
+    +'<div style="font-size:11px;font-weight:800;color:#991b1b;letter-spacing:.08em">DÖNEM İÇİ ARA RAPOR TASLAĞI · GİZLİDİR / KİŞİYE ÖZEL · 5395 SAYILI KANUN</div>'
+    +'<strong>T.C. · '+esc(gov)+' · '+esc(sc)+'</strong>'
+    +'<h3 style="margin:4px 0 0">DANIŞMANLIK TEDBİRİ ARA DEĞERLENDİRME RAPORU (DÖNEM İÇİ)</h3>'
+    +'<div style="font-size:12.5px;color:#5d4e63">Ara Rapor Tarihi: '+esc(aDate)+' · Gerekçe: '+esc(reason)+'</div>'
+    +'</div>'
+    +'<table><tbody>'
+    +'<tr><th style="width:24%">Mahkeme &amp; Esas/Karar No</th><td style="width:26%">'+esc(court)+'</td><th style="width:24%">Kuruma tebliğ / SSDP</th><td style="width:26%">'+esc(nDate)+' · '+esc(ssdp)+'</td></tr>'
+    +'<tr><th>Danışan (Çocuk)</th><td>'+esc(childShow)+'</td><th>Veli / Bakım Veren</th><td>[Kurumun yetkili ortamında doldurulur]</td></tr>'
+    +'<tr><th>Ara Değerlendirme Gerekçesi</th><td><strong>'+esc(reason)+'</strong></td><th>Gerçekleşen Oturumlar</th><td>Çocuk: <strong>'+esc(cSess)+'</strong> · Aile: <strong>'+esc(fSess)+'</strong></td></tr>'
+    +'<tr><th>Risk Düzeyi Değişimi</th><td>'+esc(trend)+'</td><th>Kurumlar Arası İş Birliği</th><td>'+esc(ref)+'</td></tr>'
+    +'</tbody></table>'
+    +'<h3>1. Bugüne Kadar Uygulanan Çalışmalar ve Ara Gözlemler</h3>'
+    +'<p>'+esc(work)+'</p>'
+    +'<h3>2. Mesleki Kanaat ve Çocuk Hâkimine Arz</h3>'
+    +'<p style="background:#f9f4f7;border:1px solid #d7c3d0;padding:10px;border-radius:8px">'+esc(rec)+'</p>'
+    +'<p style="font-size:12px;color:#5d4e63"><strong>Not:</strong> Bu belge 3 aylık dönemlik UDR öncesinde ortaya çıkan özel durum/bilgi talebi üzerine düzenlenmiş dönem içi ara değerlendirme raporudur. Nihai karar yargı merciine aittir; 6698 sayılı KVKK gereği gizlidir.</p>'
+    +'<table style="margin-top:12px"><tr><th style="width:50%">Raporu Düzenleyen · Uygulayıcı Danışman</th><th style="width:50%">ONAY · Okul / Kurum Müdürü</th></tr><tr><td style="height:44px;text-align:center">'+esc(couns)+'<br><small>Psikolojik Danışman · İmza</small></td><td style="text-align:center">'+esc(princ)+'<br><small>İmza &amp; Mühür · '+esc(aDate)+'</small></td></tr></table>';
+}
+
 function buildTextDoc(){
   const sc=$('tSchool').value.trim(), court=$('tCourt').value.trim(), dt=fmtDate($('tNotifyDate').value), code=$('tCode').value.trim(), ssdp=$('tSsdp').value, princ=$('tPrincipal').value.trim();
 
@@ -509,9 +586,10 @@ function render(){
   entry.setCustomValidity(bad?window.KRStudentCode.message:'');
   for(const id of ['dlWordBtn','dlXlsxBtn','printPdfBtn','copyBtn'])$(id).disabled=bad;
   if(bad){$('richPreviewWrap').textContent=window.KRStudentCode.message;$('docBox').value='';lastHtml='';return;}
-  const isRich=(activeMode==='plan3'||activeMode==='udr');
+  const isRich=(activeMode==='plan3'||activeMode==='udr'||activeMode==='ara');
   $('plan3Controls').hidden=(activeMode!=='plan3');
   $('udrControls').hidden=(activeMode!=='udr');
+  if($('araControls')) $('araControls').hidden=(activeMode!=='ara');
   $('richPreviewWrap').hidden=!isRich;
   $('textEditWrap').hidden=isRich;
   $('dlXlsxBtn').hidden=(activeMode!=='plan3');
@@ -520,6 +598,9 @@ function render(){
     $('richPreviewWrap').innerHTML=lastHtml;
   }else if(activeMode==='udr'){
     lastHtml=buildUdrHtml();
+    $('richPreviewWrap').innerHTML=lastHtml;
+  }else if(activeMode==='ara'){
+    lastHtml=buildAraHtml();
     $('richPreviewWrap').innerHTML=lastHtml;
   }else{
     $('docBox').value=buildTextDoc();
@@ -531,7 +612,7 @@ document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',(
   document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   render();
 }));
-['tGov','tSchool','tCourt','tNotifyDate','staffDate','familyDate','interviewDate','tCode','tCounselor','tPrincipal','tSsdp','p3Theme','p3Start','p3Interval','p3IntervalReason','p3Count','uPeriod','uDate','uChildSess','uFamSess','uAttend','uRec','uM1','uM2','uM3','uM4','uObs'].forEach(id=>{
+['tGov','tSchool','tCourt','tNotifyDate','staffDate','familyDate','interviewDate','tCode','tCounselor','tPrincipal','tSsdp','p3Theme','p3Start','p3Interval','p3IntervalReason','p3Count','uPeriod','uDate','uChildSess','uFamSess','uAttend','uRec','uM1','uM2','uM3','uM4','uObs','aReason','aDate','aChildSess','aFamSess','aRiskTrend','aRef','aWork','aRec'].forEach(id=>{
   const el=$(id); if(!el) return;
   el.addEventListener('input',render); el.addEventListener('change',render);
 });

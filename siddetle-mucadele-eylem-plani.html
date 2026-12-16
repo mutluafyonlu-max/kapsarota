@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Psikososyal Destek &amp; Şiddetle Mücadele Eylem Planı (Word) | KapsaRota</title>
+  <title>Okul Psikososyal Koruma, Önleme ve Krize Müdahale Eylem Planı (Psikososyal Eylem Planı · Word) | KapsaRota</title>
   <meta name="description" content="MEB Okullarda Şiddetin Önlenmesi ve Psikososyal Destek Eylem Planı oluşturucu: önleyici, müdahale ve kriz sonrası adımlar ile imzaya hazır Word (.docx) çıktısı." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.kapsarota.com/siddetle-mucadele-eylem-plani.html" />
@@ -66,8 +66,8 @@
   <main class="wrap">
     <section class="hero">
       <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;">MEB Okul Güvenliği · Psikososyal Koruma, Önleme ve Krize Müdahale</div>
-      <h1>Psikososyal Destek &amp; Şiddetle Mücadele Eylem Planı (Word)</h1>
-      <p>Okullarda akran zorbalığı, siber zorbalık, fiziksel/sözel şiddet ve kriz durumlarına karşı <strong>Önleyici – Müdahale – Kriz Sonrası İzleme</strong> eylem planınızı hazırlayıp imzaya hazır <strong>Word (.docx)</strong> olarak indirin.</p>
+      <h1>Okul Psikososyal Koruma, Önleme ve Krize Müdahale Eylem Planı (Psikososyal Eylem Planı)</h1>
+      <p>MEB Psikososyal Koruma, Önleme ve Krize Müdahale Hizmetleri Yönergesi’ne uygun olarak <strong>Önleyici – Erken Müdahale – İlk 72 Saat Kriz Protokolü – Kriz Sonrası İzleme</strong> adımlarını kapsayan eksiksiz <strong>Psikososyal Eylem Planı</strong> ve <strong>Şiddetle Mücadele Eylem Planı</strong>nızı imzaya hazır <strong>Word (.docx)</strong> olarak indirin.</p>
     </section>
 
     <section class="panel">
@@ -155,18 +155,46 @@
 
     $('btnDocx').addEventListener('click',()=>{
       const selText=$('pTema').options[$('pTema').selectedIndex].text;
-      downloadDocx('Siddetle_Mucadele_Eylem_Plani.docx',selText.toUpperCase(),[
-        'Kurum: '+$('pOkul').value+'   |   Dönem: '+$('pYil').value,
-        'Psikososyal Destek Ekibi: '+$('pEkip').value,
+      const okul=$('pOkul').value.trim()||'[OKUL MÜDÜRLÜĞÜ]';
+      const yil=$('pYil').value.trim()||'2026–2027 Eğitim Öğretim Yılı';
+      const ekip=$('pEkip').value.trim()||'Okul Müdürü, Müdür Yardımcısı, Rehber Öğretmen/PDR, Sınıf Temsilcisi';
+      downloadDocx('Okul_Psikososyal_Koruma_Onleme_Krize_Mudahale_Eylem_Plani.docx','OKUL PSİKOSOSYAL KORUMA, ÖNLEME VE KRİZE MÜDAHALE EYLEM PLANI',[
+        'T.C. · ' + okul + '   |   Dönem: ' + yil,
+        'Plan Kapsamı: ' + selText,
+        'Mevzuat Dayanağı: MEB Psikososyal Koruma, Önleme ve Krize Müdahale Hizmetleri Yönergesi, 5395 Sayılı Çocuk Koruma Kanunu, TCK 279 ve 2026/15 Sayılı Genelge.',
         '',
-        '1. ÖNLEYİCİ ÇALIŞMALAR: Risk haritası, sınıf rehberlik etkinlikleri (empati, öfke yönetimi), veli bilgilendirme seminerleri ve güvenli okul alan denetimi.',
-        '2. ERKEN MÜDAHALE ADIMLARI: Bireysel PDR görüşmeleri, veli iş birliği, onarıcı iletişim uygulamaları ve gerektiğinde 5395 / RAM yönlendirmesi.',
-        '3. KRİZ SONRASI İZLEME: Psikolojik İlk Yardım (PİY), yasal bildirim protokolü ve 2-4 haftalık düzenli izleme.',
+        '1. OKUL PSİKOSOSYAL DESTEK EKİBİ VE GÖREV DAĞILIMI',
+        'Ekip Üyeleri: ' + ekip,
+        '- Okul Müdürü (Başkan): Ekip koordinasyonu, resmî yazışma, kurumlar arası eşgüdüm ve fiziksel güvenlik tedbirleri.',
+        '- Rehber Öğretmen / Psikolojik Danışman: Risk haritası analizi, önleyici psikoeğitim, Psikolojik İlk Yardım (PİY), bireysel/veli görüşmeleri ve RAM/5395 yönlendirme takibi.',
+        '- Müdür Yardımcısı & Nöbetçi Öğretmenler: Bahçe, koridor, kantin, servis ve giriş-çıkış kör noktalarının denetimi ile acil durum bildirimi.',
+        '- Sınıf Rehber Öğretmenleri: Devamsızlık, ani davranış/duygudurum değişikliği ve akran ilişkilerinin erken fark edilmesi ve PDR servisine yönlendirme.',
         '',
-        'OKULA ÖZGÜ EYLEM NOTLARI:',
+        '2. OKUL RİSK HARİTASI VE ERKEN UYARI GÖSTERGELERİ',
+        '- Dönem başında tüm şubelerde Okul Risk Haritası ve güvenli okul taraması uygulanır; yüksek/orta riskli alanlar gizlilik (KVKK) ilkeleriyle sınıflandırılır.',
+        '- Erken Uyarı Göstergeleri: Süreğen devamsızlık, akran/siber zorbalık, öz bakım ihmal bulguları, öfke patlamaları, içe kapanma, aile içi şiddet/kriz bildirimi.',
+        '',
+        '3. ÖNLEYİCİ ÇALIŞMALAR (EYLÜL – HAZİRAN EYLEM TAKVİMİ)',
+        '- Öğrenci Boyutu: Tüm sınıflarda empati, öfke düzenleme, akran zorbalığına karşı güvenli duruş, dijital güvenlik ve yardım isteme kanalları (güvenli yetişkin) etkinlikleri.',
+        '- Veli Boyutu: Dönemde en az 1 kez şiddetsiz iletişim, ergenlik/çocukluk dönemi sınır koyma ve dijital güvenlik semineri ile A4 bilgilendirme broşürü.',
+        '- Öğretmen Boyutu: Sene başı/dönem başı kurulunda kriz ve ihmal/istismar belirtileri ile yönlendirme akışı bilgilendirmesi.',
+        '',
+        '4. ERKEN MÜDAHALE VE KRİZ ANINDA İLK 72 SAAT PROTOKOLÜ',
+        '- Fiziksel Güvenlik: Olay anında zarar gören ve tanık olan öğrencilerin güvenli alana alınması, gerekirse 112 Acil Sağlık / Kolluk birimlerinin derhâl aranması.',
+        '- Psikolojik İlk Yardım (PİY): Okul PDR servisi tarafından sakinleştirme, güvenli dinleme ve birincil ihtiyaçların karşılanması (zorlayıcı sorgulama yapılmaz).',
+        '- Yasal Bildirim (TCK 279 & 5395): İhmal, istismar veya suç şüphesi durumunda hiçbir gecikmeye mahal vermeksizin doğrudan Cumhuriyet Başsavcılığı / Kolluk / Alo 183 yetkili mercilerine yasal bildirim yapılır.',
+        '- Veli Bilgilendirme ve Sevk: Çocuğun yüksek yararı gözetilerek veli/bakım verenle görüşülür; gerektiğinde RAM, ÇİM, Sağlık veya 5395 Danışmanlık/Eğitim Tedbiri süreci başlatılır.',
+        '',
+        '5. KRİZ SONRASI İZLEME VE NORMALLEŞME (2 – 4 HAFTA)',
+        '- Etkilenen öğrencilerle 2–4 hafta boyunca düzenli bireysel izlem görüşmeleri yürütülür; sınıf içi normalleşme ve psikoeğitim desteği sağlanır.',
+        '- Dönem sonunda Okul Psikososyal Destek Ekibi toplanarak yapılan çalışmaları değerlendirir ve bir sonraki dönem eylem planını günceller.',
+        '',
+        '6. OKULA ÖZGÜ EK EYLEM NOTLARI:',
         ...$('pNot').value.split(/\r?\n/),
         '',
-        'Okul Rehber Öğretmeni / PDR İmza: ____________________     Okul Müdürü Onay: ____________________'
+        '7. ONAY VE İMZA BLOĞU',
+        'Hazırlayan (Rehber Öğretmen / PDR): _______________________     Tarih: …/…/202…',
+        'UYGUNDUR (Okul Müdürü): ___________________________________     İmza & Mühür'
       ]);
     });
   })();
