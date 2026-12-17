@@ -288,6 +288,16 @@
       };
     }
     renderSlide();
+
+    const pptBox = document.createElement('div');
+    pptBox.style.cssText = 'margin-top:12px;padding:14px 16px;border-radius:14px;background:#fff;border:1.5px solid #d9b8cb;';
+    pptBox.innerHTML = `
+      <strong style="color:#761c4c;font-size:14.5px;display:block;margin-bottom:8px;">📥 Hazır PowerPoint (.pptx) LGS 2027 Sunumları (Doğrudan İndir)</strong>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="assets/belgeler/LGS_2027_Eglenceli_Sinif_Sunumu.pptx" download style="padding:9px 14px;border-radius:10px;background:#761c4c;color:#fff;text-decoration:none;font-weight:700;font-size:13px;">📊 LGS 2027 Eğlenceli Sınıf Sunumu (.pptx)</a>
+        <a href="assets/belgeler/LGS_2027_Stres_Motivasyon_Test_Teknikleri_Sunumu.pptx" download style="padding:9px 14px;border-radius:10px;background:#0f766e;color:#fff;text-decoration:none;font-weight:700;font-size:13px;">🎯 LGS 2027 Stres, Motivasyon &amp; Test Teknikleri (.pptx)</a>
+      </div>`;
+    sec.appendChild(pptBox);
   }
 
   // 3. YEREL HEDEFLERE YÖNELİK 8 DETAYLI UYGULAMA PAKETİ
@@ -373,6 +383,14 @@
           <button type="button" data-br-filter="Tümü" style="padding:6px 11px;border-radius:999px;border:none;background:#761c4c;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;">Tümü (8)</button>
           <button type="button" data-br-filter="Veli" style="padding:6px 11px;border-radius:999px;border:1px solid #d9bfd0;background:#fff;color:#541135;font-weight:700;font-size:12.5px;cursor:pointer;">Veli (4)</button>
           <button type="button" data-br-filter="Öğretmen" style="padding:6px 11px;border-radius:999px;border:1px solid #d9bfd0;background:#fff;color:#541135;font-weight:700;font-size:12.5px;cursor:pointer;">Öğretmen (4)</button>
+        </div>
+      </div>
+      <div style="margin-bottom:12px;padding:12px 14px;border-radius:12px;background:#fdf4f8;border:1px solid #e4cad8;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <strong style="color:#541135;font-size:13.5px;">📥 Hazır İndirilebilir PDF Broşürler:</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="assets/belgeler/Duygu_Duzenleme_Veli_Brosuru.pdf" target="_blank" rel="noopener" download style="padding:6px 12px;border-radius:8px;background:#761c4c;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;">📄 Duygu Düzenleme Veli Broşürü (PDF)</a>
+          <a href="assets/belgeler/Veli.pdf" target="_blank" rel="noopener" download style="padding:6px 12px;border-radius:8px;background:#761c4c;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;">📄 Veli Broşürü (PDF)</a>
+          <a href="assets/belgeler/Ogretmen.pdf" target="_blank" rel="noopener" download style="padding:6px 12px;border-radius:8px;background:#0f766e;color:#fff;text-decoration:none;font-weight:700;font-size:12.5px;">📄 Öğretmen Broşürü (PDF)</a>
         </div>
       </div>
       <div id="krBrochureGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;"></div>`;
