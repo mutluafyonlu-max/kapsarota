@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BİLSEM Hazırlık: 1, 2 ve 3. Sınıf Alıştırmaları | KapsaRota</title>
-  <meta name="description" content="1–3. sınıf için ücretsiz BİLSEM alıştırmaları: 19 beceri alanı, labirent, küp açınımı, görsel çözüm, kişisel tekrar planı ve veli gelişim karnesi." />
+  <meta name="description" content="1–3. sınıf için ücretsiz BİLSEM alıştırmaları: 22 beceri alanı, labirent, küp açınımı, işitsel etkinlik, 3B keşif, ücretsiz kitapçık ve gelişim karnesi." />
   <link rel="canonical" href="https://www.kapsarota.com/bilsem-atolyesi.html" />
   <meta property="og:title" content="BİLSEM Hazırlık: 1, 2 ve 3. Sınıf Alıştırmaları | KapsaRota" />
-  <meta property="og:description" content="1–3. sınıf için ücretsiz BİLSEM alıştırmaları: 19 beceri alanı, labirent, küp açınımı, görsel çözüm ve kişisel tekrar planı." />
+  <meta property="og:description" content="1–3. sınıf için ücretsiz BİLSEM alıştırmaları: 22 beceri alanı, işitsel etkinlik, 3B keşif, ücretsiz kitapçık ve kişisel gelişim planı." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.kapsarota.com/bilsem-atolyesi.html" />
   <style>
@@ -358,6 +358,42 @@
     .kpi-card strong { display: block; font-size: 24px; color: var(--plum); margin: 4px 0; }
     .kpi-card span { font-size: 12px; color: var(--muted); }
     @media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .kr-hint {color:var(--muted);font-size:13px}
+    .kr-input {display:block;border:1px solid var(--plum-border);border-radius:9px;padding:10px;width:min(100%,420px);font-size:16px;margin:8px 0}
+    .kr-profile {display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:13px;color:var(--plum-dark);font-weight:700}
+    .kr-profile select,#krBookTopic,#krBookCount {padding:8px;border:1px solid var(--plum-border);border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+    .kr-text-choice {font-weight:650;font-size:clamp(13px,2.6vw,17px);line-height:1.45;overflow-wrap:anywhere;padding:5px}
+    .kr-event-list {text-align:left;margin:8px auto;width:fit-content;padding-left:28px}
+    .kr-listen {text-align:center}.kr-listen p{margin:8px 0}
+    .kr-space-view {position:relative;overflow:hidden;height:330px;background:#fdf5fa;border:1px solid var(--plum-border);border-radius:14px;perspective:850px;display:grid;place-items:center}
+    .kr-cube-camera {width:64px;height:64px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-22deg);transition:transform .45s}
+    .kr-cube-net {width:64px;height:64px;position:relative;transform-style:preserve-3d;--bend:0deg;--neg-bend:0deg}
+    .kr-face {width:64px;height:64px;position:absolute;top:0;left:0;border:2px solid #fff;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;transform-style:preserve-3d;backface-visibility:visible;box-shadow:inset 0 0 12px #0002}
+    .kr-front{background:#0f766e}.kr-right{left:100%;background:#2563eb;transform-origin:left center;transform:rotateY(var(--bend));}.kr-back{left:100%;background:#7c3aed;transform-origin:left center;transform:rotateY(var(--bend))}
+    .kr-left{left:-100%;background:#b45309;transform-origin:right center;transform:rotateY(var(--neg-bend))}
+    .kr-top{top:-100%;background:#475569;transform-origin:center bottom;transform:rotateX(var(--bend))}
+    .kr-bottom{top:100%;background:#be185d;transform-origin:center top;transform:rotateX(var(--neg-bend))}
+    .kr-hinge{transition:transform .45s ease}
+    .kr-paper-view {max-width:380px;margin:12px auto;background:#fdf5fa;border-radius:12px;text-align:center;padding:12px}
+    .kr-paper-view svg{width:100%;height:auto;animation:krPaper .35s ease}
+    @keyframes krPaper {from{opacity:.25;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+    @media(prefers-reduced-motion:reduce){.kr-hinge,.kr-cube-camera{transition:none}.kr-paper-view svg{animation:none}}
+    .kr-weekbars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;min-height:135px}
+    .kr-weekday{min-width:0;text-align:center;font-size:11px;color:var(--muted)}
+    .kr-weekbar{height:85px;display:flex;align-items:end;justify-content:center;background:#f5edf2;border-radius:5px;margin:4px 0}
+    .kr-weekbar i{width:75%;min-height:0;border-radius:4px 4px 0 0;background:var(--teal)}
+    .kr-book-content {background:#fff;color:#222;padding:16px;border:1px solid var(--plum-border);border-radius:12px}
+    .kr-book-question{break-inside:avoid;border-bottom:1px solid #ddd;padding:12px 0}
+    .kr-book-question p{margin:4px 0 8px}
+    .kr-book-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .kr-book-option{display:flex;align-items:center;gap:6px;border:1px solid #ddd;padding:6px;border-radius:6px;min-width:0;overflow-wrap:anywhere}
+    .kr-book-option svg{max-width:100%;height:auto}
+    .kr-book-stim svg{max-width:100%;height:auto}
+    .kr-file-input{width:1px;height:1px;position:absolute;opacity:0}
+    #krBackupStatus{white-space:pre-wrap;font-weight:600;color:var(--plum-dark)}
+    @media(max-width:500px){.kr-book-content{padding:10px}.kr-space-view{height:280px}.kr-cube-camera{width:54px;height:54px}.kr-cube-net,.kr-face{width:54px;height:54px}.kr-face{font-size:11px}}
+    @media print {body.kr-book-print .wrap> :not(#tab-booklet){display:none!important}body.kr-book-print #tab-booklet{display:block!important}body.kr-book-print .kr-book-content{border:0;padding:0}body.kr-book-print .kr-book-key{break-before:page}body.kr-book-print .kr-book-question{break-inside:avoid}body.kr-book-print .kr-book-content svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
   </style>
 </head>
 <body>
@@ -376,7 +412,8 @@
     <section class="hero">
       <div>
         <h1>BİLSEM hazırlık: 1, 2 ve 3. sınıf alıştırmaları</h1>
-        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>19 farklı beceri alanında özgün görsel, sayısal ve sesli alıştırmalar</strong>, adaptif zorluk, <strong>25 ve 52 soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
+        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>22 farklı beceri alanında özgün görsel, sayısal ve sesli alıştırmalar</strong>, adaptif zorluk, <strong>25 ve 52 soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
+        <label class="kr-profile" for="krProfile">Öğrenci profili <select id="krProfile"><option value="A">Profil A (mevcut kayıt)</option><option value="B">Profil B</option><option value="C">Profil C</option></select></label>
         <div class="pill-row" role="group" aria-label="Sınıf düzeyi seçimi">
           <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıf:</span>
           <button type="button" class="grade-btn" data-grade="1">1. Sınıf</button>
@@ -406,10 +443,13 @@
     </section>
 
     <div class="tabs no-print" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="practice">🧩 19 Alanlı Alıştırma Stüdyosu</button>
+      <button type="button" class="tab-btn active" data-tab="practice">🧩 22 Alanlı Alıştırma Stüdyosu</button>
       <button type="button" class="tab-btn" data-tab="lessons">🎓 Konu Anlatım &amp; Kural Laboratuvarı</button>
       <button type="button" class="tab-btn" data-tab="sim">📱 KapsaRota Tablet Pratiği (25 / 52 Soru)</button>
       <button type="button" class="tab-btn" data-tab="report">📊 Veli Takip Paneli &amp; Karne</button>
+      <button type="button" class="tab-btn" data-tab="discovery">🎧 Dinleme &amp; 3B Keşif</button>
+      <button type="button" class="tab-btn" data-tab="booklet">🖨️ Ücretsiz Kitapçık</button>
+      <button type="button" class="tab-btn" data-tab="backup">🔒 Veli Yedekleme</button>
       <button type="button" class="tab-btn" data-tab="teacher">👩‍🏫 Öğretmen &amp; PDR Rehberi</button>
     </div>
 
@@ -449,7 +489,7 @@
         </div>
       </div>
       <div class="card">
-        <h2 style="margin-top:0;color:var(--plum-dark);">19 Beceri İçin Çözüm Atölyesi</h2>
+        <h2 style="margin-top:0;color:var(--plum-dark);">22 Beceri İçin Çözüm Atölyesi</h2>
         <p style="color:var(--muted);font-size:14px;">Bir beceri seç, çözüm adımlarını incele ve hemen kendi hızında bir örnek çöz.</p>
         <div id="allLessonCards" class="report-grid"></div>
       </div>
@@ -463,7 +503,7 @@
       </div>
     </section>
 
-    <!-- 1. 19 ALANLI ALIŞTIRMA -->
+    <!-- 1. 22 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
       <div class="card" id="coachCard">
         <div class="stage-header">
@@ -478,7 +518,7 @@
           <button class="btn teal" type="button" id="coachStart">Kişisel pratiği başlat</button>
           <button class="btn secondary" type="button" id="coachReview">Tekrar zamanı gelenleri çalış</button>
         </div>
-        <p style="font-size:13px;color:var(--muted);margin:8px 0 0;">Süre baskısı yok. Önce kendi başına dene, istersen ipucu al. Çalışmalar yalnızca bu cihazdaki seçili sınıf profiline kaydedilir.</p>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 0;">Süre baskısı yok. Önce kendi başına dene, istersen ipucu al. Çalışmalar varsayılan olarak bu cihazdaki seçili öğrenci ve sınıf profiline kaydedilir.</p>
         <div id="coachProgress" role="status" aria-live="polite" style="margin-top:10px;" hidden></div>
         <button class="btn secondary" type="button" id="coachStop" hidden>Pratiği bitir</button>
       </div>
@@ -548,11 +588,11 @@
     <section id="tab-sim" class="panel">
       <div class="card" id="simIntro">
         <h2 style="margin-top:0;color:var(--plum-dark);">📱 KapsaRota Tablet Pratiği</h2>
-        <p style="color:var(--muted);">Süreli ve <strong>geri dönüşsüz akış</strong> ile (soru başına 40 sn sayaç, son 10 saniyede kırmızı uyarı) 19 alandan dengeli karma sorular gelir. Oturum sırasında sınıf seçimi kilitlenir.</p>
+        <p style="color:var(--muted);">Süreli ve <strong>geri dönüşsüz akış</strong> ile (soru başına 40 sn sayaç, son 10 saniyede kırmızı uyarı) 20 alandan dengeli karma sorular gelir. Oturum sırasında sınıf seçimi kilitlenir.</p>
         <div class="sim-cards">
           <div class="sim-option">
             <h3>⚡ Mini Deneme (25 Soru)</h3>
-            <p>19 alandan karma 25 soru · Yaklaşık 17 dakikaya kadar · Alan bazlı pratik özeti.</p>
+            <p>20 alandan karma 25 soru · Yaklaşık 17 dakikaya kadar · Alan bazlı pratik özeti.</p>
             <button type="button" class="btn" id="btnStartMini" style="margin-top:auto;">25 Soruluk Mini Denemeyi Başlat →</button>
           </div>
           <div class="sim-option" style="border-color:var(--teal);background:#f4fbfa;">
@@ -606,7 +646,7 @@
         </div>
         <div class="kpi-card">
           <small>Çalışılan Alanlar</small>
-          <strong id="kpiAreas">0 / 19</strong>
+          <strong id="kpiAreas">0 / 22</strong>
           <span id="kpiPoints">0 seri · 0 Puan</span>
         </div>
         <div class="kpi-card">
@@ -627,7 +667,7 @@
 
       <div class="card">
         <div class="stage-header">
-          <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (19 Beceri Alanı)</h2>
+          <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (22 Beceri Alanı)</h2>
           <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn teal" id="btnShareWa">📲 WhatsApp Özet Paylaş</button>
             <button type="button" class="btn secondary" onclick="window.print()">🖨️ PDF / Yazdır</button>
@@ -639,6 +679,13 @@
         <div class="report-grid" id="reportGrid"></div>
       </div>
 
+      <div class="card">
+        <h2>Haftalık gelişim ve kişisel öneriler</h2>
+        <p id="krWeeklySummary"></p><div id="krWeeklyChart" class="kr-weekbars" aria-label="Son yedi günde günlük cevap sayısı"></div>
+        <p id="krWeeklyCompare" class="kr-hint"></p>
+        <h3>Bu hafta keşfedilebilecek 3 alan</h3><ul id="krWeeklyFocus"></ul>
+        <p class="kr-hint">Yalnızca bu güncellemeden sonra kaydedilen yeni yanıtlar; geçmiş toplamlar korunur. Çabayı ve bağımsız ilerlemeyi izleyin, çocukları birbirleriyle kıyaslamayın.</p>
+      </div>
       <div class="card" id="skillReviewCard">
         <h2 style="margin-top:0;color:var(--plum-dark);">Aralıklı Tekrar ve Beceri Yol Haritası</h2>
         <p style="color:var(--muted);font-size:14px;">Yanlış veya ipucuyla çözülen alana ertesi gün; bağımsız doğru çözümlere 1, 3 ve 7 günlük aralıklarla dönülür. Bunlar eğitim amaçlı önerilerdir, tanılama değildir.</p>
@@ -649,7 +696,7 @@
           <h2 style="margin:0;color:var(--plum-dark);">📅 8 Haftalık Kişiselleştirilmiş BİLSEM Çalışma Planı</h2>
           <span class="badge ok">Zayıf Alanlara Göre Otomatik</span>
         </div>
-        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">Çocuğun isteğine göre 5–15 dakikalık kısa pratiklerle 19 beceri alanının tamamını kapsayan 8 haftalık yol haritası:</p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">Çocuğun isteğine göre 5–15 dakikalık kısa pratiklerle 22 beceri alanının tamamını kapsayan 8 haftalık yol haritası:</p>
         <div class="report-grid" id="weeklyPlanGrid"></div>
       </div>
 
@@ -690,6 +737,88 @@
       </div>
     </section>
 
+    <section id="tab-discovery" class="panel">
+      <div class="card">
+        <h2>Dinleme, hafıza ve olay sıralama atölyesi</h2>
+        <p>Üç özgün etkinlik ile dinlediğini hatırlama, anlam çıkarma ve olayları sıraya koyma becerilerini kendi hızında çalış. Bu bölüm resmî bireysel değerlendirme veya psikolojik test değildir.</p>
+        <div class="report-grid">
+          <div class="stat-card"><strong>İşitsel hafıza</strong><span>Dinlediğin sözcüklerin sırasını hatırla.</span><button class="btn secondary" type="button" data-discover="auditory">Başla</button></div>
+          <div class="stat-card"><strong>Dinlediğini anlama</strong><span>Kısa öyküyü dinle, sorunun yanıtını bul.</span><button class="btn secondary" type="button" data-discover="listening">Başla</button></div>
+          <div class="stat-card"><strong>Olay sıralama</strong><span>Günlük olayların anlamlı sırasını düşün.</span><button class="btn secondary" type="button" data-discover="events">Başla</button></div>
+        </div>
+        <p class="kr-hint">Sesli etkinlikler cihazının Türkçe seslendirme desteğini kullanır. Gerektiğinde metin desteği vardır; sesli alıştırmalar süreli tablet pratiğine eklenmez.</p>
+      </div>
+      <div class="card">
+        <h2>Uzamsal keşif: üç boyutlu küp</h2>
+        <p>Küp açınımının kenarlarından nasıl katlandığını izle. Küpü sağa, sola, yukarı ve aşağı çevir; birbirine komşu yüzleri gözlemle.</p>
+        <div class="kr-space-view" aria-label="Etkileşimli üç boyutlu küp modeli">
+          <div class="kr-cube-camera" id="krCubeCamera">
+            <div class="kr-cube-net" id="krCubeNet">
+              <div class="kr-face kr-front">Ön</div>
+              <div class="kr-face kr-hinge kr-right">Sağ<div class="kr-face kr-hinge kr-back">Arka</div></div>
+              <div class="kr-face kr-hinge kr-left">Sol</div>
+              <div class="kr-face kr-hinge kr-top">Üst</div>
+              <div class="kr-face kr-hinge kr-bottom">Alt</div>
+            </div>
+          </div>
+        </div>
+        <label for="krFoldSlider">Katlanma: <span id="krFoldValue">%0</span></label>
+        <input type="range" id="krFoldSlider" min="0" max="100" value="0" style="width:100%">
+        <div class="pill-row">
+          <button class="btn secondary" type="button" id="krFoldToggle">Küpü katla</button>
+          <button class="btn secondary" type="button" data-cube-turn="left">← Sola</button>
+          <button class="btn secondary" type="button" data-cube-turn="right">Sağa →</button>
+          <button class="btn secondary" type="button" data-cube-turn="up">↑ Yukarı</button>
+          <button class="btn secondary" type="button" data-cube-turn="down">↓ Aşağı</button>
+          <button class="btn secondary" type="button" id="krCubeReset">Sıfırla</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Kâğıt katlama laboratuvarı</h2>
+        <p>Kâğıdı iki kez katla, bir deliği işaretle ve açarken deliklerin nasıl simetrik çoğaldığını izle.</p>
+        <div id="krPaperView" class="kr-paper-view" aria-label="Kâğıt katlama aşaması"></div>
+        <p id="krPaperText" aria-live="polite"></p>
+        <div class="pill-row"><button class="btn secondary" id="krPaperPrev" type="button">← Önceki</button><button class="btn" id="krPaperNext" type="button">Sonraki →</button><button class="btn secondary" id="krPaperPlay" type="button">Adımları oynat</button></div>
+      </div>
+    </section>
+    <section id="tab-booklet" class="panel">
+      <div class="card no-print">
+        <h2>Yazdırılabilir çalışma kitapçığı</h2>
+        <p>Seçili sınıf düzeyine uygun özgün sorulardan kâğıt üzerinde çalışılabilir bir kitapçık oluştur. Cevap anahtarı ayrı sayfadadır. Dinleme ve süreli hafıza etkinlikleri dahil değildir.</p>
+        <div class="pill-row">
+          <label for="krBookTopic">Beceri <select id="krBookTopic"></select></label>
+          <label for="krBookCount">Soru <select id="krBookCount"><option value="6">6</option><option value="12" selected>12</option><option value="18">18</option></select></label>
+          <button type="button" class="btn" id="krBookGenerate">Kitapçık oluştur</button>
+          <button type="button" class="btn secondary" id="krBookPrint" disabled>PDF / Yazdır</button>
+        </div>
+      </div>
+      <div id="krBookContent" class="kr-book-content" aria-live="polite"><p>Kitapçık hazırlamak için beceri ve soru sayısını seç.</p></div>
+    </section>
+    <section id="tab-backup" class="panel">
+      <div class="card">
+        <h2>Veli kontrolü · güvenli cihaz aktarımı</h2>
+        <p>Her profil ve sınıf kendi ilerlemesini tutar. Gerçek ad, okul numarası veya kimlik bilgisi gerekmez. Varsayılan profil A mevcut kayıtlarınızı korur.</p>
+        <p id="krBackupProfile" class="kr-hint"></p>
+        <h3>Şifreli yedek</h3>
+        <p>Yedek seçili profil ve sınıfı kapsar. Parola tarayıcıda kullanılır; sunucuya gönderilmez. Unutulursa yedek açılamaz.</p>
+        <label for="krBackupPassword">Yedek parolası (en az 12 karakter)</label>
+        <input id="krBackupPassword" type="password" autocomplete="new-password" minlength="12" class="kr-input">
+        <div class="pill-row">
+          <button type="button" class="btn secondary" id="krBackupExport">Şifreli dosyayı indir</button>
+          <label class="btn secondary">Şifreli dosyayı geri yükle<input type="file" id="krBackupImport" accept=".json,application/json" class="kr-file-input"></label>
+        </div>
+        <h3>Hesaba şifreli bulut yedeği</h3>
+        <p>İsteğe bağlıdır. Yetişkin hesap sahibi <a href="panel.html" target="_blank" rel="noopener">Çalışma Paneli</a>'nden giriş yaptıktan sonra aynı hesapla başka cihazda geri yükleyebilir. Bulut alanı sınırlıdır ve bir yedeğin yerini alır; büyük yedekler için şifreli dosyayı kullanın. Otomatik veri gönderilmez.</p>
+        <label class="obs-item"><input type="checkbox" id="krBackupConsent"> Yetişkin hesap sahibiyim; seçili profilin anonim ilerleme verilerini şifreli olarak kendi hesabıma yedeklemek veya geri yüklemek istiyorum.</label>
+        <div class="pill-row">
+          <button type="button" class="btn teal" id="krCloudSave">Buluta kaydet</button>
+          <button type="button" class="btn secondary" id="krCloudRestore">Buluttan getir</button>
+          <button type="button" class="btn secondary" id="krCloudDelete">Bulut yedeğini kaldır</button>
+        </div>
+        <p id="krBackupStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
     <section class="card" id="velilere-duyuru" style="border-left:5px solid var(--plum);background:linear-gradient(135deg,#ffffff 0%,#fdf6fa 100%);">
       <div class="stage-header" style="margin-bottom:10px;">
         <div>
@@ -721,7 +850,7 @@
     </section>
 
     <div class="notice">
-      <strong>Bilgilendirme:</strong> KapsaRota BİLSEM Atölyesi bağımsız, ücretsiz bir eğitsel pratik ve gözlem aracıdır; MEB'in resmî sınav veya tanı uygulaması değildir. Alıştırmalar tarayıcınızda üretilir. Bu atölyenin beceri, tekrar ve ilerleme kayıtları cihazınızda tutulur; IQ puanı, özel yetenek tanısı veya BİLSEM kabul tahmini üretmez.
+      <strong>Bilgilendirme:</strong> KapsaRota BİLSEM Atölyesi bağımsız, ücretsiz bir eğitsel pratik ve gözlem aracıdır; MEB'in resmî sınav veya tanı uygulaması değildir. Alıştırmalar tarayıcınızda üretilir. Beceri, tekrar ve ilerleme kayıtları varsayılan olarak cihazınızda tutulur; yalnızca yetişkinin açık tercihiyle şifreli dosyaya veya hesabına yedeklenebilir; IQ puanı, özel yetenek tanısı veya BİLSEM kabul tahmini üretmez.
     </div>
   
   <!-- İlgili işlem ve belge rehberi -->
@@ -760,7 +889,10 @@
       logic:    { name: '14. Sözel Mantık', short: 'Sözel Mantık', desc: 'İpuçlarından sıra ve ilişki çıkar' },
       digit:    { name: '17. Sıralı Sayı Hafızası', short: 'Sıralı Sayı Hafızası', desc: 'Sayıları doğru sırada hatırla' },
       maze:     { name: '18. Labirent & Yön Bulma', short: 'Labirent & Yön Bulma', desc: 'Duvarları aşmadan hedefe giden yolu keşfet' },
-      net:      { name: '19. Küp Açınımı', short: 'Küp Açınımı', desc: 'Altı kareyi katlayarak küp oluştur' }
+      net:      { name: '19. Küp Açınımı', short: 'Küp Açınımı', desc: 'Altı kareyi katlayarak küp oluştur' },
+      auditory: { name: '20. İşitsel Hafıza', short: 'İşitsel Hafıza', desc: 'Dinlediğin sözcüklerin sırasını hatırla' },
+      listening:{ name: '21. Dinlediğini Anlama', short: 'Dinlediğini Anlama', desc: 'Kısa öyküden doğru bilgiyi bul' },
+      events:   { name: '22. Olay Sıralama', short: 'Olay Sıralama', desc: 'Günlük olayları anlamlı sıraya koy' }
     };
     const STRATEGIES = {
       matrix:   '1) Önce sadece SATIRLARA bak: Şekil nasıl değişiyor? 2) Sonra SÜTUNLARA bak: Renk veya dolgu kuralını bul. 3) İki kuralı "?" kutusunda birleştir.',
@@ -783,7 +915,10 @@
       logic: '1) İlk ipucunu küçük bir sıra olarak düşün. 2) Diğer ipuçlarını sıraya ekle. 3) Sorunun istediği konumu kontrol et.',
       digit: '1) Sayıları soldan sağa oku. 2) İkişerli küçük gruplar halinde aklında tut. 3) Seçeneklerin ilk ve son rakamını kontrol et.',
       maze: '1) Başlangıç A karesini bul. 2) Okları sırayla uygula; duvardan geçme. 3) Tüm oklar bittiğinde hedef B karesinde olup olmadığını kontrol et.',
-      net: '1) Bir kareyi taban olarak düşün. 2) Komşu kareleri tabanın çevresine katla. 3) Altı karenin küpün farklı yüzlerini kapladığını ve üst üste gelmediğini düşün.'
+      net: '1) Bir kareyi taban olarak düşün. 2) Komşu kareleri tabanın çevresine katla. 3) Altı karenin küpün farklı yüzlerini kapladığını ve üst üste gelmediğini düşün.',
+      auditory:'1) Sözcükleri dikkatle dinle. 2) Aklında sırayla tekrar et. 3) İlk ve son sözcüğü kontrol et.',
+      listening:'1) Sorunun neyi sorduğunu düşün. 2) Öyküyü dinle. 3) İstenen kişiyi veya nesneyi hatırla.',
+      events:'1) İlk yapılması gerekeni bul. 2) Her adımın neden sonra geldiğini düşün. 3) Sonucu kontrol et.'
     });
     const COLORS = ['#761c4c', '#0f766e', '#2563eb', '#d97706', '#dc2626'];
     const COLOR_NAMES = { '#761c4c': 'bordo', '#0f766e': 'yeşil', '#2563eb': 'mavi', '#d97706': 'turuncu', '#dc2626': 'kırmızı' };
@@ -791,9 +926,11 @@
     const SHAPE_NAMES = { circle: 'daire', square: 'kare', triangle: 'üçgen', diamond: 'eşkenar dörtgen', star: 'yıldız' };
     const LABELS = ['A', 'B', 'C', 'D'];
 
+    let currentProfile='A';
+    try{const p=localStorage.getItem('kr_bilsem_profile');if(['A','B','C'].includes(p))currentProfile=p;}catch(_){}
     let currentGrade = 2;
     try { const storedGrade = Number(localStorage.getItem('kr_bilsem_active_grade')); if ([1,2,3].includes(storedGrade)) currentGrade = storedGrade; } catch (_) {}
-    function gradeStoreKey(g) { return STORE_KEY + '_g' + g; }
+    function gradeStoreKey(g) { return STORE_KEY + (currentProfile==='A'?'':'_'+currentProfile) + '_g' + g; }
     function loadState(g) {
       const gr = g || currentGrade;
       try {
@@ -809,6 +946,7 @@
           byTopic: s.byTopic || {},
           skill: s.skill && typeof s.skill === 'object' ? s.skill : {},
           daily: s.daily && typeof s.daily === 'object' ? s.daily : {},
+          activity: s.activity && typeof s.activity === 'object' ? s.activity : {},
           wrongs: Array.isArray(s.wrongs) ? s.wrongs.slice(0, 40) : []
         };
       } catch (_) {
@@ -854,6 +992,7 @@
     }
     function saveState() {
       try {
+        localStorage.setItem('kr_bilsem_profile', currentProfile);
         localStorage.setItem('kr_bilsem_active_grade', String(state.grade));
         localStorage.setItem(gradeStoreKey(state.grade), JSON.stringify(state));
       } catch (_) {}
@@ -1636,11 +1775,72 @@
       return {topic:'net',prompt:'Hangi altı karelik şekil kenarlarından katlandığında kapalı bir küp oluşturur?',stimulus:'<div style="text-align:center;font-weight:700;"><div style="font-size:42px;" aria-hidden="true">🧊</div>Altı kare, altı farklı yüz. Üst üste binmeyen açınımı seç.</div>',options,explanation:'Doğru açınımdaki altı kare birer farklı küp yüzüne katlanır. Diğerlerinde bazı yüzler çakışır veya katlama uyumsuzdur.',solutionFrames:frames};
     }
 
+    // Original, non-diagnostic auditory and sequencing exercises.
+    const LISTEN_WORDS = ['elma','kitap','kuş','masa','balık','kalem','ağaç','top','kedi','çanta','güneş','çiçek'];
+    function safeText(v) { return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function textChoice(text,ok){return {svg:'<div class="kr-text-choice">'+safeText(text)+'</div>',label:text,ok};}
+    function audibleStimulus(words){
+      return '<div class="kr-listen"><button type="button" class="btn teal" data-auditory>🔊 Dinle</button> <button type="button" class="btn secondary" data-transcript>Metin desteği</button><p class="kr-audio-status" aria-live="polite">Dinledikten sonra seçimini yap.</p><p class="kr-transcript" hidden>'+safeText(words)+'</p></div>';
+    }
+    function genAuditory(lvl) {
+      const seq=shuffle(LISTEN_WORDS).slice(0,lvl+2), trueText=seq.join(' · ');
+      const wrongs=[];
+      for(let i=0;i<seq.length-1&&wrongs.length<3;i++){let t=seq.slice();[t[i],t[i+1]]=[t[i+1],t[i]];wrongs.push(t.join(' · '));}
+      if(wrongs.length<3){const t=seq.slice();t[0]=LISTEN_WORDS.find(w=>!seq.includes(w));wrongs.push(t.join(' · '));}
+      return {topic:'auditory',prompt:'Dinlediğin sözcükler hangi sıradaydı?',stimulus:audibleStimulus(seq.join(', ')),audioText:seq.join('. '),options:shuffle([textChoice(trueText,true),...wrongs.map(w=>textChoice(w,false))]),explanation:'Doğru sıra: '+trueText};
+    }
+    function genListening(lvl) {
+      const names=['Ece','Ali','Deniz','Efe','Elif','Arda'], items=['elma','kitap','top','kalem','çiçek','uçurtma'], places=['parka','okula','bahçeye','kütüphaneye'];
+      const [a,b]=shuffle(names).slice(0,2), [x,y]=shuffle(items).slice(0,2), [p,r]=shuffle(places).slice(0,2);
+      const story=lvl===1?a+' '+p+ ' gitti. Yanında '+x+' vardı.':lvl===2?a+' '+p+ ' gitti, yanında '+x+' vardı. '+b+' ise '+r+' '+y+' götürdü.':a+' önce '+p+ ' gitti; sonra '+r+' geçti. '+b+' ona '+x+' verdi. '+a+' yanında '+y+' getirmişti.';
+      const question=lvl===1?a+' yanında ne götürdü?':lvl===2?b+' ne götürdü?':b+' ne verdi?';
+      const answer=lvl===2?y:x;
+      return {topic:'listening',prompt:question,stimulus:audibleStimulus(story),audioText:story,options:shuffle([textChoice(answer,true),...shuffle(items.filter(w=>w!==answer)).slice(0,3).map(w=>textChoice(w,false))]),explanation:story+' Doğru yanıt: '+answer+'.'};
+    }
+    const EVENTS=[
+      ['Tohum ek','Toprağı sula','Filizi gözle','Çiçeğin açmasını izle'],
+      ['Boş bardağı al','Bardağa su doldur','Suyu iç','Bardağı yıka'],
+      ['Kâğıdı seç','Resmi çiz','Resmi boya','Resmi panoya as'],
+      ['Ellerini ıslat','Sabunla köpürt','Suyla durula','Havluyla kurula'],
+      ['Kitabı aç','İlk sayfayı oku','Sonraki sayfaya geç','Kitabı kapat'],
+      ['Mektubu yaz','Zarfa koy','Zarfı kapat','Postaya ver'],
+      ['Meyveyi seç','Meyveyi yıka','Dilimle','Tabağa koy'],
+      ['Çantayı aç','Defteri yerleştir','Çantayı kapat','Çantayı sırtına tak']
+    ];
+    function genEvents(lvl) {
+      const hard=[['Malzemeleri hazırla','Hamuru yoğur','Hamura şekil ver','Fırında pişir','Soğumasını bekle'],['Yapboz kutusunu aç','Parçaları masaya yay','Kenarları ayır','Parçaları birleştir','Resmi tamamla'],['Toprağı hazırla','Çukuru aç','Fidanı yerleştir','Toprağı kapat','Fidanı sula'],['Konuyu seç','Bilgileri topla','Taslağı oluştur','Yazını düzenle','Yazını paylaş']];
+      const events=lvl===3?pick(hard):pick(EVENTS).slice(0,lvl===1?3:4), good=events.join(' → '), alternatives=[];
+      for(let i=0;i<events.length-1;i++){const t=events.slice();[t[i],t[i+1]]=[t[i+1],t[i]];alternatives.push(t.join(' → '));}
+      if(alternatives.length<3)alternatives.push(events.slice().reverse().join(' → '));
+      const numbered=shuffle(events).map((v,i)=>'<li>'+safeText(v)+'</li>').join('');
+      return {topic:'events',prompt:'Bu işleri anlamlı bir sıraya koyan seçenek hangisi?',stimulus:'<ol class="kr-event-list">'+numbered+'</ol>',options:shuffle([textChoice(good,true),...alternatives.slice(0,3).map(w=>textChoice(w,false))]),explanation:'Önce yapılması gerekeni düşün; doğru sıra: '+good+'.',solutionFrames:events.map((_,i)=>({html:'<ol class="kr-event-list">'+events.slice(0,i+1).map(e=>'<li>'+safeText(e)+'</li>').join('')+'</ol>',text:'Adım '+(i+1)+': '+events[i]}))};
+    }
+    function bindAuditory(el,q,markAssist){
+      if(!q.audioText)return;
+      const status=el.querySelector('.kr-audio-status'), transcript=el.querySelector('.kr-transcript');
+      const play=el.querySelector('[data-auditory]'), reveal=el.querySelector('[data-transcript]');
+      if(!play||!reveal)return;
+      let tries=0;
+      const assist=()=>{if(markAssist)markAssist();};
+      reveal.onclick=()=>{transcript.hidden=!transcript.hidden; if(!transcript.hidden){assist();status.textContent='Metin desteği açık; bu çalışma ipuçlu olarak kaydedilir.';}};
+      play.onclick=()=>{
+        try{
+          if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw Error();
+          if(tries++)assist();
+          window.speechSynthesis.cancel();
+          const voice=new SpeechSynthesisUtterance(q.audioText);voice.lang='tr-TR';voice.rate=.78;
+          voice.onend=()=>{status.textContent='Dinleme tamamlandı. Şimdi seç.';};
+          voice.onerror=()=>{status.textContent='Ses kullanılamadı. Metin desteğini açabilirsin.';};
+          status.textContent='Dinliyorsun…';window.speechSynthesis.speak(voice);
+        }catch(_){status.textContent='Ses kullanılamıyor. Metin desteğini açabilirsin.';}
+      };
+    }
+
     const GENERATORS = {
       matrix: genMatrix, pattern: genPattern, analogy: genAnalogy, odd: genOdd,
       cubes: genCubes, part: genPart, symmetry: genSymmetry, cipher: genCipher,
       memory: genMemory, attention: genAttention, paper: genPaperFold, music: genMusic,
-      shadow: genShadow, logic: genLogic, rotation: genRotation, number: genNumber, digit: genDigit, maze: genMaze, net: genNet
+      shadow: genShadow, logic: genLogic, rotation: genRotation, number: genNumber, digit: genDigit, maze: genMaze, net: genNet, auditory: genAuditory, listening: genListening, events: genEvents
     };
     const TOPIC_KEYS = Object.keys(GENERATORS);
 
@@ -1690,6 +1890,7 @@
 
     function recordAnswer(q, isOk, assisted = false) {
       updateSkill(q, isOk, assisted);
+      recordActivity(isOk,assisted);
       state.solved++;
       if (isOk) {
         state.correct++;
@@ -1803,7 +2004,7 @@
       stopSolution();solutionIndex=0;
       const correct=q.options.find(o=>o.ok), label=LABELS[q.options.indexOf(correct)];
       solutionFrames=q.solutionFrames||[
-        {html:q.stimulus,text:'Sorunun ana bilgilerini tekrar incele.'},
+        {html:q.audioText?'<p>'+safeText(q.audioText)+'</p>':q.stimulus,text:'Sorunun ana bilgilerini tekrar incele.'},
         {html:'<div style="padding:8px">'+(STRATEGIES[q.topic]||'Adım adım düşün.')+'</div>',text:'Kuralı uygula ve seçenekleri karşılaştır.'},
         {html:'<div style="color:#0f766e;font-weight:800;margin-bottom:5px;">Doğru seçenek: '+label+'</div>'+correct.svg,text:q.explanation}
       ];
@@ -1874,7 +2075,9 @@
 
       const stimEl = $('prStimulus');
       const optEl = $('prOptions');
+      try{window.speechSynthesis?.cancel();}catch(_){}
       stimEl.innerHTML = currentQ.stimulus;
+      bindAuditory(stimEl,currentQ,()=>{hintCount=Math.max(1,hintCount);$('prHint').textContent='💡 Adım adım ipucu ('+hintCount+'/3)';});
       optEl.innerHTML = '';
 
       function showOptions() {
@@ -1888,6 +2091,8 @@
           btn.onclick = () => {
             if (answeredPractice || simActive) return;
             answeredPractice=true;
+            try{window.speechSynthesis?.cancel();}catch(_){}
+            stimEl.querySelectorAll('[data-auditory],[data-transcript]').forEach(b=>b.disabled=true);
             $('prHint').disabled=true;
             $('mazeNavBox').hidden=true;$('mazeExplore').hidden=true;
             prepareSolution(currentQ);
@@ -1936,7 +2141,7 @@
     function startSim(totalQ, warmupCount, onlyTopic) {
       simQueue = [];
       simWarmup = warmupCount || 0;
-      const order=shuffle(TOPIC_KEYS);
+      const order=shuffle(TOPIC_KEYS.filter(t=>!['auditory','listening'].includes(t)));
       for (let i = 0; i < totalQ; i++) {
         const tk = onlyTopic || order[i % order.length];
         simQueue.push(GENERATORS[tk](effectiveLevel(tk)));
@@ -2038,7 +2243,7 @@
       const pct = Math.round((simScore / scoredTotal) * 100);
       let levelMsg = pct >= 85 ? '🌟 Bu oturumda birçok soruyu doğru çözdün. Keyifli keşiflerle devam edebilirsin.'
         : pct >= 65 ? '👍 Çaban çok değerli. Hata Defterindeki alanlarda kısa tekrarlar yapabilirsin.'
-        : '🌱 Bu oturumda biraz daha pratik yapılabilir. 19 Alanlı Alıştırma Stüdyosunda kural açıklamalarıyla ilerleyin.';
+        : '🌱 Bu oturumda biraz daha pratik yapılabilir. 22 Alanlı Alıştırma Stüdyosunda kural açıklamalarıyla ilerleyin.';
       let rows = '<div class="report-grid">';
       Object.keys(simByTopic).forEach(tk => {
         const d = simByTopic[tk];
@@ -2058,8 +2263,8 @@
     function renderReport() {
       const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
       $('reportSummary').textContent = state.solved
-        ? `${state.grade}. Sınıf profili · Toplam ${state.solved} soru çözüldü, ${state.correct} doğru (%${pct} başarı).`
-        : 'Henüz soru çözülmedi. Alıştırma veya Tablet Simülasyonu çözdükçe 19 alanlık veli karnesi burada otomatik oluşur.';
+        ? `Profil ${currentProfile} · ${state.grade}. Sınıf · Toplam ${state.solved} soru çözüldü, ${state.correct} doğru (%${pct} başarı).`
+        : 'Henüz soru çözülmedi. Alıştırma veya Tablet Simülasyonu çözdükçe 22 alanlık veli karnesi burada otomatik oluşur.';
 
       const weak = TOPIC_KEYS
         .map(tk => ({ tk, d: state.byTopic[tk] || { s: 0, c: 0 } }))
@@ -2096,16 +2301,10 @@
           const pb = db.s ? db.c / db.s : 0.5;
           return pa - pb;
         });
-        const weeks = [
-          { w: 1, title: '1. Hafta · Temel Mantık', desc: `${TOPICS[sorted[0]].short} + ${TOPICS[sorted[1]].short} (Günde 15 dk)` },
-          { w: 2, title: '2. Hafta · İlişki & Sınıflama', desc: `${TOPICS[sorted[2]].short} + ${TOPICS[sorted[3]].short} (Günde 15 dk)` },
-          { w: 3, title: '3. Hafta · Uzamsal Algı I', desc: `${TOPICS[sorted[4]].short} + ${TOPICS[sorted[5]].short} + 25 Soruluk Mini Deneme` },
-          { w: 4, title: '4. Hafta · Uzamsal Algı II', desc: `${TOPICS[sorted[6]].short} + ${TOPICS[sorted[7]].short} + Hata Defteri Tekrarı` },
-          { w: 5, title: '5. Hafta · Hafıza & Dikkat', desc: `${TOPICS[sorted[8]].short} + ${TOPICS[sorted[9]].short} (Süreli Pratik)` },
-          { w: 6, title: '6. Hafta · Katlama & İşitsel Keşif', desc: `${TOPICS[sorted[10]].short} + ${TOPICS[sorted[11]].short} (Müzik/Ritim + Uzamsal)` },
-          { w: 7, title: '7. Hafta · Yeni Beceriler ve Tekrar', desc: `${TOPICS[sorted[12]].short} + ${TOPICS[sorted[13]].short} + ${TOPICS[sorted[17]].short} · kısa, süresiz keşif` },
-          { w: 8, title: '8. Hafta · Pekiştirme ve Özgüven', desc: `${TOPICS[sorted[14]].short} + ${TOPICS[sorted[15]].short} + ${TOPICS[sorted[16]].short} + ${TOPICS[sorted[18]].short} · isteğe bağlı karma pratik ve dinlenme` }
-        ];
+        const weeks=Array.from({length:8},(_,i)=>{
+          const from=Math.floor(i*sorted.length/8),to=Math.floor((i+1)*sorted.length/8);
+          return {title:(i+1)+'. Hafta · '+(i===7?'Pekiştirme':'Kişisel Keşif'),desc:sorted.slice(from,to).map(t=>TOPICS[t].short).join(' + ')+' · Günde 5–15 dakika, isteğe bağlı'};
+        });
         wp.innerHTML = weeks.map(x => `<div class="stat-card" style="text-align:left;background:#fdf9fb;">
           <strong style="font-size:14px;color:var(--plum-dark);">${x.title}</strong>
           <span style="display:block;margin-top:4px;font-weight:500;color:var(--muted);">${x.desc}</span>
@@ -2120,10 +2319,10 @@
         wl.innerHTML = state.wrongs.slice(0, 15).map(w => `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--plum-border);border-radius:11px;margin-bottom:8px;flex-wrap:wrap;">
             <div>
-              <strong style="color:var(--plum-dark);font-size:13.5px;">${w.topicName} (${w.grade}. Sınıf · ${w.date})</strong>
-              <div style="font-size:13px;color:var(--muted);">${w.explanation}</div>
+              <strong style="color:var(--plum-dark);font-size:13.5px;">${safeText(TOPICS[w.topic]?.short||"Alıştırma")} (${Number(w.grade)}. Sınıf · ${safeText(w.date)})</strong>
+              <div style="font-size:13px;color:var(--muted);">${safeText(w.explanation)}</div>
             </div>
-            <button type="button" class="btn secondary" style="padding:6px 12px;font-size:12.5px;" data-retry="${w.topic}">Bu Alanda Tekrar Çöz →</button>
+            <button type="button" class="btn secondary" style="padding:6px 12px;font-size:12.5px;" data-retry="${TOPICS[w.topic]?w.topic:"matrix"}">Bu Alanda Tekrar Çöz →</button>
           </div>`).join('');
         wl.querySelectorAll('[data-retry]').forEach(btn => {
           btn.onclick = () => { switchTab('practice'); loadPractice(btn.dataset.retry); };
@@ -2165,7 +2364,7 @@
 
     // --- EVENTS ---
     function switchTab(name) {
-      stopSolution();
+      stopSolution();stopPaper();
       if (simActive && name !== 'sim') { if(!confirm('Süreli oturum devam ediyor. Oturum sonlandırılsın mı?')) return; finishSim(true); }
       try { window.speechSynthesis?.cancel(); } catch (_) {}
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
@@ -2176,6 +2375,7 @@
     let simActive = false, simGrade = currentGrade;
     function setGradeLock(locked) {
       simActive = locked;
+      $('krProfile').disabled=locked;
       document.querySelectorAll('.grade-btn').forEach(b => {
         b.disabled = locked;
         b.style.opacity = locked ? '0.55' : '1';
@@ -2194,12 +2394,12 @@
 
     document.querySelectorAll('.grade-btn').forEach(b => {
       b.onclick = () => {
-        if (simActive) return;
+        if (simActive || backupBusy) return;
         stopCoach();
         currentGrade = Number(b.dataset.grade);
         state = loadState(currentGrade);
         saveState();
-        loadPractice(currentTopic);
+        loadPractice(currentTopic);resetBook();renderBackupProfile();
       };
     });
     document.querySelectorAll('.diff-btn[data-diff]').forEach(b => {
@@ -2291,16 +2491,17 @@
 
     // --- VELİ TAKİP KPI + OTURUM GEÇMİŞİ & TREND (SINIF BAZLI) ---
     const SESS_KEY = 'kr_bilsem_sessions_v2';
+    function sessKey(){return SESS_KEY+(currentProfile==='A'?'':'_'+currentProfile);}
     function loadSessions(g) {
       try {
-        const all = JSON.parse(localStorage.getItem(SESS_KEY) || '[]');
+        const all = JSON.parse(localStorage.getItem(sessKey()) || '[]');
         return g ? all.filter(s => s.grade === g) : all;
       } catch (_) { return []; }
     }
     function saveSession(entry) {
       const list = loadSessions();
       list.push(entry);
-      try { localStorage.setItem(SESS_KEY, JSON.stringify(list.slice(-45))); } catch (_) {}
+      try { localStorage.setItem(sessKey(), JSON.stringify(list.slice(-45))); } catch (_) {}
     }
     const origFinishSim = finishSim;
     finishSim = function (aborted) {
@@ -2376,24 +2577,25 @@
       origRenderReport();
       renderParentDashboard();
       renderCoach();
+      renderWeekly();renderBackupProfile();
     };
 
     $('btnResetStats').onclick = () => {
       if (simActive) return;
       if (!confirm(`${state.grade}. Sınıf BİLSEM istatistikleri, geçmiş oturumları ve hata defteri sıfırlansın mı?`)) return;
       stopCoach();
-      state = { grade: state.grade, diffMode: state.diffMode, adaptiveLvl: state.grade, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [], skill:{}, daily:{} };
+      state = { grade: state.grade, diffMode: state.diffMode, adaptiveLvl: state.grade, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [], skill:{}, daily:{},activity:{} };
       loadPractice(currentTopic);
       try {
         const rest = loadSessions().filter(s => s.grade !== state.grade);
-        localStorage.setItem(SESS_KEY, JSON.stringify(rest));
+        localStorage.setItem(sessKey(), JSON.stringify(rest));
       } catch (_) {}
       saveState();
     };
     $('btnShareWa').onclick = () => {
       const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
       const lines = [
-        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf · 19 Alan)`,
+        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf · 22 Alan)`,
         `Toplam: ${state.solved} soru · ${state.correct} doğru (%${pct})`,
         ...TOPIC_KEYS.map(tk => {
           const d = state.byTopic[tk] || { s: 0, c: 0 };
@@ -2430,6 +2632,196 @@
           </details>
         </div>`).join('');
     }
+
+    // --- Expanded student tools ---
+    const profileNames={A:'Profil A',B:'Profil B',C:'Profil C'};
+    function selectProfile(p){
+      if(simActive||backupBusy||!["A","B","C"].includes(p)){ $('krProfile').value=currentProfile; return; }
+      stopCoach();currentProfile=p;
+      try{localStorage.setItem('kr_bilsem_profile',p);}catch(_){}
+      state=loadState(currentGrade);saveState();loadPractice(currentTopic);
+      renderBackupProfile();resetBook();
+    }
+    $('krProfile').value=currentProfile;
+    $('krProfile').onchange=()=>selectProfile($('krProfile').value);
+    document.querySelectorAll('[data-discover]').forEach(b=>b.onclick=()=>{if(simActive)return;stopCoach();switchTab('practice');loadPractice(b.dataset.discover);$('prPrompt').scrollIntoView({block:'center'});});
+    let cubeX=-18,cubeY=-22;
+    function drawCube(){
+      const progress=Number($('krFoldSlider').value)||0,bend=progress*.9;
+      $('krCubeNet').style.setProperty('--bend',bend+'deg');
+      $('krCubeNet').style.setProperty('--neg-bend',-bend+'deg');
+      $('krCubeCamera').style.transform='rotateX('+cubeX+'deg) rotateY('+cubeY+'deg)';
+      $('krFoldValue').textContent='%'+progress;$('krFoldToggle').textContent=progress>=100?'Küpü aç':'Küpü katla';
+    }
+    $('krFoldSlider').oninput=drawCube;
+    $('krFoldToggle').onclick=()=>{$('krFoldSlider').value=Number($('krFoldSlider').value)>=100?'0':'100';drawCube();};
+    $('krCubeReset').onclick=()=>{cubeX=-18;cubeY=-22;$('krFoldSlider').value='0';drawCube();};
+    document.querySelectorAll('[data-cube-turn]').forEach(b=>b.onclick=()=>{const d=b.dataset.cubeTurn;if(d==='left')cubeY-=90;if(d==='right')cubeY+=90;if(d==='up')cubeX-=90;if(d==='down')cubeX+=90;drawCube();});
+    const PAPER_STEPS=[
+      {w:160,h:160,holes:[],txt:'1. Açık kâğıt: önce sağ yarıyı sola katlayacağız.'},
+      {w:80,h:160,holes:[],txt:'2. Dikey kat: iki katman oluştu. Şimdi alt yarıyı yukarı katla.'},
+      {w:80,h:80,holes:[],txt:'3. Yatay kat: dört katman oluştu.'},
+      {w:80,h:80,holes:[[23,30]],txt:'4. Katlı kâğıtta bir delik oluştur. Delik dört katmandan geçer.'},
+      {w:80,h:160,holes:[[23,30],[23,130]],txt:'5. Yatay katı aç: iki simetrik delik görünür.'},
+      {w:160,h:160,holes:[[23,30],[23,130],[137,30],[137,130]],txt:'6. Dikey katı aç: dört delik, iki kat çizgisine göre simetrik.'}
+    ];
+    let paperStep=0,paperTimer=null;
+    function paperFrame(i){const s=PAPER_STEPS[i],lines=(s.w===160?'<path d="M80 0V160" stroke-dasharray="5 5"/>':'')+(s.h===160?'<path d="M0 80H'+s.w+'" stroke-dasharray="5 5"/>':'');return '<svg role="img" aria-label="'+safeText(s.txt)+'" viewBox="-12 -12 184 184" width="184" height="184"><g stroke="#761c4c" stroke-width="2"><rect width="'+s.w+'" height="'+s.h+'" fill="#f5cfdf" rx="3"/>'+lines+s.holes.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff"/>').join('')+'</g></svg>';}
+    function showPaper(){const s=PAPER_STEPS[paperStep];$('krPaperView').innerHTML=paperFrame(paperStep);$('krPaperText').textContent=s.txt;$('krPaperPrev').disabled=paperStep===0;$('krPaperNext').disabled=paperStep===PAPER_STEPS.length-1;}
+    function stopPaper(){if(paperTimer!==null){clearInterval(paperTimer);paperTimer=null;}$('krPaperPlay').textContent='Adımları oynat';}
+    $('krPaperPrev').onclick=()=>{stopPaper();paperStep=Math.max(0,paperStep-1);showPaper();};
+    $('krPaperNext').onclick=()=>{stopPaper();paperStep=Math.min(5,paperStep+1);showPaper();};
+    $('krPaperPlay').onclick=()=>{if(paperTimer!==null){stopPaper();return;}if(paperStep===5)paperStep=0;showPaper();$('krPaperPlay').textContent='Duraklat';paperTimer=setInterval(()=>{paperStep=Math.min(5,paperStep+1);showPaper();if(paperStep===5)stopPaper();},1250);};
+    const PRINT_TOPICS=TOPIC_KEYS.filter(t=>!['memory','digit','music','auditory','listening'].includes(t));
+    let bookQuestions=[];
+    function resetBook(){bookQuestions=[];$('krBookContent').innerHTML='<p>Kitapçık hazırlamak için beceri ve soru sayısını seç.</p>';$('krBookPrint').disabled=true;}
+    function makeBook(topic,count){
+      const order=shuffle(PRINT_TOPICS);
+      return Array.from({length:count},(_,i)=>{const t=PRINT_TOPICS.includes(topic)?topic:order[i%order.length];return GENERATORS[t](effectiveLevel(t));});
+    }
+    function generateBook(){
+      if(simActive)return;
+      const count=[6,12,18].includes(Number($('krBookCount').value))?Number($('krBookCount').value):12;
+      bookQuestions=makeBook($('krBookTopic').value,count);
+      $('krBookContent').innerHTML='<h2>KapsaRota · '+state.grade+'. Sınıf BİLSEM Keşif Kitapçığı</h2><p>Adım adım düşün. İstersen ara ver. Tarih: __________</p>'+bookQuestions.map((q,i)=>'<article class="kr-book-question"><strong>'+(i+1)+'. '+safeText(TOPICS[q.topic].short)+'</strong><p>'+safeText(q.prompt)+'</p><div class="kr-book-stim">'+q.stimulus+'</div><div class="kr-book-options">'+q.options.map((o,j)=>'<div class="kr-book-option"><strong>'+LABELS[j]+')</strong>'+o.svg+'</div>').join('')+'</div></article>').join('')+'<section class="kr-book-key"><h2>Cevap anahtarı ve kısa çözümler</h2><ol>'+bookQuestions.map(q=>'<li><strong>'+LABELS[q.options.findIndex(o=>o.ok)]+'</strong> — '+safeText(q.explanation)+'</li>').join('')+'</ol><p>Bağımsız eğitim alıştırmasıdır; resmî sınav veya tanı aracı değildir.</p></section>';
+      $('krBookPrint').disabled=false;
+    }
+    $('krBookTopic').innerHTML='<option value="mix">Karışık</option>'+PRINT_TOPICS.map(t=>'<option value="'+t+'">'+safeText(TOPICS[t].short)+'</option>').join('');
+    $('krBookCount').value='12';$('krBookTopic').value='mix';$('krBookGenerate').onclick=generateBook;
+    $('krBookPrint').onclick=()=>{if(!bookQuestions.length)return;document.body.classList.add('kr-book-print');try{window.print();}finally{document.body.classList.remove('kr-book-print');}};
+    function activityTotals(days){
+      return days.reduce((a,d)=>{const r=state.activity?.[d]||{};return {s:a.s+(r.s||0),c:a.c+(r.c||0),ind:a.ind+(r.ind||0),help:a.help+(r.help||0)};},{s:0,c:0,ind:0,help:0});
+    }
+    function pastDays(n,offset=0){return Array.from({length:n},(_,i)=>{let d=new Date();d.setDate(d.getDate()-offset-n+1+i);return dayKey(d);});}
+    function recordActivity(ok,assisted){
+      state.activity ||= {};const d=dayKey(),r=state.activity[d]||{s:0,c:0,ind:0,help:0};r.s++;if(ok)r.c++;if(ok&&!assisted)r.ind++;if(assisted)r.help++;state.activity[d]=r;
+      Object.keys(state.activity).sort().slice(0,-90).forEach(k=>delete state.activity[k]);
+    }
+    function renderWeekly(){
+      const days=pastDays(7),now=activityTotals(days),prev=activityTotals(pastDays(7,7)),max=Math.max(1,...days.map(d=>state.activity?.[d]?.s||0));
+      $('krWeeklySummary').textContent=now.s?now.s+' yanıt · '+now.c+' doğru · '+now.ind+' bağımsız doğru · '+now.help+' ipuçlu çalışma':'Son 7 günde yeni kayıt yok. Grafik ilk yeni yanıtla oluşur.';
+      $('krWeeklyChart').innerHTML=days.map(d=>{const s=state.activity?.[d]?.s||0;return '<div class="kr-weekday"><strong>'+s+'</strong><div class="kr-weekbar"><i style="height:'+Math.round(100*s/max)+'%"></i></div>'+d.slice(8)+'.'+d.slice(5,7)+'</div>';}).join('');
+      const trend=now.s>=5&&prev.s>=5?Math.round(100*now.c/now.s)-Math.round(100*prev.c/prev.s):null;
+      $('krWeeklyCompare').textContent=trend!==null?'Önceki 7 güne göre doğruluk farkı: '+(trend>0?'+':'')+trend+' yüzde puan. Soru türleri ve güçlük değişebildiğinden bu fark tanı veya yetenek ölçümü değildir.':'İki haftanın karşılaştırılması için her haftada en az 5 yeni yanıt gerekir.';
+      $('krWeeklyFocus').innerHTML=priorityTopics().slice(0,3).map(t=>'<li>'+safeText(TOPICS[t].short)+' — '+(skillFor(t).due&&skillFor(t).due<=dayKey()?'Tekrar zamanı':'Kısa keşif')+'</li>').join('');
+    }
+    // --- Veli kontrollü, şifreli yedek. No unencrypted child data is sent. ---
+    const BK_KEY='kr_bilsem_encrypted_backup_v1', BK_LIMIT=256*1024, CLOUD_LIMIT=4096;
+    const int=(n,max=1000000)=>Number.isInteger(n)&&n>=0&&n<=max?n:0;
+    const cleanDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)?s:'';
+    const cleanDisplayDate=s=>typeof s==='string'&&/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(s)?s:'';
+    function sanitizeSnapshot(raw){
+      if(!raw||raw.version!==1||!["A","B","C"].includes(raw.profile)||![1,2,3].includes(raw.grade)||!raw.data||!Array.isArray(raw.sessions))throw Error('Yedek biçimi geçersiz.');
+      const x=raw.data,grade=raw.grade,solved=int(x.solved),clean={grade,diffMode:['adaptive','1','2','3'].includes(String(x.diffMode))?String(x.diffMode):'adaptive',adaptiveLvl:Math.min(3,Math.max(1,int(x.adaptiveLvl)||grade)),solved,correct:Math.min(solved,int(x.correct)),streak:Math.min(solved,int(x.streak)),wrongStreak:Math.min(solved,int(x.wrongStreak)),byTopic:{},skill:{},daily:{},activity:{},wrongs:[]};
+      for(const t of TOPIC_KEYS){
+        const r=x.byTopic?.[t],k=x.skill?.[t];
+        if(r&&typeof r==='object'){const s=int(r.s);clean.byTopic[t]={s,c:Math.min(s,int(r.c))};}
+        if(k&&typeof k==='object')clean.skill[t]={level:Math.min(3,Math.max(1,int(k.level)||grade)),run:int(k.run,3),mistakes:int(k.mistakes,2),stage:int(k.stage,2),due:cleanDate(k.due),assisted:int(k.assisted),independent:int(k.independent)};
+      }
+      for(const d of Object.keys(x.daily||{}).filter(cleanDate).sort().slice(-90))clean.daily[d]=int(x.daily[d]);
+      for(const d of Object.keys(x.activity||{}).filter(cleanDate).sort().slice(-90)){const r=x.activity[d]||{},s=int(r.s);clean.activity[d]={s,c:Math.min(s,int(r.c)),ind:Math.min(s,int(r.ind)),help:Math.min(s,int(r.help))};}
+      clean.wrongs=(Array.isArray(x.wrongs)?x.wrongs:[]).slice(0,40).filter(w=>w&&TOPIC_KEYS.includes(w.topic)).map(w=>({topic:w.topic,topicName:TOPICS[w.topic].short,grade,date:cleanDisplayDate(w.date),explanation:typeof w.explanation==='string'?w.explanation.slice(0,400):'Bu alanda tekrar yap.'}));
+      const sessions=raw.sessions.slice(-45).filter(r=>r&&r.grade===grade&&cleanDisplayDate(r.date)).map(r=>{const total=int(r.total,52),answered=Math.min(total,int(r.answered,52)),score=Math.min(answered,int(r.score,52));return {grade,date:r.date,label:total>=40?'Tam Tablet Pratiği (49)':total>=20?'Mini Deneme (25)':'Hızlı Pratik ('+total+')',score,answered,total,pct:Math.round(100*score/Math.max(1,r.incomplete?answered:total)),incomplete:!!r.incomplete||answered<total};}).filter(r=>r.total>0);
+      return {version:1,profile:raw.profile,grade,data:clean,sessions};
+    }
+    function captureBackup(){return sanitizeSnapshot({version:1,profile:currentProfile,grade:state.grade,data:state,sessions:loadSessions(state.grade)});}
+    const enc=new TextEncoder(),dec=new TextDecoder();
+    function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.slice(i,i+8192));return btoa(s);}
+    function unb64(s){if(typeof s!=='string'||s.length>BK_LIMIT*2||! /^[A-Za-z0-9+/=]+$/.test(s))throw Error('Yedek biçimi geçersiz.');return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+    async function transformBytes(bytes,kind,limit){
+      const stream=new Blob([bytes]).stream().pipeThrough(kind==='zip'?new CompressionStream('gzip'):new DecompressionStream('gzip'));
+      const reader=stream.getReader(),parts=[];let size=0;
+      while(true){const {value,done}=await reader.read();if(done)break;size+=value.length;if(size>limit){await reader.cancel();throw Error('Yedek boyutu sınırı aşıyor.');}parts.push(value);}
+      const result=new Uint8Array(size);let pos=0;for(const p of parts){result.set(p,pos);pos+=p.length;}return result;
+    }
+    async function backupKey(password,salt){
+      if(typeof password!=='string'||password.length<12)throw Error('En az 12 karakterli bir yedek parolası girin.');
+      if(!crypto?.subtle)throw Error('Şifreleme için güvenli HTTPS ve desteklenen tarayıcı gerekir.');
+      const base=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveKey']);
+      return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+    }
+    async function sealBackup(snapshot,password){
+      let bytes=enc.encode(JSON.stringify(sanitizeSnapshot(snapshot))),z=0;
+      if(bytes.length>BK_LIMIT)throw Error('Yedek boyutu sınırı aşıyor.');
+      if(typeof CompressionStream!=='undefined'){try{const zipped=await transformBytes(bytes,'zip',BK_LIMIT);if(zipped.length<bytes.length){bytes=zipped;z=1;}}catch(_){}}
+      const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),key=await backupKey(password,salt);
+      const ciphertext=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode('KapsaRota-BILSEM-v1-'+z)},key,bytes));
+      return {v:1,z,s:b64(salt),i:b64(iv),c:b64(ciphertext)};
+    }
+    async function openBackup(envelope,password){
+      if(!envelope||envelope.v!==1||![0,1].includes(envelope.z))throw Error('Yedek biçimi geçersiz.');
+      const salt=unb64(envelope.s),iv=unb64(envelope.i),cipher=unb64(envelope.c);
+      if(salt.length!==16||iv.length!==12||cipher.length>BK_LIMIT+16)throw Error('Yedek biçimi geçersiz.');
+      let bytes;
+      try{const key=await backupKey(password,salt);bytes=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:enc.encode('KapsaRota-BILSEM-v1-'+envelope.z)},key,cipher));}catch(_){throw Error('Yedek açılamadı; parola yanlış veya dosya bozulmuş olabilir.');}
+      if(envelope.z){if(typeof DecompressionStream==='undefined')throw Error('Bu tarayıcı sıkıştırılmış yedeği açamıyor.');bytes=await transformBytes(bytes,'unzip',BK_LIMIT);}
+      return sanitizeSnapshot(JSON.parse(dec.decode(bytes)));
+    }
+    function applyBackup(snapshot){
+      if(simActive)throw Error('Önce aktif oturumu bitirin.');
+      const value=sanitizeSnapshot(snapshot),oldProfile=currentProfile,oldGrade=currentGrade;
+      // Restore to the original profile and class only; explicit replacement confirmation.
+      if(!confirm(profileNames[value.profile]+' · '+value.grade+'. sınıf · '+value.data.solved+' yanıt. Bu profil ve sınıfa ait mevcut yerel kayıtlar yedek ile değiştirilsin mi? Önce mevcut kayıtları ayrıca yedekleyebilirsiniz.'))return false;
+      currentProfile=value.profile;currentGrade=value.grade;
+      const key=gradeStoreKey(value.grade),sessionKey=sessKey(),oldState=localStorage.getItem(key),oldSess=localStorage.getItem(sessionKey),oldP=localStorage.getItem('kr_bilsem_profile'),oldG=localStorage.getItem('kr_bilsem_active_grade');
+      try{
+        const merged=loadSessions().filter(r=>r.grade!==value.grade).concat(value.sessions).slice(-45);
+        localStorage.setItem(key,JSON.stringify(value.data));localStorage.setItem(sessionKey,JSON.stringify(merged));localStorage.setItem('kr_bilsem_profile',currentProfile);localStorage.setItem('kr_bilsem_active_grade',String(currentGrade));
+        if(localStorage.getItem(key)!==JSON.stringify(value.data)||localStorage.getItem(sessionKey)!==JSON.stringify(merged))throw Error();
+      }catch(_){
+        for(const [k,v] of [[key,oldState],[sessionKey,oldSess],['kr_bilsem_profile',oldP],['kr_bilsem_active_grade',oldG]]){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(_){}}
+        currentProfile=oldProfile;currentGrade=oldGrade;throw Error('Yerel kayıt doğrulanamadı. Yedek saklanıyor; cihaz depolamasını kontrol edin.');
+      }
+      state=loadState(currentGrade);$('krProfile').value=currentProfile;stopCoach();renderStats();renderTopicGrid();renderReport();loadPractice(currentTopic);renderBackupProfile();resetBook();return true;
+    }
+    function renderBackupProfile(){if($('krBackupProfile'))$('krBackupProfile').textContent=profileNames[currentProfile]+' · '+state.grade+'. sınıf · '+state.solved+' yanıt';}
+    let cloudClient=null,backupBusy=false;
+    async function getCloudClient(){
+      if(!cloudClient){
+        if(!window.KAPSA_AUTH){
+          await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='auth-config.js';s.onload=resolve;s.onerror=()=>reject(Error('Hesap bağlantısı yüklenemedi.'));document.head.appendChild(s);});
+        }
+        const lib=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+        cloudClient=lib.createClient(window.KAPSA_AUTH.url,window.KAPSA_AUTH.publishableKey,{auth:{persistSession:true,autoRefreshToken:true}});
+      }
+      return cloudClient;
+    }
+    async function accountUser(client){
+      const r=await client.auth.getUser(),u=r?.data?.user;
+      if(r?.error||!u?.id||!u.email_confirmed_at||u.is_anonymous)throw Error('Önce Çalışma Paneli’nde doğrulanmış yetişkin hesabınızla giriş yapın.');
+      return u;
+    }
+    const sameEnvelope=(a,b)=>a==null||b==null?a==null&&b==null:['v','z','s','i','c'].every(k=>a[k]===b[k]);
+    async function saveEncryptedCloud(client,user,envelope){
+      const current=await accountUser(client);
+      if(current.id!==user.id||!sameEnvelope(current.user_metadata?.[BK_KEY]||null,user.user_metadata?.[BK_KEY]||null))throw Error('Hesap veya yedek değişti; tekrar deneyin.');
+      if(new TextEncoder().encode(JSON.stringify({...current.user_metadata,[BK_KEY]:envelope})).length>CLOUD_LIMIT)throw Error('Bulut hesap yedeği boyut sınırını aşıyor. Hiçbir kayıt gönderilmedi; şifreli dosyayı kullanın.');
+      const res=await client.auth.updateUser({data:{[BK_KEY]:envelope}});if(res?.error)throw Error('Bulut işlemi başarısız oldu. Bağlantıyı ve hesap izinlerini kontrol edin.');
+      const verified=await accountUser(client);
+      if(verified.id!==user.id||!sameEnvelope(verified.user_metadata?.[BK_KEY]||null,envelope))throw Error('Bulut yedeği yeniden okunarak doğrulanamadı.');
+    }
+    function bkStatus(msg){$('krBackupStatus').textContent=msg;}
+    async function backupAction(fn){
+      if(backupBusy||simActive)return;backupBusy=true;
+      $('krProfile').disabled=true;
+      const ids=['krBackupExport','krBackupImport','krCloudSave','krCloudRestore','krCloudDelete'];ids.forEach(id=>$(id).disabled=true);bkStatus('İşlem sürüyor…');
+      try{await fn();}catch(err){bkStatus(err?.message||'İşlem tamamlanamadı; yerel kayıtlarınızı saklayın.');}finally{backupBusy=false;$('krProfile').disabled=simActive;ids.forEach(id=>$(id).disabled=false);$('krBackupPassword').value='';}
+    }
+    $('krBackupExport').onclick=()=>backupAction(async()=>{
+      const e=await sealBackup(captureBackup(),$('krBackupPassword').value),url=URL.createObjectURL(new Blob([JSON.stringify(e)],{type:'application/json'}));
+      const a=document.createElement('a');a.href=url;a.download='kapsarota-bilsem-sifreli-yedek.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);bkStatus('Şifreli dosya indirildi. Parolanızı dosyadan ayrı saklayın.');
+    });
+    $('krBackupImport').onchange=()=>{const file=$('krBackupImport').files?.[0];if(!file)return;backupAction(async()=>{if(file.size>BK_LIMIT*2)throw Error('Dosya çok büyük.');const s=await openBackup(JSON.parse(await file.text()),$('krBackupPassword').value);bkStatus(applyBackup(s)?'Yerel yedek geri yüklendi.':'Geri yükleme iptal edildi.');}).finally(()=>$('krBackupImport').value='');};
+    function requireAdultConsent(){if(!$('krBackupConsent').checked)throw Error('Önce yetişkin hesap sahibi onay kutusunu işaretleyin.');}
+    $('krCloudSave').onclick=()=>backupAction(async()=>{
+      requireAdultConsent();const password=$('krBackupPassword').value,snapshot=captureBackup();
+      const client=await getCloudClient(),user=await accountUser(client);
+      if(!confirm('Seçili profil ve sınıfın şifreli yedeği hesabınıza gönderilsin mi? Varsa önceki bulut yedeğinin yerini alır.')){bkStatus('Bulut kaydı iptal edildi.');return;}
+      const e=await sealBackup(snapshot,password);await saveEncryptedCloud(client,user,e);bkStatus('Bulut yedeği kaydedildi ve hesabınızdan geri okunarak doğrulandı.');
+    });
+    $('krCloudRestore').onclick=()=>backupAction(async()=>{requireAdultConsent();const password=$('krBackupPassword').value,client=await getCloudClient(),user=await accountUser(client),e=user.user_metadata?.[BK_KEY];if(!e)throw Error('Hesapta BİLSEM yedeği bulunamadı.');const snapshot=await openBackup(e,password);bkStatus(applyBackup(snapshot)?'Buluttan geri yükleme tamamlandı.':'Geri yükleme iptal edildi.');});
+    $('krCloudDelete').onclick=()=>backupAction(async()=>{requireAdultConsent();const client=await getCloudClient(),user=await accountUser(client);if(!user.user_metadata?.[BK_KEY]){bkStatus('Hesapta BİLSEM yedeği yok.');return;}if(!confirm('Yalnızca bulut BİLSEM yedeği kaldırılsın mı? Yerel kayıtlar korunacak.')){bkStatus('İptal edildi.');return;}await saveEncryptedCloud(client,user,null);bkStatus('Bulut yedeği kaldırıldı; yerel kayıtlar korundu.');});
+    drawCube();showPaper();renderBackupProfile();
 
     renderStats();
     renderTopicGrid();

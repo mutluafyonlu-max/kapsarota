@@ -2,10 +2,11 @@ const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const html=fs.readFileSync('bilsem-atolyesi.html','utf8');
 const elements=new Map();
 class El {
- constructor(){this.style={};this.children=[];this.dataset={};this.classList={toggle(){},add(){}};this.value='10';this._html='';this.hidden=false;}
+ constructor(){this.style={setProperty(){}};this.children=[];this.dataset={};this.classList={toggle(){},add(){}};this.value='10';this._html='';this.hidden=false;}
  set innerHTML(v){this._html=v;this.children=[];}
  get innerHTML(){return this._html}
  appendChild(el){this.children.push(el);}
+ querySelector(){return null;}
  querySelectorAll(sel){if(sel==='button')return this.children;return [];}
  setAttribute(k,v){this[k]=v;}
  addEventListener(){}
@@ -15,13 +16,13 @@ class El {
 const get=id=>{if(!elements.has(id))elements.set(id,new El());return elements.get(id)};
 const map=new Map();
 const document={getElementById:get,querySelectorAll(){return []},createElement(){return new El()},body:new El()};
-const localStorage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)};
-const ctx={console,document,localStorage,setTimeout:(fn)=>{fn();return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},confirm:()=>true,window:{speechSynthesis:{cancel(){}}},Date,Math};
+const localStorage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+const ctx={console,document,localStorage,setTimeout:(fn)=>{fn();return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},confirm:()=>true,window:{speechSynthesis:{cancel(){}}},Date,Math,TextEncoder,TextDecoder,Uint8Array,crypto:require('node:crypto').webcrypto,btoa,atob,Blob,CompressionStream,DecompressionStream};
 vm.createContext(ctx);
-const js=html.split('<script>').at(-1).split('</script>')[0].replace('    renderStats();\n    renderTopicGrid();\n    renderLab();','    globalThis.api={GENERATORS,TOPIC_KEYS,loadPractice,recordAnswer,skillFor,effectiveLevel,startCoach,continuePractice,stopCoach,startSim,finishSim,renderReport,dayKey,loadState,get state(){return state}, get coach(){return coach}, get currentQ(){return currentQ}, NET_POOL, netFold, mazeStep, mazeKey, moveMaze, get mazeTrail(){return mazeTrail}, get solutionFrames(){return solutionFrames}, get solutionIndex(){return solutionIndex}, get simQueue(){return simQueue}, get simActive(){return simActive}};\n    renderStats();\n    renderTopicGrid();\n    renderLab();');
+const js=html.split('<script>').at(-1).split('</script>')[0].replace('    renderStats();\n    renderTopicGrid();\n    renderLab();','    globalThis.api={GENERATORS,TOPIC_KEYS,loadPractice,recordAnswer,skillFor,effectiveLevel,startCoach,continuePractice,stopCoach,startSim,finishSim,renderReport,dayKey,loadState,get state(){return state}, get coach(){return coach}, get currentQ(){return currentQ}, captureBackup, sealBackup, openBackup, applyBackup, sanitizeSnapshot, selectProfile, makeBook, paperFrame, activityTotals, pastDays, saveEncryptedCloud, NET_POOL, netFold, mazeStep, mazeKey, moveMaze, get mazeTrail(){return mazeTrail}, get solutionFrames(){return solutionFrames}, get solutionIndex(){return solutionIndex}, get simQueue(){return simQueue}, get simActive(){return simActive}};\n    renderStats();\n    renderTopicGrid();\n    renderLab();');
 vm.runInContext(js,ctx,{timeout:15000});
 const a=ctx.api;
-assert.equal(a.TOPIC_KEYS.length,19);
+assert.equal(a.TOPIC_KEYS.length,22);
 assert.equal(a.NET_POOL.length,35);assert.equal(a.NET_POOL.filter(n=>n.fold.valid).length,11);
 for(let lvl=1;lvl<=3;lvl++)for(let i=0;i<200;i++){
  const q=a.GENERATORS.maze(lvl), m=q.maze;
@@ -74,7 +75,39 @@ get('solutionNext').onclick();assert.equal(a.solutionIndex,1);
 a.loadPractice('net');assert.equal(get('solutionWrap').hidden,true);
 get('prOptions').children[a.currentQ.options.findIndex(o=>o.ok)].onclick();assert.equal(a.solutionFrames.length,3);
 a.startSim(25,0);
-assert.equal(a.simQueue.length,25);assert.equal(new Set(a.simQueue.map(q=>q.topic)).size,19);
+assert.equal(a.simQueue.length,25);assert.equal(new Set(a.simQueue.map(q=>q.topic)).size,20);
 assert(a.simActive);a.finishSim(true);assert(!a.simActive);
 a.startSim(3,0,'rotation');assert(a.simQueue.every(q=>q.topic==='rotation'));a.finishSim(true);
-console.log('PASS: 11400 generated items, 19 topic keys, exactly one correct and four distinct options; daily session, skill adaptation, due dates, saved grade separation and simulation flow.');
+console.log('PASS: 13200 generated items, 22 topic keys, exactly one correct and four distinct options; daily session, skill adaptation, due dates, saved grade separation and simulation flow.');
+
+(async()=>{
+  const old=a.state.solved;
+  a.selectProfile('B');assert.equal(a.state.solved,0);
+  a.recordAnswer(a.GENERATORS.events(2),true);
+  assert.equal(a.state.solved,1);assert.equal(a.activityTotals(a.pastDays(7)).ind,1);
+  const snapshot=a.captureBackup(),pw='sadece-test-parolasi-123';
+  const cipher=await a.sealBackup(snapshot,pw);
+  assert(!JSON.stringify(cipher).includes('profile'));
+  assert.equal((await a.openBackup(cipher,pw)).data.solved,1);
+  await assert.rejects(a.openBackup(cipher,'hatali-test-parolasi-123'));
+  const changed={...cipher,c:cipher.c.replace(/^[A-Za-z0-9]/,m=>m==='A'?'B':'A')};
+  await assert.rejects(a.openBackup(changed,pw));
+  a.selectProfile('A');assert.equal(a.state.solved,old);
+  assert(a.applyBackup(await a.openBackup(cipher,pw)));assert.equal(a.state.solved,1);
+  a.selectProfile('A');assert.equal(a.state.solved,old);
+  const book=a.makeBook('mix',18);
+  assert.equal(book.length,18);assert(book.every(q=>!['memory','digit','music','auditory','listening'].includes(q.topic)));
+  assert(a.makeBook('net',12).every(q=>q.topic==='net'));
+  assert.equal((a.paperFrame(5).match(/<circle /g)||[]).length,4);
+  const user={id:'TEST-account',email_confirmed_at:'2026-12-19',user_metadata:{untouched:'yes'}};
+  let updates=0;
+  const client={auth:{getUser:async()=>({data:{user:structuredClone(user)}}),updateUser:async({data})=>{updates++;Object.assign(user.user_metadata,data);return {data:{user}};}}};
+  await a.saveEncryptedCloud(client,structuredClone(user),cipher);assert.equal(updates,1);
+  assert.equal(user.user_metadata.untouched,'yes');
+  assert.equal((await a.openBackup(user.user_metadata.kr_bilsem_encrypted_backup_v1,pw)).data.solved,1);
+  await assert.rejects(a.saveEncryptedCloud(client,structuredClone(user),{...cipher,c:'A'.repeat(5000)}));
+  assert.equal(updates,1);
+  await a.saveEncryptedCloud(client,structuredClone(user),null);assert.equal(updates,2);
+  assert.equal(user.user_metadata.kr_bilsem_encrypted_backup_v1,null);
+  console.log('PASS: profile isolation, weekly summaries, printable booklet, paper symmetry, AES-GCM round trip and tamper/wrong-password rejection, mocked cloud write/read-back and size cap.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
