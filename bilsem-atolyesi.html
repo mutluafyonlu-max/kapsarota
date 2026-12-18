@@ -448,11 +448,13 @@
             <span class="badge amber" id="prQCounter">Soru #1</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn secondary" id="btnHintPractice" style="border-color:var(--teal);color:var(--teal);">💡 İpucu Al</button>
             <button type="button" class="btn secondary" id="btnRandomTopic">🎲 Karma Soru</button>
             <button type="button" class="btn" id="btnNextPractice">Yeni Soru Üret ↻</button>
           </div>
         </div>
         <p class="prompt-text" id="prPrompt">Soru yükleniyor...</p>
+        <div id="prHintBox" style="display:none;margin-bottom:12px;padding:10px 14px;border-radius:11px;background:var(--teal-soft);border:1px solid #a7f3d0;color:#065f46;font-size:13.5px;"></div>
         <div class="stimulus-box" id="prStimulus"></div>
         <div class="options-grid" id="prOptions"></div>
         <div class="feedback-box" id="prFeedback" role="status" aria-live="polite"></div>
@@ -460,6 +462,14 @@
           <summary style="cursor:pointer;font-weight:700;color:var(--plum-dark);">💡 Bu Soru Türü Nasıl Çözülür? (3 Adımlı Strateji Rehberi)</summary>
           <div id="prStrategyText" style="margin-top:8px;color:var(--muted);line-height:1.6;"></div>
         </details>
+      </div>
+
+      <div class="card" id="dailyCardsBox">
+        <div class="stage-header" style="margin-bottom:10px;">
+          <h2 style="margin:0;color:var(--plum-dark);font-size:17px;">🃏 Günün 3 Keşfet &amp; Zekâ Kartı</h2>
+          <span class="badge ok">Merak &amp; Düşünme Esnekliği</span>
+        </div>
+        <div class="report-grid" id="dailyCardsGrid"></div>
       </div>
     </section>
 
@@ -666,7 +676,9 @@
       memory:   { name: '9. Görsel Hafıza',     short: 'Görsel Hafıza',     desc: 'Kısa süreli konum & şekil belleği' },
       attention:{ name: '10. Dikkat & Ayrıntı', short: 'Dikkat & Ayrıntı',  desc: 'Görsel tarama & hedef sayma' },
       paper:    { name: '11. Kâğıt Katlama',    short: 'Kâğıt Katlama',     desc: 'Katla–del–aç uzamsal simetri' },
-      music:    { name: '12. Melodi Dinleme',   short: 'Melodi Dinleme',    desc: '2. Aşama ses yüksekliği & melodi grafiği' }
+      music:    { name: '12. Melodi Dinleme',   short: 'Melodi Dinleme',    desc: '2. Aşama ses yüksekliği & melodi grafiği' },
+      shadow:   { name: '13. Gölge & Siluet',   short: 'Gölge & Siluet',    desc: 'Bileşik şeklin doğru gölgesini bul' },
+      logic:    { name: '14. Sözel Mantık',     short: 'Sözel Mantık',      desc: 'Kısa ipuçlarıyla sıralama & çıkarım' }
     };
     const STRATEGIES = {
       matrix:   '1) Önce sadece SATIRLARA bak: Şekil nasıl değişiyor? 2) Sonra SÜTUNLARA bak: Renk veya dolgu kuralını bul. 3) İki kuralı "?" kutusunda birleştir.',
@@ -680,7 +692,9 @@
       memory:   '1) Şekilleri sessizce isimlendir (ör. "mavi kare, kırmızı yıldız"). 2) Soldan sağa sırayı zihninde 2 kez tekrarla. 3) Süre bitince ilk şekilden başla.',
       attention:'1) Rastgele sayma; mutlaka 1. satırdan başlayıp soldan sağa sırayla tara. 2) Hem şekli hem rengi aynı anda kontrol et.',
       paper:    '1) Kâğıdın kaç kez katlandığına bak: 1 kat = 2 katman (2 delik), 2 kat = 4 katman (4 delik). 2) Deliğin kat çizgisine olan uzaklığı açılınca simetrik kopyalanır.',
-      music:    '1) "Melodiyi Dinle" butonuna basıp 4 notaya kulak ver. 2) Notaların kalın→ince (yükselen) veya ince→kalın (alçalan) gidişini takip et. 3) Gerekirse 1 kez daha dinle.'
+      music:    '1) "Melodiyi Dinle" butonuna basıp 4 notaya kulak ver. 2) Notaların kalın→ince (yükselen) veya ince→kalın (alçalan) gidişini takip et. 3) Gerekirse 1 kez daha dinle.',
+      shadow:   '1) Renklere değil, sadece dış çizgiye ve çıkıntılara (üst, sağ, sol) odaklan. 2) Yönü ters çevrilmiş veya parçası eksik gölgeleri ele.',
+      logic:    '1) İpuçlarını tek tek okuyup zihninde soldan sağa sıraya diz. 2) "En önde" veya "en arkada" bilgisini önce yerleştir, sonra diğerlerini ekle.'
     };
     const COLORS = ['#761c4c', '#0f766e', '#2563eb', '#d97706', '#dc2626'];
     const COLOR_NAMES = { '#761c4c': 'bordo', '#0f766e': 'yeşil', '#2563eb': 'mavi', '#d97706': 'turuncu', '#dc2626': 'kırmızı' };
@@ -1277,10 +1291,85 @@
       };
     }
 
+    // 13. GÖLGE & SİLUET
+    function genShadow(lvl) {
+      const col1 = pick(COLORS);
+      const col2 = pick(COLORS.filter(c => c !== col1));
+      const variant = rand(3);
+      function drawFig(isShadow, flipX, missingPart, extraPart) {
+        const c1 = isShadow ? '#1f1620' : col1;
+        const c2 = isShadow ? '#1f1620' : col2;
+        const tr = flipX ? 'transform="translate(84,0) scale(-1,1)"' : '';
+        let body = '';
+        if (variant === 0) {
+          // Roket
+          body = `<polygon points="42,10 58,34 26,34" fill="${c2}"/>
+                  <rect x="28" y="34" width="28" height="34" rx="4" fill="${c1}"/>
+                  ${missingPart ? '' : `<polygon points="28,50 14,68 28,68" fill="${c2}"/>`}
+                  <polygon points="56,50 70,68 56,68" fill="${c2}"/>
+                  ${extraPart ? `<circle cx="42" cy="76" r="6" fill="${c1}"/>` : ''}`;
+        } else if (variant === 1) {
+          // Ev + Baca
+          body = `<polygon points="14,40 42,14 70,40" fill="${c2}"/>
+                  <rect x="20" y="40" width="44" height="32" fill="${c1}"/>
+                  ${missingPart ? '' : `<rect x="52" y="16" width="10" height="18" fill="${c1}"/>`}
+                  ${extraPart ? `<rect x="64" y="54" width="12" height="18" fill="${c2}"/>` : ''}`;
+        } else {
+          // Bayraklı Kule
+          body = `<rect x="28" y="28" width="28" height="46" rx="3" fill="${c1}"/>
+                  <rect x="38" y="12" width="4" height="18" fill="${c2}"/>
+                  ${missingPart ? '' : `<polygon points="42,12 68,20 42,28" fill="${c2}"/>`}
+                  ${extraPart ? `<circle cx="20" cy="54" r="9" fill="${c2}"/>` : ''}`;
+        }
+        return svgBox(`<g ${tr}>${body}</g>`);
+      }
+      return {
+        topic: 'shadow',
+        prompt: 'Yukarıdaki renkli şeklin DOĞRU gölgesi (silueti) hangi seçenekte verilmiştir?',
+        stimulus: drawFig(false, false, false, false),
+        options: shuffle([
+          { svg: drawFig(true, false, false, false), ok: true },
+          { svg: drawFig(true, true, false, false), ok: false },
+          { svg: drawFig(true, false, true, false), ok: false },
+          { svg: drawFig(true, false, false, true), ok: false }
+        ]),
+        explanation: 'Gölge sorularında renkler kaybolur ama dış sınırlar, yön ve çıkıntılar (baca, kanat, bayrak) birebir aynı kalır.'
+      };
+    }
+
+    // 14. SÖZEL MANTIK (SIRALAMA & ÇIKARIM)
+    function genLogic(lvl) {
+      const names = shuffle(['Ali', 'Ayşe', 'Can', 'Elif', 'Mert', 'Zeynep', 'Ege', 'Defne']).slice(0, 4);
+      const [n1, n2, n3, n4] = names;
+      const askFront = Math.random() < 0.5;
+      const stim = `<div style="text-align:left;max-width:460px;font-size:14.5px;line-height:1.7;color:var(--ink);">
+        <div style="font-weight:700;color:var(--plum-dark);margin-bottom:6px;">📖 İpuçlarını Dikkatle Oku:</div>
+        <ul style="margin:0;padding-left:20px;">
+          <li><strong>${n1}</strong>, <strong>${n2}</strong>’nin hemen önündedir.</li>
+          <li><strong>${n3}</strong>, sıranın en arkasındadır.</li>
+          <li><strong>${n4}</strong>, <strong>${n2}</strong> ile <strong>${n3}</strong>’nin arasındadır.</li>
+        </ul>
+      </div>`;
+      const ans = askFront ? n1 : n2;
+      const qText = askFront ? 'Bu sıranın EN ÖNÜNDE kim vardır?' : 'Sırada baştan 2. sırada kim vardır?';
+      const opts = shuffle(names).map(nm => ({
+        svg: `<div style="font-size:20px;font-weight:800;color:#761c4c;">${nm}</div>`,
+        ok: nm === ans
+      }));
+      return {
+        topic: 'logic',
+        prompt: qText,
+        stimulus: stim,
+        options: opts,
+        explanation: `İpuçlarını birleştirdiğimizde baştan sona sıralama: ${n1} → ${n2} → ${n4} → ${n3} şeklindedir. Dolayısıyla cevap ${ans} olur.`
+      };
+    }
+
     const GENERATORS = {
       matrix: genMatrix, pattern: genPattern, analogy: genAnalogy, odd: genOdd,
       cubes: genCubes, part: genPart, symmetry: genSymmetry, cipher: genCipher,
-      memory: genMemory, attention: genAttention, paper: genPaperFold, music: genMusic
+      memory: genMemory, attention: genAttention, paper: genPaperFold, music: genMusic,
+      shadow: genShadow, logic: genLogic
     };
     const TOPIC_KEYS = Object.keys(GENERATORS);
 
@@ -1865,9 +1954,43 @@
       window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     };
 
+    if ($('btnHintPractice')) {
+      $('btnHintPractice').onclick = () => {
+        const hb = $('prHintBox');
+        if (!hb) return;
+        hb.innerHTML = '<strong>💡 Yol Gösterici İpucu:</strong> ' + (STRATEGIES[currentTopic] || 'Önce şeklin kuralını satır ve sütun bazında incele.');
+        hb.style.display = hb.style.display === 'block' ? 'none' : 'block';
+      };
+    }
+    const origLoadPractice = loadPractice;
+    loadPractice = function (topic) {
+      if ($('prHintBox')) $('prHintBox').style.display = 'none';
+      origLoadPractice(topic);
+    };
+
+    function renderDailyCards() {
+      const box = $('dailyCardsGrid');
+      if (!box) return;
+      const CARDS = [
+        { tag: '🔬 Bilim Keşfi', q: 'Ahtapotların kaç kalbi vardır?', a: '3 kalbi vardır! İkisi solungaçlara, biri tüm vücuda kan pompalar.' },
+        { tag: '🧠 Mantık Bilmecesi', q: 'Bir yarışta 2. olan koşucuyu geçersen kaçıncı olursun?', a: '2. olursun! (1. değil — 2. olanın yerini almış olursun.)' },
+        { tag: '🌍 Doğa & Uzay', q: 'Güneş ışığı Dünya’ya yaklaşık kaç dakikada ulaşır?', a: 'Yaklaşık 8 dakika 20 saniyede ulaşır (saniyede 300.000 km hızla!).' }
+      ];
+      box.innerHTML = CARDS.map((c, i) => `
+        <div class="stat-card" style="text-align:left;background:#fdf9fb;display:flex;flex-direction:column;gap:6px;">
+          <span class="badge" style="align-self:flex-start;">${c.tag}</span>
+          <strong style="font-size:14px;color:var(--plum-dark);">${c.q}</strong>
+          <details style="margin-top:auto;font-size:13px;color:var(--teal);font-weight:600;">
+            <summary style="cursor:pointer;">Cevabı Gör ▾</summary>
+            <p style="margin:6px 0 0;color:var(--ink);font-weight:500;">${c.a}</p>
+          </details>
+        </div>`).join('');
+    }
+
     renderStats();
     renderTopicGrid();
     renderLab();
+    renderDailyCards();
     initObs();
     renderReport();
     loadPractice('matrix');
