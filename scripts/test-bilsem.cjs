@@ -1,0 +1,80 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('bilsem-atolyesi.html','utf8');
+const elements=new Map();
+class El {
+ constructor(){this.style={};this.children=[];this.dataset={};this.classList={toggle(){},add(){}};this.value='10';this._html='';this.hidden=false;}
+ set innerHTML(v){this._html=v;this.children=[];}
+ get innerHTML(){return this._html}
+ appendChild(el){this.children.push(el);}
+ querySelectorAll(sel){if(sel==='button')return this.children;return [];}
+ setAttribute(k,v){this[k]=v;}
+ addEventListener(){}
+ scrollIntoView(){}
+ insertAdjacentHTML(_,s){this._html=s+this._html;}
+}
+const get=id=>{if(!elements.has(id))elements.set(id,new El());return elements.get(id)};
+const map=new Map();
+const document={getElementById:get,querySelectorAll(){return []},createElement(){return new El()},body:new El()};
+const localStorage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)};
+const ctx={console,document,localStorage,setTimeout:(fn)=>{fn();return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},confirm:()=>true,window:{speechSynthesis:{cancel(){}}},Date,Math};
+vm.createContext(ctx);
+const js=html.split('<script>').at(-1).split('</script>')[0].replace('    renderStats();\n    renderTopicGrid();\n    renderLab();','    globalThis.api={GENERATORS,TOPIC_KEYS,loadPractice,recordAnswer,skillFor,effectiveLevel,startCoach,continuePractice,stopCoach,startSim,finishSim,renderReport,dayKey,loadState,get state(){return state}, get coach(){return coach}, get currentQ(){return currentQ}, NET_POOL, netFold, mazeStep, mazeKey, moveMaze, get mazeTrail(){return mazeTrail}, get solutionFrames(){return solutionFrames}, get solutionIndex(){return solutionIndex}, get simQueue(){return simQueue}, get simActive(){return simActive}};\n    renderStats();\n    renderTopicGrid();\n    renderLab();');
+vm.runInContext(js,ctx,{timeout:15000});
+const a=ctx.api;
+assert.equal(a.TOPIC_KEYS.length,19);
+assert.equal(a.NET_POOL.length,35);assert.equal(a.NET_POOL.filter(n=>n.fold.valid).length,11);
+for(let lvl=1;lvl<=3;lvl++)for(let i=0;i<200;i++){
+ const q=a.GENERATORS.maze(lvl), m=q.maze;
+ assert.equal(m.edges.size,m.n*m.n-1);
+ assert.equal(q.options.length,4);
+ for(const opt of q.options){let at=m.start;
+  for(const d of opt.dirs){at=a.mazeStep(m,at,d);if(!at)break;}
+  assert.equal(!!at&&a.mazeKey(at)===a.mazeKey(m.end),opt.ok,'maze route validity');
+ }
+ assert.equal(q.solutionFrames.length,m.dirs.length+1);
+ const net=a.GENERATORS.net(lvl);for(const opt of net.options)assert.equal(a.netFold(opt.cells).valid,opt.ok);
+}
+const bad=[];
+for(const [t,g] of Object.entries(a.GENERATORS)) for(let l=1;l<=3;l++) for(let i=0;i<200;i++){
+ const q=g(l);
+ if(q.topic!==t||q.options.length!==4||q.options.filter(o=>o.ok).length!==1||new Set(q.options.map(o=>o.svg)).size!==4) {bad.push({t,l,prompt:q.prompt,opt:q.options.map(o=>o.svg).map(x=>x.slice(0,130))});break;}
+}
+console.log('Generator validation problems',JSON.stringify(bad.slice(0,10)));
+assert(!bad.length, 'Generator validation failed');
+get('coachLength').value='5';
+a.startCoach();
+assert.equal(a.coach.queue.length,5);
+for(let i=0;i<5;i++){
+ let q=a.currentQ;
+ const correct=q.options.findIndex(o=>o.ok);
+ get('prOptions').children[correct].onclick();
+ assert.equal(a.coach.done,i+1);
+ a.continuePractice();
+}
+assert.equal(a.coach,null);assert.equal(a.state.daily[a.dayKey()],5);
+let topic='rotation';a.state.skill[topic]={level:2,run:0,mistakes:0,stage:0,due:'',assisted:0,independent:0};
+const q=a.GENERATORS[topic](2);
+a.recordAnswer(q,true);a.recordAnswer(q,true);a.recordAnswer(q,true);
+assert.equal(a.effectiveLevel(topic),3);assert.equal(a.effectiveLevel('matrix'),2);
+a.recordAnswer(q,false);a.recordAnswer(q,false);
+assert.equal(a.effectiveLevel(topic),2);
+a.recordAnswer(q,true,true);
+assert.equal(a.skillFor(topic).assisted,1);
+assert(a.skillFor(topic).due>a.dayKey());
+assert.equal(a.loadState(1).solved,0);
+assert.equal(a.loadState(2).solved,11);
+a.loadPractice('maze');
+assert.equal(get('mazeControls').hidden,false);
+get('mazeExplore').onclick();assert.equal(get('mazeNavBox').hidden,false);
+const m=a.currentQ.maze;for(const d of m.dirs)a.moveMaze(d);assert.match(get('mazeStatus').textContent,/B hedefine ulaştın/);
+get('prOptions').children[a.currentQ.options.findIndex(o=>o.ok)].onclick();
+assert(a.skillFor('maze').assisted>=1);assert.equal(get('solutionWrap').hidden,false);
+get('solutionOpen').onclick();assert.equal(a.solutionIndex,0);
+get('solutionNext').onclick();assert.equal(a.solutionIndex,1);
+a.loadPractice('net');assert.equal(get('solutionWrap').hidden,true);
+get('prOptions').children[a.currentQ.options.findIndex(o=>o.ok)].onclick();assert.equal(a.solutionFrames.length,3);
+a.startSim(25,0);
+assert.equal(a.simQueue.length,25);assert.equal(new Set(a.simQueue.map(q=>q.topic)).size,19);
+assert(a.simActive);a.finishSim(true);assert(!a.simActive);
+a.startSim(3,0,'rotation');assert(a.simQueue.every(q=>q.topic==='rotation'));a.finishSim(true);
+console.log('PASS: 11400 generated items, 19 topic keys, exactly one correct and four distinct options; daily session, skill adaptation, due dates, saved grade separation and simulation flow.');

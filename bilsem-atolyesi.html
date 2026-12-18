@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BİLSEM Hazırlık: 1, 2 ve 3. Sınıf Alıştırmaları | KapsaRota</title>
-  <meta name="description" content="İlkokul 1–3. sınıflar için görsel matris, örüntü, dikkat, hafıza ve diğer alanlarda özgün BİLSEM hazırlık alıştırmaları ve tablet pratiği yapın." />
+  <meta name="description" content="1–3. sınıf için ücretsiz BİLSEM alıştırmaları: 19 beceri alanı, labirent, küp açınımı, görsel çözüm, kişisel tekrar planı ve veli gelişim karnesi." />
   <link rel="canonical" href="https://www.kapsarota.com/bilsem-atolyesi.html" />
   <meta property="og:title" content="BİLSEM Hazırlık: 1, 2 ve 3. Sınıf Alıştırmaları | KapsaRota" />
-  <meta property="og:description" content="İlkokul 1–3. sınıflar için görsel matris, örüntü, dikkat, hafıza ve diğer alanlarda özgün BİLSEM hazırlık alıştırmaları ve tablet pratiği yapın." />
+  <meta property="og:description" content="1–3. sınıf için ücretsiz BİLSEM alıştırmaları: 19 beceri alanı, labirent, küp açınımı, görsel çözüm ve kişisel tekrar planı." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.kapsarota.com/bilsem-atolyesi.html" />
   <style>
@@ -239,6 +239,16 @@
       display: grid;
       place-items: center;
     }
+    .kr-solution { margin:14px 0; padding:14px; background:var(--teal-soft); color:var(--ink); border:1px solid #a7f3d0; border-radius:14px; }
+    .kr-solution-stage { display:grid; place-items:center; min-height:96px; padding:12px; background:#fff; border-radius:12px; margin:9px 0; text-align:center; overflow-wrap:anywhere; }
+    .kr-solution-stage svg { max-width:100%; height:auto; }
+    .kr-solution-stage > * { min-width:0; max-width:100%; }
+    .kr-solution-frame { animation:krSolutionIn .28s ease-out both; }
+    @keyframes krSolutionIn { from { opacity:.35; transform:translateY(5px); } to { opacity:1; transform:none; } }
+    @media(prefers-reduced-motion:reduce) { .kr-solution-frame { animation:none; } }
+    .kr-maze-nav { display:grid; grid-template-columns:repeat(3, minmax(44px,64px)); justify-content:center; gap:7px; margin:8px auto; }
+    .kr-maze-nav button { min-height:44px; padding:8px; font-size:20px; }
+    .kr-maze-board { display:grid; place-items:center; width:100%; }
     .opt-btn svg, .stimulus-box svg { max-width:100%; height:auto; }
     .opt-btn { min-width:0; overflow-wrap:anywhere; }
     .report-grid > *, .topic-grid > * { min-width:0; overflow-wrap:anywhere; }
@@ -366,7 +376,7 @@
     <section class="hero">
       <div>
         <h1>BİLSEM hazırlık: 1, 2 ve 3. sınıf alıştırmaları</h1>
-        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>17 farklı beceri alanında özgün görsel, sayısal ve sesli alıştırmalar</strong>, adaptif zorluk, <strong>25 ve 52 soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
+        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>19 farklı beceri alanında özgün görsel, sayısal ve sesli alıştırmalar</strong>, adaptif zorluk, <strong>25 ve 52 soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
         <div class="pill-row" role="group" aria-label="Sınıf düzeyi seçimi">
           <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıf:</span>
           <button type="button" class="grade-btn" data-grade="1">1. Sınıf</button>
@@ -396,7 +406,7 @@
     </section>
 
     <div class="tabs no-print" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="practice">🧩 17 Alanlı Alıştırma Stüdyosu</button>
+      <button type="button" class="tab-btn active" data-tab="practice">🧩 19 Alanlı Alıştırma Stüdyosu</button>
       <button type="button" class="tab-btn" data-tab="lessons">🎓 Konu Anlatım &amp; Kural Laboratuvarı</button>
       <button type="button" class="tab-btn" data-tab="sim">📱 KapsaRota Tablet Pratiği (25 / 52 Soru)</button>
       <button type="button" class="tab-btn" data-tab="report">📊 Veli Takip Paneli &amp; Karne</button>
@@ -439,7 +449,7 @@
         </div>
       </div>
       <div class="card">
-        <h2 style="margin-top:0;color:var(--plum-dark);">17 Beceri İçin Çözüm Atölyesi</h2>
+        <h2 style="margin-top:0;color:var(--plum-dark);">19 Beceri İçin Çözüm Atölyesi</h2>
         <p style="color:var(--muted);font-size:14px;">Bir beceri seç, çözüm adımlarını incele ve hemen kendi hızında bir örnek çöz.</p>
         <div id="allLessonCards" class="report-grid"></div>
       </div>
@@ -453,7 +463,7 @@
       </div>
     </section>
 
-    <!-- 1. 17 ALANLI ALIŞTIRMA -->
+    <!-- 1. 19 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
       <div class="card" id="coachCard">
         <div class="stage-header">
@@ -488,8 +498,32 @@
         </div>
         <p class="prompt-text" id="prPrompt">Soru yükleniyor...</p>
         <div class="stimulus-box" id="prStimulus"></div>
+        <div id="mazeControls" hidden style="padding:12px;background:var(--plum-soft);border-radius:12px;margin-bottom:12px;text-align:center;">
+          <button class="btn secondary" type="button" id="mazeExplore">Yolu denemek ister misin? (İpuçlu deneme)</button>
+          <div id="mazeNavBox" hidden>
+            <div class="kr-maze-nav" aria-label="Labirent yönleri">
+              <span></span><button class="btn secondary" type="button" data-maze-move="0" aria-label="Yukarı">↑</button><span></span>
+              <button class="btn secondary" type="button" data-maze-move="3" aria-label="Sola">←</button><button class="btn secondary" type="button" id="mazeReset" aria-label="Başlangıca dön">↺</button><button class="btn secondary" type="button" data-maze-move="1" aria-label="Sağa">→</button>
+              <span></span><button class="btn secondary" type="button" data-maze-move="2" aria-label="Aşağı">↓</button><span></span>
+            </div>
+            <div id="mazeStatus" role="status" aria-live="polite"></div>
+          </div>
+        </div>
         <div class="options-grid" id="prOptions"></div>
         <div class="feedback-box" id="prFeedback" role="status" aria-live="polite"></div>
+        <div id="solutionWrap" class="kr-solution" hidden>
+          <button class="btn teal" type="button" id="solutionOpen">Görsel çözümü adım adım incele</button>
+          <div id="solutionPanel" hidden>
+            <div id="solutionStage" class="kr-solution-stage" aria-label="Çözüm görseli"></div>
+            <p id="solutionText" style="margin:8px 0;font-weight:600;" role="status" aria-live="polite"></p>
+            <div class="pill-row no-print">
+              <button class="btn secondary" type="button" id="solutionPrev">← Önceki</button>
+              <button class="btn secondary" type="button" id="solutionNext">Sonraki →</button>
+              <button class="btn teal" type="button" id="solutionPlay">Adımları oynat</button>
+              <span id="solutionCounter" class="badge"></span>
+            </div>
+          </div>
+        </div>
         <div class="pill-row no-print" style="margin-top:12px;">
           <button class="btn secondary" type="button" id="prHint">💡 Adım adım ipucu (0/3)</button>
           <button class="btn secondary" type="button" id="prListen">🔊 Soruyu dinle</button>
@@ -514,11 +548,11 @@
     <section id="tab-sim" class="panel">
       <div class="card" id="simIntro">
         <h2 style="margin-top:0;color:var(--plum-dark);">📱 KapsaRota Tablet Pratiği</h2>
-        <p style="color:var(--muted);">Süreli ve <strong>geri dönüşsüz akış</strong> ile (soru başına 40 sn sayaç, son 10 saniyede kırmızı uyarı) 17 alandan dengeli karma sorular gelir. Oturum sırasında sınıf seçimi kilitlenir.</p>
+        <p style="color:var(--muted);">Süreli ve <strong>geri dönüşsüz akış</strong> ile (soru başına 40 sn sayaç, son 10 saniyede kırmızı uyarı) 19 alandan dengeli karma sorular gelir. Oturum sırasında sınıf seçimi kilitlenir.</p>
         <div class="sim-cards">
           <div class="sim-option">
             <h3>⚡ Mini Deneme (25 Soru)</h3>
-            <p>17 alandan karma 25 soru · Yaklaşık 17 dakikaya kadar · Alan bazlı pratik özeti.</p>
+            <p>19 alandan karma 25 soru · Yaklaşık 17 dakikaya kadar · Alan bazlı pratik özeti.</p>
             <button type="button" class="btn" id="btnStartMini" style="margin-top:auto;">25 Soruluk Mini Denemeyi Başlat →</button>
           </div>
           <div class="sim-option" style="border-color:var(--teal);background:#f4fbfa;">
@@ -572,7 +606,7 @@
         </div>
         <div class="kpi-card">
           <small>Çalışılan Alanlar</small>
-          <strong id="kpiAreas">0 / 17</strong>
+          <strong id="kpiAreas">0 / 19</strong>
           <span id="kpiPoints">0 seri · 0 Puan</span>
         </div>
         <div class="kpi-card">
@@ -593,7 +627,7 @@
 
       <div class="card">
         <div class="stage-header">
-          <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (17 Beceri Alanı)</h2>
+          <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (19 Beceri Alanı)</h2>
           <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn teal" id="btnShareWa">📲 WhatsApp Özet Paylaş</button>
             <button type="button" class="btn secondary" onclick="window.print()">🖨️ PDF / Yazdır</button>
@@ -615,7 +649,7 @@
           <h2 style="margin:0;color:var(--plum-dark);">📅 8 Haftalık Kişiselleştirilmiş BİLSEM Çalışma Planı</h2>
           <span class="badge ok">Zayıf Alanlara Göre Otomatik</span>
         </div>
-        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">Çocuğun isteğine göre 5–15 dakikalık kısa pratiklerle 17 beceri alanının tamamını kapsayan 8 haftalık yol haritası:</p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">Çocuğun isteğine göre 5–15 dakikalık kısa pratiklerle 19 beceri alanının tamamını kapsayan 8 haftalık yol haritası:</p>
         <div class="report-grid" id="weeklyPlanGrid"></div>
       </div>
 
@@ -724,7 +758,9 @@
       rotation: { name: '15. Zihinde Döndürme', short: 'Zihinde Döndürme', desc: 'Nesneyi zihninde çevir, yönü bul' },
       number:   { name: '16. Sayısal Örüntü', short: 'Sayısal Örüntü', desc: 'Sayılar arasındaki değişim' },
       logic:    { name: '14. Sözel Mantık', short: 'Sözel Mantık', desc: 'İpuçlarından sıra ve ilişki çıkar' },
-      digit:    { name: '17. Sıralı Sayı Hafızası', short: 'Sıralı Sayı Hafızası', desc: 'Sayıları doğru sırada hatırla' }
+      digit:    { name: '17. Sıralı Sayı Hafızası', short: 'Sıralı Sayı Hafızası', desc: 'Sayıları doğru sırada hatırla' },
+      maze:     { name: '18. Labirent & Yön Bulma', short: 'Labirent & Yön Bulma', desc: 'Duvarları aşmadan hedefe giden yolu keşfet' },
+      net:      { name: '19. Küp Açınımı', short: 'Küp Açınımı', desc: 'Altı kareyi katlayarak küp oluştur' }
     };
     const STRATEGIES = {
       matrix:   '1) Önce sadece SATIRLARA bak: Şekil nasıl değişiyor? 2) Sonra SÜTUNLARA bak: Renk veya dolgu kuralını bul. 3) İki kuralı "?" kutusunda birleştir.',
@@ -745,7 +781,9 @@
       rotation: '1) Şeklin işaretli ucunu bul. 2) İstenen yönde çeyrek tur veya yarım tur düşün. 3) İşaretli uç ile diğer parçaların yerini birlikte doğrula.',
       number: '1) Yan yana iki sayının farkını bul. 2) Sonraki farkla karşılaştır. 3) Aynı kuralı son sayıya uygula.',
       logic: '1) İlk ipucunu küçük bir sıra olarak düşün. 2) Diğer ipuçlarını sıraya ekle. 3) Sorunun istediği konumu kontrol et.',
-      digit: '1) Sayıları soldan sağa oku. 2) İkişerli küçük gruplar halinde aklında tut. 3) Seçeneklerin ilk ve son rakamını kontrol et.'
+      digit: '1) Sayıları soldan sağa oku. 2) İkişerli küçük gruplar halinde aklında tut. 3) Seçeneklerin ilk ve son rakamını kontrol et.',
+      maze: '1) Başlangıç A karesini bul. 2) Okları sırayla uygula; duvardan geçme. 3) Tüm oklar bittiğinde hedef B karesinde olup olmadığını kontrol et.',
+      net: '1) Bir kareyi taban olarak düşün. 2) Komşu kareleri tabanın çevresine katla. 3) Altı karenin küpün farklı yüzlerini kapladığını ve üst üste gelmediğini düşün.'
     });
     const COLORS = ['#761c4c', '#0f766e', '#2563eb', '#d97706', '#dc2626'];
     const COLOR_NAMES = { '#761c4c': 'bordo', '#0f766e': 'yeşil', '#2563eb': 'mavi', '#d97706': 'turuncu', '#dc2626': 'kırmızı' };
@@ -1468,11 +1506,141 @@
         explanation:`Doğru sıra: ${digits.join(' – ')}. Rakamları ikişerli gruplamak hatırlamayı kolaylaştırabilir.`};
     }
 
+    // Original grade-adaptive maze. The shortest path in a perfect maze is unique.
+    const MAZE_DIRS=[[0,-1],[1,0],[0,1],[-1,0]], MAZE_ARROWS=['↑','→','↓','←'], MAZE_WORDS=['yukarı','sağa','aşağı','sola'];
+    const mazeKey=([x,y])=>x+','+y;
+    const mazeEdge=(a,b)=>[mazeKey(a),mazeKey(b)].sort().join('|');
+    function mazeStep(m,p,d) {
+      const step=MAZE_DIRS[d], next=[p[0]+step[0],p[1]+step[1]];
+      return m.edges.has(mazeEdge(p,next))?next:null;
+    }
+    function drawMaze(m, trail=[], position=null) {
+      const cell=36, pad=14, side=m.n*cell+2*pad;
+      const point=p=>[pad+(p[0]+.5)*cell,pad+(p[1]+.5)*cell];
+      let content=`<rect x="${pad}" y="${pad}" width="${m.n*cell}" height="${m.n*cell}" fill="#fffdf9" stroke="#541135" stroke-width="4"/>`;
+      for(let y=0;y<m.n;y++) for(let x=0;x<m.n;x++){
+        const px=pad+x*cell, py=pad+y*cell;
+        if(x<m.n-1&&!m.edges.has(mazeEdge([x,y],[x+1,y])))content+=`<path d="M${px+cell} ${py}v${cell}" stroke="#541135" stroke-width="4" stroke-linecap="round"/>`;
+        if(y<m.n-1&&!m.edges.has(mazeEdge([x,y],[x,y+1])))content+=`<path d="M${px} ${py+cell}h${cell}" stroke="#541135" stroke-width="4" stroke-linecap="round"/>`;
+      }
+      if(trail.length>1)content+=`<polyline points="${trail.map(p=>point(p).join(',')).join(' ')}" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`;
+      for(const [p,label,color] of [[m.start,'A','#0f766e'],[m.end,'B','#d97706']]){
+        const [x,y]=point(p);
+        content+=`<rect x="${x-14}" y="${y-14}" width="28" height="28" rx="7" fill="${color}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${label}</text>`;
+      }
+      if(position){const [x,y]=point(position);content+=`<circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#2563eb" stroke-width="3"/>`;}
+      return `<svg role="img" aria-label="A başlangıç, B hedef, koyu çizgiler duvar" viewBox="0 0 ${side} ${side}" width="${Math.min(290,side)}" height="${Math.min(290,side)}">${content}</svg>`;
+    }
+    function genMaze(lvl) {
+      const n=lvl+3, start=[rand(n),rand(n)], edges=new Set(), visited=new Set([mazeKey(start)]), stack=[start];
+      while(stack.length){
+        const at=stack.at(-1);
+        const neighbors=MAZE_DIRS.map(([dx,dy])=>[at[0]+dx,at[1]+dy]).filter(p=>p[0]>=0&&p[1]>=0&&p[0]<n&&p[1]<n&&!visited.has(mazeKey(p)));
+        if(!neighbors.length){stack.pop();continue;}
+        const next=pick(neighbors); edges.add(mazeEdge(at,next));visited.add(mazeKey(next));stack.push(next);
+      }
+      const m={n,start,edges};
+      const queue=[{p:start,path:[start],dirs:[]}], seen=new Set([mazeKey(start)]), found=[];
+      for(let i=0;i<queue.length;i++){
+        const cur=queue[i]; if(cur.dirs.length>=lvl+2&&cur.dirs.length<=lvl+4)found.push(cur);
+        MAZE_DIRS.forEach((_,d)=>{const next=mazeStep(m,cur.p,d);if(next&&!seen.has(mazeKey(next))){seen.add(mazeKey(next));queue.push({p:next,path:[...cur.path,next],dirs:[...cur.dirs,d]});}});
+      }
+      const target=pick(found.length?found:queue.slice(1)); m.end=target.p; m.path=target.path; m.dirs=target.dirs;
+      const sequence=dirs=>`<div style="font-size:clamp(17px,4vw,21px);font-weight:800;letter-spacing:2px;color:var(--plum-dark);line-height:1.5;">${dirs.map(d=>MAZE_ARROWS[d]).join(' ')}</div>`;
+      const opts=[target.dirs]; const used=new Set([target.dirs.join(',')]);
+      for(const k of shuffle(target.dirs.map((_,i)=>i))){
+        for(const d of shuffle([0,1,2,3])){
+          if(d===target.dirs[k])continue;
+          const a=target.dirs.slice();a[k]=d;const key=a.join(',');
+          if(!used.has(key)){used.add(key);opts.push(a);}
+          if(opts.length===4)break;
+        }
+        if(opts.length===4)break;
+      }
+      const frames=[{html:drawMaze(m,[start],start),text:'Başlangıç A karesini bul. Her ok bir kare ilerler.'}];
+      target.dirs.forEach((d,i)=>frames.push({html:drawMaze(m,target.path.slice(0,i+2),target.path[i+1]),text:`${i+1}. adım: ${MAZE_WORDS[d]} ilerle.`+(i===target.dirs.length-1?' B hedefine ulaştın!':' Duvar çizgilerini kontrol et.')}));
+      return {topic:'maze',maze:m,prompt:'A’dan B’ye duvarlardan geçmeden ulaştıran ok sırası hangisi?',stimulus:drawMaze(m),options:shuffle(opts.map((dirs,i)=>({svg:sequence(dirs),ok:i===0,label:dirs.map(d=>MAZE_WORDS[d]).join(' – '),dirs}))),explanation:`Doğru yol: ${target.dirs.map(d=>MAZE_ARROWS[d]).join(' ')}. Her ok bir kare ilerler ve duvarı geçmez.`,solutionFrames:frames};
+    }
+
+    // Enumerate free hexominoes and validate by folding face normals. 35 shapes, 11 valid cube nets.
+    const NET_DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
+    const vecNeg=v=>v.map(x=>-x);
+    const netNormalize=cells=>{
+      const minX=Math.min(...cells.map(p=>p[0])),minY=Math.min(...cells.map(p=>p[1]));
+      return cells.map(([x,y])=>[x-minX,y-minY]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]);
+    };
+    function netCanonical(cells){
+      let keys=[];
+      for(let flip=0;flip<2;flip++) for(let rot=0;rot<4;rot++){
+        let next=cells.map(([x,y])=>[flip?-x:x,y]);
+        for(let i=0;i<rot;i++)next=next.map(([x,y])=>[-y,x]);
+        keys.push(netNormalize(next).map(mazeKey).join(';'));
+      }
+      return keys.sort()[0];
+    }
+    function netFold(cells){
+      const all=new Set(cells.map(mazeKey)), faces=new Map(), queue=[cells[0]];
+      faces.set(mazeKey(cells[0]),{u:[1,0,0],v:[0,1,0],n:[0,0,1]});
+      for(let i=0;i<queue.length;i++){
+        const p=queue[i],f=faces.get(mazeKey(p));
+        NET_DIRS.forEach(([dx,dy],d)=>{
+          const q=[p[0]+dx,p[1]+dy],key=mazeKey(q);
+          if(!all.has(key))return;
+          let g=d===0?{u:vecNeg(f.n),v:f.v,n:f.u}:d===1?{u:f.n,v:f.v,n:vecNeg(f.u)}:d===2?{u:f.u,v:vecNeg(f.n),n:f.v}:{u:f.u,v:f.n,n:vecNeg(f.v)};
+          if(!faces.has(key)){faces.set(key,g);queue.push(q);}
+          else if(JSON.stringify(faces.get(key))!==JSON.stringify(g))faces.conflict=true;
+        });
+      }
+      return {faces,order:queue,valid:!faces.conflict&&faces.size===6&&new Set([...faces.values()].map(f=>f.n.join(','))).size===6};
+    }
+    function makeNetPool(){
+      let pool=[[[0,0]]];
+      for(let count=1;count<6;count++){
+        const next=new Map();
+        for(const cells of pool){const occupied=new Set(cells.map(mazeKey));
+          for(const [x,y] of cells)for(const [dx,dy] of NET_DIRS){
+            const p=[x+dx,y+dy];if(occupied.has(mazeKey(p)))continue;
+            const key=netCanonical([...cells,p]);if(!next.has(key))next.set(key,key.split(';').map(k=>k.split(',').map(Number)));
+          }
+        }
+        pool=[...next.values()];
+      }
+      return pool.map(cells=>({cells,fold:netFold(cells)}));
+    }
+    const NET_POOL=makeNetPool();
+    const NET_FACES={'0,0,1':['Ö','#0f766e'],'0,0,-1':['A','#7c3aed'],'1,0,0':['Sa','#2563eb'],'-1,0,0':['So','#b45309'],'0,1,0':['T','#be185d'],'0,-1,0':['Ü','#475569']};
+    function drawNet(cells,fold=null,visibleCount=0){
+      const maxX=Math.max(...cells.map(p=>p[0]))+1,maxY=Math.max(...cells.map(p=>p[1]))+1;
+      const size=28,pad=6,w=maxX*size+2*pad,h=maxY*size+2*pad;
+      const show=new Set(fold?fold.order.slice(0,visibleCount).map(mazeKey):[]);
+      const inner=cells.map(([x,y])=>{
+        const k=mazeKey([x,y]),face=show.has(k)?NET_FACES[fold.faces.get(k).n.join(',')]:null;
+        const px=pad+x*size,py=pad+y*size;
+        return `<rect x="${px}" y="${py}" width="${size}" height="${size}" fill="${face?face[1]:'#fdf4f8'}" stroke="#541135" stroke-width="1.8"/>`+(face?`<text x="${px+size/2}" y="${py+size/2+5}" font-size="13" fill="white" text-anchor="middle" font-weight="800">${face[0]}</text>`:'');
+      }).join('');
+      return `<svg role="img" aria-label="Altı kareden oluşan küp açınımı" width="${Math.min(180,w*1.2)}" height="${Math.min(180,h*1.2)}" viewBox="0 0 ${w} ${h}">${inner}</svg>`;
+    }
+    function genNet(lvl){
+      const valids=NET_POOL.filter(x=>x.fold.valid), invalids=NET_POOL.filter(x=>!x.fold.valid);
+      const correct=pick(valids);
+      // At higher levels prefer connected shapes that do not have a 2x2 square.
+      const noBlock=x=>!x.cells.some(([a,b])=>[[a+1,b],[a,b+1],[a+1,b+1]].every(p=>x.cells.some(q=>mazeKey(q)===mazeKey(p))));
+      const likely=invalids.filter(lvl===1?x=>!noBlock(x):noBlock);
+      const distractors=shuffle(likely.length>=3?likely:invalids).slice(0,3);
+      const options=shuffle([correct,...distractors].map((x,i)=>({svg:drawNet(x.cells),ok:i===0,cells:x.cells,label:'6 kare: '+x.cells.map(([a,b])=>`${b+1}. satır ${a+1}. sütun`).join(', ')})));
+      const frames=[
+        {html:drawNet(correct.cells,correct.fold,1),text:'Bir kareyi sabit yüz olarak düşün. İşaretler küpün farklı yüzlerini temsil eder.'},
+        {html:drawNet(correct.cells,correct.fold,3),text:'Komşu kareleri ortak kenarlarından katlayınca yeni yüzler oluşur.'},
+        {html:drawNet(correct.cells,correct.fold,6),text:'Ö: ön, A: arka, Sa: sağ, So: sol, Ü: üst, T: taban. Altı kare farklı yüzleri kaplar; hiçbiri üst üste gelmez.'}
+      ];
+      return {topic:'net',prompt:'Hangi altı karelik şekil kenarlarından katlandığında kapalı bir küp oluşturur?',stimulus:'<div style="text-align:center;font-weight:700;"><div style="font-size:42px;" aria-hidden="true">🧊</div>Altı kare, altı farklı yüz. Üst üste binmeyen açınımı seç.</div>',options,explanation:'Doğru açınımdaki altı kare birer farklı küp yüzüne katlanır. Diğerlerinde bazı yüzler çakışır veya katlama uyumsuzdur.',solutionFrames:frames};
+    }
+
     const GENERATORS = {
       matrix: genMatrix, pattern: genPattern, analogy: genAnalogy, odd: genOdd,
       cubes: genCubes, part: genPart, symmetry: genSymmetry, cipher: genCipher,
       memory: genMemory, attention: genAttention, paper: genPaperFold, music: genMusic,
-      shadow: genShadow, logic: genLogic, rotation: genRotation, number: genNumber, digit: genDigit
+      shadow: genShadow, logic: genLogic, rotation: genRotation, number: genNumber, digit: genDigit, maze: genMaze, net: genNet
     };
     const TOPIC_KEYS = Object.keys(GENERATORS);
 
@@ -1498,7 +1666,7 @@
         </button>`;
       }).join('');
       grid.querySelectorAll('.topic-btn').forEach(b => {
-        b.onclick = () => { if (simActive) return; stopCoach(); loadPractice(b.dataset.topic); };
+        b.onclick = () => { if (simActive) return; stopCoach(); loadPractice(b.dataset.topic); $('prPrompt').scrollIntoView({block:'center',behavior:'smooth'}); };
       });
     }
 
@@ -1617,6 +1785,67 @@
       } catch (_) { $('prHintText').hidden=false; $('prHintText').textContent='Bu cihazda sesli anlatım kullanılamıyor. Soruyu ekrandan okuyabilirsin.'; }
     }
 
+    let mazeTrail=[], solutionIndex=0, solutionTimer=null, solutionFrames=[];
+    function stopSolution(){
+      if(solutionTimer!==null){clearInterval(solutionTimer);solutionTimer=null;}
+      $('solutionPlay').textContent='Adımları oynat';
+    }
+    function renderSolution(){
+      const frame=solutionFrames[solutionIndex];
+      if(!frame)return;
+      $('solutionStage').innerHTML='<div class="kr-solution-frame">'+frame.html+'</div>';
+      $('solutionText').textContent=frame.text;
+      $('solutionCounter').textContent=`${solutionIndex+1} / ${solutionFrames.length}`;
+      $('solutionPrev').disabled=solutionIndex===0;
+      $('solutionNext').disabled=solutionIndex===solutionFrames.length-1;
+    }
+    function prepareSolution(q){
+      stopSolution();solutionIndex=0;
+      const correct=q.options.find(o=>o.ok), label=LABELS[q.options.indexOf(correct)];
+      solutionFrames=q.solutionFrames||[
+        {html:q.stimulus,text:'Sorunun ana bilgilerini tekrar incele.'},
+        {html:'<div style="padding:8px">'+(STRATEGIES[q.topic]||'Adım adım düşün.')+'</div>',text:'Kuralı uygula ve seçenekleri karşılaştır.'},
+        {html:'<div style="color:#0f766e;font-weight:800;margin-bottom:5px;">Doğru seçenek: '+label+'</div>'+correct.svg,text:q.explanation}
+      ];
+      $('solutionWrap').hidden=false;$('solutionPanel').hidden=true;
+      $('solutionOpen').textContent='Görsel çözümü adım adım incele';
+    }
+    function resetMaze(){
+      if(!currentQ?.maze)return;
+      mazeTrail=[currentQ.maze.start];
+      $('prStimulus').innerHTML=drawMaze(currentQ.maze,mazeTrail,mazeTrail.at(-1));
+      $('mazeStatus').textContent='A karesindesin. Yön düğmelerini kullan.';
+    }
+    function moveMaze(d){
+      if(answeredPractice||simActive||!currentQ?.maze||!mazeTrail.length)return;
+      const m=currentQ.maze,next=mazeStep(m,mazeTrail.at(-1),d);
+      if(!next){$('mazeStatus').textContent='Burada duvar var. Başka bir yön dene.';return;}
+      mazeTrail.push(next);
+      // Keep trail bounded during repeated exploration, without changing the current cell.
+      if(mazeTrail.length>200)mazeTrail=mazeTrail.slice(-200);
+      $('prStimulus').innerHTML=drawMaze(m,mazeTrail,next);
+      $('mazeStatus').textContent=mazeKey(next)===mazeKey(m.end)?'B hedefine ulaştın! Şimdi doğru ok sırasını seç.':` ${mazeTrail.length-1} adım ilerledin.`;
+    }
+    $('mazeExplore').onclick=()=>{
+      if(answeredPractice||!currentQ?.maze)return;
+      hintCount=Math.max(1,hintCount);$('prHint').textContent='💡 Adım adım ipucu ('+hintCount+'/3)';
+      $('mazeNavBox').hidden=false;$('mazeExplore').hidden=true;resetMaze();
+    };
+    document.querySelectorAll('[data-maze-move]').forEach(b=>b.onclick=()=>moveMaze(Number(b.dataset.mazeMove)));
+    $('mazeReset').onclick=resetMaze;
+    $('solutionOpen').onclick=()=>{
+      $('solutionPanel').hidden=!$('solutionPanel').hidden;
+      if($('solutionPanel').hidden){stopSolution();$('solutionOpen').textContent='Görsel çözümü adım adım incele';}
+      else{$('solutionOpen').textContent='Çözümü gizle';renderSolution();}
+    };
+    $('solutionPrev').onclick=()=>{stopSolution();solutionIndex=Math.max(0,solutionIndex-1);renderSolution();};
+    $('solutionNext').onclick=()=>{stopSolution();solutionIndex=Math.min(solutionFrames.length-1,solutionIndex+1);renderSolution();};
+    $('solutionPlay').onclick=()=>{
+      if(solutionTimer!==null){stopSolution();return;}
+      if(solutionIndex===solutionFrames.length-1){solutionIndex=0;renderSolution();}
+      $('solutionPlay').textContent='Duraklat';
+      solutionTimer=setInterval(()=>{if(solutionIndex>=solutionFrames.length-1){stopSolution();return;}solutionIndex++;renderSolution();if(solutionIndex===solutionFrames.length-1)stopSolution();},1500);
+    };
     function loadPractice(topic) {
       if (memTimer) { clearTimeout(memTimer); memTimer = null; }
       currentTopic = topic || currentTopic;
@@ -1624,6 +1853,8 @@
       renderTopicGrid();
       const lvl = effectiveLevel(currentTopic);
       currentQ = GENERATORS[currentTopic](lvl);
+      stopSolution();$('solutionWrap').hidden=true;$('solutionPanel').hidden=true;
+      $('mazeControls').hidden=!currentQ.maze;$('mazeNavBox').hidden=true;$('mazeExplore').hidden=false;mazeTrail=[];
       hintCount = 0;
       answeredPractice=false;
       $('prHint').disabled=false;
@@ -1658,6 +1889,8 @@
             if (answeredPractice || simActive) return;
             answeredPractice=true;
             $('prHint').disabled=true;
+            $('mazeNavBox').hidden=true;$('mazeExplore').hidden=true;
+            prepareSolution(currentQ);
             const usedHint = hintCount>0 || $('prStrategyBox').open;
             if(coach) {
               coach.done++;
@@ -1805,7 +2038,7 @@
       const pct = Math.round((simScore / scoredTotal) * 100);
       let levelMsg = pct >= 85 ? '🌟 Bu oturumda birçok soruyu doğru çözdün. Keyifli keşiflerle devam edebilirsin.'
         : pct >= 65 ? '👍 Çaban çok değerli. Hata Defterindeki alanlarda kısa tekrarlar yapabilirsin.'
-        : '🌱 Bu oturumda biraz daha pratik yapılabilir. 17 Alanlı Alıştırma Stüdyosunda kural açıklamalarıyla ilerleyin.';
+        : '🌱 Bu oturumda biraz daha pratik yapılabilir. 19 Alanlı Alıştırma Stüdyosunda kural açıklamalarıyla ilerleyin.';
       let rows = '<div class="report-grid">';
       Object.keys(simByTopic).forEach(tk => {
         const d = simByTopic[tk];
@@ -1826,7 +2059,7 @@
       const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
       $('reportSummary').textContent = state.solved
         ? `${state.grade}. Sınıf profili · Toplam ${state.solved} soru çözüldü, ${state.correct} doğru (%${pct} başarı).`
-        : 'Henüz soru çözülmedi. Alıştırma veya Tablet Simülasyonu çözdükçe 17 alanlık veli karnesi burada otomatik oluşur.';
+        : 'Henüz soru çözülmedi. Alıştırma veya Tablet Simülasyonu çözdükçe 19 alanlık veli karnesi burada otomatik oluşur.';
 
       const weak = TOPIC_KEYS
         .map(tk => ({ tk, d: state.byTopic[tk] || { s: 0, c: 0 } }))
@@ -1870,8 +2103,8 @@
           { w: 4, title: '4. Hafta · Uzamsal Algı II', desc: `${TOPICS[sorted[6]].short} + ${TOPICS[sorted[7]].short} + Hata Defteri Tekrarı` },
           { w: 5, title: '5. Hafta · Hafıza & Dikkat', desc: `${TOPICS[sorted[8]].short} + ${TOPICS[sorted[9]].short} (Süreli Pratik)` },
           { w: 6, title: '6. Hafta · Katlama & İşitsel Keşif', desc: `${TOPICS[sorted[10]].short} + ${TOPICS[sorted[11]].short} (Müzik/Ritim + Uzamsal)` },
-          { w: 7, title: '7. Hafta · Yeni Beceriler ve Tekrar', desc: `${TOPICS[sorted[12]].short} + ${TOPICS[sorted[13]].short} · kısa, süresiz keşif` },
-          { w: 8, title: '8. Hafta · Pekiştirme ve Özgüven', desc: `${TOPICS[sorted[14]].short} + ${TOPICS[sorted[15]].short} + ${TOPICS[sorted[16]].short} · isteğe bağlı karma pratik ve dinlenme` }
+          { w: 7, title: '7. Hafta · Yeni Beceriler ve Tekrar', desc: `${TOPICS[sorted[12]].short} + ${TOPICS[sorted[13]].short} + ${TOPICS[sorted[17]].short} · kısa, süresiz keşif` },
+          { w: 8, title: '8. Hafta · Pekiştirme ve Özgüven', desc: `${TOPICS[sorted[14]].short} + ${TOPICS[sorted[15]].short} + ${TOPICS[sorted[16]].short} + ${TOPICS[sorted[18]].short} · isteğe bağlı karma pratik ve dinlenme` }
         ];
         wp.innerHTML = weeks.map(x => `<div class="stat-card" style="text-align:left;background:#fdf9fb;">
           <strong style="font-size:14px;color:var(--plum-dark);">${x.title}</strong>
@@ -1932,6 +2165,7 @@
 
     // --- EVENTS ---
     function switchTab(name) {
+      stopSolution();
       if (simActive && name !== 'sim') { if(!confirm('Süreli oturum devam ediyor. Oturum sonlandırılsın mı?')) return; finishSim(true); }
       try { window.speechSynthesis?.cancel(); } catch (_) {}
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
@@ -2159,7 +2393,7 @@
     $('btnShareWa').onclick = () => {
       const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
       const lines = [
-        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf · 17 Alan)`,
+        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf · 19 Alan)`,
         `Toplam: ${state.solved} soru · ${state.correct} doğru (%${pct})`,
         ...TOPIC_KEYS.map(tk => {
           const d = state.byTopic[tk] || { s: 0, c: 0 };
