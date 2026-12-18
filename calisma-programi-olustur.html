@@ -1078,6 +1078,31 @@ function buildWeeklyPlanHtml(){
       missingSummary+
       '<br><strong>Mola &amp; Sürdürülebilirlik Kuralı:</strong> Her '+(exam==='ARA_ILKOKUL'?'25–30':'35–45')+' dakikalık odak blokunun ardından ekransız 10 dk mola ver; haftalık blokların en az %80’ini tamamlamak kalıcı gelişim ölçütüdür.'+
     '</div>'+
+    '<div class="coach-box" style="background:#fff9fc;border-color:#d9b8cb;">'+
+      '<strong>👨‍👩‍👧 Veli Bilgilendirme &amp; Ev Desteği Notları ('+student+'):</strong>'+
+      '<ul class="deneme-tips">'+
+        '<li><strong>Çaba Odaklı İletişim:</strong> Çocuğunuzu başkalarıyla kıyaslamadan, masa başına oturup gösterdiği düzenli çabayı takdir etmeniz özgüvenini ve çalışma isteğini güçlendirir.</li>'+
+        '<li><strong>OBP (Yazılı Notları) Önemi:</strong> Okul yazılı notları hem yerel yerleştirmede (sınavsız liseler) hem de yıl içi akademik temelde belirleyicidir; düşük yazılı notlu derslere haftalık planda öncelik verilmiştir.</li>'+
+        '<li><strong>Ekran &amp; Uyku Düzeni:</strong> Çalışma bloklarında telefonun farklı odada kalması ve günde 8–9 saat düzenli uyku, öğrenilen bilgilerin kalıcı belleğe geçmesini sağlar.</li>'+
+      '</ul>'+
+    '</div>'+
+    ((exam==='LGS'||exam==='ARA_ORTAOKUL') ? (
+      '<div class="table-scroll"><table class="a4-table" style="min-width:480px;margin-top:8px"><thead><tr><th colspan="4" style="background:#f5ecf1;color:#481332;">🎯 Afyonkarahisar Nitelikli (LGS Sınavlı) Liseleri — Referans Puan, Yüzdelik Dilim &amp; Net Bandı</th></tr><tr><th style="width:42%">Lise Adı (Sınavla Alan)</th><th style="width:18%">Yüzdelik Dilim</th><th style="width:20%">Tahmini Puan</th><th style="width:20%">Yaklaşık LGS Neti</th></tr></thead><tbody>'+
+        '<tr><td><strong>Afyonkarahisar Süleyman Demirel Fen Lisesi</strong></td><td>%1 – %3</td><td>455 – 480</td><td>78 – 85 Net</td></tr>'+
+        '<tr><td><strong>Kamil Miras Anadolu Lisesi</strong></td><td>%3 – %6</td><td>430 – 455</td><td>71 – 78 Net</td></tr>'+
+        '<tr><td><strong>Sandıklı Türk Telekom Fen Lisesi</strong></td><td>%5 – %9</td><td>410 – 435</td><td>67 – 73 Net</td></tr>'+
+        '<tr><td><strong>Bolvadin Fen / Sosyal Bilimler Lisesi</strong></td><td>%6 – %11</td><td>395 – 420</td><td>64 – 70 Net</td></tr>'+
+        '<tr><td><strong>Osman Gazi Anadolu Lisesi</strong></td><td>%7 – %11</td><td>390 – 415</td><td>62 – 68 Net</td></tr>'+
+        '<tr><td><strong>Afyon Lisesi</strong></td><td>%9 – %14</td><td>375 – 400</td><td>58 – 64 Net</td></tr>'+
+        '<tr><td><strong>Recep Tayyip Erdoğan Anadolu Lisesi</strong></td><td>%11 – %16</td><td>360 – 385</td><td>54 – 60 Net</td></tr>'+
+        '<tr><td><strong>TOBB Kız Anadolu İmam Hatip Lisesi</strong></td><td>%12 – %18</td><td>350 – 375</td><td>52 – 58 Net</td></tr>'+
+      '</tbody></table></div>'+
+      '<div class="coach-box" style="background:#f4fbfa;border-color:#a7f3d0;margin-top:8px;">'+
+        '<strong style="color:#065f46;">🏫 Sandıklı Yerel Yerleştirme (Sınavsız / OBP ile Alan) Liseleri:</strong><br>'+
+        '<span style="font-size:12.5px;">• <strong>Sandıklı Anadolu Lisesi</strong> · <strong>Sandıklı Yunus Emre Anadolu Lisesi</strong> · <strong>Sandıklı Şehit Ahmet Yumak AİHL</strong> · <strong>Sandıklı Kız AİHL</strong> · <strong>Sandıklı Mesleki ve Teknik Anadolu Lisesi</strong> · <strong>Sandıklı Hüdai MTAL</strong></span><br>'+
+        '<span style="font-size:11.8px;color:#5a4d60;">Not: Yerel yerleştirmede 6–7–8. sınıf yıl sonu başarı puanı (OBP), kayıt alanı ve devamsızlık esas alınır. Yukarıdaki nitelikli lise puan/net aralıkları geçmiş yılların genel referans bandıdır; tercih döneminde güncel MEB e-Okul kılavuzu geçerlidir.</span>'+
+      '</div>'
+    ) : '')+
     '<div class="table-scroll"><table class="a4-table" style="min-width:420px;margin-top:10px"><thead><tr><th style="text-align:center">Hazırlayan Koç / Öğretmen</th><th style="text-align:center">Öğrenci Onayı</th><th style="text-align:center">Veli Bilgilendirme</th></tr></thead><tbody><tr><td style="height:36px;text-align:center">'+coach+'</td><td style="height:36px;text-align:center">'+student+'</td><td style="height:36px;text-align:center">İmza</td></tr></tbody></table></div>'+
     '<div class="a4-foot">KapsaRota Akıllı Öğrenci &amp; Koçluk Çalışma Merkezi · Okul programı, yazılı notları ve hedef kademesine göre %100 yerel olarak üretilmiştir (KVKK uyumlu).</div>';
 }
