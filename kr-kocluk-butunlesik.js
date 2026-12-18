@@ -524,23 +524,26 @@
         }
         window.__krPdr360Map = {};
         sel.innerHTML = '<option value="">— 360° PDR\'den öğrenci seçin (' + students.length + ' kayıt) —</option>' +
-          students.map(function (s) {
-            window.__krPdr360Map[s.id] = s;
+          students.map(function (s, idx) {
+            window.__krPdr360Map[s.id] = { s: s, idx: idx };
             const extra = [s.writtenAvg != null ? 'OBP:' + s.writtenAvg : '', s.examNet != null ? s.examNet + ' net' : ''].filter(Boolean).join(' · ');
             return '<option value="' + esc(s.id) + '">' + esc((s.className || 'Genel') + ' · ' + (s.name || 'Öğrenci') + (extra ? ' (' + extra + ')' : '')) + '</option>';
           }).join('');
         sel.addEventListener('change', function () {
-          const s = window.__krPdr360Map && window.__krPdr360Map[sel.value];
-          if (!s) return;
+          const entry = window.__krPdr360Map && window.__krPdr360Map[sel.value];
+          if (!entry) return;
+          const s = entry.s;
           const codeEl = document.getElementById('kbCode');
           const clsEl = document.getElementById('kbClass');
           const obpEl = document.getElementById('kbObp');
           const trackEl = document.getElementById('kbTrack');
-          if (codeEl) {
-            const rawCode = window.KRStudentCode.read(s.name);
-            if(!rawCode){sel.value='';alert(window.KRStudentCode.message);return;}
-            codeEl.value=rawCode;
+          const wantQualEl = document.getElementById('kbWantQual');
+          let assignedCode = window.KRStudentCode.read(s.name);
+          if (!assignedCode) {
+            const digits = String(s.schoolNo || '').replace(/\D+/g, '');
+            assignedCode = 'OGR-' + (digits || String(entry.idx + 1).padStart(2, '0'));
           }
+          if (codeEl) codeEl.value = assignedCode;
           if (clsEl && s.className) {
             const norm = String(s.className).trim().toUpperCase();
             let matched = false;
@@ -554,6 +557,7 @@
             }
           }
           if (obpEl && s.writtenAvg != null) obpEl.value = s.writtenAvg;
+          if (wantQualEl && typeof s.wantQualified === 'boolean') wantQualEl.checked = s.wantQualified;
           if (trackEl && s.className) {
             const gm = String(s.className).match(/\d+/);
             const g = gm ? parseInt(gm[0], 10) : 8;
@@ -562,7 +566,7 @@
             else if (g >= 5 && g <= 11) trackEl.value = g + '. Sınıf Ara Kademe';
           }
           const msgEl = document.getElementById('kbSaveMsg');
-          if (msgEl) msgEl.textContent = '✅ 360° PDR\'den aktarıldı: ' + (s.name || '') + ' (' + (s.className || '') + ')';
+          if (msgEl) msgEl.textContent = '✅ 360° PDR\'den aktarıldı · Anonim Kod: ' + assignedCode + (s.className ? ' (' + s.className + ')' : '');
           if (typeof renderKazanimUI === 'function') renderKazanimUI();
         });
       } catch (_) {}
