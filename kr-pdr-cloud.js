@@ -41,6 +41,12 @@
     };
   }
 
+  function assertSize(snapshot) {
+    if (byteSize(snapshot) > MAX_BYTES) {
+      throw Error('Bulut yedeği boyut sınırını aşıyor. Hiçbir kayıt gönderilmedi; yerel JSON yedeğini kullanın.');
+    }
+  }
+
   function prepare(students) {
     const byCode = new Map();
     let customSubjects = 0;
@@ -54,14 +60,13 @@
     }
     if (!byCode.size) throw Error('Yedeklenebilir örnek kayıt yok. Öğrenci adı alanında ÖĞR-01 gibi, gerçek öğrenciyle ilişkisiz bir kod kullanın.');
     const snapshot = {version: 1, savedAt: new Date().toISOString(), students: [...byCode.values()]};
-    if (byteSize(snapshot) > MAX_BYTES) {
-      throw Error('Bulut yedeği boyut sınırını aşıyor. Hiçbir kayıt gönderilmedi; yerel JSON yedeğini kullanın.');
-    }
+    assertSize(snapshot);
     return {snapshot, skipped: students.length - byCode.size, customSubjects};
   }
 
   function parseSnapshot(value) {
     if (!value) return null;
+    assertSize(value);
     if (value.version !== 1 || !Array.isArray(value.students) || !value.students.length ||
         typeof value.savedAt !== 'string' || Number.isNaN(Date.parse(value.savedAt))) {
       throw Error('Bulut yedeğinin biçimi doğrulanamadı.');
@@ -80,15 +85,26 @@
     return parseSnapshot(user?.user_metadata?.[KEY]);
   }
 
+  // Only a missing table permits the legacy metadata fallback. A permission or
+  // network error must not make a stale metadata backup appear current.
+  function missingTable(error) {
+    return error?.code === '42P01' || error?.code === 'PGRST205';
+  }
+
+  async function readTable(client, user) {
+    const res = await client.from(SYNC_TABLE).select('payload').eq('user_id', user.id).eq('module', 'pdr').maybeSingle();
+    if (res?.error) {
+      if (missingTable(res.error)) return {unavailable: true, snapshot: null};
+      throw Error('Bulut yedeği okunamadı. Bağlantıyı ve hesap izinlerini kontrol edin.');
+    }
+    return {unavailable: false, snapshot: parseSnapshot(res?.data?.payload)};
+  }
+
   async function readFromCloud(client, user) {
-    try {
-      if (client && typeof client.from === 'function' && user?.id) {
-        const res = await client.from(SYNC_TABLE).select('payload').eq('user_id', user.id).eq('module', 'pdr').maybeSingle();
-        if (!res?.error && res?.data?.payload) {
-          return parseSnapshot(res.data.payload);
-        }
-      }
-    } catch (_) {}
+    if (client && typeof client.from === 'function' && user?.id) {
+      const result = await readTable(client, user);
+      if (result.snapshot) return result.snapshot;
+    }
     return read(user);
   }
 
@@ -100,6 +116,9 @@
   }
 
   async function save(client, snapshot, user) {
+    // Revalidate and minimize the payload even when called outside the form.
+    snapshot = parseSnapshot(snapshot);
+    if (!snapshot) throw Error('Yedeklenebilir örnek kayıt yok.');
     const current = await signedInUser(client);
     if (current.id !== user.id) throw Error('Hesap değişti. İşlemi yeniden başlatın.');
     if (typeof client.from === 'function') {
@@ -110,8 +129,12 @@
         updated_at: new Date().toISOString()
       }, { onConflict: 'user_id,module' });
       if (!up?.error) {
-        const check = await readFromCloud(client, current);
-        if (JSON.stringify(check) === JSON.stringify(snapshot)) return;
+        const check = await readTable(client, current);
+        if (!check.unavailable && JSON.stringify(check.snapshot) === JSON.stringify(snapshot)) return;
+        throw Error('Bulut yedeği yeniden okunarak doğrulanamadı.');
+      }
+      if (!missingTable(up.error)) {
+        throw Error('Bulut kaydı tamamlanamadı. Bağlantıyı ve hesap izinlerini kontrol edin.');
       }
     }
     if (read(current)?.savedAt !== read(user)?.savedAt) {
@@ -133,20 +156,10 @@
     const byCode = new Map();
     state.students.forEach(s => { const c = codeFor(s.name); if (c) byCode.set(c, s); });
     const fresh = [];
-    let updated = 0;
+    // The confirmation explicitly promises that local records are not changed.
+    // Match by normalized fictional code regardless of the local class.
     for (const row of snapshot.students) {
-      const existing = byCode.get(row.code);
-      if (existing && typeof store.updateStudent === 'function') {
-        const mergedScores = Object.assign({}, existing.academicScores || {}, row.academicScores || {});
-        await store.updateStudent(existing.id, {
-          academicScores: Object.keys(mergedScores).length ? mergedScores : existing.academicScores,
-          writtenAvg: row.writtenAvg != null ? row.writtenAvg : existing.writtenAvg,
-          examNet: row.examNet != null ? row.examNet : existing.examNet
-        });
-        updated++;
-      } else if (!existing) {
-        fresh.push(row);
-      }
+      if (!byCode.has(row.code)) fresh.push(row);
     }
     let added = 0;
     if (fresh.length) ({added} = await store.upsertStudents(fresh.map(row => ({
@@ -154,7 +167,7 @@
       grade: row.grade, academicScores: row.academicScores,
       writtenAvg: row.writtenAvg, examNet: row.examNet
     }))));
-    return {added, updated, skipped: Math.max(0, snapshot.students.length - added - updated)};
+    return {added, updated: 0, skipped: Math.max(0, snapshot.students.length - added)};
   }
 
   global.KapsaPdrCloud = {KEY, prepare, read, readFromCloud, save, restore, signedInUser};
