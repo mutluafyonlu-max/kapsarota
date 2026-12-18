@@ -66,9 +66,70 @@ async function open() {
   await w.KapsaPdrStore.updateStudent(example.id,{parentContact:'PRIVATE_CONTACT',pdrNote:'PRIVATE_NOTE'});
   await w.KapsaPdrStore.upsertStudents([{name:'Named Fixture',className:'7/A',writtenAvg:85}]);
   assert.throws(()=>w.KapsaPdrCloud.prepare([{name:'Named Fixture'}]),/örnek kayıt yok/);
-  assert.throws(() => w.KapsaPdrCloud.prepare(Array.from({length:100},(_,i)=>({
+  const makeStudents = length => Array.from({length},(_,i)=>({
     name:'TEST-'+(100+i),grade:7,writtenAvg:80
-  }))), /boyut sınırını aşıyor/);
+  }));
+  // Table storage supports larger snapshots; the legacy auth metadata fallback
+  // separately rejects anything exceeding its 4 KiB combined metadata budget.
+  const large = w.KapsaPdrCloud.prepare(makeStudents(100)).snapshot;
+  const largeBytes = new TextEncoder().encode(JSON.stringify(large)).length;
+  assert(largeBytes > 4 * 1024 && largeBytes < 512 * 1024);
+  assert.throws(() => w.KapsaPdrCloud.prepare(makeStudents(10000)), /boyut sınırını aşıyor/);
+  const legacyUser = await w.KapsaPdrCloud.signedInUser(w.__krPdrSb);
+  await assert.rejects(w.KapsaPdrCloud.save(w.__krPdrSb, large, legacyUser), /boyut sınırı/);
+  assert.equal(updates, 0, 'Oversized metadata must not trigger updateUser');
+
+  // Exercise the RLS-table path with synthetic data and no network calls.
+  const tableUser = {id:'table-fixture',email_confirmed_at:'2026-12-14T00:00:00Z',user_metadata:{}};
+  let stored = null, tableWrites = 0, legacyWrites = 0, persistTable = true, tableError = null;
+  const tableClient = {
+    auth:{
+      getUser: async () => ({data:{user:json(tableUser)}}),
+      updateUser: async () => {legacyWrites++; return {};}
+    },
+    from(name) {
+      assert.equal(name,'kapsarota_user_sync_v1');
+      return {
+        upsert: async (row, opts) => {
+          assert.equal(row.user_id,tableUser.id);
+          assert.equal(row.module,'pdr');
+          assert.equal(opts.onConflict,'user_id,module');
+          tableWrites++;
+          if(tableError) return {error:tableError};
+          if(persistTable) stored=json(row.payload);
+          return {error:null};
+        },
+        select(field) {
+          assert.equal(field,'payload');
+          const filters={};
+          const query={
+            eq(k,v) {filters[k]=v;return query;},
+            async maybeSingle() {
+              assert.deepEqual(filters,{user_id:tableUser.id,module:'pdr'});
+              return tableError ? {error:tableError} : {data:stored?{payload:json(stored)}:null,error:null};
+            }
+          };
+          return query;
+        }
+      };
+    }
+  };
+  await w.KapsaPdrCloud.save(tableClient,large,tableUser);
+  assert.equal(tableWrites,1);
+  assert.equal(legacyWrites,0);
+  assert.deepEqual(json(await w.KapsaPdrCloud.readFromCloud(tableClient,tableUser)),json(large));
+  persistTable=false;
+  const nextLarge={...large,savedAt:new Date(Date.now()+1000).toISOString()};
+  await assert.rejects(w.KapsaPdrCloud.save(tableClient,nextLarge,tableUser),/doğrulanamadı/);
+  assert.equal(legacyWrites,0,'An unverified table write must not silently fall back');
+  tableError={code:'42501'};
+  await assert.rejects(w.KapsaPdrCloud.save(tableClient,nextLarge,tableUser),/hesap izinleri/);
+  await assert.rejects(w.KapsaPdrCloud.readFromCloud(tableClient,tableUser),/hesap izinleri/);
+  assert.equal(legacyWrites,0);
+  tableError={code:'PGRST205'};
+  await assert.rejects(w.KapsaPdrCloud.save(tableClient,large,tableUser),/boyut sınırı/);
+  assert.equal(legacyWrites,0);
+  
   deny=true;
   $('krPdrCloudSaveBtn').click();
   await wait(() => status().includes('iptal'));
@@ -89,10 +150,13 @@ async function open() {
   assert.equal(example.name,'ÖĞR-01');
   assert.equal(example.examNet,0);
   assert.equal(example.academicScores[0].grade,52);
-  await fresh.w.KapsaPdrStore.updateStudent(example.id,{examNet:44});
+  await fresh.w.KapsaPdrStore.updateStudent(example.id,{examNet:44,academicScores:[{subject:'Matematik',grade:91}],pdrNote:'LOCAL_ONLY'});
   fresh.$('krPdrCloudLoadBtn').click();
   await wait(() => fresh.$('krPdrCloudState').textContent.includes('1 mevcut kayıt korundu'));
-  assert.equal((await fresh.w.KapsaPdrStore.load()).students[0].examNet,44);
+  const preserved=(await fresh.w.KapsaPdrStore.load()).students[0];
+  assert.equal(preserved.examNet,44);
+  assert.equal(preserved.academicScores[0].grade,91);
+  assert.equal(preserved.pdrNote,'LOCAL_ONLY');
   commit=false;
   await fresh.w.KapsaPdrStore.updateStudent(example.id,{examNet:42});
   fresh.$('krPdrCloudSaveBtn').click();
