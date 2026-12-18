@@ -780,6 +780,31 @@
         <p id="krPaperText" aria-live="polite"></p>
         <div class="pill-row"><button class="btn secondary" id="krPaperPrev" type="button">← Önceki</button><button class="btn" id="krPaperNext" type="button">Sonraki →</button><button class="btn secondary" id="krPaperPlay" type="button">Adımları oynat</button></div>
       </div>
+      <div class="card">
+        <h2>🎨 2. Aşama Resim Yetenek Atölyesi &amp; ⚡ Işık İzi Hafıza Oyunu</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:10px;">
+          <div style="padding:14px;border-radius:14px;background:#fdf9fb;border:1px solid var(--plum-border);">
+            <strong style="color:var(--plum-dark);font-size:15px;">✏️ İmgesel Çizim (3 Kavramı Tek Resimde Birleştir)</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin:6px 0;">BİLSEM 2. Aşama Resim değerlendirmesinde siyah-beyaz kurşun kalemle özgün kompozisyon istenir.</p>
+            <div id="artPromptBox" style="padding:10px 12px;border-radius:10px;background:#fff;border:1.5px dashed var(--plum);font-weight:700;color:var(--plum-dark);font-size:14px;margin:8px 0;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="btn secondary" id="btnNewArtPrompt" style="font-size:12.5px;padding:7px 12px;">🎲 Yeni 3 Kavram Üret</button>
+              <button type="button" class="btn" id="btnArtTimer" style="font-size:12.5px;padding:7px 12px;">⏱️ 40 dk Başlat</button>
+              <span class="badge" id="artTimerBadge">40:00</span>
+            </div>
+          </div>
+          <div style="padding:14px;border-radius:14px;background:#f4fbfa;border:1px solid #a7f3d0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+              <strong style="color:var(--teal);font-size:15px;">⚡ Işık İzi (5 Turluk Hafıza Oyunu)</strong>
+              <span class="badge ok" id="lightStatus">Tur 1 / 5</span>
+            </div>
+            <div id="lightGrid" style="display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin:10px 0;"></div>
+            <div style="text-align:center;">
+              <button type="button" class="btn teal" id="btnStartLight" style="font-size:12.5px;padding:7px 14px;">▶ Işık İzini Başlat</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
     <section id="tab-booklet" class="panel">
       <div class="card no-print">
@@ -2824,10 +2849,93 @@
     drawCube();showPaper();renderBackupProfile();
 
     renderStats();
+    function initArtAndLightGames() {
+      const objects = ['Uçan bisiklet', 'Konuşan robot', 'Dev kitap ağacı', 'Bulut gemisi', 'Zaman saati', 'Müzikli tren', 'Yıldız feneri'];
+      const places  = ['yağmurlu park', 'uzay kütüphanesi', 'eski taş köprü', 'güneşli okul bahçesi', 'denizaltı şehri', 'karlı köy meydanı'];
+      const chars   = ['meraklı kedi', 'şapkalı kaplumbağa', 'çocuk mucit', 'gülümseyen astronot', 'uçurtma uçuran iki arkadaş', 'ressam sincap'];
+      function nextArt() {
+        if ($('artPromptBox')) {
+          $('artPromptBox').innerHTML = `1) ${pick(objects)} &nbsp;+&nbsp; 2) ${pick(places)} &nbsp;+&nbsp; 3) ${pick(chars)}`;
+        }
+      }
+      if ($('btnNewArtPrompt')) $('btnNewArtPrompt').onclick = nextArt;
+      nextArt();
+
+      let artSec = 40 * 60, artInt = null;
+      if ($('btnArtTimer')) {
+        $('btnArtTimer').onclick = () => {
+          if (artInt) {
+            clearInterval(artInt); artInt = null;
+            $('btnArtTimer').textContent = '⏱️ 40 dk Başlat';
+            return;
+          }
+          artSec = 40 * 60;
+          $('btnArtTimer').textContent = '⏸ Durdur';
+          artInt = setInterval(() => {
+            artSec--;
+            const m = String(Math.floor(artSec / 60)).padStart(2, '0');
+            const s = String(artSec % 60).padStart(2, '0');
+            if ($('artTimerBadge')) $('artTimerBadge').textContent = m + ':' + s;
+            if (artSec <= 0) { clearInterval(artInt); artInt = null; $('btnArtTimer').textContent = '⏱️ 40 dk Başlat'; }
+          }, 1000);
+        };
+      }
+
+      const grid = $('lightGrid');
+      if (!grid) return;
+      let seq = [], userIdx = 0, round = 1, busy = false;
+      grid.innerHTML = Array.from({ length: 9 }, (_, i) =>
+        `<button type="button" data-cell="${i}" aria-label="Kare ${i + 1}" style="width:56px;height:56px;border-radius:10px;border:1.5px solid #a7f3d0;background:#fff;cursor:pointer;transition:background 0.15s;"></button>`
+      ).join('');
+      const cells = Array.from(grid.querySelectorAll('[data-cell]'));
+      function flashCell(idx, col) {
+        cells[idx].style.background = col || '#0f766e';
+        setTimeout(() => { cells[idx].style.background = '#fff'; }, 420);
+      }
+      function playRound() {
+        busy = true;
+        userIdx = 0;
+        const len = round + 2;
+        seq = Array.from({ length: len }, () => rand(9));
+        if ($('lightStatus')) $('lightStatus').textContent = `Tur ${round} / 5 · İzle (${len} ışık)`;
+        seq.forEach((cIdx, step) => {
+          setTimeout(() => flashCell(cIdx, '#761c4c'), step * 620 + 250);
+        });
+        setTimeout(() => {
+          busy = false;
+          if ($('lightStatus')) $('lightStatus').textContent = `Tur ${round} / 5 · Şimdi Sırayla Dokun!`;
+        }, seq.length * 620 + 300);
+      }
+      cells.forEach((btn, i) => {
+        btn.onclick = () => {
+          if (busy || !seq.length) return;
+          if (i === seq[userIdx]) {
+            flashCell(i, '#15803d');
+            userIdx++;
+            if (userIdx === seq.length) {
+              if (round >= 5) {
+                seq = [];
+                if ($('lightStatus')) $('lightStatus').textContent = '🏆 5/5 Harika! Tüm turları tamamladın!';
+              } else {
+                round++;
+                setTimeout(playRound, 700);
+              }
+            }
+          } else {
+            flashCell(i, '#b91c1c');
+            seq = [];
+            if ($('lightStatus')) $('lightStatus').textContent = `❌ Tur ${round}'de karıştı · Tekrar dene!`;
+          }
+        };
+      });
+      if ($('btnStartLight')) $('btnStartLight').onclick = () => { round = 1; playRound(); };
+    }
+
     renderTopicGrid();
     renderLab();
     renderDailyCards();
     renderLessonCards();
+    initArtAndLightGames();
     initObs();
     renderReport();
     loadPractice('matrix');
