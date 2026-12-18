@@ -28,6 +28,7 @@
       --err: #b91c1c;
     }
     * { box-sizing: border-box; }
+    [hidden] { display:none !important; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -238,6 +239,9 @@
       display: grid;
       place-items: center;
     }
+    .opt-btn svg, .stimulus-box svg { max-width:100%; height:auto; }
+    .opt-btn { min-width:0; overflow-wrap:anywhere; }
+    .report-grid > *, .topic-grid > * { min-width:0; overflow-wrap:anywhere; }
     .opt-btn.correct { border-color: var(--ok); background: #f0fdf4; }
     .opt-btn.wrong { border-color: var(--err); background: #fef2f2; }
     .feedback-box {
@@ -301,7 +305,7 @@
     .obs-item input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--plum); }
     .sim-cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
       gap: 14px;
       margin-top: 14px;
     }
@@ -362,7 +366,7 @@
     <section class="hero">
       <div>
         <h1>BİLSEM hazırlık: 1, 2 ve 3. sınıf alıştırmaları</h1>
-        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>12 farklı BİLSEM alanında sınırsız SVG + Sesli (Melodi) soru motoru</strong>, adaptif zorluk, <strong>25 ve 52 soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
+        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>17 farklı beceri alanında özgün görsel, sayısal ve sesli alıştırmalar</strong>, adaptif zorluk, <strong>25 ve 52 soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
         <div class="pill-row" role="group" aria-label="Sınıf düzeyi seçimi">
           <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıf:</span>
           <button type="button" class="grade-btn" data-grade="1">1. Sınıf</button>
@@ -377,7 +381,7 @@
           <button type="button" class="diff-btn" data-diff="3">Zor</button>
         </div>
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn" id="btnDaily10">▶ Günlük 10 Soruluk Pratiğe Başla</button>
+          <button type="button" class="btn" id="btnDaily10">▶ Kişisel Günlük Pratik</button>
           <button type="button" class="btn secondary" id="btnOpenLessons">🎓 Konu Anlatımına Geç</button>
         </div>
       </div>
@@ -392,7 +396,7 @@
     </section>
 
     <div class="tabs no-print" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="practice">🧩 12 Alanlı Alıştırma Stüdyosu</button>
+      <button type="button" class="tab-btn active" data-tab="practice">🧩 17 Alanlı Alıştırma Stüdyosu</button>
       <button type="button" class="tab-btn" data-tab="lessons">🎓 Konu Anlatım &amp; Kural Laboratuvarı</button>
       <button type="button" class="tab-btn" data-tab="sim">📱 KapsaRota Tablet Pratiği (25 / 52 Soru)</button>
       <button type="button" class="tab-btn" data-tab="report">📊 Veli Takip Paneli &amp; Karne</button>
@@ -420,7 +424,7 @@
         </div>
         <div class="stimulus-box" id="labCanvas" style="min-height:210px;"></div>
         <div id="labRuleBox" style="padding:12px 14px;border-radius:12px;background:var(--plum-soft);border:1px solid var(--plum-border);font-size:14px;color:var(--plum-dark);margin-bottom:12px;"></div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;">
           <div style="padding:14px;border-radius:12px;background:var(--teal-soft);border:1px solid #a7f3d0;color:#065f46;font-size:13.5px;">
             <strong>💡 Çözüm Altın Kuralı</strong><br>
             Önce sadece 1. satıra soldan sağa, sonra 1. sütuna yukarıdan aşağı bak. İki kural kesiştiğinde doğru şık kendiliğinden ortaya çıkar!
@@ -434,10 +438,40 @@
           <button type="button" class="btn" id="btnLabMiniTest">📝 3 Soruluk Konu Testini Başlat →</button>
         </div>
       </div>
+      <div class="card">
+        <h2 style="margin-top:0;color:var(--plum-dark);">17 Beceri İçin Çözüm Atölyesi</h2>
+        <p style="color:var(--muted);font-size:14px;">Bir beceri seç, çözüm adımlarını incele ve hemen kendi hızında bir örnek çöz.</p>
+        <div id="allLessonCards" class="report-grid"></div>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0;color:var(--plum-dark);">Ekransız keşif etkinlikleri</h2>
+        <div class="report-grid">
+          <div class="stat-card" style="text-align:left;"><strong style="font-size:15px;">Şekil tasarımcısı</strong><span>Bir kâğıda üç farklı şekil çiz. Çocuğun bu şekilleri kullanarak yeni bir nesne tasarlamasını ve nasıl düşündüğünü anlatmasını isteyin.</span></div>
+          <div class="stat-card" style="text-align:left;"><strong style="font-size:15px;">Ritim zinciri</strong><span>İki kısa ve bir uzun el çırpma yapın. Çocuk sırayı tekrar etsin, sonra kendi ritmini uydursun. Rolleri değiştirin.</span></div>
+          <div class="stat-card" style="text-align:left;"><strong style="font-size:15px;">Bir problem, üç çözüm</strong><span>Oyuncaklara bir köprü yapmanın farklı yollarını düşünün. Kâğıt, blok veya karton kullanarak hayal ettiğiniz çözümü deneyin.</span></div>
+        </div>
+      </div>
     </section>
 
-    <!-- 1. 12 ALANLI ALIŞTIRMA -->
+    <!-- 1. 17 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
+      <div class="card" id="coachCard">
+        <div class="stage-header">
+          <div><h2 style="margin:0;color:var(--plum-dark);font-size:20px;">Bugünkü keşif planım</h2>
+          <p id="coachSummary" style="margin:5px 0;color:var(--muted);font-size:14px;"></p></div>
+          <span class="badge ok" id="coachDue">Tekrar zamanı</span>
+        </div>
+        <div id="coachFocus" class="report-grid" style="margin:10px 0;"></div>
+        <div class="pill-row no-print">
+          <label for="coachLength" style="font-weight:700;font-size:14px;">Soru sayısı</label>
+          <select id="coachLength" style="padding:9px;border:1px solid var(--plum-border);border-radius:10px;font:inherit;"><option value="5">5 · Kısa keşif</option><option value="10" selected>10 · Günlük keşif</option><option value="15">15 · Uzun keşif</option></select>
+          <button class="btn teal" type="button" id="coachStart">Kişisel pratiği başlat</button>
+          <button class="btn secondary" type="button" id="coachReview">Tekrar zamanı gelenleri çalış</button>
+        </div>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 0;">Süre baskısı yok. Önce kendi başına dene, istersen ipucu al. Çalışmalar yalnızca bu cihazdaki seçili sınıf profiline kaydedilir.</p>
+        <div id="coachProgress" role="status" aria-live="polite" style="margin-top:10px;" hidden></div>
+        <button class="btn secondary" type="button" id="coachStop" hidden>Pratiği bitir</button>
+      </div>
       <div class="topic-grid" id="topicGrid"></div>
 
       <div class="card">
@@ -448,22 +482,25 @@
             <span class="badge amber" id="prQCounter">Soru #1</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn secondary" id="btnHintPractice" style="border-color:var(--teal);color:var(--teal);">💡 İpucu Al</button>
             <button type="button" class="btn secondary" id="btnRandomTopic">🎲 Karma Soru</button>
             <button type="button" class="btn" id="btnNextPractice">Yeni Soru Üret ↻</button>
           </div>
         </div>
         <p class="prompt-text" id="prPrompt">Soru yükleniyor...</p>
-        <div id="prHintBox" style="display:none;margin-bottom:12px;padding:10px 14px;border-radius:11px;background:var(--teal-soft);border:1px solid #a7f3d0;color:#065f46;font-size:13.5px;"></div>
         <div class="stimulus-box" id="prStimulus"></div>
         <div class="options-grid" id="prOptions"></div>
         <div class="feedback-box" id="prFeedback" role="status" aria-live="polite"></div>
+        <div class="pill-row no-print" style="margin-top:12px;">
+          <button class="btn secondary" type="button" id="prHint">💡 Adım adım ipucu (0/3)</button>
+          <button class="btn secondary" type="button" id="prListen">🔊 Soruyu dinle</button>
+          <button class="btn secondary" type="button" id="prStopListen">Sesi durdur</button>
+        </div>
+        <div id="prHintText" role="status" aria-live="polite" hidden style="padding:10px 14px;border-radius:12px;background:var(--amber-soft);border:1px solid #fde68a;color:#78350f;"></div>
         <details id="prStrategyBox" style="margin-top:14px;padding:10px 14px;border-radius:12px;background:#fdf9fb;border:1px solid var(--plum-border);font-size:13.5px;">
           <summary style="cursor:pointer;font-weight:700;color:var(--plum-dark);">💡 Bu Soru Türü Nasıl Çözülür? (3 Adımlı Strateji Rehberi)</summary>
           <div id="prStrategyText" style="margin-top:8px;color:var(--muted);line-height:1.6;"></div>
         </details>
       </div>
-
       <div class="card" id="dailyCardsBox">
         <div class="stage-header" style="margin-bottom:10px;">
           <h2 style="margin:0;color:var(--plum-dark);font-size:17px;">🃏 Günün 3 Keşfet &amp; Zekâ Kartı</h2>
@@ -477,11 +514,11 @@
     <section id="tab-sim" class="panel">
       <div class="card" id="simIntro">
         <h2 style="margin-top:0;color:var(--plum-dark);">📱 KapsaRota Tablet Pratiği</h2>
-        <p style="color:var(--muted);">Süreli ve <strong>geri dönüşsüz akış</strong> ile (soru başına 40 sn sayaç, son 10 saniyede kırmızı uyarı) 12 alandan dengeli karma sorular gelir. Oturum sırasında sınıf seçimi kilitlenir.</p>
+        <p style="color:var(--muted);">Süreli ve <strong>geri dönüşsüz akış</strong> ile (soru başına 40 sn sayaç, son 10 saniyede kırmızı uyarı) 17 alandan dengeli karma sorular gelir. Oturum sırasında sınıf seçimi kilitlenir.</p>
         <div class="sim-cards">
           <div class="sim-option">
             <h3>⚡ Mini Deneme (25 Soru)</h3>
-            <p>12 farklı alandan karma 25 soru · Ortalama 12–15 dakika · Hızlı seviye tespiti ve alan bazlı karne.</p>
+            <p>17 alandan karma 25 soru · Yaklaşık 17 dakikaya kadar · Alan bazlı pratik özeti.</p>
             <button type="button" class="btn" id="btnStartMini" style="margin-top:auto;">25 Soruluk Mini Denemeyi Başlat →</button>
           </div>
           <div class="sim-option" style="border-color:var(--teal);background:#f4fbfa;">
@@ -535,7 +572,7 @@
         </div>
         <div class="kpi-card">
           <small>Çalışılan Alanlar</small>
-          <strong id="kpiAreas">0 / 12</strong>
+          <strong id="kpiAreas">0 / 17</strong>
           <span id="kpiPoints">0 seri · 0 Puan</span>
         </div>
         <div class="kpi-card">
@@ -556,7 +593,7 @@
 
       <div class="card">
         <div class="stage-header">
-          <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (10 Alan Analizi)</h2>
+          <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (17 Beceri Alanı)</h2>
           <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn teal" id="btnShareWa">📲 WhatsApp Özet Paylaş</button>
             <button type="button" class="btn secondary" onclick="window.print()">🖨️ PDF / Yazdır</button>
@@ -568,12 +605,17 @@
         <div class="report-grid" id="reportGrid"></div>
       </div>
 
+      <div class="card" id="skillReviewCard">
+        <h2 style="margin-top:0;color:var(--plum-dark);">Aralıklı Tekrar ve Beceri Yol Haritası</h2>
+        <p style="color:var(--muted);font-size:14px;">Yanlış veya ipucuyla çözülen alana ertesi gün; bağımsız doğru çözümlere 1, 3 ve 7 günlük aralıklarla dönülür. Bunlar eğitim amaçlı önerilerdir, tanılama değildir.</p>
+        <div id="reviewGrid" class="report-grid"></div>
+      </div>
       <div class="card" id="weeklyPlanCard">
         <div class="stage-header">
           <h2 style="margin:0;color:var(--plum-dark);">📅 8 Haftalık Kişiselleştirilmiş BİLSEM Çalışma Planı</h2>
           <span class="badge ok">Zayıf Alanlara Göre Otomatik</span>
         </div>
-        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">Günde 15–20 dakika düzenli pratikle 12 BİLSEM alanının tamamını kapsayan 8 haftalık yol haritası:</p>
+        <p style="color:var(--muted);font-size:13.5px;margin-top:0;">Çocuğun isteğine göre 5–15 dakikalık kısa pratiklerle 17 beceri alanının tamamını kapsayan 8 haftalık yol haritası:</p>
         <div class="report-grid" id="weeklyPlanGrid"></div>
       </div>
 
@@ -605,11 +647,12 @@
       <div class="card">
         <h3 style="margin-top:0;color:var(--plum-dark);">📌 MEB BİLSEM Süreç Özeti (Öğretmen &amp; Veli İçin)</h3>
         <ol style="padding-left:20px;color:var(--ink);font-size:14px;line-height:1.7;">
-          <li><strong>Aday Gösterme (1., 2. ve 3. Sınıf):</strong> Sınıf öğretmenleri, MEB e-Okul / BİLSEM modülü üzerinden genel zihinsel, resim veya müzik yetenek alanlarında aday gösterme işlemlerini yürütür.</li>
-          <li><strong>Ön Değerlendirme (Tablet Uygulaması):</strong> Aday gösterilen öğrenciler il/ilçe değerlendirme merkezlerinde tablet bilgisayar üzerinden 3 ısınma + 49 değerlendirme sorusu formatında görsel akıl yürütme ve dikkat uygulamasına katılır.</li>
+          <li><strong>Aday Gösterme (1., 2. ve 3. Sınıf):</strong> Sınıf öğretmenleri gözlem formlarını doldurur; okul yönlendirme komisyonu aday gösterme sürecini yürütür. Genel zihinsel, resim ve müzik yetenek alanları değerlendirilir.</li>
+          <li><strong>Ön Değerlendirme (Tablet Uygulaması):</strong> Aday gösterilen öğrenciler kılavuzda belirtilen ön değerlendirme uygulamasına katılır. KapsaRota’nın 25 ve 52 soruluk oturumları bağımsız pratiklerdir; MEB’in soru sayısı, süresi veya içeriğinin aynısı olduğu anlamına gelmez.</li>
           <li><strong>Bireysel Değerlendirme:</strong> Ön değerlendirme barajını geçen öğrenciler ilgili yetenek alanında (Genel Zihinsel / Resim / Müzik) bireysel değerlendirmeye alınır.</li>
           <li><strong>Zenginleştirme &amp; Destek Eğitim Odası:</strong> BİLSEM'e yerleşen veya okulda özel yetenek özellikleri gösteren öğrenciler için sınıf içi zenginleştirme etkinlikleri ve <strong>ZEP (Zenginleştirilmiş Eğitim Planı)</strong> uygulanır.</li>
         </ol>
+        <p style="font-size:14px;">2026–2027 resmî bilgi: <a href="https://orgm.meb.gov.tr/www/2026-2027-bilsem-ogrenci-tanilama-ve-yerlestirme-kilavuzu-yayimlandi/icerik/3701/tr" target="_blank" rel="noopener noreferrer">MEB BİLSEM Öğrenci Tanılama ve Yerleştirme Kılavuzu</a>. Güncel uygulama kuralları için kılavuzu esas alın.</p>
       </div>
     </section>
 
@@ -621,7 +664,7 @@
         </div>
         <a class="btn secondary no-print" href="zep-ozel-yetenekliler.html">📚 ZEP &amp; BİLSEM Rehberini Aç →</a>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:12px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:12px;">
         <div style="padding:14px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:13.5px;color:#14532d;">
           <strong>✅ BİLSEM Nedir?</strong>
           <ul style="margin:6px 0 0;padding-left:18px;line-height:1.6;">
@@ -644,7 +687,7 @@
     </section>
 
     <div class="notice">
-      <strong>Bilgilendirme:</strong> KapsaRota BİLSEM Atölyesi bağımsız, ücretsiz bir eğitsel pratik ve gözlem aracıdır; MEB'in resmî sınav veya tanı uygulaması değildir. Tüm sorular tarayıcınızda anlık SVG olarak üretilir ve kişisel öğrenci verisi sunucuya gönderilmez.
+      <strong>Bilgilendirme:</strong> KapsaRota BİLSEM Atölyesi bağımsız, ücretsiz bir eğitsel pratik ve gözlem aracıdır; MEB'in resmî sınav veya tanı uygulaması değildir. Alıştırmalar tarayıcınızda üretilir. Bu atölyenin beceri, tekrar ve ilerleme kayıtları cihazınızda tutulur; IQ puanı, özel yetenek tanısı veya BİLSEM kabul tahmini üretmez.
     </div>
   
   <!-- İlgili işlem ve belge rehberi -->
@@ -676,9 +719,12 @@
       memory:   { name: '9. Görsel Hafıza',     short: 'Görsel Hafıza',     desc: 'Kısa süreli konum & şekil belleği' },
       attention:{ name: '10. Dikkat & Ayrıntı', short: 'Dikkat & Ayrıntı',  desc: 'Görsel tarama & hedef sayma' },
       paper:    { name: '11. Kâğıt Katlama',    short: 'Kâğıt Katlama',     desc: 'Katla–del–aç uzamsal simetri' },
-      music:    { name: '12. Melodi Dinleme',   short: 'Melodi Dinleme',    desc: '2. Aşama ses yüksekliği & melodi grafiği' },
-      shadow:   { name: '13. Gölge & Siluet',   short: 'Gölge & Siluet',    desc: 'Bileşik şeklin doğru gölgesini bul' },
-      logic:    { name: '14. Sözel Mantık',     short: 'Sözel Mantık',      desc: 'Kısa ipuçlarıyla sıralama & çıkarım' }
+      music:    { name: '12. Melodi Dinleme',   short: 'Melodi Dinleme',    desc: 'Ses yüksekliği & melodi grafiği' },
+      shadow:   { name: '13. Gölge & Siluet', short: 'Gölge & Siluet', desc: 'Bileşik şeklin doğru gölgesini bul' },
+      rotation: { name: '15. Zihinde Döndürme', short: 'Zihinde Döndürme', desc: 'Nesneyi zihninde çevir, yönü bul' },
+      number:   { name: '16. Sayısal Örüntü', short: 'Sayısal Örüntü', desc: 'Sayılar arasındaki değişim' },
+      logic:    { name: '14. Sözel Mantık', short: 'Sözel Mantık', desc: 'İpuçlarından sıra ve ilişki çıkar' },
+      digit:    { name: '17. Sıralı Sayı Hafızası', short: 'Sıralı Sayı Hafızası', desc: 'Sayıları doğru sırada hatırla' }
     };
     const STRATEGIES = {
       matrix:   '1) Önce sadece SATIRLARA bak: Şekil nasıl değişiyor? 2) Sonra SÜTUNLARA bak: Renk veya dolgu kuralını bul. 3) İki kuralı "?" kutusunda birleştir.',
@@ -692,17 +738,23 @@
       memory:   '1) Şekilleri sessizce isimlendir (ör. "mavi kare, kırmızı yıldız"). 2) Soldan sağa sırayı zihninde 2 kez tekrarla. 3) Süre bitince ilk şekilden başla.',
       attention:'1) Rastgele sayma; mutlaka 1. satırdan başlayıp soldan sağa sırayla tara. 2) Hem şekli hem rengi aynı anda kontrol et.',
       paper:    '1) Kâğıdın kaç kez katlandığına bak: 1 kat = 2 katman (2 delik), 2 kat = 4 katman (4 delik). 2) Deliğin kat çizgisine olan uzaklığı açılınca simetrik kopyalanır.',
-      music:    '1) "Melodiyi Dinle" butonuna basıp 4 notaya kulak ver. 2) Notaların kalın→ince (yükselen) veya ince→kalın (alçalan) gidişini takip et. 3) Gerekirse 1 kez daha dinle.',
-      shadow:   '1) Renklere değil, sadece dış çizgiye ve çıkıntılara (üst, sağ, sol) odaklan. 2) Yönü ters çevrilmiş veya parçası eksik gölgeleri ele.',
-      logic:    '1) İpuçlarını tek tek okuyup zihninde soldan sağa sıraya diz. 2) "En önde" veya "en arkada" bilgisini önce yerleştir, sonra diğerlerini ekle.'
+      music:    '1) "Melodiyi Dinle" butonuna basıp 4 notaya kulak ver. 2) Notaların kalın→ince (yükselen) veya ince→kalın (alçalan) gidişini takip et. 3) Gerekirse 1 kez daha dinle.'
     };
+    Object.assign(STRATEGIES, {
+      shadow: '1) Dış çizgiyi incele. 2) Baca, kanat ve bayrak gibi çıkıntıları karşılaştır. 3) Aynı yöndeki eksiksiz gölgeyi seç.',
+      rotation: '1) Şeklin işaretli ucunu bul. 2) İstenen yönde çeyrek tur veya yarım tur düşün. 3) İşaretli uç ile diğer parçaların yerini birlikte doğrula.',
+      number: '1) Yan yana iki sayının farkını bul. 2) Sonraki farkla karşılaştır. 3) Aynı kuralı son sayıya uygula.',
+      logic: '1) İlk ipucunu küçük bir sıra olarak düşün. 2) Diğer ipuçlarını sıraya ekle. 3) Sorunun istediği konumu kontrol et.',
+      digit: '1) Sayıları soldan sağa oku. 2) İkişerli küçük gruplar halinde aklında tut. 3) Seçeneklerin ilk ve son rakamını kontrol et.'
+    });
     const COLORS = ['#761c4c', '#0f766e', '#2563eb', '#d97706', '#dc2626'];
     const COLOR_NAMES = { '#761c4c': 'bordo', '#0f766e': 'yeşil', '#2563eb': 'mavi', '#d97706': 'turuncu', '#dc2626': 'kırmızı' };
     const SHAPES = ['circle', 'square', 'triangle', 'diamond', 'star'];
     const SHAPE_NAMES = { circle: 'daire', square: 'kare', triangle: 'üçgen', diamond: 'eşkenar dörtgen', star: 'yıldız' };
     const LABELS = ['A', 'B', 'C', 'D'];
 
-    let currentGrade = Number(localStorage.getItem('kr_bilsem_active_grade') || 2);
+    let currentGrade = 2;
+    try { const storedGrade = Number(localStorage.getItem('kr_bilsem_active_grade')); if ([1,2,3].includes(storedGrade)) currentGrade = storedGrade; } catch (_) {}
     function gradeStoreKey(g) { return STORE_KEY + '_g' + g; }
     function loadState(g) {
       const gr = g || currentGrade;
@@ -717,6 +769,8 @@
           streak: s.streak || 0,
           wrongStreak: s.wrongStreak || 0,
           byTopic: s.byTopic || {},
+          skill: s.skill && typeof s.skill === 'object' ? s.skill : {},
+          daily: s.daily && typeof s.daily === 'object' ? s.daily : {},
           wrongs: Array.isArray(s.wrongs) ? s.wrongs.slice(0, 40) : []
         };
       } catch (_) {
@@ -724,9 +778,41 @@
       }
     }
     let state = loadState(currentGrade);
-    function effectiveLevel() {
-      if (state.diffMode !== 'adaptive') return Number(state.diffMode);
-      return Math.max(1, Math.min(3, state.adaptiveLvl));
+    function effectiveLevel(topic) {
+      if (state.diffMode !== 'adaptive') return Math.max(1, Math.min(3, Number(state.diffMode) || state.grade));
+      return Math.max(1, Math.min(3, state.skill?.[topic]?.level || state.grade));
+    }
+    function dayKey(date = new Date()) {
+      return [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
+    }
+    function futureDay(days) { const now = new Date(); now.setDate(now.getDate()+days); return dayKey(now); }
+    function skillFor(topic) {
+      return state.skill?.[topic] || { level: state.grade, run: 0, mistakes: 0, stage: 0, due: '', assisted: 0, independent: 0 };
+    }
+    function updateSkill(q, ok, assisted) {
+      state.skill ||= {};
+      const sk = {...skillFor(q.topic)};
+      if (assisted) sk.assisted++;
+      if (ok && !assisted) {
+        sk.independent++;
+        sk.run++;
+        sk.mistakes = 0;
+        if (state.diffMode === 'adaptive' && sk.run >= 3) { sk.level = Math.min(3, sk.level + 1); sk.run = 0; }
+        // Do not advance the review interval repeatedly in the same day.
+        if (!sk.due || sk.due <= dayKey()) {
+          const gaps = [1,3,7];
+          sk.due = futureDay(gaps[Math.min(2, sk.stage)]);
+          sk.stage = Math.min(2, sk.stage + 1);
+        }
+      } else {
+        sk.run = 0;
+        if (!ok) sk.mistakes++;
+        else sk.mistakes = 0;
+        if (state.diffMode === 'adaptive' && sk.mistakes >= 2) { sk.level = Math.max(1, sk.level-1); sk.mistakes = 0; }
+        sk.stage = 0;
+        sk.due = futureDay(1);
+      }
+      state.skill[q.topic] = sk;
     }
     function saveState() {
       try {
@@ -1146,7 +1232,7 @@
       let count = 0, inner = '';
       for (let r = 0; r < gridN; r++) {
         for (let c = 0; c < gridN; c++) {
-          const isTarget = Math.random() < 0.34;
+          const isTarget = (r === 0 && c === 0) || Math.random() < 0.34;
           const s = isTarget ? targetShape : pick(SHAPES);
           const col = isTarget ? targetCol : pick(COLORS);
           if (s === targetShape && col === targetCol) count++;
@@ -1154,10 +1240,6 @@
           inner += `<rect x="${5 + c * cell}" y="${5 + r * cell}" width="${cell - 4}" height="${cell - 4}" rx="6" fill="#fff" stroke="#e7cde0"/>`;
           inner += shapePath(s, cx - 2, cy - 2, 13, col, 0, false);
         }
-      }
-      if (count === 0) {
-        count = 1;
-        inner += shapePath(targetShape, 5 + cell / 2 - 2, 5 + cell / 2 - 2, 13, targetCol, 0, false);
       }
       const choices = new Set([count]);
       while (choices.size < 4) {
@@ -1295,7 +1377,7 @@
     function genShadow(lvl) {
       const col1 = pick(COLORS);
       const col2 = pick(COLORS.filter(c => c !== col1));
-      const variant = rand(3);
+      const variant = lvl === 1 ? pick([0,1]) : rand(3);
       function drawFig(isShadow, flipX, missingPart, extraPart) {
         const c1 = isShadow ? '#1f1620' : col1;
         const c2 = isShadow ? '#1f1620' : col2;
@@ -1306,7 +1388,7 @@
           body = `<polygon points="42,10 58,34 26,34" fill="${c2}"/>
                   <rect x="28" y="34" width="28" height="34" rx="4" fill="${c1}"/>
                   ${missingPart ? '' : `<polygon points="28,50 14,68 28,68" fill="${c2}"/>`}
-                  <polygon points="56,50 70,68 56,68" fill="${c2}"/>
+                  <polygon points="56,45 74,68 56,68" fill="${c2}"/>
                   ${extraPart ? `<circle cx="42" cy="76" r="6" fill="${c1}"/>` : ''}`;
         } else if (variant === 1) {
           // Ev + Baca
@@ -1337,45 +1419,71 @@
       };
     }
 
-    // 14. SÖZEL MANTIK (SIRALAMA & ÇIKARIM)
+    function textOption(text) {
+      return '<span style="font-size:clamp(18px,4vw,24px);font-weight:800;color:var(--plum-dark);overflow-wrap:anywhere;">' + text + '</span>';
+    }
+    function genRotation(lvl) {
+      const initial = rand(4), clockwise = lvl === 1 || rand(2) === 0;
+      const turns = lvl === 3 && rand(2) ? 2 : 1;
+      const target = (initial + (clockwise ? turns : -turns) + 4) % 4;
+      const arrow = d => svgBox(`<g transform="rotate(${d*90} 42 42)"><path d="M42 9 L66 40 H51 V69 H33 V40 H18 Z" fill="#761c4c"/><circle cx="40" cy="53" r="5" fill="#fff"/></g>`);
+      const dirs = ['yukarı','sağa','aşağı','sola'];
+      return {topic:'rotation',prompt:`Oku ${clockwise ? 'saat yönünde' : 'saat yönünün tersine'} ${turns===2 ? 'yarım tur' : 'çeyrek tur'} döndür. Nasıl görünür?`,
+        stimulus:arrow(initial),options:shuffle([0,1,2,3].map(i=>({svg:arrow(i),ok:i===target,label:dirs[i]+' bakan ok'}))),
+        explanation:`Ok önce ${dirs[initial]} bakıyordu. ${turns*90}° döndürülünce ${dirs[target]} bakar; nokta da okla birlikte döner.`};
+    }
+    function genNumber(lvl) {
+      const start = 1 + rand(7), step = 1+rand(lvl===1?3:5);
+      const alternating = lvl===3, step2 = step + 1 + rand(2);
+      const seq = [start];
+      const inc = idx => alternating && idx%2===1 ? step2 : step;
+      for (let i=0;i<4;i++) seq.push(seq[seq.length-1]+inc(i));
+      const answer=seq.at(-1)+inc(4);
+      const candidates=[answer,answer+1,answer-1,answer+3];
+      return {topic:'number',prompt:'Sayı dizisinin kuralını bul. Soru işaretine hangi sayı gelmeli?',
+        stimulus:`<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">${[...seq,'?'].map(n=>`<span style="border:1px solid var(--plum-border);padding:10px 14px;border-radius:10px;font-size:23px;font-weight:800;background:white;">${n}</span>`).join('')}</div>`,
+        options:shuffle(candidates.map(n=>({svg:textOption(n),ok:n===answer,label:String(n)}))),
+        explanation:`Artışlar ${alternating ? '+'+step+' ve +'+step2+' olarak sırayla' : 'her seferinde +'+step} ilerler. Son sayı ${seq.at(-1)} + ${inc(4)} = ${answer} olur.`};
+    }
     function genLogic(lvl) {
-      const names = shuffle(['Ali', 'Ayşe', 'Can', 'Elif', 'Mert', 'Zeynep', 'Ege', 'Defne']).slice(0, 4);
-      const [n1, n2, n3, n4] = names;
-      const askFront = Math.random() < 0.5;
-      const stim = `<div style="text-align:left;max-width:460px;font-size:14.5px;line-height:1.7;color:var(--ink);">
-        <div style="font-weight:700;color:var(--plum-dark);margin-bottom:6px;">📖 İpuçlarını Dikkatle Oku:</div>
-        <ul style="margin:0;padding-left:20px;">
-          <li><strong>${n1}</strong>, <strong>${n2}</strong>’nin hemen önündedir.</li>
-          <li><strong>${n3}</strong>, sıranın en arkasındadır.</li>
-          <li><strong>${n4}</strong>, <strong>${n2}</strong> ile <strong>${n3}</strong>’nin arasındadır.</li>
-        </ul>
-      </div>`;
-      const ans = askFront ? n1 : n2;
-      const qText = askFront ? 'Bu sıranın EN ÖNÜNDE kim vardır?' : 'Sırada baştan 2. sırada kim vardır?';
-      const opts = shuffle(names).map(nm => ({
-        svg: `<div style="font-size:20px;font-weight:800;color:#761c4c;">${nm}</div>`,
-        ok: nm === ans
-      }));
-      return {
-        topic: 'logic',
-        prompt: qText,
-        stimulus: stim,
-        options: opts,
-        explanation: `İpuçlarını birleştirdiğimizde baştan sona sıralama: ${n1} → ${n2} → ${n4} → ${n3} şeklindedir. Dolayısıyla cevap ${ans} olur.`
-      };
+      const names=shuffle(['Ada','Ece','Can','Efe','Mert','Ela','Deniz','Arda']).slice(0,lvl===3?5:4);
+      const order=names.slice(0,lvl===1?4:lvl===2?4:5);
+      const clues=order.slice(0,-1).map((n,i)=>n+', '+order[i+1]+' adlı çocuğun hemen önünde.');
+      const ask=lvl===1?0:rand(order.length);
+      const answer=order[ask];
+      const opts=[answer,...shuffle(order.filter(n=>n!==answer)).slice(0,3)];
+      return {topic:'logic',prompt:`Çocuklar bir sırada. İpuçlarına göre ${ask+1}. sırada kim var?`,
+        stimulus:`<div style="text-align:left;max-width:100%;"><p style="font-weight:700;margin:0 0 5px;">İpuçları · Sırada ${order.length} çocuk var.</p><ul style="padding-left:20px;margin:0;">${shuffle(clues).map(c=>'<li>'+c+'</li>').join('')}</ul></div>`,
+        readText:clues.join(' '),options:shuffle(opts.map(n=>({svg:textOption(n),ok:n===answer,label:n}))),
+        explanation:`İpuçlarını birleştirdiğimizde sıra: ${order.join(' → ')}. ${ask+1}. sırada ${answer} var.`};
+    }
+    function genDigit(lvl) {
+      const len=lvl+2;
+      const digits=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,len);
+      const swap=(i,j)=>{const copy=digits.slice(); [copy[i],copy[j]]=[copy[j],copy[i]]; return copy;};
+      const candidates=[digits,swap(0,1),swap(1,2),swap(0,len-1)];
+      const draw=arr=>textOption(arr.join(' · '));
+      return {topic:'digit',isMemory:true,memoryMs:lvl===1?6500:lvl===2?5500:4500,prompt:'Rakamları sırayla aklında tut. Gizlenince aynı sırayı seç.',
+        stimulus:draw(digits),options:shuffle(candidates.map((n,i)=>({svg:draw(n),ok:i===0,label:n.join(' ')}))),
+        explanation:`Doğru sıra: ${digits.join(' – ')}. Rakamları ikişerli gruplamak hatırlamayı kolaylaştırabilir.`};
     }
 
     const GENERATORS = {
       matrix: genMatrix, pattern: genPattern, analogy: genAnalogy, odd: genOdd,
       cubes: genCubes, part: genPart, symmetry: genSymmetry, cipher: genCipher,
       memory: genMemory, attention: genAttention, paper: genPaperFold, music: genMusic,
-      shadow: genShadow, logic: genLogic
+      shadow: genShadow, logic: genLogic, rotation: genRotation, number: genNumber, digit: genDigit
     };
     const TOPIC_KEYS = Object.keys(GENERATORS);
 
     // --- UI ---
     const $ = id => document.getElementById(id);
 
+    function renderLessonCards() {
+      const box=$('allLessonCards');
+      box.innerHTML=TOPIC_KEYS.map(t=>`<div class="stat-card" style="text-align:left;"><strong style="font-size:15px;">${TOPICS[t].short}</strong><span>${STRATEGIES[t]}</span><button type="button" class="btn secondary no-print" data-lesson-practice="${t}" style="margin-top:9px;padding:7px 10px;">Bir örnek çöz</button></div>`).join('');
+      box.querySelectorAll('[data-lesson-practice]').forEach(b=>b.onclick=()=>{stopCoach();switchTab('practice');loadPractice(b.dataset.lessonPractice);$('prPrompt').scrollIntoView({block:'center',behavior:'smooth'});});
+    }
     function renderTopicGrid() {
       const grid = $('topicGrid');
       if (!grid) return;
@@ -1386,11 +1494,11 @@
         return `<button type="button" class="topic-btn ${currentTopic === tk ? 'active' : ''}" data-topic="${tk}">
           <strong>${t.name}</strong>
           <small>${t.desc}</small>
-          <span class="t-meta">${d.s ? `${d.c}/${d.s} doğru (%${pct})` : 'Sınırsız soru'}</span>
+          <span class="t-meta">${d.s ? `${d.c}/${d.s} doğru (%${pct})` : 'Yeni keşif'} · Seviye ${effectiveLevel(tk)}</span>
         </button>`;
       }).join('');
       grid.querySelectorAll('.topic-btn').forEach(b => {
-        b.onclick = () => loadPractice(b.dataset.topic);
+        b.onclick = () => { if (simActive) return; stopCoach(); loadPractice(b.dataset.topic); };
       });
     }
 
@@ -1412,7 +1520,8 @@
       document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('active', String(b.dataset.diff) === String(state.diffMode)));
     }
 
-    function recordAnswer(q, isOk) {
+    function recordAnswer(q, isOk, assisted = false) {
+      updateSkill(q, isOk, assisted);
       state.solved++;
       if (isOk) {
         state.correct++;
@@ -1446,14 +1555,83 @@
     let currentQ = null;
     let memTimer = null;
     let sessionQCount = 0;
+    let coach = null, hintCount = 0, answeredPractice = false;
+    function dueTopics() { return TOPIC_KEYS.filter(t => skillFor(t).due && skillFor(t).due <= dayKey()); }
+    function priorityTopics() {
+      const due = dueTopics();
+      return TOPIC_KEYS.slice().sort((a,b) => {
+        const da=state.byTopic[a]||{s:0,c:0}, db=state.byTopic[b]||{s:0,c:0};
+        const weight=(t,d)=>(due.includes(t)?5:0)+(d.s?1-d.c/d.s:0.65);
+        return weight(b,db)-weight(a,da) || da.s-db.s;
+      });
+    }
+    function renderCoach() {
+      const due=dueTopics(), focus=priorityTopics().slice(0,3);
+      const today=state.daily?.[dayKey()]||0;
+      $('coachSummary').textContent = `${state.grade}. sınıf · Bugün kişisel pratikte ${today} soru çözdün. Her beceri kendi hızında ilerler.`;
+      $('coachDue').textContent = due.length ? `${due.length} alan tekrar bekliyor` : 'Bugün bekleyen tekrar yok';
+      $('coachReview').disabled=!due.length || simActive;
+      $('coachStart').disabled=simActive;
+      $('coachFocus').innerHTML=focus.map(t=>`<div class="stat-card"><strong style="font-size:14px;">${TOPICS[t].short}</strong><span>${due.includes(t)?'Tekrar zamanı':state.byTopic[t]?.s?'Pekiştirme önerisi':'Yeni keşif'} · Seviye ${effectiveLevel(t)}</span></div>`).join('');
+      $('coachStop').hidden=!coach;
+      $('coachProgress').hidden=!coach;
+      if (coach) $('coachProgress').textContent = `Kişisel pratik: ${coach.done} / ${coach.queue.length} soru · ${coach.ok} doğru · ${coach.help} ipuçlu`;
+      const grid=$('reviewGrid');
+      if(grid) grid.innerHTML=TOPIC_KEYS.map(t=>{
+        const sk=skillFor(t), d=state.byTopic[t]||{s:0,c:0};
+        const status=!sk.due ? 'Henüz tekrar planlanmadı' : sk.due<=dayKey() ? 'Bugün tekrar et' : 'Sonraki tekrar: '+sk.due.split('-').reverse().join('.');
+        return `<div class="stat-card" style="text-align:left;"><strong style="font-size:14px;">${TOPICS[t].short}</strong><span>${d.c}/${d.s} doğru · Adaptif seviye ${sk.level}</span><span>${sk.independent} bağımsız doğru · ${sk.assisted} ipuçlu deneme</span><span>${status}</span><button class="btn secondary no-print" data-skill-practice="${t}" type="button" style="margin-top:8px;padding:6px 10px;">Bu alanı çalış</button></div>`;
+      }).join('');
+      if(grid) grid.querySelectorAll('[data-skill-practice]').forEach(b=>b.onclick=()=>{stopCoach();switchTab('practice');loadPractice(b.dataset.skillPractice);});
+    }
+    function stopCoach() { coach=null; renderCoach(); }
+    function startCoach(reviewOnly=false) {
+      if(simActive) return;
+      const topics=reviewOnly?dueTopics():priorityTopics();
+      if(!topics.length) return;
+      const count=Number($('coachLength').value)||10;
+      // Focus first on due/struggling areas, then explore others, with no back-to-back identical areas.
+      const pool=reviewOnly?topics:topics.slice(0,Math.max(5,Math.ceil(count*.7)));
+      const queue=Array.from({length:reviewOnly?Math.min(count,Math.max(topics.length,5)):count},(_,i)=>pool[i%pool.length]);
+      coach={queue,done:0,ok:0,help:0};
+      switchTab('practice');
+      loadPractice(queue[0]);
+      $('prPrompt').scrollIntoView({block:'center',behavior:'smooth'});
+    }
+    function continuePractice() {
+      if (!coach) { loadPractice(currentTopic); return; }
+      if (!answeredPractice) return;
+      if (coach.done>=coach.queue.length) {
+        const msg=`Keşif tamamlandı! ${coach.done} soru, ${coach.ok} doğru, ${coach.help} ipuçlu deneme. Bugün gösterdiğin çaba çok değerli. İstersen şimdi dinlen.`;
+        stopCoach();
+        $('prFeedback').textContent=msg;
+        return;
+      }
+      loadPractice(coach.queue[coach.done]);
+    }
+    function speakPractice(text) {
+      try {
+        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) throw Error();
+        window.speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(text); u.lang='tr-TR'; u.rate=.85; window.speechSynthesis.speak(u);
+      } catch (_) { $('prHintText').hidden=false; $('prHintText').textContent='Bu cihazda sesli anlatım kullanılamıyor. Soruyu ekrandan okuyabilirsin.'; }
+    }
 
     function loadPractice(topic) {
       if (memTimer) { clearTimeout(memTimer); memTimer = null; }
       currentTopic = topic || currentTopic;
       sessionQCount++;
       renderTopicGrid();
-      const lvl = effectiveLevel();
+      const lvl = effectiveLevel(currentTopic);
       currentQ = GENERATORS[currentTopic](lvl);
+      hintCount = 0;
+      answeredPractice=false;
+      $('prHint').disabled=false;
+      $('prHint').textContent='💡 Adım adım ipucu (0/3)';
+      $('prHintText').hidden=true;
+      $('prHintText').textContent='';
+      $('prStrategyBox').open=false;
+      renderCoach();
       const lvlName = lvl === 1 ? 'Kolay' : lvl === 2 ? 'Orta' : 'Zor';
       $('prTopicBadge').textContent = TOPICS[currentTopic].short;
       $('prLevelBadge').textContent = `${state.grade}. Sınıf · ${state.diffMode === 'adaptive' ? 'Adaptif (' + lvlName + ')' : lvlName}`;
@@ -1475,27 +1653,41 @@
           btn.type = 'button';
           btn.className = 'opt-btn';
           btn.innerHTML = `<span class="opt-lbl">${LABELS[idx]}</span>${opt.svg}`;
+          if (opt.label) btn.setAttribute('aria-label', LABELS[idx] + ': ' + opt.label);
           btn.onclick = () => {
+            if (answeredPractice || simActive) return;
+            answeredPractice=true;
+            $('prHint').disabled=true;
+            const usedHint = hintCount>0 || $('prStrategyBox').open;
+            if(coach) {
+              coach.done++;
+              if(opt.ok) coach.ok++;
+              if(usedHint) coach.help++;
+              state.daily ||= {};
+              const day=dayKey(); state.daily[day]=(state.daily[day]||0)+1;
+              const keys=Object.keys(state.daily).sort(); keys.slice(0,-90).forEach(k=>delete state.daily[k]);
+            }
             optEl.querySelectorAll('button').forEach((b, i) => {
               b.disabled = true;
               if (currentQ.options[i].ok) b.classList.add('correct');
               else if (i === idx && !opt.ok) b.classList.add('wrong');
             });
-            recordAnswer(currentQ, opt.ok);
+            recordAnswer(currentQ, opt.ok, usedHint);
+            renderCoach();
             const fb = $('prFeedback');
             fb.className = 'feedback-box ' + (opt.ok ? 'ok' : 'err');
             fb.innerHTML = (opt.ok ? '<strong>✅ Harika, doğru cevap!</strong> ' : '<strong>❌ Bu kez olmadı, doğrusu yeşil ile işaretlendi.</strong> ') +
               currentQ.explanation +
               ' <button type="button" class="btn" style="margin-left:10px;padding:5px 12px;font-size:12.5px;" id="prInlineNext">Sonraki Soru →</button>';
             const nxt = $('prInlineNext');
-            if (nxt) nxt.onclick = () => loadPractice(currentTopic);
+            if (nxt) { nxt.textContent=coach && coach.done>=coach.queue.length?'Pratiği tamamla':'Sonraki Soru →'; nxt.onclick=continuePractice; }
           };
           optEl.appendChild(btn);
         });
       }
 
       if (currentQ.isMemory) {
-        optEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--plum);font-weight:700;">⏳ Şekilleri inceleyin... (${currentQ.memoryMs / 1000} saniye sonra gizlenecek)</div>`;
+        optEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--plum);font-weight:700;">⏳ Şekilleri veya sayıları inceleyin... (${currentQ.memoryMs / 1000} saniye sonra gizlenecek)</div>`;
         memTimer = setTimeout(() => {
           stimEl.innerHTML = '<div style="font-size:16px;font-weight:700;color:var(--plum-dark);">🧠 Şimdi aklında kalan doğru diziyi aşağıdan seç!</div>';
           showOptions();
@@ -1508,13 +1700,13 @@
     // --- MEB TABLET SIMULATION (25 or 3+49=52) ---
     let simQueue = [], simIdx = 0, simScore = 0, simWarmup = 0, simByTopic = {}, simInterval = null, simSec = 40;
 
-    function startSim(totalQ, warmupCount) {
+    function startSim(totalQ, warmupCount, onlyTopic) {
       simQueue = [];
       simWarmup = warmupCount || 0;
-      const lvl = effectiveLevel();
+      const order=shuffle(TOPIC_KEYS);
       for (let i = 0; i < totalQ; i++) {
-        const tk = TOPIC_KEYS[i % TOPIC_KEYS.length];
-        simQueue.push(GENERATORS[tk](lvl));
+        const tk = onlyTopic || order[i % order.length];
+        simQueue.push(GENERATORS[tk](effectiveLevel(tk)));
       }
       simQueue = shuffle(simQueue);
       simIdx = 0;
@@ -1576,6 +1768,7 @@
           btn.type = 'button';
           btn.className = 'opt-btn';
           btn.innerHTML = `<span class="opt-lbl">${LABELS[idx]}</span>${opt.svg}`;
+          if (opt.label) btn.setAttribute('aria-label', LABELS[idx] + ': ' + opt.label);
           btn.onclick = () => {
             stopSimTimer();
             if (!isWarmup) {
@@ -1592,13 +1785,13 @@
       }
 
       if (q.isMemory) {
-        $('simOptions').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--plum);font-weight:700;">⏳ 4 saniye inceleyin...</div>';
+        $('simOptions').innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--plum);font-weight:700;">⏳ Şekilleri veya sayıları inceleyin...</div>';
         setTimeout(() => {
-          if (simQueue[simIdx] === q) {
+          if (simActive && simQueue[simIdx] === q) {
             $('simStimulus').innerHTML = '<div style="font-weight:700;color:var(--plum-dark);">🧠 Doğru diziyi seçin!</div>';
             renderOpts();
           }
-        }, 4000);
+        }, q.memoryMs);
       } else {
         renderOpts();
       }
@@ -1610,9 +1803,9 @@
       $('simResult').style.display = 'block';
       const scoredTotal = Math.max(1, simQueue.length - simWarmup);
       const pct = Math.round((simScore / scoredTotal) * 100);
-      let levelMsg = pct >= 85 ? '🌟 Çok Güçlü Hazırlık Düzeyi — Düzenli karma denemelerle ivme korunabilir.'
-        : pct >= 65 ? '👍 İyi Düzey — Hata Defterindeki alanlara günde 10 dakika odaklanılması önerilir.'
-        : '🌱 Gelişim Aşaması — 10 Alanlı Alıştırma Stüdyosunda kural açıklamalarıyla ilerleyin.';
+      let levelMsg = pct >= 85 ? '🌟 Bu oturumda birçok soruyu doğru çözdün. Keyifli keşiflerle devam edebilirsin.'
+        : pct >= 65 ? '👍 Çaban çok değerli. Hata Defterindeki alanlarda kısa tekrarlar yapabilirsin.'
+        : '🌱 Bu oturumda biraz daha pratik yapılabilir. 17 Alanlı Alıştırma Stüdyosunda kural açıklamalarıyla ilerleyin.';
       let rows = '<div class="report-grid">';
       Object.keys(simByTopic).forEach(tk => {
         const d = simByTopic[tk];
@@ -1633,7 +1826,7 @@
       const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
       $('reportSummary').textContent = state.solved
         ? `${state.grade}. Sınıf profili · Toplam ${state.solved} soru çözüldü, ${state.correct} doğru (%${pct} başarı).`
-        : 'Henüz soru çözülmedi. Alıştırma veya Tablet Simülasyonu çözdükçe 10 alanlık veli karnesi burada otomatik oluşur.';
+        : 'Henüz soru çözülmedi. Alıştırma veya Tablet Simülasyonu çözdükçe 17 alanlık veli karnesi burada otomatik oluşur.';
 
       const weak = TOPIC_KEYS
         .map(tk => ({ tk, d: state.byTopic[tk] || { s: 0, c: 0 } }))
@@ -1642,7 +1835,7 @@
       const adv = $('reportAdvice');
       if (weak.length) {
         adv.style.display = 'block';
-        adv.innerHTML = `<strong>🎯 Öncelikli Çalışma Önerisi:</strong> Bu hafta <strong>${weak.join(', ')}</strong> alanlarında günde 10–15 dakikalık alıştırma yapılması başarıyı hızla artıracaktır.`;
+        adv.innerHTML = `<strong>🎯 Öncelikli Çalışma Önerisi:</strong> Bu hafta <strong>${weak.join(', ')}</strong> alanlarında kısa, keyifli tekrarlar yapılabilir.`;
       } else {
         adv.style.display = 'none';
       }
@@ -1676,9 +1869,9 @@
           { w: 3, title: '3. Hafta · Uzamsal Algı I', desc: `${TOPICS[sorted[4]].short} + ${TOPICS[sorted[5]].short} + 25 Soruluk Mini Deneme` },
           { w: 4, title: '4. Hafta · Uzamsal Algı II', desc: `${TOPICS[sorted[6]].short} + ${TOPICS[sorted[7]].short} + Hata Defteri Tekrarı` },
           { w: 5, title: '5. Hafta · Hafıza & Dikkat', desc: `${TOPICS[sorted[8]].short} + ${TOPICS[sorted[9]].short} (Süreli Pratik)` },
-          { w: 6, title: '6. Hafta · Katlama & 2. Aşama', desc: `${TOPICS[sorted[10]].short} + ${TOPICS[sorted[11]].short} (Müzik/Ritim + Uzamsal)` },
-          { w: 7, title: '7. Hafta · Hız & Dayanıklılık', desc: '52 Soruluk Tam Tablet Pratiği (Haftada 2 kez) + Zayıf Alan Tekrarı' },
-          { w: 8, title: '8. Hafta · Sınav Provası & Özgüven', desc: 'Son 52 Soruluk Prova + Hata Defteri Temizliği + Dinlenme & Motivasyon' }
+          { w: 6, title: '6. Hafta · Katlama & İşitsel Keşif', desc: `${TOPICS[sorted[10]].short} + ${TOPICS[sorted[11]].short} (Müzik/Ritim + Uzamsal)` },
+          { w: 7, title: '7. Hafta · Yeni Beceriler ve Tekrar', desc: `${TOPICS[sorted[12]].short} + ${TOPICS[sorted[13]].short} · kısa, süresiz keşif` },
+          { w: 8, title: '8. Hafta · Pekiştirme ve Özgüven', desc: `${TOPICS[sorted[14]].short} + ${TOPICS[sorted[15]].short} + ${TOPICS[sorted[16]].short} · isteğe bağlı karma pratik ve dinlenme` }
         ];
         wp.innerHTML = weeks.map(x => `<div class="stat-card" style="text-align:left;background:#fdf9fb;">
           <strong style="font-size:14px;color:var(--plum-dark);">${x.title}</strong>
@@ -1731,9 +1924,7 @@
         cb.onchange = () => {
           const cnt = box.querySelectorAll('.obs-cb:checked').length;
           let msg = `İşaretlenen Gözlem: ${cnt} / 12 · `;
-          if (cnt >= 8) msg += 'Yüksek özel yetenek gözlem göstergesi. BİLSEM aday gösterme sürecinde değerlendirilmesi ve sınıf içi ZEP (Zenginleştirilmiş Eğitim Planı) hazırlanması önerilir.';
-          else if (cnt >= 5) msg += 'Belirgin potansiyel göstergeleri mevcut. Öğrencinin güçlü olduğu alanda (Genel Zihinsel / Resim / Müzik) 2–3 haftalık ek gözlem yapılması önerilir.';
-          else msg += 'Mevcut gözlem sayısı orta/düşük düzeyde. Öğrencinin ilgi alanlarına göre zenginleştirici etkinliklerle desteklenmesi faydalıdır.';
+          msg += 'Bu sayı bir yetenek düzeyi veya tanı göstermez. İşaretlenen davranışları farklı zaman ve ortamlarda örneklerle gözlemleyin; öğretmen, veli ve resmî kılavuzla birlikte değerlendirin.';
           $('obsResult').textContent = msg;
         };
       });
@@ -1741,6 +1932,8 @@
 
     // --- EVENTS ---
     function switchTab(name) {
+      if (simActive && name !== 'sim') { if(!confirm('Süreli oturum devam ediyor. Oturum sonlandırılsın mı?')) return; finishSim(true); }
+      try { window.speechSynthesis?.cancel(); } catch (_) {}
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
       if (name === 'report') renderReport();
@@ -1757,15 +1950,18 @@
       });
     }
     const origStartSim = startSim;
-    startSim = function (totalQ, warmupCount) {
+    startSim = function (totalQ, warmupCount, onlyTopic) {
+      if(simActive) return;
+      stopCoach();
       simGrade = state.grade;
       setGradeLock(true);
-      origStartSim(totalQ, warmupCount);
+      origStartSim(totalQ, warmupCount, onlyTopic);
     };
 
     document.querySelectorAll('.grade-btn').forEach(b => {
       b.onclick = () => {
         if (simActive) return;
+        stopCoach();
         currentGrade = Number(b.dataset.grade);
         state = loadState(currentGrade);
         saveState();
@@ -1773,26 +1969,42 @@
       };
     });
     document.querySelectorAll('.diff-btn[data-diff]').forEach(b => {
-      b.onclick = () => { state.diffMode = b.dataset.diff; saveState(); loadPractice(currentTopic); };
+      b.onclick = () => { if(simActive) return; stopCoach(); state.diffMode = b.dataset.diff; saveState(); loadPractice(currentTopic); };
     });
-    $('btnNextPractice').onclick = () => loadPractice(currentTopic);
-    $('btnRandomTopic').onclick = () => loadPractice(pick(TOPIC_KEYS));
+    $('btnNextPractice').onclick = () => { if(simActive) return; if(coach) { if(answeredPractice) continuePractice(); else $('coachProgress').textContent='Bu soruyu yanıtla veya Pratiği bitir düğmesini kullan.'; } else loadPractice(currentTopic); };
+    $('btnRandomTopic').onclick = () => { if(simActive) return; stopCoach(); loadPractice(pick(TOPIC_KEYS)); };
     $('btnStartMini').onclick = () => startSim(25, 0);
     $('btnStartFull').onclick = () => startSim(52, 3);
     $('btnAbortSim').onclick = () => finishSim(true);
     $('btnSimRetry').onclick = () => { $('simResult').style.display = 'none'; $('simIntro').style.display = 'block'; };
     if ($('btnEyeCare')) $('btnEyeCare').onclick = () => document.body.classList.toggle('eye-care');
-    if ($('btnDaily10')) $('btnDaily10').onclick = () => { switchTab('sim'); startSim(10, 0); };
+    if ($('btnDaily10')) $('btnDaily10').onclick = () => { if(!simActive) { $('coachLength').value='10'; startCoach(); } };
+    $('coachStart').onclick=()=>startCoach();
+    $('coachReview').onclick=()=>startCoach(true);
+    $('coachStop').onclick=()=>stopCoach();
+    $('prHint').onclick=()=>{
+      if(answeredPractice || !currentQ) return;
+      hintCount=Math.min(3,hintCount+1);
+      const steps=(STRATEGIES[currentTopic]||'Bir kez daha dikkatle incele.').split(/(?=\d\) )/).filter(Boolean);
+      $('prHintText').hidden=false;
+      $('prHintText').textContent=steps.slice(0,hintCount).join(' ');
+      $('prHint').textContent=`💡 Adım adım ipucu (${hintCount}/3)`;
+      if(hintCount===3) $('prHint').disabled=true;
+    };
+    $('prStrategyBox').addEventListener('toggle',()=>{ if($('prStrategyBox').open && !answeredPractice) hintCount=Math.max(1,hintCount); });
+    $('prListen').onclick=()=>{if(currentQ) speakPractice(currentQ.prompt+' '+(currentQ.readText||''));};
+    $('prStopListen').onclick=()=>{try{window.speechSynthesis?.cancel();}catch(_){}};
+
     if ($('btnOpenLessons')) $('btnOpenLessons').onclick = () => switchTab('lessons');
-    if ($('btnLabMiniTest')) $('btnLabMiniTest').onclick = () => { switchTab('sim'); startSim(3, 0); };
+    if ($('btnLabMiniTest')) $('btnLabMiniTest').onclick = () => { if(simActive) return; switchTab('sim'); startSim(3, 0, labMode==='rotate'?'rotation':'matrix'); };
     if ($('btnTrendStartSim')) $('btnTrendStartSim').onclick = () => switchTab('sim');
 
     // --- KURAL LABORATUVARI & SESLİ ANLATIM ---
     let labMode = 'combine', labHideQ = false;
     const LAB_TEXTS = {
       combine: 'Kural: 1. Sütun + 2. Sütun = 3. Sütun. Birinci ve ikinci kutudaki parçalar üst üste birleşerek üçüncü kutuyu oluşturur. Son satırda dikey mavi çubuk ile yeşil nokta birleşir!',
-      rotate:  'Kural: Saat Yönü (+90°). Her satırda ok işareti soldan sağa giderken saat yönünde 90 derece döner. Son kutuda ok aşağıya doğru dönmelidir!',
-      three:   'Kural: Her Satırda 3 Farklı Şekil. Daire, kare ve üçgen her satırda mutlaka birer kez yer alır. Son satırda eksik olan şekil üçgendir!'
+      rotate:  'Kural: Saat Yönü (+90°). Her satırda ok işareti soldan sağa giderken saat yönünde 90 derece döner. Son kutuda ok yukarıya doğru dönmelidir!',
+      three:   'Kural: Her Satırda 3 Farklı Şekil. Daire, kare ve üçgen her satırda mutlaka birer kez yer alır. Son satırda eksik olan şekil karedir!'
     };
     function renderLab() {
       const box = $('labCanvas');
@@ -1929,11 +2141,15 @@
     renderReport = function () {
       origRenderReport();
       renderParentDashboard();
+      renderCoach();
     };
 
     $('btnResetStats').onclick = () => {
+      if (simActive) return;
       if (!confirm(`${state.grade}. Sınıf BİLSEM istatistikleri, geçmiş oturumları ve hata defteri sıfırlansın mı?`)) return;
-      state = { grade: state.grade, diffMode: state.diffMode, adaptiveLvl: state.grade, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [] };
+      stopCoach();
+      state = { grade: state.grade, diffMode: state.diffMode, adaptiveLvl: state.grade, solved: 0, correct: 0, streak: 0, wrongStreak: 0, byTopic: {}, wrongs: [], skill:{}, daily:{} };
+      loadPractice(currentTopic);
       try {
         const rest = loadSessions().filter(s => s.grade !== state.grade);
         localStorage.setItem(SESS_KEY, JSON.stringify(rest));
@@ -1943,7 +2159,7 @@
     $('btnShareWa').onclick = () => {
       const pct = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
       const lines = [
-        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf · 12 Alan)`,
+        `KapsaRota BİLSEM Gelişim Özeti (${state.grade}. Sınıf · 17 Alan)`,
         `Toplam: ${state.solved} soru · ${state.correct} doğru (%${pct})`,
         ...TOPIC_KEYS.map(tk => {
           const d = state.byTopic[tk] || { s: 0, c: 0 };
@@ -1954,29 +2170,23 @@
       window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
     };
 
-    if ($('btnHintPractice')) {
-      $('btnHintPractice').onclick = () => {
-        const hb = $('prHintBox');
-        if (!hb) return;
-        hb.innerHTML = '<strong>💡 Yol Gösterici İpucu:</strong> ' + (STRATEGIES[currentTopic] || 'Önce şeklin kuralını satır ve sütun bazında incele.');
-        hb.style.display = hb.style.display === 'block' ? 'none' : 'block';
-      };
-    }
-    const origLoadPractice = loadPractice;
-    loadPractice = function (topic) {
-      if ($('prHintBox')) $('prHintBox').style.display = 'none';
-      origLoadPractice(topic);
-    };
-
     function renderDailyCards() {
       const box = $('dailyCardsGrid');
       if (!box) return;
       const CARDS = [
         { tag: '🔬 Bilim Keşfi', q: 'Ahtapotların kaç kalbi vardır?', a: '3 kalbi vardır! İkisi solungaçlara, biri tüm vücuda kan pompalar.' },
         { tag: '🧠 Mantık Bilmecesi', q: 'Bir yarışta 2. olan koşucuyu geçersen kaçıncı olursun?', a: '2. olursun! (1. değil — 2. olanın yerini almış olursun.)' },
-        { tag: '🌍 Doğa & Uzay', q: 'Güneş ışığı Dünya’ya yaklaşık kaç dakikada ulaşır?', a: 'Yaklaşık 8 dakika 20 saniyede ulaşır (saniyede 300.000 km hızla!).' }
+        { tag: '🌍 Doğa & Uzay', q: 'Güneş ışığı Dünya’ya yaklaşık kaç dakikada ulaşır?', a: 'Yaklaşık 8 dakika 20 saniyede ulaşır.' },
+        { tag: '🧩 Mantık', q: '4 çocuğun her biri 2 kalem getirirse kaç kalem olur?', a: '8 kalem. Dört tane 2’yi toplarız.' },
+        { tag: '🎨 Yaratıcılık', q: 'Bir karton kutuyu oyuncak dışında hangi üç farklı amaçla kullanabilirsin?', a: 'Örneğin kitap rafı, kukla sahnesi veya kalemlik. Başka fikirler de olabilir!' },
+        { tag: '🌱 Merak', q: 'Bir bitkinin büyümesine yardımcı olmak için neleri gözlemlersin?', a: 'Işık, su, toprağı ve büyüme değişimini gözlemleyebilirsin.' },
+        { tag: '🧭 Yön', q: 'Sağa bakarken yarım tur dönersen hangi yöne bakarsın?', a: 'Sola. Yarım tur 180 derecelik dönüş demektir.' },
+        { tag: '🎵 Ritim', q: 'Kısa, kısa, uzun ritmi devam ettirirsen sonraki vuruş nasıl olur?', a: 'Kısa. Üç vuruşluk örüntü baştan tekrar eder.' },
+        { tag: '🔍 Dikkat', q: 'Evde veya sınıfta birbirine benzeyen ama farklı işlevi olan iki nesne bulabilir misin?', a: 'Örneğin normal kalem ile dokunmatik ekran kalemi. Kendi örneklerin de doğru olabilir.' }
       ];
-      box.innerHTML = CARDS.map((c, i) => `
+      const dayIndex=Math.floor(Date.UTC(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())/86400000);
+      const todays=Array.from({length:3},(_,i)=>CARDS[(dayIndex*3+i)%CARDS.length]);
+      box.innerHTML = todays.map((c, i) => `
         <div class="stat-card" style="text-align:left;background:#fdf9fb;display:flex;flex-direction:column;gap:6px;">
           <span class="badge" style="align-self:flex-start;">${c.tag}</span>
           <strong style="font-size:14px;color:var(--plum-dark);">${c.q}</strong>
@@ -1991,6 +2201,7 @@
     renderTopicGrid();
     renderLab();
     renderDailyCards();
+    renderLessonCards();
     initObs();
     renderReport();
     loadPractice('matrix');
@@ -1998,3 +2209,4 @@
   </script>
 </body>
 </html>
+
