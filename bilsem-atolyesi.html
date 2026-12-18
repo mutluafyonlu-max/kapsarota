@@ -392,7 +392,7 @@
     .kr-file-input{width:1px;height:1px;position:absolute;opacity:0}
     #krBackupStatus{white-space:pre-wrap;font-weight:600;color:var(--plum-dark)}
     @media(max-width:500px){.kr-book-content{padding:10px}.kr-space-view{height:280px}.kr-cube-camera{width:54px;height:54px}.kr-cube-net,.kr-face{width:54px;height:54px}.kr-face{font-size:11px}}
-    @media print {body.kr-book-print .wrap> :not(#tab-booklet){display:none!important}body.kr-book-print #tab-booklet{display:block!important}body.kr-book-print .kr-book-content{border:0;padding:0}body.kr-book-print .kr-book-key{break-before:page}body.kr-book-print .kr-book-question{break-inside:avoid}body.kr-book-print .kr-book-content svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+    @media print {body.kr-book-print .wrap> :not(#tab-booklet),body:has(#tab-booklet.active) .wrap> :not(#tab-booklet){display:none!important}body.kr-book-print #tab-booklet,body:has(#tab-booklet.active) #tab-booklet{display:block!important}body.kr-book-print .kr-book-content,#tab-booklet.active .kr-book-content{border:0;padding:0}body.kr-book-print .kr-book-key,#tab-booklet.active .kr-book-key{break-before:page}body.kr-book-print .kr-book-question,#tab-booklet.active .kr-book-question{break-inside:avoid}body.kr-book-print .kr-book-content svg,#tab-booklet.active .kr-book-content svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
   </style>
 </head>
@@ -746,7 +746,7 @@
           <div class="stat-card"><strong>Dinlediğini anlama</strong><span>Kısa öyküyü dinle, sorunun yanıtını bul.</span><button class="btn secondary" type="button" data-discover="listening">Başla</button></div>
           <div class="stat-card"><strong>Olay sıralama</strong><span>Günlük olayların anlamlı sırasını düşün.</span><button class="btn secondary" type="button" data-discover="events">Başla</button></div>
         </div>
-        <p class="kr-hint">Sesli etkinlikler cihazının Türkçe seslendirme desteğini kullanır. Gerektiğinde metin desteği vardır; sesli alıştırmalar süreli tablet pratiğine eklenmez.</p>
+        <p class="kr-hint">Sesli etkinlikler cihazının Türkçe seslendirme desteğini kullanır. Türkçe ses yoksa metin desteğini seçebilirsin; sesli alıştırmalar süreli tablet pratiğine eklenmez.</p>
       </div>
       <div class="card">
         <h2>Uzamsal keşif: üç boyutlu küp</h2>
@@ -2650,7 +2650,7 @@
       const progress=Number($('krFoldSlider').value)||0,bend=progress*.9;
       $('krCubeNet').style.setProperty('--bend',bend+'deg');
       $('krCubeNet').style.setProperty('--neg-bend',-bend+'deg');
-      $('krCubeCamera').style.transform='rotateX('+cubeX+'deg) rotateY('+cubeY+'deg)';
+      $('krCubeCamera').style.transform='scale('+ (1+progress*0.012) +') rotateX('+cubeX+'deg) rotateY('+cubeY+'deg)';
       $('krFoldValue').textContent='%'+progress;$('krFoldToggle').textContent=progress>=100?'Küpü aç':'Küpü katla';
     }
     $('krFoldSlider').oninput=drawCube;
