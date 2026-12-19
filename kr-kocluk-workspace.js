@@ -411,6 +411,42 @@
     window.KRAcademicRoster.mount(holder,importApi);
     $('pick').onclick=()=>{const panel=document.getElementById('kcw-import-panel');panel.open=true;panel.scrollIntoView({block:'start'});};
   }
+  // Names, school numbers and the private link stay outside academic storage.
+  window.KRVeliImport=(code,v,invite)=>{
+    if(host.inert||!window.KRStudentCode.valid(code))return;
+    const index=records.findIndex(x=>x.code===code);
+    const existing=records[index];
+    if(existing&&((existing.parentInvite&&existing.parentInvite!==invite)||(existing.track&&existing.track!=='LGS')||(existing.className&&existing.className!=='Genel'&&existing.className!==v.cls)))throw Error('Kod başka bir dosya veya sınıfla eşleşiyor.');
+    if(existing&&!existing.parentInvite&&!confirm(code+' kodlu mevcut dosyaya bağlansın mı? Güncel notlar ve netler değişebilir.'))return;
+    const s=existing?structuredClone(existing):newStudent(code);
+    s.track='LGS';s.className=v.cls;s.parentInvite=invite;
+    const db=((s.studio??={}).LGS??={exams:[],goals:{},habits:{}});
+    const own=db.exams.filter(e=>!e.fromParent);
+    const added=v.exams.map(e=>({id:uid(),date:e.date,net:e.net,parts:e.parts,partial:false,mode:'LGS',fromParent:true}));
+    db.exams=own.concat(added.filter(e=>!own.some(x=>x.mode==='LGS'&&x.date===e.date&&x.net===e.net))).sort((x,y)=>x.date.localeCompare(y.date));
+    const map=new Map(scores.normalize(s.assessments).map(r=>[scores.key(r.subject),r]));
+    for(const old of s.parentFields||[]){
+      const r=map.get(scores.key(old.subject));if(r&&r[old.field]===old.value)r[old.field]=old.before;
+    }
+    s.parentFields=[];
+    function apply(subject,field,value){
+      const key=scores.key(subject),r=map.get(key)||{subject};
+      s.parentFields.push({subject,field,before:r[field]??null,value});r[field]=value;map.set(key,r);
+    }
+    for(const g of v.grades){
+      const grades=g.values.filter(n=>n!==null);
+      if(grades.length)apply(g.subject,'grade',grades.at(-1));
+    }
+    for(const part of db.exams.filter(e=>e.mode==='LGS'&&!e.partial).at(-1)?.parts||[]){
+      apply(part.subject,'net',part.net);apply(part.subject,'total',part.total);
+    }
+    s.assessments=scores.normalize([...map.values()]);capture(s);
+    const next=records.slice();if(index<0)next.push(s);else next[index]=s;
+    localStorage.setItem(KEY,JSON.stringify(next));records=next;select(s.id);
+    say('Veli sonuçları aktarıldı. Analizde son yazılı, denemelerde sınav geçmişi yer alır.');
+    host.scrollIntoView({block:'start'});
+  };
   if(records.length) select(records[0].id);
   else render();
 })();
+

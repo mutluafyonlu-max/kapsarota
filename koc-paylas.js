@@ -19,7 +19,7 @@ window.KRShare=(()=>{
  async function fetchItems(column,id){
   const {data,error}=await client.from(table).select('*').eq(column,id).order('created_at',{ascending:false});
   if(error)throw error;
-  return data;
+  return data.filter(x=>x.payload?.type==='kr-plan-v1');
  }
  function fail(e){$('connection').textContent=e.message==='login'?'Önce Üye girişi bağlantısından doğrulanmış hesabınızla oturum açın.':'Çevrim içi eşleşme kullanılamıyor. JSON dosyasıyla çalışabilirsiniz.';}
  function deliver(a,role){
@@ -139,3 +139,4 @@ window.KRShare=(()=>{
  }
  return {start,controls};
 })();
+
