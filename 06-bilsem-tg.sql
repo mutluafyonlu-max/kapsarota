@@ -10,8 +10,8 @@ create table if not exists kr_bilsem_private.tg_results (
   grade smallint not null check (grade in (1, 2, 3)),
   nickname text not null check (char_length(nickname) between 2 and 24),
   city text not null check (char_length(city) between 2 and 32),
-  correct smallint not null check (correct between 0 and 25),
-  total smallint not null check (total between 10 and 25),
+  correct smallint not null check (correct between 0 and 40),
+  total smallint not null check (total between 10 and 40),
   score numeric(5,2) not null check (score between 0 and 100),
   duration_sec integer not null check (duration_sec between 15 and 3600),
   created_at timestamptz not null default now()
@@ -51,7 +51,7 @@ begin
   if p_grade not in (1, 2, 3) then raise exception 'invalid_grade'; end if;
   if char_length(v_nick) < 2 or char_length(v_nick) > 24 then raise exception 'invalid_nickname'; end if;
   if char_length(v_city) < 2 or char_length(v_city) > 32 then raise exception 'invalid_city'; end if;
-  if p_total < 10 or p_total > 25 or p_correct < 0 or p_correct > p_total then raise exception 'invalid_score'; end if;
+  if p_total < 10 or p_total > 40 or p_correct < 0 or p_correct > p_total then raise exception 'invalid_score'; end if;
   if p_duration_sec < 15 or p_duration_sec > 3600 then raise exception 'invalid_duration'; end if;
 
   if (select count(*) from kr_bilsem_private.tg_results where created_at > now() - interval '1 minute') >= 120 then

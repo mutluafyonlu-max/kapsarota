@@ -110,7 +110,7 @@
       <div class="meta-row">
         <div class="meta-box"><small>📅 Resmi Başlangıç</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
         <div class="meta-box"><small>⏱️ Durum / Geri Sayım</small><strong id="cd-text">Erken Erişim Açık</strong></div>
-        <div class="meta-box"><small>🧩 Sınav Yapısı</small><strong>25 Soru · 25 Dakika · 10 Beceri</strong></div>
+        <div class="meta-box"><small>🧩 Geniş Soru Havuzu</small><strong>15 Beceri · 25 veya 40 Soru</strong></div>
         <div class="meta-box"><small>📄 Çıktı &amp; Ücret</small><strong>%100 Ücretsiz · PDF Karne</strong></div>
       </div>
     </section>
@@ -128,19 +128,28 @@
           <select id="tg-city"></select>
         </div>
       </div>
-      <div style="margin-top:14px">
-        <label>Sınıf Düzeyi (Soru zorluğu ve Türkiye sıralaması sınıfa göre ayrılır)</label>
-        <div class="grade-row">
-          <button type="button" class="gbtn active" data-g="1">1. Sınıf</button>
-          <button type="button" class="gbtn" data-g="2">2. Sınıf</button>
-          <button type="button" class="gbtn" data-g="3">3. Sınıf</button>
+      <div class="grid2" style="margin-top:14px">
+        <div>
+          <label>Sınıf Düzeyi (Zorluk ve Türkiye sıralaması sınıfa göre ayrılır)</label>
+          <div class="grade-row">
+            <button type="button" class="gbtn active" data-g="1">1. Sınıf</button>
+            <button type="button" class="gbtn" data-g="2">2. Sınıf</button>
+            <button type="button" class="gbtn" data-g="3">3. Sınıf</button>
+          </div>
+        </div>
+        <div>
+          <label>Sınav Uzunluğu (Genişletilmiş 15 Becerilik Havuz)</label>
+          <div class="grade-row" style="grid-template-columns:1fr 1fr">
+            <button type="button" class="gbtn active" data-qcnt="25">25 Soru · 25 Dk</button>
+            <button type="button" class="gbtn" data-qcnt="40">40 Soru · 40 Dk (Tam)</button>
+          </div>
         </div>
       </div>
       <div class="kvkk">
-        <strong>Gerçek Sınav Kuralları:</strong> Toplam <strong>25 soru</strong> ve <strong>25 dakika</strong> süreniz vardır. Şıkkı işaretledikten sonra <strong>Sonraki Soru</strong> ile ilerleyin; dilediğiniz soruya üstteki soru haritasından geri dönebilirsiniz. 1. sınıf öğrencileri için her soruda <strong>🔊 Soruyu Dinle</strong> desteği vardır.
+        <strong>Gerçek Sınav Kuralları:</strong> Seçtiğiniz uzunluğa göre <strong>25 veya 40 soru</strong> (15 farklı bilişsel beceriden her girişte yenilenen havuz) sunulur. Şıkkı işaretledikten sonra <strong>Sonraki Soru</strong> ile ilerleyin; klavyede <strong>A/B/C/D</strong> ve <strong>← / →</strong> tuşlarını da kullanabilirsiniz. 1. sınıflar için her soruda <strong>🔊 Soruyu Dinle</strong> desteği vardır.
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-        <button id="btn-start" class="btn btn-gold" type="button">🚀 25 Soruluk Gerçek Denemeyi Başlat</button>
+        <button id="btn-start" class="btn btn-gold" type="button">🚀 Gerçek Denemeyi Başlat</button>
         <button id="btn-board-open" class="btn btn-ghost" type="button">📊 Canlı Türkiye Sıralamasını Gör</button>
       </div>
     </section>
@@ -232,7 +241,8 @@
 (() => {
   'use strict';
   const EXAM_CODE = '2026-12-20';
-  const EXAM_LIMIT_SEC = 25 * 60;
+  let examLimitSec = 25 * 60;
+  let selectedQCount = 25;
   const CITIES = ['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'];
 
   const $ = id => document.getElementById(id);
@@ -244,6 +254,12 @@
     b.onclick = () => {
       selectedGrade = Number(b.dataset.g);
       document.querySelectorAll('.gbtn[data-g]').forEach(x => x.classList.toggle('active', x === b));
+    };
+  });
+  document.querySelectorAll('.gbtn[data-qcnt]').forEach(b => {
+    b.onclick = () => {
+      selectedQCount = Number(b.dataset.qcnt);
+      document.querySelectorAll('.gbtn[data-qcnt]').forEach(x => x.classList.toggle('active', x === b));
     };
   });
 
@@ -434,11 +450,69 @@
     return { cat: 'Farklı Olanı Bul', text: '4 şekilden 3 tanesi aynı kurala uyuyor. Kuralı bozan farklı şekli bulun:', stage: '<div style="font-size:1.05rem;font-weight:700;color:#334155">Şekillerin iç desenini ve köşe noktalarını dikkatlice karşılaştırın 👇</div>', opts: arr.map(x => x.html), ans: arr.findIndex(x => x.ok) };
   }
 
-  const GENS = [qRavenMatrix, qTileComplete, qCubes3D, qGridMemory, qAsymRotation, qGridMirror, qDeductionCipher, qAnalogySwap, qArrowSeq, qOddDetail];
+  // 11. Paper Folding & Hole Punching
+  function qPaperFold(g) {
+    const holeCorner = pick([[18,18],[62,18],[18,62],[62,62]]);
+    const foldSvg = `<svg width="110" height="84" viewBox="0 0 110 84"><rect x="10" y="6" width="76" height="72" rx="4" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/><line x1="48" y1="6" x2="48" y2="78" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>${g>1?'<line x1="10" y1="42" x2="86" y2="42" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,4"/>':''}<circle cx="${holeCorner[0]<40?28:68}" cy="${holeCorner[1]<40?24:60}" r="7" fill="#0f172a"/></svg>`;
+    const drawSheet = holes => `<svg width="80" height="80" viewBox="0 0 80 80"><rect x="4" y="4" width="72" height="72" rx="4" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>${holes.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6.5" fill="#0f172a"/>`).join('')}</svg>`;
+    const hx = holeCorner[0] < 40 ? 22 : 58, hy = holeCorner[1] < 40 ? 22 : 58;
+    const ansHoles = g === 1 ? [[22, hy], [58, hy]] : [[22, 22], [58, 22], [22, 58], [58, 58]];
+    const correct = drawSheet(ansHoles);
+    const { opts, ans } = uniqueOpts(correct, () => drawSheet(shuffle([[22,22],[58,22],[22,58],[58,58],[40,40],[40,22],[40,58]]).slice(0, g === 1 ? pick([1,2,3]) : pick([2,3,4]))));
+    return { cat: 'Kağıt Katlama & Delme', text: g === 1 ? 'Kağıt ortadan ikiye katlanıp siyah yerden delindi. Kağıt açılınca delikler nasıl görünür?' : 'Kağıt iki kez (dörde) katlanıp siyah yerden delindi. Tamamen açılınca nasıl görünür?', stage: foldSvg, opts, ans };
+  }
 
-  function buildExam(grade) {
+  // 12. Top-Down (Bird's Eye) View
+  function qTopView(g) {
+    const cols = shuffle(PAL).slice(0, 3);
+    const topColors = [cols[0], cols[1], cols[2]];
+    const sideSvg = `<svg width="210" height="110" viewBox="0 0 210 110">${topColors.map((c,i)=>`<rect x="${25+i*56}" y="${40-(i%2)*14}" width="48" height="${52+(i%2)*14}" rx="4" fill="${c}" stroke="#0f172a" stroke-width="2.2"/>`).join('')}<text x="105" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#0284c7">↓ ÜSTTEN BAKIŞ ↓</text></svg>`;
+    const drawTop = arr => `<svg width="110" height="44" viewBox="0 0 110 44">${arr.map((c,i)=>`<rect x="${6+i*33}" y="6" width="30" height="30" rx="4" fill="${c}" stroke="#0f172a" stroke-width="2"/>`).join('')}</svg>`;
+    const correct = drawTop(topColors);
+    const { opts, ans } = uniqueOpts(correct, () => drawTop(shuffle(topColors.slice())));
+    return { cat: 'Üstten Görünüm (Kuş Bakışı)', text: 'Bu renkli bloklara tam tepeden (kuş bakışı) baktığımızda hangi sıra görünür?', stage: sideSvg, opts, ans };
+  }
+
+  // 13. Visual Balance Scale Logic
+  function qBalanceScale(g) {
+    const a = g === 1 ? 2 : pick([2, 3]);
+    const b = g === 1 ? 1 : pick([1, 2]);
+    const ansNum = a + b;
+    const stage = `<div style="text-align:center;font-size:1.25rem;font-weight:800;color:#0f172a"><div style="margin-bottom:8px">⚖️ 🔵 = ${'▲'.repeat(a)}</div><div style="margin-bottom:10px">⚖️ 🟥 = 🔵 + ${'▲'.repeat(b)}</div><div style="color:#0284c7;font-size:1.45rem">🟥 = ? adet ▲</div></div>`;
+    const correct = `<strong style="font-size:1.75rem">${ansNum} adet ▲</strong>`;
+    const { opts, ans } = uniqueOpts(correct, () => `<strong style="font-size:1.75rem">${Math.max(1, ansNum + pick([-2,-1,1,2,3]))} adet ▲</strong>`);
+    return { cat: 'Terazi & Denge Mantığı', text: 'İki terazinin dengesine göre kırmızı kare (🟥) kaç tane üçgene (▲) eşittir?', stage, opts, ans };
+  }
+
+  // 14. Domino Dot Matrix (Row Sum Rule)
+  function qDominoMatrix(g) {
+    const r1 = [pick([1,2]), pick([1,2,3])]; r1.push(r1[0] + r1[1]);
+    const r2 = [pick([1,2,3]), pick([1,2,3])]; r2.push(r2[0] + r2[1]);
+    const drawDots = n => {
+      const coords = {1:[[25,25]],2:[[15,15],[35,35]],3:[[14,14],[25,25],[36,36]],4:[[15,15],[35,15],[15,35],[35,35]],5:[[14,14],[36,14],[25,25],[14,36],[36,36]],6:[[15,13],[35,13],[15,25],[35,25],[15,37],[35,37]]}[n] || [[25,25]];
+      return `<svg width="54" height="54" viewBox="0 0 50 50"><rect x="2" y="2" width="46" height="46" rx="8" fill="#fff" stroke="#0f172a" stroke-width="2.2"/>${coords.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#0f172a"/>`).join('')}</svg>`;
+    };
+    const stage = `<div style="display:grid;grid-template-columns:repeat(3,56px);gap:8px;align-items:center">${drawDots(r1[0])}${drawDots(r1[1])}${drawDots(r1[2])}${drawDots(r2[0])}${drawDots(r2[1])}<div style="width:54px;height:54px;border:2.5px dashed #0284c7;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900;color:#0284c7">?</div></div>`;
+    const correct = drawDots(r2[2]);
+    const { opts, ans } = uniqueOpts(correct, () => drawDots(pick([1,2,3,4,5,6].filter(x => x !== r2[2]))));
+    return { cat: 'Nokta / Domino Matrisi', text: 'Üst satırdaki nokta kuralına göre (?) kutusuna hangi domino gelmelidir?', stage, opts, ans };
+  }
+
+  // 15. Rotated Composite Silhouette
+  function qCompositeSilhouette(g) {
+    const sh1 = pick(['triangle','hex','star']), c = pick(PAL);
+    const stage = svgGlyph(sh1, '#0f172a', g === 1 ? 0 : 90, 'none', 0);
+    const correct = svgGlyph(sh1, c, g === 1 ? 0 : 90, 'none', 0);
+    const { opts, ans } = uniqueOpts(correct, () => svgGlyph(pick(SHP.filter(x => x !== sh1)), pick(PAL), pick([0,90,180]), 'none', 0));
+    return { cat: 'Gölge & Siluet Eşleştirme', text: 'Yukarıdaki siyah siluet aşağıdaki şekillerden hangisine tam olarak uyar?', stage, opts, ans };
+  }
+
+  const GENS = [qRavenMatrix, qTileComplete, qCubes3D, qGridMemory, qAsymRotation, qGridMirror, qDeductionCipher, qAnalogySwap, qArrowSeq, qOddDetail, qPaperFold, qTopView, qBalanceScale, qDominoMatrix, qCompositeSilhouette];
+
+  function buildExam(grade, qCount) {
     const qs = [];
-    for (let i = 0; i < 25; i++) qs.push(GENS[i % GENS.length](grade));
+    const pool = shuffle(GENS);
+    for (let i = 0; i < qCount; i++) qs.push(pool[i % pool.length](grade));
     return shuffle(qs);
   }
 
@@ -516,7 +590,7 @@
     clearInterval(timerInt); clearTimeout(memTimeout);
     try { window.speechSynthesis?.cancel(); } catch {}
 
-    const durSec = Math.max(15, Math.min(EXAM_LIMIT_SEC, Math.round((Date.now() - startMs) / 1000)));
+    const durSec = Math.max(15, Math.min(examLimitSec, Math.round((Date.now() - startMs) / 1000)));
     const total = examQs.length;
     let correct = 0, wrong = 0, blank = 0;
     const byCat = {};
@@ -539,10 +613,12 @@
     $('k-tr').textContent = 'Hesaplanıyor…';
     $('k-city').textContent = 'Hesaplanıyor…';
 
+    const badgeTxt = score >= 85 ? '🥇 Altın Zihin Rozeti' : (score >= 70 ? '🥈 Gümüş Keşif Rozeti' : (score >= 50 ? '🥉 Bronz Gelişim Rozeti' : '🌟 Cesur Katılımcı Rozeti'));
+    const avgSec = Math.round(durSec / total);
     const rankedCats = Object.entries(byCat).map(([cat, v]) => ({ cat, ok: v.ok, tot: v.tot, pct: Math.round((v.ok / v.tot) * 100) })).sort((a, b) => b.pct - a.pct);
     const strong = rankedCats.slice(0, 2).map(x => x.cat).join(', ');
     const weak = rankedCats.slice(-2).map(x => x.cat).join(', ');
-    $('pedagogy-note').innerHTML = `<strong>Beceri Özeti:</strong> En güçlü alanların: <strong>${strong}</strong>. Biraz daha pratikle hızla güçlenecek alanların: <strong>${weak}</strong>.`;
+    $('pedagogy-note').innerHTML = `<strong>${badgeTxt}</strong> · Soru başına ortalama <strong>${avgSec} sn</strong>.<br><strong>Beceri Özeti:</strong> En güçlü alanların: <strong>${strong}</strong>. Biraz daha pratikle hızla güçlenecek alanların: <strong>${weak}</strong>.`;
 
     $('skill-bars').innerHTML = rankedCats.map(x => `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:4px"><span>${x.cat}</span><strong>${x.ok}/${x.tot} (%${x.pct})</strong></div><div class="bar-bg"><div class="bar-in" style="width:${x.pct}%"></div></div></div>`).join('');
 
@@ -598,7 +674,8 @@
     const nick = $('tg-nick').value.trim();
     if (nick.length < 2) { alert('Lütfen en az 2 karakterli bir rumuz veya baş harf girin (Örn: A.Y.).'); return; }
     activeNick = nick; activeCity = citySel.value; activeGrade = selectedGrade;
-    examQs = buildExam(activeGrade); curIdx = 0; answers = new Array(examQs.length).fill(-1);
+    examLimitSec = selectedQCount * 60;
+    examQs = buildExam(activeGrade, selectedQCount); curIdx = 0; answers = new Array(examQs.length).fill(-1);
     startMs = Date.now();
     $('ex-grade-pill').textContent = `${activeGrade}. Sınıf · ${activeNick}`;
     $('setup-card').classList.add('hidden');
@@ -607,7 +684,7 @@
     $('exam-card').classList.remove('hidden');
     clearInterval(timerInt);
     timerInt = setInterval(() => {
-      const rem = EXAM_LIMIT_SEC - Math.floor((Date.now() - startMs) / 1000);
+      const rem = examLimitSec - Math.floor((Date.now() - startMs) / 1000);
       if (rem <= 0) { finishExam(true); return; }
       $('ex-timer-pill').textContent = '⏱️ ' + fmtTime(rem);
     }, 1000);
@@ -622,6 +699,19 @@
   $('btn-retry').onclick = () => { $('result-card').classList.add('hidden'); $('setup-card').classList.remove('hidden'); };
   $('btn-board-open').onclick = () => $('board-card').scrollIntoView({ behavior: 'smooth' });
   document.querySelectorAll('.lb-tab').forEach(b => { b.onclick = () => loadBoard(Number(b.dataset.lg)); });
+
+  window.addEventListener('keydown', e => {
+    if ($('exam-card').classList.contains('hidden')) return;
+    if (e.key === 'ArrowRight' && curIdx + 1 < examQs.length) { curIdx++; renderQ(); }
+    else if (e.key === 'ArrowLeft' && curIdx > 0) { curIdx--; renderQ(); }
+    else {
+      const idx = ['a','b','c','d'].indexOf(e.key.toLowerCase());
+      if (idx !== -1) {
+        const btns = $('ex-opts').querySelectorAll('.opt');
+        if (btns[idx] && $('ex-opts').style.pointerEvents !== 'none') btns[idx].click();
+      }
+    }
+  });
 
   window.addEventListener('DOMContentLoaded', () => loadBoard(1));
 })();
