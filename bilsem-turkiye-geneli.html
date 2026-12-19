@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Türkiye Geneli Online BİLSEM Denemesi (20 Aralık 2026) | KapsaRota</title>
+  <meta name="description" content="KapsaRota Türkiye Geneli Online BİLSEM Denemesi: 1, 2 ve 3. sınıflar için ücretsiz, her denemede yenilenen geniş soru havuzu, anlık Türkiye sıralaması ve detaylı PDF sonuç karnesi.">
+  <link rel="canonical" href="https://www.kapsarota.com/bilsem-turkiye-geneli.html">
+  <script defer src="auth-config.js"></script>
+  <style>
+    :root{--bg:#0f172a;--card:#1e293b;--line:#334155;--ink:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--gold:#fbbf24;--ok:#22c55e;--bad:#ef4444;--r:18px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(160deg,#0f172a 0%,#1e1b4b 55%,#0f172a 100%);color:var(--ink);min-height:100vh;line-height:1.5}
+    a{color:var(--accent);text-decoration:none}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(148,163,184,.2);background:rgba(15,23,42,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+    .brand{font-weight:800;font-size:1.1rem;color:#fff;display:flex;align-items:center;gap:8px}
+    .navlinks{display:flex;gap:14px;font-size:.9rem;flex-wrap:wrap}
+    .wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+    .hero{background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(251,191,36,.12));border:1px solid rgba(56,189,248,.35);border-radius:24px;padding:28px 24px;margin-bottom:22px;position:relative;overflow:hidden}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.5);color:#86efac;padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:700;margin-bottom:12px}
+    .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;animation:pulse 1.5s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+    h1{margin:0 0 10px;font-size:clamp(1.6rem,3.5vw,2.35rem);line-height:1.2}
+    .sub{color:#cbd5e1;margin:0 0 18px;max-width:740px}
+    .meta-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:14px}
+    .meta-box{background:rgba(15,23,42,.65);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+    .meta-box small{display:block;color:var(--muted);font-size:.76rem}
+    .meta-box strong{font-size:1.02rem;color:#fff}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    label{display:block;font-size:.86rem;color:#cbd5e1;margin-bottom:6px;font-weight:600}
+    input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #475569;background:#0f172a;color:#fff;font-size:1rem}
+    .grade-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .gbtn{padding:12px 10px;border-radius:12px;border:2px solid #475569;background:#0f172a;color:#e2e8f0;font-weight:700;cursor:pointer;font-size:.95rem;transition:.15s}
+    .gbtn.active{border-color:var(--accent);background:rgba(56,189,248,.18);color:#fff}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:14px;border:none;font-weight:800;font-size:1rem;cursor:pointer;transition:.15s}
+    .btn-primary{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#0f172a}
+    .btn-gold{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#0f172a}
+    .btn-ghost{background:#0f172a;color:#e2e8f0;border:1px solid #475569}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .kvkk{font-size:.82rem;color:#94a3b8;background:rgba(15,23,42,.6);border-left:3px solid var(--accent);padding:10px 12px;border-radius:10px;margin:14px 0}
+    /* Exam UI */
+    .exam-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .pill{background:#0f172a;border:1px solid #475569;padding:6px 12px;border-radius:999px;font-size:.86rem;font-weight:700}
+    .prog{height:10px;background:#0f172a;border-radius:999px;overflow:hidden;margin-bottom:18px}
+    .prog-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#fbbf24);width:0%;transition:width .25s}
+    .q-cat{display:inline-block;background:rgba(251,191,36,.18);color:#fde68a;border:1px solid rgba(251,191,36,.4);padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:700;margin-bottom:10px}
+    .q-text{font-size:1.2rem;font-weight:700;margin:0 0 16px}
+    .q-stage{background:#f8fafc;color:#0f172a;border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;min-height:190px;margin-bottom:18px}
+    .opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .opt{background:#f8fafc;color:#0f172a;border:3px solid transparent;border-radius:16px;padding:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:125px;transition:.15s;position:relative}
+    .opt:hover{border-color:#38bdf8;transform:translateY(-2px)}
+    .opt.sel{border-color:#f59e0b;background:#fefce8}
+    .opt-lbl{position:absolute;top:8px;left:10px;background:#0f172a;color:#fff;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+    /* Results & Leaderboard */
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}
+    .kpi{background:#0f172a;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+    .kpi small{display:block;color:var(--muted);font-size:.78rem}
+    .kpi strong{font-size:1.5rem;color:var(--gold)}
+    table{width:100%;border-collapse:collapse;font-size:.9rem}
+    th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+    th{color:var(--muted);font-size:.8rem;text-transform:uppercase}
+    .bar-bg{height:10px;background:#0f172a;border-radius:999px;overflow:hidden}
+    .bar-in{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}
+    .hidden{display:none!important}
+    @media(max-width:600px){.opts{grid-template-columns:1fr 1fr}.opt{min-height:110px;padding:10px}}
+    @media print{
+      body{background:#fff!important;color:#000!important}
+      .topbar,.no-print,#setup-card,#exam-card{display:none!important}
+      .card,.kpi{background:#fff!important;color:#000!important;border:1px solid #cbd5e1!important}
+      .kpi strong{color:#0f172a!important}
+      th,td{color:#000!important;border-color:#cbd5e1!important}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="index.html">🚀 KapsaRota <span style="color:#38bdf8;font-weight:600;font-size:.88rem">BİLSEM Türkiye Geneli</span></a>
+    <nav class="navlinks">
+      <a href="bilsem-atolyesi.html">BİLSEM Atölyesi</a>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="site-haritasi.html">Site Haritası</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero no-print">
+      <div class="badge"><span class="dot"></span> ŞU AN AÇIK · HEMEN KATILABİLİRSİNİZ</div>
+      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1>
+      <p class="sub">1., 2. ve 3. sınıflar için gerçek tablet sınavı formatında, her girişte geniş soru havuzundan yenilenen 25 soruluk deneme! Sınav sonunda <strong>Anlık Türkiye Sıralaması</strong> ve <strong>Detaylı PDF Sonuç Karnesi</strong> anında hazır.</p>
+      <div class="meta-row">
+        <div class="meta-box"><small>📅 Resmi Başlangıç</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
+        <div class="meta-box"><small>⏱️ Durum / Geri Sayım</small><strong id="cd-text">Erken Erişim Açık</strong></div>
+        <div class="meta-box"><small>🧩 Soru Havuzu</small><strong>10 Beceri · 25 Dinamik Soru</strong></div>
+        <div class="meta-box"><small>📄 Çıktı &amp; Ücret</small><strong>%100 Ücretsiz · A4 PDF Karne</strong></div>
+      </div>
+    </section>
+
+    <!-- SETUP -->
+    <section id="setup-card" class="card">
+      <h2 style="margin-top:0">1. Katılım Bilgileri (Üyeliksiz &amp; KVKK Uyumlu)</h2>
+      <div class="grid2">
+        <div>
+          <label for="tg-nick">Öğrenci Rumuzu veya Baş Harfleri</label>
+          <input id="tg-nick" maxlength="24" placeholder="Örn: Zeynep K. veya A.Y.">
+        </div>
+        <div>
+          <label for="tg-city">İl Seçimi (İl Sıralaması İçin)</label>
+          <select id="tg-city"></select>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <label>Sınıf Düzeyi (Soru zorluğu ve Türkiye sıralaması sınıfa göre ayrılır)</label>
+        <div class="grade-row">
+          <button type="button" class="gbtn active" data-g="1">1. Sınıf</button>
+          <button type="button" class="gbtn" data-g="2">2. Sınıf</button>
+          <button type="button" class="gbtn" data-g="3">3. Sınıf</button>
+        </div>
+      </div>
+      <div class="kvkk">
+        <strong>KVKK Güvencesi:</strong> Öğrencinin tam adı-soyadı veya T.C. kimlik numarası istenmez. Yalnızca rumuz, il, sınıf ve deneme puanı anonim Türkiye sıralaması için kullanılır.
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <button id="btn-start" class="btn btn-gold" type="button">🚀 25 Soruluk Gerçek Denemeyi Başlat</button>
+        <button id="btn-board-open" class="btn btn-ghost" type="button">📊 Canlı Türkiye Sıralamasını Gör</button>
+      </div>
+    </section>
+
+    <!-- EXAM -->
+    <section id="exam-card" class="card hidden">
+      <div class="exam-head">
+        <div class="pill" id="ex-grade-pill">1. Sınıf · Deneme</div>
+        <div class="pill" id="ex-q-pill">Soru 1 / 25</div>
+        <div class="pill" id="ex-timer-pill">⏱️ 00:00</div>
+      </div>
+      <div class="prog"><div class="prog-fill" id="ex-prog"></div></div>
+      <div class="q-cat" id="ex-cat">Beceri</div>
+      <p class="q-text" id="ex-qtext"></p>
+      <div class="q-stage" id="ex-stage"></div>
+      <div class="opts" id="ex-opts"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px;flex-wrap:wrap">
+        <button id="btn-skip" class="btn btn-ghost" type="button">Boş Bırak / Geç →</button>
+        <button id="btn-finish-early" class="btn btn-ghost" type="button" style="color:#fca5a5">Denemeyi Bitir</button>
+      </div>
+    </section>
+
+    <!-- RESULT / PDF KARNE -->
+    <section id="result-card" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div>
+          <span class="q-cat">KapsaRota Türkiye Geneli BİLSEM Karnesi</span>
+          <h2 id="res-title" style="margin:6px 0 4px">Sonuç Karnesi</h2>
+          <p id="res-sub" style="margin:0;color:var(--muted)"></p>
+        </div>
+        <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" type="button" onclick="window.print()">🖨️ PDF / Yazdır</button>
+          <button id="btn-retry" class="btn btn-gold" type="button">🔄 Yeni Sorularla Tekrar Çöz</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><small>Doğru / Toplam</small><strong id="k-cor">0 / 25</strong></div>
+        <div class="kpi"><small>Başarı Puanı</small><strong id="k-score">0</strong></div>
+        <div class="kpi"><small>Süre</small><strong id="k-time">00:00</strong></div>
+        <div class="kpi"><small>Türkiye Sırası</small><strong id="k-tr">—</strong></div>
+        <div class="kpi"><small>İl Sırası</small><strong id="k-city">—</strong></div>
+      </div>
+
+      <div id="sync-note" class="kvkk"></div>
+
+      <h3>Beceri Alanlarına Göre Performans Profili</h3>
+      <div id="skill-bars"></div>
+
+      <div class="kvkk" style="margin-top:18px;border-left-color:#22c55e">
+        <strong>Veli Bilgilendirme Notu:</strong> Bu karne öğrencinin <em>sadece bu atölyede çözdüğü 25 soruluk</em> performansını yansıtır; resmî MEB barajı değildir. Çocuğumuzun merakı, özgüveni ve kişiliği her türlü sınav sonucundan daha değerlidir.
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="board-card" class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <h2 style="margin:0">🏅 Anlık Türkiye Sıralaması (İlk 20)</h2>
+        <div style="display:flex;gap:8px">
+          <button class="gbtn active lb-tab" data-lg="1" type="button" style="padding:7px 14px">1. Sınıf</button>
+          <button class="gbtn lb-tab" data-lg="2" type="button" style="padding:7px 14px">2. Sınıf</button>
+          <button class="gbtn lb-tab" data-lg="3" type="button" style="padding:7px 14px">3. Sınıf</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>#</th><th>Rumuz</th><th>İl</th><th>Doğru</th><th>Puan</th><th>Süre</th></tr></thead>
+          <tbody id="lb-body"><tr><td colspan="6" style="color:var(--muted)">Sıralama yükleniyor…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+  const EXAM_CODE = '2026-12-20';
+  const CITIES = ['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'];
+
+  const $ = id => document.getElementById(id);
+  const citySel = $('tg-city');
+  CITIES.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; if (c === 'Afyonkarahisar') o.selected = true; citySel.appendChild(o); });
+
+  let selectedGrade = 1;
+  document.querySelectorAll('.gbtn[data-g]').forEach(b => {
+    b.onclick = () => {
+      selectedGrade = Number(b.dataset.g);
+      document.querySelectorAll('.gbtn[data-g]').forEach(x => x.classList.toggle('active', x === b));
+    };
+  });
+
+  // Countdown to 20 Dec 2026 19:30 TRT (UTC+3)
+  const targetMs = Date.parse('2026-12-20T19:30:00+03:00');
+  function tickCd() {
+    const diff = targetMs - Date.now();
+    if (diff <= 0) { $('cd-text').textContent = '🟢 CANLI YAYINDA · AÇIK'; return; }
+    const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+    $('cd-text').textContent = `${h}s ${m}dk ${s}sn (Erken Giriş Açık)`;
+  }
+  tickCd(); setInterval(tickCd, 1000);
+
+  // --- DYNAMIC QUESTION GENERATOR (10 VISUAL COGNITIVE SKILLS, GUARANTEED 4 UNIQUE OPTIONS) ---
+  const COLORS = ['#ef4444','#2563eb','#16a34a','#eab308','#9333ea','#f97316'];
+  const SHAPES = ['circle','square','triangle','diamond','star','hex'];
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  function shapeSvg(shape, color, rot = 0, size = 54, dot = false) {
+    const cx = 40, cy = 40, r = size / 2;
+    let el = '';
+    if (shape === 'circle') el = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${color}" stroke="#0f172a" stroke-width="2.5"/>`;
+    else if (shape === 'square') el = `<rect x="${cx-r}" y="${cy-r}" width="${size}" height="${size}" rx="4" fill="${color}" stroke="#0f172a" stroke-width="2.5"/>`;
+    else if (shape === 'triangle') el = `<polygon points="${cx},${cy-r} ${cx+r},${cy+r} ${cx-r},${cy+r}" fill="${color}" stroke="#0f172a" stroke-width="2.5"/>`;
+    else if (shape === 'diamond') el = `<polygon points="${cx},${cy-r} ${cx+r},${cy} ${cx},${cy+r} ${cx-r},${cy}" fill="${color}" stroke="#0f172a" stroke-width="2.5"/>`;
+    else if (shape === 'hex') {
+      const pts = Array.from({length:6},(_,i)=>{const a=Math.PI/3*i-Math.PI/6;return `${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`}).join(' ');
+      el = `<polygon points="${pts}" fill="${color}" stroke="#0f172a" stroke-width="2.5"/>`;
+    } else {
+      const pts = Array.from({length:10},(_,i)=>{const rad=i%2?r*0.45:r,a=Math.PI/5*i-Math.PI/2;return `${(cx+rad*Math.cos(a)).toFixed(1)},${(cy+rad*Math.sin(a)).toFixed(1)}`}).join(' ');
+      el = `<polygon points="${pts}" fill="${color}" stroke="#0f172a" stroke-width="2.2"/>`;
+    }
+    const mark = dot ? `<circle cx="${cx}" cy="${cy-r*0.45}" r="5" fill="#fff"/>` : '';
+    return `<svg width="72" height="72" viewBox="0 0 80 80"><g transform="rotate(${rot} 40 40)">${el}${mark}</g></svg>`;
+  }
+
+  function uniqueOpts(correctSvg, genWrong) {
+    const map = new Map();
+    map.set(correctSvg, true);
+    let tries = 0;
+    while (map.size < 4 && tries < 60) {
+      tries++;
+      const w = genWrong();
+      if (!map.has(w)) map.set(w, false);
+    }
+    const list = shuffle(Array.from(map.entries()).map(([html, ok]) => ({ html, ok })));
+    return { opts: list.map(x => x.html), ans: list.findIndex(x => x.ok) };
+  }
+
+  function qMatrix(grade) {
+    const sh = shuffle(SHAPES).slice(0, 3), cl = shuffle(COLORS).slice(0, 3);
+    const cells = [];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+      if (r === 2 && c === 2) cells.push('<div style="width:72px;height:72px;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:900;color:#2563eb;border:2px dashed #2563eb;border-radius:10px">?</div>');
+      else cells.push(shapeSvg(sh[r], cl[grade === 1 ? c : (r + c) % 3], grade === 3 ? c * 90 : 0, 48, grade === 3));
+    }
+    const ansShape = sh[2], ansCol = cl[grade === 1 ? 2 : (2 + 2) % 3], ansRot = grade === 3 ? 180 : 0;
+    const correct = shapeSvg(ansShape, ansCol, ansRot, 48, grade === 3);
+    const { opts, ans } = uniqueOpts(correct, () => shapeSvg(pick(sh), pick(cl), grade === 3 ? pick([0,90,180,270]) : 0, 48, grade === 3));
+    return { cat: 'Matris Tamamlama', text: '3×3 tabloda soru işareti (?) yerine hangi şekil gelmelidir?', stage: `<div style="display:grid;grid-template-columns:repeat(3,74px);gap:6px">${cells.join('')}</div>`, opts, ans };
+  }
+
+  function qPattern(grade) {
+    const sh = shuffle(SHAPES).slice(0, grade === 1 ? 2 : 3);
+    const cl = shuffle(COLORS).slice(0, grade === 1 ? 2 : 3);
+    const len = grade === 1 ? 4 : 5;
+    const seq = Array.from({length: len}, (_, i) => shapeSvg(sh[i % sh.length], cl[i % cl.length], 0, 46));
+    const correct = shapeSvg(sh[len % sh.length], cl[len % cl.length], 0, 46);
+    const { opts, ans } = uniqueOpts(correct, () => shapeSvg(pick(SHAPES), pick(COLORS), 0, 46));
+    return { cat: 'Örüntü Tamamlama', text: 'Örüntüyü takip ettiğimizde sıradaki şekil hangisi olur?', stage: `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center">${seq.join('')}<strong style="font-size:2rem;color:#2563eb">?</strong></div>`, opts, ans };
+  }
+
+  function qRotation(grade) {
+    const sh = pick(['triangle','star']), cl = pick(COLORS);
+    const step = grade === 1 ? 90 : pick([90, 180, 270]);
+    const base = shapeSvg(sh, cl, 0, 54, true);
+    const correct = shapeSvg(sh, cl, step, 54, true);
+    const { opts, ans } = uniqueOpts(correct, () => shapeSvg(sh, cl, pick([0,90,180,270]), 54, true));
+    return { cat: 'Zihinsel Döndürme', text: `Bu şekil saat yönünde ${step}° döndürülürse nasıl görünür?`, stage: base, opts, ans };
+  }
+
+  function qMemory(grade) {
+    const cnt = grade === 1 ? 2 : (grade === 2 ? 3 : 4);
+    const items = Array.from({length: cnt}, () => [pick(SHAPES), pick(COLORS)]);
+    const drawRow = arr => `<div style="display:flex;gap:4px">${arr.map(([s,c]) => shapeSvg(s,c,0,36)).join('')}</div>`;
+    const correct = drawRow(items);
+    const { opts, ans } = uniqueOpts(correct, () => {
+      const cp = items.map(x => x.slice());
+      const idx = Math.floor(Math.random() * cnt);
+      cp[idx] = [pick(SHAPES), pick(COLORS)];
+      return drawRow(cp);
+    });
+    return { cat: 'Görsel Hafıza', text: 'Yukarıdaki şekilleri 3 saniye boyunca dikkatlice aklında tut ve aynısını bul!', stage: correct, memoryMs: 3200, opts, ans };
+  }
+
+  function qOddOne(grade) {
+    const mainSh = pick(SHAPES), mainCl = pick(COLORS);
+    const diffSh = pick(SHAPES.filter(x => x !== mainSh));
+    const diffCl = pick(COLORS.filter(x => x !== mainCl));
+    const same = shapeSvg(mainSh, mainCl, 0, 52, grade > 1);
+    const odd = grade === 1 ? shapeSvg(diffSh, mainCl, 0, 52, false) : shapeSvg(mainSh, diffCl, 180, 52, true);
+    const arr = shuffle([{html:odd,ok:true},{html:same,ok:false},{html:shapeSvg(mainSh,mainCl,grade>1?90:0,52,grade>1),ok:false},{html:shapeSvg(mainSh,mainCl,grade>1?270:0,52,grade>1),ok:false}]);
+    return { cat: 'Farklı Olanı Bul', text: 'Aşağıdaki 4 şekilden diğerlerinden farklı olan hangisidir?', stage: '<div style="font-size:1.1rem;font-weight:700;color:#334155">Şıkları dikkatlice incele ve kuralı bozanı seç 👇</div>', opts: arr.map(x => x.html), ans: arr.findIndex(x => x.ok) };
+  }
+
+  function qCubes(grade) {
+    const base = grade === 1 ? 3 : (grade === 2 ? 4 : 5);
+    const h1 = Math.floor(Math.random() * 2) + 1;
+    const h2 = Math.floor(Math.random() * (grade + 1)) + 1;
+    const h3 = Math.floor(Math.random() * 2) + 1;
+    const cols = grade === 1 ? [h1, h2, h3] : [h1, h2, h3, Math.floor(Math.random() * 2) + 1];
+    const total = cols.reduce((a, b) => a + b, 0);
+    let svg = '<svg width="260" height="150" viewBox="0 0 260 150">';
+    cols.forEach((h, ci) => {
+      for (let y = 0; y < h; y++) {
+        const bx = 35 + ci * 48, by = 110 - y * 24;
+        svg += `<polygon points="${bx},${by} ${bx+22},${by-10} ${bx+44},${by} ${bx+22},${by+10}" fill="#60a5fa" stroke="#0f172a" stroke-width="1.8"/>`;
+        svg += `<polygon points="${bx},${by} ${bx+22},${by+10} ${bx+22},${by+32} ${bx},${by+22}" fill="#2563eb" stroke="#0f172a" stroke-width="1.8"/>`;
+        svg += `<polygon points="${bx+22},${by+10} ${bx+44},${by} ${bx+44},${by+22} ${bx+22},${by+32}" fill="#1d4ed8" stroke="#0f172a" stroke-width="1.8"/>`;
+      }
+    });
+    svg += '</svg>';
+    const correct = `<strong style="font-size:2rem">${total} Küp</strong>`;
+    const { opts, ans } = uniqueOpts(correct, () => `<strong style="font-size:2rem">${Math.max(2, total + pick([-2,-1,1,2,3]))} Küp</strong>`);
+    return { cat: 'Küp Sayma (Uzamsal)', text: 'Bu yapıda toplam kaç adet birim küp vardır?', stage: svg, opts, ans };
+  }
+
+  function qCipher(grade) {
+    const syms = shuffle(['★','▲','●','◆','■']).slice(0, 3);
+    const nums = shuffle([2,3,4,5,6,7,8,9]).slice(0, 3);
+    const map = {}; syms.forEach((s, i) => map[s] = nums[i]);
+    const targetLen = grade === 1 ? 2 : 3;
+    const target = Array.from({length: targetLen}, () => pick(syms));
+    const ansStr = target.map(s => map[s]).join('');
+    const clues = syms.map((s, i) => `<span style="background:#e2e8f0;padding:6px 12px;border-radius:10px;font-weight:800;font-size:1.3rem">${s} = ${nums[i]}</span>`).join(' ');
+    const stage = `<div style="text-align:center"><div style="display:flex;gap:10px;justify-content:center;margin-bottom:12px">${clues}</div><div style="font-size:2rem;font-weight:900;letter-spacing:8px;color:#2563eb">${target.join('')} = ?</div></div>`;
+    const correct = `<strong style="font-size:1.9rem">${ansStr}</strong>`;
+    const { opts, ans } = uniqueOpts(correct, () => `<strong style="font-size:1.9rem">${Array.from({length: targetLen}, () => pick(nums)).join('')}</strong>`);
+    return { cat: 'Şifre Çözme', text: 'Verilen anahtara göre sembollerin sayısal şifresi nedir?', stage, opts, ans };
+  }
+
+  function qAnalogy(grade) {
+    const [s1, s2] = shuffle(SHAPES).slice(0, 2);
+    const [c1, c2] = shuffle(COLORS).slice(0, 2);
+    const stage = `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center">${shapeSvg(s1,c1,0,46)}<strong>→</strong>${shapeSvg(s1,c2,0,46)}<strong style="margin:0 8px">::</strong>${shapeSvg(s2,c1,0,46)}<strong>→</strong><strong style="font-size:2rem;color:#2563eb">?</strong></div>`;
+    const correct = shapeSvg(s2, c2, 0, 46);
+    const { opts, ans } = uniqueOpts(correct, () => shapeSvg(pick([s1,s2,pick(SHAPES)]), pick(COLORS), 0, 46));
+    return { cat: 'Görsel Analoji', text: 'Birinci çiftteki değişim kuralına göre (?) yerine ne gelmelidir?', stage, opts, ans };
+  }
+
+  function qMirror(grade) {
+    const c1 = pick(COLORS), c2 = pick(COLORS.filter(x => x !== c1));
+    const drawPair = (leftC, rightC, flip) => `<svg width="110" height="72" viewBox="0 0 110 72"><rect x="10" y="14" width="38" height="44" rx="8" fill="${leftC}" stroke="#0f172a" stroke-width="2.5"/><circle cx="${flip?82:78}" cy="36" r="20" fill="${rightC}" stroke="#0f172a" stroke-width="2.5"/></svg>`;
+    const stage = `<div style="display:flex;align-items:center;gap:14px">${drawPair(c1,c2,false)}<div style="width:4px;height:76px;background:#ef4444;border-radius:4px"></div><strong style="font-size:2rem;color:#2563eb">?</strong></div>`;
+    const correct = `<svg width="110" height="72" viewBox="0 0 110 72"><circle cx="30" cy="36" r="20" fill="${c2}" stroke="#0f172a" stroke-width="2.5"/><rect x="60" y="14" width="38" height="44" rx="8" fill="${c1}" stroke="#0f172a" stroke-width="2.5"/></svg>`;
+    const { opts, ans } = uniqueOpts(correct, () => {
+      const a = pick(COLORS), b = pick(COLORS);
+      return pick([drawPair(a,b,false), `<svg width="110" height="72" viewBox="0 0 110 72"><circle cx="30" cy="36" r="20" fill="${a}" stroke="#0f172a" stroke-width="2.5"/><rect x="60" y="14" width="38" height="44" rx="8" fill="${b}" stroke="#0f172a" stroke-width="2.5"/></svg>`]);
+    });
+    return { cat: 'Ayna Simetrisi', text: 'Kırmızı çizgi bir aynadır. Şeklin aynadaki yansıması hangisidir?', stage, opts, ans };
+  }
+
+  function qSilhouette(grade) {
+    const sh = pick(SHAPES), cl = pick(COLORS);
+    const stage = shapeSvg(sh, '#0f172a', 0, 58);
+    const correct = shapeSvg(sh, cl, 0, 54);
+    const { opts, ans } = uniqueOpts(correct, () => shapeSvg(pick(SHAPES.filter(x => x !== sh)), pick(COLORS), 0, 54));
+    return { cat: 'Gölge Eşleştirme', text: 'Yukarıdaki siyah gölge aşağıdaki şekillerden hangisine aittir?', stage, opts, ans };
+  }
+
+  const GENERATORS = [qMatrix, qPattern, qRotation, qMemory, qOddOne, qCubes, qCipher, qAnalogy, qMirror, qSilhouette];
+
+  function buildExam(grade) {
+    const qs = [];
+    for (let i = 0; i < 25; i++) qs.push(GENERATORS[i % GENERATORS.length](grade));
+    return shuffle(qs);
+  }
+
+  // --- EXAM STATE ---
+  let examQs = [], curIdx = 0, answers = [], startMs = 0, timerInt = null, memTimeout = null;
+  let activeNick = '', activeCity = '', activeGrade = 1;
+
+  function fmtTime(sec) {
+    const m = String(Math.floor(sec / 60)).padStart(2, '0'), s = String(sec % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function renderQ() {
+    clearTimeout(memTimeout);
+    const q = examQs[curIdx];
+    $('ex-q-pill').textContent = `Soru ${curIdx + 1} / ${examQs.length}`;
+    $('ex-prog').style.width = `${((curIdx + 1) / examQs.length) * 100}%`;
+    $('ex-cat').textContent = q.cat;
+    $('ex-qtext').textContent = q.text;
+    $('ex-stage').innerHTML = q.stage;
+    const optsEl = $('ex-opts');
+    optsEl.innerHTML = '';
+    const letters = ['A','B','C','D'];
+    q.opts.forEach((html, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt';
+      b.innerHTML = `<span class="opt-lbl">${letters[idx]}</span>${html}`;
+      b.onclick = () => { answers[curIdx] = idx; nextQ(); };
+      optsEl.appendChild(b);
+    });
+    if (q.memoryMs) {
+      optsEl.style.opacity = '0.25'; optsEl.style.pointerEvents = 'none';
+      memTimeout = setTimeout(() => {
+        $('ex-stage').innerHTML = '<div style="font-size:1.2rem;font-weight:800;color:#475569">🙈 Şekil gizlendi! Şimdi aynısını aşağıdan seç.</div>';
+        optsEl.style.opacity = '1'; optsEl.style.pointerEvents = 'auto';
+      }, q.memoryMs);
+    } else {
+      optsEl.style.opacity = '1'; optsEl.style.pointerEvents = 'auto';
+    }
+  }
+
+  function nextQ() {
+    if (curIdx + 1 < examQs.length) { curIdx++; renderQ(); }
+    else finishExam();
+  }
+
+  async function finishExam() {
+    clearInterval(timerInt); clearTimeout(memTimeout);
+    const durSec = Math.max(15, Math.round((Date.now() - startMs) / 1000));
+    const total = examQs.length;
+    let correct = 0;
+    const byCat = {};
+    examQs.forEach((q, i) => {
+      if (!byCat[q.cat]) byCat[q.cat] = { ok: 0, tot: 0 };
+      byCat[q.cat].tot++;
+      if (answers[i] === q.ans) { correct++; byCat[q.cat].ok++; }
+    });
+    const score = Math.round((correct / total) * 10000) / 100;
+
+    $('exam-card').classList.add('hidden');
+    $('result-card').classList.remove('hidden');
+    $('res-title').textContent = `${activeNick} · ${activeGrade}. Sınıf Sonuç Karnesi`;
+    $('res-sub').textContent = `${activeCity} · Türkiye Geneli Online BİLSEM Denemesi (${EXAM_CODE})`;
+    $('k-cor').textContent = `${correct} / ${total}`;
+    $('k-score').textContent = `${score} / 100`;
+    $('k-time').textContent = fmtTime(durSec);
+    $('k-tr').textContent = 'Hesaplanıyor…';
+    $('k-city').textContent = 'Hesaplanıyor…';
+
+    const bars = $('skill-bars');
+    bars.innerHTML = Object.entries(byCat).map(([cat, v]) => {
+      const pct = Math.round((v.ok / v.tot) * 100);
+      return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:4px"><span>${cat}</span><strong>${v.ok}/${v.tot} (%${pct})</strong></div><div class="bar-bg"><div class="bar-in" style="width:${pct}%"></div></div></div>`;
+    }).join('');
+
+    // Submit to Supabase RPC
+    try {
+      const cfg = window.KAPSA_AUTH;
+      const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_submit', {
+        method: 'POST',
+        headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_exam_code: EXAM_CODE, p_grade: activeGrade, p_nickname: activeNick, p_city: activeCity, p_correct: correct, p_total: total, p_duration_sec: durSec })
+      });
+      if (!r.ok) throw new Error('rpc_not_ready');
+      const d = await r.json();
+      $('k-tr').textContent = `${d.tr_rank} / ${d.tr_total} (%${d.percentile})`;
+      $('k-city').textContent = `${d.city_rank} / ${d.city_total}`;
+      $('sync-note').textContent = '✅ Sonucunuz anlık Türkiye Geneli sıralamasına güvenle kaydedildi.';
+      loadBoard(activeGrade);
+    } catch {
+      $('k-tr').textContent = 'Yerel Mod';
+      $('k-city').textContent = activeCity;
+      $('sync-note').textContent = 'ℹ️ Karne ve beceri analiziniz hazır. Canlı Türkiye sıralaması sunucusu etkinleştirildiğinde anlık sıra otomatik görünür.';
+    }
+  }
+
+  async function loadBoard(grade) {
+    document.querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.lg) === grade));
+    const tb = $('lb-body');
+    tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Yükleniyor…</td></tr>';
+    try {
+      const cfg = window.KAPSA_AUTH;
+      const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_board', {
+        method: 'POST',
+        headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_exam_code: EXAM_CODE, p_grade: grade })
+      });
+      if (!r.ok) throw new Error('err');
+      const rows = await r.json();
+      if (!rows.length) { tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Bu sınıfta henüz kayıt yok — ilk sırayı sen al!</td></tr>'; return; }
+      tb.innerHTML = rows.map(x => `<tr><td><strong>${x.rank_no}</strong></td><td>${x.nickname}</td><td>${x.city}</td><td>${x.correct}/${x.total}</td><td><strong>${x.score}</strong></td><td>${fmtTime(x.duration_sec)}</td></tr>`).join('');
+    } catch {
+      tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Canlı sıralama tablosu 06-bilsem-tg.sql kurulumu sonrası anlık olarak listelenecektir.</td></tr>';
+    }
+  }
+
+  $('btn-start').onclick = () => {
+    const nick = $('tg-nick').value.trim();
+    if (nick.length < 2) { alert('Lütfen en az 2 karakterli bir rumuz veya baş harf girin (Örn: A.Y.).'); return; }
+    activeNick = nick; activeCity = citySel.value; activeGrade = selectedGrade;
+    examQs = buildExam(activeGrade); curIdx = 0; answers = new Array(examQs.length).fill(-1);
+    startMs = Date.now();
+    $('ex-grade-pill').textContent = `${activeGrade}. Sınıf · ${activeNick}`;
+    $('setup-card').classList.add('hidden');
+    $('result-card').classList.add('hidden');
+    $('exam-card').classList.remove('hidden');
+    clearInterval(timerInt);
+    timerInt = setInterval(() => { $('ex-timer-pill').textContent = '⏱️ ' + fmtTime(Math.floor((Date.now() - startMs) / 1000)); }, 1000);
+    renderQ();
+  };
+
+  $('btn-skip').onclick = () => nextQ();
+  $('btn-finish-early').onclick = () => { if (confirm('Denemeyi şimdi bitirip sonucunu görmek istiyor musun?')) finishExam(); };
+  $('btn-retry').onclick = () => { $('result-card').classList.add('hidden'); $('setup-card').classList.remove('hidden'); };
+  $('btn-board-open').onclick = () => $('board-card').scrollIntoView({ behavior: 'smooth' });
+  document.querySelectorAll('.lb-tab').forEach(b => { b.onclick = () => loadBoard(Number(b.dataset.lg)); });
+
+  window.addEventListener('DOMContentLoaded', () => loadBoard(1));
+})();
+</script>
+</body>
+</html>
