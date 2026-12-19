@@ -18,15 +18,21 @@ const error=message=>{throw new Error(message)};
 const table='kr_coach_exchange_v1',INV='kr-veli-invite-1',RES='kr-veli-result-1';
 let user,client,sessionId,latest,refreshing=false,lastSnapshot;
 const info=msg=>$('info').textContent=msg;
+function login(){
+ const back=parent?'veli-giris.html'+location.hash:'profesyonel-egitim-koclugu.html#veli-kayitlari';
+ try{sessionStorage.setItem('kr.login.back',back)}catch{info('Tarayıcı depolama izni gerekli. Bağlantıyı normal tarayıcıda açın.');return}
+ location.assign('panel.html?donus=kocluk');
+}
 const safe=fn=>async ev=>{try{await fn(ev)}catch(e){info(e instanceof Error?e.message:'İşlem tamamlanamadı. Bağlantıyı kontrol edin.')}};
 async function auth(){
  if(!client){
   const c=window.KAPSA_AUTH;
-  client=(await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')).createClient(c.url,c.publishableKey);
+  client=(await import('./kr-uyelik-2.120.1.js')).createClient(c.url,c.publishableKey);
   client.auth.onAuthStateChange((event,s)=>{if(sessionId&&(event==='SIGNED_OUT'||(s&&s.user.id!==sessionId)))location.reload()});
  }
- const {data}=await client.auth.getUser();
- if(!data?.user?.email_confirmed_at||data.user.is_anonymous)error('Üye girişi yapıp bu sayfaya dönün ve tekrar bağlanın.');
+ const {data,error:failure}=await client.auth.getUser();
+ if(failure&&failure.name!=='AuthSessionMissingError'&&failure.status!==401&&failure.status!==403)error('Oturum kontrolü yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.');
+ if(!data?.user?.email_confirmed_at||data.user.is_anonymous){ $('connect').textContent='Üye girişi yap veya kayıt ol';$('connect').dataset.login='1';error('Oturum açık değil. Giriş yaptığınızda bu sayfaya döneceksiniz.'); }
  if(sessionId&&sessionId!==data.user.id)error('Hesap değişti. Sayfayı yenileyin.');
  user=data.user;sessionId=user.id;
 }
@@ -171,7 +177,12 @@ function groupPanel(){
  });
 }
 async function family(teacher,pub,create=false,chosen){
- if(!uuid.test(teacher)||teacher===user.id||pub?.length!==87)error('Öğretmenin gönderdiği bağlantıyı kendi veli hesabınızla açın.');
+ if(!uuid.test(teacher)||pub?.length!==87||!/^[A-Za-z0-9_-]+$/.test(pub)){
+   error('Sınıf bağlantısı eksik. Öğretmeninizin paylaştığı bağlantıyı tamamıyla açın.');
+ }
+ if(teacher===user.id){
+   return {preview:true,inv:{owner:teacher}};
+ }
  const records=(await query('owner',RES,teacher)).filter(r=>r.payload.group===pub);
  const mine=[...new Set(records.map(r=>r.payload.invite))];
  if(!create&&!chosen&&mine.length>1){
@@ -199,11 +210,11 @@ async function family(teacher,pub,create=false,chosen){
 
 async function openParent(create=false,chosen){
  await auth();
- const [a,b,c]=location.hash.slice(1).split('.');
+ const [a,b,c]=location.hash.slice(1).trim().split('.');
  const grouped=a==='sinif',ctx=grouped?await family(b,c,create,chosen):null;
  if(grouped&&!ctx)return;
  const [id,key]=grouped?[ctx.id,ctx.key]:[a,b];
- if(!uuid.test(id)||!key||key.length!==43)error('Öğretmeninizin gönderdiği kişisel bağlantıyı açın.');
+ if(!ctx?.preview&&(!uuid.test(id)||!key||key.length!==43))error('Öğretmeninizin gönderdiği kişisel bağlantıyı açın.');
  async function check(){
   if(grouped)return ctx.inv;
   const inv=await request(client.from(table).select('id,owner,recipient,payload').eq('id',id).eq('recipient',user.id).eq('role','veli').maybeSingle());
@@ -212,13 +223,22 @@ async function openParent(create=false,chosen){
  }
  const inv=await check();
  async function previous(){return (await query('owner',RES,inv.owner)).filter(r=>r.payload.invite===id)}
- const rows=await previous();latest=rows[0]?.id;
+ const rows=ctx?.preview?[]:await previous();latest=rows[0]?.id;
  const v=latest?validate(await crypt(inv,key,rows[0].payload,true)):{};
  $('connect').hidden=true;
  $('body').innerHTML='<form id="v-form" autocomplete="off"><h2>Öğrenci bilgileri</h2><p>'+(grouped?'Bu formu öğretmeninizin paylaştığı bağlantıdan açtıysanız bilgileri aşağıya girin. Öğrenci kodu gerekmez.':'Öğrenci kodu '+esc(inv.payload.code))+'</p><details><summary>Alıcı hesabını kontrol et</summary>'+esc(inv.owner)+'</details><div class="vf">'+text('Adı','name',v.name)+text('Soyadı','surname',v.surname)+text('8. sınıf şubesi (A, B…)','cls',v.cls?.slice(2),4)+text('Okul numarası','no',v.no,8)+text('Hedef lise (isteğe bağlı)','target',v.target,90,false)+'<label>Hedef puan<input type="number" step="any" id="v-goal" min="0" max="500" value="'+esc(v.goal)+'"></label><label>Günlük çalışma (dk)<input type="number" id="v-minutes" min="0" max="1440" value="'+esc(v.minutes)+'"></label></div><h2>Deneme geçmişi</h2><p>Her LGS denemesini ayrı ekleyin. Boşları ve netleri biz hesaplıyoruz. Puan ve sıralama isteğe bağlıdır.</p><div id="v-exams"></div><button type="button" id="v-add">+ Deneme ekle</button><h2>8. sınıf yazılıları</h2><p>D dönem, Y yazılıdır. Örneğin 2.D 1.Y ikinci dönemin ilk yazılısıdır. Yapılmayan sınavları boş bırakın. Tabloda sağa kaydırabilirsiniz.</p><div class="scroll"><table class="grades"><thead>'+headers+'</thead><tbody id="v-grades"></tbody></table></div><button type="button" id="v-extra">+ Seçmeli ders ekle</button><p>Bilgiler bu bağlantıyı oluşturan öğretmenle paylaşılır. Kayıt şifreli olarak bulutta tutulur. Kayıtlarınızı güncellemek için bu bağlantıyı aynı cihaz ve tarayıcıda açın. <a href="veri-guvenligi.html" target="_blank" rel="noopener">Veri güvenliği ve başvuru</a></p><label><input type="checkbox" required> Bu öğrencinin velisiyim. Bilgileri bağlantıyı gönderen öğretmenle paylaşmak istiyorum.</label><p><button id="v-send">Kaydet ve öğretmenime gönder</button></p><strong id="v-feedback" role="status"></strong></form>';
  (v.exams||[]).forEach(addExam);
  for(const subject of new Set([...lessons,...(v.grades||[]).map(g=>g.subject)]))addGrade(v.grades?.find(g=>g.subject===subject)||{subject});
  $('add').onclick=()=>addExam();$('extra').onclick=()=>addGrade({subject:''});
+ if(ctx?.preview){
+  info('Öğretmen hesabınız açık. Aşağıda velilerin göreceği formu deneyebilirsiniz. Önizlemede bilgi gönderilmez.');
+  const form=$('form');form.onsubmit=e=>e.preventDefault();
+  form.querySelector('h2').textContent='Veli formu önizlemesi';
+  form.querySelector('h2 + p').textContent='Gerçek öğrenci bilgisi girmeden deneme ekleyebilir ve net hesaplayabilirsiniz.';
+  form.querySelector('input[type=checkbox]').closest('label').remove();
+  $('send').replaceWith(act('Koçluk Pro’ya dön',()=>location.assign('profesyonel-egitim-koclugu.html#veli-kayitlari')));
+  return;
+ }
  $('form').addEventListener('invalid',e=>{const d=e.target.closest('details');if(d)d.open=true},true);
  $('form').onsubmit=async e=>{
   e.preventDefault();$('send').disabled=true;
@@ -327,11 +347,30 @@ function invitePanel(){
  }finally{$('invite').disabled=false}
  })
 }
-root.innerHTML='<h2>'+(parent?'8. sınıf veli girişi':'Veli kayıtları')+'</h2><p>'+(parent?'Doğrulanmış hesabınızla giriş yapın. Sınıf bağlantısıyla girişte kod gerekmez. Öğretmeninizin gönderdiği bağlantıyı kullanın.':'Yeni gönderiler bu sayfa açıkken otomatik güncellenir. <a href="veli-giris.html">Veli girişini aç</a>')+' <a href="panel.html" target="_blank" rel="noopener">Üye girişi</a></p><button id="v-connect">Hesabımı bağla</button><p role="status" id="v-info"></p><div id="v-body"></div>';
-$('connect').onclick=safe(async()=>{
+root.innerHTML='<h2>'+(parent?'8. sınıf veli girişi':'Veli kayıtları')+'</h2><p>'+(parent?'Doğrulanmış hesabınızla giriş yapın. Sınıf bağlantısıyla girişte kod gerekmez. Öğretmeninizin gönderdiği bağlantıyı kullanın.':'Yeni gönderiler bu sayfa açıkken otomatik güncellenir. <a href="veli-giris.html">Veli girişini aç</a>')+' <a id="v-login" href="panel.html">Üye girişi</a></p><button id="v-connect">Hesabımı bağla</button><p role="status" id="v-info"></p><div id="v-body"></div>';
+$('login').onclick=e=>{e.preventDefault();login()};
+async function connect(manual=false){
+ if($('connect').disabled)return;
+ $('connect').disabled=true;info('Hesabınız kontrol ediliyor…');
+ try{
  await auth();
+ delete $('connect').dataset.login;
+ $('login').hidden=true;
+ if(!$('account-actions')){
+  const bar=document.createElement('div');bar.id='v-account-actions';
+  const coach=document.createElement('a');coach.href='profesyonel-egitim-koclugu.html#veli-kayitlari';coach.textContent='Koçluk Pro ve sınıf bağlantısı';
+  if(parent)bar.append(coach,document.createElement('br'));
+  bar.append(act('Hesap değiştir',async()=>{
+   if(!confirm('Bu cihazda oturumu kapatıp farklı bir hesapla giriş yapmak istiyor musunuz? Kaydedilmemiş değişiklikler kaybolur.'))return;
+   const previous=sessionId;sessionId=null;
+   const result=await client.auth.signOut({scope:'local'});
+   if(result.error){sessionId=previous;error('Oturum kapatılamadı. Tekrar deneyin.')}
+   login()
+  }));$('info').after(bar);
+ }
  if(parent){
-  if(location.hash)return openParent();
+  if(location.hash)return await openParent();
+  $('connect').textContent='Gönderilerimi yenile';
   info('Sınıf bağlantısını öğretmeninizden alıp açın. Sadece kişisel davet için hesap kodu gerekir.');
   $('body').replaceChildren(act('Hesap kodumu kopyala',()=>navigator.clipboard.writeText(user.id)));
   const replies=await query('owner',RES);
@@ -347,16 +386,21 @@ $('connect').onclick=safe(async()=>{
   }return
  }
  if(!$('list'))invitePanel();$('connect').textContent='Yenile';await refresh()
-});
+ }catch(e){
+  if(manual&&$('connect').dataset.login)return login();
+  info(e.message||'Bağlantı kurulamadı. Tekrar deneyin.');
+ }finally{$('connect').disabled=false}
+}
+$('connect').onclick=()=>$('connect').dataset.login?login():connect(true);
 if(!parent){
  const toggle=document.createElement('details');toggle.id='veli-kayitlari';
  const title=document.createElement('summary');title.textContent='Veli kayıtları ve sınıf bağlantısı';
  toggle.append(title);root.before(toggle);toggle.append(root);toggle.open=location.hash==='#veli-kayitlari';
- $('connect').click();
+ connect();
  setInterval(()=>{if(!document.hidden&&$('list'))safe(()=>refresh(true))()},45000);
-}else if(location.hash){
- $('connect').click();
- window.addEventListener('focus',()=>{if(!$('form')&&!sessionId&&!$('connect').disabled)$('connect').click()});
+}else{
+ connect();
+ window.addEventListener('focus',()=>{if(!$('form')&&!sessionId&&!$('connect').disabled)connect()});
  window.addEventListener('hashchange',()=>location.reload());
 }
 })();
