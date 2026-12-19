@@ -67,6 +67,7 @@ function validate(v){
  const str=(x,n)=>typeof x==='string'&&x.trim()&&x.length<=n&&!/[<>\x00-\x1f]/.test(x);
  if(!str(v.name,80)||!str(v.surname,80)||!/^8\/[A-ZÇĞİÖŞÜ0-9]{1,4}$/.test(v.cls)||!/^\d{1,8}$/.test(v.no))error('Ad, soyad, şube ve okul numarasını kontrol edin.');
  if(!Array.isArray(v.exams)||v.exams.length>100||!Array.isArray(v.grades)||v.grades.length>40)error('En çok 100 deneme ve 40 ders girilebilir.');
+ if(v.years&&(!Array.isArray(v.years)||v.years.length!==3||v.years.some(x=>x!==null&&(!Number.isFinite(x)||x<0||x>100))))error('Yıl sonu puanlarını kontrol edin.');
  const seen=new Set();
  for(const x of v.exams){
   if(!str(x.name,70)||!/^20\d\d-\d\d-\d\d$/.test(x.date)||x.date>today()||new Date(x.date).toISOString().slice(0,10)!==x.date||x.parts.length!==6)error('Deneme adı ve tarihini kontrol edin.');
@@ -81,10 +82,11 @@ function validate(v){
  }
  seen.clear();
  for(const g of v.grades){
+  if(g.hours!==undefined&&(!Number.isInteger(g.hours)||g.hours<1||g.hours>40))error('Haftalık ders saatini kontrol edin.');
   if(!str(g.subject,55)||seen.has(g.subject.toLocaleLowerCase('tr')))error('Ders adı boş ya da tekrarlı.');seen.add(g.subject.toLocaleLowerCase('tr'));
   if(!Array.isArray(g.values)||g.values.length!==6||g.values.some(x=>x!==null&&(!Number.isFinite(x)||x<0||x>100)))error('Yazılılar 0 ile 100 arasında olmalı.');
  }
- if(!v.exams.length&&!v.grades.some(g=>g.values.some(x=>x!==null)))error('En az bir deneme veya yazılı notu ekleyin.');
+ if(!v.years?.every(Number.isFinite)&&!v.exams.length&&!v.grades.some(g=>g.values.some(x=>x!==null)))error('En az bir deneme veya yazılı notu ekleyin.');
  if((v.target&&!str(v.target,90))||[v.goal,v.minutes].some((x,i)=>x!=null&&(!Number.isFinite(x)||x<0||x>[500,1440][i])))error('Hedef veya süreyi kontrol edin.');
  v.exams.sort((a,b)=>a.date.localeCompare(b.date));return v;
 }
@@ -102,15 +104,15 @@ function addExam(x={}){
  e.oninput();e.append(act('Denemeyi kaldır',()=>{if(confirm('Bu deneme formdan kaldırılsın mı?'))e.remove()}));$('exams').append(e)
 }
 function addGrade(g){
- const tr=$('grades').insertRow();tr.innerHTML='<td><input aria-label="Ders adı" maxlength="55" value="'+esc(g.subject)+'"></td>'+Array.from({length:6},(_,i)=>'<td>'+num(g.subject+' '+(i+1)+'. sınav',g.values?.[i],100)+'</td>').join('');
+ const hours=g.hours??([5,5,4,2,2,4,2,1,1,2,1][lessons.indexOf(g.subject)]||1);const tr=$('grades').insertRow();tr.innerHTML='<td><input aria-label="Ders adı" maxlength="55" value="'+esc(g.subject)+'"><label>Haftalık saat<input class="hours" type="number" min="1" max="40" required value="'+esc(hours)+'"></label></td>'+Array.from({length:6},(_,i)=>'<td>'+num(g.subject+' '+(i+1)+'. sınav',g.values?.[i],100)+'</td>').join('');
 }
 function read(){
  const val=id=>$(id).value.trim();
- return validate({name:val('name'),surname:val('surname'),cls:'8/'+val('cls').toLocaleUpperCase('tr').replace(/^8[\s/-]*/,''),no:val('no'),target:val('target'),goal:value($('goal')),minutes:value($('minutes')),
+ return validate({years:Array.from($('form').querySelectorAll('.yr'),value),name:val('name'),surname:val('surname'),cls:'8/'+val('cls').toLocaleUpperCase('tr').replace(/^8[\s/-]*/,''),no:val('no'),target:val('target'),goal:value($('goal')),minutes:value($('minutes')),
  exams:Array.from($('exams').children,e=>{
  const [n,t,p,o,r]=e.querySelectorAll('input');
  return {name:n.value.trim(),date:t.value,score:value(p),school:value(o),rank:value(r),parts:Array.from(e.querySelectorAll('tr')).slice(1).map(tr=>{const [d,y]=Array.from(tr.querySelectorAll('input'),value);return {d,y}})}
- }),grades:Array.from($('grades').rows,tr=>{const [s,...v]=tr.querySelectorAll('input');return {subject:s.value.trim(),values:v.map(value)}}).filter(g=>g.values.some(x=>x!==null))})
+ }),grades:Array.from($('grades').rows,tr=>{const [s,h,...v]=tr.querySelectorAll('input');return {subject:s.value.trim(),hours:value(h),values:v.map(value)}}).filter(g=>g.values.some(x=>x!==null))})
 }
 const fingerprint=async key=>pack(await crypto.subtle.digest('SHA-256',unpack(key)));
 const headers='<tr><th>Ders</th>'+[1,2].map(t=>[1,2,3].map(i=>'<th>'+t+'.D '+i+'.Y</th>').join('')).join('')+'</tr>';
@@ -314,7 +316,7 @@ function report(v){
  if(!e.length)alerts.push('Deneme girilmemiş. İlk denemeyi eklediğinizde ders netleri görünecek.');
  if(!stats.length)alerts.push('Yazılı notu girilmemiş. Boş alanları sıfır saymadık.');
  if(!alerts.length)alerts.push('Gelişimi karşılaştırmak için bir sonraki sınavı da kaydedin.');
- return '<h2>'+esc(v.name+' '+v.surname)+'</h2><p>'+esc(v.cls)+' · No '+esc(v.no)+' · '+e.length+' deneme</p><h3>Dikkat edilecek noktalar</h3><ul>'+alerts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+ return '<h2>'+esc(v.name+' '+v.surname)+'</h2><p>'+esc(v.cls)+' · No '+esc(v.no)+' · '+e.length+' deneme</p><h3>Okul başarı puanı</h3><p>'+[6,7,8].map((n,i)=>n+'. sınıf '+esc(v.years?.[i]??'—')).join(' · ')+'</p><strong style="white-space:pre-line">'+esc(KRObp.calculate(v.years||[null,null,null],v.grades.map(g=>({...g,hours:g.hours??1}))))+'</strong><h3>Dikkat edilecek noktalar</h3><ul>'+alerts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
  (e.length?'<h3>Deneme netleri · Ortalama '+mean(e.map(x=>x.net))+'</h3>'+e.map(x=>bar(x.date+' '+x.name,x.net,90)).join('')+'<h3>Son denemede ders netleri</h3>'+latest.parts.map(p=>bar(p.subject+' / '+p.total,p.net,p.total)).join(''):'')+
  (stats.length?'<h3>Yazılı ortalamaları</h3><p>Yalnızca girilen sınavların ortalamasıdır. Resmî dönem notu değildir.</p>'+stats.map(g=>bar(g.subject,g.avg,100)).join(''):'')+detail(v)
 }
@@ -346,6 +348,7 @@ function renderForm(v,grouped,inv){
  $('body').innerHTML='<form id="v-form" autocomplete="off"><h2>Öğrenci bilgileri</h2><p>'+(grouped?'Bu formu öğretmeninizin paylaştığı bağlantıdan açtıysanız bilgileri aşağıya girin. Öğrenci kodu gerekmez.':'Öğrenci kodu '+esc(inv.payload.code))+'</p><details><summary>Alıcı hesabını kontrol et</summary>'+esc(inv.owner)+'</details><div class="vf">'+text('Adı','name',v.name)+text('Soyadı','surname',v.surname)+text('8. sınıf şubesi (A, B…)','cls',v.cls?.slice(2),4)+text('Okul numarası','no',v.no,8)+text('Hedef lise (isteğe bağlı)','target',v.target,90,false)+'<label>Hedef puan<input type="number" step="any" id="v-goal" min="0" max="500" value="'+esc(v.goal)+'"></label><label>Günlük çalışma (dk)<input type="number" id="v-minutes" min="0" max="1440" value="'+esc(v.minutes)+'"></label></div><h2>Deneme geçmişi</h2><p>Her LGS denemesini ayrı ekleyin. Boşları ve netleri biz hesaplıyoruz. Puan ve sıralama isteğe bağlıdır.</p><div id="v-exams"></div><button type="button" id="v-add">+ Deneme ekle</button><h2>8. sınıf yazılıları</h2><p>D dönem, Y yazılıdır. Örneğin 2.D 1.Y ikinci dönemin ilk yazılısıdır. Yapılmayan sınavları boş bırakın. Tabloda sağa kaydırabilirsiniz.</p><div class="scroll"><table class="grades"><thead>'+headers+'</thead><tbody id="v-grades"></tbody></table></div><button type="button" id="v-extra">+ Seçmeli ders ekle</button><p>Bilgiler bu bağlantıyı oluşturan öğretmenle paylaşılır. Kayıt şifreli olarak bulutta tutulur. Kayıtlarınızı güncellemek için bu bağlantıyı aynı cihaz ve tarayıcıda açın. <a href="veri-guvenligi.html" target="_blank" rel="noopener">Veri güvenliği ve başvuru</a></p><label><input type="checkbox" required> Bu öğrencinin velisiyim. Bilgileri bağlantıyı gönderen öğretmenle paylaşmak istiyorum.</label><p><button id="v-send">Kaydet ve öğretmenime gönder</button></p><strong id="v-feedback" role="status"></strong></form>';
  (v.exams||[]).forEach(addExam);
  for(const subject of new Set([...lessons,...(v.grades||[]).map(g=>g.subject)]))addGrade(v.grades?.find(g=>g.subject===subject)||{subject});
+ KRObp.attach($('form'),$('grades'),$('extra'),false,v);
  $('add').onclick=()=>addExam();$('extra').onclick=()=>addGrade({subject:''});
 }
 async function openParent(create=false,chosen){
