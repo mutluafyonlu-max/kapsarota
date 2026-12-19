@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LGS Zirve Akademisi 2027 — 40 Slaytlık Sunum, Escape Room &amp; 360° Karne | KapsaRota</title>
+  <meta name="description" content="LGS'de %1, %3, %5 ve %10'luk dilimleri hedefleyen öğrenciler için 40 slaytlık '450'den 490'a' interaktif akıllı tahta sunumu, Yanlış Dedektifleri, 1.440 Dakika zaman analizi, LGS Escape Room ve 360° Performans Karnesi." />
+  <link rel="canonical" href="https://www.kapsarota.com/lgs-zirve-akademisi.html" />
+  <meta property="og:title" content="LGS Zirve Akademisi 2027 | KapsaRota" />
+  <meta property="og:description" content="40 slaytlık 450'den 490'a sunumu, akıllı tahta oyunları, LGS Escape Room ve Aralık–Haziran rehberlik programı." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.kapsarota.com/lgs-zirve-akademisi.html" />
+  <style>
+    :root {
+      --plum: #761c4c;
+      --plum-dark: #541135;
+      --plum-soft: #fdf4f8;
+      --plum-border: #e7cde0;
+      --teal: #0f766e;
+      --teal-soft: #ecfdf5;
+      --gold: #b45309;
+      --gold-soft: #fffbeb;
+      --ink: #221420;
+      --muted: #665161;
+      --bg: #faf6f8;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #a34677; outline-offset: 2px; }
+    .topbar {
+      background: linear-gradient(90deg, var(--plum-dark), var(--plum));
+      color: #fff;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar .brand { color: #fff; text-decoration: none; font-weight: 800; font-size: 18px; }
+    .topbar nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .topbar nav a {
+      color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 6px 11px; border-radius: 999px; background: rgba(255,255,255,0.15);
+    }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 20px 16px 48px; }
+    .hero {
+      background: linear-gradient(135deg, #541135 0%, #761c4c 60%, #9b2c66 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+    .hero .tag { display: inline-block; background: rgba(255,255,255,0.18); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(22px, 3.2vw, 34px); line-height: 1.18; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 15px; max-width: 780px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      border: 1.5px solid var(--plum-border); background: #fff; color: var(--plum-dark);
+      padding: 10px 15px; border-radius: 12px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--plum); color: #fff; border-color: var(--plum); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--plum-border); border-radius: 18px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(118,28,76,0.04);
+    }
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 15px; font-weight: 700; font-size: 13.5px;
+      cursor: pointer; background: var(--plum); color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: var(--plum-dark); }
+    .btn.sec { background: #fff; color: var(--plum-dark); border: 1.5px solid var(--plum-border); }
+    .btn.teal { background: var(--teal); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--plum-soft); color: var(--plum-dark); border: 1px solid var(--plum-border); }
+    .badge.ok { background: var(--teal-soft); color: var(--teal); border-color: #a7f3d0; }
+    .badge.gold { background: var(--gold-soft); color: var(--gold); border-color: #fde68a; }
+    .slide-stage {
+      background: linear-gradient(135deg, #ffffff 0%, #fdf6fa 100%);
+      border: 2px solid var(--plum-border);
+      border-radius: 18px;
+      padding: 26px;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide-stage.fs {
+      position: fixed; inset: 0; z-index: 9999; border-radius: 0; padding: 36px 48px; overflow-y: auto;
+    }
+    .slide-title { font-size: clamp(20px, 2.8vw, 30px); color: var(--plum-dark); margin: 8px 0 12px; line-height: 1.25; }
+    .slide-body { font-size: 16px; line-height: 1.7; color: var(--ink); }
+    .slide-body ul { padding-left: 22px; margin: 8px 0; }
+    .slide-body li { margin-bottom: 8px; }
+    .interactive-box {
+      margin-top: 12px; padding: 14px 16px; border-radius: 14px;
+      background: var(--teal-soft); border: 1.5px solid #a7f3d0; color: #065f46;
+    }
+    .speaker-note {
+      margin-top: 14px; padding: 10px 14px; border-radius: 10px;
+      background: var(--gold-soft); border: 1px dashed #f59e0b; color: #78350f; font-size: 13px;
+    }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px; }
+    th, td { border: 1px solid var(--plum-border); padding: 8px 10px; text-align: left; }
+    th { background: var(--plum-soft); color: var(--plum-dark); }
+    input[type="number"], input[type="text"] {
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--plum-border); border-radius: 9px; font: inherit;
+    }
+    @media print {
+      .topbar, .tabs, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <a class="brand" href="index.html">KapsaRota · LGS Zirve Akademisi 2027</a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a>
+      <a href="profesyonel-egitim-koclugu.html">Eğitim Koçluğu Pro</a>
+      <a href="calisma-programi-olustur.html">Çalışma Programı</a>
+      <a href="uygulama-kutuphanesi.html">Uygulama Kütüphanesi</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="tag">🚀 LGS ZİRVE YOLCULUĞU · %1 – %10 DİLİM PROGRAMI</span>
+      <h1>LGS Zirve Akademisi 2027</h1>
+      <p><strong>“İyi olmakla yetinme, potansiyelini keşfet!”</strong> — Yüksek başarı hedefleyen 8. sınıf öğrencileri için <strong>40 slaytlık akıllı tahta sunumu</strong>, etkileşimli rehberlik oyunları, <strong>LGS Escape Room</strong>, <strong>360° Performans Karnesi</strong> ve <strong>Aralık–Haziran uygulama programı</strong>.</p>
+    </section>
+
+    <div class="tabs no-print" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="slides">📽️ 40 Slaytlık Sunum (450'den 490'a)</button>
+      <button type="button" class="tab-btn" data-tab="activities">🎮 İnteraktif Etkinlikler (4 Araç)</button>
+      <button type="button" class="tab-btn" data-tab="escape">🔐 LGS Escape Room (5 Aşama)</button>
+      <button type="button" class="tab-btn" data-tab="karne">📊 360° LGS Performans Karnesi</button>
+      <button type="button" class="tab-btn" data-tab="program">📅 Program, 14 Seminer &amp; Veli Eğitimi</button>
+    </div>
+
+    <!-- 1. 40 SLAYTLIK SUNUM -->
+    <section id="tab-slides" class="panel active">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="badge" id="slCounter">SLAYT 1 / 40</span>
+            <span class="badge ok" id="slPart">Bölüm 1 · Zihin Yapısı</span>
+          </div>
+          <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn sec" id="btnSlPrev">← Önceki</button>
+            <button type="button" class="btn" id="btnSlNext">Sonraki →</button>
+            <button type="button" class="btn teal" id="btnSlFs">🖥️ Tam Ekran</button>
+            <button type="button" class="btn sec" id="btnSlPrintAll">🖨️ 40 Slaytı Yazdır / PDF</button>
+          </div>
+        </div>
+        <div style="height:8px;background:#f0e1eb;border-radius:999px;overflow:hidden;margin-bottom:14px;">
+          <div id="slBar" style="height:100%;width:2.5%;background:linear-gradient(90deg,var(--plum),#b83276);transition:width 0.2s;"></div>
+        </div>
+        <div class="slide-stage" id="slideStage">
+          <div>
+            <span class="badge gold" id="slTag">Giriş</span>
+            <h2 class="slide-title" id="slTitle"></h2>
+            <div class="slide-body" id="slBody"></div>
+            <div class="interactive-box" id="slInter" style="display:none;"></div>
+          </div>
+          <div>
+            <div class="speaker-note" id="slNote"></div>
+            <div id="fsNav" style="display:none;margin-top:12px;justify-content:space-between;align-items:center;">
+              <button type="button" class="btn sec" id="fsPrev">← Önceki</button>
+              <button type="button" class="btn" id="fsClose">✕ Tam Ekrandan Çık</button>
+              <button type="button" class="btn" id="fsNext">Sonraki →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. İNTERAKTİF ETKİNLİKLER -->
+    <section id="tab-activities" class="panel">
+      <div class="grid2">
+        <!-- Yanlış Dedektifleri -->
+        <div class="card">
+          <h2 style="margin-top:0;color:var(--plum-dark);">🕵️ 1. Yanlış Dedektifleri (Hata Önleme Planı)</h2>
+          <p style="font-size:13.5px;color:var(--muted);">Son 3 denemedeki yanlışlarını hata türlerine göre gir; sana özel Hata Önleme Planı anında oluşsun.</p>
+          <div class="grid2" style="gap:8px;">
+            <label style="font-size:12.5px;font-weight:700;">Bilgi Eksikliği<input type="number" id="errBilgi" min="0" value="4" /></label>
+            <label style="font-size:12.5px;font-weight:700;">Dikkat Hatası<input type="number" id="errDikkat" min="0" value="3" /></label>
+            <label style="font-size:12.5px;font-weight:700;">İşlem Hatası<input type="number" id="errIslem" min="0" value="2" /></label>
+            <label style="font-size:12.5px;font-weight:700;">Soruyu Yanlış Okuma<input type="number" id="errOkuma" min="0" value="3" /></label>
+            <label style="font-size:12.5px;font-weight:700;">Zaman Yetersizliği<input type="number" id="errZaman" min="0" value="2" /></label>
+            <label style="font-size:12.5px;font-weight:700;">Gereksiz Cevap Değiştirme<input type="number" id="errDegis" min="0" value="1" /></label>
+          </div>
+          <button type="button" class="btn" id="btnAnalyzeErr" style="margin-top:10px;">🔍 Hata Önleme Planımı Oluştur</button>
+          <div id="errPlanOut" style="margin-top:12px;padding:12px;border-radius:12px;background:var(--plum-soft);border:1px solid var(--plum-border);font-size:13.5px;"></div>
+        </div>
+
+        <!-- 1.440 Dakika Zaman Analizi -->
+        <div class="card">
+          <h2 style="margin-top:0;color:var(--plum-dark);">💰 2. 1 Milyon Dakikam Olsaydı (Günlük 1.440 Dk)</h2>
+          <p style="font-size:13.5px;color:var(--muted);">Her gün hepimizin <strong>1.440 dakikası</strong> var. Gerçek bir gününü yaz, zaman kaçaklarını keşfet!</p>
+          <div class="grid2" style="gap:8px;">
+            <label style="font-size:12.5px;font-weight:700;">Uyku (dk)<input type="number" id="tmUyku" min="0" value="480" /></label>
+            <label style="font-size:12.5px;font-weight:700;">Okul (dk)<input type="number" id="tmOkul" min="0" value="420" /></label>
+            <label style="font-size:12.5px;font-weight:700;">Verimli Ders (dk)<input type="number" id="tmDers" min="0" value="180" /></label>
+            <label style="font-size:12.5px;font-weight:700;">Telefon / Ekran (dk)<input type="number" id="tmTel" min="0" value="150" /></label>
+            <label style="font-size:12.5px;font-weight:700;">Yemek / Aile / Dinlenme (dk)<input type="number" id="tmDinlen" min="0" value="150" /></label>
+          </div>
+          <div id="tmOut" style="margin-top:12px;padding:12px;border-radius:12px;background:var(--teal-soft);border:1px solid #a7f3d0;font-size:13.5px;color:#065f46;"></div>
+        </div>
+      </div>
+
+      <!-- Sınavda Başıma Gelirse -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <h2 style="margin:0;color:var(--plum-dark);">🎭 3. Sınavda Başıma Gelirse (Kriz Senaryo Kartı)</h2>
+          <button type="button" class="btn" id="btnDrawCrisis">🎴 Rastgele Kriz Kartı Çek</button>
+        </div>
+        <div id="crisisCardBox" style="margin-top:12px;padding:16px;border-radius:14px;background:#fdf9fb;border:1.5px dashed var(--plum);"></div>
+      </div>
+    </section>
+
+    <!-- 3. LGS ESCAPE ROOM -->
+    <section id="tab-escape" class="panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <span class="badge gold">🔐 5 AŞAMALI DİJİTAL KAÇIŞ ODASI</span>
+            <h2 style="margin:6px 0 0;color:var(--plum-dark);">LGS Escape Room — Sınavdan Kaçış</h2>
+          </div>
+          <span class="badge ok" id="escStatus">Kilit 1 / 5</span>
+        </div>
+        <div id="escStage" style="padding:18px;border-radius:14px;background:#fdf9fb;border:1.5px solid var(--plum-border);"></div>
+      </div>
+    </section>
+
+    <!-- 4. 360° LGS PERFORMANS KARNESİ -->
+    <section id="tab-karne" class="panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <h2 style="margin:0;color:var(--plum-dark);">📊 360° LGS Performans Karnesi (Aylık Gelişim)</h2>
+          <button type="button" class="btn no-print" onclick="window.print()">🖨️ Karneyi Yazdır / PDF</button>
+        </div>
+        <div class="grid3" style="margin-bottom:12px;">
+          <label style="font-size:12.5px;font-weight:700;">Öğrenci Kodu<input type="text" id="knCode" value="OGR-01" /></label>
+          <label style="font-size:12.5px;font-weight:700;">Hedef Lise &amp; Dilim<input type="text" id="knTarget" value="Fen Lisesi (%1–%3)" /></label>
+          <label style="font-size:12.5px;font-weight:700;">Günlük Uyku / Ekran<input type="text" id="knLife" value="8 saat uyku · 45 dk ekran" /></label>
+        </div>
+        <table>
+          <thead><tr><th>Ders</th><th>Soru</th><th>Mevcut Net</th><th>Hedef Net</th><th>Gereken Artış</th></tr></thead>
+          <tbody id="knTbody"></tbody>
+        </table>
+        <div id="knSummary" style="padding:12px 14px;border-radius:12px;background:var(--plum-soft);border:1px solid var(--plum-border);font-weight:700;color:var(--plum-dark);"></div>
+      </div>
+    </section>
+
+    <!-- 5. PROGRAM, 14 SEMİNER & VELİ EĞİTİMİ -->
+    <section id="tab-program" class="panel">
+      <div class="card">
+        <h2 style="margin-top:0;color:var(--plum-dark);">📅 Aralık – Haziran Uygulama Takvimi</h2>
+        <table>
+          <thead><tr><th>Dönem</th><th>Ana Tema</th><th>Uygulama &amp; Etkinlik</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Aralık</strong></td><td>Kendimi Tanıyorum</td><td>360° Performans Karnesi ve hedef belirleme</td></tr>
+            <tr><td><strong>Ocak</strong></td><td>Verimli Öğreniyorum</td><td>Beyin Olimpiyatları, aktif hatırlama ve aralıklı tekrar</td></tr>
+            <tr><td><strong>Şubat</strong></td><td>Hatalarımı Azaltıyorum</td><td>Yanlış Dedektifleri ve deneme analizi</td></tr>
+            <tr><td><strong>Mart</strong></td><td>Performansımı Artırıyorum</td><td>LGS Survivor ve soru başına zaman yönetimi</td></tr>
+            <tr><td><strong>Nisan</strong></td><td>Psikolojik Olarak Güçleniyorum</td><td>Kriz senaryoları, mükemmeliyetçilik ve sınav psikolojisi</td></tr>
+            <tr><td><strong>Mayıs</strong></td><td>Sınava Hazırım</td><td>Gerçek sınav provası ve Bir Mezun Bir Hikâye</td></tr>
+            <tr><td><strong>Haziran</strong></td><td>Kendime Güveniyorum</td><td>Son 30 gün stratejisi, psikolojik destek ve mektup açılışı</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h2 style="margin-top:0;color:var(--plum-dark);">📽️ 14 Öğrenci Seminer Başlığı</h2>
+          <ol style="padding-left:20px;font-size:13.5px;line-height:1.7;">
+            <li><strong>Şampiyonların Zihin Yapısı</strong> — Disiplin ve kararlılık</li>
+            <li><strong>450 Puandan 490 Puana</strong> — Küçük hataların büyük sonuçları</li>
+            <li><strong>Zamana Karşı Yarış</strong> — Turlama tekniği ve süre yönetimi</li>
+            <li><strong>Yanlışlarım Bana Ne Söylüyor?</strong> — Deneme analizi</li>
+            <li><strong>Türkiye Birincisi Olsaydım</strong> — Hedef ve vizyon</li>
+            <li><strong>Beynimi Nasıl Verimli Kullanırım?</strong> — Aktif hatırlama</li>
+            <li><strong>Dopamin Tuzağı</strong> — Telefon ve dikkat yönetimi</li>
+            <li><strong>Sınavın Psikolojisi</strong> — Baskı altında performans</li>
+            <li><strong>Başarım Düştüğünde Ne Yapmalıyım?</strong> — Toparlanma</li>
+            <li><strong>Mükemmeliyetçilik Tuzağı</strong> — Hata korkusunu aşma</li>
+            <li><strong>Hayalimdeki Lise</strong> — Nitelikli liseler ve dilimler</li>
+            <li><strong>Son 100 Gün</strong> — Hızlanma stratejisi</li>
+            <li><strong>Son 30 Gün</strong> — Performansı koruma ve prova</li>
+            <li><strong>LGS'den Sonra Ben</strong> — Lise ve gelecek vizyonu</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h2 style="margin-top:0;color:var(--plum-dark);">👨‍👩‍👧 7 Veli Eğitimi &amp; PDR Dikkat Noktaları</h2>
+          <ul style="padding-left:20px;font-size:13.5px;line-height:1.7;">
+            <li>Başarılı çocuğun görünmeyen kaygıları</li>
+            <li>Yüksek beklenti ve aile baskısı</li>
+            <li>Deneme sonucu düştüğünde nasıl davranmalıyız?</li>
+            <li>“Çocuğum çalışıyor ama sürekli yetersiz hissediyor”</li>
+            <li>Mükemmeliyetçilik ve hata yapma korkusu</li>
+            <li>Sınava son 100 gün kala aile tutumları</li>
+            <li>LGS sabahı anne babanın görevleri</li>
+          </ul>
+          <div style="margin-top:12px;padding:12px;border-radius:12px;background:var(--gold-soft);border:1px solid #fde68a;font-size:13px;color:#78350f;">
+            <strong>⚠️ PDR Etik &amp; Pedagojik Not:</strong> Yüksek başarılı öğrencilerde sıralamayı herkese açık paylaşmak yerine <strong>bireysel gelişim ("Kendimin Rekorunu Kırıyorum")</strong> ödüllendirilir; program gönüllülük esasıyla yürütülür.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+    const $ = id => document.getElementById(id);
+
+    // --- 40 SLAYTLIK "450'DEN 490'A" SUNUM VERİSİ ---
+    const SLIDES = [
+      { p:'Bölüm 1 · Açılış', tag:'Kapak', t:'450’den 490’a: Başarılı Öğrencilerin Yaptığı 10 Kritik Hata', b:'<ul><li><strong>Slogan:</strong> İyi olmakla yetinme, potansiyelini keşfet!</li><li>Bu 40 dakikalık oturumda sadece dinlemeyeceksin; testler çözecek, oylamalara katılacak ve kendi zirve stratejini yazacaksın.</li></ul>', n:'Öğrencileri enerjiyle karşılayın. Bu sunumun "ders çalış" nasihati değil, performans stratejisi olduğunu vurgulayın.' },
+      { p:'Bölüm 1 · Açılış', tag:'Canlı Oylama', t:'Isınma Oylaması: Sence 450 ile 490 Arasındaki En Büyük Fark Ne?', b:'<ul><li><strong>A)</strong> Günde 6 saat daha fazla çalışmak</li><li><strong>B)</strong> Daha zor kaynaklar çözmek</li><li><strong>C)</strong> Basit ve tekrarlayan hataları sıfırlamak</li><li><strong>D)</strong> Sadece zekâ farkı</li></ul>', inter:'🗳️ <strong>Sınıf Oylaması:</strong> Eller havaya! Çoğunluk hangisini seçti? Doğru yanıt: <strong>C — Küçük hataları yönetmek!</strong>', n:'30 saniye el kaldırma oylaması yaptırın.' },
+      { p:'Bölüm 1 · Açılış', tag:'Gerçek Matematik', t:'40 Puan Aslında Kaç Soru Demek?', b:'<ul><li>LGS’de 450 puandan 490 puana çıkmak için 50 yeni konu öğrenmen gerekmez.</li><li>Çoğu zaman sadece <strong>5–6 dikkat/okuma hatasını</strong> düzeltmek seni %5’ten %1’in içine taşır!</li><li>Her 1 matematik veya fen sorusu ≈ 4–4,5 puan değerindedir.</li></ul>', n:'Hedefi öğrencinin gözünde ulaşılabilir hâle getirin.' },
+      { p:'Bölüm 1 · Açılış', tag:'Stroop Testi', t:'Beyin Isınması: Stroop Dikkat Testi!', b:'<p>Aşağıdaki kelimeleri <strong>OKUMA</strong>; sadece yazıldıkları <strong>RENGİ</strong> sesli söyle!</p><div style="font-size:24px;font-weight:900;letter-spacing:2px;margin:12px 0;"><span style="color:#dc2626">MAVİ</span> &nbsp; <span style="color:#2563eb">YEŞİL</span> &nbsp; <span style="color:#16a34a">KIRMIZI</span> &nbsp; <span style="color:#d97706">MOR</span> &nbsp; <span style="color:#761c4c">SARI</span></div>', inter:'⚡ <strong>Ders:</strong> Beynimiz otomatik pilota geçtiğinde gördüğünü değil, alışık olduğunu okur. Sınavdaki "değildir / ulaşılamaz" tuzakları tam olarak böyle çalışır!', n:'Sınıfa hep birlikte yüksek sesle 10 saniye okutun.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #1', t:'1. Hata: Bildiğin Soruyu Hızlı Okuyup Kaybetmek', b:'<ul><li>Başarılı öğrencilerin en çok net kaybettiği yer zor sorular değil, <strong>"Bu çok kolay!"</strong> dedikleri sorulardır.</li><li>Beyin kolay soruda gardını indirir ve olumsuz kökü (<em>değildir, olamaz, yanlıştır</em>) atlar.</li></ul>', n:'"Kolay soruda yanlış yapınca ne hissediyorsun?" diye sorun.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #1', t:'Çözüm: 2 Saniyelik "Kök Çizme" Kuralı', b:'<ul><li>Soru kökündeki anahtar kelimeyi mutlaka <strong>yuvarlak içine al</strong>.</li><li>Cevabı işaretledikten sonra şıkkı değil, <strong>sorunun son cümlesini</strong> 1 saniye tekrar kontrol et.</li></ul>', n:'Kalem kullanmayan göz, sınavda mutlaka hata yapar.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Süreli Yarışma', t:'15 Saniyelik Dikkat Yarışması!', b:'<p>Aşağıdaki cümlede kaç tane <strong>"F"</strong> harfi var? Sadece 15 saniyen var!</p><div style="padding:12px;background:#fff;border:1.5px solid #761c4c;border-radius:10px;font-size:18px;font-weight:700;">"FARKLI FİKİRLERİN FAYDASI, FARKINA VARILAN FIRSATLARIN FAZLALIĞINDADIR."</div>', inter:'🔍 <strong>Kontrol Et:</strong> Saydın mı? Tam <strong>7 adet F</strong> harfi var! Hızlı okuyanların yarısı 5 veya 6 sayar.', n:'15 saniye tutup cevapları alın.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #2', t:'2. Hata: Tek Bir Soruya İnat Edip 6 Dakika Kaybetmek', b:'<ul><li>"Ben bu konuyu biliyorum, bunu kesin çözmeliyim!" inadı sınavın en pahalı hatasıdır.</li><li>1 zor soruda harcadığın 6 dakika, arkadaki <strong>3 kolay soruyu</strong> çalar.</li></ul>', n:'İnat etmek değil, stratejik geçmek şampiyonluktur.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #2', t:'Çözüm: 90 Saniye & Turlama Tekniği', b:'<ul><li>Bir soruda <strong>90 saniye</strong> içinde çözüm yolu görünmediyse yanına büyük bir <strong>★</strong> koy ve hemen geç!</li><li>1. turda tüm yapılabilir soruları topla; 2. turda yıldızlı sorulara taze beyinle dön.</li></ul>', n:'Turlama tekniğiyle dönülen soruların %60’ı ikinci bakışta çözülür.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #3', t:'3. Hata: Deneme Sonrası Sadece Nete Bakıp Kitapçığı Kapatmak', b:'<ul><li>Netine bakıp sevinmek veya üzülmek seni geliştirmez.</li><li>Aynı hatayı 3 deneme üst üste yapıyorsan, sorun bilgi değil <strong>analiz eksikliğidir</strong>.</li></ul>', n:'Deneme sınavı yargılama değil, röntgendir.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #3', t:'Çözüm: Yanlış Dedektifi Ol! (6 Hata Etiketi)', b:'<ul><li>Her yanlışının yanına şu 6 etiketten birini yaz: <strong>Bilgi · Dikkat · İşlem · Okuma · Zaman · Cevap Değiştirme</strong>.</li><li>Hangi etiket en çoksa, o hafta sadece ona odaklan.</li></ul>', n:'Bu sayfadaki "Yanlış Dedektifleri" aracını öğrencilere gösterin.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #4', t:'4. Hata: İlk Doğru Cevabı Şüpheyle Yanlışa Çevirmek', b:'<ul><li>Araştırmalar gösteriyor: Somut bir işlem hatası bulmadan sadece "Acaba B miydi?" diye değiştirilen cevapların <strong>%70’i yanlışa döner</strong>.</li></ul>', n:'"Cevap değiştirip pişman olanlar el kaldırsın!" deyin.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #4', t:'Çözüm: Mahkeme Kuralı', b:'<ul><li>Bir şıkkı değiştirmek için elinde <strong>somut kanıt</strong> (işlem hatası, kaçırılan kelime) olmalıdır.</li><li>Kanıt yoksa ilk kararın geçerlidir!</li></ul>', n:'Şüphe kanıt değildir.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Optik İllüzyon', t:'Algı Testi: Gözümüz Bizi Nasıl Yanıltır?', b:'<p>Aşağıdaki iki yatay çizgiden hangisi daha uzun görünüyor?</p><svg viewBox="0 0 320 100" width="320" height="100"><line x1="60" y1="30" x2="220" y2="30" stroke="#761c4c" stroke-width="4"/><polyline points="45,18 60,30 45,42" fill="none" stroke="#761c4c" stroke-width="3"/><polyline points="235,18 220,30 235,42" fill="none" stroke="#761c4c" stroke-width="3"/><line x1="60" y1="75" x2="220" y2="75" stroke="#0f766e" stroke-width="4"/><polyline points="75,63 60,75 75,87" fill="none" stroke="#0f766e" stroke-width="3"/><polyline points="205,63 220,75 205,87" fill="none" stroke="#0f766e" stroke-width="3"/></svg>', inter:'👁️ <strong>Gerçek:</strong> İki çizgi de birebir <strong>160 px</strong> uzunluğunda! Sınavda çeldirici şekiller de gözünü böyle yanıltır — her zaman veriye ve ölçüme güven.', n:'Müller-Lyer illüzyonu ile görsel çeldiricileri anlatın.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #5', t:'5. Hata: Sadece Sevdiğin Dersleri Çözmek', b:'<ul><li>Matematikte 19 net yapıp Türkçe paragrafı veya İnkılap’ı ihmal etmek gizli puan kaybıdır.</li><li>Zirve öğrencisi güçlü dersini korur ama <strong>en zayıf halkasını</strong> büyütür.</li></ul>', n:'Zincir en zayıf halkası kadar güçlüdür.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #5', t:'Çözüm: 60 / 40 Denge Kuralı', b:'<ul><li>Haftalık çalışma sürenin <strong>%60’ını</strong> gelişime açık derslere, <strong>%40’ını</strong> güçlü derslerde hız ve form korumaya ayır.</li></ul>', n:'KapsaRota çalışma programının bu ağırlığı otomatik kurduğunu belirtin.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #6', t:'6. Hata: İşlemleri Zihinden Yapıp İşlem Hatası Vermek', b:'<ul><li>"Zaman kazanayım" diye zihinden yapılan her 4 işlemden 1’inde işaret (+/-) veya sadeleştirme hatası çıkar.</li></ul>', n:'Kağıda yazmak zaman kaybı değil, sigortadır.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #6', t:'Çözüm: Temiz Alan + Altı Çizili Ara Sonuç', b:'<ul><li>Her işlem adımını soru boşluğuna düzenli yaz; bulduğun ara sonucu daire içine al.</li><li>Negatif işaretleri ve birimleri (cm/m, dk/sn) daima yaz.</li></ul>', n:'Düzenli yazım geri dönüp kontrol etmeyi 3 kat hızlandırır.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #7', t:'7. Hata: Dopamin Tuzağı (Ders Arasında Telefon)', b:'<ul><li>10 dakikalık molada kısa video izlemek beyni dinlendirmez; aksine odaklanmayı <strong>20 dakika daha</strong> bozar.</li></ul>', n:'Telefonu molada açmak beyni yormaya devam etmektir.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #7', t:'Çözüm: Ekransız Mola & Başka Oda Kuralı', b:'<ul><li>Çalışırken telefonun sessizde bile olsa masada durması dikkati %15–20 düşürür.</li><li>Telefon başka odada; mola ise su, esneme ve pencereden uzağa bakma zamanı!</li></ul>', n:'7 Günlük Dijital Detoks projesinden bahsedin.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #8', t:'8. Hata: Uykudan Çalıp Gece Geç Saatlere Kadar Çalışmak', b:'<ul><li>Beyin gün içinde öğrendiklerini <strong>uykuda</strong> uzun süreli belleğe kaydeder.</li><li>6 saat uyuyan bir öğrenci, ertesi gün dikkat hatalarını 2 katına çıkarır.</li></ul>', n:'Uyku tembellik değil, beynin kaydet butonudur.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #8', t:'Çözüm: 8 Saatlik Şampiyon Uykusu', b:'<ul><li>Her gün aynı saatte yatıp kalkmak, sınav sabahı zihninin en berrak modda açılmasını sağlar.</li></ul>', n:'Son 30 günde uyku saati LGS sabahına göre ayarlanmalıdır.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #9', t:'9. Hata: Mükemmeliyetçilik Tuzağı ("1 Yanlış = Her Şey Bitti")', b:'<ul><li>"İlk 2 soruda takıldım, bu sınav berbat geçti!" düşüncesi geri kalan 88 soruyu sabote eder.</li><li>En yüksek puanlı öğrenciler bile sınavda takıldıkları sorularla karşılaşır.</li></ul>', n:'Bu slaytta özellikle yüksek başarılı öğrencilerin kırılganlığına dokunun.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #9', t:'Çözüm: "Sıradaki Soru Yeni Bir Maçtır"', b:'<ul><li>Her soru bağımsızdır. Bir önceki soruyu kapatıp nefes al: <strong>4 sn al – 4 sn tut – 4 sn ver</strong>.</li></ul>', n:'Sınıfla birlikte 1 tur 4-4-4 nefesi yaptırın.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Hata #10', t:'10. Hata: Yardım İstemekten Çekinmek', b:'<ul><li>Başarılı öğrenciler bazen "Bunu nasıl bilmiyorum derler" diye soru sormaktan veya rehberlik desteği almaktan çekinir.</li></ul>', n:'Yardım istemek zayıflık değil, hızlanmaktır.' },
+      { p:'Bölüm 2 · 10 Kritik Hata', tag:'Çözüm #10', t:'Çözüm: Güçlü Destek Ağı (Öğretmen + PDR + Akran)', b:'<ul><li>Anlamadığın soruyu aynı gün sor; kaygın arttığında okul rehberlik servisiyle paylaş.</li></ul>', n:'Okul PDR servisinin her zaman açık olduğunu hatırlatın.' },
+      { p:'Bölüm 3 · Öğrenme Bilimi', tag:'Aktif Hatırlama', t:'Beynini 2 Kat Verimli Kullan: Aktif Hatırlama', b:'<ul><li>Defteri 5 kez okumak yerine, defteri kapatıp <strong>boş bir kâğıda hatırladıklarını yazmak</strong> öğrenmeyi 2 kat kalıcı kılar.</li></ul>', n:'Feynman tekniğini kısaca örneklendirin.' },
+      { p:'Bölüm 3 · Öğrenme Bilimi', tag:'Aralıklı Tekrar', t:'Unutma Eğrisini Kır: 1 – 3 – 7 – 21 Kuralı', b:'<ul><li>Yeni öğrendiğin bir konuyu <strong>1. gün, 3. gün, 7. gün ve 21. gün</strong> 10’ar dakika tekrar edersen sınava kadar unutmazsın.</li></ul>', n:'Kısa ve aralıklı tekrar, tek seferde 3 saat ezberden iyidir.' },
+      { p:'Bölüm 3 · Öğrenme Bilimi', tag:'Sürpriz Soru', t:'Sürpriz Mantık Sorusu!', b:'<p>Bir gölde nilüfer yaprakları her gün 2 katına çıkıyor. Gölün tamamı <strong>30 günde</strong> doluyorsa, gölün <strong>YARISI</strong> kaçıncı günde dolmuştur?</p>', inter:'💡 <strong>Cevap:</strong> 15 değil — <strong>29. günde!</strong> (Çünkü 29. günde yarısı dolarsa, 30. günde 2 katına çıkıp tamamı dolar.) Acele cevap verme, mantığı kontrol et!', n:'Öğrencilerin çoğunun 15 demesi harika bir farkındalık anı yaratır.' },
+      { p:'Bölüm 3 · Öğrenme Bilimi', tag:'Zaman Yönetimi', t:'Sözel ve Sayısalda İdeal Süre Dağılımı', b:'<ul><li><strong>Sözel (75 dk · 50 soru):</strong> Türkçe 35–38 dk, İnkılap 12 dk, Din 10 dk, İngilizce 10 dk + 5 dk kontrol.</li><li><strong>Sayısal (80 dk · 40 soru):</strong> Fen 32–35 dk, Matematik 40–43 dk + 5 dk yıldızlı sorular.</li></ul>', n:'Her öğrencinin kendi denemelerinde en verimli sırayı test etmesini söyleyin.' },
+      { p:'Bölüm 4 · Kriz & Senaryolar', tag:'Senaryo #1', t:'Gerçek Senaryo: İlk 3 Matematik Sorusu Çözülmedi!', b:'<ul><li><strong>Yanlış tepki:</strong> Panikleyip 10 dakika 1. soruda takılmak.</li><li><strong>Şampiyon tepkisi:</strong> 3 soruya yıldız koy, 4. sorudan temiz başla; moralin yerine gelince geri dön!</li></ul>', n:'Senaryoyu sınıfa canlandırabilirsiniz.' },
+      { p:'Bölüm 4 · Kriz & Senaryolar', tag:'Senaryo #2', t:'Gerçek Senaryo: Yanındaki Çok Hızlı Sayfa Çeviriyor!', b:'<ul><li>Hızlı sayfa çevirmek doğru çözdüğü anlamına gelmez — belki boş bırakıyordur!</li><li>Senin tek rakibin <strong>kendi süren ve kendi kitapçığındır</strong>.</li></ul>', n:'Dış uyaranlara kulak kapatma becerisi.' },
+      { p:'Bölüm 4 · Kriz & Senaryolar', tag:'Senaryo #3', t:'Gerçek Senaryo: Optik Formda Kaydırma Şüphesi!', b:'<ul><li>Her <strong>sayfa sonunda</strong> (veya her 5 soruda bir) kodlama yapmak kaydırma riskini sıfırlar.</li><li>Sona bırakılan toplu kodlama en tehlikeli alışkanlıktır.</li></ul>', n:'Sayfa sonu kodlama alışkanlığını denemelerde başlatın.' },
+      { p:'Bölüm 4 · Kriz & Senaryolar', tag:'Sınav Psikolojisi', t:'Başarım Düştüğünde Ne Yapmalıyım?', b:'<ul><li>Hiçbir başarı grafiği dümdüz yukarı çıkmaz; düşüşler <strong>normal ve geçicidir</strong>.</li><li>Düşük netin ertesi günü kendine şunu sor: "Bu deneme bana hangi eksiğimi hediye etti?"</li></ul>', n:'Akademik dayanıklılık vurgusu.' },
+      { p:'Bölüm 4 · Kriz & Senaryolar', tag:'Hedef Vizyonu', t:'Hayalimdeki Lise: Neden Orayı İstiyorum?', b:'<ul><li>Sadece puanı yüksek olduğu için değil; <strong>ortamı, arkadaşlığı, projeleri ve geleceğin</strong> için hedef koy.</li><li>Hedefin ne kadar netse, sabah masaya oturmak o kadar kolaylaşır.</li></ul>', n:'Öğrencilere hayallerindeki liseyi söyletin.' },
+      { p:'Bölüm 5 · Zirve Planı', tag:'Son 100 Gün', t:'Son 100 Gün Altın Stratejisi', b:'<ul><li>Konu eksiklerini kapat, <strong>branş denemelerine</strong> geç ve haftalık 1 tam sınav provası yap.</li><li>Yanlış defterini her Pazar 20 dakika gözden geçir.</li></ul>', n:'Mart–Nisan döneminin yol haritası.' },
+      { p:'Bölüm 5 · Zirve Planı', tag:'Son 30 Gün', t:'Son 30 Gün: Performansı Koruma Modu', b:'<ul><li>Yeni ve aşırı zor kaynaklara değil, <strong>MEB örnek soruları ve çıkmış sorulara</strong> odaklan.</li><li>Uyku, kahvaltı ve sınav saati (09:30) provasını oturt.</li></ul>', n:'Tükenmişliği önleme dönemi.' },
+      { p:'Bölüm 5 · Zirve Planı', tag:'Kendine Söz', t:'Gelecekteki Kendime Tek Cümle', b:'<ul><li>Defterine şu cümleyi tamamlayarak yaz: <strong>"Bugünden itibaren şu tek alışkanlığımı değiştiriyorum: …"</strong></li><li>Unutma: Büyük farkları her gün tekrarlanan küçük disiplinler yaratır.</li></ul>', n:'1 dakika sessiz yazma süresi verin.' },
+      { p:'Bölüm 5 · Zirve Planı', tag:'Değer Vurgusu', t:'Sınavdan Daha Büyük Olan Şey: Senin Kişiliğin', b:'<ul><li>LGS önemli bir basamaktır ama senin <strong>değerini, karakterini ve geleceğini</strong> tek başına belirlemez.</li><li>Kendine şefkatli, çabana saygılı ol!</li></ul>', n:'Sıcak ve güven verici kapanış mesajı.' },
+      { p:'Bölüm 5 · Zirve Planı', tag:'Kapanış', t:'🚀 Zirve Yolculuğun Şimdi Başlıyor!', b:'<ul><li><strong>1. Adım:</strong> Bugün son 3 denemenle "Yanlış Dedektifleri" analizini yap.</li><li><strong>2. Adım:</strong> 360° LGS Performans Karneni doldur ve aylık hedefini belirle.</li><li><strong>Slogan:</strong> İyi olmakla yetinme, potansiyelini keşfet!</li></ul>', n:'Alkışla oturumu sonlandırın ve çalışma kartlarını dağıtın.' }
+    ];
+
+    let curSlide = 0;
+    function renderSlide() {
+      const s = SLIDES[curSlide];
+      $('slCounter').textContent = `SLAYT ${curSlide + 1} / ${SLIDES.length}`;
+      $('slPart').textContent = s.p;
+      $('slTag').textContent = s.tag;
+      $('slTitle').textContent = s.t;
+      $('slBody').innerHTML = s.b;
+      if (s.inter) { $('slInter').style.display = 'block'; $('slInter').innerHTML = s.inter; }
+      else { $('slInter').style.display = 'none'; }
+      $('slNote').innerHTML = '<strong>🎙️ Rehber Öğretmen Notu:</strong> ' + s.n;
+      $('slBar').style.width = Math.round(((curSlide + 1) / SLIDES.length) * 100) + '%';
+    }
+    function nextSlide() { curSlide = (curSlide + 1) % SLIDES.length; renderSlide(); }
+    function prevSlide() { curSlide = (curSlide - 1 + SLIDES.length) % SLIDES.length; renderSlide(); }
+    $('btnSlNext').onclick = nextSlide;
+    $('btnSlPrev').onclick = prevSlide;
+    $('fsNext').onclick = nextSlide;
+    $('fsPrev').onclick = prevSlide;
+    $('btnSlFs').onclick = () => { $('slideStage').classList.add('fs'); $('fsNav').style.display = 'flex'; };
+    $('fsClose').onclick = () => { $('slideStage').classList.remove('fs'); $('fsNav').style.display = 'none'; };
+    document.addEventListener('keydown', e => {
+      if ($('tab-slides').classList.contains('active')) {
+        if (e.key === 'ArrowRight') nextSlide();
+        else if (e.key === 'ArrowLeft') prevSlide();
+        else if (e.key === 'Escape') { $('slideStage').classList.remove('fs'); $('fsNav').style.display = 'none'; }
+      }
+    });
+    $('btnSlPrintAll').onclick = () => {
+      const w = window.open('', '_blank', 'width=920,height=720');
+      if (!w) { window.print(); return; }
+      const body = SLIDES.map((s, i) =>
+        `<div style="border:1px solid #d9bfd0;border-radius:10px;padding:12px 14px;margin-bottom:10px;page-break-inside:avoid;">
+          <div style="font-size:11px;font-weight:700;color:#761c4c;">SLAYT ${i + 1} / ${SLIDES.length} · ${s.p} (${s.tag})</div>
+          <h2 style="margin:4px 0 6px;font-size:16px;color:#541135;">${s.t}</h2>
+          <div>${s.b}</div>
+          ${s.inter ? `<div style="margin-top:6px;padding:8px;background:#ecfdf5;border-radius:8px;font-size:12.5px;">${s.inter}</div>` : ''}
+          <div style="margin-top:6px;font-size:12px;color:#78350f;"><strong>Not:</strong> ${s.n}</div>
+        </div>`
+      ).join('');
+      w.document.write(`<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>450'den 490'a — 40 Slaytlık LGS Zirve Sunumu</title><style>body{font-family:Arial,sans-serif;margin:20px;color:#221420;font-size:13px}h1{color:#761c4c;border-bottom:2px solid #761c4c;padding-bottom:6px}</style></head><body><h1>LGS Zirve Akademisi 2027 — 450'den 490'a (40 Slayt)</h1>${body}</body></html>`);
+      w.document.close();
+      setTimeout(() => { try { w.focus(); w.print(); } catch (_) {} }, 250);
+    };
+
+    // --- YANLIŞ DEDEKTİFLERİ ---
+    function runErrAnalysis() {
+      const items = [
+        { k:'Bilgi Eksikliği', v:Number($('errBilgi').value)||0, fix:'Konu özetini 15 dk aktif hatırlama ile tekrar et ve 20 temel soru çöz.' },
+        { k:'Dikkat Hatası', v:Number($('errDikkat').value)||0, fix:'Soru kökündeki anahtar kelimeleri mutlaka yuvarlak içine al; 2 sn son kontrol uygula.' },
+        { k:'İşlem Hatası', v:Number($('errIslem').value)||0, fix:'Zihinden işlem yapma; ara sonuçları düzenli yazıp daire içine al.' },
+        { k:'Soruyu Yanlış Okuma', v:Number($('errOkuma').value)||0, fix:'Kalem ucuyla takip ederek oku; olumsuz kökleri (değildir/olamaz) işaretle.' },
+        { k:'Zaman Yetersizliği', v:Number($('errZaman').value)||0, fix:'90 saniye + Turlama Tekniğini uygula; takıldığın soruya yıldız koyup geç.' },
+        { k:'Gereksiz Cevap Değiştirme', v:Number($('errDegis').value)||0, fix:'Mahkeme Kuralı: Somut işlem/okuma kanıtı olmadan ilk cevabını değiştirme.' }
+      ].sort((a,b) => b.v - a.v);
+      const tot = items.reduce((s,x)=>s+x.v,0);
+      $('errPlanOut').innerHTML = `<strong>Toplam Analiz Edilen Yanlış: ${tot}</strong><br>` +
+        `<strong>1. Öncelik (${items[0].k} · ${items[0].v} yanlış):</strong> ${items[0].fix}<br>` +
+        `<strong>2. Öncelik (${items[1].k} · ${items[1].v} yanlış):</strong> ${items[1].fix}`;
+    }
+    $('btnAnalyzeErr').onclick = runErrAnalysis;
+    runErrAnalysis();
+
+    // --- 1.440 DAKİKA ZAMAN ANALİZİ ---
+    function calcTime() {
+      const u = Number($('tmUyku').value)||0, o = Number($('tmOkul').value)||0, d = Number($('tmDers').value)||0, t = Number($('tmTel').value)||0, r = Number($('tmDinlen').value)||0;
+      const used = u + o + d + t + r;
+      const diff = 1440 - used;
+      $('tmOut').innerHTML = `<strong>Toplam Dağıtılan:</strong> ${used} / 1.440 dk · <strong>Kalan / Kayıp Süre:</strong> ${diff >= 0 ? diff + ' dk boşta' : Math.abs(diff) + ' dk aşım!'}<br>` +
+        (t > 90 ? `⚠️ <strong>Keşif:</strong> Günde ${t} dk telefon/ekran = haftada <strong>${Math.round(t*7/60)} saat</strong>! Bunun sadece yarısını geri kazansan haftada +${Math.round(t*3.5/60)} saat kazanırsın.` : '✅ Ekran süren dengeli görünüyor; verimli ders bloklarını koru!');
+    }
+    ['tmUyku','tmOkul','tmDers','tmTel','tmDinlen'].forEach(id => $(id).addEventListener('input', calcTime));
+    calcTime();
+
+    // --- SINAVDA BAŞIMA GELİRSE ---
+    const CRISES = [
+      { q:'İlk 5 matematik sorusunu çözemedin!', a:'Panik yok: 5’ine de ★ koy, 6. sorudan temiz başla. 10 kolay soru çözünce zihnin açılacak, sonra yıldızlılara dön!' },
+      { q:'Yanındaki öğrenci sayfaları senden çok hızlı çeviriyor!', a:'Hız doğruluk demek değildir. Kendi kitapçığına odaklan ve 4-4-4 nefesiyle ritmini koru.' },
+      { q:'Bir soruda 8 dakika kaybettiğini fark ettin!', a:'Hemen kalemi bırakıp 3 saniye nefes al, soruya ★ koy ve geç. Kalan sorularda 90 sn kuralıyla süreyi telafi et.' },
+      { q:'Optik formda kaydırma yaptığını fark ettin!', a:'Derin nefes al; silgiyle acele etmeden sadece kayan bloğu düzelt. Bundan sonra her sayfa sonunda kodla.' },
+      { q:'Sınav sırasında kalbin hızla çarpmaya başladı!', a:'Omuzlarını serbest bırak, ayaklarını yere sağlam bas ve 3 kez 4 sn al – 4 sn tut – 4 sn ver nefesini uygula.' },
+      { q:'En güvendiğin derste zorlandın!', a:'Bu sınav herkes için zor olabilir. Zorluk ortalamayı aşağı çeker; sakin kalan kazanır!' }
+    ];
+    let cIdx = 0;
+    function drawCrisis() {
+      const c = CRISES[cIdx % CRISES.length]; cIdx++;
+      $('crisisCardBox').innerHTML = `<strong style="color:var(--plum-dark);font-size:16px;">🎭 Senaryo: ${c.q}</strong><details style="margin-top:8px;color:var(--teal);font-weight:700;"><summary style="cursor:pointer;">Şampiyon Çözümünü Gör ▾</summary><p style="margin:6px 0 0;color:var(--ink);font-weight:500;">${c.a}</p></details>`;
+    }
+    $('btnDrawCrisis').onclick = drawCrisis;
+    drawCrisis();
+
+    // --- LGS ESCAPE ROOM (5 AŞAMA) ---
+    const ESC_LOCKS = [
+      { title:'Kilit 1 · Paragraf Şifresi', q:'"Başarı, yetenekten çok sürekliliğin ödülüdür." cümlesinde vurgulanan temel kavram hangisidir?', opts:['A) Şans','B) Disiplinli devamlılık','C) Hızlı okumak','D) Çok kaynak almak'], ok:1 },
+      { title:'Kilit 2 · Matematiksel Mantık', q:'Bir öğrenci 3 denemede sırasıyla 74, 78 ve 82 net yaptı. Aynı artışla 5. denemede kaç net yapar?', opts:['A) 86','B) 88','C) 90','D) 92'], ok:2 },
+      { title:'Kilit 3 · Görsel Dikkat', q:'Soru kökünde "Aşağıdakilerden hangisine ULAŞILAMAZ?" yazıyorsa ilk yapman gereken nedir?', opts:['A) Hemen A şıkkını işaretlemek','B) ULAŞILAMAZ kelimesini yuvarlak içine almak','C) Paragrafı okumadan geçmek','D) Şıkları rastgele elemek'], ok:1 },
+      { title:'Kilit 4 · Zaman Yönetimi', q:'Sayısal bölümde bir soruda 90 saniye geçmesine rağmen çözüm yolu görünmedi. Ne yaparsın?', opts:['A) 5 dk daha inat ederim','B) Yanına ★ koyar, diğer soruya geçerim','C) Sınavı bırakırım','D) Rastgele işaretlerim'], ok:1 },
+      { title:'Kilit 5 · Kriz Anında Doğru Karar', q:'Deneme sonucun 5 net düştü. Zirve öğrencisinin ilk adımı nedir?', opts:['A) Kitapçığı çöpe atmak','B) Kendini arkadaşlarıyla kıyaslamak','C) Yanlışları 6 hata türüne ayırıp Hata Önleme Planı yapmak','D) 1 hafta ders çalışmayı bırakmak'], ok:2 }
+    ];
+    let escStep = 0;
+    function renderEscape() {
+      if (escStep >= ESC_LOCKS.length) {
+        $('escStatus').textContent = '🏆 5 / 5 Kilit Açıldı!';
+        $('escStage').innerHTML = `<h3 style="margin-top:0;color:var(--teal);">🎉 Tebrikler! LGS Escape Room’dan Başarıyla Çıktın!</h3><p>5 aşamalı strateji kilidinin tamamını açtın. Sınavda da aynı soğukkanlılıkla ilerleyeceksin!</p><button type="button" class="btn" id="btnEscReplay">🔄 Tekrar Oyna</button>`;
+        $('btnEscReplay').onclick = () => { escStep = 0; renderEscape(); };
+        return;
+      }
+      const lk = ESC_LOCKS[escStep];
+      $('escStatus').textContent = `Kilit ${escStep + 1} / ${ESC_LOCKS.length}`;
+      $('escStage').innerHTML = `<strong style="color:var(--plum-dark);font-size:16px;">${lk.title}</strong><p style="font-size:15px;">${lk.q}</p><div style="display:grid;gap:8px;">` +
+        lk.opts.map((o, i) => `<button type="button" class="btn sec" data-esc="${i}" style="justify-content:flex-start;">${o}</button>`).join('') +
+        `</div><div id="escMsg" style="margin-top:10px;font-weight:700;"></div>`;
+      $('escStage').querySelectorAll('[data-esc]').forEach(b => {
+        b.onclick = () => {
+          if (Number(b.dataset.esc) === lk.ok) {
+            $('escMsg').style.color = '#15803d';
+            $('escMsg').textContent = '✅ Kilit açıldı! Sonraki odaya geçiliyor...';
+            setTimeout(() => { escStep++; renderEscape(); }, 550);
+          } else {
+            $('escMsg').style.color = '#b91c1c';
+            $('escMsg').textContent = '❌ Yanlış şifre! İpucunu tekrar düşün ve yeniden dene.';
+          }
+        };
+      });
+    }
+    renderEscape();
+
+    // --- 360° LGS PERFORMANS KARNESİ ---
+    const KN_ROWS = [
+      { d:'Türkçe', m:20, cur:17, trg:19 },
+      { d:'Matematik', m:20, cur:15, trg:18 },
+      { d:'Fen Bilimleri', m:20, cur:18, trg:20 },
+      { d:'T.C. İnkılap Tarihi', m:10, cur:9, trg:10 },
+      { d:'Din Kültürü', m:10, cur:9, trg:10 },
+      { d:'İngilizce', m:10, cur:9, trg:10 }
+    ];
+    function renderKarne() {
+      $('knTbody').innerHTML = KN_ROWS.map((r, i) => `<tr>
+        <td><strong>${r.d}</strong></td><td>${r.m}</td>
+        <td><input type="number" data-knc="${i}" min="0" max="${r.m}" step="0.25" value="${r.cur}" style="max-width:90px;" /></td>
+        <td><input type="number" data-knt="${i}" min="0" max="${r.m}" step="0.25" value="${r.trg}" style="max-width:90px;" /></td>
+        <td id="knd-${i}"><strong>+${(r.trg - r.cur).toFixed(1).replace(/\.0$/,'')} Net</strong></td>
+      </tr>`).join('');
+      function updKn() {
+        let tc = 0, tt = 0;
+        KN_ROWS.forEach((r, i) => {
+          const c = Number($('knTbody').querySelector(`[data-knc="${i}"]`).value) || 0;
+          const t = Number($('knTbody').querySelector(`[data-knt="${i}"]`).value) || 0;
+          tc += c; tt += t;
+          const diff = t - c;
+          $('knd-' + i).innerHTML = `<strong style="color:${diff > 0 ? '#761c4c' : '#15803d'};">${diff > 0 ? '+' : ''}${diff.toFixed(1).replace(/\.0$/,'')} Net</strong>`;
+        });
+        $('knSummary').textContent = `Toplam Mevcut: ${tc.toFixed(1).replace(/\.0$/,'')} / 90 Net  ·  Hedef: ${tt.toFixed(1).replace(/\.0$/,'')} / 90 Net  ·  Kapanacak Fark: +${Math.max(0, tt - tc).toFixed(1).replace(/\.0$/,'')} Net`;
+      }
+      $('knTbody').querySelectorAll('input').forEach(inp => inp.addEventListener('input', updKn));
+      updKn();
+    }
+    renderKarne();
+
+    // --- TABS ---
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + b.dataset.tab));
+      };
+    });
+    renderSlide();
+  })();
+  </script>
+</body>
+</html>
