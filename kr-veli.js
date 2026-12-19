@@ -132,7 +132,7 @@ async function derive(priv,pub){
 }
 function groupPanel(){
  const panel=document.createElement('section');
- panel.innerHTML='<h3>Sınıf için tek bağlantı</h3><p>Aynı bağlantıyı tüm velilere gönderin. Her veli kendi hesabıyla giriş yapar. Bağlantı iletilirse başka kişiler de kayıt gönderebilir. Planınıza aktarmadan önce öğrenciyi doğrulayın.</p><button id="v-group">Grup bağlantısı oluştur</button><input hidden readonly id="v-groupurl" aria-label="Grup bağlantısı"><button hidden id="v-copy">Grup bağlantısını kopyala</button><button hidden id="v-backup">Öğretmen anahtarını yedekle</button><details><summary>Başka cihazda kayıtları aç</summary><p>Özel anahtarınızı sadece kendi cihazınıza yükleyin. Yedek dosyasını velilere göndermeyin.</p><input type="file" id="v-restore" accept=".json"></details><p>Özel anahtar bu tarayıcıda saklanır. Tarayıcı verilerini silmeden önce yedekleyin. Anahtar olmadan sonuçları okuyamazsınız.</p>';
+ panel.innerHTML='<h3>Sınıf için tek bağlantı</h3><p>Aynı bağlantıyı tüm velilere gönderin. Veli giriş yapmadan formu doldurur. Bağlantı iletilirse başka kişiler de kayıt gönderebilir. Planınıza aktarmadan önce öğrenciyi doğrulayın.</p><button id="v-group">Grup bağlantısı oluştur</button><input hidden readonly id="v-groupurl" aria-label="Grup bağlantısı"><button hidden id="v-copy">Grup bağlantısını kopyala</button><button hidden id="v-backup">Öğretmen anahtarını yedekle</button><details><summary>Başka cihazda kayıtları aç</summary><p>Özel anahtarınızı sadece kendi cihazınıza yükleyin. Yedek dosyasını velilere göndermeyin.</p><input type="file" id="v-restore" accept=".json"></details><p>Özel anahtar bu tarayıcıda saklanır. Tarayıcı verilerini silmeden önce yedekleyin. Anahtar olmadan sonuçları okuyamazsınız.</p>';
  $('body').prepend(panel);
  function display(pair){
   $('group').hidden=true;
@@ -142,7 +142,7 @@ function groupPanel(){
  }
  if(navigator.share){
   const share=act('Gruba gönder',async()=>{
-   try{await navigator.share({title:'KapsaRota veli girişi',text:'Değerli velilerimiz, 8. sınıf deneme sonuçlarını ve yazılı notlarını her öğrencimiz için kendi hesabınızla buradan girebilirsiniz. Kod gerekmiyor.',url:$('groupurl').value})}catch(e){if(e.name!=='AbortError')info('Grup bağlantısını kopyalayıp paylaşabilirsiniz.')}
+   try{await navigator.share({title:'KapsaRota veli girişi',text:'Değerli velilerimiz, 8. sınıf deneme sonuçlarını ve yazılı notlarını her öğrencimiz için üyelik gerekmeden buradan girebilirsiniz. Kod gerekmiyor.',url:$('groupurl').value})}catch(e){if(e.name!=='AbortError')info('Grup bağlantısını kopyalayıp paylaşabilirsiniz.')}
   });
   share.id='v-share';share.hidden=true;$('copy').after(share);
  }
@@ -152,7 +152,7 @@ function groupPanel(){
   try{
    await auth();const pair=getGroup()||await makePair();
    if(!getGroup())localStorage.setItem(groupStore(),JSON.stringify(pair));
-   display(getGroup());info('Bağlantı hazır. Yalnız grup bağlantısını paylaşın.');
+   display(getGroup());await refresh();
   }finally{$('group').disabled=false}
  });
  $('copy').onclick=safe(async()=>{
@@ -208,6 +208,146 @@ async function family(teacher,pub,create=false,chosen){
  return {id,key:await derive(pair.priv,pub),extra:{group:pub,child:pair.pub},inv:{id,owner:teacher,recipient:user.id,payload:{code:labelFor(id)}}};
 }
 
+// A guest only has write access. No student history is fetched from the server.
+async function guestForm(teacher,pub,choose){
+ root.innerHTML='<h2>Hoş geldiniz</h2><p id="v-info" role="status"></p><div id="v-body"></div>';
+ if(!uuid.test(teacher)||!/^[A-Za-z0-9_-]{87}$/.test(pub))return info('Bağlantı eksik. Öğretmeninizin paylaştığı sınıf bağlantısını yeniden açın.');
+ const prefix='kr-v8:'+teacher+':'+pub+':';
+ let records=[];try{records=Object.keys(localStorage).filter(k=>k.startsWith(prefix))}catch{}
+ if(choose===undefined&&records.length>1){
+  info('Bu cihazda işlem yaptığınız öğrenciyi seçin.');
+  for(const [i,k] of records.entries())$('body').append(act('Öğrenci '+(i+1)+' · '+labelFor(k.slice(prefix.length)),()=>guestForm(teacher,pub,k)));
+  $('body').append(act('Başka çocuk ekle',()=>guestForm(teacher,pub,null)));return;
+ }
+ const saved=choose===undefined?records[0]:choose;
+ const id=saved?saved.slice(prefix.length):crypto.randomUUID(),key=prefix+id;
+ const rec=saved?JSON.parse(localStorage.getItem(key)):{pair:await makePair()};
+ const inv={id,owner:teacher,recipient:id,payload:{code:labelFor(id)}};
+ const secret=await derive(rec.pair.priv,pub);
+ const v=rec.copy?validate(await crypt(inv,secret,rec.copy,true)):{};
+ info('Üyelik veya kod gerekmez. Çocuğunuzun denemelerini ve yazılı sonuçlarını girin.');
+ renderForm(v,true,inv);
+ const form=$('form');
+ form.querySelector('h2 + p').textContent='Öğrenci kaydı '+labelFor(id)+' · Boş bıraktığınız yazılılar ortalamaya katılmaz.';
+ form.querySelector('p:has(a[href="veri-guvenligi.html"])').firstChild.textContent='Bilgiler bağlantının sahibi olan öğretmene şifreli iletilir. Yalnız öğretmeninizden aldığınız bağlantıyı kullanın. ';
+ const remember=document.createElement('label');
+ remember.innerHTML='<input type="checkbox" id="v-remember"> Kendi cihazımda güncellemek için bir kopya sakla. Ortak cihazda seçmeyin.';
+ $('remember')?.remove();form.querySelector('#v-send').parentElement.before(remember);
+ $('remember').checked=!!saved;
+ form.addEventListener('invalid',e=>{const d=e.target.closest('details');if(d)d.open=true},true);
+ form.onsubmit=async e=>{
+  e.preventDefault();const f=$('feedback');f.replaceChildren();$('send').disabled=true;
+  try{
+   const data=read(),{iv,box}=await crypt(inv,secret,data),body={child:rec.pair.pub,iv,box};
+   f.textContent='Şifreli kayıt gönderiliyor…';
+   const cfg=window.KAPSA_AUTH;let response,msg;
+   try{
+    response=await fetch(cfg.url+'/rest/v1/rpc/kr_v8_send',{method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({target:teacher,t:pub,student:id,body,prior:rec.version||null}),signal:AbortSignal.timeout(20000)});
+    msg=await response.json()
+   }catch{error('Gönderim doğrulanamadı. Bağlantınızı kontrol edin. Bilgiler formda duruyor.')}
+   if(!response.ok||!uuid.test(msg)){
+    if(msg?.message==='stale_form')error('Bu kayıt değişmiş. Son kaydı açmak için sayfayı yenileyin.');
+    if(msg?.message==='closed_link')error('Bu bağlantı henüz etkin değil veya öğretmeniniz gönderimi kapattı.');
+    if(msg?.message==='try_later')error('Yoğunluk var. Bir dakika sonra tekrar deneyin.');
+    f.textContent='Otomatik gönderim yapılamadı. Öğretmeninize ulaşmadı. İsterseniz şifreli dosyayı indirip yalnız öğretmeninize iletin. ';
+    f.append(act('Şifreli dosyayı indir',()=>{
+      const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({teacher,group:pub,id,body})],{type:'application/json'}));
+      a.download=labelFor(id)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+    }));return;
+   }
+   rec.version=msg;rec.copy=body;
+   f.textContent='Kaydedildi. Öğretmeninize ulaştı. Öğrenci kaydı '+labelFor(id)+'.';
+   try{if($('remember').checked)localStorage.setItem(key,JSON.stringify(rec));else localStorage.removeItem(key)}catch{f.textContent+=' Bu tarayıcıda kopya saklanamadı.'}
+   $('send').textContent='Değişiklikleri kaydet';
+  }catch(e){f.textContent=e.message}finally{$('send').disabled=false}
+ };
+ $('body').append(act('Başka çocuk ekle',async()=>{if(confirm('Kaydedilmemiş değişiklikler kaybolur. Yeni form açılsın mı?')){await guestForm(teacher,pub,null);window.scrollTo(0,0)}}));
+ if(saved)$('body').append(act('Bu cihazdaki kopyayı kaldır',()=>{if(confirm('Öğretmendeki kayıt silinmez. Cihazdaki kopya kaldırılsın mı?')){localStorage.removeItem(key);location.reload()}}));
+}
+async function receiveGuests(pair){
+ const localKey='kr-imported:'+user.id+':'+pair.pub;
+ const rows=new Map(JSON.parse(localStorage.getItem(localKey)||'[]'));
+ const status=$('gateway');
+ try{
+  const mode=await request(client.rpc('kr_v8_link',{t:pair.pub}));
+  status.textContent=mode?'Üyeliksiz kayıt açık.':'Yeni kayıtlar kapalı.';
+  status.append(act(mode?'Gönderimi kapat':'Gönderimi aç',async()=>{
+   await auth();await request(client.rpc('kr_v8_link',{t:pair.pub,active:!mode}));await refresh()
+  }));
+  for(let i=0;;i+=100){
+   const batch=await request(client.rpc('kr_v8_list',{t:pair.pub,skip_rows:i}));
+   for(const row of batch)rows.set(row.student,{...row,cloud:true});
+   if(batch.length<100)break;
+  }
+ }catch{status.textContent='Üyeliksiz bulut bağlantısı doğrulanamadı. Şifreli dosyaları aşağıdan içe aktarabilirsiniz.'}
+ $('import').onchange=safe(async()=>{
+  const data=new Map(JSON.parse(localStorage.getItem(localKey)||'[]'));
+  for(const file of $('import').files){
+   if(file.size>190000)error('Dosya çok büyük.');
+   const {teacher,group,id,body}=JSON.parse(await file.text());
+   if(!uuid.test(id)||teacher!==user.id||group!==pair.pub)error('Dosya bu sınıf bağlantısına ait değil.');
+   validate(await crypt({id,owner:teacher,recipient:id},await derive(pair.priv,body.child),body,true));
+   data.set(id,{student:id,body,version:crypto.randomUUID()});
+  }
+  localStorage.setItem(localKey,JSON.stringify([...data]));$('import').value='';await refresh();
+ });
+ return [...rows.values()].map(r=>({id:r.version,owner:r.student,recipient:user.id,guest:true,cloud:r.cloud,localKey,payload:{...r.body,group:pair.pub,invite:r.student}}))
+}
+function report(v){
+ const e=v.exams,latest=e.at(-1),before=e.at(-2),alerts=[];
+ const mean=a=>round(a.reduce((sum,x)=>sum+x,0)/a.length);
+ const grades=v.grades.map(g=>({subject:g.subject,a:g.values.filter(x=>x!==null)})).filter(g=>g.a.length);
+ const stats=grades.map(g=>({subject:g.subject,avg:mean(g.a),last:g.a.at(-1)}));
+ const bar=(name,x,max)=>'<div class="vbar"><span>'+esc(name)+'</span><meter min="'+(max===90?-30:0)+'" max="'+max+'" value="'+x+'"></meter><b>'+x+'</b></div>';
+ if(before){
+  const diff=round(latest.net-before.net);
+  alerts.push(diff<0?'Son denemede '+Math.abs(diff)+' net düşüş var. Önce yanlışları konu, işlem ve süre hatası olarak ayırın.':diff>0?'Son denemede '+diff+' net artış var. Hangi çalışma yönteminin işe yaradığını konuşun.':'Son iki denemenin neti aynı. Derslerdeki değişimleri karşılaştırın.');
+ }
+ if(latest){
+  const weak=[...latest.parts].sort((a,b)=>a.net/a.total-b.net/b.total)[0];
+  if(weak.net<weak.total*.7)alerts.push(weak.subject+' dersinde '+weak.y+' yanlış, '+weak.b+' boş var. Bu hafta iki eksik konudan beşer soru çözerek başlayın.');
+  const timed=latest.parts.filter(p=>p.b>=p.total*.3);
+  if(timed.length)alerts.push(timed.map(p=>p.subject).join(', ')+': Soruların en az %30’u boş. Zaman yetmedi mi, konu mu eksik? Kısa bir süreli deneme yapın.');
+  if(v.goal&&latest.score!=null)alerts.push(latest.score>=v.goal?'Son sınav puanı hedefe ulaştı.':'Son sınav ile hedef arasında '+round(v.goal-latest.score)+' puan var. Deneme puanları sınavın zorluğuna göre değişebilir.');
+ }
+ for(const g of stats.filter(g=>g.last<50))alerts.push(g.subject+' son yazılısı '+g.last+'. Öğretmenle birlikte en çok puan kaybedilen soruları inceleyin.');
+ if(!e.length)alerts.push('Deneme girilmemiş. İlk denemeyi eklediğinizde ders netleri görünecek.');
+ if(!stats.length)alerts.push('Yazılı notu girilmemiş. Boş alanları sıfır saymadık.');
+ if(!alerts.length)alerts.push('Gelişimi karşılaştırmak için bir sonraki sınavı da kaydedin.');
+ return '<h2>'+esc(v.name+' '+v.surname)+'</h2><p>'+esc(v.cls)+' · No '+esc(v.no)+' · '+e.length+' deneme</p><h3>Dikkat edilecek noktalar</h3><ul>'+alerts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+ (e.length?'<h3>Deneme netleri · Ortalama '+mean(e.map(x=>x.net))+'</h3>'+e.map(x=>bar(x.date+' '+x.name,x.net,90)).join('')+'<h3>Son denemede ders netleri</h3>'+latest.parts.map(p=>bar(p.subject+' / '+p.total,p.net,p.total)).join(''):'')+
+ (stats.length?'<h3>Yazılı ortalamaları</h3><p>Yalnızca girilen sınavların ortalamasıdır. Resmî dönem notu değildir.</p>'+stats.map(g=>bar(g.subject,g.avg,100)).join(''):'')+detail(v)
+}
+function classView(entries){
+ const target=$('analysis'),cls=$('class')?.value,code=$('pupil')?.value;
+ target.innerHTML='<h2>Deneme ve yazılı analizi</h2><p>Veli beyanlarıdır. Aynı sınıf ve numarayla gelen farklı kayıtları öğrenciyle doğrulayın.</p><div class="vf"><label>Sınıf<select id="v-class"></select></label><label>Öğrenci<select id="v-pupil"></select></label></div><div id="v-report"></div>';
+ const classes=$('class'),pupils=$('pupil'),card=$('report');
+ entries.sort((a,b)=>a.v.cls.localeCompare(b.v.cls,'tr')||Number(a.v.no)-Number(b.v.no));
+ for(const cl of new Set(entries.map(x=>x.v.cls)))classes.add(new Option(cl+' ('+entries.filter(x=>x.v.cls===cl).length+')',cl));
+ if(entries.some(x=>x.v.cls===cls))classes.value=cls;
+ if(!entries.length){card.textContent='İlk kayıt geldiğinde sınıf ve öğrenci burada görünecek.';return}
+ function draw(){
+  card.replaceChildren();const found=entries.find(x=>x.id===pupils.value&&x.v.cls===classes.value);if(!found)return;
+  const {v,item}=found;
+  card.innerHTML=report(v);
+  card.append(act('Koçluk planına aktar',()=>item.querySelector('button').click()));
+  card.append(act('Karneyi yazdır / PDF',()=>{
+   document.body.classList.add('v-print');try{window.print()}finally{document.body.classList.remove('v-print')}
+  }));
+ }
+ function choose(){
+  pupils.replaceChildren(new Option('Öğrenci seçin',''));
+  for(const x of entries.filter(x=>x.v.cls===classes.value))pupils.add(new Option(x.v.no+' · '+x.v.name+' '+x.v.surname+' · '+x.code,x.id));
+  if([...pupils.options].some(o=>o.value===code))pupils.value=code;draw()
+ }
+ classes.onchange=choose;pupils.onchange=draw;choose()
+}
+function renderForm(v,grouped,inv){
+ $('body').innerHTML='<form id="v-form" autocomplete="off"><h2>Öğrenci bilgileri</h2><p>'+(grouped?'Bu formu öğretmeninizin paylaştığı bağlantıdan açtıysanız bilgileri aşağıya girin. Öğrenci kodu gerekmez.':'Öğrenci kodu '+esc(inv.payload.code))+'</p><details><summary>Alıcı hesabını kontrol et</summary>'+esc(inv.owner)+'</details><div class="vf">'+text('Adı','name',v.name)+text('Soyadı','surname',v.surname)+text('8. sınıf şubesi (A, B…)','cls',v.cls?.slice(2),4)+text('Okul numarası','no',v.no,8)+text('Hedef lise (isteğe bağlı)','target',v.target,90,false)+'<label>Hedef puan<input type="number" step="any" id="v-goal" min="0" max="500" value="'+esc(v.goal)+'"></label><label>Günlük çalışma (dk)<input type="number" id="v-minutes" min="0" max="1440" value="'+esc(v.minutes)+'"></label></div><h2>Deneme geçmişi</h2><p>Her LGS denemesini ayrı ekleyin. Boşları ve netleri biz hesaplıyoruz. Puan ve sıralama isteğe bağlıdır.</p><div id="v-exams"></div><button type="button" id="v-add">+ Deneme ekle</button><h2>8. sınıf yazılıları</h2><p>D dönem, Y yazılıdır. Örneğin 2.D 1.Y ikinci dönemin ilk yazılısıdır. Yapılmayan sınavları boş bırakın. Tabloda sağa kaydırabilirsiniz.</p><div class="scroll"><table class="grades"><thead>'+headers+'</thead><tbody id="v-grades"></tbody></table></div><button type="button" id="v-extra">+ Seçmeli ders ekle</button><p>Bilgiler bu bağlantıyı oluşturan öğretmenle paylaşılır. Kayıt şifreli olarak bulutta tutulur. Kayıtlarınızı güncellemek için bu bağlantıyı aynı cihaz ve tarayıcıda açın. <a href="veri-guvenligi.html" target="_blank" rel="noopener">Veri güvenliği ve başvuru</a></p><label><input type="checkbox" required> Bu öğrencinin velisiyim. Bilgileri bağlantıyı gönderen öğretmenle paylaşmak istiyorum.</label><p><button id="v-send">Kaydet ve öğretmenime gönder</button></p><strong id="v-feedback" role="status"></strong></form>';
+ (v.exams||[]).forEach(addExam);
+ for(const subject of new Set([...lessons,...(v.grades||[]).map(g=>g.subject)]))addGrade(v.grades?.find(g=>g.subject===subject)||{subject});
+ $('add').onclick=()=>addExam();$('extra').onclick=()=>addGrade({subject:''});
+}
 async function openParent(create=false,chosen){
  await auth();
  const [a,b,c]=location.hash.slice(1).trim().split('.');
@@ -226,10 +366,7 @@ async function openParent(create=false,chosen){
  const rows=ctx?.preview?[]:await previous();latest=rows[0]?.id;
  const v=latest?validate(await crypt(inv,key,rows[0].payload,true)):{};
  $('connect').hidden=true;
- $('body').innerHTML='<form id="v-form" autocomplete="off"><h2>Öğrenci bilgileri</h2><p>'+(grouped?'Bu formu öğretmeninizin paylaştığı bağlantıdan açtıysanız bilgileri aşağıya girin. Öğrenci kodu gerekmez.':'Öğrenci kodu '+esc(inv.payload.code))+'</p><details><summary>Alıcı hesabını kontrol et</summary>'+esc(inv.owner)+'</details><div class="vf">'+text('Adı','name',v.name)+text('Soyadı','surname',v.surname)+text('8. sınıf şubesi (A, B…)','cls',v.cls?.slice(2),4)+text('Okul numarası','no',v.no,8)+text('Hedef lise (isteğe bağlı)','target',v.target,90,false)+'<label>Hedef puan<input type="number" step="any" id="v-goal" min="0" max="500" value="'+esc(v.goal)+'"></label><label>Günlük çalışma (dk)<input type="number" id="v-minutes" min="0" max="1440" value="'+esc(v.minutes)+'"></label></div><h2>Deneme geçmişi</h2><p>Her LGS denemesini ayrı ekleyin. Boşları ve netleri biz hesaplıyoruz. Puan ve sıralama isteğe bağlıdır.</p><div id="v-exams"></div><button type="button" id="v-add">+ Deneme ekle</button><h2>8. sınıf yazılıları</h2><p>D dönem, Y yazılıdır. Örneğin 2.D 1.Y ikinci dönemin ilk yazılısıdır. Yapılmayan sınavları boş bırakın. Tabloda sağa kaydırabilirsiniz.</p><div class="scroll"><table class="grades"><thead>'+headers+'</thead><tbody id="v-grades"></tbody></table></div><button type="button" id="v-extra">+ Seçmeli ders ekle</button><p>Bilgiler bu bağlantıyı oluşturan öğretmenle paylaşılır. Kayıt şifreli olarak bulutta tutulur. Kayıtlarınızı güncellemek için bu bağlantıyı aynı cihaz ve tarayıcıda açın. <a href="veri-guvenligi.html" target="_blank" rel="noopener">Veri güvenliği ve başvuru</a></p><label><input type="checkbox" required> Bu öğrencinin velisiyim. Bilgileri bağlantıyı gönderen öğretmenle paylaşmak istiyorum.</label><p><button id="v-send">Kaydet ve öğretmenime gönder</button></p><strong id="v-feedback" role="status"></strong></form>';
- (v.exams||[]).forEach(addExam);
- for(const subject of new Set([...lessons,...(v.grades||[]).map(g=>g.subject)]))addGrade(v.grades?.find(g=>g.subject===subject)||{subject});
- $('add').onclick=()=>addExam();$('extra').onclick=()=>addGrade({subject:''});
+ renderForm(v,grouped,inv);
  if(ctx?.preview){
   info('Öğretmen hesabınız açık. Aşağıda velilerin göreceği formu deneyebilirsiniz. Önizlemede bilgi gönderilmez.');
   const form=$('form');form.onsubmit=e=>e.preventDefault();
@@ -272,8 +409,11 @@ async function refresh(automatic=false){
  if(refreshing)return;refreshing=true;
  try{
  await auth();
- const [invs,replies]=await Promise.all([query('owner',INV),query('recipient',RES)]);
+ let invs=[],replies=[],legacyError=false;
+ try{[invs,replies]=await Promise.all([query('owner',INV),query('recipient',RES)])}catch{legacyError=true}
  const pair=getGroup(),seen=new Set();let locked=0;
+ if(pair)replies.push(...await receiveGuests(pair));
+ const entries=[];
  for(const reply of replies){
   const {group,child,invite}=reply.payload;
   if(!group||!uuid.test(invite)||!uuid.test(reply.owner)||reply.recipient!==user.id)continue;
@@ -301,6 +441,7 @@ async function refresh(automatic=false){
      const last=v.exams.at(-1),prior=v.exams.at(-2);
      sum.textContent=[v.cls,v.no,v.name+' '+v.surname,code,v.exams.length+' deneme',last?last.net+' net':'Yazılı',prior?'Değişim '+round(last.net-prior.net):''].filter(Boolean).join(' · ');
      const inner=document.createElement('div');inner.innerHTML=detail(v);item.append(inner);
+     entries.push({v,code,item,id:inv.recipient+':'+inv.id});
      const identity=v.cls+'/'+Number(v.no);
      if(identities.has(identity)){sum.textContent+=' · Aynı şube ve numara başka davette de var. Önce eşleşmeyi kontrol edin.'}
      identities.add(identity);
@@ -310,6 +451,12 @@ async function refresh(automatic=false){
      }));
     }catch{sum.textContent=code+' · Yanıt açılamadı. Bağlantıyı doğrulayın.'}
    }
+   if(reply?.guest)item.append(act('Bu kaydı sil',async()=>{
+    if(!confirm('Bu veli kaydı silinsin mi? Daha önce aktarılan çalışma planı ayrıca silinmelidir.'))return;
+    await auth();
+    if(reply.cloud)await request(client.rpc('kr_v8_remove',{t:pair.pub,student:inv.id}));
+    const m=new Map(JSON.parse(localStorage.getItem(reply.localKey)||'[]'));m.delete(inv.id);localStorage.setItem(reply.localKey,JSON.stringify([...m]));await refresh()
+   }));
    if(!inv.groupReply)item.append(act('Özel bağlantıyı kopyala',async()=>{await navigator.clipboard.writeText(url(inv.id,key));info('Kopyalandı. Yalnız bu veliye gönderin.')}));
   }else{
    sum.textContent=code+' · Bu cihazda anahtar yok';
@@ -325,11 +472,11 @@ async function refresh(automatic=false){
    await auth();await remove(inv.id);localStorage.removeItem(keyName(inv.id));$('url').value='';$('url').hidden=true;await refresh()
   }));
  }
- lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') ve sınıf bağlantısı';$('list').replaceChildren(box);info((locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+invs.length+' öğrenci / davet · '+new Date().toLocaleTimeString('tr-TR'));
+ classView(entries);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);info((legacyError?'Eski davetler alınamadı. ':'')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+invs.length+' öğrenci / davet · '+new Date().toLocaleTimeString('tr-TR'));
  }finally{refreshing=false}
 }
 function invitePanel(){
- $('body').innerHTML='<details id="v-one"><summary>İsteğe bağlı kişisel davet</summary><p>Veliden doğrulanmış hesap kodunu alın. Her çocuk için ayrı bir öğrenci kodu kullanın. Bağlantıyı sadece ilgili veliye özelden gönderin. Başka cihazda kayıtları açabilmek için bağlantıyı güvenli saklayın.</p><div class="vf">'+text('Veli hesap kodu','account','',36)+text('Öğrenci kodu','code','V8-'+crypto.randomUUID().slice(0,8))+'</div><button id="v-invite">Kişisel bağlantı oluştur</button><input id="v-url" readonly hidden aria-label="Özel bağlantı"></details><div id="v-list"></div>';
+ $('body').innerHTML='<details id="v-one"><summary>İsteğe bağlı kişisel davet</summary><p>Veliden doğrulanmış hesap kodunu alın. Her çocuk için ayrı bir öğrenci kodu kullanın. Bağlantıyı sadece ilgili veliye özelden gönderin. Başka cihazda kayıtları açabilmek için bağlantıyı güvenli saklayın.</p><div class="vf">'+text('Veli hesap kodu','account','',36)+text('Öğrenci kodu','code','V8-'+crypto.randomUUID().slice(0,8))+'</div><button id="v-invite">Kişisel bağlantı oluştur</button><input id="v-url" readonly hidden aria-label="Özel bağlantı"></details><p id="v-gateway"></p><details><summary>Şifreli veli dosyası yükle</summary><input id="v-import" type="file" multiple accept=".json"></details><section id="v-analysis"></section><h3>Gönderiler ve davetler</h3><div id="v-list"></div>';
  groupPanel();
  $('invite').onclick=safe(async()=>{
  $('invite').disabled=true;
@@ -358,7 +505,7 @@ async function connect(manual=false){
  $('login').hidden=true;
  if(!$('account-actions')){
   const bar=document.createElement('div');bar.id='v-account-actions';
-  const coach=document.createElement('a');coach.href='profesyonel-egitim-koclugu.html#veli-kayitlari';coach.textContent='Koçluk Pro ve sınıf bağlantısı';
+  const coach=document.createElement('a');coach.href='profesyonel-egitim-koclugu.html#veli-kayitlari';coach.textContent='Koçluk Pro · Deneme ve yazılı analizi';
   if(parent)bar.append(coach,document.createElement('br'));
   bar.append(act('Hesap değiştir',async()=>{
    if(!confirm('Bu cihazda oturumu kapatıp farklı bir hesapla giriş yapmak istiyor musunuz? Kaydedilmemiş değişiklikler kaybolur.'))return;
@@ -385,7 +532,8 @@ async function connect(manual=false){
    }));$('body').append(d);
   }return
  }
- if(!$('list'))invitePanel();$('connect').textContent='Yenile';await refresh()
+ if(!$('list'))invitePanel();$('connect').textContent='Yenile';await refresh();
+ if(location.hash==='#deneme-yazili'&&$('pupil')?.options.length)$('analysis').scrollIntoView({block:'start'})
  }catch(e){
   if(manual&&$('connect').dataset.login)return login();
   info(e.message||'Bağlantı kurulamadı. Tekrar deneyin.');
@@ -394,13 +542,30 @@ async function connect(manual=false){
 $('connect').onclick=()=>$('connect').dataset.login?login():connect(true);
 if(!parent){
  const toggle=document.createElement('details');toggle.id='veli-kayitlari';
- const title=document.createElement('summary');title.textContent='Veli kayıtları ve sınıf bağlantısı';
- toggle.append(title);root.before(toggle);toggle.append(root);toggle.open=location.hash==='#veli-kayitlari';
+ const title=document.createElement('summary');title.textContent='Veli kayıtları · Deneme ve yazılı analizi';
+ toggle.append(title);root.before(toggle);toggle.append(root);function reveal(){if(['#veli-kayitlari','#deneme-yazili'].includes(location.hash)){
+ toggle.open=true;requestAnimationFrame(()=>($('analysis')||toggle).scrollIntoView({block:'start'}))
+ }}
+ reveal();window.addEventListener('hashchange',reveal);
  connect();
  setInterval(()=>{if(!document.hidden&&$('list'))safe(()=>refresh(true))()},45000);
+}else if(!location.hash){
+ root.innerHTML='<h2>Hoş geldiniz</h2><p>Üye olmanız gerekmiyor. Bilgileri doğru öğretmene göndermek için sınıf grubunda paylaşılan özel bağlantıya dokunun veya buraya yapıştırın.</p><label>Sınıf bağlantısı<input type="url" id="v-paste" autocomplete="off"></label><button id="v-open">Bilgi girişini aç</button><p id="v-info" role="status"></p><p><a href="profesyonel-egitim-koclugu.html#deneme-yazili">Öğretmen girişi ve analizler</a></p>';
+ $('open').onclick=()=>{
+  try{
+   const u=new URL($('paste').value.trim());if(!['www.kapsarota.com','kapsarota.com'].includes(u.hostname)||!/^#sinif[.][0-9a-f-]{36}[.][A-Za-z0-9_-]{87}$/i.test(u.hash))throw Error();
+   location.hash=u.hash;
+  }catch{info('Sınıf bağlantısının tamamını yapıştırın. Öğretmeninizden Koçluk Pro grup bağlantısını isteyebilirsiniz.')}
+ };
+ window.addEventListener('hashchange',()=>location.reload());
+}else if(location.hash.startsWith('#sinif.')){
+ const [,teacher,pub]=location.hash.slice(1).split('.');
+ guestForm(teacher,pub).catch(()=>info('Form açılamadı. Bağlantıyı normal tarayıcıda tam olarak açın.'));
+ window.addEventListener('hashchange',()=>location.reload());
 }else{
  connect();
  window.addEventListener('focus',()=>{if(!$('form')&&!sessionId&&!$('connect').disabled)connect()});
  window.addEventListener('hashchange',()=>location.reload());
 }
 })();
+

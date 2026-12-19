@@ -7,3 +7,17 @@
 @media print{#kr-veli{display:none!important}}
 #veli-kayitlari>summary{padding:14px 18px;border-radius:12px;background:#e2f6ef;color:#164b43;font:700 16px system-ui;cursor:pointer;margin-block:10px}
 @media print{#veli-kayitlari{display:none!important}}
+#kr-veli select{display:block;width:100%;min-width:0;font-size:16px;border:1px solid #95788b;border-radius:10px;padding:12px;background:white;color:#372038}
+#v-analysis{border-block:2px solid #baded4;margin-top:20px;padding-block:16px}
+#v-report{margin-block:18px}
+#v-report li{margin:8px 0}
+#v-report .vbar{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr 54px;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+#v-report meter{width:100%;height:23px}
+#v-report b{text-align:right}
+#v-gateway{font-weight:bold;color:#056558}
+#v-form label:has(input[type=checkbox]){display:block;margin-block:12px}
+@media print{
+ body.v-print> :not(main),body.v-print main> :not(#veli-kayitlari),body.v-print #veli-kayitlari> :not(#kr-veli),body.v-print #kr-veli> :not(#v-body),body.v-print #v-body> :not(#v-analysis),body.v-print #v-analysis> :not(#v-report),body.v-print #v-report button{display:none!important}
+ body.v-print #veli-kayitlari,body.v-print #kr-veli,body.v-print #v-report{display:block!important;border:none;padding:0;margin:0}
+ body.v-print #v-report table{font-size:10pt;break-inside:avoid}body.v-print #v-report .scroll{overflow:visible}
+}
