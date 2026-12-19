@@ -273,6 +273,12 @@ async function receiveGuests(pair){
  try{
   const mode=await request(client.rpc('kr_v8_link',{t:pair.pub}));
   status.textContent=mode?'Üyeliksiz kayıt açık.':'Yeni kayıtlar kapalı.';
+  if(mode && !$('groupurl').value.includes('/v.html#')){
+   try{
+    const code=await request(client.rpc('kr_v8_short',{t:pair.pub}));
+    if(/^[a-zA-Z0-9_-]{22}$/.test(code))$('groupurl').value='https://www.kapsarota.com/v.html#'+code;
+   }catch{status.textContent+=' Kısa adres alınamadı. Uzun bağlantıyı kullanabilirsiniz.'}
+  }
   status.append(act(mode?'Gönderimi kapat':'Gönderimi aç',async()=>{
    await auth();await request(client.rpc('kr_v8_link',{t:pair.pub,active:!mode}));await refresh()
   }));
@@ -556,11 +562,22 @@ if(!parent){
  root.innerHTML='<h2>Hoş geldiniz</h2><p>Üye olmanız gerekmiyor. Bilgileri doğru öğretmene göndermek için sınıf grubunda paylaşılan özel bağlantıya dokunun veya buraya yapıştırın.</p><label>Sınıf bağlantısı<input type="url" id="v-paste" autocomplete="off"></label><button id="v-open">Bilgi girişini aç</button><p id="v-info" role="status"></p><p><a href="profesyonel-egitim-koclugu.html#deneme-yazili">Öğretmen girişi ve analizler</a></p>';
  $('open').onclick=()=>{
   try{
-   const u=new URL($('paste').value.trim());if(!['www.kapsarota.com','kapsarota.com'].includes(u.hostname)||!/^#sinif[.][0-9a-f-]{36}[.][A-Za-z0-9_-]{87}$/i.test(u.hash))throw Error();
+   const u=new URL($('paste').value.trim());if(!['www.kapsarota.com','kapsarota.com'].includes(u.hostname)||!(/^#[a-zA-Z0-9_-]{22}$/.test(u.hash)||/^#sinif[.][0-9a-f-]{36}[.][A-Za-z0-9_-]{87}$/i.test(u.hash)))throw Error();
    location.hash=u.hash;
   }catch{info('Sınıf bağlantısının tamamını yapıştırın. Öğretmeninizden Koçluk Pro grup bağlantısını isteyebilirsiniz.')}
  };
  window.addEventListener('hashchange',()=>location.reload());
+}else if(/^#[a-zA-Z0-9_-]{22}$/.test(location.hash)){
+ root.textContent='Veli formu açılıyor…';
+ window.addEventListener('hashchange',()=>location.reload());
+ (async()=>{
+  const cfg=window.KAPSA_AUTH;
+  const r=await fetch(cfg.url+'/rest/v1/rpc/kr_v8_resolve',{method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({code:location.hash.slice(1)}),signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error();
+  const link=await r.json();
+  if(!link){root.textContent='Bu bağlantı geçersiz veya kayıt kapalı. Öğretmeninizden güncel bağlantıyı isteyin.';return}
+  await guestForm(link.teacher,link.pub);
+ })().catch(()=>{root.textContent='Form açılamadı. İnternet bağlantınızı kontrol edin. ';root.append(act('Tekrar dene',()=>location.reload()))});
 }else if(location.hash.startsWith('#sinif.')){
  const [,teacher,pub]=location.hash.slice(1).split('.');
  guestForm(teacher,pub).catch(()=>info('Form açılamadı. Bağlantıyı normal tarayıcıda tam olarak açın.'));
