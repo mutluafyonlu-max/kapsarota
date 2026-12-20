@@ -5,11 +5,11 @@ const ctx=vm.createContext({window,localStorage:storage,document:{getElementById
 for(const name of ['kr-student-code.js','kr-akademik-arsiv.js'])vm.runInContext(fs.readFileSync(name,'utf8'),ctx);
 const A=window.KRAcademicArchive;
 const KEY='kr_academic_coaching_v1',R='kr_kocluk_karne_v1';
-storage.setItem(KEY,JSON.stringify([{id:'x',code:'TEST-12',className:'8/A',track:'LGS',name:'private-name',parentInvite:'private-link',meetings:[{note:'private-meeting'}],assessments:[{subject:'Matematik',grade:80,net:12,total:20,goal:15},{subject:'private-subject',grade:10}]}]));
+storage.setItem(KEY,JSON.stringify([{id:'x',code:'TEST-12',className:'8/A',track:'LGS',name:'private-name',parentInvite:'private-link',scoreHistory:[{subject:'Matematik',grade:80,net:12,total:20,date:'2026-12-13',track:'LGS',note:'private-history'},{subject:'Matematik',grade:70,net:9,total:20,date:'2026-12-01',track:'LGS'}],meetings:[{note:'private-meeting'}],assessments:[{subject:'Matematik',grade:80,net:12,total:20,goal:15},{subject:'private-subject',grade:10}]}]));
 storage.setItem(R,JSON.stringify({'TEST-12':{code:'TEST-12',cls:'8/A',target:'private-target',minutes:75,exams:[{name:'private-exam',date:'2026-12-01',net:14,parts:[{subject:'Matematik',net:12,total:20}]},{date:'2026-12-13',net:21,parts:[{subject:'Matematik',net:16,total:20}]}],grades:[{subject:'Matematik',values:[70,80,null]}],updatedAt:'2026-12-13T12:00:00Z'}}));
 const snapshot=A.read(storage);
 assert.equal(snapshot.coach.length,1);assert.equal(snapshot.reports.length,1);
-assert.equal(snapshot.coach[0].assessments.length,1);
+assert.equal(snapshot.coach[0].assessments.length,1);assert.equal(snapshot.coach[0].scoreHistory.length,2);
 assert.ok(!JSON.stringify(snapshot).includes('private-'));
 assert.deepEqual(JSON.parse(JSON.stringify(A.normalize(snapshot))),JSON.parse(JSON.stringify(snapshot)));
 const second=store();
@@ -17,7 +17,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(A.restore(second,snapshot,()=> 'new-i
 let coach=JSON.parse(second.getItem(KEY));coach[0].assessments[0].grade=99;coach[0].meetings=[{note:'preserve'}];second.setItem(KEY,JSON.stringify(coach));
 let incoming=JSON.parse(JSON.stringify(snapshot));incoming.coach[0].assessments.push({subject:'Türkçe',grade:90});incoming.reports[0].updatedAt='2026-12-15T12:00:00Z';incoming.reports[0].grades[0].values=[90];
 let res=A.restore(second,incoming,()=> 'unused',true);
-assert.equal(res.updated,2);coach=JSON.parse(second.getItem(KEY));assert.equal(coach[0].assessments[0].grade,99);assert.equal(coach[0].meetings[0].note,'preserve');assert.equal(coach[0].assessments.length,2);
+assert.equal(res.updated,2);coach=JSON.parse(second.getItem(KEY));assert.equal(coach[0].assessments[0].grade,99);assert.equal(coach[0].meetings[0].note,'preserve');assert.equal(coach[0].assessments.length,2);assert.equal(coach[0].scoreHistory.length,2);
 assert.equal(JSON.parse(second.getItem(R))['TEST-12'].grades[0].values[0],90);
 assert.equal(A.restore(second,snapshot,()=> 'unused',true).updated,0);
 const conflict=JSON.parse(JSON.stringify(snapshot));conflict.coach[0].className='8/B';
@@ -32,6 +32,13 @@ assert.equal(result.last.net,21);assert.equal(result.rising[0].diff,4);assert.eq
 assert.equal(k.analyzeStudent({}).last,null);
 let calls=0;window.KRVeliImport=()=>{calls++;return false;};k.hookImport();const before=storage.getItem(R);
 assert.equal(window.KRVeliImport('TEST-14',report,'unused'),false);assert.equal(storage.getItem(R),before);assert.equal(calls,1);
+ctx.location={search:''};ctx.URLSearchParams=URLSearchParams;
+vm.runInContext(fs.readFileSync('koc-paylas.js','utf8').replace('return {start,controls};','window.__growth=growth;return {start,controls};'),ctx);
+const sample=snapshot.coach[0];
+const grow=window.__growth({s:sample,trackOf:()=> 'LGS',scores:{normalize:v=>v,key:v=>v}});
+assert.equal(grow[0].gradeDiff,10);assert.equal(grow[0].netDiff,3);
+sample.scoreHistory[1].total=10;
+assert.equal(window.__growth({s:sample,trackOf:()=> 'LGS',scores:{normalize:v=>v,key:v=>v}})[0].netDiff,null);
 let sent;
 window.KapsaPdrStore={normalizeClass:x=>x,load:async()=>({students:[{id:'existing',name:'TEST-12',className:'8/A',academicScores:[{subject:'Fizik',grade:40}],writtenAvg:70,examNet:10}]}),upsertStudents:async (rows,opts)=>{sent={rows,opts};return {added:0,updated:1}}};
 (async()=>{await k.syncTo360Pdr(report,result,{});assert.equal(sent.rows[0].id,'existing');assert.equal(sent.rows[0].academicScores[0].subject,'Fizik');assert.equal(sent.rows[0].examNet,21);assert.equal(sent.opts.preserveStudyPlan,true);assert.ok(!('notes' in sent.rows[0]));
