@@ -147,6 +147,7 @@
       <button type="button" class="tab-btn" data-tab="escape">🔐 LGS Escape Room (5 Aşama)</button>
       <button type="button" class="tab-btn" data-tab="karne">📊 360° LGS Performans Karnesi</button>
       <button type="button" class="tab-btn" data-tab="program">📅 Program, 14 Seminer &amp; Veli Eğitimi</button>
+      <button type="button" class="tab-btn" data-tab="mesem">🎓 Lise Türleri, MTAL &amp; MESEM (20 Slayt + Pusula)</button>
     </div>
 
     <!-- 1. 40 SLAYTLIK SUNUM -->
@@ -320,7 +321,42 @@
         </div>
       </div>
     </section>
+    <!-- 6. LİSE TÜRLERİ, MTAL, SAĞLIK, TEKNİK & MESEM SUNUMU -->
+    <section id="tab-mesem" class="tab-panel">
+      <div class="card">
+        <h2 style="margin-top:0">🎓 Hangi Lise Bana Göre? — Anadolu, MTAL, Sağlık, Teknik, Sanat/Spor &amp; MESEM (20 Slayt)</h2>
+        <p style="color:#475569;margin-top:0">Nitelikli lise dışında OBP (sınavsız), yetenek sınavı ve MESEM ile açılan tüm kariyer yollarını canlı oylamalar, mini quizler ve gerçek hayat senaryolarıyla anlatan eğlenceli akıllı tahta sunumu.</p>
+        <div id="mesem-deck-root"></div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h3 style="margin-top:0">🧭 İnteraktif Mini Test: Bana Hangi Lise Rotası Uygun?</h3>
+        <div id="mesem-compass-root"></div>
+      </div>
+
+      <div class="card" style="margin-top:18px;overflow-x:auto">
+        <h3 style="margin-top:0">📋 Tek Bakışta Lise Türleri &amp; MESEM Karşılaştırma Tablosu</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+          <thead>
+            <tr style="background:#f1f5f9">
+              <th style="padding:10px;border:1px solid #cbd5e1;text-align:left">Lise / Program Türü</th>
+              <th style="padding:10px;border:1px solid #cbd5e1;text-align:left">Giriş Şekli</th>
+              <th style="padding:10px;border:1px solid #cbd5e1;text-align:left">Staj / Ücret / Belge</th>
+              <th style="padding:10px;border:1px solid #cbd5e1;text-align:left">Üniversite (YKS) Hakkı</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:9px;border:1px solid #cbd5e1"><strong>Anadolu Lisesi (Yerel)</strong></td><td style="padding:9px;border:1px solid #cbd5e1">Sınavsız · OBP &amp; Adres</td><td style="padding:9px;border:1px solid #cbd5e1">Genel Akademik Diploma</td><td style="padding:9px;border:1px solid #cbd5e1">Tüm YKS bölümleri</td></tr>
+            <tr><td style="padding:9px;border:1px solid #cbd5e1"><strong>MTAL (Teknik / Bilişim / Sağlık)</strong></td><td style="padding:9px;border:1px solid #cbd5e1">OBP (Yerel) veya LGS (Proje)</td><td style="padding:9px;border:1px solid #cbd5e1">12. sınıfta ücretli staj · İş Yeri Açma Belgesi · Teknisyen</td><td style="padding:9px;border:1px solid #cbd5e1">Tüm bölümler + <strong>MTOK Ek Kontenjan</strong></td></tr>
+            <tr><td style="padding:9px;border:1px solid #cbd5e1"><strong>MESEM (Mesleki Eğitim Merkezi)</strong></td><td style="padding:9px;border:1px solid #cbd5e1">Sınavsız · Doğrudan Kayıt</td><td style="padding:9px;border:1px solid #cbd5e1">Haftada 1 gün okul / 4 gün işletme · Devlet destekli aylık ücret + Sigorta + Ustalık Belgesi</td><td style="padding:9px;border:1px solid #cbd5e1">Fark dersleriyle <strong>Lise Diploması + YKS Hakkı</strong></td></tr>
+            <tr><td style="padding:9px;border:1px solid #cbd5e1"><strong>Güzel Sanatlar &amp; Spor Lisesi</strong></td><td style="padding:9px;border:1px solid #cbd5e1">%70 Yetenek Sınavı + %30 OBP</td><td style="padding:9px;border:1px solid #cbd5e1">Alanında yoğun sanat / spor eğitimi</td><td style="padding:9px;border:1px solid #cbd5e1">Tüm bölümler + Konservatuvar / BESYO avantajı</td></tr>
+            <tr><td style="padding:9px;border:1px solid #cbd5e1"><strong>Anadolu İHL &amp; ÇPAL</strong></td><td style="padding:9px;border:1px solid #cbd5e1">OBP (Yerel) veya LGS (Proje)</td><td style="padding:9px;border:1px solid #cbd5e1">Fen/Sosyal, Yabancı Dil veya karma meslek programları</td><td style="padding:9px;border:1px solid #cbd5e1">Tüm YKS bölümleri</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </main>
+  <script defer src="kr-lise-mesem-sunum.js?v=1"></script>
 
   <script>
   (function () {
