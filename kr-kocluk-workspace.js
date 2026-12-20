@@ -413,11 +413,11 @@
   }
   // Names, school numbers and the private link stay outside academic storage.
   window.KRVeliImport=(code,v,invite)=>{
-    if(host.inert||!window.KRStudentCode.valid(code))return;
+    if(host.inert||!window.KRStudentCode.valid(code))return false;
     const index=records.findIndex(x=>x.code===code);
     const existing=records[index];
     if(existing&&((existing.parentInvite&&existing.parentInvite!==invite)||(existing.track&&existing.track!=='LGS')||(existing.className&&existing.className!=='Genel'&&existing.className!==v.cls)))throw Error('Kod başka bir dosya veya sınıfla eşleşiyor.');
-    if(existing&&!existing.parentInvite&&!confirm(code+' kodlu mevcut dosyaya bağlansın mı? Güncel notlar ve netler değişebilir.'))return;
+    if(existing&&!existing.parentInvite&&!confirm(code+' kodlu mevcut dosyaya bağlansın mı? Güncel notlar ve netler değişebilir.'))return false;
     const s=existing?structuredClone(existing):newStudent(code);
     s.track='LGS';s.className=v.cls;s.parentInvite=invite;
     const db=((s.studio??={}).LGS??={exams:[],goals:{},habits:{}});
@@ -445,8 +445,10 @@
     localStorage.setItem(KEY,JSON.stringify(next));records=next;select(s.id);
     say('Veli sonuçları aktarıldı. Analizde son yazılı, denemelerde sınav geçmişi yer alır.');
     host.scrollIntoView({block:'start'});
+    return true;
   };
   if(records.length) select(records[0].id);
   else render();
 })();
+
 
