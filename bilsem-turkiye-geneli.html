@@ -222,11 +222,18 @@
     <section id="board-card" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
         <h2 style="margin:0">🏅 Anlık Türkiye Sıralaması (İlk 20)</h2>
-        <div style="display:flex;gap:8px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <button class="gbtn active lb-tab" data-lg="1" type="button" style="padding:7px 14px">1. Sınıf</button>
           <button class="gbtn lb-tab" data-lg="2" type="button" style="padding:7px 14px">2. Sınıf</button>
           <button class="gbtn lb-tab" data-lg="3" type="button" style="padding:7px 14px">3. Sınıf</button>
+          <button id="btn-stats-refresh" class="btn btn-ghost" type="button" style="padding:7px 12px;font-size:.82rem">🔄 Yenile</button>
         </div>
+      </div>
+      <div class="kpi-grid" style="margin:0 0 14px">
+        <div class="kpi"><small>Toplam Katılım (Görünen)</small><strong id="st-total">—</strong></div>
+        <div class="kpi"><small>1. Sınıf</small><strong id="st-g1">—</strong></div>
+        <div class="kpi"><small>2. Sınıf</small><strong id="st-g2">—</strong></div>
+        <div class="kpi"><small>3. Sınıf</small><strong id="st-g3">—</strong></div>
       </div>
       <div style="overflow-x:auto">
         <table>
@@ -713,7 +720,35 @@
     }
   });
 
-  window.addEventListener('DOMContentLoaded', () => loadBoard(1));
+  async function loadLiveStats() {
+    try {
+      const cfg = window.KAPSA_AUTH;
+      const counts = await Promise.all([1, 2, 3].map(async g => {
+        const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_board', {
+          method: 'POST',
+          headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_exam_code: EXAM_CODE, p_grade: g })
+        });
+        if (!r.ok) return 0;
+        const arr = await r.json();
+        return Array.isArray(arr) ? arr.length : 0;
+      }));
+      const fmt = n => n >= 20 ? '20+' : String(n);
+      $('st-g1').textContent = fmt(counts[0]);
+      $('st-g2').textContent = fmt(counts[1]);
+      $('st-g3').textContent = fmt(counts[2]);
+      const sum = counts[0] + counts[1] + counts[2];
+      $('st-total').textContent = counts.some(c => c >= 20) ? sum + '+' : String(sum);
+    } catch {}
+  }
+
+  $('btn-stats-refresh').onclick = () => {
+    const activeTab = document.querySelector('.lb-tab.active');
+    loadLiveStats();
+    loadBoard(activeTab ? Number(activeTab.dataset.lg) : 1);
+  };
+
+  window.addEventListener('DOMContentLoaded', () => { loadLiveStats(); loadBoard(1); });
 })();
 </script>
 </body>
