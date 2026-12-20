@@ -143,11 +143,30 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
   function getToken(){
     try{const s=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');return s?.access_token&&Number(s.expires_at)*1000>Date.now()?s.access_token:'';}catch{return '';}
   }
-  function fileUrl(path){return path?`${URL_BASE}/storage/v1/object/public/${BUCKET}/${path.split('/').map(encodeURIComponent).join('/')}`:'';}
+  async function downloadCms(it,button){
+  button.disabled=true;
+  const label=button.textContent;
+  button.textContent='İndiriliyor…';
+  try{
+    const token=getToken();
+    const path=it.file_path.split('/');
+    if(path.some(p=>!p||p==='.'||p==='..'))throw Error();
+    const res=await fetch(URL_BASE+'/storage/v1/object/'+BUCKET+'/'+path.map(encodeURIComponent).join('/'),{
+      cache:'no-store',headers:{apikey:PUBLIC_KEY,...(token?{Authorization:'Bearer '+token}:{})}
+    });
+    if(!res.ok)throw Error();
+    const blob=await res.blob();
+    if(token!==(getToken()))throw Error();
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=it.file_name||'belge';
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }catch{alert('Dosya indirilemedi. Erişim izninizi ve oturumunuzu kontrol edin.');}
+  finally{button.disabled=false;button.textContent=label;}
+}
   function fmtSize(b){if(!b)return '';const kb=b/1024;return kb<1024?`(${Math.round(kb)} KB)`:`(${(kb/1024).toFixed(1)} MB)`;}
 
   const urlMod=new URLSearchParams(location.search).get('modul');
-  if(urlMod && $('modFilter').querySelector(`option[value="${urlMod}"]`)) $('modFilter').value=urlMod;
+  if(urlMod && Array.from($('modFilter').options).some(o=>o.value===urlMod)) $('modFilter').value=urlMod;
 
   function renderStatic(){
     const q=($('q').value||'').trim().toLocaleLowerCase('tr-TR');
@@ -168,8 +187,8 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
     const q=($('q').value||'').trim().toLocaleLowerCase('tr-TR');
     const m=$('modFilter').value;
     const rows=all.filter(it=>(m==='all'||it.target_module===m)&&(!q||(it.title+' '+(it.summary||'')+' '+it.category).toLocaleLowerCase('tr-TR').includes(q)));
-    const g=$('grid');g.replaceChildren();
-    $('status').textContent=rows.length?`${rows.length} yayında içerik listeleniyor.`:'Bu filtrede henüz yayında içerik bulunmuyor.';
+    const g=$('grid');g.replaceChildren(...staticCards);renderStatic();
+    $('status').textContent=rows.length+' yayın ve '+staticCards.filter(c=>!c.hidden).length+' temel araç gösteriliyor.';
     for(const it of rows){
       const card=document.createElement('article');card.className='card';
       const meta=document.createElement('div');meta.className='meta';
@@ -181,11 +200,11 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
       card.append(meta,h2);
       if(it.summary){const p=document.createElement('p');p.textContent=it.summary;card.append(p);}
       if(it.file_path){
-        const a=document.createElement('a');a.className='dl-btn';a.href=fileUrl(it.file_path);a.target='_blank';a.rel='noopener noreferrer';
+        const a=document.createElement('button');a.className='dl-btn';a.type='button';a.onclick=()=>downloadCms(it,a);
         a.textContent=`Dosyayı İndir · ${it.file_name||'Belge'} ${fmtSize(it.file_size)}`;
         card.append(a);
       }
-      g.append(card);
+      g.insertBefore(card,staticCards[0]||null);
     }
   }
 
@@ -199,7 +218,7 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
       if(!res.ok) throw Error('api');
       const data=await res.json();
       if(Array.isArray(data)&&data.length){
-        all=data;
+        all=data.filter(i=>i.publish_date<=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}));
         liveLoaded=true;
       }
       render();
@@ -208,6 +227,7 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
 
   $('q').addEventListener('input',render);
   $('modFilter').addEventListener('change',render);
+  window.addEventListener('storage',e=>{if(!e.key||e.key===SESSION_KEY)location.reload()});
   init();
 })();
 </script>

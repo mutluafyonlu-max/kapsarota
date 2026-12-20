@@ -47,14 +47,11 @@ html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gra
         <option value="kocluk">Sınav ve Koçluk</option>
       </select>
     </label>
-    <label>Hedef Kullanıcı *
+    <label>Erişim *
       <select id="cmsAudience">
         <option>Herkese Açık</option>
-        <option>Üyelere Özel</option>
-        <option>Okul Psikolojik Danışmanları (PDR)</option>
-        <option>Özel Eğitim Öğretmenleri</option>
-        <option>Sınıf / Branş Öğretmenleri</option>
-        <option>Veliler</option>
+        <option selected>Üyelere Özel</option>
+
       </select>
     </label>
     <label>Yayın Durumu *
@@ -64,7 +61,7 @@ html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gra
         <option value="yayinda">Yayında (Kullanıcılara açık)</option>
       </select>
     </label>
-    <label>Tarih *<input type="date" id="cmsDate" required></label>
+    <label>Yayın tarihi (Türkiye) *<input type="date" id="cmsDate" required></label>
     <label>Dosya Ekle (PDF, Word .doc/.docx, Excel .xls/.xlsx · Maks. 20 MB)
       <input type="file" id="cmsFile" accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
     </label>
@@ -95,6 +92,9 @@ html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gra
       <option>Sınav ve Koçluk</option>
     </select>
   </div>
+  <p class="muted">Meslek ve kurum doğrulaması hazır olana kadar yalnızca genel veya üyelere özel yayın yapabilirsiniz. Öğrenci belgesi yüklemeyin.</p>
+  <label>İçerik ara<input type="search" id="cmsSearch" placeholder="Başlık, açıklama veya dosya adı"></label>
+  <p id="cmsCounts" role="status"></p>
   <div id="cmsList"></div>
 </section>
 
@@ -119,7 +119,12 @@ html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gra
 const URL_BASE='https://oaslfkjyhtbxnewcdacv.supabase.co', PUBLIC_KEY='sb_publishable_uWoOm2DtQdMqjA1efjg8fA_iHWbSFqR', SESSION_KEY='sb-oaslfkjyhtbxnewcdacv-auth-token';
 const $=id=>document.getElementById(id);let offset=0,rows=[],matched=0,serial=0,supportGeneration=0;
 const txt=(tag,value,cls)=>{let e=document.createElement(tag);e.textContent=value??'';if(cls)e.className=cls;return e};
-function locked(title,message){supportGeneration++;for(const id of ['supportNew','supportReview','verifyRate'])$(id).textContent='—';$('supportStatus').textContent='';$('verifyDetail').textContent='';$('localCount').textContent='';$('verifyFill').style.width='0%';$('verifyTrack').removeAttribute('aria-valuenow');annGeneration++;$('annList').replaceChildren();$('annStatus').textContent='';$('announcementForm').reset();rows=[];matched=0;$('dashboard').hidden=true;for(const id of ['rows','metrics','jobs','cities'])$(id).replaceChildren();$('gate').hidden=false;$('gateTitle').textContent=title;$('gateText').textContent=message;$('login').hidden=false}
+function locked(title,message){
+  cmsTicket++;auditTicket++;cmsItems=[];
+  $('cmsCancelEdit').click();$('cmsSearch').value='';
+  $('cmsList').replaceChildren();$('auditRows').replaceChildren();
+  $('cmsCounts').textContent='';$('auditStatus').textContent='';
+supportGeneration++;for(const id of ['supportNew','supportReview','verifyRate'])$(id).textContent='—';$('supportStatus').textContent='';$('verifyDetail').textContent='';$('localCount').textContent='';$('verifyFill').style.width='0%';$('verifyTrack').removeAttribute('aria-valuenow');annGeneration++;$('annList').replaceChildren();$('annStatus').textContent='';$('announcementForm').reset();rows=[];matched=0;$('dashboard').hidden=true;for(const id of ['rows','metrics','jobs','cities'])$(id).replaceChildren();$('gate').hidden=false;$('gateTitle').textContent=title;$('gateText').textContent=message;$('login').hidden=false}
 function session(){try{let s=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');return s?.access_token && Number(s.expires_at)*1000>Date.now()?s:null}catch{return null}}
 function date(v){if(!v)return '—';let d=new Date(v);return isNaN(d)?'—':d.toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'})}
 function combined(...v){return v.filter(Boolean).join(' / ')||'—'}
@@ -146,17 +151,37 @@ $('filter').onsubmit=e=>{e.preventDefault();offset=0;load()};$('clear').onclick=
 const CMS_TABLE='/rest/v1/kapsarota_contents_v1';
 const AUDIT_TABLE='/rest/v1/kapsarota_audit_logs_v1';
 const BUCKET='kapsarota-icerikler';
+let cmsTicket=0, auditTicket=0;
 let cmsItems=[], cmsBusy=false;
 const STATUS_LABELS={taslak:'Taslak',onay:'Onay Bekliyor',yayinda:'Yayında'};
 const MODULE_LABELS={rehberlik:'Rehberlik',tedbir:'5395 Tedbir',mevzuat:'Mevzuat',duyuru:'Duyuru',bep:'BEP/Özel Eğt.',kocluk:'Sınav/Koçluk'};
-if($('cmsDate')) $('cmsDate').value=new Date().toISOString().slice(0,10);
+if($('cmsDate')) $('cmsDate').value=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
 
 function sanitizeFileName(name){
   const tr={'ç':'c','ğ':'g','ı':'i','İ':'i','ö':'o','ş':'s','ü':'u','Ç':'c','Ğ':'g','Ö':'o','Ş':'s','Ü':'u'};
   return String(name||'dosya').replace(/[çğıİöşüÇĞÖŞÜ]/g,m=>tr[m]||m).replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/-+/g,'-').slice(0,90);
 }
 function formatBytes(b){if(!b)return '';const kb=b/1024;return kb<1024?Math.round(kb)+' KB':(kb/1024).toFixed(1)+' MB';}
-function publicFileUrl(path){return path?`${URL_BASE}/storage/v1/object/public/${BUCKET}/${path.split('/').map(encodeURIComponent).join('/')}`:'';}
+async function downloadCms(it,button){
+  button.disabled=true;
+  const label=button.textContent;
+  button.textContent='İndiriliyor…';
+  try{
+    const token=session()?.access_token;
+    const path=it.file_path.split('/');
+    if(path.some(p=>!p||p==='.'||p==='..'))throw Error();
+    const res=await fetch(URL_BASE+'/storage/v1/object/'+BUCKET+'/'+path.map(encodeURIComponent).join('/'),{
+      cache:'no-store',headers:{apikey:PUBLIC_KEY,...(token?{Authorization:'Bearer '+token}:{})}
+    });
+    if(!res.ok)throw Error();
+    const blob=await res.blob();
+    if(token!==(session()?.access_token))throw Error();
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);a.download=it.file_name||'belge';
+    a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  }catch{alert('Dosya indirilemedi. Erişim izninizi ve oturumunuzu kontrol edin.');}
+  finally{button.disabled=false;button.textContent=label;}
+}
 
 async function cmsApi(path,method='GET',body){
   const s=session();if(!s||$('dashboard').hidden)throw Error('session');
@@ -166,7 +191,9 @@ async function cmsApi(path,method='GET',body){
     ...(body===undefined?{}:{body:JSON.stringify(body)})
   });
   if(!res.ok){const t=await res.text().catch(()=>'');throw Error(t||('HTTP '+res.status));}
-  return method==='DELETE'?true:res.json();
+  const data=await res.json();
+  if(method!=='GET'&&data.length!==1)throw Error('Kayıt değişmedi. Listeyi yenileyin.');
+  return data;
 }
 
 async function uploadCmsFile(file,mod){
@@ -174,10 +201,10 @@ async function uploadCmsFile(file,mod){
   if(file.size>20*1024*1024) throw Error('Dosya 20 MB sınırını aşıyor.');
   const ext=(file.name.split('.').pop()||'').toLowerCase();
   if(!['pdf','doc','docx','xls','xlsx'].includes(ext)) throw Error('Yalnızca PDF, Word (.doc/.docx) ve Excel (.xls/.xlsx) dosyaları yüklenebilir.');
-  const path=`${mod}/${Date.now()}-${sanitizeFileName(file.name)}`;
+  const path=`${mod}/${crypto.randomUUID()}-${sanitizeFileName(file.name)}`;
   const res=await fetch(`${URL_BASE}/storage/v1/object/${BUCKET}/${path}`,{
     method:'POST',
-    headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'true'},
+    headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},
     body:file
   });
   if(!res.ok) throw Error('Dosya depolama yüklemesi başarısız (Storage yetkisini kontrol edin).');
@@ -196,7 +223,9 @@ async function deleteStorageFile(path){
 function renderCmsList(){
   const stF=$('cmsFilterStatus').value, catF=$('cmsFilterCat').value;
   const list=$('cmsList');list.replaceChildren();
-  const filtered=cmsItems.filter(it=>(stF==='all'||it.status===stF)&&(catF==='all'||it.category===catF));
+  const q=$('cmsSearch').value.trim().toLocaleLowerCase('tr');
+  const filtered=cmsItems.filter(it=>[it.title,it.summary,it.file_name].join(' ').toLocaleLowerCase('tr').includes(q)&&(stF==='all'||it.status===stF)&&(catF==='all'||it.category===catF));
+  $('cmsCounts').textContent='Son 100 kayıt içinde '+filtered.length+' sonuç · '+Object.entries(STATUS_LABELS).map(([k,v])=>v+' '+cmsItems.filter(i=>i.status===k).length).join(' · ');
   if(!filtered.length){list.append(txt('p','Filtreye uyan içerik bulunamadı.','muted'));return;}
   for(const it of filtered){
     const card=txt('article','','card');
@@ -208,19 +237,19 @@ function renderCmsList(){
     if(it.summary){const p=txt('p',it.summary);p.style.whiteSpace='pre-wrap';card.append(p);}
     const acts=txt('div','','cms-actions');
     if(it.file_path){
-      const dl=txt('a',`📎 ${it.file_name||'Dosyayı İndir'} ${formatBytes(it.file_size)}`,'btn secondary');
-      dl.href=publicFileUrl(it.file_path);dl.target='_blank';dl.rel='noopener noreferrer';
+      const dl=txt('button',`📎 ${it.file_name||'Dosyayı İndir'} ${formatBytes(it.file_size)}`,'btn secondary');
+      dl.type='button';dl.onclick=()=>downloadCms(it,dl);
       acts.append(dl);
     }
     const editBtn=txt('button','Düzenle','secondary');editBtn.type='button';
     editBtn.onclick=()=>{
-      $('cmsEditId').value=it.id;
+      $('cmsFile').value='';$('cmsEditId').value=it.id;
       $('cmsTitle').value=it.title;
       $('cmsCategory').value=it.category;
       $('cmsModule').value=it.target_module;
       $('cmsAudience').value=it.target_audience;
       $('cmsStatus').value=it.status;
-      $('cmsDate').value=it.publish_date||new Date().toISOString().slice(0,10);
+      $('cmsDate').value=it.publish_date||new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
       $('cmsSummary').value=it.summary||'';
       $('cmsSaveBtn').textContent='Değişiklikleri Güncelle';
       $('cmsCancelEdit').hidden=false;
@@ -258,22 +287,25 @@ function renderCmsList(){
 
 async function loadCms(){
   try{
-    cmsItems=await cmsApi('?select=*&order=publish_date.desc,created_at.desc&limit=100');
-    renderCmsList();
+    const ticket=++cmsTicket;
+    const result=await cmsApi('?select=*&order=publish_date.desc,created_at.desc&limit=100');
+    if(ticket!==cmsTicket||$('dashboard').hidden)return;
+    cmsItems=result;renderCmsList();
   }catch(_){
     $('cmsList').replaceChildren();
-    $('cmsMsg').textContent='İçerik tablosu henüz kurulmamış olabilir. Önce 02-icerik-yonetimi-kurulum.sql dosyasını Supabase SQL Editor üzerinden çalıştırın.';
+    $('cmsMsg').textContent='İçerikler yüklenemedi. Oturumu ve bağlantıyı kontrol edip listeyi yenileyin.';
   }
 }
 
 async function loadAudit(){
+  const ticket=++auditTicket;
   const s=session();if(!s||$('dashboard').hidden)return;
   try{
     const res=await fetch(URL_BASE+AUDIT_TABLE+'?select=created_at,actor_email,action,content_title,details&order=created_at.desc&limit=50',{
       cache:'no-store',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token}
     });
     if(!res.ok)throw Error('audit');
-    const logs=await res.json();
+    const logs=await res.json();if(ticket!==auditTicket||session()?.access_token!==s.access_token)return;
     const tbody=$('auditRows');tbody.replaceChildren();
     if(!logs.length){$('auditStatus').textContent='Henüz işlem kaydı yok.';return;}
     $('auditStatus').textContent=`Son ${logs.length} işlem kaydı gösteriliyor.`;
@@ -287,10 +319,11 @@ async function loadAudit(){
 
 $('cmsFilterStatus').onchange=renderCmsList;
 $('cmsFilterCat').onchange=renderCmsList;
+$('cmsSearch').oninput=renderCmsList;
 $('cmsRefresh').onclick=loadCms;
 $('auditRefresh').onclick=loadAudit;
 $('cmsCancelEdit').onclick=()=>{
-  $('cmsForm').reset();$('cmsEditId').value='';$('cmsDate').value=new Date().toISOString().slice(0,10);
+  $('cmsForm').reset();$('cmsEditId').value='';$('cmsDate').value=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
   $('cmsSaveBtn').textContent='İçeriği Kaydet';$('cmsCancelEdit').hidden=true;$('cmsMsg').textContent='';
 };
 
@@ -321,7 +354,8 @@ $('cmsForm').onsubmit=async e=>{
       await cmsApi('','POST',payload);
       $('cmsMsg').textContent='Yeni içerik kaydedildi ve işlem kaydına işlendi.';
     }
-    $('cmsCancelEdit').click();
+    const saved=$('cmsMsg').textContent;
+    $('cmsCancelEdit').click();$('cmsMsg').textContent=saved;
     await loadCms();await loadAudit();
   }catch(err){
     $('cmsMsg').textContent='Hata: '+err.message;
