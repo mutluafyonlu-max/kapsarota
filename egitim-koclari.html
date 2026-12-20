@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İllere Göre Onaylı Eğitim Koçları Rehberi & Başvuru | KapsaRota</title>
+  <meta name="description" content="Türkiye 81 il onaylı eğitim koçları rehberi: LGS, YKS, BİLSEM ve özel eğitim koçlarını ilinize göre filtreleyin veya KapsaRota Eğitim Koçu olarak başvurun.">
+  <link rel="canonical" href="https://www.kapsarota.com/egitim-koclari.html">
+  <script defer src="auth-config.js"></script>
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--brand:#562041;--accent:#0284c7;--ok:#16a34a;--r:16px}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+    a{color:var(--accent);text-decoration:none}
+    header{background:#562041;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+    header a{color:#fff;font-weight:700}
+    .nav{display:flex;gap:14px;font-size:.9rem;flex-wrap:wrap}
+    .wrap{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+    .hero{background:linear-gradient(135deg,#562041,#311026);color:#fff;border-radius:22px;padding:26px 24px;margin-bottom:20px}
+    .hero h1{margin:0 0 8px;font-size:clamp(1.5rem,3vw,2.15rem)}
+    .hero p{margin:0 0 16px;color:#e2e8f0;max-width:740px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+    label{display:block;font-size:.85rem;font-weight:700;color:#334155;margin-bottom:5px}
+    input,select,textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:.95rem;font-family:inherit}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:12px;border:none;font-weight:800;font-size:.92rem;cursor:pointer}
+    .btn-brand{background:#562041;color:#fff}
+    .btn-ok{background:#16a34a;color:#fff}
+    .btn-bad{background:#dc2626;color:#fff}
+    .btn-ghost{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}
+    .coach-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px}
+    .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:700;background:#e0f2fe;color:#0369a1}
+    .badge-ok{background:#dcfce7;color:#166534}
+    .badge-warn{background:#fef9c3;color:#854d0e}
+    .status-msg{margin-top:10px;font-weight:700;font-size:.92rem}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" style="font-size:1.1rem">🚀 KapsaRota · Eğitim Koçları</a>
+    <nav class="nav">
+      <a href="profesyonel-egitim-koclugu.html">Koçluk Pro</a>
+      <a href="sinav-ve-kocluk.html">Sınav Merkezi</a>
+      <a href="pdr-ogrenci-merkezi.html">360° PDR</a>
+      <a href="index.html">Ana Sayfa</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>🧭 81 İl Onaylı Eğitim Koçları Rehberi</h1>
+      <p>İlinizdeki onaylı LGS, YKS, BİLSEM ve Özel Eğitim koçlarına ulaşın; ya da eğitim koçu olarak başvurup onay sonrası ilinizin rehberinde yer alın.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="#basvuru" class="btn" style="background:#fbbf24;color:#0f172a">✨ Eğitim Koçu Olarak Başvur</a>
+        <a href="#rehber" class="btn" style="background:rgba(255,255,255,.15);color:#fff">🔍 İle Göre Koç Ara</a>
+      </div>
+    </section>
+
+    <!-- REHBER / FİLTRE -->
+    <section id="rehber" class="card">
+      <h2 style="margin-top:0">1. İllere Göre Onaylı Eğitim Koçları</h2>
+      <div class="grid2" style="margin-bottom:14px">
+        <div>
+          <label for="f-city">İl Seçimi</label>
+          <select id="f-city"><option value="">Tüm İller (81 İl)</option></select>
+        </div>
+        <div>
+          <label for="f-spec">Uzmanlık Alanı</label>
+          <select id="f-spec">
+            <option value="">Tüm Uzmanlıklar</option>
+            <option value="LGS">LGS Koçluğu</option>
+            <option value="YKS">YKS Koçluğu</option>
+            <option value="BİLSEM">BİLSEM Hazırlık</option>
+            <option value="Özel Eğitim">Özel Eğitim / BEP</option>
+            <option value="PDR">Psikolojik Danışma (PDR)</option>
+          </select>
+        </div>
+      </div>
+      <div id="coach-grid" class="grid3">
+        <p style="color:var(--muted)">Onaylı eğitim koçları yükleniyor…</p>
+      </div>
+    </section>
+
+    <!-- BAŞVURU FORMU -->
+    <section id="basvuru" class="card">
+      <h2 style="margin-top:0">2. Eğitim Koçu Olmak İstiyorum (Başvuru Formu)</h2>
+      <p style="color:var(--muted);margin-top:0">Başvurunuz yönetici incelemesinden geçtikten sonra onaylandığında seçtiğiniz ilin rehberinde yayınlanır.</p>
+      <form id="apply-form">
+        <div class="grid2">
+          <div><label for="a-name">Ad Soyad *</label><input id="a-name" required maxlength="80" placeholder="Örn: Uzm. Psk. Dan. Ahmet Yılmaz"></div>
+          <div><label for="a-title">Unvan / Branş *</label><input id="a-title" required maxlength="80" placeholder="Örn: Psikolojik Danışman / Eğitim Koçu"></div>
+          <div><label for="a-city">İl *</label><select id="a-city" required></select></div>
+          <div><label for="a-dist">İlçe</label><input id="a-dist" maxlength="40" placeholder="Örn: Merkez / Sandıklı"></div>
+          <div>
+            <label for="a-spec">Ana Uzmanlık Alanı *</label>
+            <select id="a-spec" required>
+              <option value="LGS Koçluğu">LGS Koçluğu</option>
+              <option value="YKS Koçluğu">YKS Koçluğu</option>
+              <option value="LGS & YKS Koçluğu">LGS &amp; YKS Koçluğu</option>
+              <option value="BİLSEM Hazırlık">BİLSEM Hazırlık</option>
+              <option value="Özel Eğitim / BEP">Özel Eğitim / BEP</option>
+              <option value="Psikolojik Danışma (PDR)">Psikolojik Danışma (PDR)</option>
+            </select>
+          </div>
+          <div>
+            <label for="a-mode">Çalışma Şekli *</label>
+            <select id="a-mode" required>
+              <option value="Online & Yüz Yüze">Online &amp; Yüz Yüze</option>
+              <option value="Sadece Online">Sadece Online</option>
+              <option value="Sadece Yüz Yüze">Sadece Yüz Yüze</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label for="a-contact">İletişim Bilgisi (E-posta, Instagram veya Telefon) *</label>
+          <input id="a-contact" required maxlength="120" placeholder="Örn: ornek@mail.com veya @instagramhesabi">
+        </div>
+        <div style="margin-top:12px">
+          <label for="a-bio">Kısa Tanıtım, Deneyim ve Sertifikalar (En az 10 karakter) *</label>
+          <textarea id="a-bio" required rows="3" maxlength="400" placeholder="Eğitim geçmişiniz, çalışma yaklaşımınız ve deneyiminiz…"></textarea>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:8px;margin:14px 0;font-weight:500;cursor:pointer">
+          <input type="checkbox" id="a-consent" required style="width:auto;margin-top:3px">
+          <span>Girdiğim bilgilerin onay sonrası KapsaRota il rehberinde yayınlanmasına, KVKK kapsamında işlenmesine ve mesleki/yasal mevzuata uygunluğuna onay veriyorum.</span>
+        </label>
+        <button id="a-submit" type="submit" class="btn btn-brand">📩 Başvuruyu Yöneticiye Gönder</button>
+        <div id="a-msg" class="status-msg"></div>
+      </form>
+    </section>
+
+    <!-- YÖNETİCİ ONAY PANELİ -->
+    <details class="card" id="admin-box">
+      <summary style="font-weight:800;cursor:pointer;color:#562041">🔐 Yönetici Onay Paneli (Sadece Site Yöneticisi)</summary>
+      <p style="font-size:.88rem;color:var(--muted)">Yönetici hesabınızla giriş yaptıysanız bekleyen başvuruları buradan tek tıkla onaylayıp ilgili ile ekleyebilirsiniz.</p>
+      <button id="btn-admin-load" type="button" class="btn btn-ghost">🔄 Başvuruları Yükle</button>
+      <div id="admin-msg" class="status-msg"></div>
+      <div id="admin-list" style="margin-top:12px;display:flex;flex-direction:column;gap:10px"></div>
+    </details>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+  const CITIES = ['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  CITIES.forEach(c => {
+    const o1 = document.createElement('option'); o1.value = c; o1.textContent = c; $('f-city').appendChild(o1);
+    const o2 = document.createElement('option'); o2.value = c; o2.textContent = c; if (c === 'Afyonkarahisar') o2.selected = true; $('a-city').appendChild(o2);
+  });
+
+  async function loadApproved() {
+    const grid = $('coach-grid');
+    grid.innerHTML = '<p style="color:var(--muted)">Yükleniyor…</p>';
+    try {
+      const cfg = window.KAPSA_AUTH;
+      const r = await fetch(cfg.url + '/rest/v1/rpc/kr_koc_list', {
+        method: 'POST',
+        headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_city: $('f-city').value || null, p_specialty: $('f-spec').value || null })
+      });
+      if (!r.ok) throw new Error('rpc');
+      const rows = await r.json();
+      if (!rows.length) {
+        grid.innerHTML = '<p style="color:var(--muted)">Seçilen kriterde henüz onaylı eğitim koçu bulunmuyor. İlk başvuran siz olabilirsiniz!</p>';
+        return;
+      }
+      grid.innerHTML = rows.map(c => `
+        <article class="coach-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+            <strong>${esc(c.full_name)}</strong>
+            <span class="badge badge-ok">✓ Onaylı</span>
+          </div>
+          <div style="font-size:.86rem;color:var(--muted)">${esc(c.title)}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="badge">📍 ${esc(c.city)}${c.district ? ' / ' + esc(c.district) : ''}</span>
+            <span class="badge">${esc(c.specialty)}</span>
+            <span class="badge" style="background:#f1f5f9;color:#334155">${esc(c.mode)}</span>
+          </div>
+          <p style="margin:4px 0;font-size:.88rem">${esc(c.bio)}</p>
+          <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:.86rem"><strong>İletişim:</strong> ${esc(c.contact)}</div>
+        </article>`).join('');
+    } catch {
+      grid.innerHTML = '<p style="color:var(--muted)">Rehber veritabanı (07-egitim-koclari.sql) etkinleştirildiğinde onaylı eğitim koçları burada listelenecektir.</p>';
+    }
+  }
+
+  $('f-city').onchange = loadApproved;
+  $('f-spec').onchange = loadApproved;
+
+  $('apply-form').onsubmit = async e => {
+    e.preventDefault();
+    const btn = $('a-submit'), msg = $('a-msg');
+    btn.disabled = true; msg.textContent = 'Başvurunuz gönderiliyor…'; msg.style.color = '#0284c7';
+    try {
+      const cfg = window.KAPSA_AUTH;
+      const r = await fetch(cfg.url + '/rest/v1/rpc/kr_koc_apply', {
+        method: 'POST',
+        headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          p_full_name: $('a-name').value.trim(),
+          p_title: $('a-title').value.trim(),
+          p_city: $('a-city').value,
+          p_district: $('a-dist').value.trim(),
+          p_specialty: $('a-spec').value,
+          p_mode: $('a-mode').value,
+          p_bio: $('a-bio').value.trim(),
+          p_contact: $('a-contact').value.trim()
+        })
+      });
+      if (!r.ok) throw new Error('submit_failed');
+      msg.textContent = '✅ Başvurunuz alındı! Yönetici onayından sonra ilinizin rehberinde yayınlanacaktır.';
+      msg.style.color = '#16a34a';
+      $('apply-form').reset();
+    } catch {
+      msg.textContent = '⚠️ Başvuru gönderilemedi. Lütfen tüm alanları kontrol edip tekrar deneyin.';
+      msg.style.color = '#dc2626';
+    } finally { btn.disabled = false; }
+  };
+
+  // Admin panel
+  let sbClient = null;
+  async function getAdminClient() {
+    if (!sbClient) {
+      const c = window.KAPSA_AUTH;
+      sbClient = (await import('./kr-uyelik-2.120.1.js')).createClient(c.url, c.publishableKey);
+    }
+    return sbClient;
+  }
+
+  async function loadAdmin() {
+    const msg = $('admin-msg'), list = $('admin-list');
+    msg.textContent = 'Kontrol ediliyor…'; list.innerHTML = '';
+    try {
+      const sb = await getAdminClient();
+      const { data, error } = await sb.rpc('kr_koc_admin_list');
+      if (error) throw error;
+      msg.textContent = `✅ ${data.length} başvuru listelendi.`;
+      if (!data.length) { list.innerHTML = '<p style="color:var(--muted)">Henüz başvuru yok.</p>'; return; }
+      list.innerHTML = data.map(c => `
+        <div class="coach-card">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+            <strong>${esc(c.full_name)} · ${esc(c.city)} ${c.district ? '/ ' + esc(c.district) : ''}</strong>
+            <span class="badge ${c.status === 'approved' ? 'badge-ok' : 'badge-warn'}">${c.status === 'approved' ? 'Onaylı' : (c.status === 'pending' ? 'Onay Bekliyor' : 'Reddedildi')}</span>
+          </div>
+          <div style="font-size:.85rem;color:var(--muted)">${esc(c.title)} · ${esc(c.specialty)} · ${esc(c.mode)} · İletişim: ${esc(c.contact)}</div>
+          <p style="margin:4px 0;font-size:.86rem">${esc(c.bio)}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-ok adm-act" data-id="${c.id}" data-st="approved">✅ Onayla &amp; İle Ekle</button>
+            <button type="button" class="btn btn-bad adm-act" data-id="${c.id}" data-st="rejected">❌ Reddet</button>
+          </div>
+        </div>`).join('');
+      list.querySelectorAll('.adm-act').forEach(b => {
+        b.onclick = async () => {
+          const { error: e2 } = await sb.rpc('kr_koc_admin_set_status', { p_id: b.dataset.id, p_status: b.dataset.st });
+          if (e2) { alert('İşlem yapılamadı: ' + e2.message); return; }
+          await loadAdmin(); await loadApproved();
+        };
+      });
+    } catch (err) {
+      msg.textContent = '⚠️ Yönetici erişimi için önce panel.html üzerinden yönetici hesabınızla giriş yapın (ve 07-egitim-koclari.sql kurulu olmalı).';
+    }
+  }
+
+  $('btn-admin-load').onclick = loadAdmin;
+  window.addEventListener('DOMContentLoaded', loadApproved);
+})();
+</script>
+</body>
+</html>
