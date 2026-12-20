@@ -129,7 +129,7 @@
       if(prior)payload.id=prior.id;
       const result=await store.upsertStudents([payload],{updateAcademic:true,preserveStudyPlan:true});
       if(result.added+result.updated!==1)throw Error('Öğrenci kaydı doğrulanamadı.');
-      statusEl.innerHTML = '✅ <strong>360° PDR\'ye aktarıldı!</strong> Görüşme yaptığınızda tüm deneme/yazılı analizleri hazır gelecek. <a href="pdr-ogrenci-merkezi.html" style="font-weight:800;color:#0284c7">360° PDR\'de Aç →</a>';
+      statusEl.innerHTML = '✅ <strong>360° PDR\'ye aktarıldı!</strong> Ders bazlı akademik ölçümler güncellendi; risk ve görüşme kayıtları korundu. <a href="pdr-ogrenci-merkezi.html" style="font-weight:800;color:#0284c7">360° PDR\'de Aç →</a>';
     } catch (e) {
       statusEl.textContent = '⚠️ 360° PDR aktarımı sırasında hata oluştu: ' + (e?.message || 'Bilinmeyen hata');
     }
@@ -205,6 +205,7 @@
       </div>
       <div style="background:white;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:14px"><strong>Deneme gelişim çizelgesi</strong><p style="font-size:.85rem;color:#475569">Tarih sırasıyla 90 soru üzerinden net. Denemelerin zorluk düzeyi farklı olabilir; resmî yüzdelik dilim değildir.</p>${historyHtml}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" id="kr-kk-print-report">Karneyi yazdır / PDF</button>
         <button type="button" id="kr-kk-share">Koçluk dosyası · öğrenci/veli paylaşımı</button>
         <a href="ogrenci-arsivi.html#academicSync">Şifreli akademik arşiv</a>
         <button type="button" id="kr-kk-pdr" style="padding:10px 16px;border-radius:12px;border:none;background:#0284c7;color:#fff;font-weight:800;cursor:pointer">🔗 360° PDR'ye Aktar (Köprü)</button>
@@ -229,6 +230,12 @@
     body.querySelectorAll('.kr-kk-stu').forEach(b => {
       b.onclick = () => renderPanel(b.dataset.code);
     });
+    document.getElementById('kr-kk-print-report').onclick=()=>{
+      const w=window.open('', '_blank', 'width=900,height=700');
+      if(!w){document.getElementById('kr-kk-pdr-msg').textContent='Yazdırma penceresi engellendi. Tarayıcınızda açılır pencereye izin verin.';return;}
+      w.document.write(`<!doctype html><html lang="tr"><meta charset="utf-8"><title>Akademik gelişim karnesi</title><style>body{font-family:system-ui,sans-serif;padding:24px;color:#0f172a}h3{margin-top:20px}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style><body><h1>Akademik gelişim ve değerlendirme karnesi</h1><p>${esc(active.cls)} · ${esc(active.code)} · ${new Date().toLocaleDateString('tr-TR')}</p><p>Son net: ${an.last?.net??'—'} · En iyi net: ${an.bestNet??'—'} · Girilen yazılıların ortalaması: ${an.yaziliOrt??'—'}</p><h3>Ders bazlı ölçümler</h3>${barsHtml}<h3>Deneme gelişimi</h3>${historyHtml}<h3>Yükselen dersler</h3>${risingHtml}<h3>Düşüş</h3>${fallingHtml}<h3>Destek önerisi</h3>${needHtml}<p>Akademik çalışma özeti; resmî karne, OBP veya yüzdelik dilim değildir.</p></body></html>`);
+      w.document.close();w.focus();w.print();
+    };
     document.getElementById('kr-kk-share').onclick=()=>{
       const desk=window.krAcademicDesk;
       if(!desk?.list().some(r=>r.code===active.code)){document.getElementById('kr-kk-pdr-msg').textContent='Önce veli kayıtlarından bu kodu Koçluk Pro’ya aktarın.';return;}
