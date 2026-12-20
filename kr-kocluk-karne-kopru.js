@@ -59,11 +59,16 @@
     const targetTxt = rec.target ? `${esc(rec.target)}${rec.goal ? ' (' + rec.goal + ' puan)' : ''}` : (rec.goal ? rec.goal + ' puan hedefi' : 'nitelikli lise hedefi');
     const dailyMin = rec.minutes ? `${rec.minutes} dk` : '120–150 dk';
 
+    const hedefRes = window.KRLiseHedef ? window.KRLiseHedef.analyze(rec.target, an.last ? an.last.net : null, an.yaziliOrt, rec.wantsNitelikli !== false) : null;
+    const hedefBox = hedefRes ? `<div style="background:#fefce8;border-left:4px solid #eab308;padding:10px 12px;border-radius:10px;font-size:.9rem;margin-bottom:12px"><strong>${esc(hedefRes.message)}</strong></div>` : '';
+
     const studentNote = `Sevgili ${esc(rec.code)}, ${targetTxt} yolunda ${risingTxt} alanındaki yükselişin harika! `
+      + (hedefRes && hedefRes.diffNet > 0 ? `Hedef okulun için en az <strong>+${hedefRes.diffNet} net</strong> daha artırman gerekiyor; düzenli soru çözümüyle bunu başarabilirsin! ` : (hedefRes && hedefRes.status === 'safe' ? `Şu an hedef okulunun net bandındasın, bu tempoyu koruman harika olacak! ` : ''))
       + (fallingTxt ? `Son denemede ${fallingTxt} tarafında küçük bir dalgalanma var; bunu moral bozucu değil, eksik konuyu gösteren bir harita olarak gör. ` : '')
       + `Bu hafta özellikle <strong>${esc(needTxt)}</strong> derslerine günlük ${dailyMin} odaklı bloklarla öncelik vererek netlerini hızla yukarı taşıyacağız.`;
 
     const parentNote = `Sayın Veli, öğrencimizin (${esc(rec.cls)} · ${esc(rec.code)}) son değerlendirmesinde <strong>${esc(risingTxt)}</strong> alanında olumlu gelişim görülmüştür. `
+      + (hedefRes ? `${esc(hedefRes.message)} ` : '')
       + (an.needsWork.length ? `<strong>${esc(needTxt)}</strong> derslerinde destek ve düzenli tekrar ihtiyacı bulunmaktadır. ` : '')
       + (an.yaziliOrt !== null ? `Mevcut yazılı ortalaması <strong>${an.yaziliOrt}</strong> düzeyindedir (OBP yerel yerleştirme için kritik önem taşır). ` : '')
       + `Bu dönemde sonuç odaklı baskı yerine günlük çalışma rutininin (${dailyMin}) sakin bir ortamda sürdürülmesi ve uyku düzeninin korunması başarısını doğrudan artıracaktır.`;
@@ -84,6 +89,7 @@
           <div><strong style="font-size:1.1rem">📅 Kişiye Özel 7 Günlük LGS Çalışma Programı</strong><div style="font-size:.85rem;color:#475569">${esc(rec.cls)} · Öğrenci Kodu: ${esc(rec.code)} · Hedef: ${targetTxt}</div></div>
           <button type="button" id="kr-kk-print" style="padding:8px 14px;border-radius:10px;border:none;background:#0f172a;color:#fff;font-weight:700;cursor:pointer">🖨️ Programı &amp; Karneyi Yazdır / PDF</button>
         </div>
+        ${hedefBox}
         <div style="overflow-x:auto">
           <table style="width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:14px">
             <thead><tr style="background:#f1f5f9"><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">Gün</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">1. Odak Bloğu</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">2. Destek Bloğu</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">3. Pekiştirme</th></tr></thead>
@@ -165,8 +171,19 @@
       return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:.85rem"><span><strong>${esc(s.s)}</strong> ${s.gAvg !== null ? `(Yazılı Ort: ${s.gAvg})` : ''}</span><span>${s.lastNet !== null ? `${s.lastNet} / ${s.max} net (%${w})` : 'Deneme yok'}</span></div><div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden"><div style="height:100%;width:${w}%;background:${w >= 75 ? '#16a34a' : (w >= 55 ? '#f59e0b' : '#dc2626')}"></div></div></div>`;
     }).join('');
 
+    if (window.KRLiseHedef) window.KRLiseHedef.ensureDatalist();
+    const wantsNit = active.wantsNitelikli !== false;
+    const initHedef = window.KRLiseHedef ? window.KRLiseHedef.analyze(active.target, an.last ? an.last.net : null, an.yaziliOrt, wantsNit) : null;
+
     body.innerHTML = `
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${pills}</div>
+      <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:14px">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.9rem;cursor:pointer;margin:0"><input type="checkbox" id="kr-kk-nit" ${wantsNit ? 'checked' : ''} style="width:auto"> 🎯 Nitelikli Lise İstiyorum</label>
+          <input type="text" id="kr-kk-target" list="kr-lise-datalist" value="${esc(active.target || '')}" placeholder="Hedef okul ara (Örn: Kamil Miras, İzmir Fen…)" style="flex:1;min-width:220px;padding:8px 12px;border:1px solid #94a3b8;border-radius:10px;font-size:.9rem">
+        </div>
+        <div id="kr-kk-hedef-msg" style="background:#fefce8;border-left:4px solid #eab308;padding:9px 12px;border-radius:8px;font-size:.88rem;font-weight:700;color:#0f172a">${initHedef ? esc(initHedef.message) : ''}</div>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px">
         <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;text-align:center"><small style="color:#64748b;display:block">Sınıf / Kod</small><strong>${esc(active.cls)} · ${esc(active.code)}</strong></div>
         <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;text-align:center"><small style="color:#64748b;display:block">Son Deneme Neti</small><strong style="color:#0284c7">${an.last ? an.last.net + ' net' : '—'}</strong></div>
@@ -189,6 +206,18 @@
       </div>
       <div id="kr-kk-pdr-msg" style="margin-top:8px;font-size:.88rem;color:#0f172a"></div>
       <div id="kr-kk-plan-area"></div>`;
+
+    const updateTarget = () => {
+      active.wantsNitelikli = document.getElementById('kr-kk-nit').checked;
+      active.target = document.getElementById('kr-kk-target').value.trim();
+      const dbNow = loadAll(); dbNow[active.code] = active; saveAll(dbNow);
+      if (window.KRLiseHedef) {
+        const res = window.KRLiseHedef.analyze(active.target, an.last ? an.last.net : null, an.yaziliOrt, active.wantsNitelikli);
+        document.getElementById('kr-kk-hedef-msg').textContent = res.message;
+      }
+    };
+    document.getElementById('kr-kk-nit').onchange = updateTarget;
+    document.getElementById('kr-kk-target').oninput = updateTarget;
 
     body.querySelectorAll('.kr-kk-stu').forEach(b => {
       b.onclick = () => renderPanel(b.dataset.code);
