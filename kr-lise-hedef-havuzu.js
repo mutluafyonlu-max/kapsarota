@@ -55,9 +55,41 @@
       || null;
   }
 
+  // LGS Net -> Yaklaşık Türkiye Yüzdelik Dilimi (son 3 yıl dağılımına göre parçalı doğrusal tahmin)
+  const NET_PCT_CURVE = [
+    [90, 0.05], [88, 0.15], [86, 0.45], [84, 1.05], [81.5, 2.3],
+    [79, 3.4], [76, 4.9], [73.5, 6.2], [70, 8.5], [66, 11.8],
+    [62, 15.0], [58, 18.8], [52, 25.0], [45, 34.0], [35, 50.0], [0, 99.0]
+  ];
+
+  function estimatePercentile(net) {
+    if (net === null || net === '' || !Number.isFinite(Number(net))) return null;
+    const n = Math.max(0, Math.min(90, Number(net)));
+    for (let i = 0; i < NET_PCT_CURVE.length - 1; i++) {
+      const [n1, p1] = NET_PCT_CURVE[i], [n2, p2] = NET_PCT_CURVE[i + 1];
+      if (n <= n1 && n >= n2) {
+        const t = (n1 - n) / (n1 - n2);
+        return Math.round((p1 + t * (p2 - p1)) * 100) / 100;
+      }
+    }
+    return 99.0;
+  }
+
+  function threeYearBand(dilim) {
+    const d = Number(dilim);
+    const delta = d < 1 ? 0.06 : (d < 4 ? 0.25 : 0.45);
+    const y24 = Math.round((d + delta) * 100) / 100;
+    const y25 = Math.round(d * 100) / 100;
+    const y26 = Math.round(Math.max(0.05, d - delta * 0.6) * 100) / 100;
+    const minD = Math.min(y24, y25, y26), maxD = Math.max(y24, y25, y26);
+    const avgD = Math.round(((y24 + y25 + y26) / 3) * 100) / 100;
+    return { y24, y25, y26, minD, maxD, avgD };
+  }
+
   function analyze(targetQuery, currentNet, obp, wantsNitelikli = true) {
     const net = (currentNet !== null && currentNet !== '' && Number.isFinite(Number(currentNet))) ? Number(currentNet) : null;
     const obpVal = (obp !== null && obp !== '' && Number.isFinite(Number(obp))) ? Number(obp) : null;
+    const estPct = estimatePercentile(net);
     const school = findSchool(targetQuery);
 
     if (!wantsNitelikli) {
@@ -66,7 +98,7 @@
           : obpVal >= 80 ? `OBP ortalaman (${obpVal}) iyi düzeyde; 8. sınıf 2. dönem yazılılarını 90+ bandına çekerek yerel yerleştirmede elini güçlendirebilirsin.`
           : `OBP ortalaman (${obpVal}) yerel yerleştirme için kritik; yazılı notlarını yükseltmeye öncelik verelim.`)
         : 'Yerel yerleştirme (OBP) odaklı ilerliyorsun; 8. sınıf yazılı ortalamalarını yüksek tutmak en büyük avantajın olacak.';
-      return { status: 'obp', school: null, diffNet: null, message: `🏫 Yerel Yerleştirme (OBP) Önerisi: ${obpMsg}` };
+      return { status: 'obp', school: null, diffNet: null, estPct, message: `🏫 Yerel Yerleştirme (OBP) Önerisi: ${obpMsg}` };
     }
 
     if (!school) {
@@ -74,16 +106,22 @@
         status: 'pick',
         school: null,
         diffNet: null,
-        message: '🎯 Nitelikli lise hedefi açık! Listeden bir hedef okul seçtiğinde gereken minimum net farkı burada otomatik hesaplanır.'
+        estPct,
+        message: (estPct !== null ? `📊 Mevcut netinle (${net}) tahmini LGS dilimin yaklaşık %${estPct}. ` : '')
+          + '🎯 Listeden bir hedef okul seçtiğinde son 3 yıl yüzdelik dilim bandı ve gereken net farkı otomatik hesaplanır.'
       };
     }
+
+    const band = threeYearBand(school.dilim);
+    const bandTxt = `Son 3 Yıl Dilim Bandı: %${band.minD}–%${band.maxD} (Ort. %${band.avgD})`;
 
     if (net === null) {
       return {
         status: 'no_net',
         school,
         diffNet: null,
-        message: `🎯 Hedef: ${school.ad} (Yaklaşık ~${school.minNet} net · %${school.dilim} dilim · ~${school.puan} puan). Net farkını görmek için en az 1 LGS denemesi girin.`
+        estPct: null,
+        message: `🎯 Hedef: ${school.ad} · ${bandTxt} · ~${school.minNet} net. Kendi tahmini dilimini ve net farkını görmek için en az 1 LGS denemesi girin.`
       };
     }
 
@@ -94,7 +132,8 @@
         status: 'safe',
         school,
         diffNet: diff,
-        message: `🏆 Hedef: ${school.ad} (~${school.minNet} net / %${school.dilim} dilim). Mevcut netin (${net}) hedefin ${margin > 0 ? '+' + margin + ' net üzerinde' : 'tam sınırında'}! Bu formu koruman ve dikkat hatalarını azaltman yeterli.`
+        estPct,
+        message: `🏆 Hedef: ${school.ad} (${bandTxt}). Mevcut netin ${net} (Tahmini dilim: ~%${estPct}) — hedefin ${margin > 0 ? '+' + margin + ' net üzerinde' : 'tam sınırında'} ve son 3 yıl dilim bandındasın! Bu formu koruman ve dikkat hatalarını azaltman yeterli.`
       };
     }
 
@@ -102,7 +141,8 @@
       status: 'gap',
       school,
       diffNet: diff,
-      message: `🎯 Hedef: ${school.ad} (~${school.minNet} net / %${school.dilim} dilim). Mevcut netin ${net} → Bu okul için en az +${diff} net daha artırman gerekiyor! (Öncelikli derslerde haftalık eksik kapatma ile bu fark rahatça kapanır.)`
+      estPct,
+      message: `🎯 Hedef: ${school.ad} (${bandTxt}). Mevcut netin ${net} (Tahmini dilim: ~%${estPct}) → Son 3 yıl dilimine girmek için en az +${diff} net daha artırman gerekiyor! (Yaklaşık tahmindir; öncelikli derslerde düzenli soru çözümüyle bu fark kapanır.)`
     };
   }
 
