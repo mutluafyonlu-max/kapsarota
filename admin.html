@@ -16,7 +16,23 @@ html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gra
 .btn-danger{background:#fff;color:#991b1b;border-color:#fca5a5}
 .btn-danger:hover{background:#fef2f2}
 @media(max-width:640px){.cms-grid{grid-template-columns:1fr}}
-</style></head><body><header><div><strong>KapsaRota</strong><small>Yönetim merkezi · By MYS</small></div><a href="panel.html">Çalışma paneline dön</a></header><main><h1>Yönetici paneli</h1><p class="muted">Üyelik ve kayıt istatistikleri · Öğrenci ve danışan kayıtları kapsam dışıdır.</p><section class="card warn" id="gate" role="status"><h2 id="gateTitle">Yetki kontrol ediliyor</h2><p id="gateText">Supabase oturumu kontrol ediliyor.</p><a href="panel.html" class="btn" id="login" hidden>Üye girişi yap</a></section><section id="dashboard" hidden><div class="toolbar"><span class="pill">Yetkili yönetici</span><button class="secondary" id="reload">Yenile</button><span class="muted" id="updated"></span></div><nav class="quicknav" aria-label="Yönetim bölümleri"><a href="#overview">Genel bakış</a><a href="#members">Üyeler</a><a href="#supportSection">Destek</a><a href="#cmsSection">İçerik &amp; Dosya</a><a href="#auditSection">İşlem Kayıtları</a><a href="#announcementAdmin">Duyurular</a><a href="#riskAdminCard">Risk Haritası Analizi</a><a href="#systemSection">Sistem</a></nav><div id="overview" class="sectionanchor"><div class="sectionlabel">Üyelik göstergeleri</div><div class="metrics" id="metrics"></div><section class="card ratio"><h2>E-posta doğrulama oranı</h2><strong id="verifyRate">—</strong><div class="bar" role="progressbar" aria-label="E-posta doğrulama oranı" aria-valuemin="0" aria-valuemax="100" id="verifyTrack"><i id="verifyFill" style="width:0%"></i></div><span class="muted" id="verifyDetail"></span></section></div><div class="columns"><section class="card"><h2>Mesleklere göre dağılım</h2><div id="jobs"></div></section><section class="card"><h2>İllere göre dağılım</h2><div id="cities"></div></section></div><section class="card sectionanchor" id="members"><h2>Üye listesi</h2><p class="muted">Profil bilgileri üyelerin kendi beyanlarıdır. Son giriş tarihi, gerçek kullanım süresini göstermez.</p><form id="filter" class="toolbar"><input id="query" aria-label="Üye ara" placeholder="Ad, meslek, kurum, il veya e-posta" maxlength="150"><button>Ara</button><button type="button" class="secondary" id="clear">Temizle</button><button type="button" class="secondary" id="export">Görünen üyeleri CSV indir</button></form><div id="notice" role="status" class="muted"></div><div class="filtermeta"><label for="verifyFilter">Bu sayfadaki üyeler:</label><select id="verifyFilter"><option value="all">Tümü</option><option value="verified">Doğrulanmış</option><option value="pending">Doğrulanmamış</option></select><span class="muted" id="localCount" role="status"></span></div><div class="scroll"><table><thead><tr><th>Ad soyad</th><th>E-posta</th><th>Meslek / branş</th><th>Okul / kurum</th><th>İl / ilçe</th><th>Doğrulama</th><th>Kayıt</th><th>Son giriş</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button class="secondary" id="prev">Önceki</button><span id="page"></span><button class="secondary" id="next">Sonraki</button></div></section><section class="card sectionanchor" id="supportSection"><h2>Destek merkezi</h2><p class="muted">Üyelerden gelen talepleri ve yanıtları yönetin.</p><div class="supportgrid"><div><span>Yeni talepler</span><b id="supportNew">—</b></div><div><span>İncelenen talepler</span><b id="supportReview">—</b></div></div><p class="muted" id="supportStatus" role="status"></p><a class="btn" href="destek.html?yonetim=1">Destek yönetimini aç</a></section><section class="card sectionanchor" id="cmsSection">
+#dashboard{--sea:#08675f;--ink:#133551}
+#dashboard .quicknav{background:#123552;border-radius:18px;padding:12px;gap:6px}
+#dashboard .quicknav a{color:white;background:transparent;border:1px solid transparent;border-radius:10px;text-decoration:none}
+#dashboard .quicknav a:is(:focus-visible,:hover,[aria-current]){background:#fff;color:#124b52}
+#dashboard .metric,#dashboard .card{box-shadow:0 4px 16px #16375908;border-radius:18px;min-width:0}
+#dashboard .metric{border-top:4px solid var(--sea)}
+#dashboard .sectionanchor:target{outline:2px solid #39a597;outline-offset:3px}
+#dashboard h2{color:var(--ink)}
+#dashboard .toolbar{flex-wrap:wrap}
+#dashboard input,#dashboard select{max-width:100%;min-width:0}
+#dashboard .krBanner{background:linear-gradient(112deg,#113554,#09665f);color:white;padding:20px;border-radius:18px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.krBanner a{color:#103956;background:white;border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none}
+.krBanner strong{font-size:21px;display:block;margin-bottom:6px}
+@media(min-width:1050px){#dashboard{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 22px;align-items:start}#dashboard>*{grid-column:2}#dashboard .quicknav{grid-column:1;grid-row:1 / span 12;position:sticky;top:12px;display:grid;max-height:90vh;overflow:auto;margin-top:0}}
+@media(max-width:640px){#dashboard .quicknav{display:grid;grid-template-columns:1fr 1fr}#dashboard .quicknav a{font-size:13px;padding:9px 5px}#dashboard .cms-grid>*{min-width:0}}
+</style></head><body><header><div><strong>KapsaRota</strong><small>Yönetim merkezi · By MYS</small></div><a href="panel.html">Çalışma paneline dön</a></header><main><h1>Yönetici paneli</h1><p class="muted">Üyelik ve kayıt istatistikleri · Öğrenci ve danışan kayıtları kapsam dışıdır.</p><section class="card warn" id="gate" role="status"><h2 id="gateTitle">Yetki kontrol ediliyor</h2><p id="gateText">Supabase oturumu kontrol ediliyor.</p><a href="panel.html" class="btn" id="login" hidden>Üye girişi yap</a></section><section id="dashboard" hidden><div class="toolbar"><span class="pill">Yetkili yönetici</span><button class="secondary" id="reload">Yenile</button><span class="muted" id="updated"></span></div><div class="krBanner"><div><strong>Yayın yönetimi</strong><span id="publicationStats">İçerikler yükleniyor…</span></div><a href="#cmsSection">İçerik yönet →</a><a href="rehberlik-servisi-2.html">Rehberlik servisi</a></div><nav class="quicknav" aria-label="Yönetim bölümleri"><a href="#overview">Genel bakış</a><a href="#members">Üyeler</a><a href="#accessArea">Kurum ve roller</a><a href="#supportSection">Destek</a><a href="#cmsSection">İçerik &amp; Dosya</a><a href="#auditSection">İşlem Kayıtları</a><a href="#announcementAdmin">Duyurular</a><a href="#riskAdminCard">Risk Haritası Analizi</a><a href="#systemSection">Sistem</a></nav><div id="overview" class="sectionanchor"><div class="sectionlabel">Üyelik göstergeleri</div><div class="metrics" id="metrics"></div><section class="card ratio"><h2>E-posta doğrulama oranı</h2><strong id="verifyRate">—</strong><div class="bar" role="progressbar" aria-label="E-posta doğrulama oranı" aria-valuemin="0" aria-valuemax="100" id="verifyTrack"><i id="verifyFill" style="width:0%"></i></div><span class="muted" id="verifyDetail"></span></section></div><div class="columns"><section class="card"><h2>Mesleklere göre dağılım</h2><div id="jobs"></div></section><section class="card"><h2>İllere göre dağılım</h2><div id="cities"></div></section></div><section class="card sectionanchor" id="members"><h2>Üye listesi</h2><p class="muted">Profil bilgileri üyelerin kendi beyanlarıdır. Son giriş tarihi, gerçek kullanım süresini göstermez.</p><form id="filter" class="toolbar"><input id="query" aria-label="Üye ara" placeholder="Ad, meslek, kurum, il veya e-posta" maxlength="150"><button>Ara</button><button type="button" class="secondary" id="clear">Temizle</button><button type="button" class="secondary" id="export">Görünen üyeleri CSV indir</button></form><div id="notice" role="status" class="muted"></div><div class="filtermeta"><label for="verifyFilter">Bu sayfadaki üyeler:</label><select id="verifyFilter"><option value="all">Tümü</option><option value="verified">Doğrulanmış</option><option value="pending">Doğrulanmamış</option></select><span class="muted" id="localCount" role="status"></span></div><div class="scroll"><table><thead><tr><th>Ad soyad</th><th>E-posta</th><th>Meslek / branş</th><th>Okul / kurum</th><th>İl / ilçe</th><th>Doğrulama</th><th>Kayıt</th><th>Son giriş</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button class="secondary" id="prev">Önceki</button><span id="page"></span><button class="secondary" id="next">Sonraki</button></div></section><section class="card sectionanchor" id="accessArea"><h2>Kurum ve meslek yetkileri</h2><p>Önce üyenin görevini ve kurum kodunu doğrulayın. Her hesap için bir etkin kurum ve rol seçebilirsiniz. Değişiklik yalnızca içerik ve dosya erişimini etkiler.</p>
+<form id="accessForm" class="cms-grid"><label>Üye e-postası<input type="email" id="accessMail" required autocomplete="off"></label><label>Kurum kodu<input id="accessSchool" inputmode="numeric" maxlength="10" placeholder="6–10 rakam"></label><label>Rol<select id="accessRole"><option value="">Rol seçin</option><option>Okul Psikolojik Danışmanları (PDR)</option><option>Özel Eğitim Öğretmenleri</option><option>Sınıf / Branş Öğretmenleri</option><option>Veliler</option></select></label><div class="toolbar wide"><button value="read">Sorgula</button><button value="set">Yetkiyi kaydet</button><button value="remove" class="secondary">Yetkiyi kaldır</button></div></form><p role="status" id="accessResult"></p></section><section class="card sectionanchor" id="supportSection"><h2>Destek merkezi</h2><p class="muted">Üyelerden gelen talepleri ve yanıtları yönetin.</p><div class="supportgrid"><div><span>Yeni talepler</span><b id="supportNew">—</b></div><div><span>İncelenen talepler</span><b id="supportReview">—</b></div></div><p class="muted" id="supportStatus" role="status"></p><a class="btn" href="destek.html?yonetim=1">Destek yönetimini aç</a></section><section class="card sectionanchor" id="cmsSection">
   <div class="overview">
     <div>
       <h2>İçerik ve Dosya Yönetimi (PDF · Word · Excel)</h2>
@@ -50,11 +66,11 @@ html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gra
     <label>Erişim *
       <select id="cmsAudience">
         <option>Herkese Açık</option>
-        <option selected>Üyelere Özel</option>
+        <option selected>Üyelere Özel</option><option>Okul Psikolojik Danışmanları (PDR)</option><option>Özel Eğitim Öğretmenleri</option><option>Sınıf / Branş Öğretmenleri</option><option>Veliler</option>
 
       </select>
     </label>
-    <label>Yayın Durumu *
+    <label>Kurum kodu (boşsa tüm kurumlar)<input id="cmsSchool" inputmode="numeric" pattern="[0-9]{6,10}" maxlength="10"></label><label>Yayın Durumu *
       <select id="cmsStatus">
         <option value="taslak">Taslak (Sadece yönetici görür)</option>
         <option value="onay">Onay Bekliyor</option>
@@ -92,7 +108,7 @@ html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gra
       <option>Sınav ve Koçluk</option>
     </select>
   </div>
-  <p class="muted">Meslek ve kurum doğrulaması hazır olana kadar yalnızca genel veya üyelere özel yayın yapabilirsiniz. Öğrenci belgesi yüklemeyin.</p>
+  <p class="muted">Kurum kodu girerseniz seçilen gruptan yalnızca o kuruma atanmış üyeler erişebilir. Öğrenci belgesi yüklemeyin.</p>
   <label>İçerik ara<input type="search" id="cmsSearch" placeholder="Başlık, açıklama veya dosya adı"></label>
   <p id="cmsCounts" role="status"></p>
   <div id="cmsList"></div>
@@ -120,7 +136,7 @@ const URL_BASE='https://oaslfkjyhtbxnewcdacv.supabase.co', PUBLIC_KEY='sb_publis
 const $=id=>document.getElementById(id);let offset=0,rows=[],matched=0,serial=0,supportGeneration=0;
 const txt=(tag,value,cls)=>{let e=document.createElement(tag);e.textContent=value??'';if(cls)e.className=cls;return e};
 function locked(title,message){
-  cmsTicket++;auditTicket++;cmsItems=[];
+  $('accessForm').reset();$('accessResult').textContent='';$('publicationStats').textContent='';cmsTicket++;auditTicket++;cmsItems=[];
   $('cmsCancelEdit').click();$('cmsSearch').value='';
   $('cmsList').replaceChildren();$('auditRows').replaceChildren();
   $('cmsCounts').textContent='';$('auditStatus').textContent='';
@@ -225,6 +241,7 @@ function renderCmsList(){
   const list=$('cmsList');list.replaceChildren();
   const q=$('cmsSearch').value.trim().toLocaleLowerCase('tr');
   const filtered=cmsItems.filter(it=>[it.title,it.summary,it.file_name].join(' ').toLocaleLowerCase('tr').includes(q)&&(stF==='all'||it.status===stF)&&(catF==='all'||it.category===catF));
+  $('publicationStats').textContent='Son '+cmsItems.length+' kayıt · '+cmsItems.filter(i=>i.status==='taslak').length+' taslak · '+cmsItems.filter(i=>i.status==='onay').length+' onay bekliyor';
   $('cmsCounts').textContent='Son 100 kayıt içinde '+filtered.length+' sonuç · '+Object.entries(STATUS_LABELS).map(([k,v])=>v+' '+cmsItems.filter(i=>i.status===k).length).join(' · ');
   if(!filtered.length){list.append(txt('p','Filtreye uyan içerik bulunamadı.','muted'));return;}
   for(const it of filtered){
@@ -232,7 +249,7 @@ function renderCmsList(){
     const head=txt('div','','toolbar');
     const pill=txt('span',STATUS_LABELS[it.status]||it.status,'st-pill st-'+it.status);
     head.append(pill, txt('strong',it.title));
-    const meta=txt('p',`${it.category} · Modül: ${MODULE_LABELS[it.target_module]||it.target_module} · Hedef: ${it.target_audience} · Tarih: ${it.publish_date||'—'}`,'muted');
+    const meta=txt('p',`${it.category} · Modül: ${MODULE_LABELS[it.target_module]||it.target_module} · Hedef: ${it.target_audience} · Kurum: ${it.school_code||"Tümü"} · Tarih: ${it.publish_date||'—'}`,'muted');
     card.append(head,meta);
     if(it.summary){const p=txt('p',it.summary);p.style.whiteSpace='pre-wrap';card.append(p);}
     const acts=txt('div','','cms-actions');
@@ -247,7 +264,7 @@ function renderCmsList(){
       $('cmsTitle').value=it.title;
       $('cmsCategory').value=it.category;
       $('cmsModule').value=it.target_module;
-      $('cmsAudience').value=it.target_audience;
+      $('cmsAudience').value=it.target_audience;$('cmsSchool').value=it.school_code||'';
       $('cmsStatus').value=it.status;
       $('cmsDate').value=it.publish_date||new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
       $('cmsSummary').value=it.summary||'';
@@ -259,7 +276,7 @@ function renderCmsList(){
     const nextStatus=it.status==='yayinda'?'taslak':'yayinda';
     const toggleBtn=txt('button',it.status==='yayinda'?'Yayından Kaldır':'Yayınla','secondary');toggleBtn.type='button';
     toggleBtn.onclick=async()=>{
-      if(cmsBusy)return;cmsBusy=true;toggleBtn.disabled=true;
+      if(cmsBusy)return;if(nextStatus==='yayinda'&&!confirm('Yayın hedefi: '+it.target_audience+' · Kurum: '+(it.school_code||'Tümü')+'. Onaylıyor musunuz?'))return;cmsBusy=true;toggleBtn.disabled=true;
       try{
         await cmsApi('?id=eq.'+encodeURIComponent(it.id),'PATCH',{status:nextStatus});
         $('cmsMsg').textContent=nextStatus==='yayinda'?'İçerik yayına alındı.':'İçerik taslağa çekildi (yayından kaldırıldı).';
@@ -334,12 +351,13 @@ $('cmsForm').onsubmit=async e=>{
     title:$('cmsTitle').value.trim(),
     category:$('cmsCategory').value,
     target_module:$('cmsModule').value,
-    target_audience:$('cmsAudience').value,
+    target_audience:$('cmsAudience').value,school_code:$('cmsSchool').value||null,
     status:$('cmsStatus').value,
     publish_date:$('cmsDate').value,
     summary:$('cmsSummary').value.trim()
   };
   if(!payload.title)return;
+  if(payload.school_code&&payload.target_audience==='Herkese Açık'){$('cmsMsg').textContent='Kurum yayını için üye veya meslek grubu seçin.';return;}
   cmsBusy=true;$('cmsSaveBtn').disabled=true;$('cmsMsg').textContent='Kaydediliyor…';
   try{
     const f=$('cmsFile').files&&$('cmsFile').files[0];
@@ -362,6 +380,23 @@ $('cmsForm').onsubmit=async e=>{
   }finally{cmsBusy=false;$('cmsSaveBtn').disabled=false;}
 };
 
+function markSection(){for(const link of document.querySelectorAll('.quicknav a')){if(link.hash===(location.hash||'#overview'))link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}}
+window.addEventListener('hashchange',markSection);markSection();
+$('accessMail').oninput=()=>{$('accessResult').textContent='';$('accessSchool').value='';$('accessRole').value=''};
+$('accessForm').onsubmit=async e=>{
+ e.preventDefault();const s=session(),form=e.target,msg=$('accessResult'),action=e.submitter?.value||'read';
+ if(!s||$('dashboard').hidden||form.dataset.busy)return;
+ const email=$('accessMail').value.trim(),school=$('accessSchool').value,role=$('accessRole').value;
+ if(action==='set'&&(!/^[0-9]{6,10}$/.test(school)||!role)){msg.textContent='Kurum kodunu ve rolü kontrol edin.';return}
+ if(action!=='read'&&!confirm(email+' için '+(action==='set'?school+' · '+role+' ataması kaydedilsin mi?':'içerik yetkisi kaldırılsın mı?')))return;
+ form.dataset.busy='1';msg.textContent='İşleniyor…';
+ try{const res=await fetch(URL_BASE+'/rest/v1/rpc/kr_cms_access',{method:'POST',cache:'no-store',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json'},body:JSON.stringify({p_email:email,p_action:action,p_school:school||null,p_role:role||null})});
+ if(!res.ok)throw Error();const v=await res.json();
+ if(session()?.access_token!==s.access_token||$('accessMail').value.trim()!==email)return;
+ $('accessSchool').value=v.school||'';$('accessRole').value=v.role||'';msg.textContent=v.school?'Etkin yetki · '+v.school+' · '+v.role:'Etkin kurum yetkisi yok.';
+ }catch{if(!$('dashboard').hidden)msg.textContent='İşlem yapılamadı. Üyelik doğrulamasını, adresi ve yetkinizi kontrol edin.'}
+ finally{delete form.dataset.busy}
+};
 load();
 </script><script src="kr-docx.js" defer></script>
 </body></html>
