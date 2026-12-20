@@ -19,9 +19,17 @@ const document={getElementById:get,querySelectorAll(){return []},createElement()
 const localStorage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
 const ctx={console,document,localStorage,setTimeout:(fn)=>{fn();return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},confirm:()=>true,window:{speechSynthesis:{cancel(){}}},Date,Math,TextEncoder,TextDecoder,Uint8Array,crypto:require('node:crypto').webcrypto,btoa,atob,Blob,CompressionStream,DecompressionStream};
 vm.createContext(ctx);
-const js=html.split('<script>').at(-1).split('</script>')[0].replace('    renderStats();\n    renderTopicGrid();\n    renderLab();','    globalThis.api={GENERATORS,TOPIC_KEYS,loadPractice,recordAnswer,skillFor,effectiveLevel,startCoach,continuePractice,stopCoach,startSim,finishSim,renderReport,dayKey,loadState,get state(){return state}, get coach(){return coach}, get currentQ(){return currentQ}, captureBackup, sealBackup, openBackup, applyBackup, sanitizeSnapshot, selectProfile, makeBook, paperFrame, activityTotals, pastDays, saveEncryptedCloud, NET_POOL, netFold, mazeStep, mazeKey, moveMaze, get mazeTrail(){return mazeTrail}, get solutionFrames(){return solutionFrames}, get solutionIndex(){return solutionIndex}, get simQueue(){return simQueue}, get simActive(){return simActive}};\n    renderStats();\n    renderTopicGrid();\n    renderLab();');
+// Instrument the final IIFE boundary rather than depending on adjacent startup calls.
+const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m=>m[1]);
+const engines=scripts.filter(s=>s.includes('const TOPIC_KEYS')&&s.includes('const NET_POOL'));
+assert.equal(engines.length,1,'BİLSEM engine script not uniquely identified');
+const engine=engines[0];
+const tail=/\}\)\(\);\s*$/;
+assert.match(engine,tail,'BİLSEM engine closure not found');
+const js=engine.replace(tail,'globalThis.api={GENERATORS,TOPIC_KEYS,loadPractice,recordAnswer,skillFor,effectiveLevel,startCoach,continuePractice,stopCoach,startSim,finishSim,renderReport,dayKey,loadState,get state(){return state}, get coach(){return coach}, get currentQ(){return currentQ}, captureBackup, sealBackup, openBackup, applyBackup, sanitizeSnapshot, selectProfile, makeBook, paperFrame, activityTotals, pastDays, saveEncryptedCloud, NET_POOL, netFold, mazeStep, mazeKey, moveMaze, get mazeTrail(){return mazeTrail}, get solutionFrames(){return solutionFrames}, get solutionIndex(){return solutionIndex}, get simQueue(){return simQueue}, get simActive(){return simActive}};\n  })();');
 vm.runInContext(js,ctx,{timeout:15000});
 const a=ctx.api;
+assert.ok(a,'BİLSEM test instrumentation did not initialize');
 assert.equal(a.TOPIC_KEYS.length,22);
 assert.equal(a.NET_POOL.length,35);assert.equal(a.NET_POOL.filter(n=>n.fold.valid).length,11);
 for(let lvl=1;lvl<=3;lvl++)for(let i=0;i<200;i++){
@@ -111,3 +119,4 @@ console.log('PASS: 13200 generated items, 22 topic keys, exactly one correct and
   assert.equal(user.user_metadata.kr_bilsem_encrypted_backup_v1,null);
   console.log('PASS: profile isolation, weekly summaries, printable booklet, paper symmetry, AES-GCM round trip and tamper/wrong-password rejection, mocked cloud write/read-back and size cap.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
+
