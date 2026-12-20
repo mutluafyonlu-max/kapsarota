@@ -94,6 +94,27 @@ const num=(label,v,max,required=false)=>'<input type="number" inputmode="decimal
 const value=e=>e.value===''?null:e.valueAsNumber;
 const text=(label,id,v='',max=80,req=true)=>'<label>'+label+'<input id="v-'+id+'" maxlength="'+max+'" '+(req?'required':'')+' value="'+esc(v)+'"></label>';
 const act=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=safe(fn);return b};
+function updateLatestExam(){
+ const out=$('latest-exam');
+ if(!out)return;
+ let latest=null;
+ for(const exam of $('exams').children){
+  const [name,date]=exam.querySelectorAll('input');
+  if(!name.value.trim()||!date.value||!date.validity.valid)continue;
+  let sum=0,complete=true;
+  for(const [i,row] of Array.from(exam.querySelectorAll('tbody tr')).entries()){
+   const [d,y]=Array.from(row.querySelectorAll('input'),value);
+   if(!Number.isInteger(d)||!Number.isInteger(y)||d<0||y<0||d+y>(i<3?20:10)){
+    complete=false;break;
+   }
+   sum+=3*d-y;
+  }
+  if(complete&&(!latest||date.value>latest.date))latest={date:date.value,name:name.value.trim(),net:round(sum/3)};
+ }
+ out.textContent=latest
+  ? 'Son deneme: '+latest.name+' · '+latest.date.split('-').reverse().join('.')+' · '+latest.net.toLocaleString('tr-TR')+' net'
+  : 'Son denemeyi görmek için deneme adını, tarihini ve altı dersin doğru/yanlış sayılarını girin.';
+}
 function addExam(x={}){
  const e=document.createElement('details');e.open=!x.date;
  e.innerHTML='<summary>'+esc(x.name||'Yeni deneme')+' '+esc(x.date)+'</summary><div class="vf"><label>Deneme adı<input maxlength="70" required value="'+esc(x.name)+'"></label><label>Tarih<input type="date" required max="'+today()+'" value="'+esc(x.date||today())+'"></label><label>Puan '+num('Puan',x.score,500)+'</label><label>Okul sırası '+num('Okul sırası',x.school,99999)+'</label><label>Sınıf sırası '+num('Sınıf sırası',x.rank,99999)+'</label></div><table><thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net</th></tr></thead><tbody>'+subjects.map((s,i)=>'<tr><td>'+s+'</td><td>'+num(s+' doğru',x.parts?.[i].d,i<3?20:10,true)+'</td><td>'+num(s+' yanlış',x.parts?.[i].y,i<3?20:10,true)+'</td><td></td><td></td></tr>').join('')+'</tbody></table><strong></strong> ';
@@ -101,7 +122,7 @@ function addExam(x={}){
  const [d,y]=Array.from(tr.querySelectorAll('input'),value),b=(i<3?20:10)-d-y,valid=Number.isInteger(d)&&Number.isInteger(y)&&b>=0&&d>=0&&y>=0;
  tr.cells[3].textContent=valid?b:'–';tr.cells[4].textContent=valid?round(d-y/3):'–';ok&&=valid;sum+=3*d-y;
  });e.querySelector('strong').textContent=ok?'Toplam '+round(sum/3)+' net':'Altı dersin doğru ve yanlış sayılarını girin.'};
- e.oninput();e.append(act('Denemeyi kaldır',()=>{if(confirm('Bu deneme formdan kaldırılsın mı?'))e.remove()}));$('exams').append(e)
+ e.oninput();e.append(act('Denemeyi kaldır',()=>{if(confirm('Bu deneme formdan kaldırılsın mı?')){e.remove();updateLatestExam()}}));$('exams').append(e);updateLatestExam()
 }
 function addGrade(g){
  const hours=g.hours??([5,5,4,2,2,4,2,1,1,2,1][lessons.indexOf(g.subject)]||1);const tr=$('grades').insertRow();tr.innerHTML='<td><input aria-label="Ders adı" maxlength="55" value="'+esc(g.subject)+'"><label>Haftalık saat<input class="hours" type="number" min="1" max="40" required value="'+esc(hours)+'"></label></td>'+Array.from({length:6},(_,i)=>'<td>'+num(g.subject+' '+(i+1)+'. sınav',g.values?.[i],100)+'</td>').join('');
@@ -351,8 +372,12 @@ function classView(entries){
  classes.onchange=choose;pupils.onchange=draw;choose()
 }
 function renderForm(v,grouped,inv){
- $('body').innerHTML='<form id="v-form" autocomplete="off"><h2>Öğrenci bilgileri</h2><p>'+(grouped?'Bu formu öğretmeninizin paylaştığı bağlantıdan açtıysanız bilgileri aşağıya girin. Öğrenci kodu gerekmez.':'Öğrenci kodu '+esc(inv.payload.code))+'</p><details><summary>Alıcı hesabını kontrol et</summary>'+esc(inv.owner)+'</details><div class="vf">'+text('Adı','name',v.name)+text('Soyadı','surname',v.surname)+text('8. sınıf şubesi (A, B…)','cls',v.cls?.slice(2),4)+text('Okul numarası','no',v.no,8)+text('Hedef lise (isteğe bağlı)','target',v.target,90,false)+'<label>Hedef puan<input type="number" step="any" id="v-goal" min="0" max="500" value="'+esc(v.goal)+'"></label><label>Günlük çalışma (dk)<input type="number" id="v-minutes" min="0" max="1440" value="'+esc(v.minutes)+'"></label></div><h2>Deneme geçmişi</h2><p>Her LGS denemesini ayrı ekleyin. Boşları ve netleri biz hesaplıyoruz. Puan ve sıralama isteğe bağlıdır.</p><div id="v-exams"></div><button type="button" id="v-add">+ Deneme ekle</button><h2>8. sınıf yazılıları</h2><p>D dönem, Y yazılıdır. Örneğin 2.D 1.Y ikinci dönemin ilk yazılısıdır. Yapılmayan sınavları boş bırakın. Tabloda sağa kaydırabilirsiniz.</p><div class="scroll"><table class="grades"><thead>'+headers+'</thead><tbody id="v-grades"></tbody></table></div><button type="button" id="v-extra">+ Seçmeli ders ekle</button><p>Bilgiler bu bağlantıyı oluşturan öğretmenle paylaşılır. Kayıt şifreli olarak bulutta tutulur. Kayıtlarınızı güncellemek için bu bağlantıyı aynı cihaz ve tarayıcıda açın. <a href="veri-guvenligi.html" target="_blank" rel="noopener">Veri güvenliği ve başvuru</a></p><label><input type="checkbox" required> Bu öğrencinin velisiyim. Bilgileri bağlantıyı gönderen öğretmenle paylaşmak istiyorum.</label><p><button id="v-send">Kaydet ve öğretmenime gönder</button></p><strong id="v-feedback" role="status"></strong></form>';
+ $('body').innerHTML='<form id="v-form" autocomplete="off"><h2>Öğrenci bilgileri</h2><p>'+(grouped?'Bu formu öğretmeninizin paylaştığı bağlantıdan açtıysanız bilgileri aşağıya girin. Öğrenci kodu gerekmez.':'Öğrenci kodu '+esc(inv.payload.code))+'</p><details><summary>Alıcı hesabını kontrol et</summary>'+esc(inv.owner)+'</details><div class="vf">'+text('Adı','name',v.name)+text('Soyadı','surname',v.surname)+text('8. sınıf şubesi (A, B…)','cls',v.cls?.slice(2),4)+text('Okul numarası','no',v.no,8)+text('Hedef lise (isteğe bağlı)','target',v.target,90,false)+'<label>Hedef puan<input type="number" step="any" id="v-goal" min="0" max="500" value="'+esc(v.goal)+'"></label><label>Günlük çalışma (dk)<input type="number" id="v-minutes" min="0" max="1440" value="'+esc(v.minutes)+'"></label></div><h2>Deneme geçmişi</h2><p>Her LGS denemesini ayrı ekleyin. Boşları ve netleri biz hesaplıyoruz. Puan ve sıralama isteğe bağlıdır.</p><p id="v-latest-exam" role="status"></p><div id="v-exams"></div><button type="button" id="v-add">+ Deneme ekle</button><h2>8. sınıf yazılıları</h2><p>D dönem, Y yazılıdır. Örneğin 2.D 1.Y ikinci dönemin ilk yazılısıdır. Yapılmayan sınavları boş bırakın. Tabloda sağa kaydırabilirsiniz.</p><div class="scroll"><table class="grades"><thead>'+headers+'</thead><tbody id="v-grades"></tbody></table></div><button type="button" id="v-extra">+ Seçmeli ders ekle</button><p>Bilgiler bu bağlantıyı oluşturan öğretmenle paylaşılır. Kayıt şifreli olarak bulutta tutulur. Kayıtlarınızı güncellemek için bu bağlantıyı aynı cihaz ve tarayıcıda açın. <a href="veri-guvenligi.html" target="_blank" rel="noopener">Veri güvenliği ve başvuru</a></p><label><input type="checkbox" required> Bu öğrencinin velisiyim. Bilgileri bağlantıyı gönderen öğretmenle paylaşmak istiyorum.</label><p><button id="v-send">Kaydet ve öğretmenime gönder</button></p><strong id="v-feedback" role="status"></strong></form>';
+ const exams=$('exams');
+ exams.addEventListener('input',updateLatestExam);
+ exams.addEventListener('change',updateLatestExam);
  (v.exams||[]).forEach(addExam);
+ updateLatestExam();
  for(const subject of new Set([...lessons,...(v.grades||[]).map(g=>g.subject)]))addGrade(v.grades?.find(g=>g.subject===subject)||{subject});
  KRObp.attach($('form'),$('grades'),$('extra'),false,v);
  $('add').onclick=()=>addExam();$('extra').onclick=()=>addGrade({subject:''});
