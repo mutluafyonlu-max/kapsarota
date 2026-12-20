@@ -151,40 +151,61 @@
     const o2 = document.createElement('option'); o2.value = c; o2.textContent = c; if (c === 'Afyonkarahisar') o2.selected = true; $('a-city').appendChild(o2);
   });
 
+  const DEFAULT_COACHES = [
+    {
+      id: 'kapsarota-afyon-ulas',
+      full_name: 'Ulaş',
+      title: 'Eğitim Koçu & Rehberlik Uzmanı',
+      city: 'Afyonkarahisar',
+      district: '',
+      specialty: 'LGS & YKS Koçluğu · BİLSEM · Özel Eğitim',
+      mode: 'Online & Yüz Yüze',
+      bio: 'KapsaRota platformu üzerinden LGS, YKS, BİLSEM ve öğrenci koçluğu süreçlerinde veri odaklı akademik takip ve bireysel çalışma planlaması.',
+      contact: 'https://www.kapsarota.com'
+    }
+  ];
+
   async function loadApproved() {
     const grid = $('coach-grid');
     grid.innerHTML = '<p style="color:var(--muted)">Yükleniyor…</p>';
+    const selCity = $('f-city').value || '';
+    const selSpec = ($('f-spec').value || '').toLocaleLowerCase('tr');
+    const base = DEFAULT_COACHES.filter(c => (!selCity || c.city === selCity) && (!selSpec || c.specialty.toLocaleLowerCase('tr').includes(selSpec)));
+    let rows = [];
     try {
       const cfg = window.KAPSA_AUTH;
       const r = await fetch(cfg.url + '/rest/v1/rpc/kr_koc_list', {
         method: 'POST',
         headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_city: $('f-city').value || null, p_specialty: $('f-spec').value || null })
+        body: JSON.stringify({ p_city: selCity || null, p_specialty: $('f-spec').value || null })
       });
-      if (!r.ok) throw new Error('rpc');
-      const rows = await r.json();
-      if (!rows.length) {
-        grid.innerHTML = '<p style="color:var(--muted)">Seçilen kriterde henüz onaylı eğitim koçu bulunmuyor. İlk başvuran siz olabilirsiniz!</p>';
-        return;
-      }
-      grid.innerHTML = rows.map(c => `
-        <article class="coach-card">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
-            <strong>${esc(c.full_name)}</strong>
-            <span class="badge badge-ok">✓ Onaylı</span>
-          </div>
-          <div style="font-size:.86rem;color:var(--muted)">${esc(c.title)}</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <span class="badge">📍 ${esc(c.city)}${c.district ? ' / ' + esc(c.district) : ''}</span>
-            <span class="badge">${esc(c.specialty)}</span>
-            <span class="badge" style="background:#f1f5f9;color:#334155">${esc(c.mode)}</span>
-          </div>
-          <p style="margin:4px 0;font-size:.88rem">${esc(c.bio)}</p>
-          <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:.86rem"><strong>İletişim:</strong> ${esc(c.contact)}</div>
-        </article>`).join('');
-    } catch {
-      grid.innerHTML = '<p style="color:var(--muted)">Rehber veritabanı (07-egitim-koclari.sql) etkinleştirildiğinde onaylı eğitim koçları burada listelenecektir.</p>';
+      if (r.ok) rows = await r.json();
+    } catch {}
+    const all = [...base, ...rows];
+    if (!all.length) {
+      grid.innerHTML = '<p style="color:var(--muted)">Seçilen kriterde henüz onaylı eğitim koçu bulunmuyor. İlk başvuran siz olabilirsiniz!</p>';
+      return;
     }
+    grid.innerHTML = all.map(c => {
+      const contactHtml = /^https?:\/\//i.test(c.contact)
+        ? `<a href="${esc(c.contact)}" target="_blank" rel="noopener">${esc(c.contact)}</a>`
+        : esc(c.contact);
+      return `
+      <article class="coach-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px">
+          <strong>${esc(c.full_name)}</strong>
+          <span class="badge badge-ok">✓ Onaylı</span>
+        </div>
+        <div style="font-size:.86rem;color:var(--muted)">${esc(c.title)}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="badge">📍 ${esc(c.city)}${c.district ? ' / ' + esc(c.district) : ''}</span>
+          <span class="badge">${esc(c.specialty)}</span>
+          <span class="badge" style="background:#f1f5f9;color:#334155">${esc(c.mode)}</span>
+        </div>
+        <p style="margin:4px 0;font-size:.88rem">${esc(c.bio)}</p>
+        <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:.86rem"><strong>Web / İletişim:</strong> ${contactHtml}</div>
+      </article>`;
+    }).join('');
   }
 
   $('f-city').onchange = loadApproved;
