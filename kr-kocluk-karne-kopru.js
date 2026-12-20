@@ -13,11 +13,12 @@
     try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; }
   }
   function saveAll(db) {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch {}
+    localStorage.setItem(STORE_KEY, JSON.stringify(db));
+    if(localStorage.getItem(STORE_KEY)!==JSON.stringify(db))throw Error('Karne kaydı doğrulanamadı.');
   }
 
   function analyzeStudent(rec) {
-    const exams = Array.isArray(rec.exams) ? rec.exams : [];
+    const exams = Array.isArray(rec.exams) ? rec.exams.slice().filter(e=>e&&typeof e.date==='string'&&Number.isFinite(e.net)).sort((a,b)=>a.date.localeCompare(b.date)) : [];
     const grades = Array.isArray(rec.grades) ? rec.grades : [];
     const last = exams.at(-1) || null;
     const prev = exams.length >= 2 ? exams.at(-2) : null;
@@ -27,10 +28,10 @@
       const lPart = last?.parts?.find(p => p.subject === s);
       const pPart = prev?.parts?.find(p => p.subject === s);
       const gRow = grades.find(g => g.subject === s);
-      const gVals = (gRow?.values || []).filter(x => x !== null && Number.isFinite(Number(x))).map(Number);
+      const gVals = (gRow?.values || []).filter(x => typeof x === 'number' && Number.isFinite(x)).map(Number);
       const gAvg = gVals.length ? round(gVals.reduce((a, b) => a + b, 0) / gVals.length) : null;
-      const lastNet = lPart ? Number(lPart.net) : null;
-      const diff = (lPart && pPart) ? round(Number(lPart.net) - Number(pPart.net)) : null;
+      const lastNet = Number.isFinite(lPart?.net) ? lPart.net : null;
+      const diff = (lastNet !== null && Number.isFinite(pPart?.net)) ? round(lastNet - pPart.net) : null;
       const pct = lastNet !== null ? Math.round((lastNet / MAX_Q[s]) * 100) : null;
 
       if (diff !== null && diff > 0.33) rising.push({ s, diff, lastNet });
@@ -41,7 +42,7 @@
       subjectStats.push({ s, lastNet, diff, pct, gAvg, max: MAX_Q[s] });
     }
 
-    const allGrades = grades.flatMap(g => (g.values || []).filter(x => x !== null && Number.isFinite(Number(x))).map(Number));
+    const allGrades = grades.flatMap(g => (g.values || []).filter(x => typeof x === 'number' && Number.isFinite(x)).map(Number));
     const yaziliOrt = allGrades.length ? round(allGrades.reduce((a, b) => a + b, 0) / allGrades.length) : null;
     const bestNet = exams.length ? Math.max(...exams.map(e => Number(e.net) || 0)) : null;
 
@@ -53,7 +54,7 @@
     const p1 = priority[0] || 'Matematik';
     const p2 = priority[1] || 'Fen Bilimleri';
     const p3 = priority[2] || 'Türkçe';
-    const risingTxt = an.rising.length ? an.rising.map(x => `${x.s} (+${x.diff} net)`).join(', ') : 'düzenli deneme katılımın';
+    const risingTxt = an.rising.length ? an.rising.map(x => `${x.s} (+${x.diff} net)`).join(', ') : 'henüz yeterli karşılaştırma yok';
     const fallingTxt = an.falling.length ? an.falling.map(x => `${x.s} (${x.diff} net)`).join(', ') : '';
     const needTxt = an.needsWork.length ? an.needsWork.map(x => x.s).join(', ') : 'tüm derslerde hız ve dikkat';
     const targetTxt = rec.target ? `${esc(rec.target)}${rec.goal ? ' (' + rec.goal + ' puan)' : ''}` : (rec.goal ? rec.goal + ' puan hedefi' : 'nitelikli lise hedefi');
@@ -62,15 +63,15 @@
     const hedefRes = window.KRLiseHedef ? window.KRLiseHedef.analyze(rec.target, an.last ? an.last.net : null, an.yaziliOrt, rec.wantsNitelikli !== false) : null;
     const hedefBox = hedefRes ? `<div style="background:#fefce8;border-left:4px solid #eab308;padding:10px 12px;border-radius:10px;font-size:.9rem;margin-bottom:12px"><strong>${esc(hedefRes.message)}</strong></div>` : '';
 
-    const studentNote = `Sevgili ${esc(rec.code)}, ${targetTxt} yolunda ${risingTxt} alanındaki yükselişin harika! `
+    const studentNote = `Sevgili ${esc(rec.code)}, ${targetTxt} yolunda ${risingTxt} göstergesiyle gelişimini birlikte izleyelim. `
       + (hedefRes && hedefRes.diffNet > 0 ? `Hedef okulun için en az <strong>+${hedefRes.diffNet} net</strong> daha artırman gerekiyor; düzenli soru çözümüyle bunu başarabilirsin! ` : (hedefRes && hedefRes.status === 'safe' ? `Şu an hedef okulunun net bandındasın, bu tempoyu koruman harika olacak! ` : ''))
       + (fallingTxt ? `Son denemede ${fallingTxt} tarafında küçük bir dalgalanma var; bunu moral bozucu değil, eksik konuyu gösteren bir harita olarak gör. ` : '')
       + `Bu hafta özellikle <strong>${esc(needTxt)}</strong> derslerine günlük ${dailyMin} odaklı bloklarla öncelik vererek netlerini hızla yukarı taşıyacağız.`;
 
-    const parentNote = `Sayın Veli, öğrencimizin (${esc(rec.cls)} · ${esc(rec.code)}) son değerlendirmesinde <strong>${esc(risingTxt)}</strong> alanında olumlu gelişim görülmüştür. `
+    const parentNote = `Sayın Veli, öğrencimizin (${esc(rec.cls)} · ${esc(rec.code)}) son değerlendirmesinde <strong>${esc(risingTxt)}</strong> bilgisine göre gelişim değerlendirilebilir. `
       + (hedefRes ? `${esc(hedefRes.message)} ` : '')
       + (an.needsWork.length ? `<strong>${esc(needTxt)}</strong> derslerinde destek ve düzenli tekrar ihtiyacı bulunmaktadır. ` : '')
-      + (an.yaziliOrt !== null ? `Mevcut yazılı ortalaması <strong>${an.yaziliOrt}</strong> düzeyindedir (OBP yerel yerleştirme için kritik önem taşır). ` : '')
+      + (an.yaziliOrt !== null ? `Girilen yazılıların aritmetik ortalaması <strong>${an.yaziliOrt}</strong> düzeyindedir; resmî OBP değildir. ` : '')
       + `Bu dönemde sonuç odaklı baskı yerine günlük çalışma rutininin (${dailyMin}) sakin bir ortamda sürdürülmesi ve uyku düzeninin korunması başarısını doğrudan artıracaktır.`;
 
     const days = [
@@ -105,28 +106,29 @@
 
   async function syncTo360Pdr(rec, an, statusEl) {
     try {
-      if (!window.KapsaPdrStore || typeof window.KapsaPdrStore.upsertStudent !== 'function') {
+      if (!window.KapsaPdrStore || typeof window.KapsaPdrStore.upsertStudents !== 'function') {
         statusEl.textContent = '⚠️ 360° PDR deposu bu sayfada hazır değil.';
         return;
       }
-      const risingNames = an.rising.map(x => x.s).join(', ') || 'Yok';
-      const fallingNames = an.falling.map(x => x.s).join(', ') || 'Yok';
-      const needNames = an.needsWork.map(x => x.s).join(', ') || 'Yok';
-      const note = `Koçluk Pro Veli Aktarımı (${new Date().toLocaleDateString('tr-TR')}): Son Net ${an.last ? an.last.net : '—'}, Yazılı Ort: ${an.yaziliOrt ?? '—'}, Yükselen: ${risingNames}, Düşen: ${fallingNames}, Gelişmesi Gereken: ${needNames}.`;
-      const payload = {
-        code: rec.code,
-        classLevel: rec.cls || '8. Sınıf',
-        targetSchool: rec.target || '',
-        targetScore: rec.goal || '',
-        obp: an.yaziliOrt || '',
-        lastNet: an.last ? an.last.net : '',
-        risingSubjects: risingNames,
-        fallingSubjects: fallingNames,
-        needsWorkSubjects: needNames,
-        notes: note,
-        updatedAt: new Date().toISOString()
-      };
-      await window.KapsaPdrStore.upsertStudent(payload);
+      const store=window.KapsaPdrStore;
+      const code=window.KRStudentCode.read(rec.code);
+      if(!code)throw Error('Geçerli bir öğrenci kodu gerekli.');
+      const className=store.normalizeClass(rec.cls||'Genel');
+      const matches=(await store.load()).students.filter(s=>window.KRStudentCode.read(s.name)===code);
+      if(matches.length>1||(matches.length===1&&store.normalizeClass(matches[0].className)!==className))throw Error('Kod farklı sınıf veya birden fazla dosyayla eşleşiyor. Önce öğrenci kaydını doğrulayın.');
+      if(!confirm(code+' kodlu öğrencinin yalnızca akademik ölçümleri 360° PDR’ye aktarılsın mı? Mevcut görüşme, risk ve kimlik kayıtları korunur.'))return;
+      const prior=matches[0];
+      const map=new Map((prior?.academicScores||[]).map(r=>[r.subject,r]));
+      for(const s of an.subjectStats){
+        const value={...map.get(s.s),subject:s.s};
+        if(s.gAvg!==null)value.grade=s.gAvg;
+        if(s.lastNet!==null){value.net=s.lastNet;value.total=s.max;}
+        if(s.gAvg!==null||s.lastNet!==null)map.set(s.s,value);
+      }
+      const payload={name:code,className,academicScores:[...map.values()],writtenAvg:an.yaziliOrt??prior?.writtenAvg??null,examNet:an.last?.net??prior?.examNet??null};
+      if(prior)payload.id=prior.id;
+      const result=await store.upsertStudents([payload],{updateAcademic:true,preserveStudyPlan:true});
+      if(result.added+result.updated!==1)throw Error('Öğrenci kaydı doğrulanamadı.');
       statusEl.innerHTML = '✅ <strong>360° PDR\'ye aktarıldı!</strong> Görüşme yaptığınızda tüm deneme/yazılı analizleri hazır gelecek. <a href="pdr-ogrenci-merkezi.html" style="font-weight:800;color:#0284c7">360° PDR\'de Aç →</a>';
     } catch (e) {
       statusEl.textContent = '⚠️ 360° PDR aktarımı sırasında hata oluştu: ' + (e?.message || 'Bilinmeyen hata');
@@ -163,9 +165,11 @@
     const pills = list.map(x => `<button type="button" class="kr-kk-stu" data-code="${esc(x.code)}" style="padding:7px 12px;border-radius:999px;border:1.5px solid ${x.code === active.code ? '#0284c7' : '#cbd5e1'};background:${x.code === active.code ? '#0284c7' : '#fff'};color:${x.code === active.code ? '#fff' : '#0f172a'};font-weight:700;cursor:pointer;font-size:.86rem">${esc(x.cls)} · ${esc(x.code)}</button>`).join('');
 
     const risingHtml = an.rising.length ? an.rising.map(x => `<span style="display:inline-block;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.84rem;margin:2px">▲ ${esc(x.s)} (+${x.diff})</span>`).join('') : '<span style="color:#64748b;font-size:.85rem">En az 2 deneme girildiğinde görünür</span>';
-    const fallingHtml = an.falling.length ? an.falling.map(x => `<span style="display:inline-block;background:#fee2e2;color:#991b1b;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.84rem;margin:2px">▼ ${esc(x.s)} (${x.diff})</span>`).join('') : '<span style="color:#16a34a;font-size:.85rem">Düşüş görülen ders yok</span>';
-    const needHtml = an.needsWork.length ? an.needsWork.map(x => `<span style="display:inline-block;background:#fef9c3;color:#854d0e;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.84rem;margin:2px">⚡ ${esc(x.s)}${x.pct !== null ? ' (%' + x.pct + ')' : ''}</span>`).join('') : '<span style="color:#16a34a;font-size:.85rem">Tüm dersler hedef bandında</span>';
+    const fallingHtml = an.falling.length ? an.falling.map(x => `<span style="display:inline-block;background:#fee2e2;color:#991b1b;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.84rem;margin:2px">▼ ${esc(x.s)} (${x.diff})</span>`).join('') : '<span style="color:#16a34a;font-size:.85rem">En az iki karşılaştırılabilir ölçüm gerekir; girilenlerde düşüş yok.</span>';
+    const needHtml = an.needsWork.length ? an.needsWork.map(x => `<span style="display:inline-block;background:#fef9c3;color:#854d0e;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.84rem;margin:2px">⚡ ${esc(x.s)}${x.pct !== null ? ' (%' + x.pct + ')' : ''}</span>`).join('') : '<span style="color:#16a34a;font-size:.85rem">Girilen ölçümlerde öncelik uyarısı yok; eksik dersler değerlendirilmedi.</span>';
 
+    const history = (active.exams||[]).filter(e=>Number.isFinite(e?.net)).slice().sort((a,b)=>a.date.localeCompare(b.date));
+    const historyHtml=history.length?history.map(e=>'<div style="display:grid;grid-template-columns:100px 1fr 70px;gap:8px;align-items:center;margin:7px 0"><span>'+esc(e.date)+'</span><div style="height:10px;background:#e2e8f0;border-radius:10px"><div style="height:100%;width:'+Math.max(0,Math.min(100,e.net/90*100))+'%;background:#0284c7;border-radius:10px"></div></div><strong>'+esc(e.net)+' net</strong></div>').join(''):'<p>Henüz deneme kaydı yok.</p>';
     const barsHtml = an.subjectStats.map(s => {
       const w = s.pct !== null ? Math.max(0, Math.min(100, s.pct)) : 0;
       return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:.85rem"><span><strong>${esc(s.s)}</strong> ${s.gAvg !== null ? `(Yazılı Ort: ${s.gAvg})` : ''}</span><span>${s.lastNet !== null ? `${s.lastNet} / ${s.max} net (%${w})` : 'Deneme yok'}</span></div><div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden"><div style="height:100%;width:${w}%;background:${w >= 75 ? '#16a34a' : (w >= 55 ? '#f59e0b' : '#dc2626')}"></div></div></div>`;
@@ -188,7 +192,7 @@
         <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;text-align:center"><small style="color:#64748b;display:block">Sınıf / Kod</small><strong>${esc(active.cls)} · ${esc(active.code)}</strong></div>
         <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;text-align:center"><small style="color:#64748b;display:block">Son Deneme Neti</small><strong style="color:#0284c7">${an.last ? an.last.net + ' net' : '—'}</strong></div>
         <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;text-align:center"><small style="color:#64748b;display:block">En Yüksek Net</small><strong style="color:#16a34a">${an.bestNet !== null ? an.bestNet + ' net' : '—'}</strong></div>
-        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;text-align:center"><small style="color:#64748b;display:block">Yazılı Ort. / OBP</small><strong>${an.yaziliOrt ?? '—'}</strong></div>
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px;text-align:center"><small style="color:#64748b;display:block">Girilen Yazılıların Ort.</small><strong>${an.yaziliOrt ?? '—'}</strong></div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:14px">
         <div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px"><div style="font-weight:800;font-size:.86rem;margin-bottom:6px">🟢 Yükselen Dersler</div>${risingHtml}</div>
@@ -199,7 +203,10 @@
         <div style="font-weight:800;font-size:.92rem;margin-bottom:8px">Ders Bazlı Performans Karnesi</div>
         ${barsHtml}
       </div>
+      <div style="background:white;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin-bottom:14px"><strong>Deneme gelişim çizelgesi</strong><p style="font-size:.85rem;color:#475569">Tarih sırasıyla 90 soru üzerinden net. Denemelerin zorluk düzeyi farklı olabilir; resmî yüzdelik dilim değildir.</p>${historyHtml}</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" id="kr-kk-share">Koçluk dosyası · öğrenci/veli paylaşımı</button>
+        <a href="ogrenci-arsivi.html#academicSync">Şifreli akademik arşiv</a>
         <button type="button" id="kr-kk-pdr" style="padding:10px 16px;border-radius:12px;border:none;background:#0284c7;color:#fff;font-weight:800;cursor:pointer">🔗 360° PDR'ye Aktar (Köprü)</button>
         <button type="button" id="kr-kk-plan-btn" style="padding:10px 16px;border-radius:12px;border:none;background:#16a34a;color:#fff;font-weight:800;cursor:pointer">📅 Öğrenciye &amp; Veliye Özel Program Oluştur</button>
         <a href="pdr-ogrenci-merkezi.html" style="padding:10px 14px;border-radius:12px;border:1px solid #0284c7;color:#0284c7;font-weight:700;text-decoration:none">360° PDR'yi Aç →</a>
@@ -222,6 +229,11 @@
     body.querySelectorAll('.kr-kk-stu').forEach(b => {
       b.onclick = () => renderPanel(b.dataset.code);
     });
+    document.getElementById('kr-kk-share').onclick=()=>{
+      const desk=window.krAcademicDesk;
+      if(!desk?.list().some(r=>r.code===active.code)){document.getElementById('kr-kk-pdr-msg').textContent='Önce veli kayıtlarından bu kodu Koçluk Pro’ya aktarın.';return;}
+      desk.open(active.code,active.cls);desk.go(3);
+    };
     document.getElementById('kr-kk-pdr').onclick = () => syncTo360Pdr(active, an, document.getElementById('kr-kk-pdr-msg'));
     document.getElementById('kr-kk-plan-btn').onclick = () => {
       const area = document.getElementById('kr-kk-plan-area');
@@ -239,12 +251,15 @@
     const orig = window.KRVeliImport;
     if (typeof orig !== 'function' || orig._krKarneHooked) return;
     const wrapped = (code, v, invite) => {
+      const accepted=orig(code, v, invite);
+      if(accepted!==true)return accepted;
       try {
         const db = loadAll();
         db[code] = {
           code,
           cls: v.cls || '8. Sınıf',
-          target: v.target || '',
+          target: v.target || db[code]?.target || '',
+          wantsNitelikli: db[code]?.wantsNitelikli,
           goal: v.goal ?? null,
           minutes: v.minutes ?? null,
           exams: v.exams || [],
@@ -256,8 +271,8 @@
         renderPanel(code);
         const sec = document.getElementById('kr-karne-sekmesi');
         if (sec) { sec.open = true; sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-      } catch {}
-      return orig(code, v, invite);
+      } catch (e) { alert('Koçluk dosyası aktarıldı, ancak karne güncellenemedi: '+e.message); }
+      return accepted;
     };
     wrapped._krKarneHooked = true;
     window.KRVeliImport = wrapped;
@@ -268,3 +283,4 @@
     setTimeout(() => { mountUI(); hookImport(); }, 1500);
   });
 })();
+
