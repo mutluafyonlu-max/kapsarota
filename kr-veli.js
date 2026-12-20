@@ -11,6 +11,13 @@ const lessons=[...subjects,'Beden Eğitimi ve Spor','Görsel Sanatlar','Müzik',
 const uuid=/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/i;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const round=x=>Math.round(x*100)/100;
+const maxDenemeParticipants=10000000;
+const validDenemeCount=n=>Number.isInteger(n)&&n>0&&n<=maxDenemeParticipants;
+function denemePosition(rank,participants){
+ if(!validDenemeCount(rank)||!validDenemeCount(participants)||rank>participants)return '';
+ const pct=100*rank/participants;
+ return pct<0.01?'İlk %0,01 içinde':'İlk %'+pct.toLocaleString('tr-TR',{maximumFractionDigits:2});
+}
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
 const pack=x=>btoa(String.fromCharCode(...new Uint8Array(x))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'');
 const unpack=x=>Uint8Array.from(atob(x.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
@@ -79,6 +86,8 @@ function validate(v){
    sum+=3*d-y;return {subject:subjects[i],total,d,y,b:total-d-y,net:round(d-y/3)};
   });x.net=round(sum/3);
   for(const [field,max] of [['score',500],['school',99999],['rank',99999]])if(x[field]!=null&&(!Number.isFinite(x[field])||x[field]<0||x[field]>max||(field!=='score'&&(!Number.isInteger(x[field])||!x[field]))))error('Puan veya sıralamayı kontrol edin.');
+  if([x.denemeRank,x.denemeParticipants].some(n=>n!=null&&!validDenemeCount(n)))error('Deneme sırası ve katılımcı sayısı pozitif tam sayı olmalı.');
+  if(x.denemeRank!=null&&x.denemeParticipants!=null&&x.denemeRank>x.denemeParticipants)error('Deneme sırası katılımcı sayısından büyük olamaz.');
  }
  seen.clear();
  for(const g of v.grades){
@@ -117,7 +126,20 @@ function updateLatestExam(){
 }
 function addExam(x={}){
  const e=document.createElement('details');e.open=!x.date;
- e.innerHTML='<summary>'+esc(x.name||'Yeni deneme')+' '+esc(x.date)+'</summary><div class="vf"><label>Deneme adı<input maxlength="70" required value="'+esc(x.name)+'"></label><label>Tarih<input type="date" required max="'+today()+'" value="'+esc(x.date||today())+'"></label><label>Puan '+num('Puan',x.score,500)+'</label><label>Okul sırası '+num('Okul sırası',x.school,99999)+'</label><label>Sınıf sırası '+num('Sınıf sırası',x.rank,99999)+'</label></div><table><thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net</th></tr></thead><tbody>'+subjects.map((s,i)=>'<tr><td>'+s+'</td><td>'+num(s+' doğru',x.parts?.[i].d,i<3?20:10,true)+'</td><td>'+num(s+' yanlış',x.parts?.[i].y,i<3?20:10,true)+'</td><td></td><td></td></tr>').join('')+'</tbody></table><strong></strong> ';
+ e.innerHTML='<summary>'+esc(x.name||'Yeni deneme')+' '+esc(x.date)+'</summary><div class="vf"><label>Deneme adı<input maxlength="70" required value="'+esc(x.name)+'"></label><label>Tarih<input type="date" required max="'+today()+'" value="'+esc(x.date||today())+'"></label><label>Puan '+num('Puan',x.score,500)+'</label><label>Okul sırası '+num('Okul sırası',x.school,99999)+'</label><label>Sınıf sırası '+num('Sınıf sırası',x.rank,99999)+'</label></div><fieldset><legend>Bu denemedeki yüzdelik (isteğe bağlı)</legend><p>İki sayı da sonuç belgesindeki aynı deneme ve aynı gruba ait olmalı. Bu hesap LGS Türkiye geneli yüzdelik dilimi değildir.</p><div class="vf"><label>Denemedeki sıra<input type="number" inputmode="numeric" min="1" max="'+maxDenemeParticipants+'" step="1" data-deneme-rank value="'+esc(x.denemeRank)+'"></label><label>Denemeye giren kişi sayısı<input type="number" inputmode="numeric" min="1" max="'+maxDenemeParticipants+'" step="1" data-deneme-count value="'+esc(x.denemeParticipants)+'"></label></div><p data-deneme-position role="status"></p></fieldset><table><thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net</th></tr></thead><tbody>'+subjects.map((s,i)=>'<tr><td>'+s+'</td><td>'+num(s+' doğru',x.parts?.[i].d,i<3?20:10,true)+'</td><td>'+num(s+' yanlış',x.parts?.[i].y,i<3?20:10,true)+'</td><td></td><td></td></tr>').join('')+'</tbody></table><strong></strong> ';
+ const denemeRank=e.querySelector('[data-deneme-rank]'),denemeCount=e.querySelector('[data-deneme-count]');
+ const positionMessage=e.querySelector('[data-deneme-position]');
+ const updatePosition=()=>{
+  const rank=value(denemeRank),count=value(denemeCount);
+  const invalidOrder=validDenemeCount(rank)&&validDenemeCount(count)&&rank>count;
+  const orderError='Deneme sırası katılımcı sayısından büyük olamaz.';
+  denemeRank.setCustomValidity(invalidOrder?orderError:'');
+  const invalid=!(denemeRank.validity.valid&&denemeCount.validity.valid);
+  positionMessage.textContent=invalidOrder?orderError:invalid?'Sıra ve katılımcı sayısını pozitif tam sayı olarak kontrol edin.':denemePosition(rank,count);
+ };
+ e.addEventListener('input',updatePosition);
+ e.addEventListener('change',updatePosition);
+ updatePosition();
  e.oninput=()=>{let sum=0,ok=true;e.querySelectorAll('tbody tr').forEach((tr,i)=>{
  const [d,y]=Array.from(tr.querySelectorAll('input'),value),b=(i<3?20:10)-d-y,valid=Number.isInteger(d)&&Number.isInteger(y)&&b>=0&&d>=0&&y>=0;
  tr.cells[3].textContent=valid?b:'–';tr.cells[4].textContent=valid?round(d-y/3):'–';ok&&=valid;sum+=3*d-y;
@@ -132,7 +154,7 @@ function read(){
  return validate({years:Array.from($('form').querySelectorAll('.yr'),value),name:val('name'),surname:val('surname'),cls:'8/'+val('cls').toLocaleUpperCase('tr').replace(/^8[\s/-]*/,''),no:val('no'),target:val('target'),goal:value($('goal')),minutes:value($('minutes')),
  exams:Array.from($('exams').children,e=>{
  const [n,t,p,o,r]=e.querySelectorAll('input');
- return {name:n.value.trim(),date:t.value,score:value(p),school:value(o),rank:value(r),parts:Array.from(e.querySelectorAll('tr')).slice(1).map(tr=>{const [d,y]=Array.from(tr.querySelectorAll('input'),value);return {d,y}})}
+ return {name:n.value.trim(),date:t.value,score:value(p),school:value(o),rank:value(r),denemeRank:value(e.querySelector('[data-deneme-rank]')),denemeParticipants:value(e.querySelector('[data-deneme-count]')),parts:Array.from(e.querySelectorAll('tr')).slice(1).map(tr=>{const [d,y]=Array.from(tr.querySelectorAll('input'),value);return {d,y}})}
  }),grades:Array.from($('grades').rows,tr=>{const [s,h,...v]=tr.querySelectorAll('input');return {subject:s.value.trim(),hours:value(h),values:v.map(value)}}).filter(g=>g.values.some(x=>x!==null))})
 }
 const fingerprint=async key=>pack(await crypto.subtle.digest('SHA-256',unpack(key)));
