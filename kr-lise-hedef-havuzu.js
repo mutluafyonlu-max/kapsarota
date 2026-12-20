@@ -162,6 +162,51 @@
     return dl;
   }
 
+  function readLatestVeliNet() {
+    const examsBox = document.getElementById('v-exams');
+    if (!examsBox || !examsBox.children.length) return null;
+    let latestNet = null;
+    Array.from(examsBox.children).forEach(det => {
+      const rows = det.querySelectorAll('tbody tr');
+      if (rows.length !== 6) return;
+      let sum = 0, ok = true;
+      rows.forEach((tr, i) => {
+        const ins = tr.querySelectorAll('input');
+        const d = ins[0]?.value === '' ? null : Number(ins[0]?.value);
+        const y = ins[1]?.value === '' ? null : Number(ins[1]?.value);
+        const max = i < 3 ? 20 : 10;
+        if (d === null || y === null || !Number.isInteger(d) || !Number.isInteger(y) || d < 0 || y < 0 || d + y > max) ok = false;
+        else sum += 3 * d - y;
+      });
+      if (ok) latestNet = Math.round((sum / 3) * 100) / 100;
+    });
+    return latestNet;
+  }
+
+  function attachVeliLiveBox() {
+    const form = document.getElementById('v-form');
+    const examsBox = document.getElementById('v-exams');
+    if (!form || !examsBox || document.getElementById('kr-veli-live-hedef')) return;
+
+    const box = document.createElement('div');
+    box.id = 'kr-veli-live-hedef';
+    box.style.cssText = 'margin:12px 0;padding:12px 14px;border-radius:12px;background:#fefce8;border:1.5px solid #eab308;color:#0f172a;font-size:.92rem;line-height:1.45';
+    examsBox.after(box);
+
+    const update = () => {
+      const net = readLatestVeliNet();
+      const target = (document.getElementById('v-target')?.value || '').trim();
+      const res = analyze(target, net, null, true);
+      const pctTxt = res.estPct !== null ? `<strong>Tahmini LGS Dilimi: ~%${res.estPct}</strong>` : 'Deneme doğru/yanlışlarını girdikçe tahmini yüzdelik dilim burada görünür.';
+      box.innerHTML = `<div style="font-weight:800;margin-bottom:4px">📊 Canlı Hedef &amp; Yüzdelik Dilim Özeti ${net !== null ? `(Son Deneme: ${net} Net · ${pctTxt})` : ''}</div><div>${res.message}</div>`;
+    };
+
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('click', () => setTimeout(update, 60));
+    update();
+  }
+
   function attachToInputs() {
     ensureDatalist();
     const ids = ['v-target', 'pdr-target-school', 'cp-hedef-okul', 'hedef-lise'];
@@ -172,13 +217,15 @@
         if (!el.placeholder) el.placeholder = 'Okul ara (Örn: Kamil Miras, İzmir Fen…)';
       }
     });
+    attachVeliLiveBox();
   }
 
-  window.KRLiseHedef = { SCHOOLS, findSchool, analyze, ensureDatalist, attachToInputs };
+  window.KRLiseHedef = { SCHOOLS, findSchool, estimatePercentile, threeYearBand, analyze, ensureDatalist, attachToInputs };
 
   window.addEventListener('DOMContentLoaded', () => {
     attachToInputs();
     setTimeout(attachToInputs, 800);
     setTimeout(attachToInputs, 2000);
+    setTimeout(attachToInputs, 4000);
   });
 })();
