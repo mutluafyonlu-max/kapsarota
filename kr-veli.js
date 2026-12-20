@@ -433,24 +433,29 @@ async function refresh(automatic=false){
  }
  const snapshot=JSON.stringify([pair?.pub,invs.map(x=>[x.id,!!localStorage.getItem(keyName(x.id))]),replies.map(x=>x.id)]);
  if(snapshot===lastSnapshot&&automatic===true)return;
- const box=document.createDocumentFragment(),open=new Set(Array.from($('list').querySelectorAll('details[open]'),e=>e.dataset.id));let count=0;
+ const box=document.createDocumentFragment(),open=new Set(Array.from($('list').querySelectorAll('details[open]'),e=>e.dataset.id));
+ const openCls=new Set(Array.from($('list').querySelectorAll('details.v-cls-group[open]'),e=>e.dataset.cls));
+ let count=0;
  const identities=new Set();
+ const byClass=new Map(),pendingItems=[];
  for(const inv of invs){
   const key=inv.groupReply?true:localStorage.getItem(keyName(inv.id)),code=inv.payload.code;
   if(!window.KRStudentCode.valid(code))continue;
   const item=document.createElement('details');item.dataset.id=inv.id;item.open=open.has(inv.id);
-  const sum=document.createElement('summary');item.append(sum);box.append(item);
+  const sum=document.createElement('summary');item.append(sum);
   sum.textContent=code+' · Yanıt bekleniyor';
   const reply=inv.groupReply||replies.find(r=>!r.payload.group&&r.owner===inv.recipient&&r.payload.invite===inv.id);
+  let studentEntry=null;
   if(key){
    if(reply){
     try{
      const secret=inv.groupReply?await derive(pair.priv,reply.payload.child):key;
      const v=validate(await crypt(inv,secret,reply.payload,true));count++;
      const last=v.exams.at(-1),prior=v.exams.at(-2);
-     sum.textContent=[v.cls,v.no,v.name+' '+v.surname,code,v.exams.length+' deneme',last?last.net+' net':'Yazılı',prior?'Değişim '+round(last.net-prior.net):''].filter(Boolean).join(' · ');
+     sum.textContent=[v.name+' '+v.surname,v.no,v.cls,code,v.exams.length+' deneme',last?last.net+' net':'Yazılı',prior?'Değişim '+round(last.net-prior.net):''].filter(Boolean).join(' · ');
      const inner=document.createElement('div');inner.innerHTML=detail(v);item.append(inner);
-     entries.push({v,code,item,id:inv.recipient+':'+inv.id});
+     studentEntry={v,code,item,id:inv.recipient+':'+inv.id,sortKey:(v.name+' '+v.surname).trim()};
+     entries.push(studentEntry);
      const identity=v.cls+'/'+Number(v.no);
      if(identities.has(identity)){sum.textContent+=' · Aynı şube ve numara başka davette de var. Önce eşleşmeyi kontrol edin.'}
      identities.add(identity);
@@ -480,8 +485,37 @@ async function refresh(automatic=false){
    if(!confirm('Veli artık bu bağlantıyla gönderi yapamaz. Önce veliden gönderilerini silmesini isteyin. Buluttaki eski gönderiler ve yerel planlar ayrıca silinmelidir.'))return;
    await auth();await remove(inv.id);localStorage.removeItem(keyName(inv.id));$('url').value='';$('url').hidden=true;await refresh()
   }));
+  if(studentEntry){
+   const clsKey=studentEntry.v.cls||'Diğer';
+   if(!byClass.has(clsKey))byClass.set(clsKey,[]);
+   byClass.get(clsKey).push(studentEntry);
+  }else{
+   pendingItems.push(item);
+  }
  }
- classView(entries);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);info((legacyError?'Eski davetler alınamadı. ':'')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+invs.length+' öğrenci / davet · '+new Date().toLocaleTimeString('tr-TR'));
+ // Sort classes naturally (8/A, 8/B, 8/C...) and students alphabetically (tr)
+ entries.sort((a,b)=>a.v.cls.localeCompare(b.v.cls,'tr',{numeric:true})||a.sortKey.localeCompare(b.sortKey,'tr'));
+ const sortedClasses=[...byClass.keys()].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
+ for(const clsName of sortedClasses){
+  const list=byClass.get(clsName).sort((a,b)=>a.sortKey.localeCompare(b.sortKey,'tr'));
+  const grp=document.createElement('details');grp.className='v-cls-group';grp.dataset.cls=clsName;
+  if(openCls.has(clsName)||(openCls.size===0&&sortedClasses.length===1))grp.open=true;
+  const gsum=document.createElement('summary');
+  gsum.style.fontWeight='800';
+  gsum.textContent='📂 '+clsName+' Şubesi ('+list.length+' öğrenci · A→Z)';
+  grp.append(gsum);
+  const wrap=document.createElement('div');wrap.style.paddingLeft='12px';wrap.style.borderLeft='2px solid #cbd5e1';wrap.style.margin='6px 0 10px';
+  for(const st of list)wrap.append(st.item);
+  grp.append(wrap);
+  box.append(grp);
+ }
+ if(pendingItems.length){
+  const pgrp=document.createElement('details');pgrp.className='v-cls-group';pgrp.dataset.cls='__pending';
+  if(openCls.has('__pending'))pgrp.open=true;
+  const psum=document.createElement('summary');psum.textContent='⏳ Yanıt Bekleyen / Kilitli Davetler ('+pendingItems.length+')';
+  pgrp.append(psum,...pendingItems);box.append(pgrp);
+ }
+ classView(entries);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);info((legacyError?'Eski davetler alınamadı. ':'')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' öğrenci / davet · '+new Date().toLocaleTimeString('tr-TR'));
  }finally{refreshing=false}
 }
 function invitePanel(){
