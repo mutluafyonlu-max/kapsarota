@@ -31,7 +31,8 @@
  }
  function coach(r){
    const c=code(r?.code);if(!c)return null;
-   return {code:c,className:cls(r.className),track:tracks.has(r.track)?r.track:'LGS',assessments:list(r.assessments,40).map(score).filter(Boolean)};
+   const scoreHistory=list(r.scoreHistory,160).flatMap(h=>{const v=score(h);return v&&tracks.has(h.track)&&day(h.date)?[{...v,track:h.track,date:h.date}]:[];});
+   return {code:c,className:cls(r.className),track:tracks.has(r.track)?r.track:'LGS',assessments:list(r.assessments,40).map(score).filter(Boolean),scoreHistory};
  }
  function normalize(s){
    if(!s||s.version!==1||!Array.isArray(s.coach)||!Array.isArray(s.reports)||s.coach.length>500||s.reports.length>500)throw Error('Akademik yedek geçersiz veya kapasiteyi aşıyor.');
@@ -72,7 +73,11 @@
        const current=Array.isArray(r.assessments)?r.assessments:[];
        const seen=new Set(current.map(x=>x.subject));
        const extra=row.assessments.filter(x=>!seen.has(x.subject));
-       if(extra.length){r.assessments=current.concat(extra);updated++;}else skipped++;
+       const history=Array.isArray(r.scoreHistory)?r.scoreHistory:[];
+       const identity=h=>[h.track,h.subject,h.date].join('|');
+       const seenHistory=new Set(history.map(identity));
+       const extraHistory=row.scoreHistory.filter(h=>!seenHistory.has(identity(h)));
+       if(extra.length||extraHistory.length){r.assessments=current.concat(extra);r.scoreHistory=history.concat(extraHistory).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,160);updated++;}else skipped++;
      }else{
        local.push({id:makeId(),...row,tasks:[],findings:[],meetings:[]});added++;
      }
