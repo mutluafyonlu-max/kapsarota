@@ -199,7 +199,7 @@
           existing.academicScores = shaped.academicScores;
           existing.writtenAvg = shaped.writtenAvg;
           existing.examNet = shaped.examNet;
-          existing.studyPlan = null;
+          if(!options.preserveStudyPlan)existing.studyPlan = null;
         }
         existing.updatedAt = new Date().toISOString();
         updated++;
@@ -326,3 +326,4 @@
     normalizeAcademicScores
   };
 })(window);
+

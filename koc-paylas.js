@@ -22,10 +22,25 @@ window.KRShare=(()=>{
   return data.filter(x=>x.payload?.type==='kr-plan-v1');
  }
  function fail(e){$('connection').textContent=e.message==='login'?'Önce Üye girişi bağlantısından doğrulanmış hesabınızla oturum açın.':'Çevrim içi eşleşme kullanılamıyor. JSON dosyasıyla çalışabilirsiniz.';}
+ function growth(a){
+  const track=a.trackOf(a.s),rows=a.scores.normalize(a.s.assessments),history=Array.isArray(a.s.scoreHistory)?a.s.scoreHistory:[];
+  return rows.flatMap(row=>{
+   const related=history.filter(h=>h.track===track&&a.scores.key(h.subject)===a.scores.key(row.subject)&&typeof h.date==='string'&&/^20\d\d-\d\d-\d\d$/.test(h.date));
+   const cur=related[0];if(!cur)return [];
+   const prev=related.find((h,i)=>i>0&&h.date!==cur.date);
+   const gradeDiff=prev&&Number.isFinite(prev.grade)&&Number.isFinite(cur.grade)?Math.round((cur.grade-prev.grade)*100)/100:null;
+   const netDiff=prev&&Number.isFinite(prev.net)&&Number.isFinite(cur.net)&&Number.isFinite(cur.total)&&prev.total===cur.total?Math.round((cur.net-prev.net)*100)/100:null;
+   if(gradeDiff===null&&netDiff===null)return [];
+   return [{subject:row.subject,from:prev.date,to:cur.date,gradeDiff,netDiff}];
+  }).slice(0,40);
+ }
+ function growthLines(x){
+  return (Array.isArray(x.growth)?x.growth:[]).slice(0,40).filter(r=>r&&typeof r.subject==='string'&&typeof r.from==='string'&&typeof r.to==='string').map(r=>r.subject+' · '+r.from+' → '+r.to+' · '+[Number.isFinite(r.gradeDiff)?'Yazılı '+(r.gradeDiff>0?'+':'')+r.gradeDiff:null,Number.isFinite(r.netDiff)?'Net '+(r.netDiff>0?'+':'')+r.netDiff:null].filter(Boolean).join(' · '));
+ }
  function deliver(a,role){
   const db=a.s.studio[a.trackOf(a.s)],tasks=a.ordered(a.weekly(a.s)),meet=a.s.meetings[0]?.nextDate;
   return {type:'kr-plan-v1',role,code:a.s.code,week:a.weekStart,track:a.trackOf(a.s),next:meet||'',
-    progress:a.done(a.s),duration:a.planned(a.s),results:a.scores.normalize(a.s.assessments).map(({subject,grade,net,total,goal})=>({subject,grade,net,total,goal})),
+    growth:growth(a),progress:a.done(a.s),duration:a.planned(a.s),results:a.scores.normalize(a.s.assessments).map(({subject,grade,net,total,goal})=>({subject,grade,net,total,goal})),
     tasks:role==='ogrenci'?tasks.map(({id,topic,time,date,minutes,done})=>({id,topic,time,date,minutes,done})):[],
     focus:role==='ogrenci'?db.habits[a.weekStart]?.goal||'':'',id:a.uid()};
  }
@@ -34,6 +49,8 @@ window.KRShare=(()=>{
   const view=$('view');
   view.innerHTML=`<h2>${esc(x.code)} · ${esc(x.track)}</h2><p>${esc(x.week)} haftası · Sonraki görüşme ${esc(x.next||'belirlenmedi')}</p><h3 id="stat"></h3><meter id="progress" max="100"></meter><p>${esc(x.focus)}</p>
   ${x.results.map(r=>`<p>${esc(r.subject)} · Yazılı ${esc(r.grade??'—')}/100 · Net ${esc(r.net??'—')} / ${esc(r.total??'—')} · Hedef ${esc(r.goal??'—')}</p>`).join('')}`;
+  const lines=growthLines(x);
+  view.insertAdjacentHTML('beforeend','<h3>Gelişim ve değerlendirme</h3>'+(lines.length?lines.map(r=>'<p>'+esc(r)+'</p>').join(''):'<p>Farklı tarihlerde karşılaştırılabilir iki ölçüm henüz yok.</p>')+'<p>Net değişimi yalnızca aynı soru sayısındaki ölçümler için gösterilir. Bu, resmî başarı veya yüzdelik dilim değildir.</p>');
   if(role==='ogrenci'){
    for(const t of x.tasks){
     const lab=document.createElement('label');lab.className='checktask';
@@ -95,6 +112,7 @@ window.KRShare=(()=>{
     'Tamamlanan süre '+x.progress+' / '+x.duration+' dk',
     'Sonraki görüşme '+(x.next||'belirlenmedi'),x.focus,
     ...x.results.map(r=>r.subject+' · Yazılı '+(r.grade??'—')+' · Net '+(r.net??'—')+' / '+(r.total??'—')+' · Hedef '+(r.goal??'—')),
+    'Gelişim (ölçümler arası):',...(growthLines(x).length?growthLines(x):['Karşılaştırılabilir iki ölçüm yok.']),
     ...x.tasks.map(t=>[t.done?'✓':'○',t.date,t.time,t.topic,t.minutes+' dk'].join(' '))
    ].filter(Boolean).join('\n');
   }
@@ -139,4 +157,5 @@ window.KRShare=(()=>{
  }
  return {start,controls};
 })();
+
 
