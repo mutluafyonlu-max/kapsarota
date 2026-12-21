@@ -153,7 +153,11 @@
 
     var firstSection = main.querySelector('section, .card, h2');
     if (firstSection && firstSection.parentNode === main) {
-      main.insertBefore(wrap, firstSection);
+      if (firstSection.getAttribute('aria-labelledby') === 'modeHeading') {
+        firstSection.after(wrap);
+      } else {
+        main.insertBefore(wrap, firstSection);
+      }
     } else {
       main.prepend(wrap);
     }

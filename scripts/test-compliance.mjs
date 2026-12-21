@@ -16,7 +16,7 @@ ids.p3Count.value='8';
 ids.tNotifyDate.value='2026-09-14';
 ids.p3Theme.value='ofke';
 const document = { getElementById:id=>ids[id] || null, querySelectorAll:()=>[] };
-const window = {KR_DOCX:{downloadHtmlAsDocx:(...a)=>docx.push(a),exportPdf:(...a)=>print.push(a)},KR_XLSX:{downloadWorkbook:(...a)=>xlsx.push(a)}};
+const window = {addEventListener(){},KR_DOCX:{downloadHtmlAsDocx:(...a)=>docx.push(a),exportPdf:(...a)=>print.push(a)},KR_XLSX:{downloadWorkbook:(...a)=>xlsx.push(a)}};
 vm.runInNewContext(read('kr-student-code.js'), {window});
 vm.runInNewContext(js, {document,window,setTimeout(){},clearTimeout(){},navigator:{}});
 assert.match(ids.richPreviewWrap.innerHTML,/06\.10\.2026/);

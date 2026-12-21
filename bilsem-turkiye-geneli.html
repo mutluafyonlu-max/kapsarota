@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Türkiye Geneli Online BİLSEM Denemesi (20 Aralık 2026) | KapsaRota</title>
-  <meta name="description" content="KapsaRota Türkiye Geneli Online BİLSEM Denemesi: 1, 2 ve 3. sınıflar için gerçek tablet sınavı mantığında, sesli yönergeli, 10 ileri bilişsel beceri, soru-soru çözüm inceleme, anlık Türkiye sıralaması ve A4 PDF karne.">
+  <title>BİLSEM Denemesi | 1, 2 ve 3. Sınıf İçin 25 veya 40 Soru</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="BİLSEM Denemesi | 1, 2 ve 3. Sınıf İçin 25 veya 40 Soru">
+<meta property="og:description" content="İlkokul 1, 2 ve 3. sınıf öğrencileri için 25 veya 40 soruluk bağımsız BİLSEM denemesi. Hafıza ve görsel akıl yürütme sorularını çözün, sonuç karnesini inceleyin.">
+<meta property="og:url" content="https://www.kapsarota.com/bilsem-turkiye-geneli.html">
+<meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/bilsem.png">
+<meta property="og:image:alt" content="KapsaRota · BİLSEM alıştırmaları">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/bilsem.png">
+
+  <meta name="description" content="İlkokul 1, 2 ve 3. sınıf öğrencileri için 25 veya 40 soruluk bağımsız BİLSEM denemesi. Hafıza ve görsel akıl yürütme sorularını çözün, sonuç karnesini inceleyin.">
   <link rel="canonical" href="https://www.kapsarota.com/bilsem-turkiye-geneli.html">
   <script defer src="auth-config.js"></script>
   <style>
@@ -104,11 +113,11 @@
 
   <main class="wrap">
     <section class="hero no-print">
-      <div class="badge"><span class="dot"></span> ŞU AN AÇIK · GERÇEK TABLET SINAVI MANTIĞI</div>
-      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1>
+      <div class="badge"><span class="dot"></span> KAPSAROTA · BAĞIMSIZ ALIŞTIRMA</div>
+      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1><p class="sub">KapsaRota’nın hazırladığı bir alıştırmadır. Sonuçlar MEB değerlendirmesi veya Türkiye genelindeki tüm öğrencilerin sıralaması olarak yorumlanamaz.</p>
       <p class="sub">1., 2. ve 3. sınıflar için çok katmanlı <strong>Raven Matrisleri, Parça-Bütün, 3D Küp Yığınları, Izgara Hafıza, Kod Çözme ve Analoji</strong> sorularından oluşan 25 soruluk gerçekçi deneme! Sesli soru okuma, soru haritası, sınav sonu <strong>soru-soru çözüm inceleme</strong>, anlık Türkiye sıralaması ve A4 PDF karne.</p>
       <div class="meta-row">
-        <div class="meta-box"><small>📅 Resmi Başlangıç</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
+        <div class="meta-box"><small>📅 İlk yayın</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
         <div class="meta-box"><small>⏱️ Durum / Geri Sayım</small><strong id="cd-text">Erken Erişim Açık</strong></div>
         <div class="meta-box"><small>🧩 Geniş Soru Havuzu</small><strong>15 Beceri · 25 veya 40 Soru</strong></div>
         <div class="meta-box"><small>📄 Çıktı &amp; Ücret</small><strong>%100 Ücretsiz · PDF Karne</strong></div>
@@ -273,7 +282,7 @@
   const targetMs = Date.parse('2026-12-20T19:30:00+03:00');
   function tickCd() {
     const diff = targetMs - Date.now();
-    if (diff <= 0) { $('cd-text').textContent = '🟢 CANLI YAYINDA · AÇIK'; return; }
+    if (diff <= 0) { $('cd-text').textContent = 'Alıştırmaya açık'; return; }
     const h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
     $('cd-text').textContent = `${h}s ${m}dk ${s}sn (Erken Giriş Açık)`;
   }

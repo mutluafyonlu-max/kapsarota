@@ -9,7 +9,11 @@ const sleep=(ms=80)=>new Promise(r=>setTimeout(r,ms));
 async function boot(path,{member=false,roster,risks}={}){
   const filename=path.split('#')[0];
   let src=fs.readFileSync(filename,'utf8');
-  if(filename==='panel.html')src=src.replace("await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')","await Promise.resolve(window.__testAuth)");
+  if(filename==='panel.html'){
+    const auth=src.match(/await import\('\.\/(kr-uyelik-[0-9.]+\.js)'\)/);
+    assert.ok(auth && fs.existsSync(auth[1]),'Expected the local membership library');
+    src=src.replace(auth[0],"await Promise.resolve(window.__testAuth)");
+  }
   if(filename==='risk-haritasi.html')src=src.replace("window.location.assign('pdr-ogrenci-merkezi.html'+(onlyRisk?'#risk-izleme':'#ogrenci-listesi'));","window.__next='pdr-ogrenci-merkezi.html'+(onlyRisk?'#risk-izleme':'#ogrenci-listesi');");
   const vc=new VirtualConsole();const errors=[];
   vc.on('jsdomError',e=>{if(e.type!=='not implemented')errors.push(String(e.detail?.stack??e));});
@@ -67,15 +71,21 @@ async function main(){
  assert.equal((await demo.KapsaPdrStore.load()).students.length,0);
  assert.equal(demo.document.getElementById('btnSyncCoach'),null);
  demo.close();
+ const [invalid]=await boot('risk-haritasi.html',{risks:[
+   {id:'s_demo',className:'8/A',name:'ORNEK-AKTAR',rawText:'Sürekli devamsızlık, Ekonomik yetersizlik, BEP'}
+ ]});
+ invalid.document.getElementById('btnSyncPdr').click();await sleep();
+ assert.equal(invalid.confirmations,undefined);
+ assert.equal((await invalid.KapsaPdrStore.load()).students.length,0);invalid.close();
  const [risk]=await boot('risk-haritasi.html',{risks:[
-  {id:'s_r1',className:'8/A',name:'ORNEK-AKTAR',rawText:'Sürekli devamsızlık, Ekonomik yetersizlik, BEP'},
-  {id:'s_r2',className:'8/A',name:'ORNEK-IZLEME-YOK',rawText:''},
+  {id:'s_r1',className:'8/A',name:'TEST-R17',rawText:'Sürekli devamsızlık, Ekonomik yetersizlik, BEP'},
+  {id:'s_r2',className:'8/A',name:'TEST-R18',rawText:''},
  ]});
  risk.document.getElementById('btnSyncPdr').click();await sleep(160);
  assert.equal(risk.confirmations,1);
  assert.equal(risk.__next,'pdr-ogrenci-merkezi.html#risk-izleme');
  const saved=(await risk.KapsaPdrStore.load()).students;
- assert.deepEqual([...saved.map(s=>s.name)],['ORNEK-AKTAR']);
+ assert.deepEqual([...saved.map(s=>s.name)],['TEST-R17']);
  assert.equal(saved[0].riskLevel,'clean','Imported factors require review');
  assert.equal(saved[0].reviewedAt,'');
  assert.equal(risk.localStorage.getItem('kr_kocluk_ogrenciler_v1'),null);risk.close();

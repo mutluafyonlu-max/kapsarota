@@ -146,6 +146,64 @@
    });
    chart.append(svg);chart.scrollLeft=chart.scrollWidth;
  }
+ const topics = [
+   ['Paragrafta anlam','Sözcükte anlam','Cümlede anlam','Yazım ve noktalama','Görsel yorumlama'],
+   ['Kronoloji','Millî Mücadele','Atatürk ilkeleri','Dış politika'],
+   ['Kavramlar','Kader inancı','Zekât ve sadaka','Din ve hayat'],
+   ['Kelime bilgisi','Diyalog tamamlama','Okuduğunu anlama','Tablo okuma'],
+   ['Çarpanlar ve katlar','Üslü ifadeler','Kareköklü ifadeler','Olasılık','Denklemler','Geometri'],
+   ['Mevsimler ve iklim','DNA ve genetik kod','Basınç','Madde ve endüstri','Basit makineler']
+ ];
+ const tactics = {
+   unknown:['Bir soruyu çözümü görmeden yeniden dene. Tıkandığın ilk adımı işaretle.','Aynı adımda durduysan konuyu, okuduğun cümleyi ve geçen süreyi ayrı ayrı kontrol et.'],
+   topic:['Çözümde tanımadığın bir kavramı seç. Notlarından bakıp kendi cümlenle tanımla.','Kavramın kullanıldığı iki farklı örnek ve bir karşı örnek yaz.'],
+   step:['Çözümünü satır satır karşılaştır. İlk farklı adımı başka renkle işaretle.','İki soruyu her satırda tek işlem veya çıkarım olacak şekilde çöz. Sonucu geri kontrol et.'],
+   attention:['Soru kökünde cevabı değiştiren kelimeyi işaretle. Senden isteneni tek cümleyle yaz.','İki soru kökünü önce kendi sözlerinle anlat, sonra seçenekleri aç.'],
+   time:['Boş bıraktığın soruyu süre tutmadan çöz. En çok zaman alan bölümü not et.','Üç benzer soruda süre tut. Takıldığın soruyu işaretleyip sona bırakmayı dene.'],
+   keep:['Doğru çözdüğün bir soruyu seç. Her adımın nedenini söyle.','Aynı sorunun bir koşulunu değiştir. Cevabın nasıl değişeceğini tahmin edip kontrol et.']
+ };
+ subjects.forEach((s,i)=>{const option=make('option',s);option.value=String(i);$('weakLesson').append(option);});
+ let focusIndex=-1, lastSource=null;
+ function updateWeek(){
+   const last=(example?examples:entries).at(-1);
+   $('plan7').hidden=!last;
+   if(!last){focusIndex=-1;lastSource=null;return;}
+   const automatic=Number($('weakLesson').value)<0;
+   const i=automatic?last.s.reduce((best,[d],j)=>d/limits[j]<last.s[best][0]/limits[best]?j:best,0):Number($('weakLesson').value);
+   if(i!==focusIndex || lastSource!==last){
+     focusIndex=i;lastSource=last;
+     $('focusTopic').replaceChildren(...['Son denemeden seçtiğim soru',...topics[i]].map(t=>make('option',t)));
+     $('mistake').value=last.s[i][0]===limits[i]?'keep':'unknown';
+   }
+   const topic=$('focusTopic').value, goal=$('schoolGoal').value, why=$('mistake');
+   const [first,second]=tactics[why.value];
+   const [d,w]=last.s[i];
+   $('focusReport').textContent=(example?'Örnek plan · ':'')+goal+' · '+subjects[i]+' · '+topic+' · '+why.selectedOptions[0].textContent+
+     ' — '+dateLabel(last.date)+' tarihli denemede '+fmt(net(last,i))+' net, '+w+' yanlış, '+(limits[i]-d-w)+' boş.';
+   const goalAction=$('schoolGoal').selectedIndex===0?'Son iki denemendeki çalışma düzenini karşılaştır. İşine yarayan bir alışkanlığı takvimine ekle.':
+     $('schoolGoal').selectedIndex===6?'Okul rehberlik servisiyle yerel tercih seçeneklerini ve yıl sonu çalışmalarını konuş.':
+     'Hedeflediğin okul türünden bir okulu incele. İlgi duyduğun bir ders veya kulübü not et.';
+   const days=[first,second,
+     '“'+topic+'” için üç kısa soru seç. Cevaplarını kontrol edip ilk zorlandığın adımı yanlış kutuna ekle.',
+     'İlk sorunun çözümünü kapat. Nasıl düşündüğünü bir arkadaşına veya kendine anlat.',
+     'Başka bir kaynaktan iki benzer soru çöz. Önceki hatayı tekrarladın mı? Bunu bir cümleyle yaz.',
+     goalAction,
+     subjects[i]+' dersinden beş soruluk bir mini test yap. İlk gündeki soruya dön. Hangi adımı artık yardımsız yapabiliyorsun?'];
+   $('weekList').replaceChildren(...days.map(t=>make('li',t)));
+ }
+ for(const id of ['schoolGoal','weakLesson','focusTopic','mistake'])$(id).onchange=updateWeek;
+ $('printWeek').onclick=()=>window.print();
+ document.querySelectorAll('[data-msg]').forEach(b=>b.onclick=async()=>{
+   const el=$(b.dataset.msg);
+   try {
+     await navigator.clipboard.writeText(el.textContent);
+     b.nextElementSibling.textContent='Kopyalandı. Göndermeden önce sınıfınıza göre düzenleyin.';
+   } catch {
+     const range=document.createRange();range.selectNodeContents(el);
+     const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+     b.nextElementSibling.textContent='Metni seçtik. Cihazınızın kopyala komutunu kullanın.';
+   }
+ });
  function metrics(last,previous){
    const table=make('table'),hdr=table.createTHead().insertRow(), body=table.createTBody();
    ['Son deneme','Doğru','Yanlış','Boş','Net','Fark'].forEach(t=>{const cell=make('th',t);cell.scope='col';hdr.append(cell);});
@@ -165,6 +223,7 @@
    $('advice').textContent=tip;
  }
  function render(){
+   updateWeek();
    const list=example?examples:entries, last=list.at(-1), prev=list.at(-2), i=Number($('subject').value);
    $('history').replaceChildren();$('metrics').replaceChildren();$('chart').replaceChildren();
    $('status').textContent='';$('advice').textContent='';

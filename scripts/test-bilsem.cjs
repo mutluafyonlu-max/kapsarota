@@ -82,6 +82,27 @@ get('solutionOpen').onclick();assert.equal(a.solutionIndex,0);
 get('solutionNext').onclick();assert.equal(a.solutionIndex,1);
 a.loadPractice('net');assert.equal(get('solutionWrap').hidden,true);
 get('prOptions').children[a.currentQ.options.findIndex(o=>o.ok)].onclick();assert.equal(a.solutionFrames.length,3);
+for(const level of [1,2,3]){
+ for(const topic of ['matrix','rotation']){
+   const q=a.GENERATORS[topic](level);
+   assert.ok(q.solutionFrames.length>=3);
+   assert.ok(q.solutionFrames.at(-1).html.includes(q.options.find(o=>o.ok).svg));
+ }
+}
+a.startCoach();
+const first=a.currentQ, second=a.coach.queue[1], count=a.coach.queue.length;
+get('prOptions').children[first.options.findIndex(o=>!o.ok)].onclick();
+assert.equal(get('solutionPanel').hidden,false);
+assert.equal(get('similarPractice').hidden,false);
+get('similarPractice').onclick();
+assert.equal(a.currentQ.topic,first.topic);
+assert.equal(a.coach.queue.length,count+1);
+assert.equal(a.coach.queue[2],second);
+assert.equal(get('similarPractice').hidden,true);
+get('prOptions').children[a.currentQ.options.findIndex(o=>o.ok)].onclick();
+a.continuePractice();
+assert.equal(a.currentQ.topic,second);
+a.stopCoach();
 a.startSim(25,0);
 assert.equal(a.simQueue.length,25);assert.equal(new Set(a.simQueue.map(q=>q.topic)).size,20);
 assert(a.simActive);a.finishSim(true);assert(!a.simActive);

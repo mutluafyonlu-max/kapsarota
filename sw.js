@@ -1,9 +1,13 @@
 'use strict';
 
-const CACHE_NAME = 'kapsarota-offline-v6';
+const CACHE_NAME = 'kapsarota-offline-v7';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
+  '/kr-kesfet.css',
+  '/kr-arama.js',
+  '/donem-sonu-asistani.html',
+  '/kr-tedbir-saha-rehberi.js?v=2',
   '/manifest.json',
   '/logo.png',
   '/kr-docx.js',

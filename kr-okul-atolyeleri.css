@@ -126,3 +126,16 @@ footer{padding:25px 0 42px}
  .log{break-inside:avoid;padding:4px 0}h2{font-size:19pt}h3{font-size:15pt}
  th,td{padding:4px}.method{font-size:9pt}p{margin:7px 0}
 }
+
+.home-message{border-top:1px solid var(--edge);padding:12px 0 2px;overflow-wrap:anywhere}
+.home-message summary{color:var(--wine);font-weight:700;cursor:pointer}
+.home-message span{display:block;color:var(--teal);font-size:14px}
+#duygu,#plan7{margin:18px 0;scroll-margin-top:85px}
+#duygu li,#weekList li{padding:4px 0 4px 4px;break-inside:avoid}
+#duygu li::marker,#weekList li::marker{font-weight:800;color:var(--wine)}
+.goal-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:16px 0}
+.goal-fields label{font-weight:650;color:var(--plum);font-size:14px;min-width:0}
+.goal-fields select{display:block;width:100%;min-width:0;font-size:16px;margin-top:6px}
+#focusReport{background:#ecf8f6;color:#09584f;padding:14px;border-radius:13px}
+#weekList{padding-left:24px}
+@media print{.goal-fields,#plan7 .fine{display:none}#plan7{break-before:page;margin:0;border:0;padding:0}}

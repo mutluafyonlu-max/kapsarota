@@ -1,9 +1,13 @@
 # KapsaRota – By MYS
 
-> Türkiye'de görev yapan öğretmenler, okul psikolojik danışmanları (PDR), özel eğitim öğretmenleri ve rehberlik servisleri için **üyeliksiz, tamamen yerel tarayıcıda çalışan** (KVKK uyumlu) ve **gerçek OOXML Word (.docx), Excel (.xlsx) ve A4 PDF** çıktısı üreten ücretsiz eğitim teknolojileri platformu.
+> KapsaRota, öğretmenler, okul psikolojik danışmanları, öğrenciler ve aileler için eğitim araçları sunar. Bazı araçlar tarayıcıda çalışır. Üyelik ve bulut arşivi kullanılan bölümlerin veri akışları farklıdır.
 
 - Ana Sayfa: https://www.kapsarota.com/
-- Tam Site Haritası & 145 Sayfalık İndeks Dizini: https://www.kapsarota.com/site-haritasi.html
+- Güncel site haritası ve araç dizini: https://www.kapsarota.com/site-haritasi.html
+- Dönem sonu görev listeleri — https://www.kapsarota.com/donem-sonu-asistani.html
+- Özel eğitim materyalleri — https://www.kapsarota.com/bep-materyal.html
+- BEP PRO gelişim karnesi ve veli özeti — https://www.kapsarota.com/bep-pro.html
+- Rehberlik setleri, LGS grafiği ve haftalık plan — https://www.kapsarota.com/rehberlik-ve-egitim-atolyeleri.html
 - XML Sitemap: https://www.kapsarota.com/sitemap.xml
 - Kaynak Merkezi: https://www.kapsarota.com/rehberler.html
 - Gizlilik & KVKK Merkezi: https://www.kapsarota.com/veri-guvenligi.html

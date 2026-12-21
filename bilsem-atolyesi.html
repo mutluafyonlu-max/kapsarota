@@ -4,12 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BİLSEM Hazırlık: 1, 2 ve 3. Sınıf Alıştırmaları | KapsaRota</title>
+<meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/bilsem.png">
+<meta property="og:image:alt" content="KapsaRota · BİLSEM alıştırmaları">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/bilsem.png">
+
   <meta name="description" content="1–3. sınıf için ücretsiz BİLSEM alıştırmaları: 22 beceri alanı, labirent, küp açınımı, işitsel etkinlik, 3B keşif, ücretsiz kitapçık ve gelişim karnesi." />
   <link rel="canonical" href="https://www.kapsarota.com/bilsem-atolyesi.html" />
   <meta property="og:title" content="BİLSEM Hazırlık: 1, 2 ve 3. Sınıf Alıştırmaları | KapsaRota" />
   <meta property="og:description" content="1–3. sınıf için ücretsiz BİLSEM alıştırmaları: 22 beceri alanı, işitsel etkinlik, 3B keşif, ücretsiz kitapçık ve kişisel gelişim planı." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.kapsarota.com/bilsem-atolyesi.html" />
+  <meta property="og:url" content="https://www.kapsarota.com/bilsem-atolyesi.html">
   <style>
     :root {
       --plum: #761c4c;
@@ -395,6 +400,7 @@
     @media print {body.kr-book-print .wrap> :not(#tab-booklet),body:has(#tab-booklet.active) .wrap> :not(#tab-booklet){display:none!important}body.kr-book-print #tab-booklet,body:has(#tab-booklet.active) #tab-booklet{display:block!important}body.kr-book-print .kr-book-content,#tab-booklet.active .kr-book-content{border:0;padding:0}body.kr-book-print .kr-book-key,#tab-booklet.active .kr-book-key{break-before:page}body.kr-book-print .kr-book-question,#tab-booklet.active .kr-book-question{break-inside:avoid}body.kr-book-print .kr-book-content svg,#tab-booklet.active .kr-book-content svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
   </style>
+<link rel="stylesheet" href="kr-kesfet.css">
 </head>
 <body>
   <header class="topbar">
@@ -413,6 +419,8 @@
       <div>
         <h1>BİLSEM hazırlık: 1, 2 ve 3. sınıf alıştırmaları</h1>
         <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>22 farklı beceri alanında özgün görsel, sayısal ve sesli alıştırmalar</strong>, adaptif zorluk, <strong>25 ve 52 soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
+<div class="kr-paths no-print"><a href="bilsem-turkiye-geneli.html">Türkiye geneli BİLSEM denemesi</a></div>
+
         <label class="kr-profile" for="krProfile">Öğrenci profili <select id="krProfile"><option value="A">Profil A (mevcut kayıt)</option><option value="B">Profil B</option><option value="C">Profil C</option></select></label>
         <div class="pill-row" role="group" aria-label="Sınıf düzeyi seçimi">
           <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıf:</span>
@@ -553,6 +561,7 @@
         <div class="feedback-box" id="prFeedback" role="status" aria-live="polite"></div>
         <div id="solutionWrap" class="kr-solution" hidden>
           <button class="btn teal" type="button" id="solutionOpen">Görsel çözümü adım adım incele</button>
+          <button class="btn secondary" type="button" id="similarPractice" hidden>Aynı beceride yeni soru dene</button>
           <div id="solutionPanel" hidden>
             <div id="solutionStage" class="kr-solution-stage" aria-label="Çözüm görseli"></div>
             <p id="solutionText" style="margin:8px 0;font-weight:600;" role="status" aria-live="polite"></p>
@@ -1096,7 +1105,17 @@
         svgBox(shapePath(ansShape, 42, 42, 24, col[0], 0, ansHollow)),
         svgBox(shapePath(sh[1 % dim], 42, 42, 24, col[1 % dim], 0, !ansHollow))
       ];
+      const last=pad+(dim-1)*cell;
+      const showMark=(x,y,w,h)=>'<svg viewBox="0 0 '+size+' '+size+'" width="210" height="210">'+cells+
+        '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="9" fill="none" stroke="#07665b" stroke-width="4"/></svg>';
+      const solutionFrames=[
+        {html:showMark(pad,last,dim*cell-4,cell-4),text:'En alt satıra soldan sağa bak. Bu satırda hangi şekil var?'},
+        {html:showMark(last,pad,cell-4,dim*cell-4),text:'Şimdi son sütuna yukarıdan aşağıya bak. Bu sütunda hangi renk kullanılmış?'}
+      ];
+      if(lvl===3)solutionFrames.push({html:showMark(pad,last,dim*cell-4,cell-4),text:'Dolu ve boş şekiller sırayla geliyor. Sonuncu şeklin içi dolu olmalı.'});
+      solutionFrames.push({html:correctSvg,text:'Alt satırın şekliyle son sütunun rengini birleştir. Aradığımız parça bu!'});
       return {
+        solutionFrames,
         topic: 'matrix',
         prompt: 'Matristeki satır ve sütun kuralına göre "?" yerine hangi şekil gelmelidir?',
         stimulus: `<svg viewBox="0 0 ${size} ${size}" width="${Math.min(240, size + 20)}" height="${Math.min(240, size + 20)}">${cells}</svg>`,
@@ -1630,7 +1649,14 @@
       const target = (initial + (clockwise ? turns : -turns) + 4) % 4;
       const arrow = d => svgBox(`<g transform="rotate(${d*90} 42 42)"><path d="M42 9 L66 40 H51 V69 H33 V40 H18 Z" fill="#761c4c"/><circle cx="40" cy="53" r="5" fill="#fff"/></g>`);
       const dirs = ['yukarı','sağa','aşağı','sola'];
-      return {topic:'rotation',prompt:`Oku ${clockwise ? 'saat yönünde' : 'saat yönünün tersine'} ${turns===2 ? 'yarım tur' : 'çeyrek tur'} döndür. Nasıl görünür?`,
+      const mid=(initial+(clockwise?1:3))%4;
+      const solutionFrames=[
+        {html:arrow(initial),text:'Okun ucu ilk durumda '+dirs[initial]+' bakıyor. Beyaz noktayı da takip et.'},
+        {html:arrow(mid),text:(clockwise?'Saat yönünde':'Saat yönünün tersine')+' bir çeyrek tur döndür. Uç şimdi '+dirs[mid]+' bakıyor.'}
+      ];
+      if(turns===2)solutionFrames.push({html:arrow(target),text:'Aynı yönde bir çeyrek tur daha çevir. İki çeyrek tur, yarım tur eder.'});
+      solutionFrames.push({html:'<div style="display:flex;align-items:center">'+arrow(initial)+' → '+arrow(target)+'</div>',text:'İlk ve son hâlini karşılaştır. Son ok '+dirs[target]+' bakıyor.'});
+      return {topic:'rotation',solutionFrames,prompt:`Oku ${clockwise ? 'saat yönünde' : 'saat yönünün tersine'} ${turns===2 ? 'yarım tur' : 'çeyrek tur'} döndür. Nasıl görünür?`,
         stimulus:arrow(initial),options:shuffle([0,1,2,3].map(i=>({svg:arrow(i),ok:i===target,label:dirs[i]+' bakan ok'}))),
         explanation:`Ok önce ${dirs[initial]} bakıyordu. ${turns*90}° döndürülünce ${dirs[target]} bakar; nokta da okla birlikte döner.`};
     }
@@ -2072,13 +2098,19 @@
       $('solutionPlay').textContent='Duraklat';
       solutionTimer=setInterval(()=>{if(solutionIndex>=solutionFrames.length-1){stopSolution();return;}solutionIndex++;renderSolution();if(solutionIndex===solutionFrames.length-1)stopSolution();},1500);
     };
-    function loadPractice(topic) {
+    function loadPractice(topic, repeatLevel, prior) {
       if (memTimer) { clearTimeout(memTimer); memTimer = null; }
       currentTopic = topic || currentTopic;
       sessionQCount++;
       renderTopicGrid();
-      const lvl = effectiveLevel(currentTopic);
+      const lvl = repeatLevel || effectiveLevel(currentTopic);
       currentQ = GENERATORS[currentTopic](lvl);
+      for(let attempt=0;prior && attempt<8 && currentQ.stimulus===prior.stimulus &&
+          currentQ.prompt===prior.prompt && currentQ.audioText===prior.audioText;attempt++){
+        currentQ=GENERATORS[currentTopic](lvl);
+      }
+      $('similarPractice').hidden=true;
+      $('similarPractice').onclick=null;
       stopSolution();$('solutionWrap').hidden=true;$('solutionPanel').hidden=true;
       $('mazeControls').hidden=!currentQ.maze;$('mazeNavBox').hidden=true;$('mazeExplore').hidden=false;mazeTrail=[];
       hintCount = 0;
@@ -2121,6 +2153,21 @@
             $('prHint').disabled=true;
             $('mazeNavBox').hidden=true;$('mazeExplore').hidden=true;
             prepareSolution(currentQ);
+            if(!opt.ok){
+              $('solutionPanel').hidden=false;
+              $('solutionOpen').textContent='Çözümü gizle';
+              renderSolution();
+              const retry=$('similarPractice');
+              retry.hidden=false;
+              retry.textContent=coach?'Benzer soruyu ekle ve dene':'Aynı beceride yeni soru dene';
+              retry.onclick=()=>{
+                if(simActive||!answeredPractice||retry.hidden)return;
+                // An optional extra attempt must not consume the next scheduled topic.
+                if(coach)coach.queue.splice(coach.done,0,currentTopic);
+                loadPractice(currentTopic,lvl,currentQ);
+                $('prPrompt').scrollIntoView({block:'center'});
+              };
+            }
             const usedHint = hintCount>0 || $('prStrategyBox').open;
             if(coach) {
               coach.done++;
