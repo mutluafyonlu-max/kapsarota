@@ -116,6 +116,15 @@ def main():
             errors.append(f"Missing file referenced in sitemap.xml: {rel}")
             continue
 
+        if rel.lower().endswith(".pdf"):
+            with open(fp, "rb") as pdf:
+                header = pdf.read(8)
+                pdf.seek(max(0, os.path.getsize(fp) - 1024))
+                trailer = pdf.read()
+            if not header.startswith(b"%PDF-") or b"startxref" not in trailer or b"%%EOF" not in trailer:
+                errors.append(f"Invalid or incomplete PDF in sitemap: {rel}")
+            continue
+
         p = PageAuditParser()
         p.feed(open(fp, encoding="utf-8", errors="ignore").read())
         if p.canonical != loc:
