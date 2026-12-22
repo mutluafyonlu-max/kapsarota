@@ -158,14 +158,22 @@
 
         <!-- TAB 2: 81 İL LİSE REHBERİ -->
         <div id="kr-lr-schools" style="display:none">
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
             <select id="kr-lr-city" style="padding:9px 12px;border-radius:10px;border:1px solid #94a3b8;font-size:.94rem;min-width:190px"></select>
             <select id="kr-lr-mode" style="padding:9px 12px;border-radius:10px;border:1px solid #94a3b8;font-size:.94rem">
               <option value="all">Sınavlı + Sınavsız (Tümü)</option>
               <option value="exam">Yalnızca Sınavlı (LGS)</option>
               <option value="local">Yalnızca Sınavsız (OBP / Yerel &amp; MESEM)</option>
             </select>
-            <a href="https://e-okul.meb.gov.tr/" target="_blank" rel="noopener noreferrer" style="font-size:.84rem;font-weight:700;color:#0284c7">MEB e-Okul Resmî Doğrulama ↗</a>
+            <label style="display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1.5px solid #0284c7;background:#f0f9ff;color:#0369a1;font-weight:700;font-size:.84rem;cursor:pointer;margin:0">
+              📥 81 İl CSV Yükle <input id="kr-lr-csv" type="file" accept=".csv,.txt" style="display:none">
+            </label>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:.82rem">
+            <a href="https://e-okul.meb.gov.tr/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#0284c7">MEB e-Okul Tercih Robotu ↗</a>
+            <a href="https://meslegimhayatim.meb.gov.tr/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#166534">Mesleğim Hayatım (MTAL) ↗</a>
+            <a href="https://lgs.k12net.com/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#562041">K12Net 3 Yıllık Robot ↗</a>
+            <span id="kr-lr-csv-msg" style="font-weight:700;color:#166534"></span>
           </div>
           <div id="kr-lr-school-list"></div>
         </div>
@@ -220,26 +228,68 @@
     document.getElementById('kr-lr-score').oninput = updScore;
     updNet(); updScore();
 
-    // Wire 81 cities
+    // Wire 81 cities + kr-lgs-2026.json + CSV import
+    const CUSTOM_KEY = 'kr_custom_schools_v1';
+    let customDb = {};
+    try { customDb = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '{}'); } catch {}
+
     const cSel = document.getElementById('kr-lr-city');
     CITIES.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; if (c === 'Afyonkarahisar') o.selected = true; cSel.appendChild(o); });
 
     const renderSchools = () => {
       const city = cSel.value, mode = document.getElementById('kr-lr-mode').value;
-      const list = EXAM_SCHOOLS[city] || [
-        { ad: `${city} Fen Lisesi`, tur: 'Fen Lisesi', dilim: '%1.8 – %3.8', puan: 460 },
-        { ad: `${city} Sosyal Bilimler Lisesi`, tur: 'Sosyal Bilimler', dilim: '%6.0 – %11.0', puan: 420 },
-        { ad: `${city} Proje Anadolu / Teknik Lisesi (MTAL)`, tur: 'Proje MTAL', dilim: '%8.0 – %18.0', puan: 395 }
-      ];
+      const list = (customDb[city] && customDb[city].length ? customDb[city] : null)
+        || EXAM_SCHOOLS[city]
+        || [
+          { ad: `${city} Fen Lisesi`, tur: 'Fen Lisesi', dilim: '%1.8 – %3.8', puan: 460 },
+          { ad: `${city} Sosyal Bilimler Lisesi`, tur: 'Sosyal Bilimler', dilim: '%6.0 – %11.0', puan: 420 },
+          { ad: `${city} Proje Anadolu / Teknik Lisesi (MTAL)`, tur: 'Proje MTAL', dilim: '%8.0 – %18.0', puan: 395 }
+        ];
       let html = '';
       if (mode === 'all' || mode === 'exam') {
-        html += `<div style="margin-bottom:12px"><strong style="color:#562041">🎯 ${city} — Sınavlı (Nitelikli) Liseler (Geçen Yıl Yaklaşık Dilim)</strong><table style="width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px"><thead><tr style="background:#f1f5f9"><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">Okul Adı</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">Tür</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">Geçen Yıl Dilim</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">Yaklaşık Puan</th></tr></thead><tbody>${list.map(x => `<tr><td style="padding:7px;border:1px solid #cbd5e1"><strong>${x.ad}</strong></td><td style="padding:7px;border:1px solid #cbd5e1">${x.tur}</td><td style="padding:7px;border:1px solid #cbd5e1;color:#0369a1;font-weight:700">${x.dilim}</td><td style="padding:7px;border:1px solid #cbd5e1">~${x.puan}</td></tr>`).join('')}</tbody></table></div>`;
+        html += `<div style="margin-bottom:12px"><strong style="color:#562041">🎯 ${city} — Sınavlı (Nitelikli) Liseler (${list.length} okul)</strong><table style="width:100%;border-collapse:collapse;font-size:.88rem;margin-top:6px"><thead><tr style="background:#f1f5f9"><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">Okul Adı</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">Tür</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">Yüzdelik Dilim</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left">Taban Puan</th></tr></thead><tbody>${list.map(x => `<tr><td style="padding:7px;border:1px solid #cbd5e1"><strong>${x.ad}</strong></td><td style="padding:7px;border:1px solid #cbd5e1">${x.tur}</td><td style="padding:7px;border:1px solid #cbd5e1;color:#0369a1;font-weight:700">${x.dilim}</td><td style="padding:7px;border:1px solid #cbd5e1">${x.puan ? x.puan : '—'}</td></tr>`).join('')}</tbody></table></div>`;
       }
       if (mode === 'all' || mode === 'local') {
         html += `<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;font-size:.88rem"><strong style="color:#166534">🏫 ${city} — Sınavsız (OBP / Yerel Yerleştirme) &amp; MESEM Seçenekleri</strong><ul style="margin:6px 0 0;padding-left:18px"><li><strong>Yerel Anadolu Liseleri:</strong> Kayıt alanı (adres) + 6-7-8. sınıf OBP puanı ile sınavsız giriş.</li><li><strong>Mesleki ve Teknik Anadolu Liseleri (MTAL):</strong> Sınavsız OBP ile giriş · 12. sınıfta ücretli staj + İş Yeri Açma Belgesi + MTOK avantajı <em>(bölümler ve KPSS puanları için yukarıdaki 3. sekmeye tıklayın)</em>.</li><li><strong>MESEM (Mesleki Eğitim Merkezi):</strong> Sınavsız doğrudan kayıt · Haftada 1 gün okul / 4 gün işletme · Devlet destekli aylık ücret + Sigorta + Ustalık Belgesi + Lise Diploması hakkı.</li><li><strong>Güzel Sanatlar &amp; Spor Liseleri:</strong> %70 Özel Yetenek Sınavı + %30 OBP.</li></ul></div>`;
       }
       document.getElementById('kr-lr-school-list').innerHTML = html;
     };
+
+    // Load official Afyonkarahisar 2026 MEB data from kr-lgs-2026.json
+    fetch('kr-lgs-2026.json').then(r => r.ok ? r.json() : null).then(rows => {
+      if (!Array.isArray(rows) || !rows.length) return;
+      EXAM_SCHOOLS['Afyonkarahisar'] = rows.filter(x => x[1] === 'central').map(x => ({
+        ad: x[0],
+        tur: x[0].includes('FEN') ? 'Fen Lisesi' : (x[0].includes('SOSYAL') ? 'Sosyal Bilimler' : (x[0].includes('İMAM') ? 'Proje İHL' : (x[0].includes('MESLEK') || x[0].includes('TEKNİK') ? 'Proje MTAL' : 'Anadolu Lisesi'))),
+        dilim: x[4] != null ? `%${x[4]}` : '—',
+        puan: x[3] != null ? Number(x[3]).toFixed(2) : '—'
+      }));
+      renderSchools();
+    }).catch(() => {});
+
+    // Wire 81-province CSV upload (format: Il, Okul Adi, Tur, Dilim, Puan)
+    document.getElementById('kr-lr-csv').onchange = async e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const text = await f.text();
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const nextDb = { ...customDb };
+      let added = 0;
+      for (const line of lines) {
+        const sep = line.includes(';') ? ';' : ',';
+        const cols = line.split(sep).map(c => c.replace(/^"|"$/g, '').trim());
+        if (cols.length < 2 || cols[0].toLowerCase() === 'il') continue;
+        const il = cols[0], ad = cols[1], tur = cols[2] || 'Lise', dilim = cols[3] || '—', puan = cols[4] || '—';
+        if (!nextDb[il]) nextDb[il] = [];
+        nextDb[il].push({ ad, tur, dilim, puan });
+        added++;
+      }
+      customDb = nextDb;
+      try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customDb)); } catch {}
+      document.getElementById('kr-lr-csv-msg').textContent = `✅ ${added} okul yüklendi!`;
+      renderSchools();
+    };
+
     cSel.onchange = renderSchools;
     document.getElementById('kr-lr-mode').onchange = renderSchools;
     renderSchools();
