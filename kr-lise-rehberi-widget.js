@@ -296,5 +296,58 @@
     renderSchools();
   }
 
-  window.addEventListener('DOMContentLoaded', () => setTimeout(mountWidget, 250));
+  function attachModalNetCalc() {
+    ['mExamNet', 'pEditExamNet'].forEach(netId => {
+      const netEl = document.getElementById(netId);
+      if (!netEl || document.getElementById(netId + '_puan')) return;
+
+      const puanEl = document.createElement('input');
+      puanEl.type = 'number';
+      puanEl.id = netId + '_puan';
+      puanEl.className = netEl.className || 'input';
+      puanEl.min = '195'; puanEl.max = '500'; puanEl.step = '1';
+      puanEl.placeholder = 'Tahmini LGS Puanı (≈)';
+      puanEl.setAttribute('aria-label', 'Tahmini LGS Puanı');
+
+      const dilimEl = document.createElement('input');
+      dilimEl.type = 'text';
+      dilimEl.id = netId + '_dilim';
+      dilimEl.className = netEl.className || 'input';
+      dilimEl.readOnly = true;
+      dilimEl.placeholder = 'Tahmini Yüzdelik Dilim (~%)';
+      dilimEl.setAttribute('aria-label', 'Tahmini Yüzdelik Dilim');
+      dilimEl.style.background = '#f0f9ff';
+      dilimEl.style.fontWeight = '700';
+      dilimEl.style.color = '#0369a1';
+
+      netEl.after(puanEl, dilimEl);
+
+      const syncFromNet = () => {
+        if (netEl.value === '') { puanEl.value = ''; dilimEl.value = ''; return; }
+        const n = Number(netEl.value);
+        if (!Number.isFinite(n) || n > 90) { puanEl.value = ''; dilimEl.value = n > 90 ? 'YKS Neti' : ''; return; }
+        const r = fromNet(n);
+        puanEl.value = r.puan;
+        dilimEl.value = `~%${r.dilim} dilim`;
+      };
+      const syncFromPuan = () => {
+        if (puanEl.value === '') { dilimEl.value = ''; return; }
+        const s = Number(puanEl.value);
+        if (!Number.isFinite(s) || s < 195 || s > 500) return;
+        const r = fromScore(s);
+        netEl.value = r.net;
+        dilimEl.value = `~%${r.dilim} dilim`;
+      };
+
+      netEl.addEventListener('input', syncFromNet);
+      netEl.addEventListener('change', syncFromNet);
+      puanEl.addEventListener('input', syncFromPuan);
+      syncFromNet();
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => { mountWidget(); attachModalNetCalc(); }, 250);
+    setTimeout(attachModalNetCalc, 1200);
+  });
 })();
