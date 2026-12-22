@@ -169,7 +169,8 @@
               📥 81 İl CSV Yükle <input id="kr-lr-csv" type="file" accept=".csv,.txt" style="display:none">
             </label>
           </div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:.82rem">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;font-size:.82rem;align-items:center">
+            <a href="turkiye-lise-tercih-robotu-2026.html" style="padding:6px 12px;border-radius:10px;background:#562041;color:#fff;font-weight:800;text-decoration:none">🚀 81 İl 10.104 Program Tam Tercih Robotunu Aç →</a>
             <a href="https://e-okul.meb.gov.tr/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#0284c7">MEB e-Okul Tercih Robotu ↗</a>
             <a href="https://meslegimhayatim.meb.gov.tr/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#166534">Mesleğim Hayatım (MTAL) ↗</a>
             <a href="https://lgs.k12net.com/" target="_blank" rel="noopener noreferrer" style="font-weight:700;color:#562041">K12Net 3 Yıllık Robot ↗</a>
