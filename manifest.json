@@ -48,10 +48,17 @@
       "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
     },
     {
-      "name": "600 Öğrenci Deneme",
-      "short_name": "Deneme Analizi",
-      "description": "PDF/Excel/CSV okul deneme ayrıştırıcı",
-      "url": "/deneme-analizi-araci.html",
+      "name": "Veli Akademileri (34 Sunum)",
+      "short_name": "Veli Akademi",
+      "description": "5. & 8. sınıf 34 ücretsiz PowerPoint semineri ve takvim",
+      "url": "/veli-akademileri.html",
+      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "81 İl Lise Tercih Robotu",
+      "short_name": "Tercih Robotu",
+      "description": "10.104 program · 2026 LGS, OBP ve Yetenek okulları",
+      "url": "/turkiye-lise-tercih-robotu-2026.html",
       "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
     }
   ]

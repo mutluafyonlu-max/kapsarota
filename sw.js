@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'kapsarota-offline-v7';
+const CACHE_NAME = 'kapsarota-offline-v8';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -36,6 +36,13 @@ const PRECACHE_URLS = [
   '/sok-toplanti-tutanagi-ornegi.html',
   '/zumre-ve-sok-tutanaklari.html',
   '/risk-haritasi-analizi.html',
+  '/veli-akademileri.html',
+  '/ortak-yazili-sinav-tarihleri-2027.html',
+  '/turkiye-lise-tercih-robotu-2026.html',
+  '/lgs-zirve-akademisi.html',
+  '/bilsem-turkiye-geneli.html',
+  '/egitim-koclari.html',
+  '/yks-2027-konu-ve-kazanimlar.html',
   '/site-haritasi.html',
   '/veri-guvenligi.html'
 ];
