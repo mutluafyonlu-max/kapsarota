@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veli Akademisi 30 Saniyelik İhtiyaç &amp; Zamanlama Anketi | KapsaRota</title>
+  <meta name="description" content="KapsaRota Veli Akademisi anonim, üyeliksiz 30 saniyelik veli anketi ve sınıf bazlı çapraz analiz paneli (Excel/CSV & PDF rapor).">
+  <link rel="canonical" href="https://www.kapsarota.com/veli-akademi-anket.html">
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--brand:#562041;--brand2:#311026;--gold:#fbbf24;--ok:#16a34a}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+    header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    header a{color:#fff;font-weight:800;text-decoration:none}
+    .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+    .hbtn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.32);border-radius:10px;padding:7px 12px;font-weight:700;font-size:.84rem;cursor:pointer;text-decoration:none}
+    .hbtn.gold{background:var(--gold);color:#0f172a;border-color:var(--gold)}
+    .wrap{max-width:780px;margin:0 auto;padding:18px 14px 64px}
+    .hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:20px;padding:22px 20px;margin-bottom:16px}
+    .badge{display:inline-block;background:rgba(251,191,36,.22);color:#fde68a;border:1px solid rgba(251,191,36,.45);padding:3px 11px;border-radius:999px;font-size:.76rem;font-weight:800;margin-bottom:8px}
+    h1{margin:0 0 6px;font-size:clamp(1.35rem,3vw,1.85rem)}
+    .hero p{margin:0;color:#e2e8f0;font-size:.94rem}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+    .q-title{margin:0 0 10px;font-size:1.02rem;color:var(--brand);display:flex;align-items:center;gap:8px}
+    .q-num{background:#faeef4;color:var(--brand);width:26px;height:26px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:900;flex:0 0 auto}
+    .opt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+    .opt{padding:13px 12px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:.92rem;cursor:pointer;text-align:center;transition:.14s;user-select:none}
+    .opt:hover{border-color:#cbd5e1;background:#f8fafc}
+    .opt.sel{border-color:var(--brand);background:#fdf2f8;color:var(--brand);box-shadow:0 4px 12px rgba(86,32,65,.12)}
+    textarea{width:100%;min-height:76px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;resize:vertical}
+    .submit-btn{width:100%;padding:15px;border-radius:14px;border:0;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(86,32,65,.22)}
+    .submit-btn:disabled{opacity:.6;cursor:wait}
+    .ok-box{text-align:center;padding:30px 18px}
+    .hidden{display:none!important}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+    .tab{padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:.86rem;cursor:pointer}
+    .tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .bar-row{margin-bottom:10px}
+    .bar-head{display:flex;justify-content:space-between;font-size:.88rem;font-weight:700;margin-bottom:4px}
+    .bar-track{height:12px;background:#f1f5f9;border-radius:999px;overflow:hidden}
+    .bar-fill{height:100%;background:linear-gradient(90deg,var(--brand),#9d3b75);border-radius:999px}
+    table{width:100%;border-collapse:collapse;font-size:.88rem}
+    th,td{padding:9px;border:1px solid var(--line);text-align:left}
+    th{background:#f1f5f9}
+    .toast{position:fixed;bottom:18px;right:18px;background:#0f172a;color:#fff;padding:11px 16px;border-radius:12px;font-weight:700;font-size:.88rem;z-index:50;display:none}
+    @media print{header,.no-print{display:none!important}body{background:#fff}.wrap{max-width:100%;padding:0}}
+  </style>
+</head>
+<body>
+  <header class="no-print">
+    <a href="veli-akademileri.html">👨‍👩‍👧 KapsaRota · Veli Akademisi Anketi</a>
+    <div class="hbtns">
+      <button type="button" class="hbtn" id="btnToggleView">📊 Analiz Paneli</button>
+      <button type="button" class="hbtn gold" id="btnCopyWa">💬 WhatsApp Daveti Kopyala</button>
+      <a class="hbtn" href="veli-akademileri.html">← Veli Akademileri</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- VELİ ANKET FORMU -->
+    <section id="view-form">
+      <div class="hero">
+        <span class="badge">🔒 %100 ANONİM · KVKK UYUMLU · 30 SANİYE</span>
+        <h1>Veli Akademisi İhtiyaç &amp; Zamanlama Anketi</h1>
+        <p>Ad-soyad istenmez. Seminer gününü, saatini ve öncelikli konuları birlikte belirlemek için 5 kısa soruyu seçip gönderin.</p>
+      </div>
+
+      <form id="surveyForm">
+        <div class="card">
+          <h2 class="q-title"><span class="q-num">1</span> Çocuğunuz kaçıncı sınıfta?</h2>
+          <div class="opt-grid" data-field="sinif" data-mode="single">
+            <div class="opt" data-val="5. Sınıf">🎒 5. Sınıf</div>
+            <div class="opt" data-val="6. Sınıf">📘 6. Sınıf</div>
+            <div class="opt" data-val="7. Sınıf">📗 7. Sınıf</div>
+            <div class="opt" data-val="8. Sınıf">🎯 8. Sınıf (LGS)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="q-title"><span class="q-num">2</span> Seminerlere nasıl katılmak istersiniz?</h2>
+          <div class="opt-grid" data-field="katilim_turu" data-mode="single">
+            <div class="opt" data-val="Yüz Yüze (Okulda)">🏫 Yüz Yüze (Okulda)</div>
+            <div class="opt" data-val="Online (Zoom)">💻 Online (Zoom)</div>
+            <div class="opt" data-val="Fark Etmez">✨ Fark Etmez</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="q-title"><span class="q-num">3</span> Size en uygun gün hangisi?</h2>
+          <div class="opt-grid" data-field="gun" data-mode="single">
+            <div class="opt" data-val="Pazartesi">Pazartesi</div>
+            <div class="opt" data-val="Salı">Salı</div>
+            <div class="opt" data-val="Çarşamba">Çarşamba</div>
+            <div class="opt" data-val="Perşembe">Perşembe</div>
+            <div class="opt" data-val="Cuma">Cuma</div>
+            <div class="opt" data-val="Cumartesi">Cumartesi</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="q-title"><span class="q-num">4</span> Size en uygun saat aralığı?</h2>
+          <div class="opt-grid" data-field="saat" data-mode="single">
+            <div class="opt" data-val="10:00–12:00">🌅 10:00–12:00</div>
+            <div class="opt" data-val="13:00–15:00">☀️ 13:00–15:00</div>
+            <div class="opt" data-val="16:00–18:00">🌇 16:00–18:00</div>
+            <div class="opt" data-val="19:30–21:00">🌙 19:30–21:00</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="q-title"><span class="q-num">5</span> Hangi konulara öncelik vermemizi istersiniz? <small style="font-weight:600;color:#64748b">(Birden fazla seçebilirsiniz)</small></h2>
+          <div class="opt-grid" data-field="konular" data-mode="multi">
+            <div class="opt" data-val="İletişim">🗣️ Aile İçi İletişim</div>
+            <div class="opt" data-val="Ergenlik">🌱 Ergenlik Dönemi</div>
+            <div class="opt" data-val="Ders Çalışma">📚 Ders Çalışma</div>
+            <div class="opt" data-val="Teknoloji & Ekran">📱 Teknoloji &amp; Ekran</div>
+            <div class="opt" data-val="Sınav Kaygısı">🧘 Sınav Kaygısı</div>
+            <div class="opt" data-val="Motivasyon">🚀 Motivasyon</div>
+            <div class="opt" data-val="Akran Zorbalığı">🤝 Akran Zorbalığı</div>
+            <div class="opt" data-val="Lise & Meslek Seçimi">🎓 Lise &amp; Meslek Seçimi</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="q-title"><span class="q-num">6</span> Eklemek istediğiniz kısa bir öneri? <small style="font-weight:600;color:#64748b">(İsteğe bağlı)</small></h2>
+          <textarea id="oneriInput" maxlength="400" placeholder="Örn: Hafta içi akşam 20.00'de Zoom üzerinden olursa mutlaka katılırım..."></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="btnSubmit">✅ Yanıtımı Gönder (30 Saniyede Tamamlandı)</button>
+      </form>
+
+      <div id="okBox" class="card ok-box hidden">
+        <div style="font-size:2.6rem;margin-bottom:6px">🎉</div>
+        <h2 style="margin:0 0 8px;color:var(--brand)">Katılımınız İçin Teşekkür Ederiz!</h2>
+        <p style="color:var(--muted);margin:0 0 16px">Yanıtınız anonim olarak kaydedildi. En uygun gün, saat ve konular belirlenerek sizinle paylaşılacaktır.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a class="hbtn" style="background:var(--brand);color:#fff" href="veli-akademileri.html">👨‍👩‍👧 Veli Akademisi Sunumlarını İncele</a>
+          <button type="button" class="hbtn" style="color:var(--brand);border-color:var(--brand)" id="btnNewResp">Yeni Yanıt Gönder</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REHBER ÖĞRETMEN ÇAPRAZ ANALİZ PANELİ -->
+    <section id="view-analiz" class="hidden">
+      <div class="hero">
+        <span class="badge">📊 SINIF BAZLI ÇAPRAZ ANALİZ PANELİ</span>
+        <h1>Veli Akademisi Anket Sonuçları</h1>
+        <p id="analizMeta">Veriler yükleniyor...</p>
+        <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button type="button" class="hbtn gold" id="btnExportCsv">📥 Excel / CSV İndir</button>
+          <button type="button" class="hbtn" onclick="window.print()">🖨️ PDF / Okul Dosyası Yazdır</button>
+          <button type="button" class="hbtn" id="btnRefresh">↻ Yenile</button>
+        </div>
+      </div>
+
+      <div class="tabs no-print" id="gradeTabs">
+        <button type="button" class="tab active" data-g="Tümü">Tümü</button>
+        <button type="button" class="tab" data-g="5. Sınıf">5. Sınıf</button>
+        <button type="button" class="tab" data-g="6. Sınıf">6. Sınıf</button>
+        <button type="button" class="tab" data-g="7. Sınıf">7. Sınıf</button>
+        <button type="button" class="tab" data-g="8. Sınıf">8. Sınıf</button>
+      </div>
+
+      <div class="card">
+        <h2 class="q-title">🎯 Sınıf Bazlı Çapraz Analiz — En Çok Tercih Edilen Kombinasyon</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Sınıf</th><th>Yanıt</th><th>En Çok İstenen Katılım</th><th>En Uygun Gün</th><th>En Uygun Saat</th><th>1. Öncelikli Konu</th></tr></thead>
+            <tbody id="crossTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card"><h2 class="q-title">🏫 Katılım Türü Dağılımı</h2><div id="chartKatilim"></div></div>
+      <div class="card"><h2 class="q-title">📅 Gün Dağılımı</h2><div id="chartGun"></div></div>
+      <div class="card"><h2 class="q-title">⏰ Saat Aralığı Dağılımı</h2><div id="chartSaat"></div></div>
+      <div class="card"><h2 class="q-title">📌 Konu Öncelik Sırası</h2><div id="chartKonular"></div></div>
+      <div class="card"><h2 class="q-title">💬 Veli Önerileri</h2><ul id="oneriList" style="margin:0;padding-left:18px"></ul></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="auth-config.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const SB_URL = (window.KAPSA_AUTH && window.KAPSA_AUTH.url) || 'https://oaslfkjyhtbxnewcdacv.supabase.co';
+    const SB_KEY = (window.KAPSA_AUTH && window.KAPSA_AUTH.publishableKey) || '';
+    const params = new URLSearchParams(location.search);
+    const okulKodu = (params.get('okul') || 'genel').trim().slice(0, 40);
+    const state = { sinif: '', katilim_turu: '', gun: '', saat: '', konular: [] };
+    let allRows = [];
+    let activeGrade = 'Tümü';
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      clearTimeout(t._tm); t._tm = setTimeout(() => t.style.display = 'none', 2800);
+    }
+
+    // Seçim kartları
+    document.querySelectorAll('.opt-grid').forEach(grid => {
+      const field = grid.dataset.field, mode = grid.dataset.mode;
+      grid.querySelectorAll('.opt').forEach(opt => {
+        opt.onclick = () => {
+          const v = opt.dataset.val;
+          if (mode === 'single') {
+            grid.querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+            opt.classList.add('sel');
+            state[field] = v;
+          } else {
+            opt.classList.toggle('sel');
+            if (opt.classList.contains('sel')) {
+              if (!state.konular.includes(v)) state.konular.push(v);
+            } else {
+              state.konular = state.konular.filter(x => x !== v);
+            }
+          }
+        };
+      });
+    });
+
+    // Form gönderme
+    document.getElementById('surveyForm').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!state.sinif || !state.katilim_turu || !state.gun || !state.saat) {
+        toast('⚠️ Lütfen ilk 4 soruyu (Sınıf, Katılım, Gün, Saat) seçiniz.');
+        return;
+      }
+      const btn = document.getElementById('btnSubmit');
+      btn.disabled = true; btn.textContent = 'Kaydediliyor...';
+      const payload = {
+        okul_kodu: okulKodu,
+        sinif: state.sinif,
+        katilim_turu: state.katilim_turu,
+        gun: state.gun,
+        saat: state.saat,
+        konular: state.konular,
+        oneri: (document.getElementById('oneriInput').value || '').trim()
+      };
+      // Yerel yedek
+      try {
+        const loc = JSON.parse(localStorage.getItem('kr_veli_anket_local') || '[]');
+        loc.push({ ...payload, created_at: new Date().toISOString() });
+        localStorage.setItem('kr_veli_anket_local', JSON.stringify(loc));
+      } catch (_) {}
+
+      // Supabase kaydı
+      try {
+        if (SB_KEY) {
+          const r = await fetch(`${SB_URL}/rest/v1/veli_akademi_anket`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': SB_KEY,
+              'Authorization': 'Bearer ' + SB_KEY,
+              'Prefer': 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!r.ok) console.warn('Supabase insert warning:', r.status);
+        }
+      } catch (err) { console.warn(err); }
+
+      document.getElementById('surveyForm').classList.add('hidden');
+      document.getElementById('okBox').classList.remove('hidden');
+      btn.disabled = false; btn.textContent = '✅ Yanıtımı Gönder (30 Saniyede Tamamlandı)';
+    };
+
+    document.getElementById('btnNewResp').onclick = () => {
+      document.querySelectorAll('.opt.sel').forEach(x => x.classList.remove('sel'));
+      state.sinif = state.katilim_turu = state.gun = state.saat = ''; state.konular = [];
+      document.getElementById('oneriInput').value = '';
+      document.getElementById('okBox').classList.add('hidden');
+      document.getElementById('surveyForm').classList.remove('hidden');
+    };
+
+    // WhatsApp Davet Kopyala
+    document.getElementById('btnCopyWa').onclick = () => {
+      const url = location.origin + location.pathname + (okulKodu !== 'genel' ? '?okul=' + encodeURIComponent(okulKodu) : '');
+      const msg = `Değerli Velilerimiz,\n\nOkulumuzda düzenleyeceğimiz KapsaRota Veli Akademisi seminerlerinin gün, saat ve öncelikli konularını birlikte belirlemek için 30 saniyelik anonim anketimizi doldurmanızı rica ederiz (ad-soyad istenmez):\n\n👉 ${url}\n\nKatılımınız için teşekkür ederiz.`;
+      navigator.clipboard?.writeText(msg).then(() => toast('✅ WhatsApp anket davet mesajı kopyalandı!')).catch(() => prompt('Kopyalayın:', msg));
+    };
+
+    // Analiz Paneli
+    function countBy(rows, key) {
+      const m = {};
+      rows.forEach(r => {
+        const v = r[key];
+        if (Array.isArray(v)) v.forEach(x => m[x] = (m[x] || 0) + 1);
+        else if (v) m[v] = (m[v] || 0) + 1;
+      });
+      return Object.entries(m).sort((a, b) => b[1] - a[1]);
+    }
+    function topOf(rows, key) {
+      const arr = countBy(rows, key);
+      return arr.length ? `${arr[0][0]} (${arr[0][1]})` : '—';
+    }
+    function renderBars(elId, entries, total) {
+      const el = document.getElementById(elId);
+      if (!entries.length) { el.innerHTML = '<p style="color:#64748b;margin:0">Henüz veri yok.</p>'; return; }
+      el.innerHTML = entries.map(([k, v]) => {
+        const pct = total ? Math.round((v / total) * 100) : 0;
+        return `<div class="bar-row"><div class="bar-head"><span>${k}</span><span>${v} (%${pct})</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div></div>`;
+      }).join('');
+    }
+    function renderAnaliz() {
+      const rows = activeGrade === 'Tümü' ? allRows : allRows.filter(r => r.sinif === activeGrade);
+      document.getElementById('analizMeta').textContent = `Toplam ${allRows.length} anonim veli yanıtı · Seçili filtre: ${activeGrade} (${rows.length} yanıt)`;
+      // Çapraz tablo
+      const grades = ['5. Sınıf', '6. Sınıf', '7. Sınıf', '8. Sınıf'];
+      document.getElementById('crossTableBody').innerHTML = grades.map(g => {
+        const gr = allRows.filter(r => r.sinif === g);
+        return `<tr><td><strong>${g}</strong></td><td>${gr.length}</td><td>${topOf(gr, 'katilim_turu')}</td><td>${topOf(gr, 'gun')}</td><td>${topOf(gr, 'saat')}</td><td>${topOf(gr, 'konular')}</td></tr>`;
+      }).join('');
+
+      renderBars('chartKatilim', countBy(rows, 'katilim_turu'), rows.length);
+      renderBars('chartGun', countBy(rows, 'gun'), rows.length);
+      renderBars('chartSaat', countBy(rows, 'saat'), rows.length);
+      renderBars('chartKonular', countBy(rows, 'konular'), rows.length);
+
+      const oneriler = rows.filter(r => (r.oneri || '').trim()).map(r => `<li><strong>${r.sinif}:</strong> ${r.oneri.replace(/</g, '&lt;')}</li>`);
+      document.getElementById('oneriList').innerHTML = oneriler.length ? oneriler.join('') : '<li style="color:#64748b">Henüz yazılı öneri yok.</li>';
+    }
+
+    async function loadAnaliz() {
+      document.getElementById('analizMeta').textContent = 'Canlı veriler yükleniyor...';
+      let rows = [];
+      try {
+        if (SB_KEY) {
+          const r = await fetch(`${SB_URL}/rest/v1/veli_akademi_anket?okul_kodu=eq.${encodeURIComponent(okulKodu)}&select=*&order=created_at.desc&limit=2000`, {
+            headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+          });
+          if (r.ok) rows = await r.json();
+        }
+      } catch (e) { console.warn(e); }
+      if (!rows.length) {
+        try { rows = JSON.parse(localStorage.getItem('kr_veli_anket_local') || '[]'); } catch (_) {}
+      }
+      allRows = rows;
+      renderAnaliz();
+    }
+
+    document.querySelectorAll('#gradeTabs .tab').forEach(b => {
+      b.onclick = () => {
+        activeGrade = b.dataset.g;
+        document.querySelectorAll('#gradeTabs .tab').forEach(x => x.classList.toggle('active', x === b));
+        renderAnaliz();
+      };
+    });
+
+    document.getElementById('btnRefresh').onclick = loadAnaliz;
+    document.getElementById('btnExportCsv').onclick = () => {
+      const head = ['Tarih', 'Sınıf', 'Katılım Türü', 'Gün', 'Saat', 'Konular', 'Öneri'];
+      const lines = [head.join(';')].concat(allRows.map(r => [
+        (r.created_at || '').slice(0, 16), r.sinif, r.katilim_turu, r.gun, r.saat,
+        (Array.isArray(r.konular) ? r.konular.join(', ') : ''),
+        (r.oneri || '').replace(/[\r\n;]+/g, ' ')
+      ].join(';')));
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'veli-akademisi-anket-sonuclari.csv'; a.click();
+    };
+
+    const btnToggle = document.getElementById('btnToggleView');
+    function setView(analiz) {
+      document.getElementById('view-form').classList.toggle('hidden', analiz);
+      document.getElementById('view-analiz').classList.toggle('hidden', !analiz);
+      btnToggle.textContent = analiz ? '📝 Anket Formu' : '📊 Analiz Paneli';
+      if (analiz) loadAnaliz();
+    }
+    btnToggle.onclick = () => setView(document.getElementById('view-analiz').classList.contains('hidden'));
+    if (params.get('analiz') === '1') setView(true);
+  })();
+  </script>
+</body>
+</html>
