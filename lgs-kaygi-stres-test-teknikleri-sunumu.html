@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>8. Sınıf LGS Sınav Kaygısı, Stres ve Test Çözme Teknikleri (42 Slayt İnteraktif Sunum) | KapsaRota</title>
+  <meta name="description" content="8. sınıf LGS öğrencileri için 42 slaytlık eğlenceli, akıllı tahta uyumlu interaktif sunum: sınav kaygısı, 4-4-4 nefes, Stroop dikkat oyunu, kriz senaryoları, turlama ve test çözme teknikleri.">
+  <link rel="canonical" href="https://www.kapsarota.com/lgs-kaygi-stres-test-teknikleri-sunumu.html">
+  <style>
+    :root{--bg:#0f172a;--card:#1e293b;--brand:#562041;--brand2:#311026;--gold:#fbbf24;--sky:#38bdf8;--ok:#22c55e;--ink:#f8fafc;--muted:#cbd5e1}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(155deg,#0f172a,#1e1b4b 55%,#311026);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+    header{background:rgba(15,23,42,.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    header a{color:#fff;font-weight:800;text-decoration:none}
+    .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+    .hbtn{padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:.84rem;cursor:pointer;text-decoration:none}
+    .hbtn.gold{background:var(--gold);color:#0f172a;border-color:var(--gold)}
+    .prog-bar{height:6px;background:rgba(255,255,255,.12);width:100%}
+    .prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--sky));width:0%;transition:width .25s}
+    .stage-wrap{flex:1;display:flex;align-items:center;justify-content:center;padding:20px 16px}
+    .slide{width:100%;max-width:980px;min-height:500px;background:#fff;color:#0f172a;border-radius:24px;padding:34px 36px;box-shadow:0 24px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;justify-content:space-between;border-top:8px solid var(--brand)}
+    .s-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+    .s-tag{background:#faeef4;color:var(--brand);padding:5px 14px;border-radius:999px;font-weight:800;font-size:.85rem}
+    .s-num{font-weight:900;color:#64748b;font-size:.95rem}
+    .s-title{margin:0 0 12px;font-size:clamp(1.5rem,3.2vw,2.35rem);color:var(--brand);line-height:1.2}
+    .s-sub{margin:0 0 18px;font-size:clamp(1.05rem,1.8vw,1.28rem);color:#334155;font-weight:700}
+    .s-body{background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:16px;padding:18px 20px;font-size:clamp(1rem,1.5vw,1.16rem);line-height:1.65;white-space:pre-line;color:#0f172a;margin-bottom:18px}
+    .s-tip{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #fcd34d;color:#92400e;border-radius:14px;padding:13px 16px;font-weight:800;font-size:clamp(.95rem,1.4vw,1.08rem)}
+    .widget-box{margin:0 0 16px;padding:14px;border-radius:14px;background:#f0f9ff;border:1.5px solid #7dd3fc;text-align:center}
+    .breath-circle{width:92px;height:92px;border-radius:999px;background:var(--brand);color:#fff;margin:8px auto;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;transition:transform 1s ease}
+    .controls{background:rgba(15,23,42,.9);padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.12)}
+    .cbtn{padding:10px 20px;border-radius:12px;border:0;font-weight:800;font-size:.96rem;cursor:pointer}
+    .cbtn.prev{background:#334155;color:#fff}
+    .cbtn.next{background:var(--gold);color:#0f172a}
+    .jump{background:#1e293b;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 10px;font-weight:700;max-width:260px}
+    .print-all{display:none}
+    @media print{
+      header,.controls,.prog-bar,.stage-wrap{display:none!important}
+      body{background:#fff;color:#0f172a}
+      .print-all{display:block!important;padding:10px}
+      .p-slide{border:2px solid #562041;border-radius:12px;padding:16px;margin-bottom:14px;page-break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="lgs-zirve-akademisi.html">🚀 KapsaRota · 8. Sınıf LGS Kaygı &amp; Test Teknikleri (42 Slayt)</a>
+    <div class="hbtns">
+      <button type="button" class="hbtn gold" id="btnFs">🖥️ Tam Ekran (Akıllı Tahta)</button>
+      <button type="button" class="hbtn" onclick="window.print()">🖨️ Tüm 42 Slaytı Yazdır / PDF</button>
+      <a class="hbtn" href="lgs-zirve-akademisi.html">LGS Zirve</a>
+      <a class="hbtn" href="index.html">Ana Sayfa</a>
+    </div>
+  </header>
+  <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+
+  <main class="stage-wrap">
+    <article class="slide" id="slideCard">
+      <div>
+        <div class="s-meta">
+          <span class="s-tag" id="sTag"></span>
+          <span class="s-num" id="sNum">1 / 42</span>
+        </div>
+        <h1 class="s-title" id="sTitle"></h1>
+        <p class="s-sub" id="sSub"></p>
+        <div class="s-body" id="sBody"></div>
+        <div class="widget-box" id="widgetBox" style="display:none"></div>
+      </div>
+      <div class="s-tip" id="sTip"></div>
+    </article>
+  </main>
+
+  <footer class="controls">
+    <button type="button" class="cbtn prev" id="btnPrev">← Önceki</button>
+    <select class="jump" id="slideJump" aria-label="Slayta git"></select>
+    <button type="button" class="cbtn next" id="btnNext">Sonraki →</button>
+  </footer>
+
+  <section class="print-all" id="printAll"></section>
+
+<script>
+(() => {
+  'use strict';
+  const SLIDES = [["Giriş · 8. Sınıf LGS", "🚀 Sınav Kaygısı, Stres ve Test Çözme Teknikleri", "42 Slaytlık İnteraktif Akıllı Tahta Sunumu · Odak Toplayıcı Oyunlar · Heyecan Çözümleri · Test Stratejileri", "Bugün sıkıcı bir ders dinlemeyeceğiz! 40 dakika boyunca birlikte nefes testi, Stroop dikkat oyunu, kriz senaryoları ve LGS net artırıcı test taktiklerini uygulayacağız.", "🎯 Hedef: Kaygıyı yönet, odağını topla, bildiğini sınava eksiksiz yansıt!"], ["Bölüm 1 · Isınma Oylaması", "✋ Canlı Sınıf Oylaması: Şu An Ne Hissediyorsun?", "Eller havaya! Aşağıdaki 4 cümleden sana en yakın olanı seç:", "• A) 'Çalışıyorum ama denemede bildiğimi unutuyorum.'\n• B) 'Süre yetmiyor, son sorulara yetişemiyorum.'\n• C) 'İlk 2 zor soruda moralim bozuluyor, gerisi gidiyor.'\n• D) 'Ailem ve çevrem çok bekliyor diye geriliyorum.'", "💡 Merak etme: Bu 4 hissin tamamı 8. sınıfların %85'inde ortak! Ve hepsinin net bir çözümü var."], ["Bölüm 1 · Beyin Bilimi", "🧠 Sınavda Kalbin Neden Küt Küt Atıyor?", "Beyninde iki kahraman var: Alarm Merkezi (Amigdala) ve Kaptan Köşkü (Prefrontal Korteks).", "Sınav kâğıdını görünce Amigdala 'Tehlike!' alarmı çalar, adrenalin salgılar. Kalp hızlanır, eller terler. Bu senin zayıf olduğun anlamına GELMEZ — beynin seni korumaya çalışıyordur!", "🔑 Sır: Amigdala'yı 30 saniyede sakinleştirirsen Kaptan Köşkü (hafıza & mantık) tekrar direksiyona geçer."], ["Bölüm 1 · Altın Eğri", "📈 Sıfır Kaygı İyi midir? (Yerkes-Dodson Kuralı)", "Kaygı düşman değil, doğru dozda YAKITTIR!", "• Çok Düşük Kaygı: 'Nasıl olsa yaparım' → Dikkatsizlik ve gevşeme.\n• İdeal (Orta) Kaygı: 'Önemli ama elimden geleni yapacağım' → ZİRVE PERFORMANS!\n• Aşırı Kaygı: 'Yapamazsam bittim' → Donma ve bildiğini unutma.", "⚡ Amacımız kaygıyı sıfırlamak değil, İDEAL BÖLGEDE tutmak!"], ["Bölüm 1 · Gerçek vs. Tehlike", "🦁 Sınav Kâğıdı Bir Aslan Değildir!", "Beynimiz 10.000 yıl önceki gibi çalışır: Zor bir matematik sorusunu bazen ormanda aslan görmekle karıştırır.", "Oysa sınav sadece 90 soruluk bir kâğıttır; hayatının değerini, zekânı veya insanlığını ölçmez. Sadece o günkü hazırlık düzeyini ölçer.", "🛡️ Kendine fısılda: 'Bu bir tehlike değil, sadece çözeceğim bir bulmaca.'"], ["Bölüm 1 · Vücut Sinyalleri", "💓 Heyecanın 5 Fiziksel İşareti (Hepsi Normal!)", "Sınav başında bunları yaşarsan panik yapma — 3-5 dakika içinde kendiliğinden azalır:", "1) Kalp çarpıntısı  2) Avuç içi terlemesi  3) Midede kelebeklenme  4) Nefesin hızlanması  5) İlk 2 soruda zihnin boşalması.", "⏱️ Kural: İlk 5 dakika 'ısınma süresi'dir. İlk soruda takılırsan hemen geç, motor ısınınca geri dön!"], ["Bölüm 1 · Kaygı Türleri", "🎭 İki Farklı Kaygı: Hazırlık Eksikliği mi, Performans Kaygısı mı?", "Önce teşhisi doğru koyalım:", "• Konuyu hiç bilmiyorsan yaşadığın şey 'bilgi eksikliği'dir → Çözüm: Konu tekrarı.\n• Evde çözüp denemede yapamıyorsan yaşadığın şey 'sınav kaygısı'dır → Çözüm: Bugünkü teknikler!", "🔍 Kendine sor: 'Evde çözebildiğim soruyu sınavda neden kaçırıyorum?'"], ["Bölüm 1 · Mini Etkinlik", "✍️ 30 Saniyelik Etkinlik: En Büyük Sınav Korkunu Adlandır", "İsimlendirdiğin korku küçülür!", "Aklından şu an seni en çok geren 1 cümleyi geçir (Örn: 'Matematikte süre yetmezse'). Şimdi onun yanına 'Şu an sadece bir düşünce, gerçek değil' etiketini yapıştır.", "🧠 Bilimsel Not: Duyguyu adlandırmak Amigdala aktivitesini anında %30'a kadar azaltır."], ["Bölüm 2 · Uygulamalı Etkinlik 1", "🌬️ 4-4-4 Kutu Nefesi (Sınav Anında 30 Sn Kurtarıcı)", "Şimdi tüm sınıf birlikte 2 tur yapıyoruz! (Aşağıdaki canlı nefes sayacını başlatabilirsin)", "• 4 saniye burundan yavaşça NEFES AL\n• 4 saniye içinde TUT\n• 4 saniye ağızdan mum üfler gibi YAVAŞÇA VER\n• 4 saniye BEKLE", "🎯 Sınavda kalbin hızlandığında kalemi bırak, 2 tur Kutu Nefesi yap — 24 saniyede beynin sıfırlanır!", "breath"], ["Bölüm 2 · Uygulamalı Etkinlik 2", "🖐️ 5-4-3-2-1 Topraklama Tekniği", "Zihnin 'Ya kazanamazsam?' diye geleceğe kaçtığında onu 15 saniyede ŞU ANA geri getir:", "Sınav salonunda sessizce fark et:\n• Gördüğün 3 nesne (kalem, sıra, saat)\n• Dokunduğun 2 yüzey (kâğıt, masa)\n• Duyduğun 1 ses (nefesin)", "⚓ Zihin geçmişte pişmanlık, gelecekte kaygı üretir; ŞU AN'da ise sadece soru çözer!"], ["Bölüm 2 · Uygulamalı Etkinlik 3", "🕵️ Düşünce Dedektifi: Felaketleştirmeyi Yakala!", "Kaygılı düşünceler genelde abartılıdır. Şimdi dönüştürelim:", "❌ 'İlk 3 soruyu yapamadım, bütün sınavım berbat geçti!'\n✅ 'İlk 3 soru zormuş; geride 87 soru daha var, turlayıp geri döneceğim.'\n\n❌ 'Matematikten 10 netin altına düşersem mahvolurum.'\n✅ 'Tek bir ders değil, toplam net ve sakin kalmam önemli.'", "🔄 Kural: 'Asla, hep, mahvoldum, bittim' kelimelerini duyduğunda hemen kanıt iste!"], ["Bölüm 2 · Kas Gevşetme", "💪 Gizli Sıra Altı Gevşetme (Kimse Fark Etmez!)", "Stres omuzları ve çeneyi kilitler. Sınav sırasında 10 saniyede çöz:", "1) Omuzlarını kulaklarına doğru 5 saniye sık, sonra aniden bırak.\n2) Ellerini yumruk yapıp 5 saniye sık, sonra parmaklarını açıp salla.\n3) Çeneni ve kaşlarını gevşet.", "😌 Beden gevşediğinde beyne otomatik 'Tehlike geçti!' sinyali gider."], ["Bölüm 2 · Kriz Senaryosu 1", "🎭 Sınavda Başıma Gelirse #1: 'Yanımdaki Çok Hızlı Sayfa Çeviriyor!'", "Sınıfa soru: Yanındaki arkadaşın senden 10 dakika önce sayfa çevirdi. Ne yaparsın?", "• Hatalı tepki: Panikleyip hızlanmak ve dikkat hatası yapmak.\n• Şampiyon tepkisi: 'Belki boş bırakıp turluyor, belki başka dersten başladı. Herkesin hızı farklı, ben kendi planıma odaklanıyorum.'", "🏁 LGS bir 100 metre yarışı değil, kendi temponla koşacağın bir maratondur!"], ["Bölüm 2 · Kriz Senaryosu 2", "🎭 Sınavda Başıma Gelirse #2: 'Bir Soruda 5 Dakika Kaybettim!'", "Bir soruyla inatlaşmak sınavın en pahalı hatasıdır!", "• Altın Kural: Bir soruyla 90 saniyeden fazla boğuşma!\n• Yanına büyük bir '⭕' (turlama işareti) koy ve hemen geç.\n• Unutma: Zor soru da 1 soru, kolay soru da 1 soru — ama zor soruda kaybettiğin 5 dakikada 3 kolay soruyu kaçırırsın!", "✂️ İnatlaşma = Net Kaybı. Turlama = Net Kazancı!"], ["Bölüm 2 · Kriz Senaryosu 3", "🎭 Sınavda Başıma Gelirse #3: 'Optik Formda Kaydırma Yaptığımı Fark Ettim!'", "Böyle bir anda 10 saniye dur, derin nefes al:", "1) Panikle silgiye sarılıp kâğıdı yırtma.\n2) Kaymanın nereden başladığını soru numarasıyla eşleştir.\n3) Gerekirse gözetmenden yardım iste ve sadece kayan bölümü sakinçe düzelt.\n4) En iyi önlem: Her sayfa sonunda (veya 5 soruda bir) kodlama yapmak!", "🛡️ Önlem: Son 5 dakikaya toplu kodlama ASLA bırakma!"], ["Bölüm 2 · Mükemmeliyetçilik", "🦅 Mükemmeliyetçilik Tuzağı: 'Full Yapmazsam Başarısızım'", "Yüksek hedef harikadır ama 'sıfır hata' takıntısı seni kilitler.", "Türkiye derecesi yapan öğrencilerin bile denemelerde yanlışları çıkar. Önemli olan hiç yanlış yapmamak değil, her denemeden 1 hata türünü temizleyerek ilerlemektir.", "🌟 Slogan: Mükemmel olmaya değil, DÜNDEN İYİ olmaya odaklan!"], ["Bölüm 3 · Odak Oyunu 1", "🎨 Canlı Sınıf Oyunu: STROOP Dikkat Testi!", "KURAL: Kelimeyi OKUMA, kelimenin YAZILDIĞI RENGİ yüksek sesle söyle! (Hızlı ol!)", "🔴 MAVİ    🟢 KIRMIZI    🔵 SARI    🟡 YEŞİL\n🟣 TURUNCU    🟠 MOR    ⚫ KIRMIZI    🔵 YEŞİL", "😂 Neden takıldın? Çünkü beynin otomatik okumaya alışkın! LGS'de soru kökünü hızlıca geçip yanlış okumanın sebebi de tam olarak bu!", "stroop"], ["Bölüm 3 · Odak Oyunu 2", "🔎 10 Saniyelik Ayrıntı Avı: Kaç Tane 'F' Harfi Var?", "Aşağıdaki cümleyi SADECE 10 SANİYEDE oku ve içindeki 'F' harflerini say:", "\"FARKLI FİKİRLER VE FAYDALI FIRSATLAR, FARKINDA OLANLARIN FELSEFESİDİR.\"", "👀 Dikkat tuzağı: Beyin tanıdık kelimelerde harf atlar! Sınavda 'değildir, ulaşılabilir, yalnızca' kelimelerini atlamamak için kalemle altını çiz!"], ["Bölüm 3 · Dopamin Tuzağı", "📱 Telefon & Kısa Video (Reels/Shorts) Neden Odağı Bozar?", "15 saniyelik videolar beynini 'hızlı ödüle' alıştırır.", "Günde 2 saat kısa video izleyen bir beyin, 10 satırlık LGS paragrafını görünce 'Çok uzun, sıkıldım!' sinyali verir. Buna Dopamin Tuzağı denir.", "📵 Çözüm: Ders çalışırken telefon BAŞKA ODADA olsun! Masada ters durması bile dikkati %20 düşürür."], ["Bölüm 3 · Derin Odak", "🍅 25+5 Pomodoro Tekniği: Beynin En Sevdiği Tempo", "3 saat aralıksız masa başında oturmak verimli çalışmak değildir!", "• 25 dk TAM ODAK (bildirim yok, su yanında, tek hedef)\n• 5 dk GERÇEK MOLA (ekrana bakma! Ayağa kalk, esne, pencereden uzağa bak)\n• 4 turdan sonra 20 dk uzun mola.", "⏱️ 25 dakikalık 3 odaklanmış tur, telefon elde geçirilen 4 saatten daha çok net getirir!"], ["Bölüm 3 · Zihinsel Isınma", "⚡ Sınav Öncesi 2 Dakikalık 'Odak Çapası'", "Çalışmaya başlamadan önce beynine 'Şimdi odak zamanı' sinyali ver:", "1) Masadaki gereksiz her şeyi kaldır (sadece kitap, kalem, su).\n2) Hedefini tek cümleyle yaz: 'Bu 25 dakikada 20 paragraf çözeceğim.'\n3) 3 derin nefes al ve başla!", "🎯 Hedefsiz oturulan masada beyin 5 dakikada sıkılır."], ["Bölüm 3 · Bellek Gücü", "🧩 Beynimi Nasıl Daha Verimli Kullanırım?", "Sadece altını çizerek okumak en zayıf öğrenme yöntemidir!", "• Aktif Hatırlama: Konuyu okuduktan sonra kitabı kapat, aklında kalanları boş kâğıda 2 dakikada yaz.\n• Aralıklı Tekrar: 1. gün → 3. gün → 7. gün → 21. gün kısa tekrar.\n• Birine Anlatma: Konuyu arkadaşına veya aynaya anlatabiliyorsan öğrenmişsindir!", "🏆 Aktif hatırlama, pasif okumadan 2 kat daha kalıcıdır!"], ["Bölüm 3 · Uyku & Beslenme", "😴 Uyku = Bedava Net Artırıcı!", "Gece 01.00'e kadar ders çalışıp 5 saat uyumak neden zararlı?", "Beyin gün içinde öğrendiklerini GECE UYKUSUNDA kalıcı hafızaya kaydeder. Az uyku ertesi gün dikkat hatalarını %40 artırır ve kaygıyı tetikler.", "🌙 LGS öğrencisinin altın uyku süresi: En az 7,5 – 8 saat!"], ["Bölüm 3 · Odak Kontrolü", "🧭 Sınav Anında Dikkatin Dağıldığında 3 Adımlı Geri Dönüş", "Sınav ortasında aklına şarkı veya akşamki maç geldi mi? Normal! Hemen şunu yap:", "1) Kendine kızma (kızmak dikkati daha çok dağıtır).\n2) Kalemi soru numarasının üzerine koy.\n3) 1 derin nefes alıp sadece o sorunun ilk kelimesine odaklan.", "🔄 Dikkatin dağılması değil, ne kadar hızlı geri getirdiğin önemlidir!"], ["Bölüm 4 · Altın Strateji", "🔄 Turlama Tekniği: LGS'de +5 ile +10 Net Kazandıran Sistem", "Bütün soruları sırayla bitirmeye çalışmak yerine 3 TURDA çöz:", "• 1. TUR: Hızlıca yapabildiğin tüm soruları çöz, uzun/zor görünenlere '⭕' koyup geç.\n• 2. TUR: '⭕' koyduğun soruları sakin kafayla çöz (çoğu 2. bakışta çok kolay görünür!).\n• 3. TUR: Kalan 2-3 zor soruya kalan tüm süreni ver.", "🏆 Turlama, sınavın sonundaki kolay soruları görmeden sürenin bitmesini %100 engeller!"], ["Bölüm 4 · Soru Kökü", "🖍️ Önce Soru Kökünü Oku! (Zaman Tasarrufu Sırrı)", "Uzun paragraf veya yeni nesil soruda en büyük hata: En baştan amaçsızca okumak.", "1) Önce en alttaki koyu soru kökünü oku ('...hangisine ULAŞILAMAZ?').\n2) Olumsuz kelimeleri ('değildir, yoktur, söylenemez') daire içine al.\n3) Şimdi metni ne aradığını bilerek tek seferde oku!", "⏱️ Bu alışkanlık paragraf başına 20–30 saniye kazandırır!"], ["Bölüm 4 · Şık Eleme", "✂️ Çeldirici Avı: Şıkları Eleyerek Doğruya Ulaş", "Doğru şıkkı bulmak kadar yanlışları elemek de önemlidir:", "• 'Kesinlikle, her zaman, asla, yalnızca' gibi aşırı kesin ifadeler çoğu zaman çeldiricidir.\n• İki şık birbirinin aynısıysa ikisi de doğru olamaz.\n• İki şık arasında kalırsan İLK SEZGİN %70 ihtimalle doğrudur — somut bir hata bulmadıkça şık değiştirme!", "🎯 Kural: Elediğin her şıkkın üzerine çarpı (✗) at, gözün tekrar ona kaymasın."], ["Bölüm 4 · Kodlama Sanatı", "📝 Optik Kodlama: En Güvenli Yöntem Hangisi?", "• Her sorudan sonra kodlamak: Zihni böler ama kaydırma riski sıfırdır.\n• Sayfa sayfa (veya 5'li blok) kodlamak: EN İDEAL YÖNTEM! Hem akış bozulmaz hem gözün 3 saniye dinlenir.\n• Sınav sonuna bırakmak: EN TEHLİKELİ YÖNTEM! (Süre biterse tüm emeğin yanar.)", "💡 Kodlama yaparken '14-B, 15-D' diye içinden numara + harf eşleştirerek işaretle.", "✅ Sayfa sonu kodlama = Sıfır kaydırma + Mini zihin molası!"], ["Bölüm 4 · Süre Yönetimi (Sözel)", "⏳ LGS Sözel Oturum (50 Soru · 75 Dakika) Zaman Planı", "Sözel oturumda soru başına ortalama 1,5 dakikan var:", "• Türkçe (20 soru): 35–40 dakika\n• T.C. İnkılap Tarihi (10 soru): 10–12 dakika\n• Din Kültürü (10 soru): 10–12 dakika\n• İngilizce (10 soru): 10–12 dakika\n• Turlama & Kontrol: 5–8 dakika", "📌 İpucu: En güçlü olduğun dersten başlarsan ilk 10 dakikada özgüvenin tavan yapar!"], ["Bölüm 4 · Süre Yönetimi (Sayısal)", "⏳ LGS Sayısal Oturum (40 Soru · 80 Dakika) Zaman Planı", "Sayısal oturumda soru başına ortalama 2 dakikan var:", "• Fen Bilimleri (20 soru): 30–35 dakika\n• Matematik (20 soru): 40–45 dakika\n• Turlama & Kontrol: 5 dakika", "💡 Strateji: Çoğu öğrenci önce Fen ile başlayıp 30 dakikada moral depolayarak Matematiğe geçer. Hangisinde daha rahatsan onu denemelerde test et!"], ["Bölüm 4 · Yeni Nesil Matematik", "📐 Uzun Yeni Nesil Matematik Sorusu Nasıl Parçalanır?", "Yarım sayfalık matematik sorusunu görünce korkma — uzun soru genelde DAHA ÇOK İPUCU verir!", "1) Verilen sayıları ve birimleri (cm, m, dk) daire içine al.\n2) Sorunun şeklinin üzerine verileri hemen yaz.\n3) İşlemi zihinden değil, mutlaka kâğıda düzenli yaz (işlem hatasını %80 azaltır!).", "✍️ Zihinden işlem = Dikkat hatası. Kâğıda düzenli işlem = Garanti net!"], ["Bölüm 4 · Paragraf Taktiği", "📖 Uzun Paragrafta Kopmadan Okuma Kuralı", "Paragrafı iki kez okumamak için:", "• Kaleminle satırın altını çizerek değil, sadece ANAHTAR KELİMELERİ işaretleyerek oku.\n• 'Ancak, fakat, oysa, buna rağmen' kelimelerinden sonra gelen cümle genelde ana fikri taşır!\n• Kendi yorumunu katma — sadece PARAGRAFTA YAZANA göre cevap ver.", "🔑 Paragrafın altın kuralı: 'Bence böyle' değil, 'Metne göre böyle!'"], ["Bölüm 4 · Boş Bırakma Cesareti", "🛑 LGS'de 3 Yanlış 1 Doğruyu Götürür! (Ne Zaman Boş Bırakmalı?)", "Matematiksel gerçek:", "• Hiç fikrin yoksa ve 4 şık da duruyorsa: KESİNLİKLE BOŞ BIRAK! (Rastgele sallamak net düşürür.)\n• 2 şıkkı kesin elediysen ve 2 şık arasında güçlü bir gerekçen varsa: İşaretlemek istatistiksel olarak avantajlıdır.", "⚖️ Bilinçli boş bırakmak, rastgele yanlış yapıp 0,33 net kaybetmekten daha akıllıca!"], ["Bölüm 4 · Deneme Provası", "🧪 Deneme Sınavı = Gerçek LGS'nin Kostümlü Provasıdır", "Denemeye sadece puan görmek için değil, STRATEJİ TEST ETMEK için gir!", "• Hangi dersten başlamak bana iyi geliyor?\n• Turlama yapınca kaç dakika artıyor?\n• Hangi saatte dikkatim dağılıyor?", "🎯 Gerçek sınavda ilk kez yeni taktik deneme — tüm taktikleri denemelerde oturt!"], ["Bölüm 5 · Yanlış Dedektifleri", "🔍 Yanlışlarım Bana Ne Söylüyor? (6 Hata Türü)", "Denemeden sonra sadece nete bakıp kitapçığı rafa kaldırma! Her yanlışın bir sebebi var:", "1) Bilgi Eksikliği  2) Dikkat Hatası  3) İşlem Hatası\n4) Soruyu Yanlış Okuma  5) Zaman Yetersizliği  6) Gereksiz Şık Değiştirme", "📊 Sır: 450 puandan 490 puana çıkmak yeni konu öğrenmekten çok, bu 6 hatayı temizlemekle olur!"], ["Bölüm 5 · Yanlış Defteri", "📒 Altın Değerinde 'Yanlış Defteri' 3 Adım Kuralı", "Yanlış yaptığın soru senin en iyi özel öğretmenindir:", "1) Yanlış veya boş soruyu kes/fotoğrafını çek.\n2) Altına sadece cevabı değil, 'NEDEN YANLIŞ YAPTIM?' notunu yaz.\n3) Pazar günleri sadece son 2 haftanın yanlışlarını 20 dakika tekrar çöz!", "🚀 Aynı hatayı 2. kez yapmayan öğrenci her ay +5 net yükselir!"], ["Bölüm 5 · Düşüşlerle Baş Etme", "📉 Deneme Netim Düştüğünde Ne Yapmalıyım?", "Başarı grafiği düz bir çizgi değil, ZİKZAKLI bir yükseliştir!", "Bir deneme kötü geçtiğinde 'Her şey bitti' demek yerine: 'Harika, gerçek LGS'den önce eksik olduğum 3 konuyu bedavaya yakaladım!' de.", "💪 Gerçek şampiyon düşmeyen değil, düştükten sonra ertesi gün masaya oturabilendir."], ["Bölüm 5 · Aile & Çevre", "🏠 Kıyaslama ve Baskı Hissettiğinde Ne Yapabilirsin?", "Başkalarının netleri senin sınav kâğıdını çözmez!", "• Arkadaşlarınla sürekli net yarıştırmak yerine kendi geçen ayki netinle yarış.\n• Ailenle açıkça konuş: 'Bana güvendiğinizi bilmek beni rahatlatıyor, sürekli sonuç konuşmak yerine yanımda olmanız bana güç veriyor.'", "🤝 Destek istemekten çekinme — okul rehberlik servisin her zaman yanında!"], ["Bölüm 5 · Son 1 Hafta", "🔥 LGS'ye Son 1 Hafta Kala Altın Kurallar", "Son hafta yeni ve ağır konulara boğulma:", "• Uyku saatini gerçek sınav sabahına (07.00 kalkış) göre sabitle.\n• Sadece yanlış defteri ve hafif genel tekrar yap.\n• Son 2 gün yeni ağır deneme çözme — zihnini dinlendir!", "🔋 Dolu bir batarya, yorgun bir beyinden her zaman daha yüksek net çıkarır!"], ["Bölüm 5 · Sınav Sabahı", "☀️ LGS Sabahı Altın Rutin", "Sınav sabahı sürpriz yaşama:", "• Akşamdan kimlik, 2 kalem, silgi, kalemtıraş ve şeffaf su şişesini hazırla.\n• Her zamanki gibi hafif ve sağlıklı kahvaltı yap (alışık olmadığın ağır yiyecekler yeme).\n• Okula 30 dakika erken git, kapıda arkadaşlarla 'Şu formül neydi?' sohbeti yapma!", "😌 Sakin bir sabah = Sakin bir sınav!"], ["Bölüm 5 · Kendi Sözüm", "📩 Kendime 3 Maddelik LGS Sözü", "Şimdi içinden kendine şu 3 sözü ver:", "1) Zor soruda takılmayacağım, TURLAMA yapacağım.\n2) Heyecanlandığımda 2 tur 4-4-4 NEFES alıp devam edeceğim.\n3) Sonuç ne olursa olsun, emek verdiğim için kendimle GURUR duyacağım!", "🏅 Unutma: LGS bir son değil, sadece yeni bir başlangıçtır!"], ["Kapanış · Başarılar!", "🎓 Hazırsın! Potansiyeline Güven!", "Bugün öğrendiğin teknikleri ilk denemende hemen uygula ve farkı kendi gözlerinle gör.", "• Kaygı doğru dozda yakıttır.\n• 4-4-4 Nefes + Turlama + Soru Kökü + Yanlış Defteri = Senin süper güçlerin!\n• Okul Rehberlik Servisi & KapsaRota olarak her adımda yanındayız.", "🚀 Başarılar 8. Sınıflar! — www.kapsarota.com"]];
+  let cur = 0, breathTimer = null;
+  const $ = id => document.getElementById(id);
+
+  // Slayt seçici ve yazdırma görünümü
+  $('slideJump').innerHTML = SLIDES.map((s, i) => `<option value="${i}">${i+1}. ${s[1].replace(/^[^\s]+\s/, '').slice(0, 34)}</option>`).join('');
+  $('printAll').innerHTML = SLIDES.map((s, i) => `<div class="p-slide"><small style="color:#562041;font-weight:800">${i+1} / ${SLIDES.length} · ${s[0]}</small><h2 style="margin:4px 0;color:#562041">${s[1]}</h2><p style="margin:4px 0;font-weight:700">${s[2]}</p><p style="white-space:pre-line;margin:8px 0">${s[3]}</p><p style="margin:6px 0 0;font-weight:800;color:#92400e">${s[4]}</p></div>`).join('');
+
+  function stopBreath() { if (breathTimer) { clearInterval(breathTimer); breathTimer = null; } }
+
+  function render() {
+    stopBreath();
+    const s = SLIDES[cur];
+    $('sTag').textContent = s[0];
+    $('sNum').textContent = `${cur + 1} / ${SLIDES.length}`;
+    $('sTitle').textContent = s[1];
+    $('sSub').textContent = s[2];
+    $('sBody').textContent = s[3];
+    $('sTip').textContent = s[4];
+    $('slideJump').value = String(cur);
+    $('progFill').style.width = (((cur + 1) / SLIDES.length) * 100) + '%';
+    $('btnPrev').disabled = cur === 0;
+    $('btnNext').disabled = cur === SLIDES.length - 1;
+
+    const wb = $('widgetBox');
+    if (s[5] === 'breath') {
+      wb.style.display = 'block';
+      wb.innerHTML = `<div class="breath-circle" id="bCirc">Hazır</div><button type="button" class="cbtn next" id="bStart">▶ 4-4-4 Nefes Sayacını Başlat</button>`;
+      $('bStart').onclick = () => {
+        stopBreath();
+        const phases = [['AL (4)', 1.25], ['TUT (4)', 1.25], ['VER (4)', 0.85], ['BEKLE (4)', 0.85]];
+        let step = 0;
+        const run = () => {
+          const [lbl, sc] = phases[step % 4];
+          $('bCirc').textContent = lbl;
+          $('bCirc').style.transform = `scale(${sc})`;
+          step++;
+        };
+        run();
+        breathTimer = setInterval(run, 4000);
+      };
+    } else if (s[5] === 'stroop') {
+      wb.style.display = 'block';
+      const words = [
+        ['MAVİ','#dc2626'], ['KIRMIZI','#16a34a'], ['SARI','#2563eb'], ['YEŞİL','#d97706'],
+        ['TURUNCU','#7c3aed'], ['MOR','#ea580c'], ['SİYAH','#dc2626'], ['MAVİ','#16a34a']
+      ];
+      wb.innerHTML = `<div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:1.5rem;font-weight:900">${words.map(([w,c])=>`<span style="color:${c}">${w}</span>`).join('')}</div>`;
+    } else {
+      wb.style.display = 'none';
+      wb.innerHTML = '';
+    }
+  }
+
+  $('btnPrev').onclick = () => { if (cur > 0) { cur--; render(); } };
+  $('btnNext').onclick = () => { if (cur < SLIDES.length - 1) { cur++; render(); } };
+  $('slideJump').onchange = e => { cur = Number(e.target.value); render(); };
+  $('btnFs').onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  };
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { if (cur < SLIDES.length - 1) { cur++; render(); } }
+    if (e.key === 'ArrowLeft') { if (cur > 0) { cur--; render(); } }
+  });
+  render();
+})();
+</script>
+</body>
+</html>
