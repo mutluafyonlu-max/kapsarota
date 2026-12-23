@@ -129,4 +129,115 @@
       ethics: lib.ethics
     };
   };
+
+  const HOUR_THEMES = [
+    'Kuramsal Temeller ve Tarihsel Gelişim',
+    'Temel Kavramlar ve Terminoloji',
+    'Değerlendirme ve İlk Görüşme Protokolü',
+    'İletişim Becerileri ve Empatik Yansıtma',
+    'Buz Kırıcılar ve Grup Dinamiği',
+    'Uygulamalı Drama ve Rol Oynama Teknikleri',
+    'Vaka Formülasyonu ve Hipotez Kurma',
+    'Müdahale Planı ve Oturum Yapılandırma',
+    'Direnç, Kriz ve Zorlayıcı Durum Yönetimi',
+    'Aile, Öğretmen ve Kurum İş Birliği',
+    'Ölçme, Raporlama ve Süreç İzleme',
+    'Etik İlkeler, KVKK ve Süpervizyon'
+  ];
+
+  window.KR_AKADEMI_BUILD_MOD_DOC = function(course, mod, idx) {
+    const lib = CAT_LIBRARY[course.cat] || CAT_LIBRARY.pdr;
+    const totalHours = Math.max(1, Number(mod.hours) || 10);
+    const totalPages = totalHours * 2;
+    const today = new Date().toLocaleDateString('tr-TR');
+
+    let pagesHtml = `
+      <div style="border:4px double #562041;padding:32px;text-align:center;margin-bottom:20px">
+        <p style="color:#8a6116;font-weight:bold;letter-spacing:2px;margin:0">KAPSAROTA AKADEMİ · MESLEKİ GELİŞİM VE EĞİTİM MERKEZİ</p>
+        <h1 style="color:#562041;font-size:24pt;margin:14px 0 8px">${course.title}</h1>
+        <h2 style="color:#0369a1;font-size:16pt;margin:0 0 14px">Modül ${idx + 1}: ${mod.title}</h2>
+        <p style="font-size:12pt;color:#334155"><strong>Modül Süresi:</strong> ${totalHours} Ders Saati · <strong>Toplam Uygulama Kitapçığı:</strong> ${totalPages} Sayfa (Her Ders Saati İçin 2 Sayfa)</p>
+        <p style="font-size:11pt;color:#475569"><strong>Hedef Kitle:</strong> ${course.target}</p>
+        <hr style="border:1px solid #c89b3c;margin:18px 40px">
+        <p style="font-size:10.5pt;text-align:left;color:#1e293b"><strong>Program Özeti:</strong> ${course.lectureNote}</p>
+        <p style="font-size:10.5pt;text-align:left;color:#1e293b"><strong>Temel Uygulama Materyali:</strong> ${course.practiceMaterial}</p>
+        <p style="font-size:10pt;color:#64748b;margin-top:24px">Düzenleme Tarihi: ${today} · www.kapsarota.com</p>
+      </div>`;
+
+    for (let h = 1; h <= totalHours; h++) {
+      const theme = HOUR_THEMES[(h - 1) % HOUR_THEMES.length];
+      const ice = lib.icebreakers[(idx + h - 1) % lib.icebreakers.length];
+      const cas = lib.cases[(idx + h - 1) % lib.cases.length];
+      const p1 = (h - 1) * 2 + 1;
+      const p2 = p1 + 1;
+
+      // SAYFA 1: KURAMSAL ÇERÇEVE & BUZ KIRICI / DRAMA
+      pagesHtml += `
+      <div style="page-break-before:always;padding-top:4px">
+        <table style="width:100%;border-collapse:collapse;margin-bottom:10px;border-bottom:2px solid #562041">
+          <tr>
+            <td style="font-size:9pt;color:#562041;font-weight:bold;padding:4px 0">${course.title} · Modül ${idx + 1}</td>
+            <td style="font-size:9pt;color:#64748b;text-align:right;padding:4px 0">Ders Saati ${h}/${totalHours} · Sayfa ${p1}/${totalPages}</td>
+          </tr>
+        </table>
+        <h2 style="color:#562041;font-size:14pt;margin:6px 0 8px">Ders Saati ${h} (Kuram &amp; Etkinlik): ${mod.title} — ${theme}</h2>
+        <h3 style="color:#0369a1;font-size:11pt;margin:8px 0 4px">1. Bu Ders Saatinin Öğrenme Kazanımları</h3>
+        <ul style="margin:4px 0 10px;font-size:10pt">
+          <li><strong>${mod.title}</strong> kapsamında <em>${theme.toLowerCase()}</em> boyutunu bilimsel ve güncel mevzuat çerçevesinde açıklar.</li>
+          <li>Görüşme/uygulama sürecinde kullanılacak yapılandırılmış soru, gözlem ve kayıt araçlarını seçer.</li>
+          <li>Buz kırıcı, yaratıcı drama veya rol oynama etkinliğini katılımcı grubunun düzeyine göre yönetir.</li>
+        </ul>
+        <h3 style="color:#0369a1;font-size:11pt;margin:8px 0 4px">2. Detaylı Konu Anlatımı</h3>
+        <p style="font-size:10pt;margin:4px 0 8px">${course.lectureNote} Bu ders saatinde (<strong>Saat ${h}/${totalHours}</strong>) özellikle <strong>${theme}</strong> odağında; uygulama öncesi hazırlık, güvenli ilişki kurma, veri toplama ve aşamalı ilerleme ilkeleri detaylandırılır. Uygulayıcı, tek bir tekniğe bağlı kalmak yerine danışanın/öğrencinin gelişim düzeyini, kültürel bağlamını ve güçlü yönlerini merkeze alır.</p>
+        <table style="width:100%;border-collapse:collapse;font-size:9.5pt;margin:8px 0">
+          <tr style="background:#f1f5f9"><th style="border:1px solid #cbd5e1;padding:6px;text-align:left">Aşama</th><th style="border:1px solid #cbd5e1;padding:6px;text-align:left">Uygulayıcı Odağı</th><th style="border:1px solid #cbd5e1;padding:6px;text-align:left">Beklenen Çıktı</th></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:6px"><strong>Hazırlık (10 dk)</strong></td><td style="border:1px solid #cbd5e1;padding:6px">Ortam düzeni, gizlilik çerçevesi ve ısınma</td><td style="border:1px solid #cbd5e1;padding:6px">Güvenli ve açık iletişim atmosferi</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:6px"><strong>Uygulama (25 dk)</strong></td><td style="border:1px solid #cbd5e1;padding:6px">${theme} çalışması ve yapılandırılmış pratik</td><td style="border:1px solid #cbd5e1;padding:6px">Somut beceri ve farkındalık kazanımı</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:6px"><strong>Kapanış (10 dk)</strong></td><td style="border:1px solid #cbd5e1;padding:6px">Özetleme, geri bildirim ve ev/saha görevi</td><td style="border:1px solid #cbd5e1;padding:6px">Kalıcı öğrenme ve sonraki saat hazırlığı</td></tr>
+        </table>
+        <h3 style="color:#0369a1;font-size:11pt;margin:10px 0 4px">3. Buz Kırıcı / Uygulamalı Drama &amp; Grup Etkinliği</h3>
+        <div style="background:#f0f9ff;border-left:4px solid #0284c7;padding:9px 12px;font-size:10pt">
+          <p style="margin:0 0 6px">${ice}</p>
+          <p style="margin:0;font-size:9.5pt;color:#334155"><strong>Uygulayıcı Notu:</strong> Etkinlik sonunda "Bu çalışmada en çok neyi fark ettiniz?" ve "Bunu kendi saha uygulamanıza nasıl uyarlarsınız?" sorularıyla 3 dakikalık grup paylaşımı alın.</p>
+        </div>
+      </div>`;
+
+      // SAYFA 2: SAHA UYGULAMA MATERYALİ, VAKA & ÖLÇME-DEĞERLENDİRME
+      pagesHtml += `
+      <div style="page-break-before:always;padding-top:4px">
+        <table style="width:100%;border-collapse:collapse;margin-bottom:10px;border-bottom:2px solid #562041">
+          <tr>
+            <td style="font-size:9pt;color:#562041;font-weight:bold;padding:4px 0">${course.title} · Modül ${idx + 1} (Uygulama Materyali)</td>
+            <td style="font-size:9pt;color:#64748b;text-align:right;padding:4px 0">Ders Saati ${h}/${totalHours} · Sayfa ${p2}/${totalPages}</td>
+          </tr>
+        </table>
+        <h2 style="color:#562041;font-size:13.5pt;margin:6px 0 8px">Ders Saati ${h} Uygulama Materyali &amp; Vaka Çalışması</h2>
+        <h3 style="color:#0369a1;font-size:11pt;margin:6px 0 4px">4. Örnek Vaka Analizi ve Müdahale Adımları</h3>
+        <div style="background:#fdf7fa;border-left:4px solid #562041;padding:9px 12px;font-size:10pt;margin-bottom:10px">
+          <p style="margin:0 0 6px">${cas}</p>
+          <p style="margin:0;font-size:9.5pt"><strong>Kullanılacak Araç:</strong> ${course.practiceMaterial}</p>
+        </div>
+        <h3 style="color:#0369a1;font-size:11pt;margin:8px 0 4px">5. Saha Uygulama &amp; Gözlem Çalışma Yaprağı (Saat ${h})</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:9.5pt;margin-bottom:10px">
+          <tr style="background:#f1f5f9"><th style="border:1px solid #cbd5e1;padding:6px;width:25%">Değerlendirme Alanı</th><th style="border:1px solid #cbd5e1;padding:6px;width:38%">Gözlem / Mevcut Durum</th><th style="border:1px solid #cbd5e1;padding:6px;width:37%">Planlanan Müdahale &amp; Hedef</th></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:12px 6px"><strong>1. Güçlü Yönler</strong></td><td style="border:1px solid #cbd5e1;padding:12px 6px"></td><td style="border:1px solid #cbd5e1;padding:12px 6px"></td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:12px 6px"><strong>2. Öncelikli İhtiyaç</strong></td><td style="border:1px solid #cbd5e1;padding:12px 6px"></td><td style="border:1px solid #cbd5e1;padding:12px 6px"></td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:12px 6px"><strong>3. İş Birliği (Aile/Kurum)</strong></td><td style="border:1px solid #cbd5e1;padding:12px 6px"></td><td style="border:1px solid #cbd5e1;padding:12px 6px"></td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:12px 6px"><strong>4. İzleme &amp; Tarih</strong></td><td style="border:1px solid #cbd5e1;padding:12px 6px"></td><td style="border:1px solid #cbd5e1;padding:12px 6px"></td></tr>
+        </table>
+        <h3 style="color:#0369a1;font-size:11pt;margin:8px 0 4px">6. Pekiştirme Soruları &amp; Etik Hatırlatma</h3>
+        <ol style="margin:4px 0 8px;font-size:9.5pt">
+          <li><em>${theme}</em> aşamasında en sık yapılan uygulama hatası nedir ve nasıl önlenir?</li>
+          <li>Yukarıdaki vakada danışanın/öğrencinin direncini azaltmak için kullanacağınız ilk 2 empatik cümleyi yazınız.</li>
+          <li>Bu ders saatindeki çalışma yaprağını uyguladıktan sonra elde ettiğiniz 1 somut gözlemi not ediniz.</li>
+        </ol>
+        <div style="background:#fffbeb;border:1px solid #fcd34d;padding:7px 10px;font-size:9pt;color:#92400e">
+          <strong>⚖️ Etik &amp; KVKK Hatırlatması:</strong> ${lib.ethics}
+        </div>
+      </div>`;
+    }
+
+    return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${course.title} - Modül ${idx + 1} (${totalPages} Sayfa)</title><style>@page{size:A4;margin:15mm}body{font-family:Calibri,Arial,sans-serif;line-height:1.45;color:#0f172a}</style></head><body>${pagesHtml}</body></html>`;
+  };
+
 })();
