@@ -215,11 +215,30 @@
         const savedName = localStorage.getItem('kr_akademi_fullname') || '';
         const certNo = 'KR-' + c.id.slice(0,4).toUpperCase() + '-' + new Date().getFullYear() + '-' + (1000 + (c.title.length * 137) % 9000);
         const ytUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(c.ytQuery || (c.title + ' ders eğitimi')) + '&sp=EgIQAw%253D%253D';
-        const modChecks = (c.modDetails || []).map((m, i) => `
-          <label style="display:flex;align-items:flex-start;gap:8px;padding:7px 9px;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:.86rem;background:#fff">
-            <input type="checkbox" class="mod-chk" data-i="${i}" style="width:auto;margin:3px 0 0">
-            <span><strong>Modül ${i+1} (${m.hours} Saat):</strong> ${m.title}</span>
-          </label>`).join('');
+        const modChecks = (c.modDetails || []).map((m, i) => {
+          const mYt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(c.title + ' ' + m.title + ' ders eğitimi');
+          return `
+          <details style="border:1.5px solid #e2e8f0;border-radius:12px;margin-bottom:8px;background:#fff;overflow:hidden" ${i === 0 ? 'open' : ''}>
+            <summary style="padding:10px 12px;cursor:pointer;font-weight:800;font-size:.88rem;color:#562041;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fdf7fa">
+              <span>📖 Modül ${i+1} (${m.hours} Saat): ${m.title}</span>
+              <span style="font-size:.75rem;color:#0369a1;white-space:nowrap">İçeriği Aç ▾</span>
+            </summary>
+            <div style="padding:11px 13px;font-size:.85rem;color:#334155;border-top:1px solid #f1f5f9">
+              <p style="margin:0 0 8px"><strong>Konu Anlatımı &amp; Kazanımlar:</strong> <em>${m.title}</em> modülünde kuramsal çerçeve, sahada sık karşılaşılan vaka dinamikleri, adım adım uygulama protokolü ve etik sınırlar ele alınır.</p>
+              <ul style="margin:0 0 8px;padding-left:18px">
+                <li><strong>1. Temel Kavramlar:</strong> ${m.title} alanındaki güncel yaklaşımlar ve değerlendirme ölçütleri.</li>
+                <li><strong>2. Saha Uygulaması:</strong> ${c.practiceMaterial}</li>
+                <li><strong>3. Öz-Değerlendirme Sorusu:</strong> Bu modüldeki tekniği kendi danışan/öğrenci grubunuzda uygularken dikkat edeceğiniz en kritik 2 etik sınır nedir?</li>
+              </ul>
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:6px;border-top:1px dashed #e2e8f0">
+                <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:800;color:#166534;margin:0">
+                  <input type="checkbox" class="mod-chk" data-i="${i}" style="width:auto;margin:0"> ✅ Modül ${i+1} Tamamlandı
+                </label>
+                <a href="${mYt}" target="_blank" rel="noopener" style="font-size:.8rem;font-weight:800;color:#dc2626;text-decoration:none">▶️ Modül Videosunu İzle →</a>
+              </div>
+            </div>
+          </details>`;
+        }).join('');
 
         body.innerHTML = `
           <span class="c-tag" style="background:#dcfce7;color:#166534">✅ ÜYE DERS ODASI AÇIK · TOPLAM ${c.hours}</span>
@@ -278,7 +297,8 @@
           </div>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-            <button type="button" class="btn primary" id="btnPrintCert" style="flex:1;padding:11px">🖨️ Katılım Belgesini &amp; Ders Notunu Yazdır / PDF</button>
+            <button type="button" class="btn" id="btnDlNotes" style="flex:1;padding:11px;background:#f0f9ff;border-color:#7dd3fc;color:#0369a1">📥 Ders Notları &amp; Uygulama Kitapçığı (.doc)</button>
+            <button type="button" class="btn primary" id="btnPrintCert" style="flex:1;padding:11px">🖨️ Katılım Belgesini Yazdır / PDF</button>
           </div>`;
 
         document.getElementById('certNameInput').oninput = (e) => {
@@ -293,6 +313,12 @@
             u.lang = 'tr-TR';
             window.speechSynthesis.speak(u);
           } catch (_) {}
+        };
+        document.getElementById('btnDlNotes').onclick = () => {
+          const modsHtml = (c.modDetails || []).map((m, i) => `<h3>Modül ${i+1} (${m.hours} Saat): ${m.title}</h3><p><strong>Kapsam:</strong> ${m.title} başlığı altında kuramsal çerçeve, vaka analizi, adım adım saha uygulaması ve etik değerlendirme ilkeleri.</p>`).join('');
+          const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${c.title}</title></head><body style="font-family:Calibri,Arial,sans-serif;line-height:1.5"><h1 style="color:#562041">${c.title} (${c.hours})</h1><p><strong>Hedef Kitle:</strong> ${c.target}</p><p><strong>Program Özeti:</strong> ${c.lectureNote}</p><p><strong>Uygulama Materyali:</strong> ${c.practiceMaterial}</p><hr>${modsHtml}<hr><p style="color:#562041"><strong>KapsaRota Akademi</strong> · www.kapsarota.com</p></body></html>`;
+          const blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = c.id + '-ders-notlari.doc'; a.click();
         };
         document.getElementById('btnPrintCert').onclick = () => {
           const nameVal = (document.getElementById('certNameInput').value || '').trim();
