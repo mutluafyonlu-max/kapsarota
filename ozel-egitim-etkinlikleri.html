@@ -64,7 +64,22 @@
     <section class="hero no-print">
       <span class="badge">✨ %100 ÜCRETSİZ &amp; ÖZGÜN · SINIRSIZ YENİLENEN A4 ÇALIŞMA KÂĞITLARI</span>
       <h1>Özel Eğitim &amp; Okul Öncesi Etkinlik Üreticisi</h1>
-      <p>Özel eğitim sınıfları, kaynaştırma öğrencileri ve destek eğitim odaları için tek tıkla yenilenen <strong>8 farklı A4 çalışma kâğıdı</strong>. Öğrenci adını ve BEP hedefini yazın, anında A4 yazdırın veya PDF kaydedin.</p>
+      <p>Özel eğitim sınıfları, kaynaştırma öğrencileri ve destek eğitim odaları için tek tıkla yenilenen <strong>14 farklı A4 çalışma kâğıdı ve Tanıya Göre Kazanım Rehberi</strong>. Öğrenci adını ve BEP hedefini yazın, anında A4 yazdırın veya PDF kaydedin.</p>
+    </section>
+
+        <section class="no-print" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;padding:14px 16px;margin-bottom:14px">
+      <div style="font-weight:900;color:#562041;font-size:.95rem;margin-bottom:8px">🎯 Tanıya Göre Kazanım Odaklı Etkinlik Seçici (Eğlenirken Öğretme Rehberi)</div>
+      <div id="diagTabs" style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px">
+        <button type="button" class="btn" data-diag="osb" style="background:#fdf7fa;color:#562041;border:1px solid #e2c9d8;font-size:.8rem;padding:7px 11px">🧩 Otizm (OSB)</button>
+        <button type="button" class="btn" data-diag="oog" style="background:#f0f9ff;color:#0369a1;border:1px solid #bae6fd;font-size:.8rem;padding:7px 11px">🔤 Disleksi / ÖÖG</button>
+        <button type="button" class="btn" data-diag="dehb" style="background:#fffbeb;color:#92400e;border:1px solid #fde68a;font-size:.8rem;padding:7px 11px">⚡ DEHB / Dikkat</button>
+        <button type="button" class="btn" data-diag="zihin" style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;font-size:.8rem;padding:7px 11px">🌱 Hafif Zihin Yet.</button>
+        <button type="button" class="btn" data-diag="dil" style="background:#faf5ff;color:#6b21a8;border:1px solid #e9d5ff;font-size:.8rem;padding:7px 11px">🗣️ Dil &amp; Konuşma</button>
+        <button type="button" class="btn" data-diag="zep" style="background:#ecfeff;color:#155e75;border:1px solid #a5f3fc;font-size:.8rem;padding:7px 11px">⭐ Özel Yetenek / ZEP</button>
+      </div>
+      <div id="diagBox" style="font-size:.86rem;color:#334155;background:#f8fafc;border-radius:10px;padding:10px 12px;border-left:4px solid #562041">
+        Yukarıdan bir tanı grubu seçtiğinizde <strong>o öğrenciye uygun kazanım önerileri, eğlenerek öğretme ipucu</strong> ve tek tıkla açılan en uygun A4 etkinlikleri burada görünür.
+      </div>
     </section>
 
     <section class="cat-grid no-print" id="catGrid">
@@ -76,6 +91,12 @@
       <button type="button" class="cat-btn" data-type="matematik"><strong>➕ 6. Nesneli Toplama &amp; Çıkarma</strong><span>Görsel destekli temel 4 işlem başlangıcı</span></button>
       <button type="button" class="cat-btn" data-type="rakam"><strong>🔢 7. 1–10 Rakam Yazma &amp; Sayma</strong><span>Kesikli çizgi izleme ve nesne eşleme</span></button>
       <button type="button" class="cat-btn" data-type="yonerge"><strong>📅 8. Yönerge Takip &amp; Zaman</strong><span>1–2 basamaklı yönergeler, günler ve mevsimler</span></button>
+      <button type="button" class="cat-btn" data-type="disleksi"><strong>🔤 9. Disleksi Harf Ayırt Etme</strong><span>b–d, p–q, m–n görsel tarama ve heceleme</span></button>
+      <button type="button" class="cat-btn" data-type="duygu"><strong>😊 10. Duygu &amp; Sosyal Senaryo</strong><span>Otizm &amp; sosyal beceri için duygu eşleştirme</span></button>
+      <button type="button" class="cat-btn" data-type="incemotor"><strong>✂️ 11. İnce Motor &amp; Çizgi Takip</strong><span>Düz, zikzak ve dalgalı kalem/makas yolları</span></button>
+      <button type="button" class="cat-btn" data-type="bellek"><strong>🧠 12. Bellek &amp; Eksik Olanı Bul</strong><span>Kısa süreli görsel bellek güçlendirme</span></button>
+      <button type="button" class="cat-btn" data-type="siniflama"><strong>🧺 13. Gruplama &amp; Sınıflama</strong><span>Meyve, hayvan ve taşıtları kategorilere ayırma</span></button>
+      <button type="button" class="cat-btn" data-type="bingo"><strong>🎲 14. Eğlenerek Öğren Bingo</strong><span>3×3 oyunlaştırılmış sınıf/ev görev kartı</span></button>
     </section>
 
     <section class="toolbar no-print">
@@ -255,8 +276,108 @@
       </div>`;
   }
 
+
+  function renderDisleksi() {
+    const pairs = [['b','d'], ['p','q'], ['m','n'], ['u','ü'], ['o','ö']];
+    const [t1, t2] = pick(pairs);
+    const cells = [];
+    for (let i=0; i<35; i++) cells.push(Math.random() < 0.45 ? t1 : t2);
+    return headerHtml(`🔤 Disleksi Harf Ayırt Etme (${t1.toUpperCase()} – ${t2.toUpperCase()})`, `Tablodaki tüm <strong>"${t1}"</strong> harflerini kırmızıyla daire içine al, <strong>"${t2}"</strong> harflerinin altını maviyle çiz.`) +
+      `<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;border:2px solid #0369a1;border-radius:12px;padding:14px;text-align:center;font-size:2rem;font-weight:900;margin-bottom:14px">${cells.map(x=>`<div style="padding:6px;border:1px solid #e2e8f0;border-radius:8px">${x}</div>`).join('')}</div>
+      <div class="task-box" style="text-align:left"><strong style="color:#562041">🗣️ Sesli Okuma &amp; Ritim Pratiği:</strong><p style="margin:6px 0 0;font-size:1.15rem;letter-spacing:4px;font-weight:800">${t1}a · ${t2}a · ${t1}e · ${t2}e · ${t1}i · ${t2}i · ${t1}o · ${t2}o</p></div>`;
+  }
+
+  function renderDuygu() {
+    const items = shuf([
+      { em:'😊', name:'MUTLU', sc:'Doğum gününde en sevdiğin hediyeyi aldın.' },
+      { em:'😢', name:'ÜZGÜN', sc:'En sevdiğin oyuncağın kırıldı.' },
+      { em:'😠', name:'KIZGIN', sc:'Sırada beklerken biri önüne geçti.' },
+      { em:'😮', name:'ŞAŞKIN', sc:'Kutuyu açınca içinden sürpriz bir kedi çıktı.' },
+      { em:'😨', name:'KORKMUŞ', sc:'Gece aniden elektrikler kesildi.' },
+      { em:'😌', name:'SAKİN', sc:'Derin nefes alıp en sevdiğin müziği dinliyorsun.' }
+    ]);
+    return headerHtml('😊 Duygu Tanıma ve Sosyal Senaryo', 'Her yüz ifadesinin hangi duygu olduğunu söyle ve altındaki duruma göre "Bu durumda ne yapabilirsin?" sorusunu yanıtla.') +
+      `<div class="task-grid">${items.map((x,i)=>`<div class="task-box"><div style="font-size:2.6rem;margin-bottom:4px">${x.em}</div><div style="font-weight:900;color:#562041;margin-bottom:4px">${i+1}. ${x.name}</div><div style="font-size:.86rem;color:#334155">${x.sc}</div></div>`).join('')}</div>`;
+  }
+
+  function renderInceMotor() {
+    return headerHtml('✂️ İnce Motor — Çizgi Takip ve Makas Yolu', 'Soldaki simgeden başlayarak sağdaki hedefe kadar kesikli çizgilerin üzerinden kalemle git (veya makasla dikkatlice kes).') + `
+      <div class="row-box" style="justify-content:space-between;padding:14px 20px"><span style="font-size:1.8rem">🚗</span><svg width="520" height="44"><line x1="8" y1="22" x2="512" y2="22" stroke="#562041" stroke-width="3.5" stroke-dasharray="10 8"/></svg><span style="font-size:1.8rem">🏠</span></div>
+      <div class="row-box" style="justify-content:space-between;padding:14px 20px"><span style="font-size:1.8rem">🐝</span><svg width="520" height="54"><path d="M8 27 Q60 4 110 27 T210 27 T310 27 T410 27 T512 27" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-dasharray="9 7"/></svg><span style="font-size:1.8rem">🌻</span></div>
+      <div class="row-box" style="justify-content:space-between;padding:14px 20px"><span style="font-size:1.8rem">🐰</span><svg width="520" height="54"><polyline points="8,42 70,10 132,42 194,10 256,42 318,10 380,42 442,10 512,42" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="9 7"/></svg><span style="font-size:1.8rem">🥕</span></div>
+      <div class="row-box" style="justify-content:space-between;padding:14px 20px"><span style="font-size:1.8rem">🚀</span><svg width="520" height="54"><polyline points="8,42 80,42 80,12 180,12 180,42 280,42 280,12 380,12 380,42 512,42" fill="none" stroke="#d97706" stroke-width="3.5" stroke-dasharray="9 7"/></svg><span style="font-size:1.8rem">⭐</span></div>`;
+  }
+
+  function renderBellek() {
+    const items = shuf(['🍎','🚗','🐶','⭐','🎈','🏠','🌻','🦋']);
+    let rows = '';
+    for (let r=0; r<4; r++) {
+      const set = shuf(items).slice(0,5);
+      const missIdx = Math.floor(Math.random()*5);
+      const reduced = set.filter((_,i)=>i!==missIdx);
+      rows += `<div class="task-box" style="margin-bottom:10px;text-align:left">
+        <div style="font-weight:800;color:#562041;margin-bottom:6px">${r+1}. Görev — Önce üst sıraya 10 saniye bak, sonra üstü kapatıp eksik olanı çiz:</div>
+        <div style="display:flex;justify-content:space-around;font-size:2rem;padding:6px;background:#f8fafc;border-radius:8px;margin-bottom:6px">${set.join(' ')}</div>
+        <div style="display:flex;justify-content:space-around;font-size:2rem;padding:6px;border:1.5px dashed #562041;border-radius:8px">${reduced.join(' ')} <span class="ans-box" style="width:42px;height:40px">?</span></div>
+      </div>`;
+    }
+    return headerHtml('🧠 Kısa Süreli Bellek & Eksik Olanı Bul', 'Üst sıradaki 5 nesneye 10 saniye dikkatle bak, kâğıtla kapat ve alttaki sırada hangisinin eksik olduğunu bul.') + rows;
+  }
+
+  function renderSiniflama() {
+    const all = shuf(['🍎','🍌','🍓','🍇','🐶','🐱','🐰','🐟','🚗','🚌','✈️','🚲']);
+    return headerHtml('🧺 Gruplama ve Sınıflama', 'Yukarıdaki 12 nesneyi incele; her birini aşağıdaki doğru sepete çiz veya adını yaz.') + `
+      <div class="task-box" style="font-size:2.2rem;letter-spacing:10px;margin-bottom:14px;padding:16px">${all.join(' ')}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="task-box" style="min-height:170px"><strong style="color:#dc2626">🍓 MEYVELER</strong><p style="font-size:.8rem;color:#64748b">(4 nesne)</p></div>
+        <div class="task-box" style="min-height:170px"><strong style="color:#16a34a">🐶 HAYVANLAR</strong><p style="font-size:.8rem;color:#64748b">(4 nesne)</p></div>
+        <div class="task-box" style="min-height:170px"><strong style="color:#2563eb">🚗 TAŞITLAR</strong><p style="font-size:.8rem;color:#64748b">(4 nesne)</p></div>
+      </div>`;
+  }
+
+  function renderBingo() {
+    const tasks = shuf([
+      '👏 5 kez ritmik alkış yap', '🌬️ 3 kez derin nefes al-ver', '⭐ Deftere 3 yıldız çiz',
+      '🔢 1’den 10’a kadar say', '😊 Mutlu yüz ifadesi yap', '🔤 Adının ilk harfini yaz',
+      '🎨 Mavi bir nesne göster', '🗣️ 3 meyve adı söyle', '✋ Sol elini havaya kaldır',
+      '🦁 Aslan gibi kükre (sessiz)', '📏 Uzun bir çizgi çiz', '🏠 Küçük bir ev çiz'
+    ]).slice(0,9);
+    return headerHtml('🎲 Eğlenerek Öğren — Sınıf / Ev Bingo Kartı', 'Yaptığın her eğlenceli görevin kutusunu boya veya yıldız koy! 3 kutuyu yan yana tamamlayınca "BİNGO!" de.') +
+      `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">${tasks.map((t,i)=>`<div class="task-box" style="min-height:110px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:800;font-size:.96rem"><span style="color:#94a3b8;font-size:.75rem;margin-bottom:4px">Görev ${i+1}</span>${t}</div>`).join('')}</div>`;
+  }
+
+  const DIAG_MAP = {
+    osb: { title:'🧩 Otizm Spektrum Bozukluğu (OSB)', goal:'Görsel rutin takibi, duygu tanıma ve nesne sınıflama', tip:'Kısa, net ve görsel yönergeler kullanın; her görev bitiminde somut övgü/yıldız verin.', rec:[['duygu','😊 Duygu & Sosyal Senaryo'],['siniflama','🧺 Gruplama & Sınıflama'],['golge','🌑 Gölge Eşleme'],['yonerge','📅 Yönerge Takip']] },
+    oog: { title:'🔤 Özel Öğrenme Güçlüğü (Disleksi / Diskalkuli)', goal:'Karıştırılan harfleri ayırt etme, görsel algı ve somut işlem', tip:'Renk kodlaması (ör. b=kırmızı, d=mavi) ve ritmik heceleme ile oyunu dersin parçası yapın.', rec:[['disleksi','🔤 Disleksi Harf Ayırt Etme'],['rakam','🔢 1–10 Rakam Yazma'],['matematik','➕ Nesneli İşlemler'],['bellek','🧠 Bellek & Eksik Bul']] },
+    dehb:{ title:'⚡ DEHB / Dikkat Eksikliği', goal:'Görsel tarama, seçici dikkat ve dürtü kontrolü', tip:'5 dakikalık kısa süre oyunları (kum saati/kronometre) ve Bingo ödül kartıyla dikkati canlı tutun.', rec:[['hedef','🎯 Hedef Nesne Bul'],['farkli','👀 Farklı Olanı Bul'],['bingo','🎲 Eğlenerek Öğren Bingo'],['bellek','🧠 Bellek & Eksik Bul']] },
+    zihin:{ title:'🌱 Hafif Düzey Zihinsel Yetersizlik', goal:'Temel kavramlar, ince motor ve günlük yaşam becerileri', tip:'Somut nesnelerden görsele geçin; tek seferde 1 basamaklı yönerge ve bol tekrar kullanın.', rec:[['kavram','📏 Kavram Öğretimi'],['incemotor','✂️ İnce Motor Çizgi'],['rakam','🔢 1–10 Rakam'],['siniflama','🧺 Gruplama']] },
+    dil: { title:'🗣️ Dil ve Konuşma Güçlüğü', goal:'Sözcük dağarcığı, yönerge anlama ve ifade edici dil', tip:'Her görsel hakkında "Bu ne? Ne renk? Ne işe yarar?" şeklinde oyunlaştırılmış sohbet başlatın.', rec:[['yonerge','📅 Yönerge Takip'],['duygu','😊 Duygu & Senaryo'],['siniflama','🧺 Sınıflama'],['bingo','🎲 Eğlenerek Öğren Bingo']] },
+    zep: { title:'⭐ Özel Yetenek / BİLSEM (ZEP)', goal:'Örüntü çözme, görsel-uzamsal algı ve hızlı bellek', tip:'Süre tutarak kendi rekorunu kırma ve kendi örüntüsünü/bulmacasını tasarlama görevi verin.', rec:[['oruntu','🐛 Şekil Örüntüsü'],['bellek','🧠 Bellek & Eksik Bul'],['farkli','👀 Farklı Olanı Bul'],['golge','🌑 Gölge Eşleme']] }
+  };
+
+  document.querySelectorAll('#diagTabs button[data-diag]').forEach(b => {
+    b.onclick = () => {
+      const d = DIAG_MAP[b.dataset.diag];
+      if (!d) return;
+      document.getElementById('inGoal').value = d.goal;
+      document.getElementById('diagBox').innerHTML = `
+        <strong style="color:#562041">${d.title}</strong> — <em>${d.goal}</em>
+        <div style="margin:4px 0 8px">💡 <strong>Eğlenerek Öğretme İpucu:</strong> ${d.tip}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${d.rec.map(([t,lbl])=>`<button type="button" class="btn btn-gold" data-jump="${t}" style="font-size:.78rem;padding:6px 10px">${lbl} Aç →</button>`).join('')}
+        </div>`;
+      document.querySelectorAll('#diagBox button[data-jump]').forEach(jb => {
+        jb.onclick = () => {
+          const targetBtn = document.querySelector(`#catGrid .cat-btn[data-type="${jb.dataset.jump}"]`);
+          if (targetBtn) targetBtn.click();
+        };
+      });
+      render();
+    };
+  });
+
   function render() {
-    const map = { kavram:renderKavram, farkli:renderFarkli, golge:renderGolge, oruntu:renderOruntu, hedef:renderHedef, matematik:renderMatematik, rakam:renderRakam, yonerge:renderYonerge };
+    const map = { kavram:renderKavram, farkli:renderFarkli, golge:renderGolge, oruntu:renderOruntu, hedef:renderHedef, matematik:renderMatematik, rakam:renderRakam, yonerge:renderYonerge, disleksi:renderDisleksi, duygu:renderDuygu, incemotor:renderInceMotor, bellek:renderBellek, siniflama:renderSiniflama, bingo:renderBingo };
     const body = (map[curType] || renderKavram)();
     document.getElementById('sheetArea').innerHTML = body + `<div class="s-foot"><span>KapsaRota · Özel Eğitim &amp; Okul Öncesi Etkinlik Üreticisi</span><span>www.kapsarota.com</span></div>`;
   }
