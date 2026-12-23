@@ -417,8 +417,8 @@
   <main class="wrap">
     <section class="hero">
       <div>
-        <h1>BİLSEM hazırlık: 1, 2 ve 3. sınıf alıştırmaları</h1><div id="kr-bilsem-refresh-date" style="display:inline-flex;align-items:center;gap:6px;margin:6px 0 10px;padding:5px 12px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:.8rem;font-weight:800">🔄 Soru Havuzu Son Yenileme: 22 Aralık 2026 · 23 Beceri · Genişletilmiş Zengin Havuz</div>
-        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>22 farklı beceri alanında özgün görsel, sayısal ve sesli alıştırmalar</strong>, adaptif zorluk, <strong>25 ve 52 soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
+        <h1>BİLSEM hazırlık: 1, 2 ve 3. sınıf alıştırmaları</h1><div id="kr-bilsem-refresh-date" style="display:inline-flex;align-items:center;gap:6px;margin:6px 0 10px;padding:5px 12px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:.8rem;font-weight:800">🔄 Soru Havuzu Son Yenileme: 23 Aralık 2026 · 23 Beceri · 80+ Farklı Soru · Genişletilmiş Zengin Havuz</div>
+        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>22 farklı beceri alanında özgün görsel, sayısal ve sesli alıştırmalar</strong>, adaptif zorluk, <strong>25, 52 ve 80+ soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
 <div class="kr-paths no-print"><a href="bilsem-turkiye-geneli.html">Türkiye geneli BİLSEM denemesi</a></div>
 
         <label class="kr-profile" for="krProfile">Öğrenci profili <select id="krProfile"><option value="A">Profil A (mevcut kayıt)</option><option value="B">Profil B</option><option value="C">Profil C</option></select></label>
@@ -608,6 +608,11 @@
             <h3 style="color:var(--teal);">🎯 Tam Tablet Pratiği (3 Isınma + 49 Soru)</h3>
             <p>Toplam <strong>52 soru</strong>: İlk 3 soru puan dışı ısınma, ardından 49 değerlendirme sorusu. Süre yönetimi ve dikkat dayanıklılığı pratiği.</p>
             <button type="button" class="btn teal" id="btnStartFull" style="margin-top:auto;">52 Soruluk Tam Pratiği Başlat →</button>
+          </div>
+          <div style="border:2px solid #d97706;border-radius:14px;padding:14px;background:#fffbeb;display:flex;flex-direction:column;gap:8px;">
+            <h3 style="color:#92400e;margin:0;">🏆 80 Farklı Soru · Büyük Alıştırma Maratonu</h3>
+            <p style="margin:0;font-size:.9rem;">Toplam <strong>83 soru</strong> (3 ısınma + <strong>80 farklı değerlendirme sorusu</strong>). 23 beceri alanından tekrar etmeyen zengin havuz; seçtiğiniz <strong>Kolay / Orta / Zor / Adaptif</strong> zorluğa göre otomatik uyarlanır.</p>
+            <button type="button" class="btn" id="btnStart80" style="margin-top:auto;background:#b45309;color:#fff;">🚀 80 Farklı Soruluk Maratonu Başlat →</button>
           </div>
         </div>
       </div>
@@ -2214,9 +2219,16 @@
       simQueue = [];
       simWarmup = warmupCount || 0;
       const order=shuffle(TOPIC_KEYS.filter(t=>!['auditory','listening'].includes(t)));
+      const seenSim = new Set();
       for (let i = 0; i < totalQ; i++) {
         const tk = onlyTopic || order[i % order.length];
-        simQueue.push(GENERATORS[tk](effectiveLevel(tk)));
+        let q = null;
+        for (let tries = 0; tries < 10; tries++) {
+          const cand = GENERATORS[tk](effectiveLevel(tk));
+          const sig = tk + '|' + (cand.stimulus || '').slice(0, 240) + '|' + (cand.prompt || '');
+          if (!seenSim.has(sig) || tries === 9) { seenSim.add(sig); q = cand; break; }
+        }
+        simQueue.push(q);
       }
       simQueue = shuffle(simQueue);
       simIdx = 0;
@@ -2481,6 +2493,7 @@
     $('btnRandomTopic').onclick = () => { if(simActive) return; stopCoach(); loadPractice(pick(TOPIC_KEYS)); };
     $('btnStartMini').onclick = () => startSim(25, 0);
     $('btnStartFull').onclick = () => startSim(52, 3);
+    if($('btnStart80')) $('btnStart80').onclick = () => startSim(83, 3);
     $('btnAbortSim').onclick = () => finishSim(true);
     $('btnSimRetry').onclick = () => { $('simResult').style.display = 'none'; $('simIntro').style.display = 'block'; };
     if ($('btnEyeCare')) $('btnEyeCare').onclick = () => document.body.classList.toggle('eye-care');
