@@ -66,8 +66,15 @@
       <h1>Öğrenci Akademik Gelişim, Sınav Kaygısı ve Yeniden Yükseliş Merkezi</h1>
       <p>Sınav kaygısı yaşayan, dikkatini yönetmekte zorlanan veya <strong>daha önce dersleri iyi olup bu yıl başarısı düşen öğrenciler</strong> için psikolojik danışman uygulayıcı kılavuzu, interaktif dikkat oyunları, 20 öğrenci çalışma formu ve veli rehberleri.</p>
       <div class="hbtns no-print">
-        <button type="button" class="btn gold" id="btnDlForms">📥 20 Çalışma Formu Kitapçığı (.doc)</button>
+        <button type="button" class="btn gold" id="btnDlForms">📥 20 Çalışma Formu (.doc)</button>
+        <button type="button" class="btn" id="btnDlVeliBrosur" style="background:#fdf7fa;color:#562041;border-color:#fbbf24">📄 Veli Broşürü A4 (.doc)</button>
+        <button type="button" class="btn" id="btnDlCepKarti" style="background:#f0f9ff;color:#0369a1;border-color:#7dd3fc">🪪 Sınav Anı Cep Kartı (.doc)</button>
         <button type="button" class="btn" onclick="window.print()">🖨️ Tüm Programı Yazdır / PDF</button>
+      </div>
+      <div class="no-print" style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;background:rgba(255,255,255,.12);padding:10px 12px;border-radius:14px">
+        <input type="text" id="fStuName" placeholder="Öğrenci Adı / Kodu (Örn: 8A-12)" style="padding:8px 10px;border-radius:9px;border:0;font:inherit;font-size:.86rem">
+        <input type="text" id="fStuClass" placeholder="Sınıf (Örn: 8/A · LGS)" style="padding:8px 10px;border-radius:9px;border:0;font:inherit;font-size:.86rem">
+        <input type="text" id="fCounselor" placeholder="Psikolojik Danışman Adı" style="padding:8px 10px;border-radius:9px;border:0;font:inherit;font-size:.86rem">
       </div>
     </section>
 
@@ -100,6 +107,8 @@
             </tbody>
           </table>
         </div>
+        <h3>📂 8 Oturumluk Saha Uygulama Kartları (Tıklayıp Oturum Planını Açın)</h3>
+        <div id="sessionCards" style="margin-bottom:14px"></div>
         <h3>İnteraktif Öğrenci Başlangıç Öz-Değerlendirme Formu (0–10)</h3>
         <div id="selfEvalWrap"></div>
         <button type="button" class="btn brand no-print" id="btnCopyEval" style="margin-top:8px">📋 Değerlendirme Sonuçlarını Kopyala</button>
@@ -415,6 +424,73 @@
   const updVeli = () => $('veliCnt').textContent = document.querySelectorAll('.v-chk:checked').length;
   document.querySelectorAll('.v-chk').forEach(c => c.onchange = updVeli);
   $('btnVeliReset').onclick = () => { document.querySelectorAll('.v-chk').forEach(c => c.checked = false); updVeli(); };
+
+  // Saha 8 Oturum Kartları + Otomatik Kayıt
+  const SESSIONS = [
+    { no:1, t:'Öğrenciyi Tanıma & Kaygı Kaynağı', q:'Sınav başlamadan önce aklından ilk ne geçiyor? Evde yapıp denemede kaçırdığın oluyor mu?', act:'0–10 Başlangıç Öz-Değerlendirme Formunu birlikte doldur.', hw:'1 hafta boyunca her deneme öncesi/sonrası kaygı puanını (0–10) not et.' },
+    { no:2, t:'Bedensel Belirtiler & 4-6 Nefes', q:'Heyecanlandığında bedeninde ilk neresi sinyal veriyor (kalp, mide, eller)?', act:'Odada 4 tur 4-6 nefes + omuz/çene gevşetme provası yap.', hw:'Her akşam uyumadan önce ve ders öncesi 2 dk 4-6 nefes uygula.' },
+    { no:3, t:'Olumsuz Düşünceler & Düşünce Dedektifi', q:'Zor bir soru görünce içinden kendine hangi cümleyi söylüyorsun?', act:'3 kaygılı düşünceyi tahtada/kâğıtta gerçekçi kanıtla dönüştür.', hw:'Düşünce Dedektifi tablosuna hafta boyunca 3 gerçek örnek yaz.' },
+    { no:4, t:'Dikkat, Odaklanma & DUR Tekniği', q:'Ders çalışırken dikkatin en çok kaçıncı dakikada ve neyle dağılıyor?', act:'Harf Avı (5 dk) + Zihinsel Park Alanı kâğıdı + DUR tekniği provası.', hw:'Telefonu başka odaya koyup 25+5 dk 3 oturumda Zihinsel Park Alanı kullan.' },
+    { no:5, t:'Yanlış Yapma Korkusu & Yanlış Kutusu', q:'Bir denemede yanlış sayısı artınca o günün nasıl geçiyor?', act:'Son denemenin 5 yanlışını 6 Hata Türüne göre birlikte sınıflandır.', hw:'Evde Yanlış Kutusu oluştur, 1-3-7 gün tekrar sistemini başlat.' },
+    { no:6, t:'Sınav Stratejileri & 3 Renkli Turlama', q:'Bir soruda takıldığında ne kadar süre harcıyorsun?', act:'10 soruluk mini testte Soru Kökü Avcısı + 3 Renkli Turlama uygula.', hw:'Hafta sonu denemesinde sayfa sonu kodlama + turlama stratejisini dene.' },
+    { no:7, t:'Kademeli Sınav Provası & Kurtarma Kartı', q:'Sınav anında panik gelir gibi olursa ilk 10 saniyede ne yapacaksın?', act:'15 dakikalık süreli mini prova + Sınav Anı Kurtarma Cep Kartını hazırla.', hw:'Kurtarma kartını çalışma masasına koy ve 1 tam branş denemesi çöz.' },
+    { no:8, t:'6 Haftalık Karne & Sürdürülebilir Plan', q:'İlk görüşmeden bugüne sende en çok ne değişti?', act:'1. hafta ve güncel 6 beceri karnesini karşılaştır, güçlü yönleri kutla.', hw:'Kendi kişisel 55 dakikalık rutinini sınav gününe kadar sürdür.' }
+  ];
+  const NOTE_KEY = 'kr_akg_notes_v1';
+  const savedNotes = (() => { try { return JSON.parse(localStorage.getItem(NOTE_KEY) || '{}'); } catch(_) { return {}; } })();
+  $('sessionCards').innerHTML = SESSIONS.map(x => `
+    <details style="border:1.5px solid #e2e8f0;border-radius:12px;margin-bottom:7px;background:#fff">
+      <summary style="padding:9px 12px;cursor:pointer;font-weight:800;font-size:.88rem;color:#562041;background:#fdf7fa">Oturum ${x.no}: ${x.t}</summary>
+      <div style="padding:10px 12px;font-size:.85rem;color:#334155">
+        <div><strong>🗣️ Görüşme Sorusu:</strong> ${x.q}</div>
+        <div style="margin-top:4px"><strong>🎯 Odada Uygulama (10 dk):</strong> ${x.act}</div>
+        <div style="margin-top:4px"><strong>📌 Haftalık Ev Görevi:</strong> ${x.hw}</div>
+        <textarea data-sn="${x.no}" placeholder="Danışman oturum notu (yalnızca bu cihazda saklanır)..." style="width:100%;margin-top:8px;padding:7px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:.83rem;min-height:54px">${(savedNotes[x.no] || '').replace(/</g,'&lt;')}</textarea>
+      </div>
+    </details>`).join('');
+  $('sessionCards').querySelectorAll('textarea[data-sn]').forEach(ta => {
+    ta.oninput = () => { savedNotes[ta.dataset.sn] = ta.value; try { localStorage.setItem(NOTE_KEY, JSON.stringify(savedNotes)); } catch(_){} };
+  });
+
+  // Veli Broşürü A4 (.doc)
+  $('btnDlVeliBrosur').onclick = () => {
+    const cName = ($('fCounselor').value || 'Okul Rehberlik ve Psikolojik Danışma Servisi').trim();
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>Veli Broşürü</title></head><body style="font-family:Calibri,Arial,sans-serif;line-height:1.45;color:#0f172a">
+      <h1 style="color:#562041;border-bottom:3px solid #562041;padding-bottom:6px;margin-bottom:8px">Evde Verimli Çalışma ve Sınav Kaygısı Yönetimi — Veli Rehberi</h1>
+      <p><strong>Değerli Velimiz,</strong> çocuğunuzun sınav sürecinde en büyük gücü, sonucundan bağımsız olarak yanında olduğunuzu hissetmesidir.</p>
+      <h3 style="color:#0369a1">1. Evde Altın Çalışma Düzeni</h3>
+      <ul><li><strong>25 + 5 Kuralı:</strong> 25 dk odaklanmış çalışma + 5 dk ekransız mola.</li><li><strong>Telefon Park Alanı:</strong> Çalışma sırasında telefon başka odada durmalıdır.</li><li><strong>Düzenli Uyku:</strong> 13–18 yaş için günde 8–10 saat uyku hafızayı kalıcı kılar.</li></ul>
+      <h3 style="color:#0369a1">2. Kaygı Anında Doğru İletişim</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:10pt"><tr style="background:#f1f5f9"><th style="border:1px solid #94a3b8;padding:6px">Kaçınılması Gereken</th><th style="border:1px solid #94a3b8;padding:6px">Destekleyici İfade</th></tr>
+      <tr><td style="border:1px solid #94a3b8;padding:6px">"Kaç net yaptın? Arkadaşın kaç yapmış?"</td><td style="border:1px solid #94a3b8;padding:6px">"Sınavın nasıl geçti? Kendi gelişimini nasıl görüyorsun?"</td></tr>
+      <tr><td style="border:1px solid #94a3b8;padding:6px">"Heyecan yapma artık, çalışıp bunu mu yaptın?"</td><td style="border:1px solid #94a3b8;padding:6px">"Çabanı görüyorum, yanlışlarına birlikte bakıp çözüm bulabiliriz."</td></tr></table>
+      <h3 style="color:#0369a1">3. Evde 10 Dakikalık Aile Etkinliği</h3>
+      <p><strong>3 dk</strong> Duygu paylaşımı → <strong>2 dk</strong> Birlikte yavaş nefes → <strong>3 dk</strong> Yarın için 1 küçük çözüm → <strong>2 dk</strong> Olumlu kapanış.</p>
+      <hr><p style="font-size:9.5pt;color:#562041"><strong>${cName}</strong> · KapsaRota Rehberlik Servisi · www.kapsarota.com</p></body></html>`;
+    const blob = new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'KapsaRota-Veli-Brosuru-Sinav-Kaygisi.doc'; a.click();
+  };
+
+  // Sınav Anı Kurtarma Cep Kartı (.doc)
+  $('btnDlCepKarti').onclick = () => {
+    const stu = ($('fStuName').value || 'Öğrenci').trim();
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>Sınav Anı Cep Kartı</title></head><body style="font-family:Calibri,Arial,sans-serif">
+      <div style="border:3px dashed #562041;padding:18px;max-width:440px;margin:10px auto;background:#fdf7fa">
+        <h2 style="color:#562041;text-align:center;margin:0 0 8px">🛡️ SINAV ANI KURTARMA KARTI</h2>
+        <p style="text-align:center;margin:0 0 10px;font-size:10pt"><strong>${stu}</strong> — Kendime Hatırlatmalarım</p>
+        <ul style="font-size:10.5pt;line-height:1.6">
+          <li>Heyecanlanmam başarısız olacağım anlamına gelmez.</li>
+          <li>Her soruyu ilk turda çözmek zorunda değilim; turlayıp dönebilirim.</li>
+          <li>Bir yanlış bütün sınavımı belirlemez.</li>
+          <li><strong>DUR Tekniği:</strong> Kalemi bırak → 4 sn nefes al, 6 sn ver → Sadece önündeki soruya dön!</li>
+          <li><strong>Ben sınav sonucumdan daha fazlasıyım.</strong></li>
+        </ul>
+        <p style="text-align:center;font-size:9pt;color:#562041;margin:8px 0 0">KapsaRota · www.kapsarota.com</p>
+      </div></body></html>`;
+    const blob = new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'KapsaRota-Sinav-Ani-Kurtarma-Cep-Karti.doc'; a.click();
+  };
+
 })();
 </script>
 </body>
