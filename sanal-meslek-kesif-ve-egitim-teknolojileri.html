@@ -38,6 +38,15 @@
     .bar-row{margin-bottom:8px;font-size:.84rem}
     .bar-track{height:9px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin-top:3px}
     .bar-fill{height:100%;background:linear-gradient(90deg,#fbbf24,#38bdf8);border-radius:999px}
+    .vr-overlay{position:fixed;inset:0;background:#000;z-index:9999;display:none;flex-direction:column}
+    .vr-overlay.open{display:flex}
+    .vr-top{background:rgba(15,23,42,.92);color:#fff;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;font-size:.82rem;border-bottom:1px solid rgba(56,189,248,.35)}
+    .vr-eyes{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#000;overflow:hidden;position:relative}
+    .vr-eyes.mono{grid-template-columns:1fr}
+    .vr-eye{position:relative;overflow:hidden;border:2px solid #1e293b;border-radius:18px;background:radial-gradient(circle at 50% 45%,#1e1b4b,#0f172a 70%)}
+    .vr-pano{position:absolute;inset:-40px -120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;color:#fff;transition:transform .08s linear;background-image:radial-gradient(rgba(56,189,248,.18) 1px,transparent 1px);background-size:28px 28px}
+    .vr-reticle{position:absolute;top:50%;left:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid #fbbf24;border-radius:999px;pointer-events:none;opacity:.75}
+    .vr-hud{background:rgba(15,23,42,.78);border:1.5px solid rgba(56,189,248,.55);border-radius:16px;padding:14px 16px;max-width:300px;backdrop-filter:blur(6px)}
   </style>
 </head>
 <body>
@@ -99,6 +108,21 @@
       <div id="quizRes" style="margin-top:12px"></div>
     </section>
   </main>
+
+  <!-- VR GÖZLÜK (STEREOSKOPİK ÇİFT EKRAN + JİROSKOP) OVERLAY -->
+  <div class="vr-overlay" id="vrOverlay">
+    <div class="vr-top">
+      <strong id="vrTopTitle">🥽 VR Gözlük Modu (Cardboard / Telefon VR)</strong>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn" id="btnVrModeToggle" style="padding:5px 10px;font-size:.76rem">👁️ Tek / Çift Ekran</button>
+        <button type="button" class="btn gold" id="btnVrExit" style="padding:5px 10px;font-size:.76rem">✕ VR'dan Çık</button>
+      </div>
+    </div>
+    <div class="vr-eyes" id="vrEyes">
+      <div class="vr-eye"><div class="vr-pano" id="vrPanoL"></div><div class="vr-reticle"></div></div>
+      <div class="vr-eye" id="vrEyeR"><div class="vr-pano" id="vrPanoR"></div><div class="vr-reticle"></div></div>
+    </div>
+  </div>
 
 <script>
 (() => {
@@ -178,6 +202,7 @@
         <div>
           <span class="badge" style="margin-bottom:6px">🥽 360° SANAL MESLEK SİMÜLASYONU</span>
           <h3 style="margin:0;font-size:1.4rem;color:#fbbf24">${j.icon} ${j.name}</h3>
+          <button type="button" class="btn gold" id="btnLaunchVR" style="margin-top:8px">🥽 VR Gözlük Modunda Aç (Çift Ekran + Jiroskop)</button>
           <div style="font-size:.86rem;color:#cbd5e1;margin-top:4px">🎓 <strong>Eğitim Yolu:</strong> ${j.path} &nbsp;|&nbsp; 🤖 <strong>Gelecek &amp; YZ:</strong> ${j.aiImpact}</div>
         </div>
       </div>
@@ -202,7 +227,63 @@
         document.getElementById('vrFeedback').textContent = '✅ Harika profesyonel yaklaşım! Bu meslekte soğukkanlı analiz ve ekip koordinasyonu en kritik beceridir.';
       };
     });
+
+    const launchBtn = document.getElementById('btnLaunchVR');
+    if (launchBtn) launchBtn.onclick = () => openVRMode(j);
   }
+
+  let vrActive = false, vrX = 0, vrY = 0, vrDragging = false, lastX = 0, lastY = 0;
+  function updateVrTransform() {
+    const t = `translate(${vrX}px, ${vrY}px)`;
+    const pL = document.getElementById('vrPanoL'), pR = document.getElementById('vrPanoR');
+    if (pL) pL.style.transform = t;
+    if (pR) pR.style.transform = t;
+  }
+  function onGyro(e) {
+    if (!vrActive) return;
+    const g = e.gamma || 0, b = e.beta || 0;
+    vrX = Math.max(-95, Math.min(95, g * 2.2));
+    vrY = Math.max(-45, Math.min(45, (b - 45) * 1.2));
+    updateVrTransform();
+  }
+  function openVRMode(j) {
+    vrActive = true; vrX = 0; vrY = 0;
+    document.getElementById('vrTopTitle').textContent = `🥽 VR Gözlük: ${j.icon} ${j.name} (Başını veya ekranı çevir)`;
+    const hud = `<div class="vr-hud"><div style="font-size:2rem;margin-bottom:4px">${j.icon}</div><strong style="color:#fbbf24;font-size:1rem;display:block;margin-bottom:6px">${j.name}</strong><p style="margin:0 0 8px;font-size:.78rem;color:#e2e8f0">${j.scene}</p><div style="font-size:.74rem;color:#7dd3fc;border-top:1px solid rgba(255,255,255,.15);padding-top:6px"><strong>⚡ Kriz:</strong> ${j.crisis}</div></div>`;
+    document.getElementById('vrPanoL').innerHTML = hud;
+    document.getElementById('vrPanoR').innerHTML = hud;
+    document.getElementById('vrOverlay').classList.add('open');
+    document.documentElement.requestFullscreen?.().catch?.(()=>{});
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(r => { if (r === 'granted') window.addEventListener('deviceorientation', onGyro); }).catch(()=>{});
+    } else {
+      window.addEventListener('deviceorientation', onGyro);
+    }
+    updateVrTransform();
+  }
+  document.getElementById('btnVrExit').onclick = () => {
+    vrActive = false;
+    window.removeEventListener('deviceorientation', onGyro);
+    document.getElementById('vrOverlay').classList.remove('open');
+    if (document.fullscreenElement) document.exitFullscreen?.().catch?.(()=>{});
+  };
+  document.getElementById('btnVrModeToggle').onclick = () => {
+    const eyes = document.getElementById('vrEyes');
+    const rEye = document.getElementById('vrEyeR');
+    const isMono = eyes.classList.toggle('mono');
+    rEye.style.display = isMono ? 'none' : 'block';
+  };
+  const vrEyesEl = document.getElementById('vrEyes');
+  vrEyesEl.onpointerdown = e => { vrDragging = true; lastX = e.clientX; lastY = e.clientY; };
+  window.addEventListener('pointerup', () => vrDragging = false);
+  window.addEventListener('pointermove', e => {
+    if (!vrActive || !vrDragging) return;
+    vrX = Math.max(-100, Math.min(100, vrX + (e.clientX - lastX) * 0.7));
+    vrY = Math.max(-50, Math.min(50, vrY + (e.clientY - lastY) * 0.7));
+    lastX = e.clientX; lastY = e.clientY;
+    updateVrTransform();
+  });
+
 
   document.getElementById('jobGrid').innerHTML = JOBS.map(j => `
     <button type="button" class="job-card" data-id="${j.id}">
