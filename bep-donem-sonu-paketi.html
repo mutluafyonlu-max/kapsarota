@@ -103,6 +103,169 @@ footer a{color:#fff;text-decoration:underline}
     </div>
   </section>
 
+  
+  <section class="sec" id="bep-tam-paket" style="background:#fdf7fa;border-top:2px solid #e2c9d8;border-bottom:2px solid #e2c9d8;padding:24px 14px">
+    <div style="max-width:1040px;margin:0 auto;background:#fff;border:1.5px solid #cbd5e1;border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(86,32,65,.08)">
+      <span style="display:inline-block;background:#faeef4;color:#562041;padding:3px 11px;border-radius:999px;font-size:.76rem;font-weight:800;margin-bottom:8px">✨ OKUL ÖNCESİNDEN 12. SINIFA · HAZIR AMAÇLI · 4'LÜ DÖNEM SONU WORD PAKETİ</span>
+      <h2 style="margin:0 0 6px;color:#562041;font-size:1.3rem">BEP Dönem Sonu Dosyanız Hazır — Amaçlar Yazılı, Siz İşaretleyin!</h2>
+      <p style="margin:0 0 14px;color:#475569;font-size:.9rem">Sınıf ve dersi seçin; amaçlar otomatik gelsin. Yalnızca <strong>Yapıyor / Yardımla Yapıyor / Henüz Yapamıyor</strong> seçeneğini işaretleyip 2. dönem amaçlarıyla birlikte Word (`.doc`) olarak indirin.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px">
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:800;color:#475569;margin-bottom:4px">Kademe &amp; Sınıf</label>
+          <select id="bpGrade" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit">
+            <option value="bep-data-okuloncesi.json|0">Okul Öncesi</option>
+            <option value="bep-data-ilkokul.json|1">1. Sınıf</option>
+            <option value="bep-data-ilkokul.json|2">2. Sınıf</option>
+            <option value="bep-data-ilkokul.json|3">3. Sınıf</option>
+            <option value="bep-data-ilkokul.json|4">4. Sınıf</option>
+            <option value="bep-data-ortaokul.json|5" selected>5. Sınıf</option>
+            <option value="bep-data-ortaokul.json|6">6. Sınıf</option>
+            <option value="bep-data-ortaokul.json|7">7. Sınıf</option>
+            <option value="bep-data-ortaokul.json|8">8. Sınıf</option>
+            <option value="bep-data-lise.json|9">9. Sınıf</option>
+            <option value="bep-data-lise.json|10">10. Sınıf</option>
+            <option value="bep-data-lise.json|11">11. Sınıf</option>
+            <option value="bep-data-lise.json|12">12. Sınıf</option>
+            <option value="bep-data-ozelegitim.json|oe1">Özel Eğitim Sınıfı (1. Kademe)</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:800;color:#475569;margin-bottom:4px">Ders / Gelişim Alanı</label>
+          <select id="bpSubj" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit"></select>
+        </div>
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:800;color:#475569;margin-bottom:4px">Öğrenci Adı / Kodu</label>
+          <input id="bpStu" value="Öğrenci Adı / Kodu" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit">
+        </div>
+        <div>
+          <label style="display:block;font-size:.78rem;font-weight:800;color:#475569;margin-bottom:4px">Okul Adı</label>
+          <input id="bpSch" value="T.C. ... Okulu Müdürlüğü" style="width:100%;padding:9px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit">
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;max-height:360px;overflow-y:auto;border:1px solid #cbd5e1;border-radius:12px;margin-bottom:14px">
+        <table style="width:100%;border-collapse:collapse;font-size:.86rem;margin:0">
+          <thead style="position:sticky;top:0;background:#f1f5f9">
+            <tr>
+              <th style="padding:8px;border:1px solid #cbd5e1;text-align:left">1. Dönem Amacı (KDA)</th>
+              <th style="padding:8px;border:1px solid #cbd5e1;width:185px">Değerlendirme</th>
+              <th style="padding:8px;border:1px solid #cbd5e1;text-align:left">2. Dönem Amaç Önerisi</th>
+            </tr>
+          </thead>
+          <tbody id="bpBody"><tr><td colspan="3" style="padding:12px">Amaçlar yükleniyor...</td></tr></tbody>
+        </table>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px">
+        <button type="button" id="bpDlEval" style="padding:10px 12px;border-radius:11px;border:0;background:#562041;color:#fff;font-weight:800;cursor:pointer">📋 1. İşaretlemeli Değerlendirme (.doc)</button>
+        <button type="button" id="bpDlTutanak" style="padding:10px 12px;border-radius:11px;border:1.5px solid #562041;background:#fdf7fa;color:#562041;font-weight:800;cursor:pointer">🤝 2. BEP Tutanağı &amp; Veli Daveti (.doc)</button>
+        <button type="button" id="bpDlVeli" style="padding:10px 12px;border-radius:11px;border:1.5px solid #0284c7;background:#f0f9ff;color:#0369a1;font-weight:800;cursor:pointer">💛 3. Kırmayan Veli Bilgilendirme (.doc)</button>
+        <button type="button" id="bpDlDeo" style="padding:10px 12px;border-radius:11px;border:1.5px solid #16a34a;background:#f0fdf4;color:#166534;font-weight:800;cursor:pointer">🏫 4. DEO Dönem Sonu Raporu (.doc)</button>
+      </div>
+    </div>
+  </section>
+  <script>
+  (() => {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const cache = {};
+    let curGoals = [];
+
+    function dlWord(filename, title, bodyHtml) {
+      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4;margin:15mm}body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#0f172a}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid #64748b;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1f5f9;color:#562041}</style></head><body>${bodyHtml}<p style="font-size:9pt;color:#64748b;margin-top:16px">KapsaRota BEP Dönem Sonu Paketi · www.kapsarota.com</p></body></html>`;
+      const blob = new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
+    }
+
+    function nextTermSuggestion(status, uda) {
+      if (status === 'Yapıyor') return 'Kazanım bağımsız düzeyde pekiştirilerek bir üst basamağa geçilir.';
+      if (status === 'Yardımla Yapıyor') return 'İpucu silikleştirilerek bağımsız uygulama çalışmalarına devam edilir.';
+      return 'Görsel/somut uyarlama ile 2. dönemde öncelikli destek hedefi olarak sürdürülür.';
+    }
+
+    function renderRows() {
+      $('bpBody').innerHTML = curGoals.slice(0, 14).map((g, i) => `
+        <tr>
+          <td style="padding:7px;border:1px solid #cbd5e1"><strong>${g[0]}:</strong> ${g[2] || g[1]}</td>
+          <td style="padding:7px;border:1px solid #cbd5e1">
+            <select class="bp-st" data-i="${i}" style="width:100%;padding:5px;border-radius:7px;border:1px solid #cbd5e1;font:inherit;font-size:.82rem">
+              <option value="Yapıyor">✅ Yapıyor</option>
+              <option value="Yardımla Yapıyor" selected>🟡 Yardımla Yapıyor</option>
+              <option value="Henüz Yapamıyor">🔴 Henüz Yapamıyor</option>
+            </select>
+          </td>
+          <td style="padding:7px;border:1px solid #cbd5e1;font-size:.82rem;color:#334155" id="bp_n_${i}">${nextTermSuggestion('Yardımla Yapıyor', g[1])}</td>
+        </tr>`).join('');
+      document.querySelectorAll('.bp-st').forEach(sel => {
+        sel.onchange = () => {
+          const i = Number(sel.dataset.i);
+          $('bp_n_' + i).textContent = nextTermSuggestion(sel.value, curGoals[i][1]);
+        };
+      });
+    }
+
+    async function loadGrade() {
+      const [file, gKey] = $('bpGrade').value.split('|');
+      try {
+        if (!cache[file]) { const r = await fetch(file); cache[file] = await r.json(); }
+        const gObj = cache[file][gKey] || {};
+        const subjs = Object.keys(gObj);
+        $('bpSubj').innerHTML = subjs.map(x => `<option value="${x}">${x}</option>`).join('');
+        curGoals = gObj[subjs[0]] || [];
+        renderRows();
+      } catch (e) { $('bpBody').innerHTML = '<tr><td colspan="3" style="padding:10px">Veri yüklenemedi.</td></tr>'; }
+    }
+
+    $('bpGrade').onchange = loadGrade;
+    $('bpSubj').onchange = () => {
+      const [file, gKey] = $('bpGrade').value.split('|');
+      curGoals = (cache[file] && cache[file][gKey] && cache[file][gKey][$('bpSubj').value]) || [];
+      renderRows();
+    };
+
+    $('bpDlEval').onclick = () => {
+      const rows = curGoals.slice(0, 14).map((g, i) => {
+        const st = document.querySelector(`.bp-st[data-i="${i}"]`)?.value || 'Yardımla Yapıyor';
+        return `<tr><td>${i+1}</td><td><strong>${g[0]}:</strong> ${g[2] || g[1]}</td><td>${st}</td><td>${nextTermSuggestion(st, g[1])}</td></tr>`;
+      }).join('');
+      dlWord('BEP-Donem-Sonu-Isaretlemeli-Degerlendirme.doc', 'BEP Dönem Sonu Değerlendirme',
+        `<h2 style="text-align:center;color:#562041">${$('bpSch').value}<br>BEP 1. DÖNEM SONU DEĞERLENDİRME VE 2. DÖNEM AMAÇ TABLOSU</h2>
+        <p><strong>Öğrenci:</strong> ${$('bpStu').value} &nbsp;|&nbsp; <strong>Sınıf:</strong> ${$('bpGrade').selectedOptions[0].text} &nbsp;|&nbsp; <strong>Ders:</strong> ${$('bpSubj').value}</p>
+        <table><tr><th>#</th><th>1. Dönem Amacı</th><th>Düzey</th><th>2. Dönem Amaç Önerisi</th></tr>${rows}</table>`);
+    };
+
+    $('bpDlTutanak').onclick = () => {
+      dlWord('BEP-Birimi-Toplanti-Tutanagi-ve-Veli-Daveti.doc', 'BEP Toplantı Tutanağı',
+        `<h2 style="text-align:center;color:#562041">${$('bpSch').value}<br>BEP GELİŞTİRME BİRİMİ DÖNEM SONU TOPLANTI TUTANAĞI &amp; VELİ DAVETİ</h2>
+        <p><strong>Öğrenci:</strong> ${$('bpStu').value} (${$('bpGrade').selectedOptions[0].text}) &nbsp;|&nbsp; <strong>Tarih:</strong> ..../..../202...</p>
+        <h3>Gündem ve Kararlar</h3>
+        <ol><li>1. dönem BEP amaçlarının gerçekleşme düzeyleri incelenmiştir.</li><li>Destekleyici eğitim materyalleri ve sınav uyarlamalarının 2. dönemde sürdürülmesine karar verilmiştir.</li><li>Veli ile düzenli iş birliği ve ev destek etkinlikleri planlanmıştır.</li></ol>
+        <hr><h3>VELİ TOPLANTI DAVET YAZISI</h3>
+        <p>Sayın Velimiz, çocuğunuzun 1. dönem gelişimini değerlendirmek ve 2. dönem hedeflerini birlikte planlamak üzere ..../..../202... tarihinde saat ......'da okulumuzda yapılacak BEP Geliştirme Birimi toplantısına katılımınızı rica ederiz.</p>`);
+    };
+
+    $('bpDlVeli').onclick = () => {
+      dlWord('BEP-Kirmayan-Veli-Bilgilendirme-Yazisi.doc', 'Veli Bilgilendirme Yazısı',
+        `<h2 style="text-align:center;color:#562041">${$('bpSch').value}<br>1. DÖNEM GELİŞİM VE VELİ BİLGİLENDİRME MEKTUBU</h2>
+        <p><strong>Değerli Velimiz,</strong></p>
+        <p>Sevgili <strong>${$('bpStu').value}</strong>, bu dönem boyunca sınıf içinde gösterdiği çaba ve öğrenme isteğiyle bizleri mutlu etti. Her çocuğun öğrenme hızı ve güçlü yönleri kendine özeldir.</p>
+        <p><strong>Bu Dönem Öne Çıkan Güçlü Yönleri:</strong> Görsel ve somut materyallerle çalışırken ilgisi yüksek, olumlu geri bildirim aldığında motivasyonu hızla artıyor.</p>
+        <p><strong>2. Dönem Birlikte Destekleyeceğimiz Alanlar:</strong> Kısa ve keyifli günlük tekrarlarla bağımsız çalışma alışkanlığını birlikte güçlendireceğiz. Tatil sürecinde baskı yapmadan, çabasını takdir ederek yanında olmanız en büyük desteğimizdir.</p>
+        <p><em>Güzel ve dinlendirici bir tatil dileriz.</em></p>`);
+    };
+
+    $('bpDlDeo').onclick = () => {
+      dlWord('DEO-Donem-Sonu-Degerlendirme-Raporu.doc', 'DEO Dönem Sonu Raporu',
+        `<h2 style="text-align:center;color:#562041">${$('bpSch').value}<br>DESTEK EĞİTİM ODASI (DEO) DÖNEM SONU DEĞERLENDİRME RAPORU</h2>
+        <p><strong>Öğrenci:</strong> ${$('bpStu').value} (${$('bpGrade').selectedOptions[0].text}) &nbsp;|&nbsp; <strong>Ders:</strong> ${$('bpSubj').value}</p>
+        <p>Öğrencimiz 1. dönem boyunca Destek Eğitim Odasında birebir eğitim almış; BEP hedefleri doğrultusunda görsel/somut materyallerle desteklenmiştir. Bireysel dikkat süresi ve derse katılımında olumlu ilerleme gözlenmiş olup 2. dönemde destek eğitim odası uygulamasının devamı uygun görülmektedir.</p>`);
+    };
+
+    loadGrade();
+  })();
+  </script>
+
   <section class="sec" id="degerlendirme">
     <div class="wrap">
       <div class="card">
