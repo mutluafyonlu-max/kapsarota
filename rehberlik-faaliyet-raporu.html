@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rehberlik Servisi Faaliyet Raporu Taslağı (Boş + Örnek Doldurulmuş Word / PDF) | KapsaRota</title>
+  <meta name="description" content="Okul rehberlik servisleri için ücretsiz, resmî formata uygun Rehberlik Servisi Faaliyet Raporu oluşturucu: Boş şablon, 5 hazır doldurulmuş örnek, tek tıkla Word (.doc) ve A4 PDF çıktı.">
+  <link rel="canonical" href="https://www.kapsarota.com/rehberlik-faaliyet-raporu.html">
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--line:#cbd5e1;--ink:#0f172a;--muted:#475569;--brand:#562041;--brand2:#311026;--gold:#fbbf24}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+    header{background:var(--brand);color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    header a{color:#fff;font-weight:800;text-decoration:none}
+    .nav{display:flex;gap:12px;font-size:.86rem;flex-wrap:wrap}
+    .wrap{max-width:960px;margin:0 auto;padding:20px 14px 64px}
+    .hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;padding:22px;margin-bottom:16px}
+    .hero h1{margin:0 0 6px;font-size:clamp(1.35rem,3vw,1.85rem)}
+    .hero p{margin:0 0 12px;color:#e2e8f0;font-size:.92rem}
+    .presets{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+    .btn{padding:8px 13px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:800;font-size:.82rem;cursor:pointer}
+    .btn.gold{background:var(--gold);color:#0f172a;border-color:var(--gold)}
+    .btn.brand{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+    label{display:block;font-size:.78rem;font-weight:800;color:var(--muted);margin-bottom:3px}
+    input,textarea{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:9px;font:inherit;font-size:.88rem;margin-bottom:8px}
+    textarea{min-height:70px;resize:vertical}
+    /* A4 OFFICIAL REPORT PREVIEW */
+    .a4{background:#fff;border:1.5px solid #94a3b8;border-radius:8px;padding:28px 32px;max-width:800px;margin:0 auto;box-shadow:0 8px 24px rgba(15,23,42,.08);font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000}
+    .a4-top{text-align:center;font-weight:bold;margin-bottom:14px;line-height:1.35}
+    .a4 table{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10.5pt}
+    .a4 th,.a4 td{border:1px solid #000;padding:6px 8px;text-align:left;vertical-align:top}
+    .a4 th{background:#f1f5f9;width:30%}
+    .sec-h{font-weight:bold;border-bottom:1.5px solid #000;padding-bottom:2px;margin:12px 0 6px;font-size:10.5pt;text-transform:uppercase}
+    .sec-p{min-height:46px;white-space:pre-line;margin:0 0 10px;font-size:10.5pt}
+    .sig-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px;font-size:10pt}
+    .sig-box{border:1px solid #000;padding:10px 12px;min-height:92px}
+    @media print{
+      @page{size:A4 portrait;margin:12mm}
+      header,.no-print{display:none!important}
+      body{background:#fff}
+      .wrap{padding:0;max-width:100%}
+      .a4{border:0;box-shadow:none;padding:0;max-width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="no-print">
+    <a href="index.html">📋 KapsaRota · Rehberlik Servisi Faaliyet Raporu</a>
+    <nav class="nav">
+      <a href="bep-donem-sonu-paketi.html">BEP Dönem Sonu</a>
+      <a href="pdr-ogrenci-merkezi.html">360° PDR</a>
+      <a href="index.html">Ana Sayfa</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero no-print">
+      <h1>Rehberlik Servisi Faaliyet Raporu (Boş &amp; Örnek Doldurulmuş)</h1>
+      <p>Sınıf rehberlik etkinlikleri, veli seminerleri ve bireysel/grup çalışmalarınız için resmî A4 formatında boş veya örnek doldurulmuş faaliyet raporu oluşturup Word (`.doc`) veya PDF olarak indirin.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn gold" id="btnDlWord">📥 Word (.doc) İndir</button>
+        <button type="button" class="btn" onclick="window.print()">🖨️ A4 Yazdır / PDF</button>
+      </div>
+    </section>
+
+    <div class="presets no-print">
+      <button type="button" class="btn brand" data-p="akran">✨ Örnek 1: Akran İlişkileri</button>
+      <button type="button" class="btn" data-p="kaygi">✨ Örnek 2: Sınav Kaygısı</button>
+      <button type="button" class="btn" data-p="zorbalik">✨ Örnek 3: Akran Zorbalığı</button>
+      <button type="button" class="btn" data-p="veli">✨ Örnek 4: Veli Semineri</button>
+      <button type="button" class="btn" data-p="bos">📄 Boş Şablon (Çıktı İçin)</button>
+    </div>
+
+    <section class="form-card no-print">
+      <div class="grid2">
+        <div><label>Okul Adı</label><input id="fOkul" value="CUMHURİYET ORTAOKULU MÜDÜRLÜĞÜ"></div>
+        <div><label>Rapor Tarihi</label><input id="fRTarih" value="24.12.2026"></div>
+        <div><label>Faaliyet Tarihi</label><input id="fFTarih" value="24.12.2026"></div>
+        <div><label>Hedef Grup / Sınıf ve Şube</label><input id="fGrup" value="5. Sınıf Öğrencileri - 5/A Şubesi"></div>
+        <div><label>Faaliyetin Türü</label><input id="fTur" value="Sınıf Rehberlik Etkinliği"></div>
+        <div><label>Faaliyetin Konusu</label><input id="fKonu" value="Akran İlişkileri ve Olumlu İletişim"></div>
+        <div><label>Uygulama Süresi</label><input id="fSure" value="1 Ders Saati (40 Dakika)"></div>
+        <div><label>Rehber Öğretmen Adı Soyadı</label><input id="fPdr" placeholder="Adı Soyadı"></div>
+        <div><label>Okul Müdürü Adı Soyadı</label><input id="fMudur" placeholder="Adı Soyadı"></div>
+      </div>
+      <label>Faaliyetin Amacı</label>
+      <textarea id="fAmac">Öğrencilerin arkadaşlarıyla olumlu iletişim kurmalarını desteklemek, nezaket ifadelerini günlük yaşamlarında kullanmalarını, empati kurmalarını ve akran ilişkilerinde saygılı davranışları kişisel fark etmelerini sağlamak.</textarea>
+      <label>Açıklama / Faaliyetin Uygulanışı</label>
+      <textarea id="fUyg">Rehberlik servisi tarafından gerçekleştirilen etkinlikte, akran nezaketi konusu üzerine bir ısınma oyunu uygulanmıştır. Öğrencilerin arkadaşlık ilişkilerinde kullanabilecekleri "lütfen", "teşekkür ederim", "özür dilerim" ve "yardım edebilir miyim?" gibi nezaket ifadeleri örneklerle açıklanmıştır. Ardından günlük okul yaşamında karşılaşılabilecek durumlar üzerinden rol oynama etkinliği yapılmıştır.</textarea>
+      <label>Sonuç ve Değerlendirme</label>
+      <textarea id="fSonuc">Etkinlik sonunda öğrencilerin nezaket ifadelerini benimsemeleri, arkadaşlarının duygu ve düşüncelerine duyarlı olmaları ve olumlu iletişim davranışlarına yönelik farkındalık kazanmaları hedeflenmiştir. Öğrencilerin etkinliğe katılımı ve verdikleri örnekler doğrultusunda konu pekiştirilmiştir.</textarea>
+    </section>
+
+    <article class="a4" id="a4Preview"></article>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const PRESETS = {
+    akran: {
+      grup:'5. Sınıf Öğrencileri - 5/A Şubesi', tur:'Sınıf Rehberlik Etkinliği', konu:'Akran İlişkileri ve Olumlu İletişim', sure:'1 Ders Saati (40 Dakika)',
+      amac:'Öğrencilerin arkadaşlarıyla olumlu iletişim kurmalarını desteklemek, nezaket ifadelerini günlük yaşamlarında kullanmalarını ve empati becerilerini güçlendirmeyi sağlamak.',
+      uyg:'Rehberlik servisi tarafından gerçekleştirilen etkinlikte akran nezaketi üzerine ısınma oyunu uygulanmış, ardından günlük okul senaryoları üzerinden rol oynama çalışması yapılmıştır.',
+      sonuc:'Öğrencilerin aktif katılımı ve paylaştıkları olumlu iletişim örnekleri doğrultusunda kazanım pekiştirilmiştir.'
+    },
+    kaygi: {
+      grup:'8. Sınıf Öğrencileri (LGS Grubu)', tur:'Grup Rehberliği / Seminer', konu:'Sınav Kaygısı, Stres ve Test Çözme Teknikleri', sure:'1 Ders Saati (40 Dakika)',
+      amac:'8. sınıf öğrencilerinin sınav kaygısını tanımaları, 4-6 nefes tekniği ve turlama stratejisiyle sınav anında odaklarını korumalarını sağlamak.',
+      uyg:'İnteraktif akıllı tahta sunumu eşliğinde 4-4-4 nefes egzersizi, Stroop dikkat oyunu ve örnek sınav kriz senaryoları uygulanmıştır.',
+      sonuc:'Öğrenciler kaygı anında uygulayabilecekleri somut teknikleri deneyimlemiş, soru-cevap bölümüyle çalışma tamamlanmıştır.'
+    },
+    zorbalik: {
+      grup:'6. Sınıf Öğrencileri - 6/B Şubesi', tur:'Önleyici Rehberlik Etkinliği', konu:'Akran Zorbalığını Önleme ve Güvenli Okul', sure:'1 Ders Saati (40 Dakika)',
+      amac:'Öğrencilerin akran zorbalığı ile şaka arasındaki farkı ayırt etmelerini, zorbalığa maruz kaldıklarında veya tanık olduklarında yardım isteme yollarını öğrenmelerini sağlamak.',
+      uyg:'Örnek olay kartları üzerinden grup tartışması yapılmış, "Dur – Sınır Koy – Yetişkine Bildir" adımları canlandırılmıştır.',
+      sonuc:'Sınıf içi saygı ve güvenli arkadaşlık kuralları öğrencilerle birlikte belirlenerek panoya asılmıştır.'
+    },
+    veli: {
+      grup:'5. ve 8. Sınıf Velileri', tur:'Veli Akademisi Semineri', konu:'Evde Verimli Çalışma Ortamı ve Sınav Kaygısı Yönetimi', sure:'45 Dakika (Yüz Yüze / Zoom)',
+      amac:'Velilerin çocuklarının çalışma alışkanlıklarını baskısız biçimde desteklemelerini ve sınav sürecinde kaygıyı azaltan iletişim dilini kullanmalarını sağlamak.',
+      uyg:'KapsaRota Veli Akademisi sunumu üzerinden 25+5 çalışma düzeni, telefon park alanı ve destekleyici aile diyalogları paylaşılmıştır.',
+      sonuc:'Velilere A4 bilgilendirme broşürü dağıtılmış, soru-cevap bölümünün ardından değerlendirme formları toplanmıştır.'
+    },
+    bos: {
+      grup:'........................................................', tur:'........................................................', konu:'........................................................', sure:'........................................................',
+      amac:'\n\n', uyg:'\n\n\n', sonuc:'\n\n'
+    }
+  };
+
+  function buildInnerHtml() {
+    const esc = v => (v || '').replace(/</g, '&lt;');
+    return `
+      <div class="a4-top">T.C.<br>${esc($('fOkul').value)}<br>REHBERLİK SERVİSİ<br>FAALİYET RAPORU</div>
+      <div style="text-align:right;font-size:10pt;margin-bottom:6px"><strong>Rapor Tarihi:</strong> ${esc($('fRTarih').value)}</div>
+      <table>
+        <tr><th>Faaliyetin Tarihi</th><td>${esc($('fFTarih').value)}</td></tr>
+        <tr><th>Hedef Grup / Sınıf ve Şube</th><td>${esc($('fGrup').value)}</td></tr>
+        <tr><th>Faaliyetin Türü</th><td>${esc($('fTur').value)}</td></tr>
+        <tr><th>Faaliyetin Konusu</th><td>${esc($('fKonu').value)}</td></tr>
+        <tr><th>Uygulama Süresi</th><td>${esc($('fSure').value)}</td></tr>
+      </table>
+      <div class="sec-h">FAALİYETİN AMACI</div>
+      <p class="sec-p">${esc($('fAmac').value)}</p>
+      <div class="sec-h">AÇIKLAMA / FAALİYETİN UYGULANIŞI</div>
+      <p class="sec-p">${esc($('fUyg').value)}</p>
+      <div class="sec-h">SONUÇ VE DEĞERLENDİRME</div>
+      <p class="sec-p">${esc($('fSonuc').value)}</p>
+      <p style="font-size:10pt;margin-top:12px">Yukarıda bilgileri sunulan rehberlik faaliyeti gerçekleştirilmiş olup, bilgilerinize ve okul müdürlüğünün onayına arz ederim.</p>
+      <div class="sig-grid">
+        <div class="sig-box">
+          <div style="text-align:center;font-weight:bold;margin-bottom:10px">FAALİYETİ DÜZENLEYEN<br>REHBER ÖĞRETMEN</div>
+          <div>Adı Soyadı: ${esc($('fPdr').value) || '............................'}</div>
+          <div>İmza: ....................................</div>
+          <div>Tarih: ..../..../202...</div>
+        </div>
+        <div class="sig-box">
+          <div style="text-align:center;font-weight:bold;margin-bottom:10px">UYGUNDUR<br>OKUL MÜDÜRÜ</div>
+          <div>Adı Soyadı: ${esc($('fMudur').value) || '............................'}</div>
+          <div>İmza / Mühür: ..........................</div>
+          <div>Tarih: ..../..../202...</div>
+        </div>
+      </div>`;
+  }
+
+  function render() { $('a4Preview').innerHTML = buildInnerHtml(); }
+
+  document.querySelectorAll('.presets button').forEach(b => {
+    b.onclick = () => {
+      const p = PRESETS[b.dataset.p];
+      if (!p) return;
+      $('fGrup').value = p.grup; $('fTur').value = p.tur; $('fKonu').value = p.konu; $('fSure').value = p.sure;
+      $('fAmac').value = p.amac; $('fUyg').value = p.uyg; $('fSonuc').value = p.sonuc;
+      render();
+    };
+  });
+  document.querySelectorAll('input,textarea').forEach(el => el.oninput = render);
+
+  $('btnDlWord').onclick = () => {
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>Rehberlik Servisi Faaliyet Raporu</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000}table{width:100%;border-collapse:collapse}th,td{border:1px solid #000;padding:6px 8px;text-align:left}th{background:#f1f5f9;width:30%}.a4-top{text-align:center;font-weight:bold;margin-bottom:12px}.sec-h{font-weight:bold;border-bottom:1.5px solid #000;margin:12px 0 6px}.sig-grid{width:100%;margin-top:20px}</style></head><body>${buildInnerHtml()}</body></html>`;
+    const blob = new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Rehberlik-Servisi-Faaliyet-Raporu.doc'; a.click();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
