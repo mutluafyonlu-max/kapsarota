@@ -66,7 +66,8 @@
       <h1>Öğrenci Akademik Gelişim, Sınav Kaygısı ve Yeniden Yükseliş Merkezi</h1>
       <p>Sınav kaygısı yaşayan, dikkatini yönetmekte zorlanan veya <strong>daha önce dersleri iyi olup bu yıl başarısı düşen öğrenciler</strong> için psikolojik danışman uygulayıcı kılavuzu, interaktif dikkat oyunları, 20 öğrenci çalışma formu ve veli rehberleri.</p>
       <div class="hbtns no-print">
-        <button type="button" class="btn gold" id="btnDlForms">📥 20 Çalışma Formu (.doc)</button>
+        <button type="button" class="btn gold" id="btnDlManual">📘 Adım Adım Uygulayıcı El Kitabı (.doc)</button>
+        <button type="button" class="btn" id="btnDlForms" style="background:#fff;color:#0f172a">📥 20 Çalışma Formu (.doc)</button>
         <button type="button" class="btn" id="btnDlVeliBrosur" style="background:#fdf7fa;color:#562041;border-color:#fbbf24">📄 Veli Broşürü A4 (.doc)</button>
         <button type="button" class="btn" id="btnDlCepKarti" style="background:#f0f9ff;color:#0369a1;border-color:#7dd3fc">🪪 Sınav Anı Cep Kartı (.doc)</button>
         <button type="button" class="btn" onclick="window.print()">🖨️ Tüm Programı Yazdır / PDF</button>
@@ -489,6 +490,57 @@
       </div></body></html>`;
     const blob = new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'KapsaRota-Sinav-Ani-Kurtarma-Cep-Karti.doc'; a.click();
+  };
+
+
+  // Adım Adım Dakika Dakika Uygulayıcı El Kitabı (.doc)
+  $('btnDlManual').onclick = () => {
+    const stu = ($('fStuName').value || '................................').trim();
+    const cls = ($('fStuClass').value || '8. Sınıf / LGS').trim();
+    const cns = ($('fCounselor').value || 'Okul Psikolojik Danışmanı').trim();
+    const today = new Date().toLocaleDateString('tr-TR');
+
+    const sessPages = SESSIONS.map(x => `
+      <div style="page-break-before:always">
+        <h2 style="color:#562041;border-bottom:2px solid #562041;padding-bottom:4px">OTURUM ${x.no} / 8 — ${x.t}</h2>
+        <p><strong>Süre:</strong> 30–35 Dakika &nbsp;|&nbsp; <strong>Öğrenci:</strong> ${stu} (${cls}) &nbsp;|&nbsp; <strong>Tarih:</strong> ..../..../202...</p>
+        <table style="width:100%;border-collapse:collapse;font-size:10pt;margin:10px 0">
+          <tr style="background:#f1f5f9"><th style="border:1px solid #94a3b8;padding:7px;width:22%">Zaman Dilimi</th><th style="border:1px solid #94a3b8;padding:7px">Adım Adım Uygulayıcı Yönergesi</th></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px"><strong>0–5. Dakika<br>Karşılama &amp; Kontrol</strong></td><td style="border:1px solid #94a3b8;padding:8px">Öğrenciyi yargısız ve sıcak biçimde karşıla. Önceki haftanın ev görevini ve 0–10 kaygı puanını sor: <em>"Geçen hafta en çok hangi an zorlandın, hangi an kendini iyi hissettin?"</em></td></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px"><strong>5–20. Dakika<br>Beceri Öğretimi &amp; Diyalog</strong></td><td style="border:1px solid #94a3b8;padding:8px"><strong>Ana Görüşme Sorusu:</strong> "${x.q}"<br><br><strong>Danışman Açıklaması:</strong> Öğrencinin cevabını yansıt ("Yani ... olduğunda zihnin dağılıyor"). Yeni tekniğin mantığını tahtada/kâğıtta 3 sade maddede çizerek anlat.</td></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px"><strong>20–30. Dakika<br>Odada Uygulama</strong></td><td style="border:1px solid #94a3b8;padding:8px"><strong>Uygulama Görevi:</strong> ${x.act}<br>Öğrenciye tekniği odada en az 1 kez kendi başına uygulat; yaparken zorlandığı anı birlikte düzenle.</td></tr>
+          <tr><td style="border:1px solid #94a3b8;padding:8px"><strong>30–35. Dakika<br>Ev Görevi &amp; Kapanış</strong></td><td style="border:1px solid #94a3b8;padding:8px"><strong>Haftalık Ev Görevi:</strong> ${x.hw}<br>Kapanış sorusu: <em>"Bugünkü görüşmeden aklında kalan tek bir cümle ne oldu?"</em></td></tr>
+        </table>
+        <p style="font-size:9.5pt"><strong>Danışman Oturum Gözlem Notu:</strong></p>
+        <div style="border:1px solid #cbd5e1;min-height:70px;padding:8px;font-size:9.5pt">${(savedNotes[x.no] || '').replace(/</g,'&lt;')}</div>
+      </div>`).join('');
+
+    const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>KapsaRota Adım Adım Uygulayıcı El Kitabı</title><style>@page{size:A4;margin:15mm}body{font-family:Calibri,Arial,sans-serif;line-height:1.48;color:#0f172a}</style></head><body>
+      <div style="border:4px double #562041;padding:30px;text-align:center">
+        <p style="color:#8a6116;font-weight:bold;letter-spacing:2px">KAPSAROTA PDR · SAHA UYGULAYICI EL KİTABI</p>
+        <h1 style="color:#562041;font-size:22pt;margin:12px 0">Sınav Kaygısı, Dikkat Yönetimi ve Yeniden Yükseliş</h1>
+        <h2 style="color:#0369a1;font-size:14pt;margin:0 0 14px">8 Oturumluk Dakika Dakika Bireysel Görüşme Kılavuzu</h2>
+        <p><strong>Öğrenci:</strong> ${stu} · <strong>Sınıf:</strong> ${cls}</p>
+        <p><strong>Psikolojik Danışman:</strong> ${cns} · <strong>Tarih:</strong> ${today}</p>
+        <hr style="border:1px solid #c89b3c;margin:16px 40px">
+        <p style="text-align:left;font-size:10.5pt"><strong>Programın Temel İlkesi:</strong> Öğrenciye yalnızca "Heyecanlanma, düzenli çalış" demek yerine; her oturumda odada 10 dakika uygulamalı pratik yaptırarak kaygı yönetimi, dikkat toplama, yanlış analizi ve sınav stratejisi becerilerini kalıcı hâle getirmektir.</p>
+        <p style="font-size:9.5pt;color:#562041;margin-top:20px">www.kapsarota.com</p>
+      </div>
+      ${sessPages}
+      <div style="page-break-before:always">
+        <h2 style="color:#562041;border-bottom:2px solid #562041;padding-bottom:4px">EK: Akademik Başarısı Düşen Öğrenci İçin 6 Haftalık Yeniden Yükseliş Planı</h2>
+        <ol style="font-size:10.5pt;line-height:1.7">
+          <li><strong>1. Hafta — Durumu Anlama:</strong> Son 3 denemeyi ders ders incele, 12 muhtemel düşüş nedeninden öncelikli 2'sini belirle, günlük ulaşılabilir 1 küçük hedef koy.</li>
+          <li><strong>2. Hafta — Bilgi Tamir Atölyesi:</strong> Öncelikli 3 eksik kazanımı seç, konu özeti + kolaydan zora 20'şer soru çöz.</li>
+          <li><strong>3. Hafta — Dikkat &amp; Hata Kontrolü:</strong> Yanlış Kutusu (1-3-7 tekrar) ve Soru Kökü Avcısı pratiği yap.</li>
+          <li><strong>4. Hafta — Kaygı &amp; Süre Yönetimi:</strong> 20 dk ve 40 dk süreli mini denemelerde 4-6 nefes + 3 renkli turlama uygula.</li>
+          <li><strong>5. Hafta — Performansı Güçlendirme:</strong> Yeni nesil karma testler ve Feynman (sesli anlatım) ile aktif hatırlama yap.</li>
+          <li><strong>6. Hafta — Gelişim Değerlendirme:</strong> Başlangıç ve 6. hafta beceri karnesini karşılaştır, veli görüşmesiyle sürdürülebilir planı sabitle.</li>
+        </ol>
+      </div>
+    </body></html>`;
+    const blob = new Blob(['\uFEFF' + html], { type: 'application/msword;charset=utf-8' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'KapsaRota-8-Oturum-Adim-Adim-Uygulayici-El-Kitabi.doc'; a.click();
   };
 
 })();
