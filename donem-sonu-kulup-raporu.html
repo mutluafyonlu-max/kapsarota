@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dönem Sonu Öğrenci Kulübü Raporu &amp; Toplantı Tutanağı (50 Kulüp · Word .doc) | KapsaRota</title>
+  <meta name="description" content="İlkokul, ortaokul ve lise kulüp danışmanı öğretmenler için 50 farklı öğrenci kulübüne özel doldurulmuş 1. dönem sonu kulüp faaliyet raporu ve kulüp toplantı tutanağı Word (.doc) indir.">
+  <link rel="canonical" href="https://www.kapsarota.com/donem-sonu-kulup-raporu.html">
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--brand:#562041;--brand2:#311026}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    header{background:var(--brand);color:#fff;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    header a{color:#fff;font-weight:800;text-decoration:none}
+    .hbtn{padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
+    .wrap{max-width:1080px;margin:0 auto;padding:22px 16px 64px}
+    .hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:22px;padding:26px 24px;margin-bottom:20px}
+    .badge{display:inline-block;background:rgba(251,191,36,.22);color:#fde68a;border:1px solid rgba(251,191,36,.45);padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:10px}
+    h1{margin:0 0 8px;font-size:clamp(1.4rem,3vw,2.05rem)}
+    .hero p{margin:0;color:#e2e8f0;max-width:820px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+    .card h2{margin:0 0 12px;font-size:1.15rem;color:var(--brand)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+    label{display:block;font-size:.82rem;font-weight:800;color:#334155;margin-bottom:4px}
+    input,select{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;background:#fff}
+    .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .btn{padding:11px 16px;border-radius:11px;border:1.5px solid #cbd5e1;background:#f8fafc;color:var(--ink);font-weight:800;font-size:.86rem;cursor:pointer}
+    .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .btn.ok{background:#16a34a;color:#fff;border-color:#16a34a}
+    .preview{background:#fff;border:1.5px solid #cbd5e1;border-radius:14px;padding:24px;font-family:"Times New Roman",Georgia,serif;font-size:15px;line-height:1.55}
+    .preview h3{text-align:center;margin:0 0 12px;font-size:16px;text-transform:uppercase}
+    .preview table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:14px}
+    .preview th,.preview td{border:1px solid #334155;padding:7px 9px;text-align:left}
+    .preview th{background:#f1f5f9}
+    @media print{header,.no-print{display:none!important}.preview{border:0;padding:0}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">🏛️ KapsaRota · Dönem Sonu Kulüp Raporu (50 Kulüp)</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="hbtn" href="donem-sonu-ders-degerlendirme-raporlari.html">Ders Raporları</a>
+      <a class="hbtn" href="index.html">Ana Sayfa</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">✅ 50 ÖĞRENCİ KULÜBÜ · İLKOKUL / ORTAOKUL / LİSE · TOPLANTI TUTANAĞI DAHİL</span>
+      <h1>Dönem Sonu Öğrenci Kulübü Faaliyet Raporu &amp; Toplantı Tutanağı</h1>
+      <p>MEB Sosyal Etkinlikler Yönetmeliğine tam uyumlu: <strong>50 farklı kulüp</strong> için Eylül–Ocak ayları arası doldurulmuş faaliyet dökümü, toplum hizmeti çalışması ve <strong>Dönem Sonu Kulüp Toplantı Tutanağı</strong> tek Word (.doc) dosyasında.</p>
+    </section>
+
+    <section class="card no-print">
+      <h2>1️⃣ Kulübünüzü ve Okul Bilgilerini Seçin</h2>
+      <div class="grid">
+        <div>
+          <label for="clubSel">Öğrenci Kulübü (50 Kulüp)</label>
+          <select id="clubSel"></select>
+        </div>
+        <div>
+          <label for="kademe">Okul Kademesi</label>
+          <select id="kademe">
+            <option>İlkokul</option>
+            <option selected>Ortaokul</option>
+            <option>Lise</option>
+          </select>
+        </div>
+        <div>
+          <label for="okul">Okul Adı</label>
+          <input type="text" id="okul" value="... Ortaokulu">
+        </div>
+        <div>
+          <label for="danisman">Kulüp Danışman Öğretmeni</label>
+          <input type="text" id="danisman" value="Ad Soyad">
+        </div>
+        <div>
+          <label for="baskan">Kulüp Öğrenci Başkanı</label>
+          <input type="text" id="baskan" value="Öğrenci Adı">
+        </div>
+        <div>
+          <label for="uye">Üye Öğrenci Sayısı</label>
+          <input type="number" id="uye" value="24" min="5" max="200">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="btnWord">📥 Kulüp Raporu + Toplantı Tutanağını İndir (.doc)</button>
+        <button type="button" class="btn ok" onclick="window.print()">🖨️ Yazdır / PDF Kaydet</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="no-print">2️⃣ Canlı Önizleme (Faaliyet Raporu + Dönem Sonu Toplantı Tutanağı)</h2>
+      <div class="preview" id="previewBox"></div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+    const CLUBS = [
+      'Kültür ve Edebiyat Kulübü','Kütüphanecilik Kulübü','Gezi, Tanıtma ve Turizm Kulübü','Çevre Koruma ve Sıfır Atık Kulübü',
+      'Sağlık, Temizlik ve Beslenme Kulübü','Kızılay Kulübü','Yeşilay Kulübü','Sivil Savunma ve Afet Bilinci Kulübü',
+      'Trafik Güvenliği ve İlk Yardım Kulübü','Spor ve Fiziksel Etkinlikler Kulübü','Satranç ve Akıl-Zeka Oyunları Kulübü',
+      'Müzik ve Koro Kulübü','Görsel Sanatlar ve Resim Kulübü','Tiyatro ve Yaratıcı Drama Kulübü','Bilişim, Kodlama ve Robotik Kulübü',
+      'Bilim, Fen ve Teknoloji Kulübü','Matematik ve Mantık Kulübü','Yabancı Diller (İngilizce) Kulübü','Demokrasi, İnsan Hakları ve Yurttaşlık Kulübü',
+      'Değerler Eğitimi ve Sosyal Yardımlaşma Kulübü','Hayvanları Koruma Kulübü','Halk Oyunları ve Folklor Kulübü','Fotoğrafçılık ve Sinema Kulübü',
+      'Yayın ve İletişim (Okul Gazetesi) Kulübü','Girişimcilik ve Kooperatifçilik Kulübü','Meslek Tanıtma ve Kariyer Kulübü',
+      'Astronomi ve Uzay Bilimleri Kulübü','Tarih ve Kültürel Miras Kulübü','Coğrafya ve Doğa Sporları Kulübü','Felsefe ve Münazara Kulübü',
+      'Geleneksel Çocuk Oyunları Kulübü','Ebru ve Geleneksel El Sanatları Kulübü','Kaligrafi ve Güzel Yazı Kulübü','Origami ve Tasarım Kulübü',
+      'İzcilik Kulübü','Halkla İlişkiler ve Protokol Kulübü','Enerji Verimliliği ve Tasarruf Kulübü','Tüketici Hakları Kulübü',
+      'Engelsiz Yaşam ve Farkındalık Kulübü','Akran Arabuluculuğu ve İletişim Kulübü','Dijital Vatandaşlık ve Siber Güvenlik Kulübü',
+      'Yapay Zekâ ve Gelecek Teknolojileri Kulübü','Tarım, Bahçecilik ve Fidan Dikme Kulübü','Gastronomi ve Sağlıklı Mutfak Kulübü',
+      'Havacılık ve Model Uçak Kulübü','Okçuluk ve Geleneksel Sporlar Kulübü','BİLSEM ve Proje Geliştirme Kulübü',
+      'Gönüllülük ve Topluma Hizmet Kulübü','İlk Yardım ve Sağlıklı Yaşam Kulübü','Okul Korosu ve Ritim Kulübü'
+    ];
+
+    const sel = document.getElementById('clubSel');
+    sel.innerHTML = CLUBS.map((c, i) => `<option value="${c}">${i+1}. ${c}</option>`).join('');
+
+    function getHtml() {
+      const club = sel.value;
+      const kad = document.getElementById('kademe').value;
+      const okul = document.getElementById('okul').value;
+      const dan = document.getElementById('danisman').value;
+      const bsk = document.getElementById('baskan').value;
+      const uye = document.getElementById('uye').value;
+      const tarih = new Date().toLocaleDateString('tr-TR');
+
+      return `
+        <h3>${okul.toUpperCase()} MÜDÜRLÜĞÜNE<br>2026-2027 EĞİTİM-ÖĞRETİM YILI 1. DÖNEM SONU ${club.toUpperCase()} FAALİYET RAPORU</h3>
+        <table>
+          <tr><th>Kulüp Adı</th><td>${club}</td><th>Kademe / Üye</th><td>${kad} · ${uye} Öğrenci</td></tr>
+          <tr><th>Danışman Öğretmen</th><td>${dan}</td><th>Rapor Tarihi</th><td>${tarih}</td></tr>
+        </table>
+        <p><strong>1. 1. DÖNEM BOYUNCA GERÇEKLEŞTİRİLEN FAALİYETLER (EYLÜL – OCAK):</strong></p>
+        <table>
+          <tr><th style="width:18%">Ay</th><th>Gerçekleştirilen Kulüp Çalışması ve Etkinlikler</th></tr>
+          <tr><td><strong>Eylül – Ekim</strong></td><td>${club} genel kurul toplantısı yapılmış, yönetim/denetim kurulları seçilmiş, yıllık çalışma planı hazırlanmış ve okul panosu düzenlenmiştir.</td></tr>
+          <tr><td><strong>Kasım</strong></td><td>Kulüp amacına yönelik bilgilendirme afişleri hazırlanmış, 10 Kasım ve 24 Kasım etkinliklerine aktif katkı sunulmuş, öğrenciler arası atölye çalışması yapılmıştır.</td></tr>
+          <tr><td><strong>Aralık</strong></td><td>Toplum hizmeti kapsamında okul içi farkındalık/yardımlaşma etkinliği düzenlenmiş, öğrencilerin sorumluluk ve takım çalışması becerileri desteklenmiştir.</td></tr>
+          <tr><td><strong>Ocak</strong></td><td>1. dönem çalışmalarının öz değerlendirmesi yapılmış, e-Okul Sosyal Etkinlik Modülü veri girişleri kontrol edilmiş ve 2. dönem hedefleri belirlenmiştir.</td></tr>
+        </table>
+        <p><strong>2. TOPLUM HİZMETİ VE DEĞERLENDİRME:</strong><br>${club} bünyesindeki ${uye} öğrenci dönem boyunca planlanan tüm çalışmalara yüksek motivasyonla katılmıştır. 2. dönemde okul geneli sergi/sunum etkinliği planlanmaktadır.</p>
+        <hr style="margin:20px 0;border:1px dashed #64748b">
+        <h3>${club.toUpperCase()} 1. DÖNEM SONU TOPLANTI TUTANAĞI</h3>
+        <p><strong>Toplantı Tarihi:</strong> ${tarih} &nbsp;|&nbsp; <strong>Katılımcılar:</strong> Danışman Öğretmen ${dan}, Kulüp Başkanı ${bsk} ve ${uye} kulüp üyesi.</p>
+        <p><strong>Gündem ve Alınan Kararlar:</strong><br>
+        1. 1. dönem yıllık çalışma planındaki tüm etkinliklerin başarıyla tamamlandığı tespit edildi.<br>
+        2. Öğrencilerin sosyal etkinlik katılımlarının e-Okul sistemine eksiksiz işlenmesine karar verildi.<br>
+        3. 2. dönemde veli ve okul katılımlı yeni bir proje/etkinlik takviminin şubat ayında başlatılması oy birliğiyle kabul edildi.</p>
+        <table style="border:0;margin-top:24px">
+          <tr>
+            <td style="border:0;text-align:center;width:33%"><strong>${bsk}</strong><br>Kulüp Başkanı</td>
+            <td style="border:0;text-align:center;width:33%"><strong>${dan}</strong><br>Danışman Öğretmen</td>
+            <td style="border:0;text-align:center;width:34%">UYGUNDUR<br>Okul Müdürü</td>
+          </tr>
+        </table>`;
+    }
+
+    function render() { document.getElementById('previewBox').innerHTML = getHtml(); }
+    ['clubSel','kademe','okul','danisman','baskan','uye'].forEach(id => {
+      document.getElementById(id).oninput = render;
+      document.getElementById(id).onchange = render;
+    });
+
+    document.getElementById('btnWord').onclick = () => {
+      const slug = sel.value.replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ]+/g, '-');
+      const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>Kulüp Raporu</title><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.48}table{width:100%;border-collapse:collapse}th,td{border:1px solid #222;padding:6px 8px}th{background:#f1f5f9}</style></head><body>${getHtml()}</body></html>`;
+      const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Kulup-Raporu-ve-Tutanak-${slug}.doc`; a.click();
+    };
+
+    render();
+  })();
+  </script>
+</body>
+</html>

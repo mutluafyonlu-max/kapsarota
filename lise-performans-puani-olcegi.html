@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lise Performans Puanı Ölçeği (13 Branş · Otomatik Excel Hesaplama + Zümre &amp; İtiraz Evrağı) | KapsaRota</title>
+  <meta name="description" content="Lise öğretmenleri için 13 branşa özel hazır ders içi performans değerlendirme ölçeği, otomatik Excel (.xls) puan hesaplayıcı, zümre karar tutanağı ve itiraz inceleme evrağı.">
+  <link rel="canonical" href="https://www.kapsarota.com/lise-performans-puani-olcegi.html">
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--brand:#562041;--brand2:#311026}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    header{background:var(--brand);color:#fff;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    header a{color:#fff;font-weight:800;text-decoration:none}
+    .hbtn{padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
+    .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 64px}
+    .hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:22px;padding:26px 24px;margin-bottom:20px}
+    .badge{display:inline-block;background:rgba(251,191,36,.22);color:#fde68a;border:1px solid rgba(251,191,36,.45);padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:10px}
+    h1{margin:0 0 8px;font-size:clamp(1.4rem,3vw,2.05rem)}
+    .hero p{margin:0;color:#e2e8f0;max-width:820px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+    .card h2{margin:0 0 12px;font-size:1.15rem;color:var(--brand)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    label{display:block;font-size:.82rem;font-weight:800;color:#334155;margin-bottom:4px}
+    input,select{width:100%;padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+    table{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:10px}
+    th,td{border:1px solid var(--line);padding:7px 8px;text-align:center}
+    th{background:#fdf7fa;color:var(--brand);font-weight:800}
+    td:first-child,td:nth-child(2){text-align:left}
+    .sc-in{width:56px;padding:5px;text-align:center;border:1px solid #cbd5e1;border-radius:7px;font-weight:700}
+    .tot-cell{font-weight:900;color:#166534;background:#f0fdf4}
+    .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .btn{padding:10px 15px;border-radius:11px;border:1.5px solid #cbd5e1;background:#f8fafc;color:var(--ink);font-weight:800;font-size:.85rem;cursor:pointer}
+    .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .btn.ok{background:#16a34a;color:#fff;border-color:#16a34a}
+    @media print{header,.no-print{display:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">📊 KapsaRota · Lise Performans Puanı Ölçeği (13 Branş)</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="hbtn" href="donem-sonu-ders-degerlendirme-raporlari.html">Ders Raporları</a>
+      <a class="hbtn" href="index.html">Ana Sayfa</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">✅ 13 BRANŞ HAZIR ÖLÇEK · OTOMATİK EXCEL (.XLS) + ZÜMRE &amp; İTİRAZ EVRAĞI</span>
+      <h1>Lise Ders İçi Performans Puanı Hesaplayıcı ve Resmi Evrak Paketi</h1>
+      <p>MEB Ortaöğretim Kurumları Yönetmeliği uyumlu: 13 lise branşına özel 5 ölçütlü (toplam 100 puan) <strong>otomatik puan hesaplayan Excel çizelgesi</strong>, <strong>Zümre Performans Kriterleri Kararı</strong> ve <strong>Performans Puanı İtiraz İnceleme Tutanağı</strong> tek ekranda.</p>
+    </section>
+
+    <section class="card no-print">
+      <h2>1️⃣ Branş ve Sınıf Bilgileri</h2>
+      <div class="grid">
+        <div>
+          <label for="brans">Lise Branşı (13 Branş)</label>
+          <select id="brans"></select>
+        </div>
+        <div>
+          <label for="okul">Okul Adı</label>
+          <input type="text" id="okul" value="... Anadolu Lisesi">
+        </div>
+        <div>
+          <label for="sinif">Sınıf / Şube</label>
+          <input type="text" id="sinif" value="10/A">
+        </div>
+        <div>
+          <label for="ogretmen">Ders Öğretmeni</label>
+          <input type="text" id="ogretmen" value="Ad Soyad">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn ok" id="btnExcel">📊 Formüllü Excel Çizelgesi İndir (.xls)</button>
+        <button type="button" class="btn primary" id="btnZumre">📄 Zümre Kararı + İtiraz Evrağı İndir (.doc)</button>
+        <button type="button" class="btn" id="btnAddRow">➕ Öğrenci Satırı Ekle</button>
+        <button type="button" class="btn" onclick="window.print()">🖨️ Yazdır</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="tblTitle">2️⃣ Canlı Performans Puanı Hesaplama Çizelgesi (Toplam 100 Puan)</h2>
+      <div style="overflow-x:auto">
+        <table id="perfTable">
+          <thead><tr id="tblHead"></tr></thead>
+          <tbody id="tblBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+    const BRANS = {
+      'Türk Dili ve Edebiyatı': ['Derse Hazırlık & Araç (20)', 'Okuma/Anlama & Sözlü Katılım (20)', 'Yazılı Anlatım & Defter Düzeni (20)', 'Proje/Metin Analizi Görevi (20)', 'Sınıf İçi İletişim & Sorumluluk (20)'],
+      'Matematik': ['Derse Hazırlık & Defter (20)', 'Problem Çözme & Tahta Katılımı (25)', 'Ödev & Alıştırma Takibi (20)', 'Akıl Yürütme & Süreç Becerisi (20)', 'Sınıf İçi Tutum & İş Birliği (15)'],
+      'Fizik': ['Derse Hazırlık & Kaynak (20)', 'Deney/Gözlem & Laboratuvar (25)', 'Problem Çözme & Grafik Yorumu (25)', 'Ödev & Süreç Takibi (15)', 'İş Güvenliği & Katılım (15)'],
+      'Kimya': ['Derse Hazırlık & Defter (20)', 'Deneysel Süreç & Gözlem (25)', 'Kavram & Formül Uygulama (25)', 'Ödev & Araştırma Görevi (15)', 'Sınıf İçi Sorumluluk (15)'],
+      'Biyoloji': ['Derse Hazırlık & Materyal (20)', 'Bilimsel Gözlem & Etkinlik (25)', 'Kavram Haritası & Sunum (20)', 'Ödev & Araştırma (20)', 'Katılım & İş Birliği (15)'],
+      'Tarih': ['Derse Hazırlık & Kaynak (20)', 'Tarihsel Kanıt & Yorumlama (25)', 'Sözlü Katılım & Tartışma (20)', 'Araştırma & Harita Çalışması (20)', 'Sorumluluk & Tutum (15)'],
+      'Coğrafya': ['Derse Hazırlık & Atlas (20)', 'Harita & Grafik Okuryazarlığı (25)', 'Sınıf İçi Katılım (20)', 'Saha/Araştırma Görevi (20)', 'Düzen & Sorumluluk (15)'],
+      'Felsefe': ['Derse Hazırlık & Metin (20)', 'Eleştirel Düşünme & Sorgulama (25)', 'Tartışma & Argüman Üretme (25)', 'Yazılı Değerlendirme Notları (15)', 'Dinleme & Saygı Kültürü (15)'],
+      'İngilizce': ['Derse Hazırlık & Kelime (20)', 'Dinleme & Konuşma (Speaking) (25)', 'Okuma & Yazma Etkinlikleri (20)', 'Ödev & Portfolyo (20)', 'Sınıf İçi İletişim (15)'],
+      'Din Kültürü ve Ahlak Bilgisi': ['Derse Hazırlık & Materyal (20)', 'Kavram & Değer Farkındalığı (25)', 'Sözlü Katılım & Paylaşım (20)', 'Araştırma & Etkinlik (20)', 'Sınıf İçi Tutum (15)'],
+      'Beden Eğitimi ve Spor': ['Spor Kıyafeti & Hazırlık (20)', 'Fiziksel Etkinlik Katılımı (25)', 'Beceri & Koordinasyon Gelişimi (20)', 'Takım Ruhu & Fair-Play (20)', 'Kurallara Uyum & Devam (15)'],
+      'Görsel Sanatlar / Müzik': ['Malzeme/Enstrüman Hazırlığı (20)', 'Uygulama & Teknik Beceri (25)', 'Özgünlük & Yaratıcılık (25)', 'Süreç Takibi & Portfolyo (15)', 'Atölye Düzeni & Saygı (15)'],
+      'Bilişim & Meslek Dersleri': ['Derse Hazırlık & Güvenlik (20)', 'Uygulama / Kodlama Becerisi (30)', 'Problem Çözme & Proje (20)', 'Temrin / Ödev Teslimi (15)', 'Takım Çalışması & Disiplin (15)']
+    };
+
+    const sel = document.getElementById('brans');
+    sel.innerHTML = Object.keys(BRANS).map(b => `<option value="${b}">${b}</option>`).join('');
+
+    let students = [
+      { no: '101', ad: 'Ahmet Yılmaz', s: [18, 20, 18, 17, 15] },
+      { no: '102', ad: 'Elif Demir', s: [20, 22, 19, 19, 15] },
+      { no: '103', ad: 'Mehmet Kaya', s: [15, 16, 15, 14, 13] },
+      { no: '104', ad: 'Zeynep Arslan', s: [19, 21, 18, 18, 14] },
+      { no: '105', ad: 'Can Öztürk', s: [17, 18, 16, 15, 14] }
+    ];
+
+    function renderTable() {
+      const b = sel.value;
+      const crits = BRANS[b];
+      document.getElementById('tblTitle').textContent = `2️⃣ ${b} — Canlı Performans Puanı Çizelgesi (100 Puan)`;
+      document.getElementById('tblHead').innerHTML = `<th>No</th><th>Öğrenci Adı Soyadı</th>${crits.map(c => `<th>${c}</th>`).join('')}<th>TOPLAM</th>`;
+      document.getElementById('tblBody').innerHTML = students.map((st, rIdx) => {
+        const tot = st.s.reduce((a, x) => a + Number(x || 0), 0);
+        return `<tr>
+          <td><input class="sc-in" style="width:58px" value="${st.no}" data-r="${rIdx}" data-f="no"></td>
+          <td><input style="padding:5px 8px;border:1px solid #cbd5e1;border-radius:7px" value="${st.ad}" data-r="${rIdx}" data-f="ad"></td>
+          ${st.s.map((v, cIdx) => `<td><input type="number" min="0" max="30" class="sc-in" value="${v}" data-r="${rIdx}" data-c="${cIdx}"></td>`).join('')}
+          <td class="tot-cell" id="tot-${rIdx}">${Math.min(100, tot)}</td>
+        </tr>`;
+      }).join('');
+
+      document.querySelectorAll('#tblBody input').forEach(inp => {
+        inp.oninput = () => {
+          const r = Number(inp.dataset.r);
+          if (inp.dataset.f) { students[r][inp.dataset.f] = inp.value; return; }
+          const c = Number(inp.dataset.c);
+          students[r].s[c] = Number(inp.value || 0);
+          const tot = students[r].s.reduce((a, x) => a + Number(x || 0), 0);
+          document.getElementById('tot-' + r).textContent = Math.min(100, tot);
+        };
+      });
+    }
+
+    document.getElementById('btnAddRow').onclick = () => {
+      students.push({ no: String(101 + students.length), ad: 'Yeni Öğrenci', s: [16, 18, 16, 16, 14] });
+      renderTable();
+    };
+
+    document.getElementById('btnExcel').onclick = () => {
+      const b = sel.value;
+      const crits = BRANS[b];
+      const okul = document.getElementById('okul').value;
+      const sinif = document.getElementById('sinif').value;
+      const ogr = document.getElementById('ogretmen').value;
+      const rows = students.map((st, i) => {
+        const r = i + 4;
+        return `<tr><td>${st.no}</td><td>${st.ad}</td>${st.s.map(v => `<td>${v}</td>`).join('')}<td>=SUM(C${r}:G${r})</td></tr>`;
+      }).join('');
+      const xls = `<html xmlns:x="urn:schemas-microsoft-com:office:excel" lang="tr"><head><meta charset="utf-8"></head><body>
+        <table border="1">
+          <tr><th colspan="8">${okul} — ${sinif} ${b} Dersi Performans Puanı Çizelgesi (${ogr})</th></tr>
+          <tr><th colspan="8">2026-2027 Eğitim-Öğretim Yılı · 1. Dönem (Excel Otomatik Toplam Formüllü)</th></tr>
+          <tr><th>Okul No</th><th>Ad Soyad</th>${crits.map(c => `<th>${c}</th>`).join('')}<th>TOPLAM (100)</th></tr>
+          ${rows}
+        </table></body></html>`;
+      const blob = new Blob(['\uFEFF' + xls], { type: 'application/vnd.ms-excel;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Performans-Olcegi-${b.replace(/\s+/g,'-')}.xls`; a.click();
+    };
+
+    document.getElementById('btnZumre').onclick = () => {
+      const b = sel.value;
+      const crits = BRANS[b];
+      const okul = document.getElementById('okul').value;
+      const ogr = document.getElementById('ogretmen').value;
+      const tarih = new Date().toLocaleDateString('tr-TR');
+      const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>Zümre ve İtiraz Evrağı</title><style>body{font-family:"Times New Roman",serif;font-size:12pt;line-height:1.5}</style></head><body>
+        <h3 style="text-align:center">${okul.toUpperCase()}<br>${b.toUpperCase()} ZÜMRESİ PERFORMANS ÖLÇÜTLERİ KARAR TUTANAĞI</h3>
+        <p><strong>Tarih:</strong> ${tarih} &nbsp;|&nbsp; <strong>Ders Öğretmeni:</strong> ${ogr}</p>
+        <p>MEB Ortaöğretim Kurumları Yönetmeliği uyarınca ${b} dersinde öğrencilere verilecek ders içi performans puanlarının aşağıdaki nesnel ölçütlere (toplam 100 puan) göre değerlendirilmesine oy birliğiyle karar verilmiştir:</p>
+        <ol>${crits.map(c => `<li>${c}</li>`).join('')}</ol>
+        <hr style="margin:24px 0">
+        <h3 style="text-align:center">PERFORMANS PUANI İTİRAZ İNCELEME TUTANAĞI</h3>
+        <p><strong>İtiraz Eden Öğrenci / Veli:</strong> ................................................ &nbsp;|&nbsp; <strong>Sınıf/No:</strong> ....................</p>
+        <p><strong>Ders / Verilen Puan:</strong> ${b} / ........ Puan &nbsp;|&nbsp; <strong>İnceleme Tarihi:</strong> ${tarih}</p>
+        <p><strong>İnceleme Sonucu:</strong> Öğrencinin dönem içi gözlem çizelgesi, ödev/etkinlik kayıtları ve zümre performans ölçeği yeniden incelenmiş olup puanın yönetmelik ve zümre kararlarına uygun olarak hesaplandığı / yeniden düzenlendiği tespit edilmiştir.</p>
+        <p style="margin-top:26px">Ders Öğretmeni: ${ogr} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Okul Müdürü: ................................</p>
+      </body></html>`;
+      const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Zumre-ve-Itiraz-Evragi-${b.replace(/\s+/g,'-')}.doc`; a.click();
+    };
+
+    sel.onchange = renderTable;
+    renderTable();
+  })();
+  </script>
+</body>
+</html>
