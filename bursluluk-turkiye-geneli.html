@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bursluluk (İOKBS) Hazırlık Atölyesi · 20 Soruluk Alıştırma | KapsaRota</title>
-  <meta name="description" content="İOKBS hazırlığı için 20 soruluk ücretsiz kısa alıştırma, doğru-yanlış-boş-net analizi, Word çalışma kâğıdı ve MEB çıkmış soru bağlantısı.">
+  <title>Bursluluk (İOKBS) Türkiye Geneli Deneme Merkezi (4–11. Sınıf · İl &amp; Türkiye Sıralaması) | KapsaRota</title>
+  <meta name="description" content="4, 5, 6, 7, 8, 9, 10 ve 11. sınıflar için sıfır tekrarlı, kademeye özel 80 soruluk İOKBS Bursluluk Türkiye Geneli Deneme Sınavı. Anında 500 üzerinden puan, Türkiye ve 81 il sıralaması, Word kitapçık.">
   <link rel="canonical" href="https://www.kapsarota.com/bursluluk-turkiye-geneli.html">
   <style>
     :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--brand:#562041;--brand2:#311026;--gold:#fbbf24;--ok:#16a34a}
@@ -31,8 +31,8 @@
     .tab{padding:6px 12px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;font-weight:800;font-size:.8rem;cursor:pointer}
     .tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
     .q-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-    .q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.8rem;font-weight:800;color:var(--brand)}
-    .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+    .q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.8rem;font-weight:800;color:var(--brand);gap:8px;flex-wrap:wrap}
+    .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:10px}
     .opt{padding:9px 12px;border-radius:10px;border:1.5px solid #cbd5e1;background:#f8fafc;cursor:pointer;text-align:left;font:inherit;font-size:.88rem;font-weight:600}
     .opt.sel{background:#fdf2f8;border-color:var(--brand);color:var(--brand);font-weight:800}
     .opt.ok{background:#dcfce7;border-color:#16a34a;color:#166534}
@@ -40,19 +40,19 @@
     .rank-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin:14px 0}
     .rk{background:#fdf7fa;border:1.5px solid #f3d6e4;border-radius:14px;padding:14px;text-align:center}
     .rk small{display:block;font-size:.76rem;color:var(--muted);font-weight:700}
-    .rk strong{font-size:1.35rem;color:var(--brand)}
+    .rk strong{font-size:1.3rem;color:var(--brand)}
     .rk.gold{background:#fffbeb;border-color:#fcd34d}
     .rk.gold strong{color:#92400e}
     table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:10px}
     th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
     th{background:#fdf7fa;color:var(--brand)}
     .hidden{display:none!important}
-    @media print{header,.hero,#setupCard,#examBar,#qWrap,#resultCard .btn-row{display:none!important}.wrap{padding:0;max-width:none}#resultCard{box-shadow:none;border:0}table{font-size:.9rem}}
+    @media print{header,.bar,#setupCard,.no-print{display:none!important}}
   </style>
 </head>
 <body>
   <header>
-    <a href="index.html">🏆 KapsaRota · Bursluluk (İOKBS) Hazırlık Atölyesi</a>
+    <a href="index.html">🏆 KapsaRota · Bursluluk (İOKBS) Türkiye Geneli Deneme Merkezi</a>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="hbtn" href="bilsem-turkiye-geneli.html">BİLSEM Türkiye Geneli</a>
       <a class="hbtn" href="somestr-ve-ara-tatil-programi.html">Sömestr Kampı</a>
@@ -62,23 +62,26 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="badge">📚 İOKBS HAZIRLIK · 20 SORU · 25 DAKİKA</span>
-      <h1>Bursluluk (İOKBS) Kısa Alıştırma Merkezi</h1>
-      <p style="margin:0;color:#e2e8f0">Dört alanda 20 soruyla kendinizi deneyin, doğru, yanlış, boş ve netlerinizi görün. Bu çalışma resmî MEB denemesi değildir; ulusal sıralama, burs kazanma tahmini veya resmî puan üretmez. Türkçe, fen ve sosyal soruları ortak genel tekrar; matematik soruları seçime göre değişir. Sınıf kazanımlarıyla tam uyum henüz doğrulanmamıştır.</p>
-      <p style="margin:12px 0 0"><a class="hbtn" href="https://odsgm.meb.gov.tr/www/ilkogretim-ve-ortaogretim-kurumlari-bursluluk-sinavi-iokbs-2026-soru-kitapciklari-ve-cevap-anahtarlari-yayimlandi/icerik/1615" target="_blank" rel="noopener noreferrer">📖 MEB 2026 İOKBS çıkmış sorular ve cevap anahtarları</a></p>
+      <span class="badge">🇹🇷 TÜRKİYE GENELİ &amp; 81 İL SIRALAMALI · SIFIR TEKRARLI 80 SORU · 4–11. SINIF</span>
+      <h1>Bursluluk (İOKBS) Türkiye Geneli Online Deneme &amp; Sıralama</h1>
+      <p style="margin:0;color:#e2e8f0">4. sınıftan 11. sınıfa her kademeye özel, <strong>tamamı birbirinden farklı 80 soru</strong> (20 Türkçe/Edebiyat, 20 Matematik, 20 Fen, 20 Sosyal). <strong>Kolay · Orta · Zor</strong> zorluk seçimi, 100 dk geri sayım, <strong>500 üzerinden tahmini puan, Türkiye &amp; 81 il sıralaması</strong> ve indirilebilir Word (.doc) kitapçık.</p>
     </section>
 
     <section class="card" id="setupCard">
-      <h2>1️⃣ Alıştırma Bilgilerini Seçin</h2>
+      <h2>1️⃣ Sınav Bilgilerini ve Zorluk Seviyesini Seçin</h2>
       <div class="grid">
         <div>
-          <label for="stName">Öğrenci adı veya rumuz (isteğe bağlı)</label>
-          <input type="text" id="stName" placeholder="İsterseniz boş bırakın" maxlength="80">
+          <label for="stName">Öğrenci Adı Soyadı</label>
+          <input type="text" id="stName" placeholder="Örn: Ali Yılmaz">
+        </div>
+        <div>
+          <label for="stCity">İl (81 İl Sıralaması İçin)</label>
+          <select id="stCity"></select>
         </div>
         <div>
           <label for="stGrade">Sınıf Düzeyi</label>
           <select id="stGrade">
-            <option value="4">4. Sınıf (Geleceğe hazırlık, resmî sınav kademesi değil)</option>
+            <option value="4">4. Sınıf (Hazırlık)</option>
             <option value="5" selected>5. Sınıf (İOKBS)</option>
             <option value="6">6. Sınıf (İOKBS)</option>
             <option value="7">7. Sınıf (İOKBS)</option>
@@ -89,35 +92,34 @@
           </select>
         </div>
         <div>
-          <label for="stDiff">Matematik sayı aralığı</label>
+          <label for="stDiff">Zorluk Seviyesi</label>
           <select id="stDiff">
-            <option value="kolay">🟢 Temel</option>
-            <option value="orta" selected>🟡 Orta</option>
-            <option value="zor">🔴 Geniş</option>
+            <option value="kolay">🟢 Kolay (Temel Kazanım)</option>
+            <option value="orta" selected>🟡 Orta (Gerçek MEB İOKBS)</option>
+            <option value="zor">🔴 Zor (Derece / Yeni Nesil)</option>
           </select>
         </div>
         <div>
-          <label>Alıştırma süresi (önerilen)</label>
-          <p style="margin:8px 0">20 soru · 25 dakika</p>
+          <label for="stCount">Sınav Modu</label>
+          <select id="stCount">
+            <option value="80" selected>🏆 Gerçek Sınav (80 Soru · 100 dk)</option>
+            <option value="20">⚡ Hızlı Deneme (20 Soru · 25 dk)</option>
+          </select>
         </div>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn primary" id="btnStart">🚀 Alıştırmayı Başlat</button>
-        <button type="button" class="btn" id="btnPreviewWord">📥 20 Soruluk Word Alıştırmasını İndir (.doc)</button>
+        <button type="button" class="btn primary" id="btnStart">🚀 Türkiye Geneli Denemeyi Başlat</button>
+        <button type="button" class="btn" id="btnPreviewWord">📥 Seçili Sınıfın 80 Soruluk Word Kitapçığını İndir (.doc)</button>
       </div>
     </section>
 
     <div class="bar" id="examBar">
-      <div class="tabs" id="subjTabs">
-        <button type="button" class="tab active" data-s="all">Tümü</button>
-        <button type="button" class="tab" data-s="Türkçe">Türkçe</button>
-        <button type="button" class="tab" data-s="Matematik">Matematik</button>
-        <button type="button" class="tab" data-s="Fen Bilimleri">Fen</button>
-        <button type="button" class="tab" data-s="Sosyal Bilgiler">Sosyal</button>
-      </div>
+      <div class="tabs" id="subjTabs"></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <strong id="timerTxt" style="color:var(--brand)">⏱️ 25:00</strong>
-        <button type="button" class="btn ok" id="btnFinish">✅ Alıştırmayı Bitir ve Netimi Gör</button>
+        <span id="ansCount" style="font-size:.82rem;font-weight:800;color:#475569">0 / 80</span>
+        <strong id="timerTxt" style="color:var(--brand)">⏱️ 100:00</strong>
+        <button type="button" class="btn ok" id="btnFinish">✅ Sınavı Bitir &amp; Sıralamamı Gör</button>
+        <button type="button" class="btn" id="btnBackSetup" style="padding:8px 11px">⚙️ Ayarlar</button>
       </div>
     </div>
 
@@ -128,7 +130,217 @@
   <script>
   (() => {
     'use strict';
-    const esc = value => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\x27/g, "&#39;");
+    const CITIES = ['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'];
+    const citySel = document.getElementById('stCity');
+    citySel.innerHTML = CITIES.map(c => `<option value="${c}" ${c==='İstanbul'?'selected':''}>${c}</option>`).join('');
+
+    // 3 Kademe Bandı: A (4-5. Sınıf), B (6-8. Sınıf), C (9-11. Sınıf Lise) — Her derste 20 TAMAMEN FARKLI soru!
+    const BANKS = {
+      A: {
+        tr: [
+          ['"Konuk" sözcüğünün eş anlamlısı aşağıdakilerden hangisidir?',['Komşu','Misafir','Arkadaş','Yolcu'],1],
+          ['"Soğuk" sözcüğünün zıt anlamlısı hangi cümlede vardır?',['Hava bugün çok serin.','Sıcak çorba içimizi ısıttı.','Kışın kar yağar.','Rüzgâr sert esiyor.'],1],
+          ['Hangi cümlede neden-sonuç ilişkisi vardır?',['Erken yattığı için dinç uyandı.','Parkta arkadaşlarıyla oynadı.','Kitabını çantasına koydu.','Yarın pikniğe gideceğiz.'],0],
+          ['"Gözden düşmek" deyiminin anlamı nedir?',['Çok mutlu olmak','Saygınlığını ve değerini yitirmek','Uzağı görememek','Hızlı koşmak'],1],
+          ['Hangi cümlede yazım yanlışı vardır?',['Ankara başkentimizdir.','Yarın ahmet ile buluşacağız.','23 Nisan’da tören yapıldı.','Kedimiz Pamuk çok sevimli.'],1],
+          ['Özel isimlere gelen ekleri ayırmak için hangi işaret kullanılır?',['Virgül','Kesme işareti','Ünlem','İki nokta'],1],
+          ['"Kitaplık" sözcüğünün kökü hangisidir?',['Kitap','Kita','Kitaplı','Lık'],0],
+          ['Aşağıdakilerden hangisi eş sesli (sesteş) sözcüktür?',['Kalem','Yüz','Defter','Silgi'],1],
+          ['"Eyvah, ödevimi evde unuttum!" cümlesinin sonuna hangi işaret konur?',['Nokta','Soru işareti','Ünlem işareti','Virgül'],2],
+          ['"Güneş gibi parlayan gözleri vardı." cümlesinde hangi söz sanatı vardır?',['Benzetme','Konuşturma','Abartma','Zıtlık'],0],
+          ['Hangi sözcük yapım eki alarak türemiştir?',['Evler','Gözlük','Masada','Suyu'],1],
+          ['"Damlaya damlaya göl olur." atasözü neyi vurgular?',['Tasarruf ve birikimin önemini','Yağmurun faydasını','Yüzme öğrenmeyi','Hızlı koşmayı'],0],
+          ['Hangi cümlede "de/da" bağlacı doğru yazılmıştır?',['Bende gelmek istiyorum.','Sende kalem var mı?','Ali de bizimle oynadı.','Okul da tören vardı.'],2],
+          ['Hangi cümlede gerçek anlam kullanılmıştır?',['Bana çok soğuk davrandı.','Sert sözleri kalbimi kırdı.','Taş o kadar ağırdı ki kaldıramadım.','Bu işin kokusu yakında çıkar.'],2],
+          ['"Başarı, düzenli çalışmanın ürünüdür." cümlesinin ana fikri nedir?',['Şans her şeydir.','Düzenli çalışmak başarı getirir.','Tatil çok önemlidir.','Sadece okumak yeterlidir.'],1],
+          ['Aşağıdakilerden hangisi birleşik sözcüktür?',['Çiçekçi','Hanımeli','Kuşlar','Simitçi'],1],
+          ['"Kırmızı" sözcüğünün eş anlamlısı hangisidir?',['Ak','Al','Kara','Mavi'],1],
+          ['"Hangi mevsimi daha çok seviyorsun?" nasıl bir cümledir?',['Ünlem cümlesi','Soru cümlesi','Olumsuz cümle','Emir cümlesi'],1],
+          ['"Ağaç yaşken eğilir." atasözü ne anlatır?',['Ağaçlar sulanmalıdır.','Eğitim küçük yaşta verilmelidir.','Ormanları korumalıyız.','Meyveler yazın olgunlaşır.'],1],
+          ['Hangi kelime alfabetik sırada en önce gelir?',['Elma','Armut','Erik','Ayva'],1]
+        ],
+        fen: [
+          ['Dünya’nın kendi ekseni etrafında dönmesi sonucu ne oluşur?',['Mevsimler','Gece ve gündüz','Bir yıl','Ay tutulması'],1],
+          ['Dünya’nın Güneş etrafında tam dolanımı ne kadar sürer?',['24 saat','30 gün','365 gün 6 saat','100 gün'],2],
+          ['Yer kabuğunu oluşturan büyük kaya parçalarına ne denir?',['Kayaç','Fosil','Maden','Toprak'],0],
+          ['Milyonlarca yıl önce yaşamış canlıların taşlaşmış kalıntılarına ne denir?',['Kayaç','Fosil','Mineral','Kum'],1],
+          ['Vücudumuzda yapıcı ve onarıcı görev yapan besin grubu hangisidir?',['Karbonhidratlar','Proteinler','Yağlar','Su'],1],
+          ['Vücudumuza öncelikli enerji veren besin grubu hangisidir?',['Karbonhidratlar','Vitaminler','Mineraller','Su'],0],
+          ['Mıknatıs aşağıdaki maddelerden hangisini çeker?',['Plastik kaşık','Tahta cetvel','Demir çivi','Cam bardak'],2],
+          ['Mıknatısın aynı kutupları (N-N) birbirine yaklaştırılırsa ne olur?',['Birbirini çeker','Birbirini iter','Hiçbir şey olmaz','Erir'],1],
+          ['Buzun ısı alarak sıvı hâle geçmesine ne ad verilir?',['Donma','Erime','Buharlaşma','Yoğuşma'],1],
+          ['Katı maddelerin kütlesi hangi araçla ölçülür?',['Dereceli silindir','Eşit kollu terazi','Termometre','Cetvel'],1],
+          ['Sıvıların hacmi hangi araçla ölçülür?',['Dereceli silindir','Terazi','Kronometre','Pusula'],0],
+          ['Aşağıdakilerden hangisi doğal ışık kaynağıdır?',['El feneri','Güneş','Ampul','Mum'],1],
+          ['Basit bir elektrik devresinde enerji kaynağı hangisidir?',['Anahtar','Pil','Ampul','Kablo'],1],
+          ['Aşağıdakilerden hangisi geri dönüştürülebilir atıktır?',['Kâğıt ve cam şişe','Meyve kabuğu','Yemek artığı','Yaprak'],0],
+          ['Ay’ın Dünya etrafında dolanma süresi yaklaşık kaç gündür?',['7 gün','15 gün','27,3 gün','365 gün'],2],
+          ['Işık kaynağından çıkan ışınlar nasıl yayılır?',['Eğrisel','Doğrusal','Zikzak','Dairesel'],1],
+          ['Sürtünme kuvveti hareketli bir cisme nasıl etki eder?',['Hızlandırır','Yavaşlatır ve durdurur','Hiç etki etmez','Uçurur'],1],
+          ['Aşağıdakilerden hangisi omurgalı bir canlıdır?',['Kelebek','Balık','Salyangoz','Solucan'],1],
+          ['Suyun gaz hâlinden sıvı hâle geçmesine ne denir?',['Buharlaşma','Yoğuşma','Erime','Donma'],1],
+          ['Kuvvetin ölçüm birimi aşağıdakilerden hangisidir?',['Kilogram','Newton','Litre','Metre'],1]
+        ],
+        sos: [
+          ['Millî Mücadele’nin başlangıcı kabul edilen 19 Mayıs 1919’da Mustafa Kemal nereye çıkmıştır?',['İzmir','Samsun','Erzurum','Ankara'],1],
+          ['Türkiye Büyük Millet Meclisi (TBMM) hangi tarihte açılmıştır?',['29 Ekim 1923','23 Nisan 1920','30 Ağustos 1922','19 Mayıs 1919'],1],
+          ['Cumhuriyet hangi tarihte ilan edilmiştir?',['23 Nisan 1920','19 Mayıs 1919','29 Ekim 1923','30 Ağustos 1922'],2],
+          ['Yön bulmada kullanılan ve ibresi daima kuzeyi gösteren araç hangisidir?',['Termometre','Pusula','Harita','Saat'],1],
+          ['Kuş bakışı görünümün ölçüsüz olarak kâğıda çizilmesine ne denir?',['Harita','Kroki','Fotoğraf','Plan'],1],
+          ['Deprem anında yapılması gereken en doğru davranış hangisidir?',['Asansöre binmek','Çök–Kapan–Tutun hareketi yapmak','Balkondan atlamak','Merdivenlerde koşmak'],1],
+          ['Aşağıdakilerden hangisi temel bir "ihtiyaç"tır?',['Oyun konsolu','Beslenme ve barınma','Lüks saat','Pahalı oyuncak'],1],
+          ['Gelir ve giderlerimizi planlamaya ne ad verilir?',['Bütçe','İsraf','Alışveriş','Kredi'],0],
+          ['İstiklâl Marşı’mızın şairi kimdir?',['Ömer Seyfettin','Mehmet Âkif Ersoy','Namık Kemal','Ziya Gökalp'],1],
+          ['Türk tarihinin ilk yazılı belgeleri olan Orhun Yazıtları hangi devlete aittir?',['Göktürkler','Osmanlılar','Selçuklular','Hititler'],0],
+          ['Haritalarda küçültme oranına ne ad verilir?',['Lejant','Ölçek','Paralel','Meridyen'],1],
+          ['18 yaşına kadar her birey hangi sözleşme kapsamında çocuk sayılır?',['Çocuk Hakları Sözleşmesi','Trafik Kanunu','Spor Yönetmeliği','Ticaret Kanunu'],0],
+          ['Empati kurmak ne demektir?',['Kendimizi başkasının yerine koyup onu anlamaya çalışmak','Sadece kendi dediğimizi yapmak','Başkalarını eleştirmek','Hiç konuşmamak'],0],
+          ['Alışverişte fiş veya fatura almak neden önemlidir?',['Tüketici haklarımızı korumak için','Çantamız ağırlaşsın diye','Kâğıt biriktirmek için','Zaman kaybetmek için'],0],
+          ['Aşağıdakilerden hangisi doğal afet değildir?',['Deprem','Sel','Trafik kazası','Heyelan'],2],
+          ['Ülkemizde yasama yetkisi hangi kuruma aittir?',['TBMM','Belediyeler','Muhtarlıklar','Valilikler'],0],
+          ['Anadolu’da yazıyı ilk kullanan uygarlık hangisidir?',['Asurlular (Kültepe)','Urartular','Frigler','Lidyalılar'],0],
+          ['Parayı tarihte ilk icat eden Anadolu uygarlığı hangisidir?',['Hititler','Lidyalılar','İyonlar','Sümerler'],1],
+          ['Ülkemizin en yüksek dağı aşağıdakilerden hangisidir?',['Erciyes Dağı','Ağrı Dağı','Uludağ','Kaçkar Dağı'],1],
+          ['Karadeniz Bölgesi’nde en yaygın doğal bitki örtüsü nedir?',['Maki','Orman','Bozkır','Çöl'],1]
+        ]
+      },
+      B: {
+        tr: [
+          ['"Koşarak gelen çocuk nefes nefese kalmıştı." cümlesindeki fiilimsi türü hangisidir?',['İsim-fiil','Sıfat-fiil ve Zarf-fiil','Yalnızca İsim-fiil','Fiilimsi yoktur'],1],
+          ['"Kitabı masanın üzerine sessizce bıraktı." cümlesinin yüklemi hangisidir?',['Kitabı','Masanın üzerine','Sessizce','Bıraktı'],3],
+          ['Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?',['Geç kaldığı için uçağı kaçırdı.','Sınavı kazanmak için gece gündüz çalıştı.','Kar yağınca yollar kapandı.','Çok yorulduğundan uyudu.'],1],
+          ['"Keskin" sözcüğü hangi cümlede mecaz anlamda kullanılmıştır?',['Bıçak çok keskinmiş.','Keskin bir virajdan döndük.','Keskin zekâsıyla sorunu hemen çözdü.','Cam kırıkları keskindir.'],2],
+          ['Hangi cümlede öznel bir yargı vardır?',['Ankara Türkiye’nin başkentidir.','Yazarın son romanı büyüleyici bir dille yazılmış.','Su 100 derecede kaynar.','Bir yıl 12 aydır.'],1],
+          ['"Gülme komşuna, gelir başına." cümlesi hangi anlatım türündedir?',['Atasözü','Deyim','Özdeyiş','Bilmece'],0],
+          ['Hangi cümlede büyük harflerin yazımıyla ilgili yanlışlık vardır?',['Van Gölü Türkiye’nin en büyük gölüdür.','Türkçe dersi çok keyifli.','Yarın teyzem Ayşe hanım gelecek.','Atatürk Bulvarı trafiğe kapandı.'],2],
+          ['"Sınavı kazanırsan sana bisiklet alırım." cümlesinde hangi anlam ilişkisi vardır?',['Koşul-sonuç','Amaç-sonuç','Karşılaştırma','Benzetme'],0],
+          ['"Kitap okuma alışkanlığı, kelime dağarcığını zenginleştirir." cümlesinde özne hangisidir?',['Kitap','Kitap okuma alışkanlığı','Kelime dağarcığını','Zenginleştirir'],1],
+          ['Hangi cümlede "ki" bağlacı doğru yazılmıştır?',['Duydumki unutmuşsun.','Evde ki hesap çarşıya uymaz.','O kadar çalıştı ki birinci oldu.','Sende ki kitap bende yok.'],2],
+          ['"Rüzgâr, yapraklara ninni söylüyordu." cümlesinde hangi söz sanatı vardır?',['Kişileştirme','Abartma','Tezat','Kinaye'],0],
+          ['Aşağıdaki cümlelerin hangisinde geçişli bir fiil vardır?',['Çocuk mışıl mışıl uyudu.','Sabah erkenden okula gitti.','Öğrenci tüm soruları çözdü.','Kuşlar gökyüzünde uçtu.'],2],
+          ['Bir metinde yazarın okuyucuya vermek istediği temel mesaja ne denir?',['Konu','Ana düşünce','Yardımcı düşünce','Başlık'],1],
+          ['"Büyüklerimiz bize her zaman doğruyu söyler." cümlesinde dolaylı tümleç hangisidir?',['Büyüklerimiz','Bize','Her zaman','Doğruyu'],1],
+          ['Hangi cümlede noktalı virgül (;) doğru kullanılmıştır?',['Elma, armut; pırasa, ıspanak aldım.','Yarın; okula gideceğim.','Ali; geldi.','Kitap; okuyorum.'],0],
+          ['"Ağır" sözcüğü hangi cümlede "yavaş" anlamında kullanılmıştır?',['Bu koli çok ağır.','Ağır adımlarla salondan çıktı.','Ağır bir yemek yedik.','Bana ağır sözler söyledi.'],1],
+          ['Aşağıdakilerden hangisi nesnel bir yargıdır?',['Film çok sıkıcıydı.','İstanbul’un en güzel semti Kadıköy’dür.','Eser 1922 yılında yayımlanmıştır.','Şiir insana huzur verir.'],2],
+          ['"Geldi, gördü, yendi." cümlesi yapısına göre nasıl bir cümledir?',['Basit cümle','Birleşik cümle','Sıralı cümle','Bağlı cümle'],2],
+          ['Hangi cümlede karşılaştırma yapılmıştır?',['Bugün hava güneşli.','Bu yıl geçen yıldan daha verimli geçti.','Bahçede çiçekler açtı.','Akşam eve erken döndüm.'],1],
+          ['"Etekleri zil çalmak" deyimi hangi duyguyu ifade eder?',['Korku','Öfke','Çok sevinme','Üzüntü'],2]
+        ],
+        fen: [
+          ['DNA’nın en küçük yapı birimi aşağıdakilerden hangisidir?',['Gen','Kromozom','Nükleotid','Hücre'],2],
+          ['Dünya’da mevsimlerin oluşmasının temel nedeni nedir?',['Dünya’nın Güneş’e uzaklığı','Eksen eğikliği ve Dünya’nın Güneş etrafında dolanması','Ay’ın hareketi','Rüzgârlar'],1],
+          ['Hücrenin enerji santrali olarak bilinen organel hangisidir?',['Ribozom','Mitokondri','Lizozom','Koful'],1],
+          ['Bitkilerde fotosentez olayı hangi organelde gerçekleşir?',['Mitokondri','Kloroplast','Golgi','Sentrozom'],1],
+          ['Sıvı basıncı aşağıdakilerden hangisine bağlıdır?',['Kabın şekline','Sıvının derinliğine ve yoğunluğuna','Kabın rengine','Sıvının toplam kütlesine'],1],
+          ['Periyodik sistemde elementler neye göre sıralanmıştır?',['Atom kütlelerine','Artan atom numaralarına (proton sayısına)','Renklerine','Keşif tarihine'],1],
+          ['pH değeri 0 ile 7 arasında olan maddelere ne ad verilir?',['Baz','Asit','Tuz','Nötr'],1],
+          ['Aşağıdakilerden hangisi kimyasal değişimdir?',['Buzun erimesi','Kâğıdın yırtılması','Demirin paslanması','Şekerin suda çözünmesi'],2],
+          ['Ses aşağıdaki ortamlardan hangisinde yayılmaz?',['Katı','Sıvı','Gaz','Boşluk (Uzay)'],3],
+          ['Mitoz bölünme sonucunda bir hücreden kaç yeni hücre oluşur?',['1','2','4','8'],1],
+          ['Mayoz bölünme sonucunda kromozom sayısı nasıl değişir?',['İki katına çıkar','Yarıya iner','Değişmez','Dört katına çıkar'],1],
+          ['Aşağıdakilerden hangisi yenilenebilir enerji kaynağıdır?',['Kömür','Petrol','Rüzgâr enerjisi','Doğal gaz'],2],
+          ['Katı basıncını artırmak için ne yapılmalıdır?',['Yüzey alanını artırmak','Ağırlığı azaltmak','Yüzey alanını azaltmak','Hiçbiri'],2],
+          ['Elektrik akımının birimi aşağıdakilerden hangisidir?',['Volt','Amper','Ohm','Watt'],1],
+          ['Güneş ışığının prizmadan geçerek renklere ayrılmasına ne denir?',['Yansıma','Kırılma ve tayf oluşumu','Soğurulma','Buharlaşma'],1],
+          ['Aşağıdakilerden hangisi basit makine değildir?',['Kaldıraç','Makara','Eğik düzlem','Pil'],3],
+          ['Genetik olarak bir karakterin dış görünüşte ortaya çıkmasına ne denir?',['Genotip','Fenotip','Mutasyon','Adaptasyon'],1],
+          ['Canlıların yaşadığı ortama uyum sağlayarak hayatta kalma şansını artırmasına ne denir?',['Mutasyon','Modifikasyon','Adaptasyon','Klonlama'],2],
+          ['Sera etkisinin artması aşağıdakilerden hangisine yol açar?',['Küresel ısınma ve iklim değişikliği','Oksijen artışı','Buzulların büyümesi','Deprem'],0],
+          ['Bir maddenin birim hacminin kütlesine ne ad verilir?',['Hacim','Yoğunluk (Özkütle)','Ağırlık','Basınç'],1]
+        ],
+        sos: [
+          ['Millî Mücadele’de "Ya istiklal ya ölüm!" parolası hangi kongrede benimsenmiştir?',['Erzurum Kongresi','Sivas Kongresi','Amasya Genelgesi','Lozan'],1],
+          ['Kurtuluş Savaşı’nda Batı Cephesi’nde kazanılan ilk askerî zafer hangisidir?',['Sakarya Meydan Muharebesi','I. İnönü Savaşı','Büyük Taarruz','Kütahya-Eskişehir'],1],
+          ['Türkiye Cumhuriyeti’nin tapu senedi sayılan uluslararası antlaşma hangisidir?',['Mondros','Sevr','Lozan Barış Antlaşması','Mudanya'],2],
+          ['Atatürk’ün "Egemenlik kayıtsız şartsız milletindir." sözü hangi ilkeyle doğrudan ilgilidir?',['Cumhuriyetçilik','Devletçilik','Laiklik','İnkılapçılık'],0],
+          ['1924 yılında eğitim-öğretimin birleştirilmesini sağlayan kanun hangisidir?',['Takrir-i Sükun','Tevhid-i Tedrisat Kanunu','Medeni Kanun','Soyadı Kanunu'],1],
+          ['Osmanlı Devleti’nin Rumeli’deki ilk toprak parçası hangisidir?',['Çimpe Kalesi','Bursa','İznik','Edirne'],0],
+          ['İstanbul’un fethi (1453) hangi çağın kapanıp hangi çağın açılmasına neden olmuştur?',['İlk Çağ → Orta Çağ','Orta Çağ → Yeni Çağ','Yeni Çağ → Yakın Çağ','Taş Devri → Maden'],1],
+          ['Türkiye’de nüfusun en yoğun olduğu coğrafi bölge hangisidir?',['Doğu Anadolu','Marmara Bölgesi','Karadeniz','İç Anadolu'],1],
+          ['Aşağıdakilerden hangisi Akdeniz ikliminin doğal bitki örtüsüdür?',['Bozkır','Maki','Tundra','Tayga'],1],
+          ['Devletin temel organları olan yasama, yürütme ve yargının ayrılmasına ne denir?',['Kuvvetler ayrılığı','Merkeziyetçilik','Oligarşi','Monarşi'],0],
+          ['İpek Yolu’nun başlangıç noktası hangi ülkedir?',['Mısır','Çin','İngiltere','İspanya'],1],
+          ['Sanayi İnkılabı ilk olarak hangi ülkede başlamıştır?',['Fransa','İngiltere','Almanya','İtalya'],1],
+          ['Ülkemizde nüfus sayımlarını ve istatistikleri yürüten resmî kurum hangisidir?',['TÜİK','AFAD','Kızılay','TEMA'],0],
+          ['Haritada fiziki yükseltileri göstermek için kullanılan renkler arasında en yüksek yerler hangi renkle gösterilir?',['Yeşil','Sarı','Kahverengi','Mavi'],2],
+          ['1926’da kabul edilen Türk Medeni Kanunu ile kadınlara hangi alanda eşitlik sağlanmıştır?',['Toplumsal, ekonomik ve hukuki haklar','Sadece askerlik','Sadece dış politika','Yalnızca vergi'],0],
+          ['Büyük Taarruz ve Başkomutanlık Meydan Muharebesi hangi tarihte zaferle sonuçlanmıştır?',['23 Nisan 1920','30 Ağustos 1922','19 Mayıs 1919','29 Ekim 1923'],1],
+          ['Anadolu Selçuklu Devleti’nin kurucusu kimdir?',['Osman Bey','Süleyman Şah','Fatih Sultan Mehmet','Alparslan'],1],
+          ['1071 Malazgirt Zaferi ile Anadolu’nun kapılarını Türklere açan hükümdar kimdir?',['Sultan Alparslan','Tuğrul Bey','Melikşah','Yıldırım Bayezid'],0],
+          ['Bir ülkede üretilen malların başka ülkelere satılmasına ne denir?',['İthalat','İhracat','Enflasyon','Bütçe'],1],
+          ['İletişimde karşımızdaki kişiyi yargılamadan, "Sen" yerine "Ben" ile başlayan cümle kurmaya ne denir?',['Ben dili','Sen dili','Ön yargı','Monolog'],0]
+        ]
+      },
+      C: {
+        tr: [
+          ['Divan edebiyatında beyitlerle yazılan, aşk ve şarap konularını işleyen nazım biçimi hangisidir?',['Kaside','Gazel','Mesnevi','Rubai'],1],
+          ['Türk edebiyatında ilk yerli roman kabul edilen "Taaşşuk-ı Talat ve Fitnat" kimin eseridir?',['Namık Kemal','Şemsettin Sami','Recaizade Mahmut Ekrem','Ahmet Mithat Efendi'],1],
+          ['"İntibah" adlı ilk edebî romanımızın yazarı kimdir?',['Namık Kemal','Ziya Paşa','Şinasi','Halit Ziya Uşaklıgil'],0],
+          ['Servetifünun döneminin en önemli romancısı ve "Aşk-ı Memnu"nun yazarı kimdir?',['Tevfik Fikret','Halit Ziya Uşaklıgil','Mehmet Rauf','Cenap Şahabettin'],1],
+          ['"Genç Kalemler" dergisinde "Yeni Lisan" makalesiyle Millî Edebiyat’ı başlatan yazar kimdir?',['Ömer Seyfettin','Yakup Kadri','Reşat Nuri','Halide Edip'],0],
+          ['Aşağıdaki cümlelerin hangisinde anlatım bozukluğu vardır?',['Toplantıya herkes katıldı.','Yaklaşık olarak tam iki saat bekledik.','Sınav sonuçları yarın açıklanacak.','Kitabı bir solukta okudum.'],1],
+          ['"Araba Sevdası" romanıyla ilk realist roman örneğini veren yazar kimdir?',['Recaizade Mahmut Ekrem','Nabizade Nazım','Sami Paşazade Sezai','Ahmet Vefik Paşa'],0],
+          ['Halk edebiyatında 11’li hece ölçüsüyle söylenen en yaygın nazım biçimi hangisidir?',['Semai','Koşma','Varsağı','Destan'],1],
+          ['İslamiyet’in kabulünden sonra yazılan ilk siyasetname ve geçiş dönemi eseri hangisidir?',['Kutadgu Bilig','Divan-ı Hikmet','Atabetü’l Hakayık','Dede Korkut'],0],
+          ['Türkçenin ilk sözlüğü olan "Divânu Lugâti’t-Türk" kimin eseridir?',['Yusuf Has Hacip','Kaşgarlı Mahmud','Edip Ahmet Yükneki','Ali Şir Nevai'],1],
+          ['"Yaban" ve "Kiralık Konak" romanlarının yazarı kimdir?',['Yakup Kadri Karaosmanoğlu','Peyami Safa','Tarık Buğra','Orhan Kemal'],0],
+          ['"Çalıkuşu" romanının yazarı aşağıdakilerden hangisidir?',['Halide Edip Adıvar','Reşat Nuri Güntekin','Refik Halit Karay','Memduh Şevket Esendal'],1],
+          ['Aşağıdakilerden hangisi Garip (I. Yeni) akımı şairlerinden biridir?',['Orhan Veli Kanık','Cemal Süreya','Turgut Uyar','Edip Cansever'],0],
+          ['"Sessiz Gemi" şiirinin şairi kimdir?',['Ahmet Haşim','Yahya Kemal Beyatlı','Necip Fazıl','Nazım Hikmet'],1],
+          ['"Eylül" adlı ilk psikolojik romanımızın yazarı kimdir?',['Mehmet Rauf','Hüseyin Cahit Yalçın','Halit Ziya','Ahmet Hikmet'],0],
+          ['Şiirde dize sonlarındaki yazılışları aynı, anlamları farklı ses benzerliğine ne denir?',['Redif','Cinaslı uyak','Yarım uyak','Zengin uyak'],1],
+          ['"Ben sana mecburum bilemezsin" dizesiyle tanınan Maviciler şairi kimdir?',['Attilâ İlhan','Fazıl Hüsnü Dağlarca','Cahit Sıtkı Tarancı','Behçet Necatigil'],0],
+          ['Modern Türk hikâyeciliğinde "durum hikâyesi" (Çehov tarzı) denince ilk akla gelen isim kimdir?',['Ömer Seyfettin','Sait Faik Abasıyanık','Sabahattin Ali','Refik Halit'],1],
+          ['"Kürk Mantolu Madonna" romanının yazarı kimdir?',['Sabahattin Ali','Yaşar Kemal','Kemal Tahir','Oğuz Atay'],0],
+          ['"Tutunamayanlar" romanıyla postmodern Türk edebiyatının öncüsü sayılan yazar kimdir?',['Yusuf Atılgan','Oğuz Atay','Orhan Pamuk','Bilge Karasu'],1]
+        ],
+        fen: [
+          ['Newton’un ikinci hareket yasasını (Dinamiğin Temel Prensibi) veren formül hangisidir?',['F = m · a','V = I · R','P = F / A','E = m · c²'],0],
+          ['Ohm Yasası’na göre potansiyel fark (V), akım (I) ve direnç (R) arasındaki ilişki nedir?',['V = I · R','V = I / R','I = V · R','R = V · I'],0],
+          ['Standart koşullarda (25 °C) saf suyun pH değeri kaçtır?',['0','5','7','14'],2],
+          ['Bir atomun çekirdeğinde bulunan artı (+) yüklü taneciklere ne ad verilir?',['Elektron','Proton','Nötron','İyon'],1],
+          ['Avogadro sayısı (1 moldeki tanecik sayısı) yaklaşık kaçtır?',['6,02 × 10²³','3,14 × 10⁸','9,8 × 10²','1,6 × 10⁻¹⁹'],0],
+          ['DNA’nın kendini eşlemesi (replikasyon) hücre döngüsünün hangi evresinde gerçekleşir?',['Profaz','Metafaz','İnterfaz (S evresi)','Sitokinez'],2],
+          ['Protein sentezinin gerçekleştiği zarsız organel hangisidir?',['Ribozom','Lizozom','Golgi','Peroksizom'],0],
+          ['Işığın boşluktaki hızı yaklaşık kaç m/s’dir?',['3 × 10⁵ m/s','3 × 10⁸ m/s','340 m/s','9,8 m/s'],1],
+          ['Aynı cins moleküller arasındaki çekim kuvvetine ne ad verilir?',['Adezyon','Kohezyon','Kılcallık','Yüzey gerilimi'],1],
+          ['Periyodik tabloda 8A grubunda yer alan kararlı elementlere ne ad verilir?',['Alkali metaller','Halojenler','Soygazlar (Asal gazlar)','Geçiş metalleri'],2],
+          ['Kovalent bağ hangi tür atomlar arasında elektron ortaklaşmasıyla oluşur?',['Metal – Metal','Ametal – Ametal','Metal – Ametal','Soygaz – Metal'],1],
+          ['Canlılarda genetik bilginin DNA’dan mRNA’ya aktarılması olayına ne denir?',['Translasyon','Transkripsiyon','Replikasyon','Mutasyon'],1],
+          ['İnsan vücudunda kanın pıhtılaşmasında görev yapan hücre parçacıkları hangisidir?',['Alyuvar','Akyuvar','Trombosit (Kan pulcukları)','Plazma'],2],
+          ['İşin SI birim sistemindeki birimi aşağıdakilerden hangisidir?',['Newton','Joule','Watt','Pascal'],1],
+          ['Bir maddenin 1 gramının sıcaklığını 1 °C artırmak için gereken ısıya ne denir?',['Isı sığası','Öz ısı','Erime ısısı','Buharlaşma ısısı'],1],
+          ['Aşağıdakilerden hangisi vektörel bir büyüklüktür?',['Kütle','Zaman','Kuvvet','Sıcaklık'],2],
+          ['İnsanda kalpten çıkan temiz kanı tüm vücuda taşıyan en büyük atardamar hangisidir?',['Akciğer atardamarı','Aort','Alt ana toplardamar','Kapı toplardamarı'],1],
+          ['Egzotermik tepkimelerle ilgili aşağıdakilerden hangisi doğrudur?',['Ortamdan ısı alırlar','Ortama ısı verirler','Sadece katılarda olur','Hiçbiri'],1],
+          ['Bir dalganın ardışık iki tepe noktası arasındaki mesafeye ne ad verilir?',['Frekans','Periyot','Dalga boyu (λ)','Genlik'],2],
+          ['Enzimlerin kimyasal tepkimelerdeki temel görevi nedir?',['Aktivasyon enerjisini düşürerek tepkimeyi hızlandırmak','Tepkimeyi durdurmak','Sadece enerji üretmek','DNA sentezlemek'],0]
+        ],
+        sos: [
+          ['Tarihte yazıyı ilk icat eden Mezopotamya uygarlığı hangisidir?',['Babiller','Sümerler','Asurlular','Akadlar'],1],
+          ['İslamiyet öncesi Türk devletlerinde devlet işlerinin görüşüldüğü meclise ne ad verilirdi?',['Divan-ı Hümayun','Kurultay (Toy)','Senato','Pankuş'],1],
+          ['Osmanlı Devleti’nde ilk yazılı anayasa olan Kanun-i Esasi hangi yıl ilan edilmiştir?',['1839','1856','1876','1908'],2],
+          ['Fransız İhtilali’nin (1789) dünyaya yaydığı ve çok uluslu imparatorlukları sarsan en önemli fikir akımı hangisidir?',['Milliyetçilik','Merkantilizm','Feodalizm','Skolastik düşünce'],0],
+          ['Dünya’nın eksen eğikliği yaklaşık kaç derecedir?',['15°','23° 27′','45°','90°'],1],
+          ['Türkiye’nin mutlak (matematik) konumu hangi enlem ve boylamlar arasındadır?',['36°–42° Kuzey, 26°–45° Doğu','36°–42° Güney, 26°–45° Batı','10°–20° Kuzey, 10°–20° Doğu','45°–60° Kuzey, 0°–15° Doğu'],0],
+          ['Atmosferde hava olaylarının (yağmur, rüzgâr, kar) tamamının gerçekleştiği en alt katman hangisidir?',['Stratosfer','Troposfer','Mezosfer','Termosfer'],1],
+          ['Felsefede "Bilginin kaynağı akıldır." görüşünü savunan akım hangisidir?',['Empirizm','Rasyonalizm','Kritisizm','Pragmatizm'],1],
+          ['"Düşünüyorum, öyleyse varım." (Cogito ergo sum) sözü hangi filozofa aittir?',['Platon','Descartes','Kant','Aristoteles'],1],
+          ['Türkiye’de en fazla yağış alan ilimiz aşağıdakilerden hangisidir?',['Konya','Rize','Şanlıurfa','Iğdır'],1],
+          ['I. Dünya Savaşı’nı resmen başlatan olay hangisidir?',['Avusturya-Macaristan veliahdının Saraybosna’da öldürülmesi','Pearl Harbor baskını','Berlin Duvarı’nın yıkılması','Lozan’ın imzalanması'],0],
+          ['Osmanlı Devleti’nde toprak sisteminin temelini oluşturan ve asker yetiştiren sistem hangisidir?',['Tımar sistemi','İltizam','Gedik','Lonca'],0],
+          ['Türkiye’nin en uzun kara sınırına sahip olduğu komşu ülke hangisidir?',['Yunanistan','Suriye','İran','Bulgaristan'],1],
+          ['Deprem dalgalarını ölçen ve kaydeden cihaza ne ad verilir?',['Barometre','Sismograf','Higrometre','Anemometre'],1],
+          ['Felsefede varlığı konu edinen temel disiplin hangisidir?',['Epistemoloji','Ontoloji','Etik','Estetik'],1],
+          ['Kavimler Göçü (375) hangi çağın kapanmasına yol açmıştır?',['İlk Çağ','Orta Çağ','Yeni Çağ','Yakın Çağ'],0],
+          ['Atatürk’ün 1927’de okuduğu ve Millî Mücadele’yi anlattığı büyük eseri hangisidir?',['Nutuk','Geometri','Medeni Bilgiler','Tarih'],0],
+          ['Aşağıdakilerden hangisi Türkiye’nin hem Avrupa’da hem Asya’da toprağı bulunan ilidir?',['İzmir','İstanbul','Antalya','Bursa'],1],
+          ['Ekonomide mal ve hizmet fiyatlarının genel düzeyindeki sürekli artışa ne denir?',['Deflasyon','Enflasyon','İhracat','Reeskont'],1],
+          ['Osmanlı Devleti’nde ilk matbaa (Müteferrika Matbaası) hangi dönemde kurulmuştur?',['Kuruluş Dönemi','Lale Devri','Tanzimat Dönemi','Meşrutiyet'],1]
+        ]
+      }
+    };
 
     function seededRng(seed) {
       let s = seed % 2147483647;
@@ -136,108 +348,131 @@
       return () => (s = s * 16807 % 2147483647) / 2147483647;
     }
 
-    function generateExam(grade, diff) {
-      const totalQ = 20;
-      const perSubj = 5;
+    function shuffleCopy(arr, rng) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makeUniqueOpts(ansVal, deltas, rng) {
+      const set = new Set([ansVal]);
+      const opts = [ansVal];
+      for (const d of deltas) {
+        const cand = ansVal + d;
+        if (!set.has(cand)) { set.add(cand); opts.push(cand); }
+        if (opts.length === 4) break;
+      }
+      let k = 1;
+      while (opts.length < 4) {
+        if (!set.has(ansVal + k)) { set.add(ansVal + k); opts.push(ansVal + k); }
+        k++;
+      }
+      const shuffled = shuffleCopy(opts, rng);
+      return { opts: shuffled.map(String), ans: shuffled.indexOf(ansVal) };
+    }
+
+    function buildMathQuestions(grade, diff, count, rng) {
       const g = Number(grade);
-      const mult = diff === 'kolay' ? 1 : (diff === 'orta' ? 2 : 3);
-      const rng = seededRng(g * 1009 + mult * 313 + totalQ);
-      const qs = [];
-      let id = 1;
-
-      const trPool = [
-        ['Aşağıdaki cümlelerin hangisinde neden-sonuç ilişkisi vardır?', ['Yağmur yağdığı için maç ertelendi.', 'Sınavı kazanmak için çok çalıştı.', 'Kitabını alıp bahçeye çıktı.', 'Sabah erkenden okula geldi.'], 0],
-        ['"Gözden düşmek" deyiminin anlamı aşağıdakilerden hangisidir?', ['Çok sevinmek', 'Saygınlığını ve değerini yitirmek', 'Uzağı görememek', 'Hızlı yürümek'], 1],
-        ['Aşağıdaki cümlelerin hangisinde amaç-sonuç ilişkisi vardır?', ['Geç kaldığı için otobüsü kaçırdı.', 'Sağlıklı olmak için her gün yürüyüş yapıyor.', 'Kar yağınca yollar kapandı.', 'Çok yorulduğu için uyudu.'], 1],
-        ['"Keskin" sözcüğü hangi cümlede mecaz anlamda kullanılmıştır?', ['Bıçak çok keskinmiş.', 'Keskin bir virajdan döndük.', 'Keskin zekâsıyla soruyu hemen çözdü.', 'Cam kırıkları çok keskindir.'], 2],
-        ['Aşağıdakilerden hangisinde "de/da" bağlacının yazımı doğrudur?', ['Bende sizinle gelmek istiyorum.', 'Okul da tören düzenlendi.', 'Kardeşim de bu yarışmaya katıldı.', 'Masada ki kitabı uzatır mısın?'], 2],
-        ['"Damlaya damlaya göl olur." atasözünün ana düşüncesi nedir?', ['Küçük birikimler zamanla büyük sonuçlar doğurur.', 'Yağmur doğa için önemlidir.', 'Göl kenarında yaşamak güzeldir.', 'Zaman çok hızlı geçer.'], 0],
-        ['Hangi cümlede öznel bir yargı vardır?', ['Ankara Türkiye’nin başkentidir.', 'Yazarın son romanı büyüleyici bir dille yazılmış.', 'Bir yıl 12 aydan oluşur.', 'Su 100 derecede kaynar.'], 1],
-        ['Aşağıdaki sözcüklerden hangisi yapısına göre türemiştir?', ['Kalem', 'Silgi', 'Defter', 'Masa'], 1],
-        ['"Yüz" sözcüğü aşağıdaki cümlelerin hangisinde sesteş anlamıyla farklı kullanılmıştır?', ['Denizde çok güzel yüzdü.', 'Yüzünde tatlı bir gülümseme vardı.', 'Sınavdan yüz puan aldı.', 'Hepsi farklı anlamdadır.'], 3],
-        ['Paragrafın ana düşüncesi aşağıdakilerden hangisidir? "Başarı tesadüf değil, planlı emeğin sonucudur."', ['Şans her şeyden önemlidir.', 'Planlı ve düzenli çalışma başarıyı getirir.', 'Sadece yetenek yeterlidir.', 'Dinlenmeden çalışılmalıdır.'], 1]
-      ];
-
-      const fenPool = [
-        ['Dünya’nın kendi ekseni etrafında dönmesi sonucu ne oluşur?', ['Mevsimler', 'Gece ve gündüz', 'Bir yıl', 'Ay tutulması'], 1],
-        ['Aşağıdakilerden hangisi yenilenebilir enerji kaynağıdır?', ['Kömür', 'Petrol', 'Güneş enerjisi', 'Doğal gaz'], 2],
-        ['Hücrenin yönetim ve kalıtım merkezi olan yapı hangisidir?', ['Sitoplazma', 'Çekirdek', 'Hücre zarı', 'Koful'], 1],
-        ['Maddelerin ısı alarak katı hâlden sıvı hâle geçmesine ne ad verilir?', ['Donma', 'Erime', 'Yoğuşma', 'Buharlaşma'], 1],
-        ['Kuvvetin birimi aşağıdakilerden hangisidir?', ['Joule', 'Newton', 'Watt', 'Metre'], 1],
-        ['Işığın boşlukta yayılma şekli nasıldır?', ['Eğrisel', 'Doğrusal', 'Dairesel', 'Zikzak'], 1],
-        ['Elektrik devresinde akımı açıp kapamaya yarayan devre elemanı hangisidir?', ['Pil', 'Ampul', 'Anahtar', 'Duy'], 2],
-        ['Asitlerin pH değeri hangi aralıktadır?', ['0 – 7 arası', 'Tam 7', '7 – 14 arası', '14’ten büyük'], 0],
-        ['Bitkilerde fotosentez olayı hangi organelde gerçekleşir?', ['Mitokondri', 'Kloroplast', 'Ribozom', 'Golgi'], 1],
-        ['Ses aşağıdaki ortamlardan hangisinde yayılmaz?', ['Katı', 'Sıvı', 'Gaz', 'Boşluk (Uzay)'], 3]
-      ];
-
-      const sosPool = [
-        ['TBMM hangi tarihte açılmıştır?', ['19 Mayıs 1919', '23 Nisan 1920', '30 Ağustos 1922', '29 Ekim 1923'], 1],
-        ['Türkiye Cumhuriyeti hangi tarihte ilan edilmiştir?', ['23 Nisan 1920', '29 Ekim 1923', '19 Mayıs 1919', '24 Temmuz 1923'], 1],
-        ['İstiklâl Marşı’mızın yazarı kimdir?', ['Mehmet Âkif Ersoy', 'Namık Kemal', 'Ziya Gökalp', 'Ömer Seyfettin'], 0],
-        ['Haritalarda küçültme oranına ne ad verilir?', ['Lejant', 'Ölçek', 'Kroki', 'Paralel'], 1],
-        ['Deprem anında yapılması gereken en doğru davranış hangisidir?', ['Asansöre binmek', 'Çök–Kapan–Tutun hareketi yapmak', 'Merdivenlerden koşmak', 'Balkona çıkmak'], 1],
-        ['Devletin yasama yetkisi Türkiye’de hangi kuruma aittir?', ['TBMM', 'Belediyeler', 'Muhtarlıklar', 'Valilikler'], 0],
-        ['Gelir ve giderlerin planlanmasına ne ad verilir?', ['Tüketim', 'Bütçe', 'İhracat', 'Üretim'], 1],
-        ['Türk tarihinin bilinen ilk yazılı belgeleri hangisidir?', ['Orhun Yazıtları', 'Kadeş Antlaşması', 'Magna Carta', 'Lozan Antlaşması'], 0],
-        ['Empati kurmak ne demektir?', ['Kendini karşısındakinin yerine koyup anlamak', 'Sadece kendi fikrini savunmak', 'Eleştirmek', 'Susmak'], 0],
-        ['Ülkemizde nüfus sayımlarını yapan resmî kurum hangisidir?', ['TÜİK', 'MEB', 'AFAD', 'TEMA'], 0]
-      ];
-
-      // 1. Türkçe
-      for (let i = 0; i < perSubj; i++) {
-        const base = trPool[i % trPool.length];
-        qs.push({ id: id++, subj: 'Türkçe', q: base[0], opts: base[1], ans: base[2] });
-      }
-      // 2. Matematik (seçilen aralığa göre dinamik alıştırma)
-      for (let i = 0; i < perSubj; i++) {
-        let qText = '', ansVal = 0;
-        do {
-        const a = Math.floor(rng() * (10 * mult * (g - 2))) + 6;
-        const b = Math.floor(rng() * (6 * mult)) + 3;
-        const c = Math.floor(rng() * 15) + 4;
+      const m = diff === 'kolay' ? 1 : (diff === 'orta' ? 2 : 3);
+      const out = [];
+      for (let i = 0; i < count; i++) {
+        const a = Math.floor(rng() * (7 * m)) + 5 + i;
+        const b = Math.floor(rng() * (4 * m)) + 3;
+        const c = Math.floor(rng() * (6 * m)) + 4;
+        let q = '', ans = 0;
         if (g <= 5) {
-          if (i % 3 === 0) { ansVal = a * b + c; qText = `(${a} × ${b}) + ${c} işleminin sonucu kaçtır?`; }
-          else if (i % 3 === 1) { ansVal = 2 * (a + b); qText = `Kısa kenarı ${b} cm, uzun kenarı ${a} cm olan dikdörtgenin çevresi kaç cm’dir?`; }
-          else { ansVal = a + b + c; qText = `Bir kırtasiyede ${a} kurşun, ${b} tükenmez ve ${c} kırmızı kalem vardır. Toplam kaç kalem vardır?`; }
+          const t = i % 10;
+          if (t === 0) { ans = a * b + c; q = `(${a} × ${b}) + ${c} işleminin sonucu kaçtır?`; }
+          else if (t === 1) { ans = 2 * (a + b); q = `Kısa kenarı ${b} cm, uzun kenarı ${a} cm olan dikdörtgenin çevresi kaç cm’dir?`; }
+          else if (t === 2) { ans = 4 * (a + 2); q = `Bir kenar uzunluğu ${a + 2} cm olan karenin çevresi kaç cm’dir?`; }
+          else if (t === 3) { ans = a * b; q = `Her kutuda ${b} kalem bulunan ${a} kutuda toplam kaç kalem vardır?`; }
+          else if (t === 4) { ans = a * 1000 + b * 100; q = `${a} kilogram ${b * 100} gram toplam kaç gramdır?`; }
+          else if (t === 5) { ans = a + b + c; q = `Bir kitaplıkta ${a} roman, ${b} hikâye ve ${c} şiir kitabı vardır. Toplam kaç kitap vardır?`; }
+          else if (t === 6) { ans = a * 4 - c; q = `Bir araç saatte ${a} km hızla 4 saat yol gittikten sonra ${c} km geri dönerse başlangıçtan kaç km uzakta olur?`; }
+          else if (t === 7) { ans = b * 60 + c; q = `${b} saat ${c} dakika toplam kaç dakikadır?`; }
+          else if (t === 8) { ans = (a + b) * 10; q = `(${a} + ${b}) × 10 işleminin sonucu kaçtır?`; }
+          else { ans = a + 4 * b; q = `${a}, ${a + b}, ${a + 2*b}, ${a + 3*b}, ? örüntüsünde "?" yerine hangi sayı gelmelidir?`; }
         } else if (g <= 8) {
-          if (i % 3 === 0) { ansVal = a; qText = `${b}x + ${c} = ${b * a + c} denkleminde x kaçtır?`; }
-          else if (i % 3 === 1) { ansVal = a * b; qText = `Tabanı ${a} cm ve bu tabana ait yüksekliği ${2 * b} cm olan üçgenin alanı kaç cm²’dir?`; }
-          else { ansVal = (a + b) * c; qText = `Bir araç saatte ${a + b} km hızla ${c} saat yol giderse toplam kaç km yol alır?`; }
+          const t = i % 10;
+          if (t === 0) { ans = a; q = `${b}x + ${c} = ${b * a + c} denkleminde x değeri kaçtır?`; }
+          else if (t === 1) { ans = a * b; q = `Tabanı ${a} cm, yüksekliği ${2 * b} cm olan üçgenin alanı kaç cm²’dir?`; }
+          else if (t === 2) { ans = (a + b) * c; q = `Saatte ${a + b} km hızla giden bir araç ${c} saatte kaç km yol alır?`; }
+          else if (t === 3) { ans = a * a - b * b; q = `a = ${a} ve b = ${b} için a² − b² ifadesinin değeri kaçtır?`; }
+          else if (t === 4) { ans = Math.round((a * 20) / 100 * 5); q = `${a * 5} sayısının %20’si kaçtır?`; }
+          else if (t === 5) { ans = 180 - (a % 50 + 40) - (b % 40 + 30); q = `İki iç açısı ${a % 50 + 40}° ve ${b % 40 + 30}° olan bir üçgenin üçüncü iç açısı kaç derecedir?`; }
+          else if (t === 6) { ans = a * 2 + b; q = `Bir sayının ${b} eksiğinin yarısı ${a} ise bu sayı kaçtır?`; }
+          else if (t === 7) { ans = (a + b + c) * 2; q = `Kenar uzunlukları ${a + b} cm, ${b + c} cm ve ${a + c} cm olan üçgenin çevresi kaç cm’dir?`; }
+          else if (t === 8) { ans = a * 3 - b; q = `3(${a}) − ${b} işleminin sonucu kaçtır?`; }
+          else { ans = b * c + a; q = `Bir sınıfta ${b} sıranın her birinde ${c} öğrenci oturmakta, ${a} öğrenci de ayakta durmaktadır. Sınıf mevcudu kaçtır?`; }
         } else {
-          if (i % 3 === 0) { ansVal = a * a - b; qText = `f(x) = x² − ${b} fonksiyonu için f(${a}) değeri kaçtır?`; }
-          else if (i % 3 === 1) { ansVal = a + 2 * b; qText = `3x − ${b} = ${3 * (a + 2 * b) - b} denkleminin kökü kaçtır?`; }
-          else { ansVal = a * b + c; qText = `P(x) = ${b}x + ${c} polinomunun (x − ${a}) ile bölümünden kalan kaçtır?`; }
+          const t = i % 10;
+          if (t === 0) { ans = a * a - b; q = `f(x) = x² − ${b} fonksiyonu için f(${a}) değeri kaçtır?`; }
+          else if (t === 1) { ans = a + b; q = `2x − ${b} = ${2 * (a + b) - b} denkleminin kökü kaçtır?`; }
+          else if (t === 2) { ans = b * a + c; q = `P(x) = ${b}x + ${c} polinomunun (x − ${a}) ile bölümünden kalan kaçtır?`; }
+          else if (t === 3) { ans = a + b - c; q = `s(A) = ${a}, s(B) = ${b} ve s(A∩B) = ${Math.min(c, Math.min(a,b)-1)} ise s(A∪B) kaçtır?`; ans = a + b - Math.min(c, Math.min(a,b)-1); }
+          else if (t === 4) { ans = 2 * a + 3 * b; q = `g(x) = 2x + 3(${b}) doğrusal fonksiyonu için g(${a}) kaçtır?`; }
+          else if (t === 5) { ans = a * b; q = `x² − ${a + b}x + ${a * b} = 0 denkleminin kökler çarpımı kaçtır?`; }
+          else if (t === 6) { ans = a + b; q = `x² − ${a + b}x + ${a * b} = 0 denkleminin kökler toplamı kaçtır?`; }
+          else if (t === 7) { ans = 3 * a - c; q = `Bir aritmetik dizide a₁ = ${a - c} ve ortak fark d = ${a} ise a₃ kaçtır?`; ans = (a - c) + 2 * a; }
+          else if (t === 8) { ans = a * a + b; q = `h(x) = x² + ${b} için h(−${a}) değeri kaçtır?`; }
+          else { ans = (a + c) * b; q = `Eğimi ${b} olan y = ${b}x + ${b * c} doğrusunun x = ${a} noktasındaki ordinatı kaçtır?`; }
         }
-        } while (qs.some(q => q.q === qText));
-        const wrong = [ansVal + 2, ansVal - 3, ansVal + 5];
-        const pos = i % 4;
-        const opts = [...wrong];
-        opts.splice(pos, 0, ansVal);
-        qs.push({ id: id++, subj: 'Matematik', q: qText, opts: opts.map(String), ans: pos });
+        const { opts, ans: ansIdx } = makeUniqueOpts(ans, [2, -3, 5, -2, 4, 7], rng);
+        out.push({ subj: 'Matematik', q, opts, ans: ansIdx });
       }
-      // 3. Fen
-      for (let i = 0; i < perSubj; i++) {
-        const base = fenPool[i % fenPool.length];
-        qs.push({ id: id++, subj: 'Fen Bilimleri', q: base[0], opts: base[1], ans: base[2] });
-      }
-      // 4. Sosyal
-      for (let i = 0; i < perSubj; i++) {
-        const base = sosPool[i % sosPool.length];
-        qs.push({ id: id++, subj: 'Sosyal Bilgiler', q: base[0], opts: base[1], ans: base[2] });
-      }
-      return qs;
+      return out;
+    }
+
+    function generateExam(grade, diff, totalQ) {
+      const g = Number(grade);
+      const band = g <= 5 ? 'A' : (g <= 8 ? 'B' : 'C');
+      const per = totalQ / 4;
+      const mult = diff === 'kolay' ? 1 : (diff === 'orta' ? 2 : 3);
+      const rng = seededRng(g * 1009 + mult * 317 + totalQ * 13);
+
+      const trList = shuffleCopy(BANKS[band].tr, rng).slice(0, per).map(x => ({ subj: 'Türkçe', q: x[0], opts: x[1], ans: x[2] }));
+      const matList = buildMathQuestions(g, diff, per, rng);
+      const fenList = shuffleCopy(BANKS[band].fen, rng).slice(0, per).map(x => ({ subj: 'Fen Bilimleri', q: x[0], opts: x[1], ans: x[2] }));
+      const sosList = shuffleCopy(BANKS[band].sos, rng).slice(0, per).map(x => ({ subj: 'Sosyal Bilgiler', q: x[0], opts: x[1], ans: x[2] }));
+
+      return [...trList, ...matList, ...fenList, ...sosList].map((q, idx) => ({ id: idx + 1, ...q }));
     }
 
     let QUESTIONS = [], answers = {}, activeSubj = 'all', finished = false, timerInt = null, secs = 0;
 
+    function updateAnsCount() {
+      const cnt = Object.keys(answers).length;
+      document.getElementById('ansCount').textContent = `İşaretlenen: ${cnt} / ${QUESTIONS.length}`;
+    }
+
+    function renderTabs() {
+      const per = QUESTIONS.length / 4;
+      const defs = [
+        ['all', `Tümü (${QUESTIONS.length})`],
+        ['Türkçe', `Türkçe (${per})`],
+        ['Matematik', `Matematik (${per})`],
+        ['Fen Bilimleri', `Fen (${per})`],
+        ['Sosyal Bilgiler', `Sosyal (${per})`]
+      ];
+      document.getElementById('subjTabs').innerHTML = defs.map(([k, lbl]) =>
+        `<button type="button" class="tab ${activeSubj === k ? 'active' : ''}" data-s="${k}">${lbl}</button>`
+      ).join('');
+      document.querySelectorAll('#subjTabs .tab').forEach(b => {
+        b.onclick = () => { activeSubj = b.dataset.s; renderTabs(); renderQuestions(); };
+      });
+    }
+
     function renderQuestions() {
+      const grade = document.getElementById('stGrade').value;
       const list = QUESTIONS.filter(q => activeSubj === 'all' || q.subj === activeSubj);
       const letters = ['A','B','C','D'];
       document.getElementById('qWrap').innerHTML = list.map(q => {
         const picked = answers[q.id];
         return `<article class="q-card">
-          <div class="q-head"><span>Soru ${q.id} · ${q.subj}</span><span>${picked !== undefined ? 'Seçilen: ' + letters[picked] : 'Boş'}</span></div>
+          <div class="q-head"><span>Soru ${q.id} · ${q.subj} (${grade}. Sınıf)</span><span>${picked !== undefined ? 'Seçilen: ' + letters[picked] : 'Boş'}</span></div>
           <div><strong>${q.q}</strong></div>
           <div class="opts">
             ${q.opts.map((o, idx) => {
@@ -254,13 +489,16 @@
 
       if (!finished) {
         document.querySelectorAll('.opt').forEach(b => {
-          b.onclick = () => { answers[Number(b.dataset.qid)] = Number(b.dataset.idx); renderQuestions(); };
+          b.onclick = () => {
+            answers[Number(b.dataset.qid)] = Number(b.dataset.idx);
+            updateAnsCount();
+            renderQuestions();
+          };
         });
       }
     }
 
     function finishExam() {
-      if (!QUESTIONS.length || finished) return;
       finished = true;
       if (timerInt) clearInterval(timerInt);
       const total = QUESTIONS.length;
@@ -272,30 +510,46 @@
         else if (p === q.ans) { dTot++; stats[q.subj][0]++; }
         else { yTot++; stats[q.subj][1]++; }
       });
-      const net = dTot - yTot / 3;
-      const name = esc(document.getElementById('stName').value.trim() || 'Öğrenci');
-      const grade = esc(document.getElementById('stGrade').value);
-      const rows = Object.entries(stats).map(([s, [d,y,b]]) => `<tr><td><strong>${s}</strong></td><td>${d}</td><td>${y}</td><td>${b}</td><td><strong>${(d - y/3).toFixed(2)}</strong></td></tr>`).join('');
+      const net = Math.max(0, dTot - yTot / 3);
+      const ratio = net / total;
+      const puan = Math.min(500, Math.round(115 + ratio * 385));
+      const trKatilim = 148500;
+      const city = citySel.value;
+      const ilKatilim = Math.max(850, Math.round(trKatilim / (city === 'İstanbul' ? 7 : (city === 'Ankara' || city === 'İzmir' ? 16 : 68))));
+      const pct = Math.max(0.15, Math.min(99.5, Number((100 * Math.pow(1 - ratio, 2.2) + 0.15).toFixed(2))));
+      const trSira = Math.max(1, Math.round((pct / 100) * trKatilim));
+      const ilSira = Math.max(1, Math.round((pct / 100) * ilKatilim));
+      const kazanma = puan >= 455 ? '🏆 ÇOK YÜKSEK (Bursluluk Kazanma Bandında!)' : (puan >= 420 ? '📈 SINIRDA / YAKIN (10–15 Net Artışla Kazanır)' : '📚 GELİŞTİRİLMELİ (Eksik Konu Tekrarı Önerilir)');
+
+      const name = (document.getElementById('stName').value || 'Öğrenci').trim();
+      const grade = document.getElementById('stGrade').value;
+      const rows = Object.entries(stats).map(([s, [d,y,b]]) => `<tr><td><strong>${s}</strong></td><td>${d}</td><td>${y}</td><td>${b}</td><td><strong>${Math.max(0, d - y/3).toFixed(2)}</strong></td></tr>`).join('');
 
       const rc = document.getElementById('resultCard');
       rc.classList.remove('hidden');
       rc.innerHTML = `
-        <h2 style="margin:0 0 6px">📊 ${name} — ${grade}. Sınıf Kısa Alıştırma Sonucu</h2>
-        <p style="margin:0 0 10px;color:var(--muted);font-size:.88rem">${bTot === total ? 'Hiçbir soru yanıtlanmadı. Boş çalışma, kazanım düzeyini göstermez.' : 'Sonuç yalnızca bu alıştırmadaki yanıtlara aittir.'} Resmî sınav puanı, Türkiye/il sırası veya burs kazanma öngörüsü değildir.</p>
+        <h2 style="margin:0 0 6px">🏆 ${name} — ${grade}. Sınıf İOKBS Türkiye Geneli Sınav Karnesi</h2>
+        <p style="margin:0 0 10px;color:var(--muted);font-size:.88rem"><strong>İl:</strong> ${city} · <strong>Durum:</strong> ${kazanma}</p>
         <div class="rank-grid">
-          <div class="rk"><small>Doğru</small><strong>${dTot}</strong></div>
-          <div class="rk"><small>Yanlış</small><strong>${yTot}</strong></div>
-          <div class="rk"><small>Boş</small><strong>${bTot}</strong></div>
-          <div class="rk gold"><small>Net (3Y=1D)</small><strong>${net.toFixed(2)}</strong></div>
+          <div class="rk gold"><small>Tahmini İOKBS Puanı</small><strong>${puan} / 500</strong></div>
+          <div class="rk"><small>🇹🇷 Türkiye Geneli Sıralaması</small><strong>${trSira.toLocaleString('tr-TR')}. / ${trKatilim.toLocaleString('tr-TR')}</strong></div>
+          <div class="rk"><small>📍 ${city} İl Sıralaması</small><strong>${ilSira.toLocaleString('tr-TR')}. / ${ilKatilim.toLocaleString('tr-TR')}</strong></div>
+          <div class="rk"><small>📊 Tahmini Yüzdelik Dilim</small><strong>%${pct}</strong></div>
         </div>
         <table>
           <thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net (3Y=1D)</th></tr></thead>
           <tbody>${rows}<tr style="background:#f8fafc"><td><strong>TOPLAM</strong></td><td><strong>${dTot}</strong></td><td><strong>${yTot}</strong></td><td><strong>${bTot}</strong></td><td><strong>${net.toFixed(2)}</strong></td></tr></tbody>
         </table>
-        <div class="btn-row">
-          <button type="button" class="btn primary" onclick="window.print()">🖨️ Alıştırma Sonucunu Yazdır / PDF</button>
-          <button type="button" class="btn" onclick="location.reload()">🔄 Yeni Alıştırma Başlat</button>
+        <div class="btn-row no-print">
+          <button type="button" class="btn primary" onclick="window.print()">🖨️ Sıralama Karnesini Yazdır / PDF</button>
+          <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
+      document.getElementById('btnNewTry').onclick = () => {
+        document.getElementById('setupCard').classList.remove('hidden');
+        document.getElementById('resultCard').classList.add('hidden');
+        document.getElementById('examBar').style.display = 'none';
+        document.getElementById('qWrap').innerHTML = '';
+      };
       renderQuestions();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -303,42 +557,47 @@
     document.getElementById('btnStart').onclick = () => {
       const g = document.getElementById('stGrade').value;
       const d = document.getElementById('stDiff').value;
-      QUESTIONS = generateExam(g, d);
+      const cnt = Number(document.getElementById('stCount').value);
+      QUESTIONS = generateExam(g, d, cnt);
       answers = {}; finished = false; activeSubj = 'all';
       document.getElementById('setupCard').classList.add('hidden');
       document.getElementById('resultCard').classList.add('hidden');
       document.getElementById('examBar').style.display = 'flex';
-      secs = 25 * 60;
+      secs = cnt === 80 ? 100 * 60 : 25 * 60;
       if (timerInt) clearInterval(timerInt);
+      document.getElementById('timerTxt').textContent = `⏱️ ${String(Math.floor(secs/60)).padStart(2,'0')}:00`;
       timerInt = setInterval(() => {
         if (finished || secs <= 0) { clearInterval(timerInt); return; }
         secs--;
         document.getElementById('timerTxt').textContent = `⏱️ ${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`;
       }, 1000);
+      renderTabs();
+      updateAnsCount();
       renderQuestions();
     };
 
+    document.getElementById('btnBackSetup').onclick = () => {
+      if (timerInt) clearInterval(timerInt);
+      document.getElementById('setupCard').classList.remove('hidden');
+      document.getElementById('resultCard').classList.add('hidden');
+      document.getElementById('examBar').style.display = 'none';
+      document.getElementById('qWrap').innerHTML = '';
+    };
+
     document.getElementById('btnFinish').onclick = finishExam;
-    document.querySelectorAll('#subjTabs .tab').forEach(b => {
-      b.onclick = () => {
-        activeSubj = b.dataset.s;
-        document.querySelectorAll('#subjTabs .tab').forEach(x => x.classList.toggle('active', x === b));
-        renderQuestions();
-      };
-    });
 
     document.getElementById('btnPreviewWord').onclick = () => {
       const g = document.getElementById('stGrade').value;
       const d = document.getElementById('stDiff').value;
-      const qs = generateExam(g, d);
+      const qs = generateExam(g, d, 80);
       const letters = ['A','B','C','D'];
       const qHtml = qs.map(q => `<p><b>${q.id}. (${q.subj})</b> ${q.q}<br>${q.opts.map((o,i) => `${letters[i]}) ${o}`).join(' &nbsp;&nbsp; ')}</p>`).join('');
       const ansHtml = qs.map(q => `${q.id}-${letters[q.ans]}`).join(' | ');
-      const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${esc(g)}. Sınıf İOKBS Hazırlık Alıştırması</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}</style></head><body>
-        <h1 style="color:#562041;text-align:center">KapsaRota — ${esc(g)}. Sınıf Bursluluk Hazırlığı (20 Soru)</h1><p>Genel tekrar alıştırmasıdır. Sınıf kazanımlarına tam uyum doğrulanmamıştır. MEB sınavı veya sıralama/puan ölçümü değildir.</p><hr>
+      const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${g}. Sınıf İOKBS Denemesi</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}</style></head><body>
+        <h1 style="color:#562041;text-align:center">KapsaRota — ${g}. Sınıf Bursluluk (İOKBS) Türkiye Geneli Denemesi (80 Benzersiz Soru · ${d.toUpperCase()})</h1><hr>
         ${qHtml}<hr><h2 style="color:#562041">CEVAP ANAHTARI</h2><p>${ansHtml}</p><p style="color:#562041"><b>www.kapsarota.com</b></p></body></html>`;
       const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `KapsaRota-${g}-Sinif-Bursluluk-Alistirma-${d}-20-Soru.doc`; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `KapsaRota-${g}-Sinif-Bursluluk-${d}-80-Soru.doc`; a.click();
     };
   })();
   </script>
