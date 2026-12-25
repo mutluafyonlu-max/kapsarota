@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sömestr &amp; Ara Tatil Ders Çalışma Programı ve 1. Dönem Kazanım Tamamlama Modülü (1–12. Sınıf, LGS &amp; YKS) | KapsaRota</title>
+  <meta name="description" content="1. sınıftan 12. sınıfa, LGS 8. sınıf ve YKS 12. sınıf/mezun öğrencilerine özel 15 günlük sömestr ve 9 günlük ara tatil ders çalışma programı, 1. dönem konu/kazanım tamamlama takibi ve Word (.doc) çıktı.">
+  <link rel="canonical" href="https://www.kapsarota.com/somestr-ve-ara-tatil-programi.html">
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--brand:#562041;--brand2:#311026;--gold:#fbbf24;--ok:#16a34a;--sky:#0369a1}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    header{background:var(--brand);color:#fff;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    header a{color:#fff;font-weight:800;text-decoration:none}
+    .hbtns{display:flex;gap:8px;flex-wrap:wrap}
+    .hbtn{padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
+    .wrap{max-width:1140px;margin:0 auto;padding:22px 16px 64px}
+    .hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:22px;padding:28px 24px;margin-bottom:20px}
+    .badge{display:inline-block;background:rgba(251,191,36,.22);color:#fde68a;border:1px solid rgba(251,191,36,.45);padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:800;margin-bottom:10px}
+    h1{margin:0 0 8px;font-size:clamp(1.45rem,3vw,2.15rem)}
+    .hero p{margin:0;color:#e2e8f0;max-width:820px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+    .card h2{margin:0 0 10px;font-size:1.18rem;color:var(--brand)}
+    .grade-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .gpill{padding:9px 14px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;font-weight:800;font-size:.85rem;cursor:pointer;color:var(--ink)}
+    .gpill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .gpill.exam{border-color:#d97706;background:#fffbeb;color:#92400e}
+    .gpill.exam.active{background:#b45309;color:#fff;border-color:#b45309}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+    label{display:block;font-size:.82rem;font-weight:800;color:#334155;margin-bottom:4px}
+    input,select{width:100%;padding:10px 12px;border:1.5px solid #cbd5e1;border-radius:11px;font:inherit;background:#fff}
+    .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .btn{padding:10px 16px;border-radius:11px;border:1.5px solid #cbd5e1;background:#f8fafc;color:var(--ink);font-weight:800;font-size:.86rem;cursor:pointer}
+    .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .btn.primary:hover{background:var(--brand2)}
+    .btn.ok{background:#16a34a;color:#fff;border-color:#16a34a}
+    .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:#fdf7fa;border:1px solid #f3d6e4;border-radius:14px;padding:14px}
+    .kpi small{display:block;color:var(--muted);font-weight:700;font-size:.78rem}
+    .kpi strong{font-size:1.25rem;color:var(--brand)}
+    .prog-bar{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+    .prog-fill{height:100%;background:linear-gradient(90deg,var(--brand),#c89b3c);width:0%;transition:width .25s}
+    .subj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+    .subj-box{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fcfcfd}
+    .subj-box h3{margin:0 0 8px;font-size:.98rem;color:var(--brand);display:flex;justify-content:space-between;align-items:center}
+    .chk-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:.86rem;border-bottom:1px dashed #eef2f7;cursor:pointer}
+    .chk-item:last-child{border-bottom:0}
+    .chk-item input{width:auto;margin-top:3px;accent-color:var(--brand)}
+    .chk-item.done span{text-decoration:line-through;color:#64748b}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+    th{background:#fdf7fa;color:var(--brand);font-weight:800}
+    .day-badge{display:inline-block;background:var(--brand);color:#fff;padding:2px 8px;border-radius:6px;font-weight:800;font-size:.76rem;white-space:nowrap}
+    .tip-box{background:#f0f9ff;border-left:4px solid var(--sky);padding:12px 14px;border-radius:10px;font-size:.88rem;color:#0c4a6e}
+    .goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+    .goal-card{background:#fffbeb;border:1px solid #fcd34d;border-radius:14px;padding:14px;font-size:.88rem}
+    .goal-card strong{color:#92400e;display:block;margin-bottom:4px}
+    @media print{
+      header,.no-print{display:none!important}
+      body{background:#fff}
+      .card{box-shadow:none;border:1px solid #cbd5e1;break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">📅 KapsaRota · Sömestr &amp; Ara Tatil Kamp Merkezi</a>
+    <div class="hbtns">
+      <a class="hbtn" href="profesyonel-egitim-koclugu.html">360° Koçluk Pro</a>
+      <a class="hbtn" href="akademik-gelisim-ve-kaygi-merkezi.html">Kaygı &amp; Yeniden Yükseliş</a>
+      <a class="hbtn" href="index.html">Ana Sayfa</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">🎯 1–12. SINIF, LGS &amp; YKS · EKSİKSİZ 2. DÖNEM HAZIRLIK MODÜLÜ</span>
+      <h1>Sömestr &amp; Ara Tatil Ders Çalışma Programı ve Kazanım Tamamlama Modülü</h1>
+      <p>Her sınıf düzeyine özel <strong>1. Dönem Konu/Kazanım Kontrol Listesi</strong>, <strong>15 Günlük Sömestr / 9 Günlük Ara Tatil Kamp Çizelgesi</strong> ve <strong>2. Döneme Sıfır Eksikle Geçiş Hedef Planı</strong>. Özellikle 8. Sınıf (LGS) ve 12. Sınıf / Mezun (YKS) öğrencileri için tam kapsamlı konu kapatma kampı.</p>
+    </section>
+
+    <section class="card no-print">
+      <h2>1️⃣ Sınıf Düzeyi ve Tatil Türünü Seçin</h2>
+      <div class="grade-pills" id="gradePills">
+        <button type="button" class="gpill" data-g="ilkokul">🧸 İlkokul (1–4. Sınıf)</button>
+        <button type="button" class="gpill" data-g="orta56">📘 Ortaokul (5–6. Sınıf)</button>
+        <button type="button" class="gpill" data-g="orta7">📗 7. Sınıf (LGS Ön Hazırlık)</button>
+        <button type="button" class="gpill exam active" data-g="lgs8">🔥 8. Sınıf (LGS Özel Kamp)</button>
+        <button type="button" class="gpill" data-g="lise910">📙 Lise (9–10. Sınıf)</button>
+        <button type="button" class="gpill" data-g="lise11">📒 11. Sınıf (TYT Başlangıç)</button>
+        <button type="button" class="gpill exam" data-g="yks12">🚀 12. Sınıf &amp; Mezun (YKS Kamp)</button>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="stName">Öğrenci Adı Soyadı</label>
+          <input type="text" id="stName" placeholder="Örn: Zeynep Kaya">
+        </div>
+        <div>
+          <label for="stGoal">2. Dönem / Sınav Hedefi</label>
+          <input type="text" id="stGoal" placeholder="Örn: Fen Lisesi / 460+ LGS / İlk 20.000">
+        </div>
+        <div>
+          <label for="breakType">Tatil Programı Süresi</label>
+          <select id="breakType">
+            <option value="15">15 Günlük Sömestr (Yarıyıl) Kampı</option>
+            <option value="9">9 Günlük Ara Tatil Kampı</option>
+          </select>
+        </div>
+        <div id="yksTrackWrap" style="display:none">
+          <label for="yksTrack">YKS Alanı</label>
+          <select id="yksTrack">
+            <option value="say">Sayısal (TYT + AYT Mat-Fen)</option>
+            <option value="ea">Eşit Ağırlık (TYT + AYT Mat-Edb/Sos1)</option>
+            <option value="soz">Sözel (TYT + AYT Edb-Sos1-Sos2)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="btnDlWord">📥 Kişisel Sömestr Programı &amp; Kazanım Karnesini İndir (.doc)</button>
+        <button type="button" class="btn ok" onclick="window.print()">🖨️ Yazdır / PDF Kaydet</button>
+        <button type="button" class="btn" id="btnResetChecks">🔄 Kazanım İşaretlerini Sıfırla</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <h2 style="margin:0">2️⃣ 1. Dönem Kazanım &amp; Konu Tamamlama Listesi</h2>
+        <strong id="progText" style="color:var(--brand);font-size:.92rem">%0 Tamamlandı</strong>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      <p style="margin:4px 0 14px;font-size:.84rem;color:var(--muted)">Tamamladığınız her konuyu işaretleyin; ilerlemeniz tarayıcınızda otomatik kaydedilir. Hedef: 2. dönem başlamadan tüm 1. dönem kutucuklarını %100 tamamlamak!</p>
+      <div class="subj-grid" id="subjGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2 id="schedTitle">3️⃣ 15 Günlük Sömestr Ders Çalışma &amp; Konu Kapatma Çizelgesi</h2>
+      <div class="tip-box" id="gradeAdvice" style="margin-bottom:14px"></div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:95px">Gün</th>
+              <th>Sabah Oturumu (Odak &amp; Konu)</th>
+              <th>Öğle Oturumu (Soru &amp; Uygulama)</th>
+              <th>Akşam Oturumu (Tekrar, Yanlış Defteri &amp; Okuma)</th>
+              <th style="width:120px">Günlük Hedef</th>
+            </tr>
+          </thead>
+          <tbody id="schedBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>4️⃣ 2. Döneme Eksiksiz Geçiş Stratejisi &amp; Veli Destek Notları</h2>
+      <div class="goal-grid" id="phase2Grid"></div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const DATA = {
+      ilkokul: {
+        label: 'İlkokul (1–4. Sınıf)',
+        dailyHours: '45–75 Dakika',
+        dailyQ: '20–30 Etkinlik / Soru',
+        reading: '20 dk Sesli/Sessiz Okuma',
+        examNote: 'Oyun temelli tekrar + okuduğunu anlama',
+        advice: 'İlkokul düzeyinde tatil öncelikle dinlenme ve oyun zamanıdır. Günde 2 kısa oturum (25+25 dk) yeterlidir; ekran süresi sınırlandırılmalı, her gün 20 dakika birlikte kitap okunmalıdır.',
+        subjects: {
+          'Türkçe & Okuma': ['Akıcı ve vurgulu okuma alıştırması', 'Okuduğunu anlama ve 5N1K soruları', 'Yazım kuralları ve noktalama işaretleri', 'Eş ve zıt anlamlı kelimeler', 'Günlük tutma / kısa hikâye yazma'],
+          'Matematik': ['Ritmik sayma ve basamak değeri', 'Toplama ve çıkarma işlemleri (zihinden)', 'Çarpım tablosu ve temel bölme (3–4. sınıf)', 'Saatler, para ve uzunluk ölçme', 'Günlük yaşam problemleri'],
+          'Dikkat, Zeka & BİLSEM': ['Görsel algı ve fark bulma etkinlikleri', 'Örüntü tamamlama ve şifreleme', 'Hafıza ve dikkat oyunları (Tangram/Mangala)', 'Fen/Hayat Bilgisi doğa gözlemi']
+        },
+        phase2: [
+          ['📖 Okuma Hızı & Anlama', '2. döneme geçerken her gün 20 dakika kitap okuma alışkanlığını kalıcı hâle getirin.'],
+          ['🧩 Eğlenerek Öğrenme', 'KapsaRota BİLSEM Atölyesi ve Özel Eğitim A4 Etkinlikleri ile günde 15 dakika dikkat oyunu oynayın.'],
+          ['👨‍👩‍👧 Veli Desteği', 'Ödev/tekrar bitince mutlaka serbest oyun ve açık hava zamanı tanıyın; kıyaslama yapmayın.']
+        ]
+      },
+      orta56: {
+        label: 'Ortaokul (5–6. Sınıf)',
+        dailyHours: '2 – 2,5 Saat',
+        dailyQ: '60–80 Soru',
+        reading: '25 dk Kitap Okuma',
+        examNote: '1. Dönem kazanım kapatma + paragraf alışkanlığı',
+        advice: '5. ve 6. sınıflarda amaç, 1. dönem yazılılarında zorlanılan kazanımları kapatmak ve günde 15 paragraf sorusu çözme alışkanlığı kazanmaktır.',
+        subjects: {
+          'Türkçe': ['Sözcükte ve Cümlede Anlam', 'Paragrafta Ana Fikir ve Yardımcı Düşünce', 'Ses Bilgisi / Kök-Ek (sınıf düzeyine göre)', 'Yazım Kuralları ve Noktalama İşaretleri', 'Sözel Mantık Temel Alıştırmalar'],
+          'Matematik': ['Doğal Sayılar ve İşlem Önceliği', 'Kesirler ve Kesirlerle İşlemler', 'Ondalık Gösterim / Çarpanlar ve Katlar', 'Temel Geometri ve Açılar', 'Yeni Nesil Problem Okuma Alıştırmaları'],
+          'Fen Bilimleri': ['Güneş Sistemi / Güneş-Dünya-Ay', 'Canlılar Dünyası / Vücudumuzdaki Sistemler', 'Kuvvetin Ölçülmesi ve Sürtünme', 'Madde ve Değişim / Yoğunluk'],
+          'Sosyal & İngilizce': ['Birey ve Toplum / Kültür ve Miras', 'İnsanlar, Yerler ve Çevreler', 'İngilizce 1. Dönem 1–5. Ünite Kelime Tekrarı', 'İngilizce Temel Diyalog ve Okuma Parçaları']
+        },
+        phase2: [
+          ['🎯 Eksiksiz Temel', 'Kesirler, ondalık sayılar ve paragraf temeli sağlam olan öğrenci 7. ve 8. sınıfta çok rahat eder.'],
+          ['📒 Yanlış Defteri Başlangıcı', 'Yapamadığın soruları kesip yapıştıracağın küçük bir defter edin ve haftada bir tekrar et.'],
+          ['🌙 Uyku & Ekran Düzeni', 'Tatil boyunca uyku düzenini tamamen bozmamak 2. döneme adaptasyonu kolaylaştırır.']
+        ]
+      },
+      orta7: {
+        label: '7. Sınıf (LGS Ön Hazırlık)',
+        dailyHours: '3 Saat',
+        dailyQ: '90–110 Soru',
+        reading: '30 dk Kitap + 20 Paragraf',
+        examNote: 'LGS temelini atma + 1. dönem tam tekrar',
+        advice: '7. sınıf, LGS’nin provasıdır. Tam sayılar, rasyonel sayılar, cebirsel ifadeler ve fiiller 8. sınıfın doğrudan temelidir; bu tatilde mutlaka sıfır eksikle kapatılmalıdır.',
+        subjects: {
+          'Türkçe': ['Fiiller (Anlam, Kip, Kişi, Ek Fiil)', 'Anlam Bilgisi (Sözcük-Cümle-Paragraf)', 'Sözel Mantık ve Görsel Okuma', 'Yazım ve Noktalama Tekrarı'],
+          'Matematik': ['Tam Sayılarla İşlemler', 'Rasyonel Sayılar ve Çok Adımlı İşlemler', 'Cebirsel İfadeler ve Örüntüler', 'Eşitlik ve Denklem Kurma'],
+          'Fen Bilimleri': ['Güneş Sistemi ve Ötesi', 'Hücre ve Bölünmeler (Mitoz-Mayoz)', 'Kuvvet, İş ve Enerji Dönüşümleri', 'Saf Maddeler, Karışımlar ve Atom'],
+          'Sosyal, Din & İngilizce': ['İletişim ve İnsan İlişkileri / Türk Tarihinde Yolculuk', 'İngilizce 1–5. Ünite Kelime & Gramer', 'Din Kültürü 1. Dönem Ünite Tekrarları']
+        },
+        phase2: [
+          ['🚀 LGS’ye Erken Avantaj', 'Her gün 20 paragraf + 20 yeni nesil matematik sorusu çözen 7. sınıf öğrencisi 8. sınıfa 1-0 önde başlar.'],
+          ['📊 1. Dönem Denemesi', 'Tatilin 7. ve 14. gününde 1. dönem konularını kapsayan 2 genel deneme çözüp analiz yapın.'],
+          ['🗓️ 2. Dönem Planı', 'Oran-orantı, yüzdeler ve geometri konularına 2. dönem başında ön okuma yaparak girin.']
+        ]
+      },
+      lgs8: {
+        label: '8. Sınıf (LGS Özel Kampı)',
+        dailyHours: '4,5 – 5,5 Saat',
+        dailyQ: '140–180 Soru + 3 Deneme',
+        reading: '25 Paragraf + 20 dk Kitap',
+        examNote: '1. Dönem %100 Konu Kapatma + Süreli Deneme',
+        advice: 'LGS’de 1. dönem konuları sınavın yaklaşık %55–60’ını oluşturur! Bu 15 günlük kampın tek amacı: 1. dönemden tek bir eksik konu bırakmamak, yanlış defterini temizlemek ve 2. döneme yüksek net ortalamasıyla girmektir.',
+        subjects: {
+          'Matematik (LGS 1. Dönem)': ['Çarpanlar ve Katlar (EBOB-EKOK)', 'Üslü İfadeler ve Bilimsel Gösterim', 'Kareköklü İfadeler ve Gerçek Sayılar', 'Veri Analizi (Daire-Sütun-Çizgi Grafiği)', 'Basit Olayların Olma Olasılığı', 'Cebirsel İfadeler ve Özdeşlikler'],
+          'Fen Bilimleri (LGS 1. Dönem)': ['Mevsimler ve İklim', 'DNA ve Genetik Kod (Kalıtım-Mutasyon-Biyoteknoloji)', 'Basınç (Katı, Sıvı, Gaz Basıncı)', 'Madde ve Endüstri (Periyodik Sistem, Fiziksel/Kimyasal Değişim, Asit-Baz)'],
+          'Türkçe (LGS 1. Dönem)': ['Fiilimsiler (İsim-Sıfat-Zarf Fiil)', 'Cümlenin Ögeleri ve Cümle Türleri', 'Paragraf, Sözel Mantık ve Görsel Okuma', 'Yazım Kuralları, Noktalama ve Söz Sanatları'],
+          'İnkılap, Din & İngilizce': ['Bir Kahraman Doğuyor & Millî Uyanış', 'Ya İstiklal Ya Ölüm! (1. Dönem Sonuna Kadar)', 'Din Kültürü: Kader İnancı, Zekât ve Din-Hayat', 'İngilizce: Friendship, Teen Life, In the Kitchen, On the Phone, The Internet']
+        },
+        phase2: [
+          ['🎯 2. Döneme 0 Eksikle Giriş', 'Tatilde 1. dönem ünitelerini bitiren öğrenci 2. dönemde sadece Doğrusal Denklemler, Eşitsizlik, Üçgenler ve Basit Makinelere odaklanır.'],
+          ['⏱️ Süreli Turlama Provası', 'Kampın 5., 10. ve 15. günlerinde tam süreli (75 dk Sözel + 80 dk Sayısal) LGS genel denemesi yapın.'],
+          ['🧠 Kaygı & Dikkat Yönetimi', 'Yanlışları 6 hata türüne (bilgi, dikkat, işlem, süre, okuma, kaygı) göre ayırın; KapsaRota Yanlış Kutusu tekniğini uygulayın.']
+        ]
+      },
+      lise910: {
+        label: 'Lise Ara Sınıflar (9–10. Sınıf)',
+        dailyHours: '3 – 3,5 Saat',
+        dailyQ: '90–120 Soru',
+        reading: '25 Paragraf + Kitap',
+        examNote: 'TYT temel konularını sağlamlaştırma',
+        advice: '9. ve 10. sınıf konuları doğrudan TYT müfredatıdır. Bu tatilde 1. dönem yazılılarında düşük gelen dersleri telafi etmek, 12. sınıfta çok büyük zaman kazandırır.',
+        subjects: {
+          'Matematik': ['Mantık & Kümeler / Sayma ve Olasılık', 'Denklem ve Eşitsizlikler / Fonksiyonlar', 'Mutlak Değer, Üslü-Köklü / Polinomlar', 'Temel Geometri ve Üçgenler'],
+          'Türk Dili ve Edebiyatı': ['Edebiyata Giriş, Hikâye ve Şiir Bilgisi', 'Dil Bilgisi (İsim-Sıfat-Zamir / Fiilimsiler)', 'Paragraf ve Anlam Bilgisi'],
+          'Fizik - Kimya - Biyoloji': ['Fizik: Madde-Hareket-Kuvvet / Elektrik-Basınç', 'Kimya: Atom-Periyodik Sistem / Mol ve Kanunlar', 'Biyoloji: Yaşam Bilimi-Hücre / Hücre Bölünmeleri-Kalıtım'],
+          'Tarih, Coğrafya & İngilizce': ['Tarih & Coğrafya 1. Dönem Ünite Özetleri', 'İngilizce 1. Dönem Kelime ve Okuma Tekrarı']
+        },
+        phase2: [
+          ['📈 OBP’yi Yüksek Tutma', 'Lise ortalaması (OBP) YKS’de binlerce sıralama etkiler; 2. dönem yazılılarına düzenli not tutarak girin.'],
+          ['📐 Fonksiyon & Problem Temeli', 'Matematikte denklem ve fonksiyonları sağlamlaştıran öğrenci AYT’de zorlanmaz.'],
+          ['📚 Düzenli Paragraf', 'Günde 20 paragraf çözmek 11. ve 12. sınıfta hız kazandırır.']
+        ]
+      },
+      lise11: {
+        label: '11. Sınıf (TYT Başlangıç + 11. Sınıf)',
+        dailyHours: '4 – 4,5 Saat',
+        dailyQ: '120–150 Soru',
+        reading: '25 Paragraf + 20 Problem',
+        examNote: '11. Sınıf 1. Dönem Tamamlama + TYT İlk 5 Konu',
+        advice: '11. sınıf konuları AYT’nin %50’sidir! Sömestr tatilinde hem 11. sınıf 1. dönemini eksiksiz kapatın hem de TYT Matematik (Problemler) ve Türkçe (Paragraf) kampını başlatın.',
+        subjects: {
+          '11. Sınıf Matematik (AYT Temeli)': ['Trigonometri (Tam Tekrar + Bol Soru)', 'Analitik Geometri (Nokta ve Doğru)', 'Fonksiyonlarda Uygulamalar ve Parabol'],
+          'TYT Başlangıç Paketi': ['TYT Türkçe: Paragraf ve Dil Bilgisi Temeli', 'TYT Matematik: Temel Kavramlar, Sayı-Kesir-Yaş Problemleri', 'TYT Geometri: Üçgenler Tekrarı'],
+          '11. Sınıf Alan Dersleri': ['Fizik: Vektörler, Bağıl Hareket, Newton, Atışlar, İş-Enerji', 'Kimya: Modern Atom Teorisi, Gazlar, Sıvı Çözeltiler', 'Biyoloji: Sinir, Endokrin, Duyu, Destek-Hareket, Sindirim', 'Edebiyat/Tarih (EA-Sözel): 11. Sınıf 1. Dönem Üniteleri']
+        },
+        phase2: [
+          ['🔥 AYT’nin Yarısı Cepte', 'Trigonometri, Analitik Geometri ve 11. sınıf Fen/Edebiyat konularını tatilde oturtmak 12. sınıfta büyük rahatlık sağlar.'],
+          ['⏱️ İlk TYT Denemesi', 'Tatilin sonunda 1 adet tam süreli TYT denemesi çözüp mevcut başlangıç netinizi kaydedin.'],
+          ['🗓️ 2. Dönem Dengesi', '2. dönemde 11. sınıf derslerini günü gününe takip edip hafta sonları TYT tekrarı ekleyin.']
+        ]
+      },
+      yks12: {
+        label: '12. Sınıf & Mezun (YKS Özel Kamp)',
+        dailyHours: '6 – 8 Saat',
+        dailyQ: '180–240 Soru + 4 Deneme',
+        reading: '30 Paragraf + 25 Problem',
+        examNote: 'TYT Konu Kapatma + AYT 1. Dönem Tamamlama',
+        advice: 'YKS’de sömestr kampı oyunun kaderini değiştiren 15 gündür! Sabahları mutlaka TYT deneme/rutin (Paragraf + Problem + Geometri), öğleden sonra AYT 1. dönem konu kapatma, akşamları branş denemesi ve yanlış analizi yapın.',
+        subjectsByTrack: {
+          say: {
+            'TYT Tamamlama': ['TYT Türkçe: Paragraf + Ses/Yazım/Noktalama', 'TYT Mat: Tüm Problemler & Fonksiyon-Polinom-Olasılık', 'TYT Geometri: Üçgenler + Çokgenler/Dörtgenler', 'TYT Fen & Sosyal: Hızlı Branş Denemesi + Eksik Not'],
+            'AYT Matematik (1. Dönem)': ['Fonksiyonlar, Polinomlar, 2. Derece Denklemler & Parabol', 'Eşitsizlikler & Trigonometri', 'Logaritma ve Diziler', 'Limit ve Süreklilik (Başlangıç/Tamamlama)'],
+            'AYT Fizik - Kimya - Biyoloji': ['AYT Fizik: Çembersel Hareket, Basit Harmonik, Dalga Mekaniği', 'AYT Kimya: Hız, Denge, Asit-Baz, KÇÇ, Elektrokimya', 'AYT Biyoloji: Genden Proteine, Fotosentez, Hücresel Solunum']
+          },
+          ea: {
+            'TYT Tamamlama': ['TYT Türkçe: Paragraf + Dil Bilgisi Tam Tekrar', 'TYT Mat: Tüm Problemler & Fonksiyon-Polinom-Olasılık', 'TYT Geometri: Üçgenler + Dörtgenler', 'TYT Sosyal & Fen: Hızlı Branş Denemesi + Eksik Not'],
+            'AYT Matematik (1. Dönem)': ['Fonksiyonlar, Polinomlar, 2. Derece Denklemler & Parabol', 'Eşitsizlikler & Trigonometri', 'Logaritma ve Diziler', 'Limit ve Süreklilik'],
+            'AYT Edebiyat - Tarih1 - Coğrafya1': ['Edebiyat: Şiir Bilgisi, İslamiyet Öncesi/Geçiş, Divan, Tanzimat-Servetifünun', 'Tarih-1: İlk Çağ’dan Osmanlı ve İnkılap Temelleri', 'Coğrafya-1: Ekosistem, Nüfus, Türkiye Ekonomisi']
+          },
+          soz: {
+            'TYT Tamamlama': ['TYT Türkçe: Paragraf + Dil Bilgisi Tam Tekrar', 'TYT Sosyal: Tarih, Coğrafya, Felsefe, Din Tam Tekrar', 'TYT Mat: İlk 12 Konu + Temel Problemler'],
+            'AYT Edebiyat & Sosyal-1': ['Edebiyat: Divan, Halk, Tanzimat, Servetifünun, Millî Edebiyat', 'Tarih-1: İslam Tarihi, Türk-İslam ve Osmanlı Kültür-Medeniyeti', 'Coğrafya-1: Biyoçeşitlilik, Şehirler, Ekonomik Faaliyetler'],
+            'AYT Sosyal-2': ['Tarih-2: Çağdaş Türk ve Dünya Tarihi Başlangıç', 'Coğrafya-2: Küresel Ortam ve Çevre', 'Felsefe Grubu (Psikoloji-Sosyoloji-Mantık) & Din Kültürü']
+          }
+        },
+        phase2: [
+          ['🚀 2. Döneme AYT Odaklı Giriş', 'Sömestr sonunda TYT konu eksiğini bitirip 2. dönemde ağırlığı %70 AYT + %30 TYT denemelerine çevirin.'],
+          ['📊 Haftada 2 Genel Deneme', 'Kamp boyunca 4., 8., 12. ve 15. günlerde tam süreli (165 dk TYT veya 180 dk AYT) sınav provası yapın.'],
+          ['🎯 Yanlış Defteri & Çıkmış Sorular', 'Son 5 yılın ÖSYM (TYT/AYT) çıkmış sorularını bitirdiğiniz her konunun hemen ardından çözün.']
+        ]
+      }
+    };
+
+    let currentGrade = 'lgs8';
+    const STORE_KEY = 'kr_somestr_checks_v1';
+    let checks = {};
+    try { checks = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (_) {}
+
+    function getSubjects() {
+      const d = DATA[currentGrade];
+      if (currentGrade === 'yks12') {
+        const tr = document.getElementById('yksTrack').value || 'say';
+        return d.subjectsByTrack[tr];
+      }
+      return d.subjects;
+    }
+
+    function buildSchedule(days) {
+      const subjs = Object.keys(getSubjects());
+      const isExam = (currentGrade === 'lgs8' || currentGrade === 'yks12');
+      const rows = [];
+      for (let i = 1; i <= days; i++) {
+        const s1 = subjs[(i - 1) % subjs.length];
+        const s2 = subjs[i % subjs.length];
+        const isDeneme = (isExam && (i === 5 || i === 10 || i === days)) || (!isExam && i === days);
+        const isRest = (days === 15 && i === 8);
+        if (isRest) {
+          rows.push({
+            day: `${i}. Gün`,
+            morning: '🌿 Dinlenme, doğa yürüyüşü veya aile/arkadaş etkinliği (Zihin yenileme günü)',
+            noon: '📚 Sadece 30 dk sevdiğin bir kitabı oku + 1. hafta yanlış defterine hızlı göz at',
+            evening: '🎯 2. hafta hedeflerini kontrol et, çalışma masanı düzenle',
+            target: 'Dinlenme & Toparlanma'
+          });
+        } else if (isDeneme) {
+          rows.push({
+            day: `${i}. Gün`,
+            morning: isExam
+              ? '⏱️ TAM SÜRELİ GENEL DENEME PROVASI (Gerçek sınav saatinde, telefonsuz)'
+              : '📝 1. Dönem Genel Tekrar Değerlendirme Testi (Karma)',
+            noon: '🔍 Detaylı Deneme Analizi: Yanlış ve boş soruları 6 hata türüne göre sınıflandır',
+            evening: '📒 Yanlış soruları Yanlış Defterine işle + eksik çıkan 1 konuyu 30 dk tekrar et',
+            target: isExam ? '1 Genel Deneme + Analiz' : 'Genel Değerlendirme'
+          });
+        } else {
+          rows.push({
+            day: `${i}. Gün`,
+            morning: `📘 <strong>${s1}</strong>: 1. Dönem eksik 1–2 ünite konu özeti + aktif hatırlama`,
+            noon: `✍️ <strong>${s1}</strong> kazanım kavrama + <strong>${s2}</strong> yeni nesil / karma soru çözümü`,
+            evening: `📒 Günün yanlışlarının çözümü + ${DATA[currentGrade].reading} + ertesi günün planı`,
+            target: `${DATA[currentGrade].dailyHours} · ${DATA[currentGrade].dailyQ}`
+          });
+        }
+      }
+      return rows;
+    }
+
+    function updateProgress() {
+      const subjs = getSubjects();
+      let total = 0, done = 0;
+      Object.entries(subjs).forEach(([s, items]) => {
+        items.forEach((it, idx) => {
+          total++;
+          const key = `${currentGrade}|${s}|${idx}`;
+          if (checks[key]) done++;
+        });
+      });
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progText').textContent = `${done}/${total} Kazanım (%${pct} Tamamlandı)`;
+      document.getElementById('progFill').style.width = pct + '%';
+    }
+
+    function render() {
+      const d = DATA[currentGrade];
+      const days = Number(document.getElementById('breakType').value || 15);
+      document.getElementById('yksTrackWrap').style.display = currentGrade === 'yks12' ? 'block' : 'none';
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi"><small>Seçili Düzey</small><strong>${d.label}</strong></div>
+        <div class="kpi"><small>Önerilen Günlük Süre</small><strong>${d.dailyHours}</strong></div>
+        <div class="kpi"><small>Günlük Soru / Etkinlik</small><strong>${d.dailyQ}</strong></div>
+        <div class="kpi"><small>Kamp Odak Noktası</small><strong style="font-size:.96rem">${d.examNote}</strong></div>`;
+
+      const subjs = getSubjects();
+      document.getElementById('subjGrid').innerHTML = Object.entries(subjs).map(([s, items]) => {
+        const list = items.map((it, idx) => {
+          const key = `${currentGrade}|${s}|${idx}`;
+          const isDone = !!checks[key];
+          return `<label class="chk-item ${isDone ? 'done' : ''}">
+            <input type="checkbox" data-k="${key}" ${isDone ? 'checked' : ''}>
+            <span>${it}</span>
+          </label>`;
+        }).join('');
+        return `<div class="subj-box"><h3><span>📚 ${s}</span><small style="color:#64748b">${items.length} konu</small></h3>${list}</div>`;
+      }).join('');
+
+      document.querySelectorAll('#subjGrid input[type="checkbox"]').forEach(cb => {
+        cb.onchange = () => {
+          checks[cb.dataset.k] = cb.checked;
+          cb.closest('.chk-item').classList.toggle('done', cb.checked);
+          try { localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (_) {}
+          updateProgress();
+        };
+      });
+      updateProgress();
+
+      document.getElementById('schedTitle').textContent = `3️⃣ ${days} Günlük ${days === 15 ? 'Sömestr' : 'Ara Tatil'} Ders Çalışma & Konu Kapatma Çizelgesi (${d.label})`;
+      document.getElementById('gradeAdvice').innerHTML = `<strong>💡 Uzman Rehberlik Notu (${d.label}):</strong> ${d.advice}`;
+
+      const rows = buildSchedule(days);
+      document.getElementById('schedBody').innerHTML = rows.map(r => `
+        <tr>
+          <td><span class="day-badge">${r.day}</span></td>
+          <td>${r.morning}</td>
+          <td>${r.noon}</td>
+          <td>${r.evening}</td>
+          <td><strong>${r.target}</strong></td>
+        </tr>`).join('');
+
+      document.getElementById('phase2Grid').innerHTML = d.phase2.map(([t, desc]) => `
+        <div class="goal-card"><strong>${t}</strong>${desc}</div>`).join('');
+    }
+
+    document.querySelectorAll('#gradePills .gpill').forEach(btn => {
+      btn.onclick = () => {
+        currentGrade = btn.dataset.g;
+        document.querySelectorAll('#gradePills .gpill').forEach(b => b.classList.toggle('active', b === btn));
+        render();
+      };
+    });
+    document.getElementById('breakType').onchange = render;
+    document.getElementById('yksTrack').onchange = render;
+
+    document.getElementById('btnResetChecks').onclick = () => {
+      if (!confirm('Bu sınıf düzeyindeki kazanım işaretleri sıfırlansın mı?')) return;
+      Object.keys(checks).forEach(k => { if (k.startsWith(currentGrade + '|')) delete checks[k]; });
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(checks)); } catch (_) {}
+      render();
+    };
+
+    document.getElementById('btnDlWord').onclick = () => {
+      const d = DATA[currentGrade];
+      const days = Number(document.getElementById('breakType').value || 15);
+      const stName = (document.getElementById('stName').value || 'Öğrenci Adı Soyadı').trim();
+      const stGoal = (document.getElementById('stGoal').value || '1. Dönem %100 Eksiksiz Tamamlama').trim();
+      const subjs = getSubjects();
+      const rows = buildSchedule(days);
+
+      const subjHtml = Object.entries(subjs).map(([s, items]) => {
+        const lis = items.map((it, idx) => {
+          const done = !!checks[`${currentGrade}|${s}|${idx}`];
+          return `<li>${done ? '☑' : '☐'} ${it}</li>`;
+        }).join('');
+        return `<h3 style="color:#562041;margin-bottom:4px">${s}</h3><ul style="margin-top:0">${lis}</ul>`;
+      }).join('');
+
+      const tblRows = rows.map(r => `<tr><td><b>${r.day}</b></td><td>${r.morning}</td><td>${r.noon}</td><td>${r.evening}</td><td>${r.target}</td></tr>`).join('');
+      const p2Html = d.phase2.map(([t, desc]) => `<li><b>${t}:</b> ${desc}</li>`).join('');
+
+      const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr">
+        <head><meta charset="utf-8"><title>KapsaRota Sömestr Programı</title></head>
+        <body style="font-family:Calibri,Arial,sans-serif;line-height:1.45;color:#111">
+          <h1 style="color:#562041;margin-bottom:4px">KapsaRota — ${days} Günlük ${days === 15 ? 'Sömestr' : 'Ara Tatil'} Kamp Programı</h1>
+          <p><b>Öğrenci:</b> ${stName} &nbsp;|&nbsp; <b>Düzey:</b> ${d.label} &nbsp;|&nbsp; <b>Hedef:</b> ${stGoal}</p>
+          <p><b>Günlük Önerilen Tempo:</b> ${d.dailyHours} · ${d.dailyQ} · ${d.reading}</p>
+          <hr>
+          <h2 style="color:#562041">1. Dönem Kazanım &amp; Konu Tamamlama Kontrol Listesi</h2>
+          ${subjHtml}
+          <h2 style="color:#562041">${days} Günlük Kamp Çizelgesi</h2>
+          <table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:10.5pt">
+            <tr style="background:#f3e8ee;color:#562041"><th>Gün</th><th>Sabah</th><th>Öğle</th><th>Akşam</th><th>Hedef</th></tr>
+            ${tblRows}
+          </table>
+          <h2 style="color:#562041">2. Döneme Eksiksiz Geçiş Hedefleri</h2>
+          <ul>${p2Html}</ul>
+          <p style="margin-top:18px;color:#562041;font-size:9.5pt"><b>KapsaRota Rehberlik &amp; Eğitim Koçluğu</b> · www.kapsarota.com</p>
+        </body></html>`;
+
+      const blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `KapsaRota-${currentGrade}-${days}gun-somestr-programi.doc`;
+      a.click();
+    };
+
+    render();
+  })();
+  </script>
+</body>
+</html>

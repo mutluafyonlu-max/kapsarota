@@ -228,7 +228,7 @@
           </div>
           <strong>📚 Eğitim Müfredatı (Toplam ${c.hours}):</strong>
           <ul style="margin:8px 0 14px;padding-left:20px">${modList}</ul>
-          <p style="font-size:.84rem;color:#475569"><strong>Uygulama Materyali:</strong> ${c.practiceMaterial}</p>
+          <p style="font-size:.84rem;color:#475569"><strong>${c.practiceMaterial.startsWith("Uygulama Materyali:") ? "" : "Uygulama Materyali: "}</strong>${c.practiceMaterial}</p>
           <button type="button" class="btn primary" style="width:100%;padding:12px;margin-top:8px" id="mEnterBtn">🔐 Üye Girişi ile Ders Odasına Gir</button>`;
         document.getElementById('mEnterBtn').onclick = () => {
           if (!currentUser) { pendingCourseId = c.id; document.getElementById('courseModal').classList.remove('open'); document.getElementById('loginModal').classList.add('open'); }
@@ -407,7 +407,7 @@
         });
         document.getElementById('btnDlNotes').onclick = () => {
           const modsHtml = (c.modDetails || []).map((m, i) => `<h3>Modül ${i+1} (${m.hours} Saat): ${m.title}</h3><p><strong>Kapsam:</strong> ${m.title} başlığı altında kuramsal çerçeve, vaka analizi, adım adım saha uygulaması ve etik değerlendirme ilkeleri.</p>`).join('');
-          const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${c.title}</title></head><body style="font-family:Calibri,Arial,sans-serif;line-height:1.5"><h1 style="color:#562041">${c.title} (${c.hours})</h1><p><strong>Hedef Kitle:</strong> ${c.target}</p><p><strong>Program Özeti:</strong> ${c.lectureNote}</p><p><strong>Uygulama Materyali:</strong> ${c.practiceMaterial}</p><hr>${modsHtml}<hr><p style="color:#562041"><strong>KapsaRota Akademi</strong> · www.kapsarota.com</p></body></html>`;
+          const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${c.title}</title></head><body style="font-family:Calibri,Arial,sans-serif;line-height:1.5"><h1 style="color:#562041">${c.title} (${c.hours})</h1><p><strong>Hedef Kitle:</strong> ${c.target}</p><p><strong>Program Özeti:</strong> ${c.lectureNote}</p><p><strong>${c.practiceMaterial.startsWith("Uygulama Materyali:") ? "" : "Uygulama Materyali: "}</strong>${c.practiceMaterial}</p><hr>${modsHtml}<hr><p style="color:#562041"><strong>KapsaRota Akademi</strong> · www.kapsarota.com</p></body></html>`;
           const blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
           const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = c.id + '-ders-notlari.doc'; a.click();
         };
