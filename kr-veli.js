@@ -503,7 +503,7 @@ async function refresh(automatic=false){
      const last=v.exams.at(-1),prior=v.exams.at(-2);
      sum.textContent=[v.name+' '+v.surname,v.no,v.cls,code,v.exams.length+' deneme',last?last.net+' net':'Yazılı',prior?'Değişim '+round(last.net-prior.net):''].filter(Boolean).join(' · ');
      const inner=document.createElement('div');inner.innerHTML=detail(v);item.append(inner);
-     studentEntry={v,code,item,id:inv.recipient+':'+inv.id,sortKey:(v.name+' '+v.surname).trim()};
+     studentEntry={v,code,item,id:inv.recipient+':'+inv.id,invId:inv.id,sortKey:(v.name+' '+v.surname).trim()};
      entries.push(studentEntry);
      const identity=v.cls+'/'+Number(v.no);
      if(identities.has(identity)){sum.textContent+=' · Aynı şube ve numara başka davette de var. Önce eşleşmeyi kontrol edin.'}
@@ -544,6 +544,17 @@ async function refresh(automatic=false){
  }
  // Sort classes naturally (8/A, 8/B, 8/C...) and students alphabetically (tr)
  entries.sort((a,b)=>a.v.cls.localeCompare(b.v.cls,'tr',{numeric:true})||a.sortKey.localeCompare(b.sortKey,'tr'));
+ if(entries.length&&typeof window.KRVeliImport==='function'){
+  const bulkBtn=act('⚡ Tüm Kayıtları Koçluğa Aktar ('+entries.length+' Öğrenci)',async()=>{
+   await auth();
+   if(!confirm(entries.length+' öğrencinin tamamı Koçluk Pro sistemine toplu olarak aktarılsın mı?'))return;
+   let ok=0;
+   for(const e of entries){try{window.KRVeliImport(e.code,e.v,e.invId);ok++;}catch(_){}}
+   info('✓ '+ok+' öğrenci kaydı Koçluk Pro’ya toplu olarak aktarıldı!');
+  });
+  bulkBtn.style.marginBottom='10px';
+  $('list').append(bulkBtn);
+ }
  const sortedClasses=[...byClass.keys()].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
  for(const clsName of sortedClasses){
   const list=byClass.get(clsName).sort((a,b)=>a.sortKey.localeCompare(b.sortKey,'tr'));
