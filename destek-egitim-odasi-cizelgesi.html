@@ -200,7 +200,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 
     <div class="kpi-strip">
       <div class="kpi"><strong id="kpiMax">14 Saat</strong><span>MEB Md. 25 (%40 Yasal Üst Sınır)</span></div>
-      <div class="kpi ok" id="kpiPlannedBox"><strong id="kpiPlanned">6 Saat</strong><span id="kpiStatus">Yasal sınır içinde (%17)</span></div>
+      <div class="kpi ok" id="kpiPlannedBox"><strong id="kpiPlanned">6 Saat</strong><span id="kpiStatus" aria-live="polite">Yasal sınır içinde (%17)</span></div>
       <div class="kpi"><strong id="kpiRemain">8 Saat</strong><span>Kalan Planlanabilir DEO Saati</span></div>
     </div>
   </section>
@@ -263,6 +263,21 @@ let slots=[
   {day:'Cuma', period:'1–2. Ders', subj:'Özel Eğitim / SDB Destekleme', teacher:'[Özel Eğitim / Sınıf Öğrt.]', mode:'Grup (2 Öğrenci)', hrs:2}
 ];
 
+function scheduleIssue(rows){
+  const used=new Map();
+  for(const [i,row] of rows.entries()){
+    const m=row.period.trim().match(/^(\d{1,2})\.?(?:\s*[-–—]\s*(\d{1,2})\.?)?\s*(?:ders)?$/iu);
+    const start=Number(m?.[1]), end=Number(m?.[2]||start);
+    if(!start||end<start) return (i+1)+'. satırda ders saatini 2 veya 2–3. Ders biçiminde girin.';
+    for(let h=start;h<=end;h++){
+      const key=row.day+' '+h;
+      if(used.has(key))return key+'. ders çakışması ('+used.get(key)+'. ve '+(i+1)+'. satırlar).';
+      used.set(key,i+1);
+    }
+  }
+  return '';
+}
+
 function updateKpi(){
   const total=Math.max(15, Number($('dTotalHrs').value)||35);
   const maxAllowed=Math.floor(total*0.40);
@@ -274,7 +289,12 @@ function updateKpi(){
   $('kpiRemain').textContent=Math.max(0, maxAllowed-planned)+' Saat';
   $('kpiStatus').textContent=over?('⚠ Yasal %40 sınırı aşıldı (%'+pct+')!'):('MEB Md. 25 sınırına uygun (%'+pct+')');
   $('kpiPlannedBox').className='kpi '+(over?'warn':'ok');
-  return {total, maxAllowed, planned, pct, over};
+  const issue=scheduleIssue(slots);
+  if(issue){
+    $('kpiStatus').textContent=issue+(over?' %40 sınırı da aşıldı.':'');
+    $('kpiPlannedBox').className='kpi warn';
+  }
+  return {total, maxAllowed, planned, pct, over, issue};
 }
 
 function renderSlots(){
@@ -325,10 +345,14 @@ const toast=$('krToast'); let tt;
 function notify(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{toast.hidden=true;},2600);}
 
 $('dlDeoDocx').addEventListener('click',()=>{
+  const issue=updateKpi().issue;
+  if(issue){notify(issue);return;}
   if(window.KR_DOCX) window.KR_DOCX.downloadHtmlAsDocx('KapsaRota-Destek-Egitim-Odasi-Programi.docx','Destek Eğitim Odası Programı',buildDeoHtml(),{landscape:true});
   notify('Destek Eğitim Odası Programı & Aylık Çizelge (.docx) indirildi.');
 });
 $('dlDeoXlsx').addEventListener('click',()=>{
+  const issue=updateKpi().issue;
+  if(issue){notify(issue);return;}
   if(!window.KR_XLSX) return;
   const k=updateKpi();
   const s1=[['#','Gün','Ders Saati','Ders / Beceri Alanı','Görevli Öğretmen','Eğitim Biçimi','Haftalık Saat']];

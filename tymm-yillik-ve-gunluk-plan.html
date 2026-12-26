@@ -108,12 +108,12 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
           "name": "Ara tatiller ve resmî bayramlar yıllık planda otomatik atlanıyor mu?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Evet. 29 Ekim Cumhuriyet Bayramı, 1. Ara Tatil (9–13 Kasım 2026), 1 Ocak, Yarıyıl Tatili (18–29 Ocak 2027), 2. Ara Tatil (5–9 Nisan 2027), 23 Nisan, 1 Mayıs, 19 Mayıs ve dini bayramlar otomatik olarak işaretlenir veya ders planı dışında bırakılır."
+            "text": "Evet. 29 Ekim Cumhuriyet Bayramı, 1. Ara Tatil (16–20 Kasım 2026), 1 Ocak, Yarıyıl Tatili (25 Ocak – 5 Şubat 2027), 2. Ara Tatil (8–12 Mart 2027 · Ramazan Bayramı 9–11 Mart), 23 Nisan, 1 Mayıs, 19 Mayıs ve dini bayramlar otomatik olarak işaretlenir veya ders planı dışında bırakılır."
           }
         },
         {
           "@type": "Question",
-          "name": "Hem 36 haftalık yıllık plan hem de günlük ders planı Word (.docx) olarak indirilebiliyor mu?",
+          "name": "Hem 37 haftalık yıllık plan hem de günlük ders planı Word (.docx) olarak indirilebiliyor mu?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Evet. Seçtiğiniz ders için hem tüm öğretim yılını kapsayan yatay/dikey A4 Ünitelendirilmiş Yıllık Plan (.docx) hem de seçilen herhangi bir haftanın 40+40 dakikalık TYMM Günlük Ders Planı (.docx) tek tıkla indirilebilir."
@@ -206,18 +206,18 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <div class="status-pill" id="poolStatus">Ders havuzu yükleniyor...</div>
 
     <div class="actions">
-      <button type="button" class="btn primary" id="dlAnnualDoc">📄 36 Haftalık Yıllık Plan İndir (Gerçek .docx)</button>
+      <button type="button" class="btn primary" id="dlAnnualDoc">📄 37 Haftalık Yıllık Plan İndir (Gerçek .docx)</button>
       <button type="button" class="btn" id="dlAnnualXlsx" style="border-color:#155e38;color:#155e38">📊 Yıllık Plan Excel (.xlsx)</button>
       <button type="button" class="btn primary" id="dlDailyDoc" style="background:#251d5c;border-color:#251d5c">📝 Seçili Hafta Günlük Ders Planı (.docx)</button>
       <button type="button" class="btn" id="printPlanBtn">🖨️ Yerel A4 PDF / Yazdır</button>
       <a class="btn wa" href="https://wa.me/?text=2026%E2%80%932027%20TYMM%20Tatil%20Atlayan%20Y%C4%B1ll%C4%B1k%20Plan%20ve%20G%C3%BCnl%C3%BCk%20Ders%20Plan%C4%B1%20Olu%C5%9Fturucu%20(21%20Kademe%20%C2%B7%20%C3%9Ccretsiz%20.docx)%3A%20https%3A%2F%2Fwww.kapsarota.com%2Ftymm-yillik-ve-gunluk-plan.html" target="_blank" rel="noopener noreferrer">💬 Meslektaşınla WhatsApp’ta Paylaş</a>
     </div>
-    <div class="note"><strong>MEB Takvim Uyarısı:</strong> 14 Eylül 2026 – 18 Haziran 2027 takvimi baz alınarak 1. Ara Tatil, Yarıyıl, 2. Ara Tatil ve resmî bayramlar otomatik işaretlenir. Kesin tarihler her öğretim yılı başında yayımlanan MEB Çalışma Takvimi genelgesine göre kurumunuzca teyit edilir.</div>
+    <div class="note"><strong>MEB Takvim Uyarısı:</strong> 14 Eylül 2026 – 25 Haziran 2027 takvimi baz alınarak 1. Ara Tatil, Yarıyıl, 2. Ara Tatil ve resmî bayramlar otomatik işaretlenir. Kısmi tatil haftalarında saatleri okulunuzun ders programına göre kontrol edin. <a href="https://www.meb.gov.tr/2026-2027-egitim-ogretim-yili-takvimi-aciklandi/haber/41057/tr">MEB çalışma takvimi</a></div>
   </section>
 
   <section aria-labelledby="tabTitle">
     <div class="mode-bar no-print" role="tablist">
-      <button type="button" class="btn primary" id="tabAnnual" aria-pressed="true">1. Ünitelendirilmiş Yıllık Plan (36 Fiilî Hafta)</button>
+      <button type="button" class="btn primary" id="tabAnnual" aria-pressed="true">1. Ünitelendirilmiş Yıllık Plan (37 Planlama Haftası)</button>
       <button type="button" class="btn" id="tabDaily" aria-pressed="false">2. TYMM Günlük Ders Planı (40+40 Dk)</button>
     </div>
 
@@ -227,7 +227,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
         <div class="no-print" id="termFilterBar" style="display:flex;flex-wrap:wrap;gap:6px">
           <button type="button" class="btn primary" data-term="d1" aria-pressed="true" style="padding:6px 11px;font-size:13px">1. Dönem (Eylül–Ocak)</button>
           <button type="button" class="btn" data-term="d2" aria-pressed="false" style="padding:6px 11px;font-size:13px">2. Dönem (Şubat–Haziran)</button>
-          <button type="button" class="btn" data-term="all" aria-pressed="false" style="padding:6px 11px;font-size:13px">Tüm Yıl (36 Hafta)</button>
+          <button type="button" class="btn" data-term="all" aria-pressed="false" style="padding:6px 11px;font-size:13px">Tüm Yıl (37 Hafta)</button>
         </div>
       </div>
       <div class="table-scroll" id="annualTableWrap"></div>
@@ -281,28 +281,29 @@ if(mobBtn&&navLinks) mobBtn.addEventListener('click',()=>{const o=navLinks.class
 const TYMM_GRADES=new Set(['0','1','2','3','5','6','7','9','10','11','mtal9','mtal10','mtal11']);
 const DRAFT_KEY='kapsarota_tymm_plan_v1';
 const HOLIDAY_WEEKS=[
-  {start:'2026-11-09',end:'2026-11-13',label:'1. DÖNEM ARA TATİLİ (9–13 Kasım 2026)'},
-  {start:'2027-01-18',end:'2027-01-22',label:'YARIYIL TATİLİ · 1. Hafta (18–22 Ocak 2027)'},
-  {start:'2027-01-25',end:'2027-01-29',label:'YARIYIL TATİLİ · 2. Hafta (25–29 Ocak 2027)'},
-  {start:'2027-04-05',end:'2027-04-09',label:'2. DÖNEM ARA TATİLİ (5–9 Nisan 2027)'}
+  {start:'2026-11-16',end:'2026-11-20',label:'1. DÖNEM ARA TATİLİ (16–20 Kasım 2026)'},
+  {start:'2027-01-25',end:'2027-01-29',label:'YARIYIL TATİLİ · 1. Hafta (25–29 Ocak 2027)'},
+  {start:'2027-02-01',end:'2027-02-05',label:'YARIYIL TATİLİ · 2. Hafta (1–5 Şubat 2027)'},
+  {start:'2027-03-08',end:'2027-03-12',label:'2. DÖNEM ARA TATİLİ (8–12 Mart 2027 · Ramazan Bayramı 9–11 Mart)'}
 ];
 const SPECIAL_DAYS={
   '2026-09-14':'İlköğretim Haftası · Uyum ve Hazırbulunuşluk',
-  '2026-10-26':'29 Ekim Cumhuriyet Bayramı (Perşembe Tatil) · Atatürkçülük',
+  '2026-10-26':'28 Ekim saat 13.00’ten itibaren tatil · 29 Ekim Cumhuriyet Bayramı (Perşembe Tatil) · Atatürkçülük',
   '2026-11-02':'Kızılay Haftası · 10 Kasım Atatürk’ü Anma Hazırlığı',
+  '2026-11-09':'10 Kasım Atatürk’ü Anma Günü',
   '2026-11-23':'24 Kasım Öğretmenler Günü',
-  '2026-12-07':'İnsan Hakları ve Demokrasi Haftası · 3 Aralık Engelliler Günü',
+  '2026-11-30':'3 Aralık Engelliler Günü',
+  '2026-12-07':'İnsan Hakları ve Demokrasi Haftası',
   '2026-12-28':'1 Ocak Yılbaşı Resmî Tatili (Cuma Tatil)',
-  '2027-02-01':'2. Dönem Başlangıcı · Güvenli İnternet Farkındalığı',
+  '2027-02-08':'2. Dönem Başlangıcı · Güvenli İnternet Farkındalığı',
   '2027-03-01':'Deprem Haftası · Yeşilay Haftası',
   '2027-03-08':'12 Mart İstiklal Marşı’nın Kabulü · Bilim ve Teknoloji Haftası',
-  '2027-03-15':'18 Mart Çanakkale Zaferi · Ramazan Bayramı Haftası (19–22 Mart)',
+  '2027-03-15':'18 Mart Çanakkale Zaferi',
   '2027-04-19':'23 Nisan Ulusal Egemenlik ve Çocuk Bayramı (Cuma Tatil) · Atatürkçülük',
   '2027-04-26':'1 Mayıs Emek ve Dayanışma Günü',
-  '2027-05-17':'19 Mayıs Atatürk’ü Anma, Gençlik ve Spor Bayramı (Çarşamba Tatil) · Atatürkçülük',
-  '2027-05-24':'Kurban Bayramı Haftası (27–30 Mayıs)',
+  '2027-05-17':'Kurban Bayramı (16–19 Mayıs) · 19 Mayıs Atatürk’ü Anma, Gençlik ve Spor Bayramı (Çarşamba Tatil) · Atatürkçülük',
   '2027-06-07':'Çevre Koruma Haftası · Yıl Sonu Genel Tekrar',
-  '2027-06-14':'Yıl Sonu Değerlendirme ve Sosyal Etkinlik Haftası'
+  '2027-06-21':'Yıl Sonu Değerlendirme ve Sosyal Etkinlik Haftası'
 };
 
 const $=id=>document.getElementById(id);
@@ -356,13 +357,13 @@ function buildCalendarWeeks(items){
   const g=$('pGrade').value, subj=$('pSubject').value, hrs=Math.max(1,Number($('pHours').value)||4);
   const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const trd=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
-  const mon=new Date(2026,8,14), endDt=new Date(2027,5,18);
+  const mon=new Date(2026,8,14), endDt=new Date(2027,5,25);
   const raw=[];
   while(mon<=endDt){
     const fri=new Date(mon.getTime()+4*86400000);
     const monIso=iso(mon);
     const hol=HOLIDAY_WEEKS.find(h=>monIso>=h.start && monIso<=h.end);
-    const term=monIso<'2027-02-01'?'d1':'d2';
+    const term=monIso<'2027-02-08'?'d1':'d2';
     raw.push({mon:new Date(mon), fri, monIso, hol, term, sp:SPECIAL_DAYS[monIso]||''});
     mon.setDate(mon.getDate()+7);
   }
@@ -381,7 +382,7 @@ function buildCalendarWeeks(items){
   let wNum=0;
   return raw.map(w=>{
     const rng=trd(w.mon)+' – '+trd(w.fri);
-    if(w.hol) return {isHol:true, term:w.term, rng, label:w.hol.label};
+    if(w.hol) return {isHol:true, term:w.term, rng, label:w.hol.label+(w.sp?' · '+w.sp:'')};
     const idx=assigned[wNum];
     const slotIdx=slotSeen[idx]||0;
     slotSeen[idx]=slotIdx+1;
@@ -470,7 +471,7 @@ async function syncSubjects(preferred){
     keys.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;subjEl.appendChild(o);});
     if(preferred && keys.includes(preferred)) subjEl.value=preferred;
     currentItems=data[g][subjEl.value]||[];
-    $('poolStatus').innerHTML='<strong>'+esc(getLevelLabel(g))+'</strong>: '+keys.length+' ders yüklendi · Seçili derste <strong>'+currentItems.length+' TTKB TYMM öğrenme çıktısı</strong> → 36 fiilî haftaya aşamalı dağıtıldı (4 tatil haftası atlandı).';
+    $('poolStatus').innerHTML='<strong>'+esc(getLevelLabel(g))+'</strong>: '+keys.length+' ders yüklendi · Seçili derste <strong>'+currentItems.length+' TTKB TYMM öğrenme çıktısı</strong> → 37 haftaya aşamalı dağıtıldı (4 tatil haftası atlandı).';
   }else{
     const o=document.createElement('option');o.value='Genel Ders';o.textContent='Genel Ders';subjEl.appendChild(o);
     currentItems=[];
@@ -486,7 +487,7 @@ function notify(m){const t=$('krToast');t.textContent=m;t.hidden=false;clearTime
 
 function buildAnnualDocPayload(){
   const g=$('pGrade').value, subj=$('pSubject').value;
-  const head='<div style="text-align:center;border-bottom:2pt solid #481332;padding-bottom:6pt;margin-bottom:8pt"><strong>T.C. · '+esc($('pGov').value)+' · '+esc($('pSchool').value)+'</strong><h2 style="margin:4pt 0 2pt">2026–2027 EĞİTİM-ÖĞRETİM YILI '+esc(getLevelLabel(g).toLocaleUpperCase('tr-TR'))+' '+esc(subj.toLocaleUpperCase('tr-TR'))+' ÜNİTELENDİRİLMİŞ YILLIK PLANI</h2><div style="font-size:9pt">Haftalık Ders Saati: '+esc($('pHours').value)+' Saat · 36 Fiilî Hafta (Tatiller Otomatik Atlanmıştır)</div></div>';
+  const head='<div style="text-align:center;border-bottom:2pt solid #481332;padding-bottom:6pt;margin-bottom:8pt"><strong>T.C. · '+esc($('pGov').value)+' · '+esc($('pSchool').value)+'</strong><h2 style="margin:4pt 0 2pt">2026–2027 EĞİTİM-ÖĞRETİM YILI '+esc(getLevelLabel(g).toLocaleUpperCase('tr-TR'))+' '+esc(subj.toLocaleUpperCase('tr-TR'))+' ÜNİTELENDİRİLMİŞ YILLIK PLANI</h2><div style="font-size:9pt">Haftalık Ders Saati: '+esc($('pHours').value)+' Saat · 37 Planlama Haftası (Tam tatil haftaları hariç, kısmi tatillerde ders saati kontrol edilmelidir)</div></div>';
   const sign='<table style="margin-top:14pt"><tr><th style="width:33%">Ders Öğretmeni</th><th style="width:33%">Zümre Başkanı</th><th style="width:34%">UYGUNDUR · Okul Müdürü</th></tr><tr><td style="height:42pt;text-align:center">'+esc($('pTeacher').value)+'<br>İmza</td><td style="text-align:center">'+esc($('pChair').value)+'<br>İmza</td><td style="text-align:center">'+esc($('pPrincipal').value)+'<br>…/…/202…</td></tr></table>';
   const note='<p style="font-size:8.5pt;color:#555;margin-top:8pt;border-top:1pt solid #999;padding-top:4pt"><strong>Taslak Uyarısı:</strong> Bu plan KapsaRota üzerinden 2026–2027 TYMM/MEB çalışma taslağı olarak yerel üretilmiştir; zümre ve okul müdürü onayı ile resmîleştirilir.</p>';
   return {filename:'KapsaRota-TYMM-Yillik-Plan-'+g+'.docx', title:'TYMM Yıllık Plan — '+subj, html:head+buildAnnualTableHtml('all')+sign+note};
@@ -507,7 +508,7 @@ function downloadDoc(filename, title, bodyHtml, landscape){
 $('dlAnnualDoc').addEventListener('click',()=>{
   const p=buildAnnualDocPayload();
   downloadDoc(p.filename, p.title, p.html, true);
-  notify('36 Haftalık TYMM Yıllık Plan (Gerçek .docx) indirildi.');
+  notify('37 Haftalık TYMM Yıllık Plan (Gerçek .docx) indirildi.');
 });
 const dlAnnualXlsx=$('dlAnnualXlsx');
 if(dlAnnualXlsx){
@@ -519,8 +520,8 @@ if(dlAnnualXlsx){
       if(r.isHol) rows.push(['TATİL', r.rng, 0, '', r.label, '', '', '', '', '', r.label]);
       else rows.push([r.weekNo+'. Hafta', r.rng, r.hours, r.code, r.unit+' · '+r.phase, r.focusLine+' — '+r.outcome, r.method+' | Materyal: '+r.mat, r.support, r.enrich, r.assess, r.sp||'']);
     });
-    window.KR_XLSX.downloadWorkbook('KapsaRota-TYMM-Yillik-Plan-'+g+'.xlsx', [{name:'36 Haftalık Plan', rows}]);
-    notify('36 Haftalık TYMM Yıllık Plan gerçek Excel (.xlsx) olarak indirildi.');
+    window.KR_XLSX.downloadWorkbook('KapsaRota-TYMM-Yillik-Plan-'+g+'.xlsx', [{name:'37 Haftalık Plan', rows}]);
+    notify('37 Haftalık TYMM Yıllık Plan gerçek Excel (.xlsx) olarak indirildi.');
   });
 }
 
@@ -544,7 +545,7 @@ $('pGrade').addEventListener('change',async()=>{await syncSubjects();saveDraft()
 $('pSubject').addEventListener('change',async()=>{
   const g=$('pGrade').value, data=await loadBand(getBand(g));
   currentItems=(data&&data[g]&&data[g][$('pSubject').value])||[];
-  $('poolStatus').innerHTML='<strong>'+esc(getLevelLabel(g))+'</strong> · Seçili derste <strong>'+currentItems.length+' TTKB TYMM öğrenme çıktısı</strong> → 36 fiilî haftaya aşamalı dağıtıldı.';
+  $('poolStatus').innerHTML='<strong>'+esc(getLevelLabel(g))+'</strong> · Seçili derste <strong>'+currentItems.length+' TTKB TYMM öğrenme çıktısı</strong> → 37 haftaya aşamalı dağıtıldı.';
   renderAnnual(); saveDraft();
 });
 $('dailyWeekSel').addEventListener('change',renderDaily);

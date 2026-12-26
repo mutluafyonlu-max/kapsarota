@@ -34,8 +34,8 @@
     {
       "@type":"FAQPage",
       "mainEntity":[
-        {"@type":"Question","name":"BEP Geliştirme Birimi yılda kaç kez toplanır?","acceptedAnswer":{"@type":"Answer","text":"Özel Eğitim Hizmetleri Yönetmeliği uyarınca en az 3 kez: eğitim-öğretim yılı başında BEP hazırlama, 1. dönem sonunda ara değerlendirme ve 2. dönem/sene sonunda yıl sonu genel değerlendirme toplantısı yapılır; ihtiyaç hâlinde olağanüstü toplantı da düzenlenebilir."}},
-        {"@type":"Question","name":"BEP Geliştirme Birimi kimlerden oluşur?","acceptedAnswer":{"@type":"Answer","text":"Okul müdürü veya görevlendireceği müdür yardımcısı başkanlığında; okul psikolojik danışmanı, sınıf rehber öğretmeni, ilgili branş öğretmenleri, varsa özel eğitim öğretmeni, veli ve mümkün olduğunda öğrencinin kendisinden oluşur."}},
+        {"@type":"Question","name":"BEP Geliştirme Birimi yılda kaç kez toplanır?","acceptedAnswer":{"@type":"Answer","text":"Özel Eğitim Hizmetleri Yönetmeliği madde 47/5 uyarınca çalışma usul ve esaslarını okul yönetimi belirler. Sene başı, ilk dönem sonu ve yıl sonu örnek toplantı zamanlarıdır."}},
+        {"@type":"Question","name":"BEP Geliştirme Birimi kimlerden oluşur?","acceptedAnswer":{"@type":"Answer","text":"Madde 47/2 uyarınca okul müdürü veya görevlendirdiği müdür yardımcısı başkanlığında rehberlik öğretmeni, sınıf öğretmeni, öğrencinin dersini okutan alan öğretmenleri, öğrencinin velisi ve öğrenci birimde yer alır."}},
         {"@type":"Question","name":"Veli BEP toplantısına katılmazsa tutanak nasıl düzenlenir?","acceptedAnswer":{"@type":"Answer","text":"Veliye yazılı davet/tebligat yapıldığı belgelenir, katılmadığı tutanakta belirtilir ve alınan kararların bir örneği veliye imza karşılığı veya resmî yolla ulaştırılır."}},
         {"@type":"Question","name":"BEP toplantı tutanakları hangi standart dosya kodunda saklanır?","acceptedAnswer":{"@type":"Answer","text":"MEB 2024 Standart Dosya Planı kapsamında Özel Eğitim ve Kaynaştırma/Bütünleştirme işlemleri altında kilitli BEP dosyasında ve gizlilik esaslarına uygun saklanır."}},
         {"@type":"Question","name":"Sene sonu BEP toplantısında RAM yönlendirmesi karara bağlanabilir mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Öğrencinin yıl içi KDA gerçekleşme oranları değerlendirilerek mevcut destek düzeyinin sürdürülmesi, destek eğitim odası saatinin güncellenmesi veya RAM'da eğitsel değerlendirme yenilemesi önerisi tutanağa işlenir."}}
@@ -175,8 +175,8 @@ footer a{color:#fff;text-decoration:underline}
   <section class="sec" id="sss">
     <div class="wrap">
       <h2 style="font-size:22px;color:var(--plum);margin-bottom:12px">Sık Sorulan Sorular</h2>
-      <details class="faq" open><summary>BEP Geliştirme Birimi yılda kaç kez toplanır?</summary><p>Yönetmelik gereği en az 3 kez (sene başı, 1. dönem sonu ve sene sonu) toplanır; öğrencinin performansında önemli değişiklik olduğunda ara toplantı da yapılabilir.</p></details>
-      <details class="faq"><summary>BEP Geliştirme Birimi kimlerden oluşur?</summary><p>Okul müdürü/müdür yardımcısı başkanlığında; okul psikolojik danışmanı, sınıf rehber öğretmeni, ilgili branş öğretmenleri, varsa özel eğitim öğretmeni, veli ve mümkünse öğrenciden oluşur.</p></details>
+      <details class="faq" open><summary>BEP Geliştirme Birimi yılda kaç kez toplanır?</summary><p>Özel Eğitim Hizmetleri Yönetmeliği madde 47/5 uyarınca çalışma usul ve esaslarını okul yönetimi belirler. Sene başı, ilk dönem sonu ve yıl sonu örnek toplantı zamanlarıdır.</p></details>
+      <details class="faq"><summary>BEP Geliştirme Birimi kimlerden oluşur?</summary><p>Madde 47/2 uyarınca okul müdürü veya görevlendirdiği müdür yardımcısı başkanlığında rehberlik öğretmeni, sınıf öğretmeni, öğrencinin dersini okutan alan öğretmenleri, öğrencinin velisi ve öğrenci birimde yer alır.</p></details>
       <details class="faq"><summary>Veli toplantıya katılmazsa ne yapılır?</summary><p>Yazılı davet kaydı dosyaya konur, velinin katılamadığı tutanağa işlenir ve alınan kararların örneği veliye ulaştırılır.</p></details>
       <details class="faq"><summary>Tutanaklar nasıl arşivlenir?</summary><p>Öğrencinin kilitli BEP dosyasında, KVKK ve gizlilik ilkesine uygun biçimde saklanır.</p></details>
       <details class="faq"><summary>Sene sonu toplantısında RAM yenilemesi önerilebilir mi?</summary><p>Evet. Yıl boyu KDA gerçekleşme oranları ve sınıf içi gözlemler ışığında RAM'da eğitsel değerlendirme yenilemesi veya destek saati değişikliği karara bağlanabilir.</p></details>
@@ -289,8 +289,8 @@ function buildBodyHtml(){
       t.decisions.map(d=>'<tr><td><strong>'+esc(d[0])+'</strong></td><td>'+esc(d[1])+'</td><td>'+esc(d[2])+'</td><td>'+esc(d[3])+'</td></tr>').join('')+
     '</tbody></table></div>'+
     '<p style="margin:8px 0"><strong>Kurul Ek Kararı / Uyarlama Notu:</strong> '+esc(els.note.value)+'</p>'+
-    '<div class="table-scroll"><table><thead><tr><th>Birim Başkanı (Müdür/Md. Yrd.)</th><th>Psikolojik Danışman</th><th>Sınıf / Branş Öğretmeni</th><th>Veli / Yasal Temsilci</th></tr></thead>'+
-    '<tbody><tr><td style="height:44px">'+esc(els.chair.value)+'</td><td>'+esc(els.pdr.value)+'</td><td>'+esc(els.teacher.value)+'</td><td>'+esc(els.parent.value)+'</td></tr></tbody></table></div>';
+    '<div class="table-scroll"><table><thead><tr><th>Birim Başkanı (Müdür/Md. Yrd.)</th><th>Psikolojik Danışman</th><th>Sınıf / Branş Öğretmeni</th><th>Veli / Yasal Temsilci</th><th>Öğrenci</th></tr></thead>'+
+    '<tbody><tr><td style="height:44px">'+esc(els.chair.value)+'</td><td>'+esc(els.pdr.value)+'</td><td>'+esc(els.teacher.value)+'</td><td>'+esc(els.parent.value)+'</td><td>'+esc(els.student.value)+'</td></tr></tbody></table></div>';
 }
 
 function render(){els.preview.innerHTML=buildBodyHtml();}
@@ -305,11 +305,9 @@ document.querySelectorAll('.tab[data-term]').forEach(btn=>btn.addEventListener('
 Object.values(els).forEach(el=>{if(el&&el.tagName&&/INPUT|SELECT|TEXTAREA/.test(el.tagName)) el.addEventListener('input',()=>{save();render();});});
 
 document.getElementById('dlBepMinuteDoc').addEventListener('click',()=>{
-  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>BEP Kurul Tutanağı</title><style>@page{size:A4;margin:1.6cm}body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#111}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt 7pt;text-align:left;vertical-align:top}th{background:#f5ecf1;color:#481332}</style></head><body>'+buildBodyHtml()+'<p style="font-size:8.5pt;color:#555;border-top:1pt solid #999;padding-top:5pt">KapsaRota üzerinde yerel olarak oluşturulmuştur; kilitli BEP dosyasında saklanır.</p><script defer src="kr-bep-tek-dosya.js"></script>
-</body></html>';
-  const u=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'}));
-  const a=document.createElement('a');a.href=u;a.download='KapsaRota-BEP-Kurul-Tutanagi-'+curTerm+'.doc';
-  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+  const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>BEP Kurul Tutanağı</title><style>@page{size:A4;margin:1.6cm}body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45;color:#111}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt 7pt;text-align:left;vertical-align:top}th{background:#f5ecf1;color:#481332}</style></head><body>'+buildBodyHtml()+'<p style="font-size:8.5pt;color:#555;border-top:1pt solid #999;padding-top:5pt">KapsaRota üzerinde yerel olarak oluşturulmuştur; kilitli BEP dosyasında saklanır.</p></body></html>';
+  if(!window.KR_DOCX?.downloadHtmlAsDocx){alert('Word aracı yüklenemedi. Sayfayı yenileyip tekrar deneyin.');return;}
+  window.KR_DOCX.downloadHtmlAsDocx('KapsaRota-BEP-Kurul-Tutanagi-'+curTerm+'.docx','BEP Kurul Tutanağı',doc);
   notify('BEP Kurul Tutanağı (.docx) indirildi.');
 });
 
@@ -318,5 +316,6 @@ load();render();
 </script>
 <script src="rotaai.js" defer></script>
 <script src="kr-docx.js" defer></script>
+<script defer src="kr-bep-tek-dosya.js"></script>
 </body>
 </html>

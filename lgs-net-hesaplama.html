@@ -188,7 +188,7 @@ function calc(){
   let td=0,tw=0,tb=0,valid=true,weakest=null;
   tbody.querySelectorAll('tr').forEach((r,i)=>{
     const m=+r.dataset.max, d=Number(r.querySelector('.d').value||0), w=Number(r.querySelector('.w').value||0);
-    const ok=d>=0&&w>=0&&d+w<=m;
+    const ok=Number.isInteger(d)&&Number.isInteger(w)&&!r.querySelector(".d").validity?.badInput&&!r.querySelector(".w").validity?.badInput&&d>=0&&w>=0&&d+w<=m;
     if(!ok){valid=false;r.querySelector('.b').textContent='Hata';r.querySelector('.net').textContent='—';r.querySelector('.pct').textContent='—';return;}
     const b=m-d-w, net=d-w/ex.rule, pct=Math.max(0,Math.round((net/m)*100));
     r.querySelector('.b').textContent=b;
@@ -197,7 +197,17 @@ function calc(){
     td+=d;tw+=w;tb+=b;
     if(!weakest||pct<weakest.pct) weakest={name:ex.subs[i].n,pct,net};
   });
-  if(!valid){diagEl.textContent='Doğru ve yanlış toplamı ilgili dersin soru sayısını aşamaz.';return;}
+  document.getElementById('dlNetWord').disabled=!valid;
+  for(const id of ['toAnalysisLink','toPlanLink']){
+    const link=document.getElementById(id);
+    if(!valid) link.removeAttribute('href');
+    link.setAttribute('aria-disabled',String(!valid));
+  }
+  if(!valid){
+    sumEl.innerHTML='';
+    diagEl.textContent='Doğru ve yanlış sayılarını sıfır veya pozitif tam sayı olarak girin. Toplamları dersin soru sayısını aşamaz.';
+    return;
+  }
   const totalNet=td-tw/ex.rule, totalPct=Math.max(0,Math.round((totalNet/ex.total)*100));
   sumEl.innerHTML=
     '<div class="kpi"><small>Toplam Net ('+curExam+')</small><strong>'+fmt(totalNet)+' / '+ex.total+'</strong></div>'+

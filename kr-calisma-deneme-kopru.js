@@ -13,8 +13,19 @@
   ];
 
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const loadDb = () => { try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { return {}; } };
-  const saveDb = db => { try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch {} };
+  const byId = id => document.getElementById(id);
+  function loadDb() {
+    const db = JSON.parse(localStorage.getItem(STORE_KEY) ?? '{}');
+    if (!db || typeof db !== 'object' || Array.isArray(db)) throw Error();
+    return db;
+  }
+  const minNet = max => Math.round(-max * 100 / 3) / 100;
+  function readNumber(input, min, max) {
+    if (input.validity?.badInput) return NaN;
+    if (input.value === '') return null;
+    const n = Number(input.value);
+    return Number.isFinite(n) && n >= min && n <= max ? n : NaN;
+  }
 
   function badgeFor(val, max) {
     if (val === null || !Number.isFinite(val)) return { txt: 'Net girilmedi', bg: '#f1f5f9', col: '#64748b' };
@@ -30,22 +41,27 @@
     if (!grid) return null;
     const cards = Array.from(grid.children);
     for (const card of cards) {
-      if ((card.textContent || '').includes(subjName)) {
-        const inp = card.querySelector('input');
-        if (inp) return inp;
-      }
+      const inp = card.querySelector('input');
+      if ((inp?.dataset?.subj ?? card.textContent) === subjName) return inp;
     }
     return null;
   }
 
   function updateDenemeSummary() {
     let totalNet = 0, filled = 0;
-    const gelistirmeli = [], kritik = [];
+    const gelistirmeli = [], kritik = [], invalid = [];
     SUBJS.forEach((s, i) => {
       const inp = document.getElementById('kr-dn-' + i);
       const bdg = document.getElementById('kr-dn-b-' + i);
       if (!inp || !bdg) return;
-      const val = inp.value === '' ? null : Math.max(0, Math.min(s.max, Number(inp.value)));
+      const val = readNumber(inp, minNet(s.max), s.max);
+      if (Number.isNaN(val)) {
+        invalid.push(s.name);
+        bdg.textContent = 'Geçerli aralık ' + minNet(s.max) + ' … ' + s.max;
+        bdg.style.background = '#fee2e2';
+        bdg.style.color = '#991b1b';
+        return;
+      }
       const b = badgeFor(val, s.max);
       bdg.textContent = b.txt;
       bdg.style.background = b.bg;
@@ -60,17 +76,22 @@
     });
     const sumEl = document.getElementById('kr-deneme-summary');
     if (!sumEl) return;
+    if (invalid.length) {
+      sumEl.textContent = 'Geçersiz net girildi. Kontrol edin — ' + invalid.join(', ');
+      return;
+    }
     if (!filled) {
       sumEl.textContent = 'Deneme netlerini girdiğinizde toplam net, tahmini LGS yüzdelik dilimi ve geliştirmeli dersler otomatik hesaplanır.';
       return;
     }
     const netR = Math.round(totalNet * 100) / 100;
-    const pctEst = window.KRLiseHedef?.estimatePercentile ? window.KRLiseHedef.estimatePercentile(netR) : null;
+    const pctEst = filled === SUBJS.length && window.KRLiseHedef?.estimatePercentile ? window.KRLiseHedef.estimatePercentile(netR) : null;
     const parts = [`Toplam Deneme Neti: ${netR} / 90`];
     if (pctEst !== null) parts.push(`Tahmini LGS Dilimi: ~%${pctEst}`);
     if (kritik.length) parts.push(`Kritik: ${kritik.join(', ')}`);
     if (gelistirmeli.length) parts.push(`Geliştirmeli: ${gelistirmeli.join(', ')}`);
-    if (!kritik.length && !gelistirmeli.length) parts.push('Tüm dersler güçlü bantta (Koruma / Hızlanma)');
+    if (filled < SUBJS.length) parts.push(filled + '/6 ders girildi');
+    else if (!kritik.length && !gelistirmeli.length) parts.push('Tüm dersler güçlü bantta (Koruma / Hızlanma)');
     sumEl.textContent = parts.join(' · ');
   }
 
@@ -94,7 +115,7 @@
       <p class="smart-panel-sub">Koçluk Pro'ya aktardığınız veli kayıtlarından öğrenci seçtiğinizde <strong>yazılı notları ve son deneme netleri</strong> otomatik dolar; düzenleyip kaydedebilirsiniz.</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <select id="kr-vb-select" style="flex:1;min-width:240px;padding:9px 12px;border-radius:10px;border:1px solid #94a3b8;font-size:.94rem"></select>
-        <span id="kr-vb-msg" style="font-size:.86rem;font-weight:700;color:#0369a1"></span>
+        <span id="kr-vb-msg" role="status" style="font-size:.86rem;font-weight:700;color:#0369a1"></span>
       </div>`;
     yaziliPanel.before(bridge);
 
@@ -114,7 +135,7 @@
       <div class="grades-grid">${SUBJS.map((s, i) => `
         <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px">
           <label for="kr-dn-${i}" style="display:block;font-weight:700;font-size:.86rem;margin-bottom:5px">${s.name} <small style="color:#64748b">(Max ${s.max})</small></label>
-          <input id="kr-dn-${i}" type="number" step="0.25" min="0" max="${s.max}" placeholder="0–${s.max}" style="width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:.94rem">
+          <input id="kr-dn-${i}" type="number" step="any" min="${minNet(s.max)}" max="${s.max}" placeholder="${minNet(s.max)} … ${s.max}" style="width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;font-size:.94rem">
           <div id="kr-dn-b-${i}" style="margin-top:6px;padding:3px 8px;border-radius:999px;font-size:.76rem;font-weight:700;display:inline-block">Net girilmedi</div>
         </div>`).join('')}
       </div>
@@ -124,77 +145,123 @@
     // Populate student selector
     function refreshSelect(keepCode = '') {
       const sel = document.getElementById('kr-vb-select');
-      const db = loadDb();
-      const list = Object.values(db).sort((a, b) => (a.cls || '').localeCompare(b.cls || '', 'tr', { numeric: true }) || (a.code || '').localeCompare(b.code || '', 'tr'));
+      let db;
+      try { db = loadDb(); } catch { msg.textContent = '⚠️ Kayıtlar okunamadı.'; return; }
+      const list = Object.values(db).filter(x => typeof x?.code === 'string').sort((a, b) => String(a.cls || '').localeCompare(b.cls || '', 'tr', { numeric: true }) || (a.code || '').localeCompare(b.code || '', 'tr'));
       sel.innerHTML = `<option value="">— Listeden Öğrenci Seç (${list.length} aktarılan öğrenci) —</option>`
         + list.map(x => `<option value="${esc(x.code)}" ${x.code === keepCode ? 'selected' : ''}>${esc(x.cls)} · ${esc(x.code)}${x.target ? ' · ' + esc(x.target) : ''}</option>`).join('');
     }
+    const sel = byId('kr-vb-select'), msg = byId('kr-vb-msg');
+    const exam = byId('cExam'), student = byId('cStudent');
+    const controlled = ['kr-dn-sample', 'kr-dn-clear', 'fillSampleGradesBtn','clearGradesBtn', 'cExam','cStudent','cBranch'];
+    let active = null;
     refreshSelect();
 
-    document.getElementById('kr-vb-select').onchange = e => {
-      const code = e.target.value;
-      const msg = document.getElementById('kr-vb-msg');
-      if (!code) { msg.textContent = ''; return; }
-      const rec = loadDb()[code];
-      if (!rec) return;
-
-      // Fill written grades
-      (rec.grades || []).forEach(g => {
-        const vals = (g.values || []).filter(x => x !== null && Number.isFinite(Number(x))).map(Number);
-        if (!vals.length) return;
-        const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
-        const inp = getGradeInputFor(g.subject);
-        if (inp) { inp.value = avg; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+    sel.onchange = () => {
+      const code = sel.value;
+      active = null;
+      msg.textContent = '';
+      let rec;
+      if (code) {
+        try { rec = loadDb()[code]; } catch {}
+        if (rec?.code !== code || (exam && exam.value !== 'LGS')) {
+          msg.textContent = '⚠️ LGS planını ve öğrenci kaydını kontrol edin.';
+          sel.value = '';
+          if (exam && exam.value !== 'LGS') return;
+          rec = null;
+        }
+      }
+      controlled.forEach(id => { if (byId(id)) byId(id).disabled = !!rec; });
+      if (student) student.value = rec?.code || '';
+      if (byId('cBranch')) byId('cBranch').value = rec?.cls || '';
+      const last = rec?.exams?.at?.(-1);
+      const fields = SUBJS.map((s, i) => {
+        const grade = getGradeInputFor(s.name), net = byId('kr-dn-' + i);
+        const row = rec?.grades?.find?.(g => g?.subject === s.name);
+        const vals = Array.isArray(row?.values) ? row.values.filter(x => x != null && x !== '').map(Number) : [];
+        const multi = vals.length > 1;
+        const avg = multi ? Math.round(vals.reduce((a,b) => a+b,0)/vals.length) : vals[0] ?? '';
+        if (grade) {
+          grade.value = avg;
+          grade.readOnly = multi;
+          grade.title = multi ? 'Yazılı ortalaması yalnızca okunabilir.' : '';
+          grade.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        const part = last?.parts?.find?.(p => p?.subject === s.name);
+        net.value = part?.net ?? '';
+        net.readOnly = !!last && (!last.parts?.length || last.parts.some(p => p?.d != null || p?.y != null || p?.b != null));
+        net.title = net.readOnly ? 'Ayrıntılı veya yalnız toplam içeren denemeyi veli kaydında düzenleyin.' : '';
+        return { grade, net, multi, oldGrade: String(avg), oldNet: String(net.value) };
       });
-
-      // Fill latest mock exam nets
-      const lastExam = (rec.exams || []).at(-1);
-      SUBJS.forEach((s, i) => {
-        const inp = document.getElementById('kr-dn-' + i);
-        const p = lastExam?.parts?.find(x => x.subject === s.name);
-        if (inp) inp.value = p ? p.net : '';
-      });
+      if (student) student.dispatchEvent(new Event('input', { bubbles: true }));
       updateDenemeSummary();
-      msg.textContent = `✅ ${rec.cls} · ${rec.code} yüklendi (düzenleyip kaydedebilirsiniz).`;
+      if (!rec) return;
+      active = { code, fields, snapshot: JSON.stringify(rec) };
+      msg.textContent = code + ' yüklendi. Plan türünü değiştirmek için öğrenci seçimini kaldırın.';
+      if (fields.some(f => f.multi || f.net.readOnly)) {
+        msg.textContent += ' Yazılı ortalamaları ve ayrıntılı deneme sonuçları salt okunur.';
+      }
     };
 
-    document.getElementById('kr-vb-save').onclick = () => {
-      const code = document.getElementById('kr-vb-select').value;
-      const msg = document.getElementById('kr-vb-msg');
-      if (!code) { msg.textContent = '⚠️ Önce listeden bir öğrenci seçin.'; return; }
-      const db = loadDb();
-      const rec = db[code];
-      if (!rec) return;
-
-      // Save edited written grades
-      rec.grades = SUBJS.map(s => {
-        const inp = getGradeInputFor(s.name);
-        const v = inp && inp.value !== '' ? Number(inp.value) : null;
-        return { subject: s.name, values: [v, null, null, null, null, null] };
-      }).filter(g => g.values[0] !== null);
-
-      // Save edited mock exam nets into latest exam
-      const parts = [];
-      let sumNet = 0;
-      SUBJS.forEach((s, i) => {
-        const inp = document.getElementById('kr-dn-' + i);
-        const v = inp && inp.value !== '' ? Number(inp.value) : null;
-        if (v !== null && Number.isFinite(v)) {
-          parts.push({ subject: s.name, net: v, total: s.max });
-          sumNet += v;
-        }
-      });
-      if (parts.length) {
-        if (!Array.isArray(rec.exams)) rec.exams = [];
-        const todayStr = new Date().toISOString().slice(0, 10);
-        const editedExam = { name: 'Düzenlenen Deneme', date: todayStr, net: Math.round(sumNet * 100) / 100, parts };
-        if (rec.exams.length) rec.exams[rec.exams.length - 1] = { ...rec.exams[rec.exams.length - 1], net: editedExam.net, parts };
-        else rec.exams.push(editedExam);
+    byId('kr-vb-save').onclick = () => {
+      const warn = text => { msg.textContent = '⚠️ ' + text; };
+      const code = sel.value;
+      if (!code || active?.code !== code || (student && student.value !== code) || (exam && exam.value !== 'LGS')) {
+        return warn('LGS planında öğrenciyi yeniden seçin.');
       }
-      rec.updatedAt = new Date().toISOString();
-      db[code] = rec;
-      saveDb(db);
-      msg.textContent = `💾 ${rec.code} için düzenlenen yazılı ve deneme notları kaydedildi!`;
+      try {
+        const db = loadDb(), rec = db[code];
+        if (JSON.stringify(rec) !== active.snapshot) return warn('Kayıt değişti. Öğrenciyi yeniden seçin.');
+        let changed = false, netsChanged = false;
+        let last = rec.exams?.at(-1);
+        for (const [i, s] of SUBJS.entries()) {
+          const f = active.fields[i];
+          if (!f.grade || f.grade !== getGradeInputFor(s.name)) return warn('Plan değişti. Öğrenciyi yeniden seçin.');
+          const grade = readNumber(f.grade, 0, 100), net = readNumber(f.net, minNet(s.max), s.max);
+          if (Number.isNaN(grade) || Number.isNaN(net)) return warn(s.name + ' için not veya net geçersiz.');
+          if (String(f.grade.value) !== f.oldGrade) {
+            if (f.multi || grade === null) return warn('Ortalama değişikliği veya silme için veli kaydını açın.');
+            rec.grades ??= [];
+            let row = rec.grades.find(g => g.subject === s.name);
+            if (!row) {
+              row = { subject: s.name, values: Array(6).fill(null) };
+              rec.grades.push(row);
+            }
+            if (!Array.isArray(row.values)) throw Error();
+            const index = row.values.findIndex(v => v != null && v !== '');
+            row.values[Math.max(0, index)] = grade;
+            changed = true;
+          }
+          if (String(f.net.value) !== f.oldNet) {
+            if (f.net.readOnly || net === null) return warn('Deneme ayrıntılarını değiştirmek veya silmek için veli kaydını açın.');
+            if (!last) {
+              last = { name: 'Düzenlenen Deneme', date: new Date().toISOString().slice(0,10), parts: [] };
+              (rec.exams ??= []).push(last);
+            }
+            const part = last.parts.find(p => p.subject === s.name);
+            if (part) part.net = net;
+            else last.parts.push({ subject: s.name, net, total: s.max });
+            netsChanged = true;
+          }
+        }
+        if (!changed && !netsChanged) { msg.textContent = 'Değişiklik yok.'; return; }
+        if (netsChanged) {
+          if (new Set(last.parts.map(p => p.subject)).size !== last.parts.length ||
+              last.parts.some(p => !SUBJS.some(s => s.name === p.subject && Number.isFinite(p.net) && p.net >= minNet(s.max) && p.net <= s.max))) {
+            return warn('Deneme derslerini veli kaydında kontrol edin.');
+          }
+          last.net = Math.round(last.parts.reduce((sum,p) => sum + p.net, 0)*100)/100;
+        }
+        rec.updatedAt = new Date().toISOString();
+        const text = JSON.stringify(db);
+        localStorage.setItem(STORE_KEY, text);
+        if (localStorage.getItem(STORE_KEY) !== text) throw Error();
+        active.snapshot = JSON.stringify(rec);
+        active.fields.forEach(f => { f.oldGrade = String(f.grade.value); f.oldNet = String(f.net.value); });
+        msg.textContent = code + ' için değişiklikler kaydedildi.';
+      } catch {
+        warn('Kayıt doğrulanamadı. Tarayıcı depolamasını ve veli kaydını kontrol edin.');
+      }
     };
 
     SUBJS.forEach((_, i) => {

@@ -17,6 +17,7 @@
       key:clean([label, detail, synonyms, url.pathname].join(' '))});
   }
   [
+    ['veli-giris.html','Veli girişi','Öğrenci takibi','veli giriş'],
     ['danismanlik-tedbiri-formlari.html#ara','Danışmanlık tedbiri ara raporu','Ara değerlendirme · Word','ara rapor süreç dönem içi 5395'],
     ['danismanlik-tedbiri-formlari.html#udr','3 aylık süreç raporu','Danışmanlık tedbiri · UDR','üç aylık rapor dönemlik 5395'],
     ['danismanlik-tedbiri-formlari.html#plan3','Danışmanlık tedbiri uygulama planı','Plan-3 · Oturumlar','5395 plan3'],
@@ -41,10 +42,10 @@
       const res = await fetch('site-haritasi.html');
       if (!res.ok) throw Error();
       const page = new DOMParser().parseFromString(await res.text(), 'text/html');
-      const links = page.querySelectorAll('li[data-search] a[href]');
+      const links = page.querySelectorAll('li[data-search] a[href],li[data-topic] a[href]');
       if (!links.length) throw Error();
       links.forEach(a => add(a.getAttribute('href'), (a.querySelector('span') || a).textContent.trim(),
-        a.querySelector('small')?.textContent.trim() || '', a.closest('li').dataset.search));
+        a.querySelector('small')?.textContent.trim() || '', a.closest('li').dataset.search || a.closest('li').dataset.topic));
       loaded = true;
     } catch { failed = true; }
     loading = false;

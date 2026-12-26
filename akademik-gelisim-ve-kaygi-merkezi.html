@@ -48,6 +48,11 @@
     .range-row{display:grid;grid-template-columns:1fr 140px 44px;align-items:center;gap:10px;margin-bottom:8px;font-size:.9rem}
     @media print{header,.no-print{display:none!important}body{background:#fff}.hidden{display:block!important}}
   </style>
+<meta property="og:url" content="https://www.kapsarota.com/akademik-gelisim-ve-kaygi-merkezi.html">
+<meta property="og:title" content="LGS Sınav Kaygısı, Dikkat Yönetimi &amp; Yeniden Yükseliş Kılavuzu (8 Oturum · 20 Form · PDF) | KapsaRota">
+<meta property="og:description" content="8. sınıf LGS öğrencileri için 8 oturumluk bireysel PDR görüşme kılavuzu, başarısı düşen öğrenciye 6 haftalık Yeniden Yükseliş programı, 30 dikkat etkinliği, 20 Word form ve veli broşürü.">
+<meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
+<meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
 </head>
 <body>
   <header class="no-print">
@@ -66,10 +71,10 @@
       <h1>Öğrenci Akademik Gelişim, Sınav Kaygısı ve Yeniden Yükseliş Merkezi</h1>
       <p>Sınav kaygısı yaşayan, dikkatini yönetmekte zorlanan veya <strong>daha önce dersleri iyi olup bu yıl başarısı düşen öğrenciler</strong> için psikolojik danışman uygulayıcı kılavuzu, interaktif dikkat oyunları, 20 öğrenci çalışma formu ve veli rehberleri.</p>
       <div class="hbtns no-print">
-        <button type="button" class="btn gold" id="btnDlManual">📘 Adım Adım Uygulayıcı El Kitabı (.doc)</button>
-        <button type="button" class="btn" id="btnDlForms" style="background:#fff;color:#0f172a">📥 20 Çalışma Formu (.doc)</button>
-        <button type="button" class="btn" id="btnDlVeliBrosur" style="background:#fdf7fa;color:#562041;border-color:#fbbf24">📄 Veli Broşürü A4 (.doc)</button>
-        <button type="button" class="btn" id="btnDlCepKarti" style="background:#f0f9ff;color:#0369a1;border-color:#7dd3fc">🪪 Sınav Anı Cep Kartı (.doc)</button>
+        <button type="button" class="btn gold" id="btnDlManual">📘 Adım Adım Uygulayıcı El Kitabı (DOC)</button>
+        <button type="button" class="btn" id="btnDlForms" style="background:#fff;color:#0f172a">📥 20 Çalışma Formu (DOC)</button>
+        <button type="button" class="btn" id="btnDlVeliBrosur" style="background:#fdf7fa;color:#562041;border-color:#fbbf24">📄 Veli Broşürü A4 (DOC)</button>
+        <button type="button" class="btn" id="btnDlCepKarti" style="background:#f0f9ff;color:#0369a1;border-color:#7dd3fc">🪪 Sınav Anı Cep Kartı (DOC)</button>
         <button type="button" class="btn" onclick="window.print()">🖨️ Tüm Programı Yazdır / PDF</button>
       </div>
       <div class="no-print" style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;background:rgba(255,255,255,.12);padding:10px 12px;border-radius:14px">
@@ -209,7 +214,7 @@
       <div class="card">
         <h2>📋 Öğrenciye Verilecek 20 Çalışma Formu</h2>
         <ol id="forms20List" style="columns:2;gap:24px;font-size:.9rem"></ol>
-        <button type="button" class="btn brand no-print" id="btnDlForms2" style="margin-top:10px">📥 20 Çalışma Formunun Tamamını Word (.doc) İndir</button>
+        <button type="button" class="btn brand no-print" id="btnDlForms2" style="margin-top:10px">📥 20 Çalışma Formunun Tamamını Word (DOC) İndir</button>
       </div>
     </section>
 
@@ -453,7 +458,7 @@
     ta.oninput = () => { savedNotes[ta.dataset.sn] = ta.value; try { localStorage.setItem(NOTE_KEY, JSON.stringify(savedNotes)); } catch(_){} };
   });
 
-  // Veli Broşürü A4 (.doc)
+  // Veli Broşürü A4 (DOC)
   $('btnDlVeliBrosur').onclick = () => {
     const cName = ($('fCounselor').value || 'Okul Rehberlik ve Psikolojik Danışma Servisi').trim();
     const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>Veli Broşürü</title></head><body style="font-family:Calibri,Arial,sans-serif;line-height:1.45;color:#0f172a">
@@ -472,7 +477,7 @@
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'KapsaRota-Veli-Brosuru-Sinav-Kaygisi.doc'; a.click();
   };
 
-  // Sınav Anı Kurtarma Cep Kartı (.doc)
+  // Sınav Anı Kurtarma Cep Kartı (DOC)
   $('btnDlCepKarti').onclick = () => {
     const stu = ($('fStuName').value || 'Öğrenci').trim();
     const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>Sınav Anı Cep Kartı</title></head><body style="font-family:Calibri,Arial,sans-serif">
@@ -493,7 +498,7 @@
   };
 
 
-  // Adım Adım Dakika Dakika Uygulayıcı El Kitabı (.doc)
+  // Adım Adım Dakika Dakika Uygulayıcı El Kitabı (DOC)
   $('btnDlManual').onclick = () => {
     const stu = ($('fStuName').value || '................................').trim();
     const cls = ($('fStuClass').value || '8. Sınıf / LGS').trim();

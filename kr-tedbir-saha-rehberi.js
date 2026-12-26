@@ -71,9 +71,9 @@
               '<p>Mahkeme kararı DYS/resmî yazı ile okula ulaştığında <strong>gizlilik ilkesi</strong> gereği evrak genel panoya veya öğretmenler odasına açılmaz. Okul müdürü, okulda görevli rehber öğretmen/psikolojik danışmanı yazılı olarak görevlendirir; yoksa RAM üzerinden danışman atanır. Evraklar kilitli dolapta, MEB Standart Dosya Planı koduna uygun gizli dosyada saklanır.</p>' +
             '</div></div>' +
             '<div class="kts-step"><div class="kts-num">2</div><div>' +
-              '<h3>5 İş Günü İçinde İlk Değerlendirme ve Uygulama Planının Gönderilmesi</h3>' +
-              '<p>MEB Danışmanlık Tedbiri Uygulamaları El Kitabı ve ilgili yönetmelik doğrultusunda kararın tebliğinden itibaren <strong>en geç 5 iş günü içinde</strong> çocuk ve aile ile ilk değerlendirme yapılarak <strong>Danışmanlık Tedbiri Uygulama Planı</strong> hazırlanır ve mahkemeye/ilgili koordinasyon birimine gönderilir.</p>' +
-              '<ul><li>Planda soyut ifadeler yerine <strong>ölçülebilir amaçlar</strong>, oturum sayısı (genellikle en az 8 oturum + aile oturumları), sıklık ve kullanılacak psiko-eğitim modülleri belirtilir.</li><li>Çocuğun mahremiyetini zedeleyecek ham travma ayrıntıları değil, işlevsel koruyucu hedefler yazılır.</li></ul>' +
+              '<h3>Görevlendirme, ilk görüşme ve uygulama planı</h3>' +
+              '<p><a href="https://www.resmigazete.gov.tr/eskiler/2026/04/20260424-5.htm">24.04.2026 tarihli Tebliğ, md. 9/1</a> uyarınca görevli kurum en geç 5 iş günü içinde personel görevlendirir. Personel görevin kendisine tebliğinden itibaren en geç 3 iş günü içinde süreci başlatır. Aile, kararın kendisine bildirilmesinden itibaren en geç 10 gün içinde kuruma başvurur. Bu sürede görüşmeye gelmezse mahkemeye bildirilir.</p><p>Görevli personel <strong>çocuk ve aile ile ilk görüşmeden sonra en geç 5 iş günü içinde</strong> uygulama planını mahkemeye sunar.</p>' +
+              '<ul><li>Planda soyut ifadeler yerine <strong>ölçülebilir amaçlar</strong>, oturum sayısı (çocuk/aile ile en az 8 oturum, 15 günde bir veya ihtiyaç hâlinde daha sık), sıklık ve kullanılacak psiko-eğitim modülleri belirtilir.</li><li>Çocuğun mahremiyetini zedeleyecek ham travma ayrıntıları değil, işlevsel koruyucu hedefler yazılır.</li></ul>' +
             '</div></div>' +
             '<div class="kts-step"><div class="kts-num">3</div><div>' +
               '<h3>Hâkim Onayının Gelmesi ve Millî Eğitime Maaş Değişikliği Bildirimi</h3>' +

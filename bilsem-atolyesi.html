@@ -1071,6 +1071,14 @@
         const pts = `${cx},${cy - r} ${cx + r * 0.85},${cy} ${cx},${cy + r} ${cx - r * 0.85},${cy}`;
         return `<polygon points="${pts}" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}"${tr}/>`;
       }
+      if (shape === 'pentagon' || shape === 'hexagon') {
+        const n = shape === 'pentagon' ? 5 : 6;
+        const points=Array.from({length:n},(_,i)=>{
+          const ang=2*Math.PI*i/n-Math.PI/2;
+          return (cx+Math.cos(ang)*r).toFixed(1)+','+(cy+Math.sin(ang)*r).toFixed(1);
+        }).join(' ');
+        return `<polygon points="${points}" fill="${fillAttr}" stroke="${strokeAttr}" stroke-width="${sw}"${tr}/>`;
+      }
       let pts = [];
       for (let i = 0; i < 10; i++) {
         const rad = i % 2 === 0 ? r : r * 0.45;
