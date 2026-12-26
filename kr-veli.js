@@ -217,8 +217,10 @@ function groupPanel(){
   if(account!==sessionId||!pair?.priv?.d||!pair.pub)error('Yedek bu hesaba ait değil.');
   const probe=await makePair();
   if(await derive(probe.priv,pair.pub)!==await derive(pair.priv,probe.pub))error('Anahtar doğrulanamadı.');
-  if(getGroup()&&getGroup().pub!==pair.pub)error('Bu tarayıcıda farklı bir anahtar var. Mevcut yedeği koruyup başka bir tarayıcı kullanın.');
-  localStorage.setItem(groupStore(),JSON.stringify(pair));display(pair);await refresh();
+  if(getGroup()&&getGroup().pub!==pair.pub){
+   if(!confirm('Bu tarayıcıda farklı bir anahtar var. Yüklediğiniz yedek anahtar ile değiştirmek ve eski kayıtları açmak istiyor musunuz?'))return;
+  }
+  localStorage.setItem(groupStore(),JSON.stringify(pair));display(pair);await refresh();info('✓ Öğretmen anahtarı yüklendi ve kayıtlar yenilendi.');
  });
 }
 async function family(teacher,pub,create=false,chosen){
