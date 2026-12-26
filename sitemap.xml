@@ -1054,4 +1054,16 @@
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
+  <url>
+    <loc>https://www.kapsarota.com/assets/veli-akademisi/ortaokul-5-sinif-veli-brosuru.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.kapsarota.com/assets/veli-akademisi/ortaokul-8-sinif-veli-brosuru.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
