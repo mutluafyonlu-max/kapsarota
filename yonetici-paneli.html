@@ -261,12 +261,12 @@
           return;
         }
         const [exRes, ankRes, akaRes] = await Promise.all([
-          sb.from('kr_coach_exchange_v1').select('id, created_at, kind').order('created_at', { ascending: false }).limit(200),
+          sb.from('kr_coach_exchange_v1').select('id, created_at, role, payload').order('created_at', { ascending: false }).limit(200),
           sb.from('veli_akademi_anket').select('id', { count: 'exact', head: true }),
           sb.from('akademi_basvurular').select('id, durum')
         ]);
         const exRows = exRes.data || [];
-        const veliDenemeRows = exRows.filter(r => !r.kind || String(r.kind).includes('result') || String(r.kind).includes('veli'));
+        const veliDenemeRows = exRows.filter(r => r.payload?.type === 'kr-veli-result-1' || r.role === 'veli');
         const anketCount = ankRes.count ?? '-';
         const akaWait = (akaRes.data || []).filter(x => x.durum === 'bekliyor').length;
 
@@ -287,13 +287,23 @@
           </div>`;
 
         if (veliDenemeRows.length) {
-          listEl.innerHTML = '<div style="font-size:12.5px;font-weight:700;color:#481332;margin-bottom:4px;">Son Gelen Veli Deneme Girişleri (En Yeni 10):</div>' +
-            veliDenemeRows.slice(0, 10).map((r, i) =>
-              `<div style="font-size:12.5px;padding:5px 8px;border-bottom:1px dashed #e8dce4;display:flex;justify-content:space-between;">
-                <span>#${i + 1} · Tür: <strong>${r.kind || 'veli-deneme'}</strong></span>
-                <span style="color:#5c5161;">${r.created_at ? new Date(r.created_at).toLocaleString('tr-TR') : ''}</span>
-              </div>`
-            ).join('');
+          listEl.innerHTML = '<div style="font-size:12.5px;font-weight:700;color:#481332;margin-bottom:6px;">Gelen Veli Deneme Girişleri (Tüm Detaylar):</div>' +
+            veliDenemeRows.slice(0, 30).map((r, i) => {
+              const p = r.payload || {};
+              const who = p.code || p.student || p.name || ('Kayıt #' + (i + 1));
+              const nets = Array.isArray(p.results)
+                ? p.results.map(x => `${x.subject || ''}: ${x.net ?? x.grade ?? '-'}`).join(' · ')
+                : (p.totalNet != null ? `Toplam Net: ${p.totalNet}` : (p.examName || 'Deneme verisi'));
+              return `<div style="font-size:12.5px;padding:7px 9px;border-bottom:1px dashed #e8dce4;background:#fff;margin-bottom:4px;border-radius:8px;">
+                <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <strong>${i + 1}. ${String(who).replace(/</g,'&lt;')}</strong>
+                  <span style="color:#5c5161;">${r.created_at ? new Date(r.created_at).toLocaleString('tr-TR') : ''}</span>
+                </div>
+                <div style="color:#475569;margin-top:2px;">${String(nets).replace(/</g,'&lt;')}</div>
+              </div>`;
+            }).join('');
+        } else {
+          listEl.innerHTML = '<div style="font-size:12.5px;color:#5c5161;">Bu hesaba bağlı henüz gelen veli deneme kaydı bulunamadı.</div>';
         }
       } catch (e) {
         box.textContent = 'Bulut verileri okunurken hata oluştu: ' + (e.message || e);
