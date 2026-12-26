@@ -108,7 +108,7 @@ footer a{color:#fff;text-decoration:underline}
     <div style="max-width:1040px;margin:0 auto;background:#fff;border:1.5px solid #cbd5e1;border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(86,32,65,.08)">
       <span style="display:inline-block;background:#faeef4;color:#562041;padding:3px 11px;border-radius:999px;font-size:.76rem;font-weight:800;margin-bottom:8px">✨ OKUL ÖNCESİNDEN 12. SINIFA · HAZIR AMAÇLI · 4'LÜ DÖNEM SONU WORD PAKETİ</span>
       <h2 style="margin:0 0 6px;color:#562041;font-size:1.3rem">BEP Dönem Sonu Dosyanız Hazır — Amaçlar Yazılı, Siz İşaretleyin!</h2>
-      <p style="margin:0 0 14px;color:#475569;font-size:.9rem">Sınıf ve dersi seçin; amaçlar otomatik gelsin. Yalnızca <strong>Yapıyor / Yardımla Yapıyor / Henüz Yapamıyor</strong> seçeneğini işaretleyip 2. dönem amaçlarıyla birlikte Word (.doc) olarak indirin.</p>
+      <p style="margin:0 0 14px;color:#475569;font-size:.9rem">Sınıf ve dersi seçin; amaçlar otomatik gelsin. Yalnızca <strong>Yapıyor / Yardımla Yapıyor / Henüz Yapamıyor</strong> seçeneğini işaretleyip 2. dönem amaçlarıyla birlikte Word (.docx) olarak indirin.</p>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:14px">
         <div>
@@ -158,10 +158,10 @@ footer a{color:#fff;text-decoration:underline}
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px">
-        <button type="button" id="bpDlEval" style="padding:10px 12px;border-radius:11px;border:0;background:#562041;color:#fff;font-weight:800;cursor:pointer">📋 1. İşaretlemeli Değerlendirme (.doc)</button>
-        <button type="button" id="bpDlTutanak" style="padding:10px 12px;border-radius:11px;border:1.5px solid #562041;background:#fdf7fa;color:#562041;font-weight:800;cursor:pointer">🤝 2. BEP Tutanağı &amp; Veli Daveti (.doc)</button>
-        <button type="button" id="bpDlVeli" style="padding:10px 12px;border-radius:11px;border:1.5px solid #0284c7;background:#f0f9ff;color:#0369a1;font-weight:800;cursor:pointer">💛 3. Kırmayan Veli Bilgilendirme (.doc)</button>
-        <button type="button" id="bpDlDeo" style="padding:10px 12px;border-radius:11px;border:1.5px solid #16a34a;background:#f0fdf4;color:#166534;font-weight:800;cursor:pointer">🏫 4. DEO Dönem Sonu Raporu (.doc)</button>
+        <button type="button" id="bpDlEval" style="padding:10px 12px;border-radius:11px;border:0;background:#562041;color:#fff;font-weight:800;cursor:pointer">📋 1. İşaretlemeli Değerlendirme (.docx)</button>
+        <button type="button" id="bpDlTutanak" style="padding:10px 12px;border-radius:11px;border:1.5px solid #562041;background:#fdf7fa;color:#562041;font-weight:800;cursor:pointer">🤝 2. BEP Tutanağı &amp; Veli Daveti (.docx)</button>
+        <button type="button" id="bpDlVeli" style="padding:10px 12px;border-radius:11px;border:1.5px solid #0284c7;background:#f0f9ff;color:#0369a1;font-weight:800;cursor:pointer">💛 3. Kırmayan Veli Bilgilendirme (.docx)</button>
+        <button type="button" id="bpDlDeo" style="padding:10px 12px;border-radius:11px;border:1.5px solid #16a34a;background:#f0fdf4;color:#166534;font-weight:800;cursor:pointer">🏫 4. DEO Dönem Sonu Raporu (.docx)</button>
       </div>
     </div>
   </section>
@@ -356,15 +356,15 @@ document.getElementById('dlEndTermWord').addEventListener('click',()=>{
     const sel=r.querySelector('.ks');
     return '<tr><td>'+(i+1)+'</td><td>'+esc(r.querySelector('.kt').value)+'</td><td>'+esc(sel.options[sel.selectedIndex].text)+'</td><td>'+esc(r.querySelector('.kn').value)+'</td></tr>';
   }).join('');
-  const html='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>BEP Dönem Sonu Raporu</title><style>@page{size:A4;margin:1.7cm}body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h1,h2{text-align:center;color:#481332;margin:0 0 6pt}table{width:100%;border-collapse:collapse;margin:10pt 0}th,td{border:1pt solid #666;padding:6pt 8pt;text-align:left}th{background:#f5ecf1;color:#481332}</style></head><body><h1>'+esc(school).toUpperCase()+'</h1><h2>BEP DÖNEM SONU DEĞERLENDİRME VE GELİŞİM RAPORU</h2><table><tr><th>Öğrenci Kodu / Sınıf</th><td>'+esc(stu)+'</td><th>Dönem / Ders</th><td>'+esc(term)+'</td></tr><tr><th>Genel Gerçekleşme Oranı</th><td colspan="3"><strong>%'+c.avg+'</strong> ('+c.indep+'/'+c.total+' KDA bağımsız düzeyde)</td></tr></table><table><thead><tr><th>#</th><th>Kısa Dönemli Amaç (KDA)</th><th>Gerçekleşme Düzeyi</th><th>Gözlem / Kanıt</th></tr></thead><tbody>'+rows+'</tbody></table><p><strong>Sonraki Dönem Kurul Önerisi:</strong> '+esc(c.rec)+'</p><table><tr><th>Ders Öğretmeni</th><th>Psikolojik Danışman (PDR)</th><th>Okul Müdürü</th><th>Veli</th></tr><tr><td style="height:44pt"></td><td></td><td></td><td></td></tr></table><script defer src="kr-bep-tek-dosya.js"></script>
-</body></html>';
-  const u=URL.createObjectURL(new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'}));
-  const a=document.createElement('a');a.href=u;a.download='KapsaRota-BEP-Donem-Sonu-Degerlendirme-Raporu.doc';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+  const html='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>BEP Dönem Sonu Raporu</title><style>@page{size:A4;margin:1.7cm}body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.45}h1,h2{text-align:center;color:#481332;margin:0 0 6pt}table{width:100%;border-collapse:collapse;margin:10pt 0}th,td{border:1pt solid #666;padding:6pt 8pt;text-align:left}th{background:#f5ecf1;color:#481332}</style></head><body><h1>'+esc(school).toUpperCase()+'</h1><h2>BEP DÖNEM SONU DEĞERLENDİRME VE GELİŞİM RAPORU</h2><table><tr><th>Öğrenci Kodu / Sınıf</th><td>'+esc(stu)+'</td><th>Dönem / Ders</th><td>'+esc(term)+'</td></tr><tr><th>Genel Gerçekleşme Oranı</th><td colspan="3"><strong>%'+c.avg+'</strong> ('+c.indep+'/'+c.total+' KDA bağımsız düzeyde)</td></tr></table><table><thead><tr><th>#</th><th>Kısa Dönemli Amaç (KDA)</th><th>Gerçekleşme Düzeyi</th><th>Gözlem / Kanıt</th></tr></thead><tbody>'+rows+'</tbody></table><p><strong>Sonraki Dönem Kurul Önerisi:</strong> '+esc(c.rec)+'</p><table><tr><th>Ders Öğretmeni</th><th>Psikolojik Danışman (PDR)</th><th>Okul Müdürü</th><th>Veli</th></tr><tr><td style="height:44pt"></td><td></td><td></td><td></td></tr></table></body></html>';
+  if(!window.KR_DOCX?.downloadHtmlAsDocx){alert('Word aracı yüklenemedi. Sayfayı yenileyip tekrar deneyin.');return;}
+  window.KR_DOCX.downloadHtmlAsDocx('KapsaRota-BEP-Donem-Sonu-Degerlendirme-Raporu.docx','BEP Dönem Sonu Raporu',html);
 });
 calc();
 })();
 </script>
 <script src="rotaai.js" defer></script>
 <script src="kr-docx.js" defer></script>
+<script defer src="kr-bep-tek-dosya.js"></script>
 </body>
 </html>

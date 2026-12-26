@@ -4,7 +4,7 @@
  'use strict';
  const COACH='kr_academic_coaching_v1', REPORT='kr_kocluk_karne_v1';
  const tracks=new Set(['LGS','YKS_SAY','YKS_EA','YKS_SOZ','ARA','KPSS']);
- const subjects=new Set(['Türkçe','Türk Dili ve Edebiyatı','Matematik','Geometri','Fen Bilimleri','Fizik','Kimya','Biyoloji','Sosyal / İnkılap','Sosyal Bilgiler','Tarih','İnkılap Tarihi','T.C. İnkılap Tarihi ve Atatürkçülük','Coğrafya','Felsefe','İngilizce','Yabancı Dil','Din Kültürü','Din Kültürü ve Ahlak Bilgisi','Beden Eğitimi','Görsel Sanatlar','Müzik','Teknoloji ve Tasarım','Bilişim Teknolojileri']);
+ const subjects=new Set(['Türkçe','Türk Dili ve Edebiyatı','Matematik','Geometri','Fen Bilimleri','Fizik','Kimya','Biyoloji','Sosyal / İnkılap','Sosyal Bilgiler','Tarih','İnkılap Tarihi','T.C. İnkılap Tarihi ve Atatürkçülük','Coğrafya','Felsefe','İngilizce','Yabancı Dil','Din Kültürü','Din Kültürü ve Ahlak Bilgisi','Beden Eğitimi','Beden Eğitimi ve Spor','Rehberlik ve Kariyer Planlama','Görsel Sanatlar','Müzik','Teknoloji ve Tasarım','Bilişim Teknolojileri']);
  const numeric=(n,min,max)=>typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max?n:null;
  const day=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
  const stamp=s=>typeof s==='string'&&Number.isFinite(Date.parse(s))?new Date(s).toISOString():null;

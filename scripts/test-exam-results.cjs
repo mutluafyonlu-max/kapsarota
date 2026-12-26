@@ -1,0 +1,40 @@
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const page = file => require('node:fs').readFileSync(require('node:path').join(__dirname,'..',file+'.html'),'utf8');
+const workshop = page('bilsem-yeni-nesil-atolye');
+const questions = vm.runInNewContext(workshop.slice(workshop.indexOf('const QS ='), workshop.indexOf('let activeCat'))+'; QS');
+assert.equal(questions.length,24);
+assert.equal(questions.filter(q=>q.svg).length,12);
+for(let i=0;i<4;i++) assert.equal(questions.filter(q=>q.ans===i).length,6);
+const correct = ['3 ve 4','09.30','Daire ve Üçgen','Küre','2 ve 4','M vanası','Hepsi lambadan','Kaşık','İki köşegenli','3 dikdörtgen + karşılıklı','6 − 4','Salı','Perşembe','3 tabure','4','7','Silgi, kalem ve defter','16.25','4. katta','Teyzesi','Can','Kaan','24','3 jeton'];
+questions.forEach((q,i)=>{
+  assert.equal(new Set(q.opts).size,4);
+  assert.ok(q.opts[q.ans].startsWith(correct[i]));
+  if(i) assert.notEqual(q.ans,questions[i-1].ans);
+});
+const html=page('bursluluk-turkiye-geneli');
+const nodes={}, getElementById=id=>nodes[id]??={classList:{add(){},remove(){}},style:{},click(){this.onclick()}};
+let tick, now=0, message='';
+const ctx={document:{getElementById,querySelectorAll:()=>[]},window:{alert:s=>message=s,scrollTo(){}},Date:{now:()=>now},setInterval:f=>tick=f,clearInterval(){}};
+const src=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>'));
+vm.runInNewContext(src.replace('  })();','  window.api={generateExam,answer(){answers[1]=QUESTIONS[0].ans;answers[6]=(QUESTIONS[5].ans+1)%4}}; })();'),ctx);
+for(let g=4;g<=11;g++) for(const d of ['kolay','orta','zor']) for(const count of [20,80]){
+  const qs=ctx.window.api.generateExam(g,d,count);
+  assert.equal(qs.length,count);
+  for(const q of qs) assert.ok(q.opts[q.ans] && new Set(q.opts).size===4,q.q);
+}
+for(const [id,value] of Object.entries({stGrade:'5',stDiff:'orta',stCount:'20'})) getElementById(id).value=value;
+nodes.btnStart.click();
+nodes.btnFinish.click();
+assert.match(message,/en az bir/);
+now+=1500000;tick();
+assert.match(message,/karne oluşturulmadı/);
+assert.ok(!nodes.resultCard.innerHTML);
+nodes.btnStart.click();
+ctx.window.api.answer();
+now+=1500000;tick();
+assert.match(nodes.resultCard.innerHTML,/%50/);
+assert.match(nodes.resultCard.innerHTML,/-0.33/);
+assert.match(nodes.resultCard.innerHTML,/0.67/);
+assert.match(nodes.resultCard.innerHTML,/Süre doldu/);
+console.log('24 BİLSEM sorusu, 48 deneme ayarı ve karne kontrolleri başarılı.');

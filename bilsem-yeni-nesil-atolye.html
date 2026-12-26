@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BİLSEM Yeni Nesil Görsel, Uzamsal &amp; Mantıksal Akıl Yürütme Atölyesi (24 SVG Soru) | KapsaRota</title>
-  <meta name="description" content="Dişli çarklar, aynadaki saat, su boruları, zincir halkaları, kibrit çubuğu, Euler çizimi, alttan üste katman, güvercin yuvası ve mantık bulmacalarıyla 24 görsel SVG BİLSEM sorusu ve çözüm anlatımı.">
+  <title>BİLSEM Yeni Nesil Görsel, Uzamsal &amp; Mantıksal Akıl Yürütme Atölyesi (24 Soru, 12 Görsel) | KapsaRota</title>
+  <meta name="description" content="Dişli çarklar, aynadaki saat, su boruları, zincir halkaları, kibrit çubuğu, Euler çizimi, alttan üste katman, güvercin yuvası ve mantık bulmacalarıyla 12’si görselli 24 BİLSEM sorusu ve çözüm anlatımı.">
   <link rel="canonical" href="https://www.kapsarota.com/bilsem-yeni-nesil-atolye.html">
   <style>
     :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--brand:#562041;--brand2:#311026;--gold:#fbbf24;--ok:#16a34a}
@@ -37,6 +37,11 @@
     .reflect-lines div{border-bottom:1px solid #e2e8f0;height:28px}
     @media print{header,.bar,.no-print{display:none!important}}
   </style>
+<meta property="og:url" content="https://www.kapsarota.com/bilsem-yeni-nesil-atolye.html">
+<meta property="og:title" content="BİLSEM Yeni Nesil Görsel, Uzamsal &amp; Mantıksal Akıl Yürütme Atölyesi (24 Soru, 12 Görsel) | KapsaRota">
+<meta property="og:description" content="Dişli çarklar, aynadaki saat, su boruları, zincir halkaları, kibrit çubuğu, Euler çizimi, alttan üste katman, güvercin yuvası ve mantık bulmacalarıyla 12’si görselli 24 BİLSEM sorusu ve çözüm anlatımı.">
+<meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
+<meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
 </head>
 <body>
   <header>
@@ -50,7 +55,7 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="badge">✨ 24 ÖZEL SVG GÖRSELLİ YENİ NESİL BİLSEM SORUSU · ANINDA ÇÖZÜM</span>
+      <span class="badge">✨ 24 BİLSEM SORUSU · 12 GÖRSEL · ANINDA ÇÖZÜM</span>
       <h1>BİLSEM Uzamsal, Görsel &amp; Mantıksal Akıl Yürütme Atölyesi</h1>
       <p style="margin:0;color:#e2e8f0">Dişli çarklar, aynadaki saat, su boruları &amp; vanalar, zincir halkaları, 3B kesit, alttan üste katman, kibrit çubuğu, Euler çizimi, güvercin yuvası, takvim, asansör ve mantık eşleştirme soruları. Her soruda anında <strong>"💡 Nasıl Düşündüm?"</strong> çözüm anlatımı!</p>
     </section>
@@ -62,7 +67,7 @@
         <button type="button" class="tab" data-c="mantik">🧠 Sayısal &amp; Mantıksal (14)</button>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <strong id="scoreTxt" style="color:var(--brand)">Skor: 0 / 24</strong>
+        <strong id="scoreTxt" style="color:var(--brand)">Doğru: 0 · Yanlış: 0 · Boş: 24</strong>
         <button type="button" class="btn primary" onclick="window.print()">🖨️ A4 Kitapçık Yazdır / PDF</button>
       </div>
     </div>
@@ -82,158 +87,158 @@
     const QS = [
       {
         cat:'uzamsal', tag:'Dişli Çarklar',
-        q:'Birbirine değen 5 dişli çarktan 1. dişli saat yönünde dönüyor. Hangi iki dişli 1. dişliyle AYNI yöne döner?',
-        svg:`<svg width="260" height="110" viewBox="0 0 260 110"><g fill="#e0e7ff" stroke="#312e81" stroke-width="2"><circle cx="45" cy="40" r="24"/><circle cx="95" cy="40" r="24"/><circle cx="145" cy="40" r="24"/><circle cx="95" cy="86" r="21"/><circle cx="140" cy="86" r="21"/></g><g font-size="14" font-weight="800" text-anchor="middle" fill="#1e1b4b"><text x="45" y="45">1</text><text x="95" y="45">2</text><text x="145" y="45">3</text><text x="95" y="91">4</text><text x="140" y="91">5</text></g><path d="M26 22 A28 28 0 0 1 64 22" fill="none" stroke="#dc2626" stroke-width="3" marker-end="url(#arr)"/></svg>`,
-        opts:['3 ve 4','2 ve 4','3 ve 5','2 ve 5'], ans:0,
+        q:'Yalnız 1–2, 2–3, 2–4 ve 4–5 çiftleri birbirine temas ediyor. 1. dişli saat yönünde dönüyor. Hangi iki dişli 1. dişliyle AYNI yöne döner?',
+        svg:`<svg width="260" height="110" viewBox="0 0 260 110"><g fill="#e0e7ff" stroke="#312e81" stroke-width="2"><circle cx="45" cy="40" r="24"/><circle cx="95" cy="40" r="24"/><circle cx="145" cy="40" r="24"/><circle cx="95" cy="86" r="21"/><circle cx="52" cy="86" r="21"/></g><g font-size="14" font-weight="800" text-anchor="middle" fill="#1e1b4b"><text x="45" y="45">1</text><text x="95" y="45">2</text><text x="145" y="45">3</text><text x="95" y="91">4</text><text x="52" y="91">5</text></g><path d="M26 22 A28 28 0 0 1 64 22" fill="none" stroke="#dc2626" stroke-width="3" /></svg>`,
+        opts:["2 ve 4", "3 ve 4", "3 ve 5", "2 ve 5"], ans:1,
         exp:'Birbirine değen dişliler ters yönde döner: 1 (saat yönü) → 2 (ters) → 3 (saat yönü) ve 2’ye değen 4 (saat yönü), 4’e değen 5 (ters). Dolayısıyla 3 ve 4 aynı yöne döner.'
       },
       {
         cat:'uzamsal', tag:'Aynadaki Saat',
         q:'Duvardaki analog saatin AYNADAKİ görüntüsü 02.30’u gösteriyor. Saat gerçekte kaçtır?',
         svg:`<svg width="130" height="130" viewBox="0 0 130 130"><rect x="10" y="10" width="110" height="110" rx="14" fill="#f1f5f9" stroke="#475569" stroke-width="3"/><circle cx="65" cy="65" r="44" fill="#fff" stroke="#334155" stroke-width="2"/><line x1="65" y1="65" x2="94" y2="57" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/><line x1="65" y1="65" x2="65" y2="102" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><circle cx="65" cy="65" r="4" fill="#0f172a"/></svg>`,
-        opts:['03.30','10.30','09.30','02.30'], ans:2,
+        opts:["03.30", "10.30", "02.30", "09.30"], ans:3,
         exp:'Aynadaki saat görüntüsünü gerçek saate çevirmek için 12.00’dan çıkarırız: 12.00 − 02.30 = 09.30!'
       },
       {
         cat:'uzamsal', tag:'3B Kesit',
-        q:'Bir koni önce tabanına paralel (yatay), sonra tepesinden tabanına dik olarak kesiliyor. Oluşan kesit yüzleri sırasıyla hangi şekillerdir?',
+        q:'İki özdeş dik koniden biri tabanına paralel, diğeri tepesinden tabanına dik olarak kesiliyor. Oluşan kesit yüzleri sırasıyla hangi şekillerdir?',
         svg:`<svg width="240" height="100" viewBox="0 0 240 100"><polygon points="60,12 22,86 98,86" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><ellipse cx="60" cy="52" rx="34" ry="8" fill="#93c5fd" fill-opacity=".7" stroke="#1d4ed8" stroke-width="2"/><polygon points="180,12 142,86 218,86" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><rect x="176" y="8" width="8" height="84" fill="#93c5fd" fill-opacity=".7" stroke="#1d4ed8" stroke-width="2"/></svg>`,
-        opts:['Daire ve Üçgen','Elips ve Dikdörtgen','Daire ve Daire','Üçgen ve Daire'], ans:0,
+        opts:["Daire ve Üçgen", "Elips ve Dikdörtgen", "Daire ve Daire", "Üçgen ve Daire"], ans:0,
         exp:'Koni yatay kesildiğinde kesit yüzeyi DAİRE, tepeden tabana dik kesildiğinde ise ÜÇGEN olur.'
       },
       {
         cat:'uzamsal', tag:'3B Cisim Kesiti',
         q:'Aşağıdaki 3 boyutlu cisimlerden hangisi hangi yönden kesilirse kesilsin kesik yüzü HER ZAMAN daire olur?',
         svg:`<svg width="260" height="70" viewBox="0 0 260 70"><circle cx="38" cy="35" r="24" fill="#bbf7d0" stroke="#166534" stroke-width="2"/><ellipse cx="38" cy="35" rx="24" ry="7" fill="none" stroke="#166534" stroke-dasharray="4 3"/><rect x="88" y="14" width="38" height="44" rx="6" fill="#bae6fd" stroke="#0369a1" stroke-width="2"/><polygon points="172,12 148,58 196,58" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><rect x="214" y="16" width="34" height="38" fill="#bfdbfe" stroke="#1e40af" stroke-width="2"/></svg>`,
-        opts:['Küre','Silindir','Koni','Küp'], ans:0,
+        opts:["Silindir", "Koni", "Küre", "Küp"], ans:2,
         exp:'Küre tam simetrik olduğu için hangi açıdan kesilirse kesilsin kesit yüzeyi her zaman dairedir.'
       },
       {
         cat:'uzamsal', tag:'Zincir Halkaları',
         q:'Beş halka yan yana zincir gibi geçmiştir (1-2-3-4-5). En az hangi İKİ halka kesilirse kalan üç halkanın hepsi birbirinden ayrılır?',
         svg:`<svg width="260" height="70" viewBox="0 0 260 70"><g fill="none" stroke-width="6"><circle cx="42" cy="35" r="22" stroke="#ef4444"/><circle cx="82" cy="35" r="22" stroke="#3b82f6"/><circle cx="122" cy="35" r="22" stroke="#eab308"/><circle cx="162" cy="35" r="22" stroke="#22c55e"/><circle cx="202" cy="35" r="22" stroke="#a855f7"/></g><g font-size="13" font-weight="800" text-anchor="middle"><text x="42" y="68">1</text><text x="82" y="68">2</text><text x="122" y="68">3</text><text x="162" y="68">4</text><text x="202" y="68">5</text></g></svg>`,
-        opts:['3 ve 5','1 ve 5','1 ve 3','2 ve 4'], ans:3,
+        opts:["3 ve 5", "2 ve 4", "1 ve 5", "1 ve 3"], ans:1,
         exp:'2. ve 4. halkalar kesildiğinde 1, 3 ve 5 numaralı halkaların hiçbiri birbiriyle temas etmez ve tamamı serbest kalır.'
       },
       {
         cat:'uzamsal', tag:'Su Boruları & Vanalar',
         q:'Depodan çıkan borularda tüm vanalar (K, L, M, N) kapalıdır. Yalnız BİR vana açılacak. Hem 2 hem 3 numaralı kapların dolması, 1 ve 4’ün boş kalması için hangi vana açılmalıdır?',
-        svg:`<svg width="280" height="105" viewBox="0 0 280 105"><rect x="35" y="6" width="52" height="16" rx="4" fill="#2563eb"/><text x="61" y="18" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">DEPO</text><path d="M61 22 V35 H245 V82 M61 35 H35 V82 M35 62 H100 V82 M100 62 H175 V82" fill="none" stroke="#60a5fa" stroke-width="6"/><g fill="#ef4444" stroke="#7f1d1d" stroke-width="2"><circle cx="35" cy="48" r="8"/><circle cx="66" cy="62" r="8"/><circle cx="150" cy="35" r="8"/><circle cx="245" cy="62" r="8"/></g><g fill="#fff" font-size="10" font-weight="800" text-anchor="middle"><text x="35" y="52">K</text><text x="66" y="66">L</text><text x="150" y="39">M</text><text x="245" y="66">N</text></g><g font-size="12" font-weight="800" text-anchor="middle"><text x="35" y="98">1</text><text x="100" y="98">2</text><text x="175" y="98">3</text><text x="245" y="98">4</text></g></svg>`,
-        opts:['M vanası','L vanası','K vanası','N vanası'], ans:0,
-        exp:'M vanası açıldığında su üst hattan ilerler; N kapalı olduğu için 4’e gitmez, alt kola bağlanıp 2 ve 3 numaralı kapları doldurur.'
+        svg:`<svg width="280" height="105" viewBox="0 0 280 105"><rect x="35" y="6" width="52" height="16" rx="4" fill="#2563eb"/><text x="61" y="18" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">DEPO</text><path d="M61 22 V30 H245 V82 M61 30 H35 V82 M150 30 V62 H100 V82 M150 62 H175 V82 M35 62 H100" fill="none" stroke="#60a5fa" stroke-width="6"/><g fill="#ef4444" stroke="#7f1d1d" stroke-width="2"><circle cx="35" cy="48" r="8"/><circle cx="66" cy="62" r="8"/><circle cx="150" cy="46" r="8"/><circle cx="245" cy="62" r="8"/></g><g fill="#fff" font-size="10" font-weight="800" text-anchor="middle"><text x="35" y="52">K</text><text x="66" y="66">L</text><text x="150" y="50">M</text><text x="245" y="66">N</text></g><g font-size="12" font-weight="800" text-anchor="middle"><text x="35" y="98">1</text><text x="100" y="98">2</text><text x="175" y="98">3</text><text x="245" y="98">4</text></g></svg>`,
+        opts:["M vanası", "L vanası", "K vanası", "N vanası"], ans:0,
+        exp:'M vanası açıldığında su üst hattan ilerler; L ve N kapalı olduğundan 1 ve 4’e ulaşamaz. Alt koldan 2 ve 3 numaralı kapları doldurur.'
       },
       {
         cat:'uzamsal', tag:'Işık ve Gölge',
         q:'Masanın tam ortasında yanan bir lamba ve dört köşesinde birer dik çubuk vardır. Üstten bakıldığında 4 çubuğun gölgeleri hangi yöne doğru uzar?',
         svg:`<svg width="200" height="100" viewBox="0 0 200 100"><rect x="10" y="8" width="180" height="84" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/><circle cx="100" cy="50" r="14" fill="#facc15" stroke="#b45309" stroke-width="2"/><g fill="#16a34a" stroke="#14532d" stroke-width="2"><circle cx="48" cy="28" r="7"/><circle cx="152" cy="28" r="7"/><circle cx="48" cy="72" r="7"/><circle cx="152" cy="72" r="7"/></g></svg>`,
-        opts:['Hepsi lambadan dışa (köşelere) doğru','Hepsi lambaya doğru','Hepsi sağa doğru','Hepsi yukarı doğru'], ans:0,
+        opts:["Hepsi lambaya doğru", "Hepsi sağa doğru", "Hepsi yukarı doğru", "Hepsi lambadan dışa (köşelere) doğru"], ans:3,
         exp:'Işık merkezden doğrusal yayıldığı için her çubuğun gölgesi lambanın tam tersi yönünde, yani dışa (köşelere) doğru uzar.'
       },
       {
         cat:'uzamsal', tag:'Alttan Üste Katman',
         q:'Kaşık, cetvel, kalem ve anahtar masaya birer birer konmuştur. Cetvel kaşığın üstünde, kalem kaşığın üstünde, anahtar ise hem cetvelin hem kalemin üstündedir. En altta (ilk konan) hangisidir?',
         svg:`<svg width="230" height="90" viewBox="0 0 230 90"><rect x="64" y="10" width="12" height="72" rx="6" fill="#cbd5e1" stroke="#475569" stroke-width="2"/><rect x="30" y="24" width="160" height="18" rx="3" fill="#fde68a" stroke="#b45309" stroke-width="2"/><rect x="26" y="54" width="165" height="14" rx="4" fill="#facc15" stroke="#a16207" stroke-width="2"/><rect x="148" y="12" width="14" height="68" rx="4" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>`,
-        opts:['Kaşık','Cetvel','Anahtar','Kalem'], ans:0,
+        opts:["Cetvel", "Anahtar", "Kaşık", "Kalem"], ans:2,
         exp:'Hem cetvel hem kalem kaşığın üstünde, anahtar da onların üstünde olduğu için en altta kalan nesne KAŞIKtır.'
       },
       {
         cat:'uzamsal', tag:'Kalemi Kaldırmadan (Euler)',
         q:'Kalemi hiç kaldırmadan ve aynı çizginin üzerinden iki kez geçmeden aşağıdaki şekillerden hangisi ÇİZİLEMEZ?',
-        svg:`<svg width="280" height="72" viewBox="0 0 280 72"><g fill="none" stroke="#1e293b" stroke-width="2.5"><rect x="14" y="14" width="44" height="44"/><line x1="14" y1="14" x2="58" y2="58"/><line x1="58" y1="14" x2="14" y2="58"/><rect x="86" y="24" width="40" height="34"/><polyline points="86,24 106,8 126,24"/><line x1="86" y1="24" x2="126" y2="58"/><line x1="126" y1="24" x2="86" y2="58"/><rect x="156" y="14" width="44" height="44"/><line x1="156" y1="14" x2="200" y2="58"/><rect x="224" y="14" width="44" height="44"/><polygon points="246,14 268,36 246,58 224,36"/></g><g font-size="11" font-weight="800" fill="#562041"><text x="12" y="11">A</text><text x="84" y="11">B</text><text x="154" y="11">C</text><text x="222" y="11">D</text></g></svg>`,
-        opts:['A (Köşegenli kare — 4 tek dereceli köşe)','B (Zarf / Ev şekli)','C (Tek köşegenli kare)','D (İçinde eşkenar dörtgen olan kare)'], ans:0,
-        exp:'Euler kuralına göre bir şeklin kalemi kaldırmadan çizilebilmesi için en fazla 2 tek dereceli köşesi olmalıdır. A şıkkında 4 köşenin de derecesi 3 (tek) olduğu için çizilemez!'
+        svg:`<svg width="280" height="72" viewBox="0 0 280 72"><g fill="none" stroke="#1e293b" stroke-width="2.5"><rect x="14" y="14" width="44" height="44"/><line x1="14" y1="14" x2="58" y2="58"/><line x1="58" y1="14" x2="14" y2="58"/><rect x="86" y="24" width="40" height="34"/><polyline points="86,24 106,8 126,24"/><line x1="86" y1="24" x2="126" y2="58"/><line x1="126" y1="24" x2="86" y2="58"/><rect x="156" y="14" width="44" height="44"/><line x1="156" y1="14" x2="200" y2="58"/><rect x="224" y="14" width="44" height="44"/><polygon points="246,14 268,36 246,58 224,36"/></g><g font-size="11" font-weight="800" fill="#562041"></g></svg>`,
+        opts:["İki köşegenli kare", "Ev şekli", "Tek köşegenli kare", "İçinde eşkenar dörtgen olan kare"], ans:0,
+        exp:'Euler kuralına göre bir şeklin kalemi kaldırmadan çizilebilmesi için en fazla 2 tek dereceli köşesi olmalıdır. İki köşegenli karede 4 köşenin de derecesi 3 (tek) olduğu için çizilemez!'
       },
       {
         cat:'uzamsal', tag:'Üçgen Prizma Açınımı',
         q:'Kapalı bir üçgen prizma oluşturmak için açınımda hangi yüzeyler bulunmalıdır?',
         svg:`<svg width="200" height="75" viewBox="0 0 200 75"><rect x="65" y="24" width="22" height="28" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/><rect x="87" y="24" width="22" height="28" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/><rect x="109" y="24" width="22" height="28" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/><polygon points="87,24 109,24 98,6" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><polygon points="87,52 109,52 98,70" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/></svg>`,
-        opts:['3 dikdörtgen + karşılıklı 2 üçgen','4 üçgen + 1 kare','3 dikdörtgen + 1 üçgen','2 dikdörtgen + 2 üçgen'], ans:0,
+        opts:["4 üçgen + 1 kare", "3 dikdörtgen + 1 üçgen", "3 dikdörtgen + karşılıklı 2 üçgen", "2 dikdörtgen + 2 üçgen"], ans:2,
         exp:'Üçgen prizmanın 3 yan dikdörtgen yüzü ve karşılıklı 2 üçgen tabanı bulunur.'
       },
       {
         cat:'mantik', tag:'Kibrit Çubuğu',
         q:'"5 + 4 = 2" eşitliği yanlıştır. Yalnızca BİR kibrit çubuğunun yerini değiştirerek hangi doğru eşitlik elde edilir?',
         svg:`<svg width="240" height="62" viewBox="0 0 240 62"><text x="120" y="44" text-anchor="middle" font-family="monospace" font-size="38" font-weight="900" fill="#b45309">5 + 4 = 2</text></svg>`,
-        opts:['6 − 4 = 2','5 − 3 = 2','9 − 5 = 4','3 − 1 = 2'], ans:0,
+        opts:["5 − 3 = 2", "9 − 5 = 4", "3 − 1 = 2", "6 − 4 = 2"], ans:3,
         exp:'"+" işaretinin dikey kibrit çubuğu alınıp "5" rakamının sol altına konulduğunda "5" → "6", "+" → "−" olur: 6 − 4 = 2!'
       },
       {
         cat:'mantik', tag:'Takvim Bulmacası',
         q:'Bir ayın 3’ü Cumartesi gününe denk geliyor. Aynı ayın 20’si hangi güne denk gelir?',
         svg:`<svg width="230" height="54" viewBox="0 0 230 54"><rect x="6" y="6" width="218" height="42" rx="8" fill="#f8fafc" stroke="#334155" stroke-width="2"/><text x="115" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#562041">Pzt · Sal · Çar · Per · Cum · [Cmt: 3] · Paz</text><text x="115" y="40" text-anchor="middle" font-size="11" fill="#475569">3 → 10 → 17 (Cumartesi) → 20 = ?</text></svg>`,
-        opts:['Salı','Çarşamba','Perşembe','Pazartesi'], ans:0,
+        opts:["Çarşamba", "Salı", "Perşembe", "Pazartesi"], ans:1,
         exp:'3, 10 ve 17 Cumartesi olur. 18 Pazar, 19 Pazartesi, 20 SALI gününe denk gelir.'
       },
       {
         cat:'mantik', tag:'Gün Bulmacası',
         q:'Dünden önceki gün PAZAR’dı. Buna göre yarından sonraki gün hangi gündür?',
-        opts:['Perşembe','Salı','Çarşamba','Cuma'], ans:0,
+        opts:["Salı", "Çarşamba", "Cuma", "Perşembe"], ans:3,
         exp:'Dünden önceki gün Pazar ise dün Pazartesi, bugün SALI’dır. Yarın Çarşamba, yarından sonraki gün PERŞEMBE olur.'
       },
       {
         cat:'mantik', tag:'Ayak Sayma Mantığı',
         q:'Bir odada toplam 7 sandalye (4 ayaklı) ve tabure (3 ayaklı) vardır. Ayakların toplamı 25 olduğuna göre odada kaç tane TABURE vardır?',
-        opts:['3 tabure','5 tabure','4 tabure','2 tabure'], ans:0,
+        opts:["3 tabure", "5 tabure", "4 tabure", "2 tabure"], ans:0,
         exp:'Hepsi sandalye olsaydı 7 × 4 = 28 ayak olurdu. 28 − 25 = 3 ayak eksik olduğuna göre 3 tane 3 ayaklı tabure (ve 4 sandalye) vardır.'
       },
       {
         cat:'mantik', tag:'Güvercin Yuvası (Kesin Olasılık)',
         q:'Torbada 5 kırmızı, 5 mavi ve 5 sarı boncuk vardır. Bakmadan en az kaç boncuk alırsak KESİN olarak aynı renkten iki boncuğumuz olur?',
-        opts:['4','3','6','2'], ans:0,
+        opts:["3", "6", "4", "2"], ans:2,
         exp:'En kötü şansla ilk 3 çekişte 1 kırmızı, 1 mavi, 1 sarı gelir. 4. boncuk kesinlikle bunlardan biriyle eşleşir → En az 4!'
       },
       {
         cat:'mantik', tag:'Kesin Meyve Seçimi',
         q:'Sepette 6 elma ve 2 armut vardır. Gözümüz kapalı en az kaç meyve alırsak KESİN olarak en az bir armudumuz olur?',
-        opts:['7','2','3','6'], ans:0,
+        opts:["2", "7", "3", "6"], ans:1,
         exp:'En kötü ihtimalle önce 6 elmanın tamamı çekilir. 7. meyve kesinlikle armut olmak zorundadır → En az 7!'
       },
       {
         cat:'mantik', tag:'Alışveriş Kombinasyonu',
         q:'Silgi 6 TL, Kalem 8 TL, Defter 11 TL, Boya 9 TL’dir. Ali’nin 25 TL’si var ve üç farklı eşya alıp parasının tamamını harcayacak. Hangilerini almalıdır?',
-        opts:['Silgi, kalem ve defter','Kalem, defter ve boya','Silgi, kalem ve boya','Silgi, defter ve boya'], ans:0,
+        opts:["Kalem, defter ve boya", "Silgi, kalem ve boya", "Silgi, defter ve boya", "Silgi, kalem ve defter"], ans:3,
         exp:'Silgi (6) + Kalem (8) + Defter (11) = 25 TL! Paranın tamamı tam olarak harcanır.'
       },
       {
         cat:'mantik', tag:'Süre Hesabı',
         q:'Bir film 14.40’ta başladı. Filmin kendisi 1 saat 35 dakika sürdü ve ortasında 10 dakika mola verildi. Sinemadan saat kaçta çıkılır?',
-        opts:['16.25','16.15','15.25','16.35'], ans:0,
+        opts:["16.15", "15.25", "16.25", "16.35"], ans:2,
         exp:'Toplam süre: 1 saat 35 dk + 10 dk = 1 saat 45 dk. 14.40 + 1 saat 45 dk = 16.25!'
       },
       {
         cat:'mantik', tag:'Asansör Ters Mantık',
         q:'Bir asansör önce 3 kat çıktı, sonra 6 kat indi, sonra 2 kat çıktı ve şu an 3. katta. Yolculuğa hangi katta başlamıştı?',
-        opts:['4. katta','5. katta','2. katta','3. katta'], ans:0,
+        opts:["5. katta", "4. katta", "2. katta", "3. katta"], ans:1,
         exp:'Net değişim: +3 − 6 + 2 = −1 kat. Başlangıç − 1 = 3 ise başlangıç = 4. kattır.'
       },
       {
         cat:'mantik', tag:'Akraba Bilmecesi',
         q:'Elif, Can’ın teyzesinin kızıdır. Buna göre Can’ın annesi, Elif’in neyi olur?',
-        opts:['Teyzesi','Annesi','Halası','Ablası'], ans:0,
+        opts:["Teyzesi", "Annesi", "Halası", "Ablası"], ans:0,
         exp:'Can’ın annesi ile Elif’in annesi kız kardeştir. Annesinin kız kardeşi olduğu için Can’ın annesi, Elif’in TEYZESİ olur.'
       },
       {
         cat:'mantik', tag:'Kim Doğru Söylüyor?',
         q:'Bir kitap kaybolmuş. 4 çocuktan YALNIZ BİRİ doğru söylüyor: Ali "Ece aldı", Ece "Duru aldı", Can "Ben almadım", Duru "Ece doğru söylemiyor." Kitabı kim aldı?',
-        opts:['Can','Ece','Duru','Ali'], ans:0,
+        opts:["Ece", "Duru", "Ali", "Can"], ans:3,
         exp:'Can aldıysa: Ali (Y), Ece (Y), Can (Y), Duru (D — çünkü Ece yalan söylüyor). Yalnız 1 doğru şartı sadece CAN aldığında sağlanır!'
       },
       {
         cat:'mantik', tag:'Hayvan Eşleştirme',
         q:'Ada, Mert, Zeynep ve Kaan; kedi, tavşan, kaplumbağa ve kuş besliyor. Ada’nın hayvanı uçamaz ve kabuğu yoktur. Mert’inki uzun kulaklıdır. Zeynep kuş beslemiyor. Kuşu kim besliyor?',
-        opts:['Kaan','Zeynep','Mert','Ada'], ans:0,
+        opts:["Zeynep", "Mert", "Kaan", "Ada"], ans:2,
         exp:'Mert → Tavşan, Ada → Kedi (uçamaz, kabuksuz), Zeynep kuş beslemediğine göre Kaplumbağa → Kuşu KAAN besliyor!'
       },
       {
         cat:'mantik', tag:'Yaş Problemi',
         q:'Duru 7 yaşında, ağabeyi ondan 4 yaş büyüktür. 3 yıl sonra ikisinin yaşlarının toplamı kaç olur?',
-        opts:['24','22','18','21'], ans:0,
+        opts:["24", "22", "18", "21"], ans:0,
         exp:'Bugün Duru 7, ağabeyi 11 yaşında (toplam 18). 3 yıl sonra ikisi de 3’er yaş büyür: 18 + 6 = 24!'
       },
       {
         cat:'mantik', tag:'En Az Jeton',
         q:'1, 4 ve 6 puanlık jetonlardan istediğin kadar var. Tam 16 puan yapmak için EN AZ kaç jeton kullanılır?',
-        opts:['3 jeton','4 jeton','5 jeton','6 jeton'], ans:0,
+        opts:["4 jeton", "3 jeton", "5 jeton", "6 jeton"], ans:1,
         exp:'6 + 6 + 4 = 16 puan! Sadece 3 jetonla tam 16 puan elde edilir.'
       }
     ];
@@ -274,7 +279,7 @@
           if (solved[g] !== undefined) return;
           solved[g] = Number(b.dataset.i);
           const okCnt = Object.entries(solved).filter(([k, v]) => QS[k].ans === v).length;
-          document.getElementById('scoreTxt').textContent = `Doğru: ${okCnt} / ${Object.keys(solved).length} (Toplam 24)`;
+          document.getElementById('scoreTxt').textContent = `Doğru: ${okCnt} · Yanlış: ${Object.keys(solved).length - okCnt} · Boş: ${QS.length - Object.keys(solved).length}`;
           render();
         };
       });

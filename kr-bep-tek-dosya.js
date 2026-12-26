@@ -13,7 +13,7 @@
   }
 
   function loadActive() { try { return JSON.parse(localStorage.getItem(FILE_KEY) || 'null'); } catch { return null; } }
-  function saveActive(obj) { try { localStorage.setItem(FILE_KEY, JSON.stringify(obj)); } catch {} }
+  function saveActive(obj) { try { localStorage.setItem(FILE_KEY, JSON.stringify(obj)); return true; } catch { return false; } }
   function loadAlt() { try { return JSON.parse(localStorage.getItem(ALT_KEY) || '[]'); } catch { return []; } }
 
   function collectBepSnapshot() {
@@ -26,18 +26,34 @@
     };
     var student = getVal(['bepStudent', 'bepCode', 'stName', 'ogrenciAdi', 'studentCode']) || 'Aktif BEP Öğrencisi';
     var grade = getVal(['bepGrade', 'gradeSelect', 'sinif']) || '';
-    var course = getVal(['bepCourse', 'courseSelect', 'ders']) || '';
+    var course = getVal(['bepArea', 'bepCourse', 'courseSelect', 'ders']) || '';
     var diag = getVal(['bepDiag', 'diagSelect', 'tani']) || '';
     var kdas = [];
-    document.querySelectorAll('input[type="checkbox"]:checked').forEach(function (chk) {
-      var lbl = chk.closest('label');
-      var txt = lbl ? lbl.textContent.trim().replace(/\s+/g, ' ') : '';
-      if (txt && txt.length > 10 && txt.length < 260) kdas.push(txt);
-    });
+    // The main form re-renders only search matches. Read all selected rows, then restore the view.
+    var filter = document.getElementById('skillSearch');
+    var query = filter && filter.value;
+    function setFilter(value) {
+      filter.value = value;
+      filter.dispatchEvent(new Event('input'));
+    }
+    try {
+      if (query) setFilter('');
+      document.querySelectorAll('.skill-row .kr-decision input[type="checkbox"]:checked').forEach(function (chk) {
+        if (chk.disabled) return;
+        var row = chk.closest('.skill-row');
+        var title = row.querySelector('.skill-text strong');
+        var outcome = row.querySelector('.skill-text strong + span');
+        var name = title && title.textContent.trim().replace(/^\d+\.\s*/, '');
+        var desc = outcome && outcome.textContent.trim();
+        if (name) kdas.push(name + (desc && desc !== name ? ' — ' + desc : ''));
+      });
+    } finally {
+      if (query) setFilter(query);
+    }
     loadAlt().forEach(function (x) {
       kdas.push('[' + (x.grade === '0' ? 'Okul Öncesi' : x.grade + '. Sınıf') + ' · ' + x.course + '] ' + x.topic + (x.kda ? ' — ' + x.kda : ''));
     });
-    var uniq = Array.from(new Set(kdas)).slice(0, 20);
+    var uniq = Array.from(new Set(kdas));
     return { student: student, grade: grade, course: course, diag: diag, kdas: uniq, updatedAt: new Date().toISOString() };
   }
 
@@ -74,10 +90,10 @@
       else if (intEl) ok.push('✅ Oturum sıklığı 15 gün kuralına uygun.');
       if (cntEl && Number(cntEl.value) < 8) issues.push('⚠️ 24.04.2026 Tebliği: Asgari 8 oturum planlanmalıdır (girilen: ' + cntEl.value + ').');
       else if (cntEl) ok.push('✅ Asgari 8 oturum şartı sağlanıyor.');
-      if (notifyEl && startEl && notifyEl.value && startEl.value) {
-        var diffDays = Math.round((new Date(startEl.value) - new Date(notifyEl.value)) / 86400000);
-        if (diffDays > 15) issues.push('⚠️ Karar tebliği ile ilk oturum arasında ' + diffDays + ' gün var; görevlendirme (5 iş günü) + başlama (3 iş günü) süresini kontrol edin.');
+      if (notifyEl && startEl && notifyEl.value && startEl.value && startEl.value < notifyEl.value) {
+        issues.push('⚠️ İlk oturum tarihi kararın tebliğ tarihinden önce görünüyor.');
       }
+      ok.push('ℹ️ Md. 9 sürelerini ayrıca kontrol edin. Kurumun personel görevlendirmesi en geç 5 iş günü, personelin süreci başlatması kendisine tebliğden itibaren en geç 3 iş günü içinde yapılır. Plan, çocuk ve aile ile ilk görüşmeden sonra en geç 5 iş günü içinde mahkemeye sunulur.');
     }
 
     /* 3) Tatil & Hafta Sonu Çakışması Kontrolü (Tüm tarih inputlarında) */
@@ -88,8 +104,16 @@
       if (day === 0 || day === 6) {
         issues.push('⚠️ Hafta sonu çakışması: ' + inp.value + ' tarihi Cumartesi/Pazar gününe denk geliyor.');
       }
-      if (inp.value >= '2027-01-18' && inp.value <= '2027-01-29') {
+      if (inp.value >= '2027-01-25' && inp.value <= '2027-02-05') {
         issues.push('⚠️ Yarıyıl tatili çakışması: ' + inp.value + ' tarihi 2026–2027 yarıyıl tatiline denk geliyor.');
+      } else if ((inp.value >= '2026-11-16' && inp.value <= '2026-11-20') ||
+                 (inp.value >= '2027-03-08' && inp.value <= '2027-03-12')) {
+        issues.push('⚠️ Ara tatil çakışması: ' + inp.value);
+      } else if (inp.value === '2026-10-28') {
+        issues.push('⚠️ 28 Ekim saat 13.00’ten itibaren tatildir.');
+      } else if (['2026-10-29', '2027-01-01', '2027-04-23', '2027-05-01'].includes(inp.value) ||
+                 (inp.value >= '2027-05-16' && inp.value <= '2027-05-19')) {
+        issues.push('⚠️ Resmî tatil çakışması: ' + inp.value);
       }
     });
 
@@ -127,7 +151,7 @@
           '</div>' +
         '</div>' +
         '<div id="krTekDosyaMsg" style="font-size:12px;color:#166534;margin-bottom:6px;">' +
-          (active ? 'Aktif dosya: ' + esc(active.student) + ' (' + (active.kdas ? active.kdas.length : 0) + ' KDA hazır)' : 'BEP kazanımlarını seçip "KDA\'ları Tek Dosyaya Aktar"a bastığınızda Sınav, Tutanak ve Dönem Sonu modüllerine otomatik akar.') +
+          (active ? 'Aktif dosya: ' + esc(active.student) + ' (' + (active.kdas ? active.kdas.length : 0) + ' KDA hazır)' : 'BEP kazanımlarını seçip "KDA\'ları Tek Dosyaya Aktar"a bastığınızda diğer modüllerde Getir düğmesiyle erişebilirsiniz.') +
         '</div>';
     } else if (isBepSub) {
       bridgeHtml =
@@ -157,7 +181,7 @@
         html += '<span style="color:#b91c1c;font-weight:700;">' + res.issues.length + ' uyarı tespit edildi</span><ul style="margin:4px 0 0;padding-left:18px;color:#991b1b;">' +
           res.issues.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>';
       } else {
-        html += '<span style="color:#166534;font-weight:700;">Mevzuat/süre/tatil çakışması bulunmadı.</span>';
+        html += '<span style="color:#166534;font-weight:700;">Kontrol edilen alanlarda uyarı yok. Bu kontrol mevzuata uygunluk onayı vermez.</span>';
       }
       if (res.ok.length) {
         html += '<div style="margin-top:4px;font-size:11.5px;color:#5c5161;">' + res.ok.map(esc).join(' · ') + '</div>';
@@ -174,7 +198,9 @@
     if (saveBtn) {
       saveBtn.addEventListener('click', function () {
         var snap = collectBepSnapshot();
-        saveActive(snap);
+        var msg = document.getElementById('krTekDosyaMsg');
+        if (!snap.kdas.length) { msg.textContent = 'Önce ölçülmüş bir beceriyi hedef olarak seçin. Önceki kayıt değişmedi.'; return; }
+        if (!saveActive(snap)) { msg.textContent = 'Tarayıcıya kaydedilemedi. Depolama iznini ve boş alanı kontrol edin.'; return; }
         document.getElementById('krTekDosyaMsg').textContent = '✅ Tek Öğrenci Dosyası güncellendi: ' + snap.student + ' · ' + snap.kdas.length + ' KDA (Sınav, Tutanak ve Dönem Sonu sayfalarında hazır).';
       });
     }
@@ -182,15 +208,35 @@
     var pullBtn = document.getElementById('krPullTekDosyaBtn');
     if (pullBtn && active) {
       pullBtn.addEventListener('click', function () {
-        var filled = 0;
-        var nameInp = document.querySelector('input[id*="Student"], input[id*="Name"], input[placeholder*="Öğrenci"], input[placeholder*="Adı"]');
-        if (nameInp && active.student) { nameInp.value = active.student; filled++; }
-        var kdaArea = document.querySelector('textarea');
-        if (kdaArea && active.kdas && active.kdas.length) {
-          kdaArea.value = active.kdas.map(function (k, i) { return (i + 1) + '. ' + k; }).join('\n');
-          filled++;
+        var msg = document.getElementById('krTekDosyaMsg');
+        var targets = Array.isArray(active.kdas) ? active.kdas.filter(function (k) { return k && k !== 'Hedef olarak ekle'; }) : [];
+        if (!targets.length) { msg.textContent = 'Hedefleri Otomatik BEP ekranından yeniden aktarın.'; return; }
+        var list = targets.map(function (k, i) { return (i + 1) + '. ' + k; }).join(' • ');
+        var course = active.course || '';
+        var exam = document.getElementById('exKda');
+        var note = document.getElementById('btNote');
+        if (!exam && !note) {
+          msg.textContent = 'BEP hedefleri (' + course + ') — Dönem sonu değerlendirme tablosu değişmedi. İlgili ders ve hedefleri kontrol edin. ' + list;
+          return;
         }
-        document.getElementById('krTekDosyaMsg').textContent = '✅ Aktif BEP dosyasından ' + (active.kdas ? active.kdas.length : 0) + ' KDA ve öğrenci bilgisi (' + active.student + ') otomatik aktarıldı (' + filled + ' alan dolduruldu).';
+        var subject = document.getElementById('exSubject');
+        if (exam && subject) {
+          var option = Array.from(subject.options).find(function (o) {
+            return o.text.split(' (')[0].split(' / ').includes(course);
+          });
+          if (!option) { msg.textContent = 'Sınav dersleriyle eşleşme yok. Form değişmedi. ' + course + ' · ' + list; return; }
+          subject.value = option.value;
+        }
+        var student = document.getElementById(exam ? 'exStudent' : 'btStudent');
+        if (student && active.student) student.value = active.student;
+        var field = exam || note;
+        if (exam) field.value = list;
+        else {
+          var extra = 'Görüşülecek BEP hedefleri (' + course + ') — ' + list;
+          if (!field.value.includes(extra)) field.value = [field.value, extra].filter(Boolean).join(' · ');
+        }
+        field.dispatchEvent(new Event('input', { bubbles: true }));
+        msg.textContent = course + ' · ' + targets.length + ' hedef aktarıldı. Önizlemeyi kontrol edin.';
       });
     }
   }

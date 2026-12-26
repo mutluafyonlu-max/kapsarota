@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bursluluk (İOKBS) Türkiye Geneli Deneme Merkezi (4–11. Sınıf · İl &amp; Türkiye Sıralaması) | KapsaRota</title>
-  <meta name="description" content="4, 5, 6, 7, 8, 9, 10 ve 11. sınıflar için sıfır tekrarlı, kademeye özel 80 soruluk İOKBS Bursluluk Türkiye Geneli Deneme Sınavı. Anında 500 üzerinden puan, Türkiye ve 81 il sıralaması, Word kitapçık.">
+  <title>İOKBS Hazırlık Denemesi ve Bireysel Karne | KapsaRota</title>
+  <meta name="description" content="4–11. sınıflar için 20 veya 80 soruluk süreli hazırlık denemeleri ve ders bazında net analizi.">
   <link rel="canonical" href="https://www.kapsarota.com/bursluluk-turkiye-geneli.html">
   <style>
     :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--brand:#562041;--brand2:#311026;--gold:#fbbf24;--ok:#16a34a}
@@ -49,10 +49,15 @@
     .hidden{display:none!important}
     @media print{header,.bar,#setupCard,.no-print{display:none!important}}
   </style>
+<meta property="og:url" content="https://www.kapsarota.com/bursluluk-turkiye-geneli.html">
+<meta property="og:title" content="İOKBS Hazırlık Denemesi ve Bireysel Karne | KapsaRota">
+<meta property="og:description" content="4–11. sınıflar için 20 veya 80 soruluk süreli hazırlık denemeleri ve ders bazında net analizi.">
+<meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
+<meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
 </head>
 <body>
   <header>
-    <a href="index.html">🏆 KapsaRota · Bursluluk (İOKBS) Türkiye Geneli Deneme Merkezi</a>
+    <a href="index.html">🏆 KapsaRota · Bursluluk (İOKBS) Hazırlık Denemesi</a>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="hbtn" href="bilsem-turkiye-geneli.html">BİLSEM Türkiye Geneli</a>
       <a class="hbtn" href="somestr-ve-ara-tatil-programi.html">Sömestr Kampı</a>
@@ -62,22 +67,14 @@
 
   <main class="wrap">
     <section class="hero">
-      <span class="badge">🇹🇷 25 NİSAN 2027 İOKBS HAZIRLIK · TÜRKİYE &amp; 81 İL SIRALAMALI · 270+ SORU HAVUZU</span>
-      <h1>Bursluluk (İOKBS) Türkiye Geneli Online Deneme &amp; Sıralama</h1>
-      <p style="margin:0;color:#e2e8f0">4. sınıftan 11. sınıfa her kademeye özel, <strong>tamamı birbirinden farklı 80 soru</strong> (20 Türkçe/Edebiyat, 20 Matematik, 20 Fen, 20 Sosyal). <strong>Kolay · Orta · Zor</strong> zorluk seçimi, 100 dk geri sayım, <strong>500 üzerinden tahmini puan, Türkiye &amp; 81 il sıralaması</strong> ve indirilebilir Word (.doc) kitapçık.</p>
+      <span class="badge">İOKBS HAZIRLIK · BİREYSEL ÇALIŞMA</span>
+      <h1>Bursluluk (İOKBS) Hazırlık Denemesi</h1>
+      <p>4–11. sınıflar için 20 soruluk hızlı deneme veya 80 soruluk tam deneme seçin. Süre dolunca yanıtlarınız otomatik değerlendirilir. Ders bazında doğru, yanlış, boş ve netlerinizi inceleyebilirsiniz. Bu çalışma resmî sınav değildir.</p>
     </section>
 
     <section class="card" id="setupCard">
       <h2>1️⃣ Sınav Bilgilerini ve Zorluk Seviyesini Seçin</h2>
       <div class="grid">
-        <div>
-          <label for="stName">Öğrenci Adı Soyadı</label>
-          <input type="text" id="stName" placeholder="Örn: Ali Yılmaz">
-        </div>
-        <div>
-          <label for="stCity">İl (81 İl Sıralaması İçin)</label>
-          <select id="stCity"></select>
-        </div>
         <div>
           <label for="stGrade">Sınıf Düzeyi</label>
           <select id="stGrade">
@@ -95,21 +92,21 @@
           <label for="stDiff">Zorluk Seviyesi</label>
           <select id="stDiff">
             <option value="kolay">🟢 Kolay (Temel Kazanım)</option>
-            <option value="orta" selected>🟡 Orta (Gerçek MEB İOKBS)</option>
+            <option value="orta" selected>🟡 Orta (Pekiştirme)</option>
             <option value="zor">🔴 Zor (Derece / Yeni Nesil)</option>
           </select>
         </div>
         <div>
           <label for="stCount">Sınav Modu</label>
           <select id="stCount">
-            <option value="80" selected>🏆 Gerçek Sınav (80 Soru · 100 dk)</option>
+            <option value="80" selected>🏆 Tam Deneme (80 Soru · 100 dk)</option>
             <option value="20">⚡ Hızlı Deneme (20 Soru · 25 dk)</option>
           </select>
         </div>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn primary" id="btnStart">🚀 Türkiye Geneli Denemeyi Başlat</button>
-        <button type="button" class="btn" id="btnPreviewWord">📥 Seçili Sınıfın 80 Soruluk Word Kitapçığını İndir (.doc)</button>
+        <button type="button" class="btn primary" id="btnStart">🚀 Denemeyi Başlat</button>
+        <button type="button" class="btn" id="btnPreviewWord">📥 Seçili Sınıfın 80 Soruluk Word Uyumlu Kitapçığını İndir</button>
       </div>
     </section>
 
@@ -118,7 +115,7 @@
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <span id="ansCount" style="font-size:.82rem;font-weight:800;color:#475569">0 / 80</span>
         <strong id="timerTxt" style="color:var(--brand)">⏱️ 100:00</strong>
-        <button type="button" class="btn ok" id="btnFinish">✅ Sınavı Bitir &amp; Sıralamamı Gör</button>
+        <button type="button" class="btn ok" id="btnFinish">✅ Sınavı Bitir &amp; Karnemi Gör</button>
         <button type="button" class="btn" id="btnBackSetup" style="padding:8px 11px">⚙️ Ayarlar</button>
       </div>
     </div>
@@ -130,11 +127,6 @@
   <script>
   (() => {
     'use strict';
-    const CITIES = ['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'];
-    const citySel = document.getElementById('stCity');
-    citySel.innerHTML = CITIES.map(c => `<option value="${c}" ${c==='İstanbul'?'selected':''}>${c}</option>`).join('');
-
-    // 3 Kademe Bandı: A (4-5. Sınıf), B (6-8. Sınıf), C (9-11. Sınıf Lise) — Her derste 20 TAMAMEN FARKLI soru!
     const BANKS = {
       A: {
         tr: [
@@ -445,7 +437,7 @@
         if (g <= 5) {
           const t = i % 10;
           if (t === 0) { ans = a * b + c; q = `(${a} × ${b}) + ${c} işleminin sonucu kaçtır?`; }
-          else if (t === 1) { ans = 2 * (a + b); q = `Kısa kenarı ${b} cm, uzun kenarı ${a} cm olan dikdörtgenin çevresi kaç cm’dir?`; }
+          else if (t === 1) { ans = 2 * (a + b); q = `Kenarları ${b} cm ve ${a} cm olan dikdörtgenin çevresi kaç cm’dir?`; }
           else if (t === 2) { ans = 4 * (a + 2); q = `Bir kenar uzunluğu ${a + 2} cm olan karenin çevresi kaç cm’dir?`; }
           else if (t === 3) { ans = a * b; q = `Her kutuda ${b} kalem bulunan ${a} kutuda toplam kaç kalem vardır?`; }
           else if (t === 4) { ans = a * 1000 + b * 100; q = `${a} kilogram ${b * 100} gram toplam kaç gramdır?`; }
@@ -500,7 +492,7 @@
       return [...trList, ...matList, ...fenList, ...sosList].map((q, idx) => ({ id: idx + 1, ...q }));
     }
 
-    let QUESTIONS = [], answers = {}, activeSubj = 'all', finished = false, timerInt = null, secs = 0;
+    let QUESTIONS = [], answers = {}, activeSubj = 'all', finished = false, timerInt = null, secs = 0, deadline = 0;
 
     function updateAnsCount() {
       const cnt = Object.keys(answers).length;
@@ -549,6 +541,7 @@
       if (!finished) {
         document.querySelectorAll('.opt').forEach(b => {
           b.onclick = () => {
+            if (Date.now() >= deadline) return finishExam();
             answers[Number(b.dataset.qid)] = Number(b.dataset.idx);
             updateAnsCount();
             renderQuestions();
@@ -558,7 +551,17 @@
     }
 
     function finishExam() {
+      if (finished || !QUESTIONS.length) return;
+      const expired = Date.now() >= deadline;
+      if (!Object.keys(answers).length) {
+        if (!expired) return window.alert('Karne için en az bir soru yanıtlayın.');
+        finished = true;
+        document.getElementById('btnBackSetup').click();
+        return window.alert('Süre doldu. Yanıt olmadığı için karne oluşturulmadı.');
+      }
       finished = true;
+      document.getElementById('btnFinish').hidden = true;
+      document.getElementById('timerTxt').textContent = expired ? 'Süre doldu' : 'Tamamlandı';
       if (timerInt) clearInterval(timerInt);
       const total = QUESTIONS.length;
       const stats = { 'Türkçe':[0,0,0], 'Matematik':[0,0,0], 'Fen Bilimleri':[0,0,0], 'Sosyal Bilgiler':[0,0,0] };
@@ -569,38 +572,24 @@
         else if (p === q.ans) { dTot++; stats[q.subj][0]++; }
         else { yTot++; stats[q.subj][1]++; }
       });
-      const net = Math.max(0, dTot - yTot / 3);
-      const ratio = net / total;
-      const puan = Math.min(500, Math.round(115 + ratio * 385));
-      const trKatilim = 148500;
-      const city = citySel.value;
-      const ilKatilim = Math.max(850, Math.round(trKatilim / (city === 'İstanbul' ? 7 : (city === 'Ankara' || city === 'İzmir' ? 16 : 68))));
-      const pct = Math.max(0.15, Math.min(99.5, Number((100 * Math.pow(1 - ratio, 2.2) + 0.15).toFixed(2))));
-      const trSira = Math.max(1, Math.round((pct / 100) * trKatilim));
-      const ilSira = Math.max(1, Math.round((pct / 100) * ilKatilim));
-      const kazanma = puan >= 455 ? '🏆 ÇOK YÜKSEK (Bursluluk Kazanma Bandında!)' : (puan >= 420 ? '📈 SINIRDA / YAKIN (10–15 Net Artışla Kazanır)' : '📚 GELİŞTİRİLMELİ (Eksik Konu Tekrarı Önerilir)');
-
-      const name = (document.getElementById('stName').value || 'Öğrenci').trim();
-      const grade = document.getElementById('stGrade').value;
-      const rows = Object.entries(stats).map(([s, [d,y,b]]) => `<tr><td><strong>${s}</strong></td><td>${d}</td><td>${y}</td><td>${b}</td><td><strong>${Math.max(0, d - y/3).toFixed(2)}</strong></td></tr>`).join('');
+      const net = dTot - yTot / 3;
+      const review = QUESTIONS.filter(q => answers[q.id] !== undefined && answers[q.id] !== q.ans).map(q => q.id);
+      const accuracy = (100 * dTot / (total - bTot)).toLocaleString('tr-TR', {maximumFractionDigits:1});
+      const rows = Object.entries(stats).map(([s, [d,y,b]]) => `<tr><td><strong>${s}</strong></td><td>${d}</td><td>${y}</td><td>${b}</td><td><strong>${(d - y/3).toFixed(2)}</strong></td></tr>`).join('');
 
       const rc = document.getElementById('resultCard');
       rc.classList.remove('hidden');
       rc.innerHTML = `
-        <h2 style="margin:0 0 6px">🏆 ${name} — ${grade}. Sınıf İOKBS Türkiye Geneli Sınav Karnesi</h2>
-        <p style="margin:0 0 10px;color:var(--muted);font-size:.88rem"><strong>İl:</strong> ${city} · <strong>Durum:</strong> ${kazanma}</p>
-        <div class="rank-grid">
-          <div class="rk gold"><small>Tahmini İOKBS Puanı</small><strong>${puan} / 500</strong></div>
-          <div class="rk"><small>🇹🇷 Türkiye Geneli Sıralaması</small><strong>${trSira.toLocaleString('tr-TR')}. / ${trKatilim.toLocaleString('tr-TR')}</strong></div>
-          <div class="rk"><small>📍 ${city} İl Sıralaması</small><strong>${ilSira.toLocaleString('tr-TR')}. / ${ilKatilim.toLocaleString('tr-TR')}</strong></div>
-          <div class="rk"><small>📊 Tahmini Yüzdelik Dilim</small><strong>%${pct}</strong></div>
-        </div>
+        <h2 style="margin:0 0 6px">Bireysel Deneme Karnesi</h2>
+        <p>${expired ? 'Süre doldu. ' : ''}${total} sorunun ${total-bTot} tanesini yanıtladınız. Yanıtladığınız sorularda doğruluk oranınız %${accuracy}.</p>
+        <p>${review.length ? 'Yanlış yanıtladığınız soruları inceleyin: ' + review.join(', ') + '.' : 'Yanıtladığınız tüm sorular doğru.'} ${bTot ? bTot + ' boş sorunun doğru yanıtını aşağıda görebilirsiniz.' : ''}</p>
+        <p>Net = doğru sayısı − yanlış sayısı / 3. Toplam net yuvarlama öncesinde hesaplanır.</p>
         <table>
           <thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net (3Y=1D)</th></tr></thead>
           <tbody>${rows}<tr style="background:#f8fafc"><td><strong>TOPLAM</strong></td><td><strong>${dTot}</strong></td><td><strong>${yTot}</strong></td><td><strong>${bTot}</strong></td><td><strong>${net.toFixed(2)}</strong></td></tr></tbody>
         </table>
         <div class="btn-row no-print">
-          <button type="button" class="btn primary" onclick="window.print()">🖨️ Sıralama Karnesini Yazdır / PDF</button>
+          <button type="button" class="btn primary" onclick="window.print()">🖨️ Karnemi Yazdır / PDF</button>
           <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
       document.getElementById('btnNewTry').onclick = () => {
@@ -609,6 +598,8 @@
         document.getElementById('examBar').style.display = 'none';
         document.getElementById('qWrap').innerHTML = '';
       };
+      activeSubj = "all";
+      renderTabs();
       renderQuestions();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -622,12 +613,15 @@
       document.getElementById('setupCard').classList.add('hidden');
       document.getElementById('resultCard').classList.add('hidden');
       document.getElementById('examBar').style.display = 'flex';
+      document.getElementById("btnFinish").hidden = false;
       secs = cnt === 80 ? 100 * 60 : 25 * 60;
+      deadline = Date.now() + secs * 1000;
       if (timerInt) clearInterval(timerInt);
       document.getElementById('timerTxt').textContent = `⏱️ ${String(Math.floor(secs/60)).padStart(2,'0')}:00`;
       timerInt = setInterval(() => {
         if (finished || secs <= 0) { clearInterval(timerInt); return; }
-        secs--;
+        secs = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        if (!secs) return finishExam();
         document.getElementById('timerTxt').textContent = `⏱️ ${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`;
       }, 1000);
       renderTabs();
@@ -653,7 +647,7 @@
       const qHtml = qs.map(q => `<p><b>${q.id}. (${q.subj})</b> ${q.q}<br>${q.opts.map((o,i) => `${letters[i]}) ${o}`).join(' &nbsp;&nbsp; ')}</p>`).join('');
       const ansHtml = qs.map(q => `${q.id}-${letters[q.ans]}`).join(' | ');
       const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${g}. Sınıf İOKBS Denemesi</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}</style></head><body>
-        <h1 style="color:#562041;text-align:center">KapsaRota — ${g}. Sınıf Bursluluk (İOKBS) Türkiye Geneli Denemesi (80 Benzersiz Soru · ${d.toUpperCase()})</h1><hr>
+        <h1 style="color:#562041;text-align:center">KapsaRota — ${g}. Sınıf Bursluluk (İOKBS) Hazırlık Denemesi (80 Soru · ${d.toUpperCase()})</h1><hr>
         ${qHtml}<hr><h2 style="color:#562041">CEVAP ANAHTARI</h2><p>${ansHtml}</p><p style="color:#562041"><b>www.kapsarota.com</b></p></body></html>`;
       const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `KapsaRota-${g}-Sinif-Bursluluk-${d}-80-Soru.doc`; a.click();
