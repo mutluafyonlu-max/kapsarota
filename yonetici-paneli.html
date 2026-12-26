@@ -53,6 +53,18 @@
 
     <!-- Yönetici İçeriği -->
     <div id="adminWorkspace" style="display:none;">
+      <section class="card" style="background:#fdf7fa;border-color:#d9b8cc;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h2 style="margin:0;color:var(--plum);font-size:18px;">📊 8. Sınıf Veli Deneme Girişleri &amp; Canlı Bulut Özeti</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btnLoadCloudStats" class="btn">🔄 Canlı Sayıları Getir</button>
+            <a href="profesyonel-egitim-koclugu.html" class="btn sec">📋 Pro Koçlukta Aç</a>
+          </div>
+        </div>
+        <div id="cloudStatsBox" style="font-size:13.5px;color:var(--muted);">Yönetici hesabınızla <a href="panel.html" style="font-weight:700;color:var(--wine);">Üyelik Paneli</a>'nde oturum açtıysanız <strong>Canlı Sayıları Getir</strong> butonuna basarak velilerin girdiği 8. sınıf deneme sayısını, anket katılımını ve Akademi başvurularını anında görebilirsiniz.</div>
+        <div id="cloudLatestList" style="margin-top:10px;"></div>
+      </section>
+
 <section class="card">
 <h2>Yerel faaliyet özeti</h2>
 <p>Yalnız bu tarayıcıdaki toplu sayılar. Farklı modüllerde aynı öğrenci bulunabilir.</p>
@@ -226,6 +238,68 @@
       r.onload = () => { try { const d = JSON.parse(r.result); if (!Array.isArray(d) || !d.every(x=>x && typeof x.title==='string' && resourceLink(x.url))) throw Error(); if (confirm('Bu tarayıcıdaki bağlantı listesini içe aktarılan listeyle değiştirmek istiyor musunuz?')) { saveDocs(d); renderList(); alert('✓ Bağlantı listesi içe aktarıldı!'); } } catch(_){ alert('Geçersiz JSON.'); } };
       r.readAsText(f); e.target.value = '';
     });
+  })();
+  </script>
+  <script src="auth-config.js"></script>
+  <script>
+  (() => {
+    const btn = document.getElementById('btnLoadCloudStats');
+    const box = document.getElementById('cloudStatsBox');
+    const listEl = document.getElementById('cloudLatestList');
+    if (!btn) return;
+    btn.onclick = async () => {
+      btn.disabled = true; btn.textContent = 'Yükleniyor...';
+      box.textContent = 'Supabase bulut verileri okunuyor...';
+      listEl.innerHTML = '';
+      try {
+        const lib = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+        const sb = lib.createClient(window.KAPSA_AUTH.url, window.KAPSA_AUTH.publishableKey, { auth: { persistSession: true, autoRefreshToken: true } });
+        const { data: u } = await sb.auth.getUser();
+        if (!u?.user) {
+          box.innerHTML = '🔒 Önce <a href="panel.html" style="font-weight:800;color:#761c4c;">Üyelik Paneli</a> üzerinden yönetici hesabınızla giriş yapın, ardından bu sayfaya dönüp tekrar tıklayın.';
+          btn.disabled = false; btn.textContent = '🔄 Canlı Sayıları Getir';
+          return;
+        }
+        const [exRes, ankRes, akaRes] = await Promise.all([
+          sb.from('kr_coach_exchange_v1').select('id, created_at, kind').order('created_at', { ascending: false }).limit(200),
+          sb.from('veli_akademi_anket').select('id', { count: 'exact', head: true }),
+          sb.from('akademi_basvurular').select('id, durum')
+        ]);
+        const exRows = exRes.data || [];
+        const veliDenemeRows = exRows.filter(r => !r.kind || String(r.kind).includes('result') || String(r.kind).includes('veli'));
+        const anketCount = ankRes.count ?? '-';
+        const akaWait = (akaRes.data || []).filter(x => x.durum === 'bekliyor').length;
+
+        box.innerHTML = `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:6px;">
+            <div style="background:#fff;border:1px solid #e8dce4;border-radius:10px;padding:10px;">
+              <div style="font-size:12px;color:#5c5161;">📝 Gelen Veli Deneme Kaydı</div>
+              <strong style="font-size:20px;color:#481332;">${veliDenemeRows.length} kayıt</strong>
+            </div>
+            <div style="background:#fff;border:1px solid #e8dce4;border-radius:10px;padding:10px;">
+              <div style="font-size:12px;color:#5c5161;">📋 Veli Akademisi Anketi</div>
+              <strong style="font-size:20px;color:#481332;">${anketCount} yanıt</strong>
+            </div>
+            <div style="background:#fff;border:1px solid #e8dce4;border-radius:10px;padding:10px;">
+              <div style="font-size:12px;color:#5c5161;">🎓 Akademi Bekleyen Başvuru</div>
+              <strong style="font-size:20px;color:#b45309;">${akaWait} bekliyor</strong>
+            </div>
+          </div>`;
+
+        if (veliDenemeRows.length) {
+          listEl.innerHTML = '<div style="font-size:12.5px;font-weight:700;color:#481332;margin-bottom:4px;">Son Gelen Veli Deneme Girişleri (En Yeni 10):</div>' +
+            veliDenemeRows.slice(0, 10).map((r, i) =>
+              `<div style="font-size:12.5px;padding:5px 8px;border-bottom:1px dashed #e8dce4;display:flex;justify-content:space-between;">
+                <span>#${i + 1} · Tür: <strong>${r.kind || 'veli-deneme'}</strong></span>
+                <span style="color:#5c5161;">${r.created_at ? new Date(r.created_at).toLocaleString('tr-TR') : ''}</span>
+              </div>`
+            ).join('');
+        }
+      } catch (e) {
+        box.textContent = 'Bulut verileri okunurken hata oluştu: ' + (e.message || e);
+      }
+      btn.disabled = false; btn.textContent = '🔄 Canlı Sayıları Getir';
+    };
   })();
   </script>
 </body>
