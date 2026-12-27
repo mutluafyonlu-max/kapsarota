@@ -6,6 +6,7 @@ const src=html.slice(html.indexOf('const krLocalSteps='),html.indexOf('function 
 const {krLocalSteps,krSharedSteps,krPlanSteps}=require('node:vm').runInNewContext(src+';({krLocalSteps,krSharedSteps,krPlanSteps})');
 const readData=band=>JSON.parse(read('bep-data-'+band+'.json'));
 const data=Object.assign({},...['okuloncesi','ilkokul','ortaokul','lise','ozelegitim','mtal'].map(readData),{'*':readData('profiller').modules});
+const focus=new Set(["3|Türkçe","3|Matematik","4|Türkçe","4|Matematik","5|Türkçe","5|Matematik","oe1|Günlük Yaşam Becerileri","oe2|Günlük Yaşam ve Ev Becerileri","oe3|Bağımsız Yaşam ve Ev Yönetimi"]);
 const seen=new Set();
 let n=0, covered=0, zep=0;
 const matched=new Set();
@@ -24,6 +25,7 @@ for(const [grade,areas] of Object.entries(data)){
     }
     if((['0','1','2'].includes(grade) && ['Dil ve Erken Okuryazarlık','Erken Matematik ve Kavramlar','Türkçe','Matematik'].includes(area)) ||
        (['oe1','oe2'].includes(grade) && /^İşlevsel (Okuma-Yazma|Matematik)/.test(area))) assert(path,key);
+    if(focus.has(grade+'|'+area)) assert(path,key);
     if(area.startsWith('ZEP ·') && /^\d+$/.test(grade)){assert(path,key);zep++;}
     for(const kind of ['BEP','ZEP']) for(let score=1;score<=5;score++){
       const steps=krPlanSteps(grade,item,score,kind);
@@ -38,6 +40,6 @@ assert.equal(seen.size,Object.keys(krLocalSteps).length);
 assert(seen.size>=43);
 assert.equal(matched.size,Object.keys(krSharedSteps).length);
 assert(zep>=132);
-assert(covered>=401);
+assert(covered>=542);
 console.log(zep+' ZEP dahil');
 console.log(n+' kayıt, '+covered+' basamaklı hedef doğrulandı.');
