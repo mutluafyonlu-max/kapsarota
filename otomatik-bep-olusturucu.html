@@ -1234,6 +1234,662 @@ renderRoster();
 
 // Yerel öğretim önerileri. Dizideki puan sırası ve program kodları değişmez.
 const krLocalSteps={
+ "0|İhtiyaç ve duygusunu 2–3 kelimelik cümleyle ifade etme": [
+  "İhtiyacını gösteren simgeyi seçer",
+  "İsteğini iki sözcükle iletir",
+  "Yeni bir durumda duygu veya ihtiyacını kısa cümleyle bildirir"
+ ],
+ "0|İki aşamalı sözel yönergeyi uygulama": [
+  "Yönergedeki nesneyi gösterir",
+  "İlk eylemi gerçekleştirir",
+  "İki eylemi söylenen sırada tamamlar"
+ ],
+ "0|Resimli kartları temel kavram kategorilerine ayırma": [
+  "Birbirine benzeyen iki kartı eşler",
+  "Kartları iki kategoriye ayırır",
+  "Yeni bir kartı uygun gruba ekler"
+ ],
+ "0|Kısa öyküyü dinleyip görsel eşleştirme": [
+  "Öyküde geçen nesneyi seçer",
+  "Anlatılan olayı bir resimle eşler",
+  "Benzer iki sahneden dinlediğine uygun olanı gösterir"
+ ],
+ "0|Dinlediği kısa öyküdeki 'Kim?' ve 'Nerede?' sorularını yanıtlama": [
+  "Kahramanı resimde gösterir",
+  "Olayın geçtiği yeri seçer",
+  "Yeni öyküde kim ve nerede sorularını yanıtlar"
+ ],
+ "0|Aynı sesle başlayan sözcükleri ve kafiyeyi fark etme": [
+  "Başlangıç sesini tekrarlar",
+  "Aynı sesle başlayan iki resmi seçer",
+  "Son sesleri benzeyen sözcük çiftini gösterir"
+ ],
+ "0|2 ve 3 heceli tanıdık sözcükleri hecelerine ayırma": [
+  "Sözcüğü öğretmenle ritim tutarak söyler",
+  "İki heceli sözcüğü vuruşlarla ayırır",
+  "Üç heceli sözcükte her hece için bir pul koyar"
+ ],
+ "0|Resimli sıralama kartlarını oluş sırasına dizme": [
+  "İlk olayı gösterir",
+  "İki kartı önce ve sonra olarak dizer",
+  "Üçüncü kartı oluş sırasına uygun yere ekler"
+ ],
+ "0|Kitabı doğru tutma ve metin akış yönünü gösterme": [
+  "Ön kapağı bulur",
+  "Kitabı doğru yönde açar",
+  "Bir satırı soldan sağa izleyip sonraki satıra geçer"
+ ],
+ "0|Kalem tutma ve temel çizgi çalışmaları": [
+  "Uygun kalemle başlangıç noktasına iz bırakır",
+  "İki noktayı düz çizgiyle birleştirir",
+  "Örnek eğriyi çizgi yolundan taşmadan izler"
+ ],
+ "0|Kendi yazılı adını seçme ve baş harfini şablonda çizme": [
+  "Ad kartını modeliyle eşler",
+  "Adını iki kart arasından seçer",
+  "İlk harfi şablon üzerinden çizer"
+ ],
+ "0|Öfke veya hayal kırıklığı anında sakinleşme stratejisi kullanma": [
+  "Duygu kartıyla nasıl hissettiğini gösterir",
+  "İki sakinleşme seçeneğinden birini seçer",
+  "Oyun sırasında ihtiyaç duyduğunda mola ister veya seçtiği yöntemi kullanır"
+ ],
+ "0|Temel güvenlik kurallarını ve kişisel sınırları fark etme": [
+  "Öyküde rahatsız edici durumu gösterir",
+  "Söz veya işaretle sınırını bildirir",
+  "Canlandırmada güvendiği bir yetişkinden yardım ister"
+ ],
+ "0|İki nesne grubunu bire bir karşılık gelecek biçimde eşleştirme": [
+  "Bir tabağa bir kaşık koyar",
+  "Her tabağa birer kaşık dağıtır",
+  "Yeni eşleştirmede artan veya eksik parçayı gösterir"
+ ],
+ "0|Büyük-küçük, uzun-kısa, az-çok ayrımı": [
+  "İki nesneden büyüğünü seçer",
+  "Uçları hizalı şeritlerden kısa olanı gösterir",
+  "İki grubu az ve çok olarak ayırır"
+ ],
+ "0|İçinde-dışında, üstünde-altında yönergelerini uygulama": [
+  "Oyuncağı kutunun içine ve dışına koyar",
+  "Üst ve alt konumlarını gösterir",
+  "Yeni bir nesneyi söylenen konuma yerleştirir"
+ ],
+ "0|Nesneleri renk veya şekline göre gruplama": [
+  "Aynı renkleri eşler",
+  "Nesneleri biçimlerine göre ayırır",
+  "Kural değişince aynı parçaları renge göre yeniden gruplar"
+ ],
+ "0|Daire, kare, üçgen ve dikdörtgeni tanıma": [
+  "Daireyi köşeli şekillerden ayırır",
+  "Üçgeni köşe sayısıyla gösterir",
+  "Kareyi ve uzun kenarlı dikdörtgeni farklı yönlerde tanır"
+ ],
+ "0|1–10 arası ritmik sayma ve nesne eşleştirme": [
+  "Birden beşe kadar sırayla sayar",
+  "Sayı dizisini ona kadar sürdürür",
+  "Her nesneye bir kez dokunarak toplamı söyler"
+ ],
+ "0|1–5 arası rakam kartına karşılık gelen sayıda nesne verme": [
+  "Bir ve iki kartlarına uygun nesne verir",
+  "Üç ile beş arasındaki kartı nesne grubuyla eşler",
+  "Karışık seçilen karta göre istenen miktarı ayırır"
+ ],
+ "0|İki nesne grubunda daha çok, daha az ve eşit ayrımı yapma": [
+  "İki grubun elemanlarını karşılıklı dizer",
+  "Eşi olmayan nesnenin bulunduğu grubu gösterir",
+  "Grupları daha az, eşit veya daha çok olarak karşılaştırır"
+ ],
+ "0|4 nesneyi boyuna göre kısadan uzuna sıralama": [
+  "İki çubuğun uçlarını hizalar",
+  "Üç çubuğu kısadan uzuna dizer",
+  "Dördüncü çubuğu sırayı bozmadan yerleştirir"
+ ],
+ "0|İkili renk veya şekil örüntüsünü sürdürme": [
+  "Tekrarlayan ikiliyi gösterir",
+  "Dizideki boşluğu uygun renkle doldurur",
+  "İki şekilli örüntüyü iki tekrar uzatır"
+ ],
+ "0|4–6 parçalı tanıdık nesne yapbozunu tamamlama": [
+  "Bütün resimde ana nesneyi gösterir",
+  "Birbirini tamamlayan parçaları birleştirir",
+  "Dört ila altı parçayı birleştirip modelle karşılaştırır"
+ ],
+ "0|5'e kadar somut nesnelerle tek adımlı ekleme ve çıkarma": [
+  "Başlangıç grubunu sayar",
+  "Verilen nesneyi ekler veya çıkarır",
+  "Yeni grubu sayıp miktarın nasıl değiştiğini gösterir"
+ ],
+ "1|Tek ve iki basamaklı sınıf yönergesini uygulama": [
+  "Tek eylemli sınıf yönergesini uygular",
+  "İki eylemin sırasını görsel kartlarla gösterir",
+  "Yeni iki aşamalı yönergeyi sırasıyla uygular"
+ ],
+ "1|Verilen sözcükte hedef sesin yerini (baş-orta-son) belirleme": [
+  "Sözcükte hedef sesi duyunca işaret verir",
+  "Sesin başta veya sonda olduğunu gösterir",
+  "Ortada duyduğu sesi üç bölmeli kartta işaretler"
+ ],
+ "1|Sesleri tanıma ve harf-ses eşleştirme": [
+  "Hedef sesi diğer seslerden ayırır",
+  "Duyduğu sesi ilgili harfle eşler",
+  "Karışık harflerin seslerini tek tek söyler"
+ ],
+ "1|Öğretilen harflerin büyük ve küçük biçimlerini eşleştirme": [
+  "Harf modelinin aynısını seçer",
+  "Büyük harfin küçük biçimini bulur",
+  "Karışık harf çiftlerini yazı tipi değiştiğinde de eşler"
+ ],
+ "1|Açık ve kapalı heceleri birleştirip okuma": [
+  "İki sesi art arda seslendirir",
+  "Ünlüyle biten heceyi birleştirir",
+  "Açık ve kapalı heceleri karışık sırada okur"
+ ],
+ "1|İki ve üç heceli 10 temel sözcüğü birleştirerek okuma": [
+  "Hece kartlarını sıraya dizer",
+  "İki heceyi birleştirerek sözcüğü okur",
+  "İki ve üç heceli sözcükleri karışık listeden okur"
+ ],
+ "1|3–4 sözcüklü basit cümleleri anlamlı biçimde okuma": [
+  "Cümledeki sözcükleri sırayla gösterir",
+  "Üç sözcüğü anlamlı bir bütün olarak okur",
+  "Dört sözcüklü cümleyi okuyup anlamına uygun resmi seçer"
+ ],
+ "1|Kısa 20–30 kelimelik metni okuma": [
+  "Metindeki tanıdık sözcükleri okur",
+  "İki satırı yerini kaybetmeden izler",
+  "Kısa metni sözcük atlamadan baştan sona okur"
+ ],
+ "1|Dinlediği 3 cümlelik öykünün olaylarını sıraya dizme": [
+  "İlk cümlenin görselini seçer",
+  "Son olayı belirler",
+  "Üç olayı dinlediği sırada dizer"
+ ],
+ "1|Resimden hareketle öykü konusunu tahmin etme": [
+  "Resimdeki kişi ve yeri gösterir",
+  "Olası bir olay söyler",
+  "Tahminine dayanak olan ayrıntıyı gösterir"
+ ],
+ "1|Kısa metinde Kim/Ne/Nerede sorularını yanıtlama": [
+  "Metinde adı geçen kişiyi bulur",
+  "Kişinin yaptığı işi belirtir",
+  "Yeni metinde kişi, olay ve yer sorularını yanıtlar"
+ ],
+ "1|Kısa cümleyi uygun resimli kartla eşleştirme": [
+  "Cümledeki varlığı gösterir",
+  "Eyleme uygun resmi seçer",
+  "Yalnız bir ayrıntısı değişen iki resimden cümleye uyanı bulur"
+ ],
+ "1|Cümle yazarken sözcükler arasında bir parmak boşluk bırakma": [
+  "Yazı örneğinde sözcük aralarını işaretler",
+  "İki sözcük arasına bir parmak boşluk koyar",
+  "Cümleyi yazıp bütün sözcük aralarını denetler"
+ ],
+ "1|Kılavuz çizgili deftere kısa cümle yazma": [
+  "Satırın başlangıcını gösterir",
+  "Sözcüğü kılavuz çizgilere göre yazar",
+  "Kısa cümleyi aynı satır düzenini koruyarak yazar"
+ ],
+ "1|Söylenen 8 iki heceli sözcüğü bakmadan yazma": [
+  "Duyduğu sözcüğü iki heceye ayırır",
+  "Her hecenin seslerini sırayla yazar",
+  "Sekiz sözcüğü model olmadan yazıp örnekle karşılaştırır"
+ ],
+ "1|Cümle başında büyük harf ve sonunda nokta kullanımı": [
+  "İlk sözcüğü gösterir",
+  "Cümleyi büyük harfle başlatır",
+  "Bildirme cümlesinin sonuna nokta ekleyip başlangıcı denetler"
+ ],
+ "1|Sınıf içi konuşmada söz alarak dinleme kuralına uyma": [
+  "Konuşanın sözünü bitirmesini bekler",
+  "Belirlenen işaretle söz ister",
+  "Sırasında dinlediği konuya uygun katkıda bulunur"
+ ],
+ "1|Görsel destekli kısa metinlerde ana olayı belirleme": [
+  "Resimdeki kişiyi bulur",
+  "Metinde kişinin yaptığı işi gösterir",
+  "Ana olayı anlatan görseli seçip bir cümleyle açıklar"
+ ],
+ "1|1–20 arası doğal sayıları okuma, yazma ve sıralama": [
+  "Sayı kartlarını yirmiye kadar okur",
+  "Söylenen sayıyı yazar",
+  "Karışık kartları küçükten büyüğe dizer"
+ ],
+ "1|20 içinde az-çok, büyük-küçük ve sayı sıralama": [
+  "İki nesne grubunu eşler",
+  "Miktarı fazla olan grubun sayısını seçer",
+  "Üç sayıyı büyüklüklerine göre sıralar"
+ ],
+ "1|11–20 arası sayıları 1 onluk ve birlikler olarak modelleme": [
+  "On nesneyi bir demet yapar",
+  "On birden on dokuza kadar sayıları demet ve birlikle kurar",
+  "Yirmiyi iki onluk ve sıfır birlik olarak gösterir"
+ ],
+ "1|100'e kadar 1'er, 5'er ve 10'ar ritmik sayma": [
+  "Verilen sayıdan başlayıp birer ilerler",
+  "Beşlik grupları sayar",
+  "Yüzlük tabloda beşer ve onar saymayı sürdürür"
+ ],
+ "1|20'ye kadar 2'şer ileri ve 10'dan geriye 1'er ritmik sayma": [
+  "İkişerli grupları oluşturur",
+  "İkişer sayarak yirmiye ulaşır",
+  "Ondan başlayıp birer geriye sayar"
+ ],
+ "1|Toplamı 10 eden sayı ikililerini somut materyalle bulma": [
+  "Onluk çerçeveye verilen sayıda pul koyar",
+  "Boş gözleri sayar",
+  "Onu tamamlayan iki sayıyı toplama olarak yazar"
+ ],
+ "1|Toplamı 20'yi geçmeyen eldesiz toplama": [
+  "İki grubu birleştirir",
+  "Birinci sayının üzerine ikinci sayı kadar sayar",
+  "Toplamı yirmiyi aşmayan işlemi yazıp modelle doğrular"
+ ],
+ "1|10 içinde somut nesneyle verilmeyen toplananı bulma": [
+  "Hedef toplamı nesnelerle kurar",
+  "Bilinen toplanan kadar nesneyi ayırır",
+  "Kalanı boş kutuya yazıp iki grubu yeniden toplar"
+ ],
+ "1|20 içinde onluk bozmadan çıkarma": [
+  "Başlangıç sayısını onluk ve birliklerle gösterir",
+  "İstenen birlikleri çıkarır",
+  "Kalanı yazıp ekleme işlemiyle kontrol eder"
+ ],
+ "1|Aynı 3 sayıyla (ör. 3, 5, 8) toplama ve çıkarma bağı kurma": [
+  "İki grubu birleştirip toplamı yazar",
+  "Toplamdan bir grubu ayırıp kalanı bulur",
+  "Aynı üç sayıyla ilişkili toplama ve çıkarma eşitlikleri kurar"
+ ],
+ "1|20 içinde somut görselle tek adımlı toplama/çıkarma problemi": [
+  "Resimde başlangıç miktarını belirler",
+  "Artma veya azalmaya göre işlem seçer",
+  "İşlemi çözüp sonucu nesne adıyla açıklar"
+ ],
+ "1|Temel geometrik şekilleri köşe/kenarıyla tanıma": [
+  "Düz ve eğri sınırları ayırır",
+  "Çokgenin köşe ve kenarlarını sayar",
+  "Şekli farklı yönlerde gösterildiğinde adıyla eşler"
+ ],
+ "1|Küp, silindir, küre modelleri ve 3'lü şekil örüntüsü kurma": [
+  "Cisimleri günlük nesnelerle eşler",
+  "Küp, küre ve silindiri ayırt eder",
+  "Üç cisimle kurulan diziyi bir tekrar uzatır"
+ ],
+ "1|Standart olmayan birimlerle (karış, adım) ölçme": [
+  "Ölçülecek uçları işaretler",
+  "Aynı birimi aralık bırakmadan tekrarlar",
+  "Sonucu birim adıyla söyleyip yeniden ölçer"
+ ],
+ "1|Tam ve yarım saatleri okuma": [
+  "Akrep ve yelkovanı gösterir",
+  "Tam saati model üzerinde kurar",
+  "Yarım saati okuyup günlük etkinlikle eşler"
+ ],
+ "1|1, 5, 10 ve 20 TL banknot/madeni paraları tanıma": [
+  "Temsili paraların değerini gösterir",
+  "Aynı değerleri eşler",
+  "Listelenen fiyat için uygun tek parayı seçer"
+ ],
+ "1|Nesne grafiği ve basit çetele tablosu okuma": [
+  "Grafikte her simgenin karşılığını gösterir",
+  "Bir gruptaki nesneleri çeteleye aktarır",
+  "İki grubun sayısını karşılaştırır"
+ ],
+ "1|Şekil ve renk örüntülerinde eksik öğeyi bulma": [
+  "Tekrarlayan renk ve şekil grubunu bulur",
+  "Boşluktan önceki ve sonraki öğeyi karşılaştırır",
+  "Eksik parçayı ekleyip kuralı yeni bir tekrarla gösterir"
+ ],
+ "2|40–60 kelimelik metni noktalama işaretleriyle okuma": [
+  "Durak işaretlerini metinde bulur",
+  "Virgül ve noktada farklı sürelerde durur",
+  "Metni soru ve ünlem tonlarını da gözeterek okur"
+ ],
+ "2|45–60 kelimelik öyküyü dakikada en az 45 kelime ve %90 doğrulukla okuma": [
+  "Zorlandığı sözcükleri okuma öncesinde çalışır",
+  "Bir paragrafı okuyup hatalı sözcüklerini düzeltir",
+  "Yeni öyküde doğru okuduğu sözcük sayısını ve süreyi kaydeder"
+ ],
+ "2|Metnin başlığı ve görselinden olay tahmini yapma": [
+  "Başlıktan bir konu önerir",
+  "Görselden tahminini destekleyen ayrıntı seçer",
+  "Okuma sonunda tahminiyle olayı karşılaştırır"
+ ],
+ "2|5N1K sorularıyla açık bilgiyi bulma": [
+  "Soru sözcüğünü işaretler",
+  "Yanıtın bulunduğu cümleyi seçer",
+  "Altı soru türüne metindeki açık bilgilerle yanıt verir"
+ ],
+ "2|Metindeki olayları oluş sırasına koyma": [
+  "Olay bildiren cümleleri seçer",
+  "Başlangıç ve bitişi gösterir",
+  "Ara olayları zaman ifadelerine göre sıralar"
+ ],
+ "2|Okuduğu kısa öyküde yer, zaman, kişi ve ana olayı belirleme": [
+  "Kişi ve yer adlarını işaretler",
+  "Zamanı gösteren sözü bulur",
+  "Öykü haritasında ana olayı kişi, yer ve zamanla ilişkilendirir"
+ ],
+ "2|Dinlediği metni kendi cümlesiyle 2 cümlede özetleme": [
+  "Dinlediği metnin konusunu söyler",
+  "İki önemli bilgiyi ayırır",
+  "Ayrıntıları çıkartıp iki cümleyle özetler"
+ ],
+ "2|İlk harfi farklı 5 sözcüğü alfabetik sıraya dizme": [
+  "Her sözcüğün ilk harfini işaretler",
+  "Harfleri alfabe şeridinde bulur",
+  "Beş sözcüğü şerit olmadan sıraya dizer"
+ ],
+ "2|Zıt ve eş anlamlı temel sözcükleri eşleştirme": [
+  "Anlamı benzer iki sözcüğü eşler",
+  "Karşıt anlamlı çifti gösterir",
+  "Yeni çiftleri eş ve zıt anlamlı olarak gruplar"
+ ],
+ "2|Metinde geçen 4 yeni sözcüğün anlamını resim ve cümleden tahmin etme": [
+  "Bilinmeyen sözcüğü cümlede bulur",
+  "Görsel ve komşu sözcüklerden anlam önerir",
+  "Dört tahminini sözlük veya örnek cümleyle denetler"
+ ],
+ "2|Satıra sığmayan 2–3 heceli sözcükleri kısa çizgiyle doğru bölme": [
+  "Sözcüğü hecelerine ayırır",
+  "Satıra sığan son tam heceyi belirler",
+  "Tek harfi yalnız bırakmadan kısa çizgiyle alt satıra geçer"
+ ],
+ "2|Özel adların yazımı ve hece bölme kuralı": [
+  "Özel adı tür adından ayırır",
+  "Özel adı büyük harfle başlatır",
+  "Satır sonunda bölünen sözcüğü hece sınırı yönünden denetler"
+ ],
+ "2|Soru işareti, ünlem ve kesme işaretini doğru kullanma": [
+  "Soru ve duygu cümlesini ayırt eder",
+  "Sona soru veya ünlem işareti koyar",
+  "Kişi adına gelen çekim ekini kesmeyle ayırır"
+ ],
+ "2|Soru anlamı katan 'mı/mi/mu/mü' ekini sözcükten ayrı yazma": [
+  "Soru bildiren bölümü gösterir",
+  "Son ünlüye uygun soru ekini seçer",
+  "Dört biçimi yeni cümlelerde önceki sözcükten ayrı yazar"
+ ],
+ "2|Büyük harf ve nokta kullanarak 3 cümle yazma": [
+  "Bir düşünceyi tam cümleyle yazar",
+  "İkinci cümleyi büyük harfle başlatır",
+  "Üç bildirme cümlesini büyük harf ve nokta açısından denetler"
+ ],
+ "2|Verilen şablona uygun 3 maddelik kısa kutlama/davetiye notu yazma": [
+  "Notun kime yazılacağını belirler",
+  "Etkinliğin yerini ve zamanını doldurur",
+  "Üç bölümü tamamlayıp daveti arkadaşına okur"
+ ],
+ "2|Verilen 3 sıralı görselle kısa hikâye oluşturma": [
+  "Her resim için bir eylem söyler",
+  "Olayları önce, sonra ve sonunda ile bağlar",
+  "Üç görselle tutarlı bir öykü yazıp başlık ekler"
+ ],
+ "2|100 içinde iki sayıyı karşılaştırma ve en yakın onluğa yuvarlama": [
+  "İki sayının önce onluklarını sonra birliklerini karşılaştırır",
+  "Komşu onlukları sayı doğrusunda gösterir",
+  "Birler basamağını kullanarak en yakın onluğa yuvarlar"
+ ],
+ "2|100 içinde 2'şer, 3'er, 4'er ve 5'er ritmik sayma": [
+  "Seçilen artış kadar nesne ekler",
+  "İkişer ve beşer saymadaki boşlukları doldurur",
+  "Üçer ve dörder dizileri yüzü geçmeden sürdürür"
+ ],
+ "2|İki basamaklı eldeli toplama işlemi": [
+  "Birlikleri toplayıp onluk oluşturur",
+  "Yeni onluğu onluk sütununa taşır",
+  "Toplamı hesaplayıp bloklarla doğrular"
+ ],
+ "2|İki basamaklı sayıya 10'un katlarını (10, 20, 30) zihinden ekleme": [
+  "İki basamaklı sayının onluklarını belirtir",
+  "Birlikleri koruyarak bir onluk ekler",
+  "Yirmi ve otuz eklediğinde sonucu zihinden söyler"
+ ],
+ "2|İki basamaklı onluk bozarak çıkarma": [
+  "Birliklerin yetmediğini modelde gösterir",
+  "Bir onluğu on birliğe dönüştürür",
+  "Çıkarma sonucunu toplama ile denetler"
+ ],
+ "2|50 içinde basit toplama ve çıkarma işleminde verilmeyeni bulma": [
+  "Eşitlikte boş kutunun yerini gösterir",
+  "Eksik bileşeni bulmak için ters işlemi seçer",
+  "Bulduğu sayıyı kutuya yazıp eşitliği sınar"
+ ],
+ "2|Tekrarlı toplama olarak 2, 3, 4 ve 5'lerle çarpma": [
+  "Eşit büyüklükte gruplar kurar",
+  "Grupları tekrarlı toplam olarak yazar",
+  "Aynı durumu çarpma eşitliğiyle gösterir"
+ ],
+ "2|0 ve 1 ile çarpmanın etkisini somut gruplarla gösterme": [
+  "Boş gruplardaki toplamı gösterir",
+  "Tek elemanlı grupların toplamını bulur",
+  "Aynı sayının sıfır ve bir ile çarpımını karşılaştırır"
+ ],
+ "2|Eşit paylaştırma ve gruplama olarak bölme": [
+  "Nesneleri kaplara eşit dağıtır",
+  "Sabit sayıda nesne içeren gruplar oluşturur",
+  "İki modelde bölümün neyi gösterdiğini açıklar"
+ ],
+ "2|Tek işlemli toplama-çıkarma günlük problemi": [
+  "Verilen ve istenen miktarı işaretler",
+  "Artma veya azalma durumunu çizerek işlemi seçer",
+  "Sonucu hesaplayıp soruya bir cümleyle yanıt verir"
+ ],
+ "2|2, 3, 4 ve 5'lerle tek adımlı çarpma veya paylaştırma problemi": [
+  "Eşit grup sayısını ve grup büyüklüğünü belirler",
+  "Toplamı veya payı bulmak için işlem seçer",
+  "Çözümü nesnelerle yeniden gösterir"
+ ],
+ "2|Bütün, yarım ve çeyrek ilişkisini modelleme": [
+  "Bütünü iki eş parçaya böler",
+  "Her yarımı yeniden iki eş parçaya ayırır",
+  "İki çeyreğin bir yarıma denk olduğunu gösterir"
+ ],
+ "2|Küp, prizma, silindir, koni ve küreyi yuvarlanma/yüzeyine göre ayırma": [
+  "Cisimlerde düz ve eğri yüzeyleri bulur",
+  "Farklı konumlarda yuvarlanmayı gözler",
+  "Beş cismi yüzey ve hareket özelliklerine göre ayırır"
+ ],
+ "2|Basit şekillerde simetri doğrusu ve örüntü": [
+  "Katlandığında örtüşen yarıları belirler",
+  "Kat izini simetri doğrusu olarak çizer",
+  "Örüntüde eksik simetrik parçayı tamamlar"
+ ],
+ "2|Santimetre/metre ile uzunluk ve kilogram ile tartma": [
+  "Uzunluk ve kütle için uygun aracı seçer",
+  "Nesnenin uzunluğunu santimetre veya metreyle belirtir",
+  "Terazide okuduğu kütleyi kilogramla kaydeder"
+ ],
+ "2|Kuruş-TL temel hesabı ve çeyrek saat okuma": [
+  "Bir lirayı temsili kuruşlarla oluşturur",
+  "Fiyatı lira ve kuruş olarak okur",
+  "Alışveriş senaryosunda saati çeyrek geçe veya kala olarak belirtir"
+ ],
+ "2|Verilen 3 kategorili çetele tablosundan 4 soruyu yanıtlama": [
+  "Üç kategorinin çetelelerini sayar",
+  "En sık ve en az görülen grubu belirler",
+  "Dört sorunun yanıtını tablodaki sayılarla gösterir"
+ ],
+ "oe1|Aynı nesne, renk ve şekilleri bire bir eşleştirme": [
+  "Özdeş nesneyi iki seçenekten bulur",
+  "Aynı renkli parçaları çiftler",
+  "Karışık şekilleri birer eşle tamamlar"
+ ],
+ "oe1|Büyük-küçük, dolu-boş, açık-kapalı ayrımı": [
+  "Büyük ve küçük nesneyi ayırt eder",
+  "Dolu ve boş kabı gösterir",
+  "Açık ve kapalı nesneyi söylenen özelliğe göre seçer"
+ ],
+ "oe1|Gerçek nesneyi fotoğrafı ve basit piktogramıyla eşleştirme": [
+  "Nesneyi kendi fotoğrafının yanına koyar",
+  "Fotoğrafla sade simgeyi eşler",
+  "Simgeyi görünce ilgili nesneyi seçer"
+ ],
+ "oe1|1–5 arası nesneleri dokunarak sayma ve verme": [
+  "Her nesneye bir kez dokunur",
+  "Dokunurken sayıları sırayla söyler veya gösterir",
+  "İstenen miktarı ayırıp sayarak kontrol eder"
+ ],
+ "oe1|1–5 arası rakamları adı söylendiğinde gösterme ve eşleştirme": [
+  "Aynı rakam kartlarını eşler",
+  "Adı söylenen rakamı iki seçenekten seçer",
+  "Karışık beş kart arasından isteneni gösterir"
+ ],
+ "oe1|Kendi adını ve fotoğrafını dolap/etiketten tanıma": [
+  "Kendi etiketini örnek kartla eşler",
+  "İki dolap arasından kendininkini bulur",
+  "Etiketlerin yeri değiştiğinde kendi kartını tanır"
+ ],
+ "oe1|Tuvalet, çıkış ve tehlike piktogramlarını tanıma": [
+  "İki aynı levhayı eşler",
+  "Tuvalet ve çıkış simgelerini örnek plana yerleştirir",
+  "Tehlike simgesini gösterip yetişkinden yardım ister"
+ ],
+ "oe1|İçinde-dışında ve üstünde-altında yönergelerini uygulama": [
+  "Nesneyi kutunun içine koyar",
+  "Dışına ve üstüne koyma yönergelerini ayırır",
+  "Yeni nesneyle dört konum yönergesini uygular"
+ ],
+ "oe1|İki renkli veya iki nesneli diziyi devam ettirme": [
+  "İki nesneyi modele göre dizer",
+  "Sıradaki rengi iki seçenekten bulur",
+  "Diziyi iki tekrar bağımsız sürdürür"
+ ],
+ "oe1|6–10 arası nesneleri dokunarak sayma ve isteneni verme": [
+  "Altı nesneyi dokunarak sayar",
+  "Yedi ile on arasındaki grupta saydıklarını ayırır",
+  "İstenen sayıda nesneyi verip tekrar sayar"
+ ],
+ "oe1|Kendi adının baş harfini noktalı şablonda çizme": [
+  "Ad kartındaki ilk harfi gösterir",
+  "Başlangıç noktasını bulur",
+  "Noktaları yön sırasıyla birleştirip harfi tamamlar"
+ ],
+ "oe1|Kendi adını büyük puntolu modelin altına bakarak yazma": [
+  "Modeldeki harfleri sırayla gösterir",
+  "İlk harfi modelin altına yazar",
+  "Adını tamamlayıp harf sırasını modelle denetler"
+ ],
+ "oe2|Çıkış, acil, girilmez, kadın/erkek, açık/kapalı levhaları okuma": [
+  "Açık ve kapalı levhalarını ayırır",
+  "Giriş kısıtı ve çıkış bildiren levhaları eşler",
+  "Örnek bina planında istenen alanı levhasından bulur"
+ ],
+ "oe2|Adını çizgi içine düzenli yazma ve basit form işaretleme": [
+  "Formdaki ad satırını gösterir",
+  "Örnek adı çizgi içine yazar",
+  "İstenen seçeneğin kutusunu işaretler"
+ ],
+ "oe2|Ad-soyad, okul adı ve telefon numarasını bakarak/bağımsız yazma": [
+  "Kurgusal bilgi kartında ad ve soyadı gösterir",
+  "Örnek okul adını doğru alana aktarır",
+  "Temsili numarayı basamak sırasını koruyarak yazar"
+ ],
+ "oe2|Kendi ders programından o günkü dersleri ve araçları bulma": [
+  "Programda bugünün sütununu bulur",
+  "Dersleri sırayla gösterir",
+  "Her ders için uygun aracı seçer"
+ ],
+ "oe2|Kantin fiyat listesinden istediği ürünü bulma": [
+  "Ürünün resmini adıyla eşler",
+  "Listede ürün satırını bulur",
+  "Aynı satırdaki fiyatı gösterir"
+ ],
+ "oe2|Ürün ambalajında son kullanma tarihi ve fiyat okuma": [
+  "Örnek ambalajdaki tarih alanını bulur",
+  "Tarihin gün, ay ve yılını okur",
+  "Fiyat etiketini tarihten ayırıp tutarı söyler"
+ ],
+ "oe2|Son kullanma tarihi geçmiş ürünü örnek ambalajdan ayırt etme": [
+  "Örnek etikette son kullanma tarihini bulur",
+  "Referans tarihle yıl, ay ve günü karşılaştırır",
+  "Tarihi geçmiş örnekleri ayrı kutuya koyar"
+ ],
+ "oe2|2–3 kelimelik günlük not veya kısa mesaj okuma": [
+  "Notun ana sözcüğünü tanır",
+  "İki sözcüklü notu resimle eşler",
+  "Üç sözcüklü mesajın istediği eylemi gösterir"
+ ],
+ "oe2|2–3 kelimelik hazır şablonla kısa bilgilendirme notu yazma": [
+  "Notun amacına uygun şablonu seçer",
+  "Eksik sözcüğü seçeneklerden tamamlar",
+  "Yeni durum için kısa notu yazıp okur"
+ ],
+ "oe2|Hastane veya okul kat panosundan ilgili odayı bulma": [
+  "Panoda oda adını bulur",
+  "İlgili kat numarasını gösterir",
+  "Örnek planda kat ve oda bilgisini eşler"
+ ],
+ "oe2|3–4 maddelik resimli-yazılı tarifi sırasıyla izleme": [
+  "İlk işlem kartını seçer",
+  "Sonraki iki görseli yazıyla eşler",
+  "Canlandırmada adımları tamamladıkça işaretler"
+ ],
+ "oe2|Örnek fişte mağaza adı, tarih ve toplam tutarı gösterme": [
+  "Fişin üstünde mağaza adını bulur",
+  "Tarihi saatten ayırır",
+  "Ürün fiyatları arasından genel toplamı gösterir"
+ ],
+ "oe2|Tüm madeni ve kâğıt paraları (5–200 TL) tanıma": [
+  "Temsili madeni ve kâğıt paraları ayırır",
+  "Aynı değerleri eşler",
+  "İstenen parayı üzerindeki sayıya göre seçer"
+ ],
+ "oe2|10, 20, 50 ve 100 TL tutarlarını farklı banknotlarla oluşturma": [
+  "On lirayı iki beşlik ile kurar",
+  "Yirmi ve elli lira için farklı banknotları toplar",
+  "Yüz lirayı iki farklı yolla oluşturur"
+ ],
+ "oe2|Bir ürünün fiyatına yetecek parayı verme (bir üst banknot)": [
+  "Fiyatı okur",
+  "Fiyatın altında kalan banknotları eler",
+  "Yeterli olan en küçük banknotu seçer"
+ ],
+ "oe2|100 TL altındaki alışverişte hesap makinesiyle para üstü bulma": [
+  "Ödenen tutarı hesap makinesine girer",
+  "Fiyatı ödenen tutardan çıkarır",
+  "Para üstünü fiyatla toplayıp ödemeyi doğrular"
+ ],
+ "oe2|Hesap makinesiyle basit toplama-çıkarma yapma": [
+  "Sayı tuşlarıyla örnek tutarı girer",
+  "Artış için artı, azalış için eksi tuşunu seçer",
+  "İkinci tutarı girip sonucu okur"
+ ],
+ "oe2|İki ürün etiketinden daha ucuz ve daha pahalı olanı seçme": [
+  "İki ürünün fiyat etiketlerini bulur",
+  "Aynı para birimindeki tutarları karşılaştırır",
+  "Daha ucuz ve pahalı ürünü farklı sırada da gösterir"
+ ],
+ "oe2|Dijital ve analog saatte tam ve yarım saatleri okuma": [
+  "Analog saatte tam saati gösterir",
+  "Yarım saati dijital gösterimle eşler",
+  "İki saat türünde aynı zamanı kurar"
+ ],
+ "oe2|Dijital saatte 15 ve 45 dakikaları okuma ve süre tahmini": [
+  "Dakika bölümünü saat bölümünden ayırır",
+  "On beş ve kırk beş dakikayı okur",
+  "İki örnek saat arasındaki süreyi tahmin edip kontrol eder"
+ ],
+ "oe2|Haftanın günleri, aylar ve bugünün tarihini bulma": [
+  "Haftanın günlerini sıralar",
+  "İçinde bulunulan ayı takvimde bulur",
+  "Bugünün tarihini gün, ay ve yıl olarak gösterir"
+ ],
+ "oe2|Takvimde dünün, bugünün ve yarının gün/tarihini gösterme": [
+  "Bugünü takvimde işaretler",
+  "Bir önceki ve sonraki günü gösterir",
+  "Hafta değişiminde dün ve yarının tarihini bulur"
+ ],
+ "oe2|Bardak, kaşık ve basit ağırlık (yarım/1 kg) tahmini": [
+  "Bardak ve kaşıktan uygun ölçüyü seçer",
+  "Yarım ve bir kilogramlık örnekleri karşılaştırır",
+  "Yeni bir paketin kütlesini tahmin edip tartıyla denetler"
+ ],
+ "oe2|Cetvel veya mezura ile 30 cm'ye kadar nesne ölçme": [
+  "Cetvelde sıfır çizgisini gösterir",
+  "Nesnenin ucunu sıfıra hizalar",
+  "Diğer uçtaki değeri santimetre olarak kaydeder"
+ ]
+,
  "0|Günlük sınıf nesnelerini işaret ederek veya sözle adlandırma": [
   "Sınıf nesnesini aynı nesneyle eşler",
   "Söylenen nesneyi iki seçenekten gösterir",
