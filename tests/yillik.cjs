@@ -1,6 +1,6 @@
 const {JSDOM}=require('jsdom'),fs=require('fs'),assert=require('assert/strict');
 const w=new JSDOM(fs.readFileSync('rehberlik-servisi-2.html','utf8'),{url:'https://example.org',runScripts:'outside-only'}).window;
-w.TextEncoder=TextEncoder;
+w.TextEncoder=TextEncoder;w.URL.createObjectURL=()=>'blob:test';w.URL.revokeObjectURL=()=>{};
 w.eval(fs.readFileSync('kr-docx.js','utf8'));
 w.eval(fs.readFileSync('kr-yillik.js','utf8'));
 const g=id=>w.document.getElementById('ar'+id);
