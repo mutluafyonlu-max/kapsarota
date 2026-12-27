@@ -77,7 +77,7 @@ const server=http.createServer((req,res)=>{
      }
    }
    if(!old){
-     for(const [path,count] of [["bep-dosyasi-ornekleri.html",4],["sinif-rehberlik-etkinlikleri.html",4],["bilsem-yeni-nesil-atolye.html",6],["lgs-haftalik-calisma-programi.html",7]]){
+     for(const [path,count] of [["bep-dosyasi-ornekleri.html",10],["sinif-rehberlik-etkinlikleri.html",4],["bilsem-yeni-nesil-atolye.html",6],["lgs-haftalik-calisma-programi.html",7]]){
        await page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
        await page.locator('.kr-jump').click({timeout:6000});
        assert.equal(await page.locator('.kr-example').count(),count);
@@ -91,6 +91,31 @@ const server=http.createServer((req,res)=>{
        assert.deepEqual(await page.evaluate(()=>window.printed),[count,0]);
        await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
        assert.equal(await page.locator('#kr-copy').count(),0);
+       if(count===4){
+         for(let i=0;i<4;i++){
+           const [file]=await Promise.all([page.waitForEvent('download',{timeout:9000}),page.locator('[data-sheet]').nth(i).click({timeout:7000})]);
+           const filename=await file.path();
+           execFileSync('python3',['-c',`import sys,zipfile,xml.etree.ElementTree as ET
+with zipfile.ZipFile(sys.argv[1]) as z:
+ assert z.testzip() is None
+ txt=''.join(ET.fromstring(z.read('word/document.xml')).itertext())
+ assert 'KapsaRota' in txt and '4. ' in txt and 'sınıf' in txt`,filename]);
+           console.log('Verified Word',file.suggestedFilename());
+         }
+       }
+       if(count===6){
+         assert.equal(await page.locator('.q-card').count(),36);
+         assert.equal(await page.locator('.q-card svg').count(),18);
+         await page.locator('[data-c="uzamsal"]').click();
+         assert.equal(await page.locator('.q-card').count(),16);
+         await page.locator('#yeni-sorular').click();
+         for(const [i,ans] of [2,1,0,3,1,2,1,2,0,3,1,2].entries()){
+           const id='#soru-'+(25+i);
+           await page.locator(id+' button[data-i="'+ans+'"]').click({timeout:6000});
+           assert.equal(await page.locator(id+' .opt.ok').count(),1);
+         }
+         assert.match(await page.locator('#scoreTxt').innerText(),/Doğru: 12/);
+       }
        console.log('KR_PACK',path,count);
      }
    }
