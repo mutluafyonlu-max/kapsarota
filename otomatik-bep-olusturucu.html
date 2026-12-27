@@ -1232,6 +1232,235 @@ if(rImp) rImp.addEventListener('change',ev=>{
 });
 renderRoster();
 
+// Yerel öğretim önerileri. Dizideki puan sırası ve program kodları değişmez.
+const krLocalSteps={
+ "0|Günlük sınıf nesnelerini işaret ederek veya sözle adlandırma": [
+  "Sınıf nesnesini aynı nesneyle eşler",
+  "Söylenen nesneyi iki seçenekten gösterir",
+  "Farklı bir ortamda nesneyi sözle veya işaretle tanıtır"
+ ],
+ "0|“Neden/Nasıl?” soruları üretme ve keşif": [
+  "İki nesnenin farkını gösterir",
+  "Seçtiği nesne hakkında bir merak sorusu sorar",
+  "Soruyu çizim veya denemeyle araştırıp sonucunu gösterir"
+ ],
+ "1|0–10 arası rakamları okuma, yazma ve nesneyle eşleştirme": [
+  "Sıfır için boş grubu seçer",
+  "Gösterilen rakam kadar nesne ayırır",
+  "Yeni nesne grubunu sayıp rakamını okur ve yazar"
+ ],
+ "1|Merak odaklı özgün araştırma sorusu yazma": [
+  "Bahçede ilgisini çeken bir canlıyı çizer",
+  "Canlının gözlenebilen bir özelliğini belirtir",
+  "Resmin altına gözlemle yanıtlanabilecek bir soru yazar veya yazdırır"
+ ],
+ "2|İki basamaklı sayıları onluk-birlik olarak çözümleme": [
+  "On çubuğu tek demet yapar",
+  "İki basamaklı sayıyı demet ve tek çubuklarla kurar",
+  "Birliği sıfır olan sayılar dâhil yeni sayıları çözümler"
+ ],
+ "2|Merak odaklı özgün araştırma sorusu yazma": [
+  "İki yüzeyde kayan oyuncağı gözler",
+  "Değişen özelliği ve ölçülebilecek mesafeyi belirtir",
+  "Yüzey ile kayma uzaklığını ilişkilendiren sorusunu yazar"
+ ],
+ "3|Üç basamaklı doğal sayıları okuma, yazma ve yuvarlama": [
+  "Yüzlük onluk ve birlikleri modeller",
+  "Modeli üç basamaklı sayı olarak yazıp okur",
+  "Sayı doğrusunda en yakın onluğu seçip kararını açıklar"
+ ],
+ "3|Merak odaklı özgün araştırma sorusu yazma": [
+  "Gölge boyunu ölçmek için birim seçer",
+  "Aynı cismin iki farklı saatteki gölgesini kaydeder",
+  "Saat ile gölge boyunu ilişkilendiren sorusunu ve ölçüm planını sunar"
+ ],
+ "4|4, 5 ve 6 basamaklı sayıları bölüklerine göre okuma": [
+  "Dört basamaklı sayıyı sağdan üçlü ayırır",
+  "Beş basamaklı sayıda binler ve birler bölüğünü okur",
+  "İçinde sıfır bulunan altı basamaklı yeni sayıyı okur"
+ ],
+ "4|Merak odaklı özgün araştırma sorusu yazma": [
+  "İki kâğıt köprü modeli çizer",
+  "Aynı kalacak malzeme ve açıklığı tanımlar",
+  "Katlama biçimi ile taşıma kapasitesini ilişkilendiren araştırma sorusunu yazar"
+ ],
+ "5|Çok basamaklı doğal sayılar ve dört işlem": [
+  "Sayıyı sağdan üçlü bölüklere ayırıp okur",
+  "Bir alışveriş probleminde gerekli işlemleri sıraya koyar",
+  "Dört işlem içeren yeni problem setini çözüp tahminle kontrol eder"
+ ],
+ "5|Test edilebilir bilimsel soru ve hipotez kurma": [
+  "Kâğıt pervanenin düşüş süresini ölçer",
+  "Kanat boyu dışında sabit tutulacak koşulları listeler",
+  "Kanat boyuna ilişkin sorusunu ve süre tahminini üç denemeyle sınar"
+ ],
+ "6|İşlem önceliği, üslü ifadeler ve bölünebilme": [
+  "Tekrarlı çarpımı üslü yazar",
+  "Parantez ve üs içeren ifadede işlem sırasını gösterir",
+  "Sonucu hesaplar ve ikiye ya da üçe bölünebilirliğini gerekçelendirir"
+ ],
+ "6|Test edilebilir bilimsel soru ve hipotez kurma": [
+  "Filizlenme için gözlenebilir belirti tanımlar",
+  "Su miktarı değişirken diğer koşulları sabit tutan düzenek çizer",
+  "Su miktarı ve filizlenme oranına ilişkin hipotezini veri tablosuyla karşılaştırır"
+ ],
+ "7|Tam sayılarla toplama, çıkarma, çarpma ve bölme": [
+  "Sayı doğrusunda zıt işaretli sayıları toplar ve çıkarır",
+  "Çarpma ve bölmede sonucun işaretini belirler",
+  "Yeni tam sayı işlemlerini çözer ve ters işlemle doğrular"
+ ],
+ "7|Test edilebilir bilimsel soru ve hipotez kurma": [
+  "Eğim ve hareket süresi için ölçü birimlerini belirler",
+  "Tek değişkenli bir rampa deneyi tasarlar",
+  "Hipotezini tekrarlı ölçümlerin ortalamasıyla karşılaştırıp sapmaları tartışır"
+ ],
+ "8|EBOB-EKOK temeli ve temel üslü ifade kuralları": [
+  "İki sayıyı asal çarpanlarına ayırır",
+  "Ortak ve farklı çarpanların üslerinden EBOB ve EKOK hesaplar",
+  "Yeni gruplama veya zamanlama probleminde doğru yöntemi gerekçelendirir"
+ ],
+ "8|Test edilebilir bilimsel soru ve hipotez kurma": [
+  "Farklı yalıtım malzemeleri için ısı kaybı göstergesi seçer",
+  "Kontrol grubunu ve ölçüm aralıklarını tanımlar",
+  "Hipotezini sıcaklık grafiğiyle sınayıp alternatif açıklama önerir"
+ ],
+ "9|Önerme doğruluk değeri ve temel küme işlemleri": [
+  "Bir ifadenin önerme olup olmadığını ayırır",
+  "Venn şemasında birleşim ve kesişimi gösterir",
+  "Bir elemanın verilen kümeye üyeliğini belirten önermenin doğruluğunu açıklar"
+ ],
+ "9|Literatür taramasıyla özgün araştırma tasarımı": [
+  "Kentte ışık kirliliği üzerine iki kaynağın araştırma sorularını çıkarır",
+  "İncelenmemiş bir yer veya zaman aralığı belirler",
+  "Kaynaklara atıfla yerel gözlem sorusunu ve veri toplama yolunu yazar"
+ ],
+ "10|Temel sayma ilkesi ve basit olasılık hesabı": [
+  "Olası sonuçları ağaç şemasıyla listeler",
+  "Çarpma kuralıyla sonuç sayısını doğrular",
+  "Eş olasılıklı bir deneyde istenen durum sayısını tüm durumlara oranlar"
+ ],
+ "10|Literatür taramasıyla özgün araştırma tasarımı": [
+  "Gıda israfı çalışmalarındaki ölçüm birimlerini karşılaştırır",
+  "İki çalışmanın örneklem sınırlarını belirler",
+  "Açık toplu verilerle sınanabilecek yeni bir araştırma problemi tasarlar"
+ ],
+ "11|Derece-radyan dönüşümü yapıp 360°'den büyük veya negatif açıların esas ölçüsünü bulma": [
+  "Birim çemberde yön ve tam turu gösterir",
+  "Dereceyi radyana ve radyanı dereceye çevirir",
+  "Negatif ve bir turu aşan açıların esas ölçüsünü bulup çemberde gösterir"
+ ],
+ "11|Literatür taramasıyla özgün araştırma tasarımı": [
+  "Yenilenebilir enerji tahminlerinde kullanılan iki yöntemi karşılaştırır",
+  "Modellerin farklılaştığı bir varsayımı seçer",
+  "Bu varsayımı açık veriyle sınayacak problem ve hata ölçütü önerir"
+ ],
+ "12|Sayı kümeleri, bölünebilme ve temel işlemler": [
+  "Sayıyı ait olduğu en dar sayı kümesine yerleştirir",
+  "Bir tam sayının verilen bölenlere uygunluğunu açıklar",
+  "Birden çok işlem içeren soruda sonucu hesaplar ve örnekle doğrular"
+ ],
+ "12|Literatür taramasıyla özgün araştırma tasarımı": [
+  "Bir araştırma alanında üç kaynağın bulgularını kanıt tablosunda toplar",
+  "Çelişen sonuçlara olası yöntem açıklaması getirir",
+  "Çelişkiyi araştıracak özgün soruyu kapsam ve sınırlılıklarıyla savunur"
+ ],
+ "*|Sınıf/bireysel etkinlik çizelgesinde biten etkinliğin kartını çıkarıp 'Bitti' cebine atarak sıradaki etkinliğe geçme": [
+  "Çizelgede biten etkinliği gösterir",
+  "Biten kartı kaldırıp sıradakini seçer",
+  "Gün içinde farklı etkinliklere çizelge yardımıyla geçer"
+ ],
+ "*|Görsel/işitsel olarak sık karıştırılan b–d, p–b, m–n ve ü–ö harflerini çok duyulu (dokunsal-renkli) ipuçlarıyla ayırt etme": [
+  "Hedef harfi aynı biçimli kartla eşler",
+  "Benzer harf çiftlerinden duyduğu sesi seçer",
+  "Karışık harf ve hece kartlarını seslendirir"
+ ],
+ "*|1–6 arası nokta/nesne düzenlerini (zar/domino kalıpları) tek tek parmakla saymadan anında tanıma ve çok/az karşılaştırması yapma": [
+  "Bir ile üç noktalı düzenleri eşler",
+  "Dört ile altı noktayı küçük gruplar hâlinde tanır",
+  "Yeni dizilimdeki miktarı tek tek saymadan belirtir"
+ ],
+ "*|Ders zili çalınca 3 maddelik görsel kartla (masayı boşalt, tek defter/kalem çıkar, çantayı kapat) dikkat dağıtıcıları kaldırma": [
+  "Ders kartında gerekli araçları gösterir",
+  "Gereksiz araçları kaldırıp ilgili defteri açar",
+  "Ders değiştiğinde hazırlık sırasını kendi kontrol eder"
+ ],
+ "*|Güncel bir okul veya çevre problemini Altı Şapka (veri, duygu, risk, fayda, yaratıcı fikir, süreç) perspektifleriyle sistematik analiz etme": [
+  "Okul sorununa ilişkin olguları ve duyguları ayırır",
+  "Riskleri ve yararları farklı bakış açılarından listeler",
+  "Yeni çözümleri gerekçelendirip tartışmayı özetler"
+ ],
+ "*|Karmaşık bir problemi bağımsız alt modüllere ayırıp tekrar eden örüntüleri soyutlayarak adım adım sözde kod (pseudocode) yazma": [
+  "Problemi girdileri ve çıktıları olan parçalara ayırır",
+  "Koşul ile döngünün görevini ayrı örneklerde açıklar",
+  "Parçaları akış şemasında birleştirip sınır durumla test eder"
+ ],
+ "*|Gözlem ve ön okumadan yola çıkarak daraltılmış, test edilebilir ve özgün 1 araştırma sorusu ile doğrulanabilir/yanlışlanabilir hipotez yazma": [
+  "Ön okumadan yanıtsız bir soru çıkarır",
+  "Değişkenleri ve ölçme yolunu belirler",
+  "Hipotezi sınanabilirlik ve kapsam açısından yeniden yazar"
+ ],
+ "*|Canlı model veya natürmort üzerinde ölçüm alma, 5 basamaklı ton skalası (valör) ve ışık-gölge geçişleriyle 3 boyutlu hacim oluşturma": [
+  "Nesnenin temel oranlarını eskizde gösterir",
+  "Işığa göre beş tonluk bir değer skalası kurar",
+  "Tonları kullanarak hacmi ve perspektifi çizimine aktarır"
+ ],
+ "*|Yüksek standart koyma ile 'Hata yaparsam başarısızım' felaketleştirmesi arasındaki farkı kendi 3 akademik/sanatsal durumunda tanımlama": [
+  "Düşünce kartlarında katı beklentileri bulur",
+  "Esnek hedefle hatasızlık beklentisini karşılaştırır",
+  "İki örneği öğrenme odaklı ifadelerle yeniden yazar"
+ ],
+ "oe1|Günlük 15 temel nesneyi adı söylendiğinde gösterme": [
+  "İki tanıdık nesne arasından adı söyleneni seçer",
+  "Nesneyi kullanıldığı etkinlikle eşler",
+  "Farklı görünümlü örneği yeni nesneler arasından gösterir"
+ ],
+ "oe2|Kantin, sınıf veya rehberlikte isteğini açık ifade etme": [
+  "İhtiyacını belirten simge veya sözcüğü seçer",
+  "İsteğini uygun iletişim aracıyla karşısındakine iletir",
+  "Başka bir etkinlikte ihtiyacını yeni bir iletişim ortağına bildirir"
+ ],
+ "oe3|Yıkanan çamaşırları mandalla asma ve kuruyunca katlama": [
+  "Giysiyi mandalla örnek ipe tutturur",
+  "Kuruyan giysiyi mandaldan çıkarıp düz yüzeye serer",
+  "Giysiyi görsel sırayı izleyerek katlar ve yerleştirir"
+ ],
+ "oem|İş yerindeki 10 temel İSG uyarı/yasak levhasını tanıma": [
+  "Atölye krokisinde uyarı işaretlerini bulur",
+  "İşaretleri okulun açıklama kartlarıyla eşler",
+  "Örnek durum için ilgili işareti seçip anlamını açıklar"
+ ],
+ "mtal9|Günlük bir problemi sıralı adımlar ve akış şeması sembolleriyle modelleme": [
+  "Günlük bir görevin başlangıç ve bitişini tanımlar",
+  "Karışık işlem kartlarını sıraya dizer",
+  "Sembollerle akış şeması kurup bir örnek üzerinde izler"
+ ],
+ "mtal10|header, nav, main, section ve footer etiketleriyle erişilebilir sayfa iskeleti": [
+  "Sayfa taslağındaki bölümlerin işlevlerini belirtir",
+  "Başlık ve gezinme alanlarını uygun etiketle kurar",
+  "Ana içerik ve alt bilgiyi ekleyip başlık sırasını denetler"
+ ],
+ "mtal11|Birincil anahtar (PK), veri tipleri ve tablo ilişkileri": [
+  "Kurgusal kitap tablosunda sütunlara veri tipi seçer",
+  "Her kaydı ayıran anahtarı belirler",
+  "Kitap ve yazar tablolarını ilişkilendirip örnek kayıtla sınar"
+ ],
+ "mtal12|Haftalık yapılan işleri düzenli staj defterine kaydetme": [
+  "Örnek haftalık dosyada gerekli alanları belirler",
+  "Kurgusal bir iş gününü görev ve ürün bilgisiyle kaydeder",
+  "Haftalık kayıtlarını tarih sırasına koyup eksikleri kontrol eder"
+ ]
+};
+function krPlanSteps(grade,item,score,kind){
+  const specific=krLocalSteps[grade+'|'+item[1]]||krLocalSteps['*|'+item[1]];
+  const z=kind==='ZEP';
+  const guidance=z?
+    ['','Bir örneği birlikte inceleyin.','İki örneği rehberli sorularla karşılaştırın.','İlk taslağa geri bildirim verip gerekçeli düzeltme isteyin.','Ürünü yeni bir koşula uyarlamasını isteyin.','Bağımsız ürüne alternatif bir yaklaşım geliştirmesini isteyin.']:
+    ['','İlk adımı modelleyin, öğrencinin tepkisini kaydedin.','Modelden sonra aynı adımı daha az ipucuyla deneyin.','Geçici ipucunu azaltıp bağımsız tepkiyi kaydedin.','Yeni araçla bağımsız uygulamayı yoklayın.','Kalıcılığı farklı bir zamanda kontrol edin.'];
+  const steps=specific?specific.map((s,i)=>'KDA '+(i+1)+' · '+s+'.'):[];
+  steps.push('Başlangıç '+score+'/5 · '+guidance[score]);
+  steps.push(z?'Ürün takibi · İlk ve son çalışmada kanıt kullanımı, özgünlük ve gerekçeyi ayrı puanlayın (0 yok, 1 kısmen, 2 tam).':'İzleme · Hedefteki ölçüte göre doğru/deneme sayısını ve ipucu düzeyini kaydedin. Sonraki yoklamada materyali değiştirin.');
+  return steps;
+}
 function renderSkills(){
   if(selectedTargets.length!==scores.length) selectedTargets=scores.map(n=>n>0&&n<=3);
   document.getElementById('bepProgress').textContent=scores.filter(Boolean).length+' / '+currentItems.length+' ölçüm · '+selectedTargets.filter(Boolean).length+' hedef';
@@ -1266,6 +1495,16 @@ function renderSkills(){
     box.addEventListener('change',()=>{selectedTargets[i]=box.checked;renderSkills();onDraftChange(true);});
     decision.append(box,sc?' Hedef olarak ekle':' Ölçülmedi');
     row.querySelector('.skill-text').appendChild(decision);
+    if(sc && selectedTargets[i]){
+      const details=document.createElement('details');
+      const title=document.createElement('summary');
+      const steps=krPlanSteps(gVal,item,sc,typeEl.value);
+      title.textContent=steps.length>2?'3 kısa dönemli amaç ve izleme önerisi':'Puanınıza göre izleme önerisi';
+      title.style.cursor='pointer';
+      details.append(title);
+      for(const step of steps){const line=document.createElement('p');line.textContent=step;details.append(line);}
+      text.append(details);
+    }
     skillList.appendChild(row);
   });
   if(shown===0){
@@ -1324,7 +1563,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const g=gradeEl.value;
   const isTymm=TYMM_GRADES.has(g);
   const levelLabel=getLevelLabel(g);
-  const gradeText=String(g).startsWith('oe')?levelLabel:(g==='0'?'Okul Öncesi (36–72 Ay)':(g+'. Sınıf ('+levelLabel+')'));
+  const gradeText=/^(oe|mtal)/.test(g)?levelLabel:(g==='0'?'Okul Öncesi (36–72 Ay)':(g+'. Sınıf ('+levelLabel+')'));
   const curLabel=isTymm?'Türkiye Yüzyılı Maarif Modeli (TYMM) — sınıf çerçevesi; hedef kodları taslak':'Mevcut MEB Öğretim Programı — sınıf çerçevesi; hedef kodları taslak';
   const diffLabel=pType==='ZEP'?'Farklılaştırma: Zenginleştirme':'Farklılaştırma: Destekleme';
   const code=document.getElementById('bepCode').value.trim()||'ÖĞR-01';
@@ -1349,7 +1588,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     if(!sc) return;
     measured.push({code:tCode,name:it[1],score:sc,weeks:Number(reviewWeeks[i])||0,selected:!!selectedTargets[i]});
     if(sc===5) strengths.push('['+tCode+'] '+it[1]+' (Puan: '+sc+'/5)');
-    if(selectedTargets[i]) targets.push({code:tCode,tag:it[0],name:it[1],desc:it[2],method:it[3],mat:it[4],score:sc,support:sc>=4?'Genelleme ve bağımsız uygulamayı izleme':pType==='ZEP'?(sc<=2?'Rehberli derinleştirme ve mentor desteği':'Yönlendirici soru ve bağımsız proje üretimi'):(sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma')});
+    if(selectedTargets[i]) targets.push({steps:krPlanSteps(g,it,sc,pType),code:tCode,tag:it[0],name:it[1],desc:it[2],method:it[3],mat:it[4],score:sc,support:sc>=4?'Genelleme ve bağımsız uygulamayı izleme':pType==='ZEP'?(sc<=2?'Rehberli derinleştirme ve mentor desteği':'Yönlendirici soru ve bağımsız proje üretimi'):(sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma')});
   });
   lastTitle=year+' '+pType+' Taslağı — '+gradeText+' / '+areaLabel+' ('+code+')';
   const v=id=>document.getElementById(id).value.trim();
@@ -1375,7 +1614,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     const subRange=fmtD(targetDate(first))+' – '+fmtD(targetDate(last));
     const days=last-first+1;
     const matTxt=customMat?customMat+' · '+t.mat:t.mat;
-    return '<tr><td>'+(idx+1)+'</td><td><small style="color:#251d5c;font-weight:800">['+escHtml(t.code)+']</small> <small style="color:#781c50;font-weight:700">'+escHtml(t.tag)+'</small><br><strong>'+escHtml(t.name)+'</strong><br><small>'+escHtml(t.desc)+' (Başlangıç: '+t.score+'/5)</small></td><td>1) '+escHtml(t.support)+' ile uygular.<br>2) Hedefte belirtilen ölçüt ve ipucu düzeyiyle izlenir; yoklama sıklığını uygulayıcı belirler.</td><td>'+escHtml(t.method)+'<br><em>Ölçme &amp; Materyal:</em> '+escHtml(matTxt)+'</td><td>' +days+' takvim günü<br><small>'+escHtml(subRange)+'</small></td><td>'+escHtml(envVal)+'<br><small>'+escHtml(respVal)+'</small></td></tr>';
+    return '<tr><td>'+(idx+1)+'</td><td><small style="color:#251d5c;font-weight:800">['+escHtml(t.code)+']</small> <small style="color:#781c50;font-weight:700">'+escHtml(t.tag)+'</small><br><strong>'+escHtml(t.name)+'</strong><br><small>'+escHtml(t.desc)+' (Başlangıç: '+t.score+'/5)</small></td><td>'+t.steps.map(escHtml).join('<br>')+'</td><td>'+escHtml(t.method)+'<br><em>Ölçme &amp; Materyal:</em> '+escHtml(matTxt)+'</td><td>' +days+' takvim günü<br><small>'+escHtml(subRange)+'</small></td><td>'+escHtml(envVal)+'<br><small>'+escHtml(respVal)+'</small></td></tr>';
   }).join('');
 
   const trackHtml=targets.map((t,idx)=>'<tr><td>'+(idx+1)+'. ['+escHtml(t.code)+'] '+escHtml(t.name)+'</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td>[ ]</td><td></td></tr>').join('');
@@ -1392,7 +1631,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
 
   lastHtml='<div style="text-align:center;border-bottom:2px solid #481332;padding-bottom:10px;margin-bottom:12px"><div style="font-size:12px;font-weight:800;letter-spacing:.06em;color:#481332">'+escHtml(schoolVal)+'</div><h2 style="margin:4px 0 2px">'+escHtml(lastTitle)+'</h2><div style="font-size:12.5px;color:#5d4e63">MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 47) Kapsamında Çalışma Taslağı</div></div>'+ramBlockHtml+'<div class="meta-grid"><div><strong>Program / Yaklaşım:</strong> '+escHtml(pType)+' · '+escHtml(diffLabel)+'</div><div><strong>Müfredat Çerçevesi:</strong> '+escHtml(curLabel)+'</div><div><strong>Profil / Uyarlama:</strong> '+escHtml(diagLabel)+'</div><div><strong>Başlangıç – Bitiş Tarihi:</strong> '+escHtml(dateRange)+'</div><div><strong>Eğitim Ortamı:</strong> '+escHtml(envVal)+'</div><div><strong>Sorumlu Kişi / Birim:</strong> '+escHtml(respVal)+'</div></div><h3>1. Eğitsel Performans Düzeyi</h3><p>'+escHtml(perfText)+'</p><h3>2. '+(isTymm?'TYMM Çerçevesine Göre Taslak, ':'')+'Uzun ve Kısa Dönemli Amaçlar, Farklılaştırma ve Süre</h3><div class="table-scroll"><table><thead><tr><th>#</th><th>'+escHtml(col2Title)+'</th><th>Kısa Dönemli Hedefler (KDA) &amp; Ölçüt</th><th>'+escHtml(col4Title)+'</th><th>Süre &amp; Tarih</th><th>Ortam &amp; Sorumlu</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div><h3>3. Sınıf İçi, Sınav, Destek Eğitim Hizmeti ve Davranış Düzenlemeleri (MEB Md. 20)</h3><p><strong>Sınıf İçi &amp; Sınav Uyarlaması:</strong> '+escHtml(ADAPTS[diagEl.value]||'')+'</p><p><strong>Destek Eğitim Hizmetinin Türü, Süresi ve Sağlayıcısı:</strong> '+escHtml(supportSvc)+' — Sorumlu: '+escHtml(respVal)+'</p><p><strong>Davranış Problemlerini Önleyici / Olumlu Davranış Desteği:</strong> '+escHtml(behavTxt)+'</p><h3>4. Dört Haftalık İzleme Çizelgesi</h3><div class="table-scroll"><table><thead><tr><th>Hedef Beceri / Öğrenme Çıktısı</th><th>1. Hafta</th><th>2. Hafta</th><th>3. Hafta</th><th>4. Hafta</th><th>Karar / Not</th></tr></thead><tbody>'+trackHtml+'</tbody></table></div><div class="table-scroll"><table><thead><tr><th>BEP Birimi Başkanı</th><th>Rehber Öğretmen</th><th>Sınıf / Branş Öğretmeni</th><th>Veli</th></tr></thead><tbody><tr><td style="height:46px">Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>Ad Soyad / İmza</td><td>'+veliSignCell+'</td></tr></tbody></table></div><p style="font-size:12.5px;color:#5d4e63;margin-top:10px"><strong>Dayanak:</strong> MEB Özel Eğitim Hizmetleri Yönetmeliği (Md. 20, 25, 47) ve Türkiye Yüzyılı Maarif Modeli (TYMM) Farklılaştırılmış Öğretim Çerçevesi.</p><h3>5. Kurum İçi Revizyon ve İzleme Kaydı</h3><div class="table-scroll"><table><thead><tr><th>Sürüm</th><th>Tarih</th><th>Yapılan Güncelleme / Kurul Kararı</th><th>Onay</th></tr></thead><tbody><tr><td>1.0</td><td>'+escHtml(fmtDate(startRaw))+'</td><td>İlk taslak oluşturuldu (BEP Geliştirme Birimi incelemesine sunulmak üzere).</td><td></td></tr><tr><td>1.1</td><td></td><td>Ara değerlendirme / hedef revizyonu:</td><td></td></tr></tbody></table></div><p style="font-size:12px;color:#6b1d3d;border:1px solid #e2c8d8;background:#fdf6fa;padding:8px 10px;border-radius:8px;margin-top:10px"><strong>Resmî Uyarı:</strong> Bu belge kurumunuzda yerel olarak üretilmiştir; BEP Geliştirme Birimi incelemesi ve okul müdürü onayı ile resmîleştirilir.</p>';
 
-  lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\nTarih: '+dateRange+'\nOrtam: '+envVal+'\nSorumlu: '+respVal+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.code+' · '+t.tag+'] '+t.name+' — '+t.desc+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR & MEB MD. 20:\n'+ADAPTS[diagEl.value]+'\nDestek Hizmeti: '+supportSvc+'\nOlumlu Davranış Desteği: '+behavTxt;
+  lastPlain=lastTitle+'\nMüfredat: '+curLabel+'\nYaklaşım: '+diffLabel+'\nProfil: '+diagLabel+'\nTarih: '+dateRange+'\nOrtam: '+envVal+'\nSorumlu: '+respVal+'\n\n1. BAŞLANGIÇ PERFORMANSI:\n'+perfText+'\n\n2. HEDEFLER:\n'+targets.map((t,i)=>(i+1)+'. ['+t.code+' · '+t.tag+'] '+t.name+' — '+t.desc+' | '+t.steps.join(' | ')+' | Yöntem: '+t.method+' | Ölçme/Materyal: '+t.mat).join('\n')+'\n\n3. UYARLAMALAR & MEB MD. 20:\n'+ADAPTS[diagEl.value]+'\nDestek Hizmeti: '+supportSvc+'\nOlumlu Davranış Desteği: '+behavTxt;
 
   const weeklyHours=Number(v('bepHours'));
   const deoConfirmed=document.getElementById('bepEligible').checked;
@@ -1571,7 +1810,7 @@ function buildHolidayAwareBopHtml(ctx){
     const t=targets[Math.min(targets.length-1, Math.floor((instIdx*targets.length)/activeCount))];
     instIdx++;
     const noteHtml=w.midNotes.length?'<br><em style="color:#9a3412">⚠ Resmî Tatil Notu: '+esc(w.midNotes.join('; '))+'</em>':'';
-    return '<tr><td><strong>'+instIdx+'. Hafta</strong></td><td>'+rng+noteHtml+'</td><td><strong>['+esc(t.code||'BEP')+']</strong> '+esc(t.name)+'</td><td>'+esc(t.method)+'<br><small><em>Destek:</em> '+esc(t.support)+'</small></td><td>'+esc(t.mat)+'</td><td>[ ] Ulaşıldı<br>[ ] Tekrar</td></tr>';
+    return '<tr><td><strong>'+instIdx+'. Hafta</strong></td><td>'+rng+noteHtml+'</td><td><strong>['+esc(t.code||'BEP')+']</strong> '+esc(t.name)+'</td><td>'+esc(t.method)+'<br><small><em>Destek:</em> '+(t.steps||[t.support]).map(esc).join('<br>')+'</small></td><td>'+esc(t.mat)+'</td><td>[ ] Ulaşıldı<br>[ ] Tekrar</td></tr>';
   }).join('');
   return '<div style="text-align:center;border-bottom:2pt solid #481332;padding-bottom:8pt;margin-bottom:10pt"><div style="font-size:11pt;font-weight:bold">'+esc(ctx.schoolVal)+'</div><h2 style="margin:4pt 0">2026–2027 MEB TATİL ATLAYAN HAFTALIK BÖP ÇİZELGESİ</h2><div style="font-size:9.5pt;color:#444">Öğrenci Kodu: '+esc(ctx.code)+' · '+esc(ctx.gradeText)+' · '+esc(ctx.areaLabel)+' · '+esc(ctx.dateRange)+'</div></div>'
     +'<p style="font-size:9.5pt"><strong>Takvim Otomasyonu:</strong> 29 Ekim, 1. Ara Tatil (16–20 Kasım 2026), 1 Ocak, Yarıyıl Tatili (25 Ocak–5 Şubat 2027), 2. Ara Tatil (8–12 Mart 2027), 23 Nisan, 1 Mayıs, 19 Mayıs ve dini bayramlar otomatik olarak işaretlenir/atlanır; <strong>'+instIdx+' fiilî ders haftasına</strong> '+targets.length+' öncelikli TYMM/BEP hedefi dengeli dağıtılır. Kesin tatil tarihleri için güncel MEB Çalışma Takvimi esas alınır.</p>'
@@ -1601,8 +1840,8 @@ const dlBepXlsxBtn=document.getElementById('dlBepXlsx');
 if(dlBepXlsxBtn){
   dlBepXlsxBtn.addEventListener('click',()=>{
     if(!lastCtx || !window.KR_XLSX){ notify('Önce BEP taslağını oluşturun.'); return; }
-    const sheet1=[['#','Hedef kodu (KR = yerel)','Alan / Tema','Uzun Dönemli Amaç (UDA)','Başlangıç (1-5)','Destek Düzeyi','Yöntem & Materyal','1. Hafta','2. Hafta','3. Hafta','4. Hafta']];
-    (lastCtx.targets||[]).forEach((t,i)=>sheet1.push([i+1, t.code, t.tag, t.name+' — '+t.desc, t.score, t.support, t.method+' | '+t.mat, '', '', '', '']));
+    const sheet1=[['#','Hedef kodu (KR = yerel)','Alan / Tema','Uzun Dönemli Amaç (UDA)','Başlangıç (1-5)','KDA ve izleme önerisi','Yöntem & Materyal','1. Hafta','2. Hafta','3. Hafta','4. Hafta']];
+    (lastCtx.targets||[]).forEach((t,i)=>sheet1.push([i+1, t.code, t.tag, t.name+' — '+t.desc, t.score, t.steps.join(" • "), t.method+' | '+t.mat, '', '', '', '']));
     const sheet2=[['Öğrenci kodu','Beceri kodu','Beceri','Ölçüm (1–5)','Plan kararı'],...lastCtx.measured.map(m=>[lastCtx.anonCode,m.code,m.name,m.score,m.selected?'Hedef':'İzlem'])];
     window.KR_XLSX.downloadWorkbook('KapsaRota-BEP-Izleme-'+fileGradeSlug()+'.xlsx', [
       {name:'BEP Hedef ve İzleme', rows:sheet1},
