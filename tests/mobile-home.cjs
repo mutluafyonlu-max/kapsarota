@@ -79,7 +79,7 @@ const server=http.createServer((req,res)=>{
    if(!old){
      for(const [path,count] of [["bep-dosyasi-ornekleri.html",10],["sinif-rehberlik-etkinlikleri.html",4],["bilsem-yeni-nesil-atolye.html",6],["lgs-haftalik-calisma-programi.html",7]]){
        await page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
-       await page.locator('.kr-jump').click({timeout:6000});
+       await page.locator('.kr-jump[href="#uygulama-ornekleri"]').click({timeout:6000});
        assert.equal(await page.locator('.kr-example').count(),count);
        assert.ok(await page.evaluate(()=>{const r=document.querySelector('.kr-pack').getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1}));
        if(count===6){
