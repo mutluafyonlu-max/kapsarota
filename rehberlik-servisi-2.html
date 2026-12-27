@@ -23,11 +23,41 @@
 #arRows span{flex:1 1 270px}#arMsg{color:#925117}
 @media print{body.annual header,body.annual main>section:not(#yillik),body.annual #yillik>:not(#arReport){display:none!important}body.annual #yillik,body.annual #arReport .grid{display:block}body.annual #arReport article{display:inline-block;margin-right:10px}body.annual table{break-inside:avoid}body.annual #arReport{font-size:11pt}}#arPlan .grid,#arRange,#arCharts{margin:12px 0;align-items:end}#arAgenda article{padding:14px;margin:8px 0}#arAgenda button,#arAlert button{display:inline-block;padding:6px 10px;font-size:14px;margin:4px}#arAlert:not(:empty){padding:12px;background:#fff2d6;border-radius:12px;color:#663f03}#arCharts meter{width:100%;height:19px;display:block;accent-color:#096860}#arCharts label{display:block;margin:8px 0}#yillik button:disabled{opacity:.55;cursor:default}#yillik [hidden]{display:none!important}#arTerm .bar{height:12px;border-radius:6px;background:#08766c;print-color-adjust:exact;-webkit-print-color-adjust:exact}#arTerm p{margin:10px 0}#arTerm article{break-inside:avoid}
 @media print{body.termOnly>:not(#termCopy){display:none!important}#termCopy{display:block!important}#termCopy .bar{border-bottom:10px solid #08665f}#termCopy article{break-inside:avoid}}
-</style><header><a href="panel.html">KapsaRota · Çalışma paneli</a><h1>Dijital Rehberlik Servisi</h1><p>Öğrenci takibi için arşivi açın. Oturum planlamak için aşağıdan bir tema seçin.</p><nav><a href="#yillik">Faaliyetler ve yıllık rapor →</a><a href="ogrenci-arsivi.html">Arşiv ve takipler →</a><a href="pdr-ogrenci-merkezi.html#risk-izleme">Risk izleme →</a><a href="icerik-merkezi.html">İçerik merkezi →</a></nav></header>
-<main><section id="yillik">
+#pano [hidden]{display:none!important}#pano{scroll-margin-top:12px}
+#pano h2,#pano h3{margin:0}#pano h3{font-size:16px}
+.deskTop,.deskActions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.deskTop label{font-size:14px}.deskTop select{padding:6px;margin-top:4px}
+.deskActions{justify-content:flex-start;margin:16px 0}
+.deskActions button:nth-child(2){color:#095954;background:#def2ed}
+.deskCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.deskCards article{margin:0;padding:16px;border-radius:14px;background:#eaf6f3;border-top:4px solid #08756d}
+.deskCards article:nth-child(2){background:#edf3ff;border-color:#4368ae}
+.deskCards article:last-child{background:#fff5e5;border-color:#cb7c20}
+.deskCards strong{display:block;font-size:30px;line-height:1.4}
+.deskCards button{padding:8px 0;text-align:left;color:#153750;background:transparent;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.deskCards div{font-size:14px;overflow-wrap:anywhere}
+#arBars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin-top:12px}
+#arBars button{background:#f3f7fa;color:#153750;font-size:14px;padding:6px 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:126px;gap:5px}
+#arBars button:hover,#arBars button[aria-current]{background:#d9eee9}
+#arBars i{width:54%;background:#08756d;border-radius:5px 5px 0 0}
+#pano :focus-visible{outline:3px solid #3264aa;outline-offset:2px}
+@media(max-width:760px){.deskCards{grid-template-columns:1fr}.deskCards strong{font-size:23px}#arBars{grid-template-columns:repeat(6,minmax(0,1fr))}.deskActions button{width:100%}#arBars button{min-height:116px}}
+@media print{#pano{display:none!important}}</style><header><a href="panel.html">KapsaRota · Çalışma paneli</a><h1>Dijital Rehberlik Servisi</h1><p>Gününüzü planlayın, belgeleri takip edin ve faaliyetlerinizi raporlayın.</p><nav><a href="#yillik">Faaliyetler ve yıllık rapor →</a><a href="ogrenci-arsivi.html">Arşiv ve takipler →</a><a href="pdr-ogrenci-merkezi.html#risk-izleme">Risk izleme →</a><a href="icerik-merkezi.html">İçerik merkezi →</a></nav></header>
+<main><section id="pano" aria-labelledby="arTitle">
+<div class="deskTop"><div><h2 id="arTitle">Çalışma panom</h2><span id="arStamp"></span></div><label>Eğitim yılı · Eylül–Ağustos<select id="arYear"></select></label></div>
+<div class="deskActions"><button id="arAddJob">+ Görev veya randevu</button><button id="arAddRow">+ Faaliyet kaydı</button><a href="#yillik">Yıllık rapora git ↓</a></div>
+<div class="deskCards">
+<article><h3>Bugünün görevleri</h3><strong id="arTodayN"></strong><div id="arTodayList"></div></article>
+<article><h3>Yaklaşan randevular</h3><strong id="arNextN"></strong><div id="arNextList"></div></article>
+<article><h3>Arşiv bekleyen belgeler</h3><strong id="arDocsN"></strong><div id="arDocsList"></div><button id="arPending">Belgeleri incele →</button></article>
+</div>
+<div class="deskTop"><h3>Aylık faaliyetler</h3><span id="arTotal"></span></div>
+<div id="arBars" role="group" aria-label="Ay seçerek takvimde açın"></div>
+<small>Takvimde ayrıntıları görmek için bir ay seçin. Tüm sayılar seçili eğitim yılına ve bu tarayıcıdaki kayıtlara aittir.</small>
+</section><section id="yillik">
 <h2>Faaliyet arşivi ve yıllık rapor</h2>
 <p>Kayıtlar yalnızca bu tarayıcıda tutulur. Aynı cihaz profilini kullananlar görebilir. Tarayıcı verileri silinirse arşiv de silinir.</p>
-<div class="grid"><label>Eğitim yılı · Eylül–Ağustos<select id="arYear"></select></label>
+<div class="grid">
 <a href="rehberlik-faaliyet-raporu.html">Tek faaliyet raporu hazırla →</a><a href="standart-dosya-kodlari-160.html">Dosya kodlarına bak →</a></div>
 <p id="arAlert" role="status"></p>
 <details id="arPlan"><summary>Haftalık ve aylık takvim · Görevler</summary>
@@ -74,4 +104,4 @@ el('theme').onchange=el('step').onchange=draw;draw();el('print').onclick=()=>win
 const links=[['5395 · Çocuk Koruma Kanunu','https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5395.pdf','eğitim danışmanlık tedbir'],['Danışmanlık tedbiri · 24 Nisan 2026 tarihli Tebliğ','https://www.resmigazete.gov.tr/eskiler/2026/04/20260424-5.htm','5395 aile'],['MEB · Özel Eğitim ve Rehberlik Hizmetleri','https://orgm.meb.gov.tr/','bep ram pdr'],['KapsaRota · Okul rehberliği mevzuat dizini','pdr-toplanti-ve-mevzuat.html#mevzuat','rpd pdr disiplin']];
 function search(){const root=el('links');root.replaceChildren();for(const [label,url,tags] of links){if(!(label+' '+tags).toLocaleLowerCase('tr').includes(el('query').value.trim().toLocaleLowerCase('tr')))continue;const a=document.createElement('a');a.href=url;a.textContent=label;root.append(a)}if(!root.childElementCount)root.textContent='Eşleşme yok. Daha kısa bir konu deneyin.'}
 el('query').oninput=search;search();
-</script><script src="kr-docx.js?v=annual1"></script><script src="kr-yillik.js?v=annual3"></script></html>
+</script><script src="kr-docx.js?v=annual1"></script><script src="kr-yillik.js?v=annual4"></script></html>

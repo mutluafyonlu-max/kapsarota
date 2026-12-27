@@ -3,7 +3,7 @@
  const kinds=['Sınıf rehberliği','Bireysel görüşme','Grup çalışması','Seminer','Toplantı','Yönlendirme','Diğer'];
  const groups=['Öğrenci','Veli','Öğretmen','Karma'];
  const tasks=['Faaliyetleri yıllık planla karşılaştırdım','Katılım sayılarını kontrol ettim','Belgelerin dosya kodlarını ve imzalarını kontrol ettim','Yıllık raporu gözden geçirdim'];
- const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
+ let refreshDashboard;let today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
  const start=d=>Number(d.slice(0,4))-(Number(d.slice(5,7))<9?1:0);
  const prefix='kr_annual_v1:';
  let editing=null,filter=false;
@@ -147,6 +147,57 @@
      el.value=el===get('From')?el.min:el===get('To')?el.max:start(today)===+year.value?today:el.min;
    }
  }
+ function dashboard(rows,entries,agenda){
+   const now=new Date(),clock=now.toLocaleTimeString('sv-SE',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'});
+   const current=+year.value===start(today);
+   get('Stamp').textContent=current?now.toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul',weekday:'long',day:'numeric',month:'long',year:'numeric'}):year.selectedOptions[0].text+' · Arşiv görünümü';
+   function jump(el){
+     el.tabIndex=-1;el.focus({preventScroll:true});el.scrollIntoView?.({block:'start'});
+   }
+   function openDate(d,view){
+     focus.value=d;mode.selectedIndex=view;get('Plan').open=true;agenda();jump(get('Plan').querySelector('summary'));
+   }
+   get('AddJob').onclick=()=>{
+     openDate(current?today:focus.min,2);due.value=focus.value;jump(get('Job'));
+   };
+   get('AddRow').onclick=()=>{
+     if(editing&&!confirm('Düzenlemeden çıkıp yeni faaliyet açılsın mı?'))return;
+     reset();get('Entry').open=true;jump(date);
+   };
+   const active=entries.filter(x=>!x.done),daily=active.filter(x=>x.date===today);
+   const upcoming=active.filter(x=>x.time&&x.date<=shift(today,7)&&(x.date>today||x.date===today&&x.time>=clock));
+   for(const [key,items,empty] of [['Today',daily,'Bugün açık görev yok.'],['Next',upcoming,'Önümüzdeki 7 gün için saatli kayıt yok.']]){
+     const box=get(key+'List');box.replaceChildren();
+     get(key+'N').textContent=current?items.length:'—';
+     if(!current){box.textContent='Güncel yıl seçili değil.';continue}
+     if(!items.length)box.textContent=empty;
+     items.forEach((x,i)=>{
+       const btn=node('button',(key==='Next'?tr(x.date).slice(0,5)+' · ':'')+(x.time?x.time+' · ':'')+x.job,box);
+       btn.hidden=i>=3;btn.onclick=()=>openDate(x.date,2);
+     });
+     if(items.length>3){
+       const expand=node('button','Tümünü göster ('+items.length+')',box);
+       expand.onclick=()=>{for(const btn of box.children)btn.hidden=false;expand.remove()};
+     }
+   }
+   const pending=rows.filter(r=>r.doc!==2),missing=pending.filter(r=>r.doc===0).length;
+   get('DocsN').textContent=pending.length;
+   get('DocsList').textContent=missing+' hazırlanacak · '+(pending.length-missing)+' hazır';
+   get('Pending').hidden=!pending.length;
+   get('Pending').onclick=()=>{filter=true;draw();get('Audit').parentElement.open=true;jump(get('Filter'))};
+   const bars=get('Bars');bars.replaceChildren();
+   get('Total').textContent=rows.length+' faaliyet · '+rows.reduce((n,r)=>n+r.count,0)+' katılım';
+   const months=Array.from({length:12},(_,i)=>iso(Date.UTC(+year.value,8+i,1)));
+   const counts=months.map(d=>rows.filter(r=>r.date.slice(0,7)===d.slice(0,7)).length);
+   months.forEach((d,i)=>{
+     const label=new Date(d).toLocaleDateString('tr-TR',{timeZone:'UTC',month:'short'});
+     const btn=node('button','',bars);
+     btn.setAttribute('aria-label',label+' '+d.slice(0,4)+' · '+counts[i]+' faaliyet · Takvimde aç');
+     if(today.slice(0,7)===d.slice(0,7))btn.setAttribute('aria-current','date');
+     node('b',counts[i],btn);node('i','',btn).style.height=counts[i]?Math.max(4,Math.round(66*counts[i]/Math.max(...counts)))+'px':'0px';
+     node('span',label,btn);btn.onclick=()=>openDate(d,1);
+   });
+ }
  function planning(rows,base){
    const entries=Object.keys(localStorage).filter(k=>k.startsWith(base+'task:')).map(key=>({...JSON.parse(localStorage.getItem(key)),key})).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
    const alert=get('Alert');alert.replaceChildren();
@@ -154,7 +205,7 @@
    if(soon.length){
      alert.append('Geciken veya önümüzdeki 7 gün içinde tamamlanacak görevler · '+soon.length+' ');
      for(const x of soon)node('button',(x.date<today?'Gecikti · ':x.date===today?'Bugün · ':'')+tr(x.date)+' · '+(x.time?x.time+' · ':'')+x.job,alert).onclick=()=>{
-       focus.value=x.date;get('Plan').open=true;agenda();
+       focus.value=x.date;mode.selectedIndex=2;get('Plan').open=true;agenda();get('Range').scrollIntoView?.();
      };
    }
    function agenda(){
@@ -186,6 +237,8 @@
      if(!list.childElementCount)list.textContent='Bu tarih aralığında görev veya faaliyet yok.';
    }
    focus.onchange=mode.onchange=agenda;agenda();
+   dashboard(rows,entries,agenda);
+   refreshDashboard=()=>dashboard(rows,entries,agenda);
    get('Task').onsubmit=e=>{
      e.preventDefault();if(!due.value||!due.validity.valid)return;
      run(()=>{
@@ -222,7 +275,7 @@
        const files=[{name:'Rapor.docx',data:api.buildDocxUint8Array(title,html())}];
        const data={year:year.value,activities:rows.map(({key,...r})=>({...r,code:code(r.subject||0),folder:folder(r),status:get('Doc').options[r.doc].text})),tasks:entries.map(({key,...x})=>x),checks:tasks.map((task,i)=>({task,done:localStorage.getItem(base+'check:'+i)==='1'}))};
        files.push({name:'Arsiv.json',data:JSON.stringify(data,null,2)});
-       const csv=v=>'"'+String(v).replace(/^[=+@\-\s]/,"' function draw(){").replaceAll('"','""')+'"';
+       const csv=v=>'"'+String(v).replace(/^[=+@\-\s]/,"'$&").replaceAll('"','""')+'"';
        for(const name of new Set(rows.map(folder))){
          const values=data.activities.filter(r=>r.folder===name).map(r=>[r.date,r.code,r.kind,r.group,r.count,r.status].map(csv).join(';'));
          files.push({name:'Faaliyetler/'+name+'.csv',data:'\uFEFFTarih;Kod;Tür;Grup;Katılım;Belge durumu\r\n'+values.join('\r\n')});
@@ -291,4 +344,14 @@
  window.addEventListener('afterprint',()=>document.body.classList.remove('annual'));
  window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(prefix))run(draw)});
  reset();run(draw);
+ window.setInterval(()=>{
+   const next=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
+   if(next!==today){
+     const follow=+year.value===start(today);today=next;
+     if(+year.options[0].value<start(today))year.add(new Option(start(today)+'–'+(start(today)+1),start(today)),0);
+     if(follow&&+year.value!==start(today)){year.value=start(today);year.onchange();return}
+     if(follow)date.max=today;
+     run(draw);
+   }else if(refreshDashboard&&!document.getElementById('pano').contains(document.activeElement))refreshDashboard();
+ },60000);
 })();

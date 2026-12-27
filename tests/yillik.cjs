@@ -59,5 +59,17 @@ g('Job').value='Veli randevusu';g('Time').value='10:15';g('Task').querySelector(
 assert.ok(g('Agenda').textContent.includes('10:15'));
 g('Time').value='10:15';g('Task').querySelector('button').click();
 assert.match(g('Msg').textContent,/başka/);
+assert.equal(g('TodayN').textContent,'—');
+assert.equal(g('Bars').childElementCount,12);
+g('Bars').children[0].click();assert.equal(g('Mode').selectedIndex,1);assert.ok(g('Plan').open);
+switchYear(0);g('AddJob').click();g('Job').selectedIndex=0;g('Time').value='23:59';
+g('Task').querySelector('button').click();
+assert.equal(g('TodayN').textContent,'1');assert.equal(g('NextN').textContent,'1');
+g('TodayList').querySelector('button').click();assert.equal(g('Mode').selectedIndex,2);
+g('Agenda').querySelector('button').click();assert.equal(g('TodayN').textContent,'0');
+g('AddRow').click();g('Count').value='12';g('Save').click();
+assert.equal(g('DocsN').textContent,'1');g('Pending').click();assert.ok(g('Audit').parentElement.open);
+assert.equal(g('Rows').querySelectorAll('div').length,1);
+assert.match(g('Total').textContent,/12 katılım/);
 w.close();
 })().catch(e=>{console.error(e);process.exit(1)});
