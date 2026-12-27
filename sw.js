@@ -1,10 +1,14 @@
 'use strict';
 
-const CACHE_NAME = 'kapsarota-offline-v11';
+const CACHE_NAME = 'kapsarota-offline-v12';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/kr-kesfet.css',
+  '/kr-sinav-sayac.js?v=3',
+  '/kr-gunluk-okuma.js?v=4',
+  '/kr-kutuphane.js?v=1',
+  '/kr-tercih-menu.js?v=2',
   '/kr-arama.js',
   '/donem-sonu-asistani.html',
   '/kr-tedbir-saha-rehberi.js?v=2',
@@ -54,7 +58,11 @@ const PRECACHE_URLS = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
-      Promise.allSettled(PRECACHE_URLS.map(u => cache.add(new Request(u,{cache:'reload'}))))
+      Promise.allSettled(Array.from({length:3},async (_,i)=>{
+        for(let j=i;j<PRECACHE_URLS.length;j+=3){
+          try{await cache.add(new Request(PRECACHE_URLS[j],{cache:'default',priority:'low'}))}catch{}
+        }
+      }))
     ).then(() => self.skipWaiting())
   );
 });

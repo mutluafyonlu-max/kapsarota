@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -43,7 +45,7 @@ jobs:
         run: node scripts/test-bilsem.cjs
 
       - name: Install browser test runtime
-        run: npm install --no-save --no-package-lock jsdom@26.1.0
+        run: npm install --no-save --no-package-lock jsdom@26.1.0 playwright-core@1.52.0
 
       - name: Run coaching browser regression tests
         run: |
@@ -51,3 +53,6 @@ jobs:
           node tests/cms-ui.cjs
           node scripts/test-coaching-ui.cjs
           node scripts/test-pdr-cloud.cjs
+
+      - name: Mobile Chrome performance and navigation
+        run: node tests/mobile-home.cjs

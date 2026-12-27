@@ -264,6 +264,19 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
   </section>
 </main>
 <footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="rehberler.html">Kaynak Merkezi</a> · <a href="site-haritasi.html">Site Haritası</a> · <a href="veri-guvenligi.html">Gizlilik ve kullanım</a></footer>
-<script src="rotaai.js" defer></script>
+<script id="kr-assistant-loader">
+(()=>{
+ const start=()=>{
+   const load=()=>{
+     if(document.getElementById('kr-rotaai-host'))return;
+     const s=document.createElement('script');
+     s.src='rotaai.js';s.fetchPriority='low';document.head.append(s);
+   };
+   if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:1500});
+   else setTimeout(load,100);
+ };
+ if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
+})();
+</script>
 </body>
 </html>

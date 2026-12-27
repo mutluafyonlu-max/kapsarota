@@ -1,0 +1,60 @@
+const {chromium}=require('playwright-core');
+const {execFileSync}=require('node:child_process');
+const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http'),zlib=require('node:zlib');
+const before=new Map();
+for(const file of ['index.html','kr-sinav-sayac.js']){
+ try{before.set(file,execFileSync('git',['show','HEAD^:'+file]))}catch{}
+}
+const server=http.createServer((req,res)=>{
+ const url=new URL(req.url,'http://localhost');
+ const path=url.pathname.slice(1)||'index.html';
+ if(!/^[a-z0-9_.-]+$/i.test(path)||!fs.existsSync(path)||!fs.statSync(path).isFile()){res.writeHead(404);res.end();return}
+ const data=url.searchParams.has('before')&&before.has(path)?before.get(path):fs.readFileSync(path);
+ const mime={js:'text/javascript',html:'text/html',css:'text/css',json:'application/json',png:'image/png'}[path.split('.').pop()]||'application/octet-stream';
+ res.writeHead(200,{'Content-Type':mime,'Content-Encoding':'gzip','Cache-Control':'no-store'});res.end(zlib.gzipSync(data));
+});
+(async()=>{
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const base='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch({channel:'chrome',headless:true});
+ try{
+ for(const old of [true,false]){
+   if(old&&!before.has('index.html'))continue;
+   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+   const page=await context.newPage(),errors=[];
+   page.on('pageerror',e=>errors.push(e.message));
+   const cdp=await context.newCDPSession(page);
+   await cdp.send('Network.enable');
+   await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:120,downloadThroughput:200000,uploadThroughput:90000});
+   await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+   await page.addInitScript(()=>{
+     window.lastPaint=0;
+     new PerformanceObserver(l=>{for(const e of l.getEntries())window.lastPaint=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});
+   });
+   await page.goto(base+(old?'/?before=1':'/'));
+   await page.waitForSelector('#kr-rotaai-host',{state:'attached',timeout:12000});
+   await page.waitForTimeout(800);
+   const values=await page.evaluate(()=>{
+     const nav=performance.getEntriesByType('navigation')[0];
+     const early=performance.getEntriesByType('resource').filter(e=>e.startTime<nav.loadEventStart);
+     return {fcp:Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime),lcp:Math.round(window.lastPaint),load:Math.round(nav.loadEventStart),earlyBytes:nav.encodedBodySize+early.reduce((s,e)=>s+e.encodedBodySize,0),css:document.querySelectorAll('link[rel=stylesheet]').length,overflow:document.documentElement.scrollWidth-innerWidth};
+   });
+   console.log('KR_MOBILE',old?'previous':'current',JSON.stringify(values),errors);
+   if(!old){
+     assert.equal(values.css,0);assert.ok(values.overflow<=1);
+     assert.deepEqual(errors,[]);
+     await page.waitForSelector('#kr-sinav-sayac',{state:'attached'});
+     if(await page.locator('#kr-cookie-reject').isVisible())await page.locator('#kr-cookie-reject').click();
+     await page.locator('#kr-find').fill('Dijital Rehberlik Servisi');
+     await page.locator('#kr-hits a[href*="rehberlik-servisi-2"]').first().waitFor({state:'visible',timeout:7000});
+     await page.locator('[data-drawer-open]').first().click({timeout:5000});
+     assert.ok(await page.locator('#kr-drawer').isVisible());
+     await page.goto(base+'/rehberlik-servisi-2.html');
+     await page.waitForSelector('#arBars button');
+     assert.equal(await page.locator('#arBars button').count(),12);
+     assert.deepEqual(errors,[]);
+   }
+   await context.close();
+ }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

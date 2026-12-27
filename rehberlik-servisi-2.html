@@ -1,8 +1,8 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://www.kapsarota.com/rehberlik-servisi-2.html"><meta name="description" content="Okul rehberlik servisinde öğrenci takibi ve oturum planlaması için 40 temada örnek çalışmaları inceleyin.">
-<title>Dijital Rehberlik Servisi | KapsaRota</title>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://www.kapsarota.com/rehberlik-servisi-2.html"><meta name="description" content="Okul rehberlik çalışmalarınızı planlayın. Randevuları ve eksik belgeleri takip edin, 40 temada oturum örneklerine ulaşın, yıllık PDR faaliyet raporunu Word veya PDF olarak alın.">
+<title>Dijital Rehberlik Servisi | PDR Takvimi ve Faaliyet Raporu</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="Dijital Rehberlik Servisi | KapsaRota">
-<meta property="og:description" content="Okul rehberlik servisinde öğrenci takibi ve oturum planlaması için 40 temada örnek çalışmaları inceleyin.">
+<meta property="og:title" content="Dijital Rehberlik Servisi | PDR Takvimi ve Faaliyet Raporu">
+<meta property="og:description" content="Okul rehberlik çalışmalarınızı planlayın. Randevuları ve eksik belgeleri takip edin, 40 temada oturum örneklerine ulaşın, yıllık PDR faaliyet raporunu Word veya PDF olarak alın.">
 <meta property="og:url" content="https://www.kapsarota.com/rehberlik-servisi-2.html">
 <meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
 <meta property="og:image:alt" content="KapsaRota · Okul rehberliği ve özel eğitim">
@@ -42,7 +42,7 @@
 #arBars i{width:54%;background:#08756d;border-radius:5px 5px 0 0}
 #pano :focus-visible{outline:3px solid #3264aa;outline-offset:2px}
 @media(max-width:760px){.deskCards{grid-template-columns:1fr}.deskCards strong{font-size:23px}#arBars{grid-template-columns:repeat(6,minmax(0,1fr))}.deskActions button{width:100%}#arBars button{min-height:116px}}
-@media print{#pano{display:none!important}}</style><header><a href="panel.html">KapsaRota · Çalışma paneli</a><h1>Dijital Rehberlik Servisi</h1><p>Gününüzü planlayın, belgeleri takip edin ve faaliyetlerinizi raporlayın.</p><nav><a href="#yillik">Faaliyetler ve yıllık rapor →</a><a href="ogrenci-arsivi.html">Arşiv ve takipler →</a><a href="pdr-ogrenci-merkezi.html#risk-izleme">Risk izleme →</a><a href="icerik-merkezi.html">İçerik merkezi →</a></nav></header>
+@media print{#pano{display:none!important}}</style><header><a href="panel.html">KapsaRota · Çalışma paneli</a><h1>Dijital Rehberlik Servisi</h1><p>Randevuları ve eksik belgeleri takip edin, yıllık PDR faaliyet raporunuzu Word veya PDF olarak alın.</p><nav><a href="#yillik">Faaliyetler ve yıllık rapor →</a><a href="ogrenci-arsivi.html">Arşiv ve takipler →</a><a href="pdr-ogrenci-merkezi.html#risk-izleme">Risk izleme →</a><a href="icerik-merkezi.html">İçerik merkezi →</a></nav></header>
 <main><section id="pano" aria-labelledby="arTitle">
 <div class="deskTop"><div><h2 id="arTitle">Çalışma panom</h2><span id="arStamp"></span></div><label>Eğitim yılı · Eylül–Ağustos<select id="arYear"></select></label></div>
 <div class="deskActions"><button id="arAddJob">+ Görev veya randevu</button><button id="arAddRow">+ Faaliyet kaydı</button><a href="#yillik">Yıllık rapora git ↓</a></div>
@@ -104,4 +104,4 @@ el('theme').onchange=el('step').onchange=draw;draw();el('print').onclick=()=>win
 const links=[['5395 · Çocuk Koruma Kanunu','https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5395.pdf','eğitim danışmanlık tedbir'],['Danışmanlık tedbiri · 24 Nisan 2026 tarihli Tebliğ','https://www.resmigazete.gov.tr/eskiler/2026/04/20260424-5.htm','5395 aile'],['MEB · Özel Eğitim ve Rehberlik Hizmetleri','https://orgm.meb.gov.tr/','bep ram pdr'],['KapsaRota · Okul rehberliği mevzuat dizini','pdr-toplanti-ve-mevzuat.html#mevzuat','rpd pdr disiplin']];
 function search(){const root=el('links');root.replaceChildren();for(const [label,url,tags] of links){if(!(label+' '+tags).toLocaleLowerCase('tr').includes(el('query').value.trim().toLocaleLowerCase('tr')))continue;const a=document.createElement('a');a.href=url;a.textContent=label;root.append(a)}if(!root.childElementCount)root.textContent='Eşleşme yok. Daha kısa bir konu deneyin.'}
 el('query').oninput=search;search();
-</script><script src="kr-docx.js?v=annual1"></script><script src="kr-yillik.js?v=annual4"></script></html>
+</script><script defer src="kr-docx.js?v=annual1"></script><script defer src="kr-yillik.js?v=annual4"></script></html>

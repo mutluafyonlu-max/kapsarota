@@ -28,13 +28,17 @@ function init(){
  function render(now){const g=groups[index],e=currentEvent(g,now), key=g.key+':'+(e?.[0]||'none');
   if(key!==eventKey){eventKey=key;shell.dataset.theme=g.key;$('.krs-title').textContent=g.title+' kaç gün kaldı?';$('.krs-date').textContent=e?dateFormat.format(midnight(e[0])):'Yeni sınav tarihi bekleniyor';$('.krs-detail').textContent=e?e[1]:'Güncel duyurular için resmî takvimi kontrol edin.';$('.krs-source').href=g.source;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));main.classList.remove('krs-flash');void main.offsetWidth;main.classList.add('krs-flash');}
   const future=e&&now<midnight(e[0]);units.hidden=!future;status.hidden=!!future;
-  if(future){parts(midnight(e[0])-now).forEach((v,i)=>{nums[i].textContent=String(v).padStart(2,'0');});}else status.textContent=e?'Bugün sınav günü. Başarılar!':'Yeni takvim açıklanınca güncellenecek.';
+  if(future){parts(midnight(e[0])-now).forEach((v,i)=>{const value=String(v).padStart(2,'0');if(nums[i].textContent!==value)nums[i].textContent=value;});}else status.textContent=e?'Bugün sınav günü. Başarılar!':'Yeni takvim açıklanınca güncellenecek.';
  }
  function select(i,manual=false){index=(i+groups.length)%groups.length;elapsed=0;last=Date.now();if(manual){paused=true;syncPause();}render(last);bar.style.width='0%';}
  root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!root.contains(b))return;if(b.dataset.index!==undefined)select(Number(b.dataset.index),true);else if(b.dataset.act==='prev')select(index-1,true);else if(b.dataset.act==='next')select(index+1,true);else if(b.dataset.act==='pause'){paused=!paused;syncPause();elapsed=0;last=Date.now();}});
  root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true;});root.addEventListener('pointerleave',()=>{hover=false;});
  syncPause();render(last);
- setInterval(()=>{const now=Date.now(),delta=Math.max(0,Math.min(now-last,500));last=now;if(!paused&&!hover&&!document.hidden){elapsed+=delta;if(elapsed>=INTERVAL)select(index+1);}render(now);bar.style.width=(elapsed/INTERVAL*100)+'%';},200);
+ let visible=true;
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;last=Date.now();if(visible)render(last);
+ }).observe(root);
+ setInterval(()=>{if(!visible||document.hidden)return;const now=Date.now(),delta=Math.max(0,Math.min(now-last,500));last=now;if(!paused&&!hover&&!document.hidden){elapsed+=delta;if(elapsed>=INTERVAL)select(index+1);}render(now);bar.style.width=(elapsed/INTERVAL*100)+'%';},200);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
