@@ -124,6 +124,7 @@
     <div id="qWrap"></div>
   </main>
 
+  <script src="auth-config.js"></script>
   <script>
   (() => {
     'use strict';
@@ -609,6 +610,15 @@
       const d = document.getElementById('stDiff').value;
       const cnt = Number(document.getElementById('stCount').value);
       QUESTIONS = generateExam(g, d, cnt);
+      try {
+        if (window.KAPSA_AUTH?.url) {
+          fetch(window.KAPSA_AUTH.url + '/rest/v1/sinav_katilim', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': window.KAPSA_AUTH.publishableKey, 'Prefer': 'return=minimal' },
+            body: JSON.stringify({ sinav_turu: 'bursluluk', sinif: String(g), il: citySel.value || '', zorluk: d || '' })
+          }).catch(() => {});
+        }
+      } catch (_) {}
       answers = {}; finished = false; activeSubj = 'all';
       document.getElementById('setupCard').classList.add('hidden');
       document.getElementById('resultCard').classList.add('hidden');
