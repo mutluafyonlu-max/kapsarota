@@ -47,5 +47,6 @@ jobs:
 
       - name: Run coaching browser regression tests
         run: |
+          node tests/cms-ui.cjs
           node scripts/test-coaching-ui.cjs
           node scripts/test-pdr-cloud.cjs
