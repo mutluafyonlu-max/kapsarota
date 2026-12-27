@@ -60,7 +60,7 @@
       <p style="margin:0;color:#e2e8f0">Dişli çarklar, aynadaki saat, su boruları &amp; vanalar, zincir halkaları, 3B kesit, alttan üste katman, kibrit çubuğu, Euler çizimi, güvercin yuvası, takvim, asansör ve mantık eşleştirme soruları. Her soruda anında <strong>"💡 Nasıl Düşündüm?"</strong> çözüm anlatımı!</p><a class="kr-jump" href="#uygulama-ornekleri">6 çözümlü BİLSEM hazırlık sorusu ↓</a>
     </section>
 
-    <p class="no-print"><a href="#soru-25" id="yeni-sorular">Yeni 12 soruya geç →</a></p><div class="bar no-print">
+    <p class="no-print"><a href="#qList" id="yeni-sorular">Yeni 12 soruya geç →</a></p><div class="bar no-print">
       <div class="tabs" id="catTabs">
         <button type="button" class="tab active" data-c="all">Tümü (36)</button>
         <button type="button" class="tab" data-c="uzamsal">🔭 Uzamsal &amp; Görsel (16)</button>
@@ -292,7 +292,10 @@
       });
     }
 
-    document.getElementById('yeni-sorular').onclick=()=>document.querySelector('[data-c="all"]').click();
+    document.getElementById('yeni-sorular').onclick=e=>{
+      e.preventDefault();document.querySelector('#catTabs [data-c="all"]').click();
+      const first=document.getElementById('soru-25');first.tabIndex=-1;first.focus({preventScroll:true});first.scrollIntoView({block:'start'});
+    };
     document.querySelectorAll('#catTabs .tab').forEach(b => {
       b.onclick = () => {
         activeCat = b.dataset.c;
