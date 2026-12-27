@@ -1450,8 +1450,501 @@ const krLocalSteps={
   "Haftalık kayıtlarını tarih sırasına koyup eksikleri kontrol eder"
  ]
 };
+// Aynı beceri farklı sınıflarda ortak basamak kullanabilir. Sınıfa özgü metin önceliklidir.
+const krSharedSteps={
+ "Nesneleri aynı anda iki özelliğine göre sınıflandırma": [
+  "İki nesnenin ortak rengini gösterir",
+  "Aynı renktekileri biçimine göre ayırır",
+  "Yeni nesneyi hem renk hem biçime uygun kutuya koyar"
+ ],
+ "Üçlü/karmaşık örüntü ve sınıflandırma kurma": [
+  "Tekrar eden üçlü grubu gösterir",
+  "Eksik parçayı kurala göre yerleştirir",
+  "Farklı nesnelerle aynı kuralı iki kez tekrarlar"
+ ],
+ "Olay senaryolarında olası sonuçları gerekçesiyle tahmin etme": [
+  "Öyküdeki sorunu gösterir",
+  "İki olası sonuçtan birini seçer",
+  "Tahminini resimdeki bir ipucuyla açıklar"
+ ],
+ "12–24 parçalı yapboz ve tangram çözme": [
+  "Kenar ve köşe parçalarını ayırır",
+  "Parçaları döndürerek örnek şekle uydurur",
+  "Birleşen parçaları kontrol edip boşlukları tamamlar"
+ ],
+ "4×4 ızgarada ok kartlarıyla hedefe ulaşan algoritma kurma": [
+  "Başlangıç ve hedefi işaretler",
+  "Her kareye bir yön oku koyar",
+  "Oyuncağı oklara göre ilerletip hatalı oku değiştirir"
+ ],
+ "Sınıf verisiyle oluşturulan resimli grafiği yorumlama": [
+  "Her simgenin neyi temsil ettiğini gösterir",
+  "İki sütundaki simgeleri sayar",
+  "Daha çok veya daha az olan grubu grafik üzerinde gösterir"
+ ],
+ "İki kavram arasındaki ilişkiyi başka çifte aktarma": [
+  "Kaşık ile çorba arasındaki ilişkiyi gösterir",
+  "Benzer ilişki kuran başka bir araç seçer",
+  "Yeni bir nesne çiftini kullanım ilişkisine göre tamamlar"
+ ],
+ "Yarım bırakılan öyküye özgün son üretme": [
+  "Son resimdeki sorunu anlatır",
+  "Karakter için yeni bir eylem seçer",
+  "Eylemin sonucunu çizerek veya anlatarak öyküyü bitirir"
+ ],
+ "Atık materyallerle özgün model/yapı kurma": [
+  "Temiz malzemeleri biçimlerine göre seçer",
+  "İki parçayı birleştirip modelini kurar",
+  "Modelini deneyip çalışmayan bölümü değiştirir"
+ ],
+ "Liderlik ve paylaşım dengesini kurma": [
+  "Grup oyununda bir görev önerir",
+  "Arkadaşının önerisini dinleyip malzemeyi paylaşır",
+  "Sırası bitince liderliği devredip yeni rolünü üstlenir"
+ ],
+ "Seçtiği konuda 3 görselli poster hazırlayıp 2 dk sunma": [
+  "Konuya uygun üç resim seçer",
+  "Resimleri anlatım sırasına dizer",
+  "Her resmi açıklayarak iki dakikalık sunum yapar"
+ ],
+ "Nesneleri renk, şekil ve boyut olmak üzere 3 özellikle gruplama": [
+  "Parçaları renklerine göre ayırır",
+  "Her renk grubunu biçimine göre böler",
+  "Yeni parçayı renk, biçim ve büyüklüğüne uygun alt gruba yerleştirir"
+ ],
+ "5×5 ızgarada engelden kaçarak hedefe giden ok kodu yazma": [
+  "Engelli kareleri işaretler",
+  "Güvenli bir yolu ok dizisine çevirir",
+  "Arkadaşının izlediği yolu gözleyip yanlış yönleri düzeltir"
+ ],
+ "Yarım bırakılan resimli öyküye 2 farklı özgün son üretme": [
+  "Öyküdeki dönüm noktasını belirler",
+  "Kahramana iki farklı karar verdirir",
+  "Her kararın sonucunu ayrı bir son resminde gösterir"
+ ],
+ "İki farklı ders temasını tek mini projede birleştirme": [
+  "İki dersten ilişkili birer kavram seçer",
+  "İki kavramın birlikte kullanılacağı bir ürün çizer",
+  "Üründe her dersin katkısını örnekle açıklar"
+ ],
+ "Günlük okul sorununa özgün prototip geliştirme": [
+  "Okulda bir günlük güçlüğü tarif eder",
+  "İki çözüm çizip birini seçer",
+  "Basit modelini deneyerek bir parçasını iyileştirir"
+ ],
+ "En az 2 güvenilir kaynaktan bilgi karşılaştırma": [
+  "İki kaynağın yazarını veya yayımlayan kurumu bulur",
+  "Aynı soruya verdikleri yanıtları yan yana yazar",
+  "Ortak bilgiyi ve bir farkı kaynak göstererek açıklar"
+ ],
+ "Sınıf arkadaşlarına 1 anket sorusu sorup çetele ve grafik yapma": [
+  "Kişisel bilgi istemeyen bir tercih sorusu hazırlar",
+  "İsimsiz cevapları çeteleye işler",
+  "Grafikteki toplamı çeteleyle karşılaştırır"
+ ],
+ "Çalışmasını görsel destekle 3 dk sunma": [
+  "Çalışmasının ana fikrini tek cümleyle söyler",
+  "İki görseli anlatım sırasına dizer",
+  "Üç dakikada amacı, yaptığı işi ve sonucu sunar"
+ ],
+ "Hata kaygısını yönetip akranla iş birliği kurma": [
+  "Denemede değiştirilebilecek bir noktayı belirler",
+  "Akranından belirli bir adım için öneri ister",
+  "Öneriyi deneyip ortak üründeki değişimi anlatır"
+ ],
+ "Artan sayı/şekil örüntüsünde kuralı bulup sonraki 3 adımı yazma": [
+  "Ardışık iki adımın farkını bulur",
+  "Artış kuralını çizim veya sözle açıklar",
+  "Sonraki üç adımı yazıp kuralla kontrol eder"
+ ],
+ "Aynı matematik sonucuna (ör. 24) ulaşan 4 farklı işlem üretme": [
+  "Hedef sayıyı iki sayının toplamı olarak yazar",
+  "Başka bir işlemle aynı sonuca ulaşır",
+  "Dört farklı eşitliği hesaplayıp doğrular"
+ ],
+ "Seçtiği bir hayvan veya meslek için 4 dallı zihin haritası çizme": [
+  "Merkeze hayvan veya meslek adını yerleştirir",
+  "Dört ayrı özellik başlığı seçer",
+  "Her dala uygun bir resim veya örnek ekler"
+ ],
+ "Rastgele seçilen 3 sözcüğü (ör. şemsiye-kedi-tren) tek öyküde birleştirme": [
+  "Üç sözcükten birine öyküde ana rol verir",
+  "Diğer iki sözcüğü olayla ilişkilendirir",
+  "Üç sözcüğün de anlamlı olduğu bir son yazar"
+ ],
+ "3 ipucundan oluşan basit mantık tablosu problemini çözme": [
+  "İlk ipucuyla elenen seçeneği işaretler",
+  "İkinci ipucunu kalan seçeneklerle eşler",
+  "Sonucu üç ipucunun her biriyle doğrular"
+ ],
+ "Basit bir fen sorusunda (ör. bitki ışığı) tek değişkeni değiştirerek deney planlama": [
+  "Değiştireceği tek özelliği seçer",
+  "Sabit tutacağı iki koşulu yazar",
+  "İki düzenekte aynı yöntemle neyi ölçeceğini açıklar"
+ ],
+ "Bilinen bir öyküyü farklı bir karakterin gözünden 1 paragrafta yeniden yazma": [
+  "Yeni anlatıcının gördüğü olayları seçer",
+  "Anlatıcının bilmediği ayrıntıları ayırır",
+  "Olayı yeni anlatıcının diliyle bir paragrafta yazar"
+ ],
+ "Topladığı 15 veriyi sütun grafiğine döküp 3 bulgu cümlesi yazma": [
+  "On beş gözlemi sınıflandırıp sayar",
+  "Eşit aralıklı eksenlerle sütunları çizer",
+  "Grafiğe dayalı üç karşılaştırma cümlesi yazar"
+ ],
+ "4×4 mantık tablosu veya şifreli sayı bulmacasını gerekçelendirerek çözme": [
+  "Kesin eşleşmeleri tabloya yerleştirir",
+  "Çelişen seçenekleri dayanağını söyleyerek eler",
+  "Çözümü satır ve sütun koşullarıyla sınar"
+ ],
+ "Seçilen bir konuda (ör. okulda tablet kullanımı) 2 lehte ve 2 aleyhte kanıt üretme": [
+  "İddiayı tarafsız bir soruya dönüştürür",
+  "Her iki görüş için bilgi toplar",
+  "İkişer kanıtı hangi görüşü neden desteklediğiyle açıklar"
+ ],
+ "Araştırdığı bir Fen veya Sosyal konusunu 4 kutulu infografik posterde özetleme": [
+  "Ana soruyu ve üç temel bilgiyi seçer",
+  "Dört kutuya başlık ve uygun görsel yerleştirir",
+  "Posterde bilgi ve görsel kaynaklarını gösterir"
+ ],
+ "Günlük bir süreci (ör. kitap ödünç alma) 'Eğer–Değilse' dallı akış şemasıyla çizme": [
+  "Sürecin ortak adımlarını sıralar",
+  "Karar noktasında iki yol çizer",
+  "Her yolu birer örnekle izleyip eksik adımı düzeltir"
+ ],
+ "Güneş Sistemi veya basit bir mekanizmayı ölçekli/işlevsel modelle tasarlama": [
+  "Modelde korunacak oranı veya işlevi seçer",
+  "Ölçüleri bir çizim üzerinde gösterir",
+  "Modeli ölçümle veya çalıştırarak sınayıp sapmayı açıklar"
+ ],
+ "Aynı olay hakkındaki 2 farklı metnin bakış açısını ve veri tutarlılığını karşılaştırma": [
+  "İki metindeki ortak olguları işaretler",
+  "Yazarların yorumlarını sayısal verilerden ayırır",
+  "Çelişen bir iddiayı kaynaklara dayanarak değerlendirir"
+ ],
+ "STEM / sosyal bilimler temelli ürün tasarlama": [
+  "Kullanıcı ihtiyacını ve başarı ölçütünü belirler",
+  "İki taslağı ölçüte göre karşılaştırır",
+  "Seçilen ürünü deneyip sonucunu belgeler"
+ ],
+ "3 güvenilir kaynağı karşılaştırıp veri yorumlama": [
+  "Üç kaynağı tarih, yazar ve yöntem açısından inceler",
+  "Karşılaştırılabilir verileri aynı birime getirir",
+  "Farklı sonuçlara ilişkin kanıtlı yorum yazar"
+ ],
+ "Gerçek okul/çevre problemine prototip veya algoritma": [
+  "Sorunu gözlenebilir bir aksaklıkla tanımlar",
+  "Çözümün adımlarını veya modelini çizer",
+  "İki kullanım senaryosunda çözümü sınar"
+ ],
+ "Rutin olmayan bir matematik veya mantık problemini 2 farklı yoldan çözme": [
+  "Verilenleri şema üzerinde düzenler",
+  "İlk çözümden farklı bir temsil kullanarak yeniden çözer",
+  "İki yolun aynı sonucu verdiğini gerekçelendirir"
+ ],
+ "Okul içi topladığı veriyi grafik ve 3 çözüm önerisiyle tek sayfalık rapora dökme": [
+  "Toplu veriyi uygun grafik türüyle gösterir",
+  "Grafikteki bir örüntüyü sayılarla açıklar",
+  "Üç öneriyi grafikle birlikte bir sayfada sunar"
+ ],
+ "Veriye dayalı 4–5 dakikalık savunma sunumu": [
+  "Savını destekleyen iki veri seçer",
+  "Karşı görüşe yanıt hazırlayıp prova yapar",
+  "Dört ila beş dakikada savını ve veri sınırlarını açıklar"
+ ],
+ "Mükemmeliyetçilik yönetimi ve akran liderliği": [
+  "Ekip için tamamlanma ölçütü önerir",
+  "Görevleri arkadaşlarıyla paylaşır",
+  "Süre sonunda ürünü ölçütle değerlendirip gerekli düzeltmeyi seçer"
+ ],
+ "Günlük bir nesnenin (termos, kalem, şemsiye) 3 tasarım sorununu ve iyileştirmesini çıkarma": [
+  "Nesnenin kullanıldığı üç durumu gözlemler",
+  "Her durumda yaşanan bir güçlüğü çizer",
+  "Üç güçlüğün her biri için bir tasarım değişikliği önerir"
+ ],
+ "İki farklı grubun verilerini aritmetik ortalama ve açıklıkla karşılaştırıp yorumlama": [
+  "Her grubun toplamını ve eleman sayısını bulur",
+  "İki grubun ortalama ve açıklığını hesaplar",
+  "Ortalama ve yayılım farkını verilerle yorumlar"
+ ],
+ "Tarih/Coğrafya verisini harita, grafik ve kısa senaryoyla dijital/basılı dergiye dönüştürme": [
+  "Verinin dönemini ve yerini belirler",
+  "Aynı bulguyu harita ve grafikle gösterir",
+  "Görselleri kaynaklı bir dergi metniyle bağlar"
+ ],
+ "Okul kantini veya kütüphane akışı için karar ağaçlı çözüm algoritması tasarlama": [
+  "Sırada beklemeye yol açan noktayı belirler",
+  "Olası kararları ve sonuçları dallara ayırır",
+  "Yoğun ve sakin saat örneklerinde ağacı sınar"
+ ],
+ "Bağımsız, bağımlı ve kontrol değişkenlerini tanımlayarak 3 tekrarlı deney raporu yazma": [
+  "Üç değişken türünü deneyle eşleştirir",
+  "Üç tekrarın ölçümlerini ayrı satırlara kaydeder",
+  "Farklılıkları ve olası nedenleri raporlar"
+ ],
+ "Okulun su, elektrik veya kâğıt tüketimini azaltacak ölçülebilir bir eylem projesi tasarlama": [
+  "Başlangıç tüketimini ortak birimle hesaplar",
+  "Tasarruf hedefini ve izleme süresini belirler",
+  "Uygulama öncesi ve sonrası için karşılaştırma tablosu hazırlar"
+ ],
+ "Medyadaki yanıltıcı grafik (kesik eksen, eksik örneklem) örneklerini tespit etme": [
+  "Eksenlerin başlangıç ve aralıklarını inceler",
+  "Örneklem ve kaynak bilgisindeki eksikleri gösterir",
+  "Aynı veriyi yeniden çizerek yorum farkını açıklar"
+ ],
+ "Araştırma sonucunu özet, yöntem, bulgu ve APA/temel kaynakçalı A3 posterde yapılandırma": [
+  "Araştırma sorusunu ve yöntemi kısaltır",
+  "Temel bulguyu açıklamalı grafikle gösterir",
+  "A3 posterde özeti, yöntemi, bulguyu ve kaynakçayı düzenler"
+ ],
+ "Seçtiği bilimsel/toplumsal konuda 3 güvenilir makaleden 1 sayfalık sentez özeti yazma": [
+  "Üç makalenin temel iddialarını çıkarır",
+  "Ortak ve çelişen bulguları tema altında gruplar",
+  "Kaynaklara atıfla bir sayfalık sentez yazar"
+ ],
+ "Gerçek bir okul/şehir verisini doğrusal denklem veya olasılık modeliyle analiz etme": [
+  "Değişkenleri ve ölçü birimlerini tanımlar",
+  "Veriye uygun model seçip parametrelerini hesaplar",
+  "Yeni gözlemle tahmin farkını yorumlar"
+ ],
+ "Geliştirdiği teknolojik çözümün 2 olumlu katkısını ve 2 olası riskini/etik sınırını analiz etme": [
+  "Çözümden etkilenen grupları belirler",
+  "İki yararı örnek durumlarla açıklar",
+  "İki riski ve her risk için bir önlemi tartışır"
+ ],
+ "Projesine yöneltilen 3 eleştirel/teknik soruya veriye dayanarak sakin ve gerekçeli yanıt verme": [
+  "Üç sorunun dayandığı varsayımları belirler",
+  "Her soru için uygun veri veya sınırlılığı seçer",
+  "Yanıtlarını gerekçeyle sunup bilinmeyen noktaları belirtir"
+ ],
+ "Günlük/bilimsel bir sorundan özgün, ölçülebilir ve test edilebilir proje problemi yazma": [
+  "Gözlenen güçlüğü belirli bir bağlamla sınırlar",
+  "Ölçülebilir gösterge ve veri kaynağı seçer",
+  "Sınanabilir problem cümlesini benzer çalışmalardan ayırır"
+ ],
+ "Deneysel ölçüm tablosunda tekrar ortalaması ve temel sapma/hata kaynaklarını raporlama": [
+  "Tekrar ölçümlerini birimleriyle kaydeder",
+  "Ortalamayı ve ölçümlerin ortalamadan farkını hesaplar",
+  "Sapmaya neden olabilecek iki etkeni raporlar"
+ ],
+ "Farklı bilim/sanat alanlarını birleştiren model": [
+  "İki alandan ilişkili kavramları seçer",
+  "Bağlantıyı gösteren bir temsil oluşturur",
+  "Modelin iki alanı nasıl birleştirdiğini örnekle savunur"
+ ],
+ "Veri toplama, analiz ve akademik etik": [
+  "İzin ve veri minimizasyonu gereksinimlerini belirtir",
+  "Kimlik içermeyen örnek veriyi analiz eder",
+  "Kaynağı, yöntemi ve sınırlılıkları raporlar"
+ ],
+ "Ölçeklenebilir prototip veya politika önerisi": [
+  "Çözümün küçük ölçekteki maliyetini çıkarır",
+  "Kullanıcı sayısı artınca oluşacak darboğazı belirler",
+  "İki ölçek için kaynak ve uygulama planını karşılaştırır"
+ ],
+ "Metin içi atıf ve temel APA formatlı kaynakçayı 3 farklı kaynak türünde (kitap/makale/web) yazma": [
+  "Kitap, makale ve web kaynağının künyesini çıkarır",
+  "Her tür için yazar ve yıl ile metin içi atıf kurar",
+  "Üç atfı kaynakça girdileriyle tek tek eşler"
+ ],
+ "Matematiksel oran/grafik bilgisini Biyoloji veya Coğrafya verisini modellemek için kullanma": [
+  "Biyoloji veya coğrafya verisinde anlamlı oran seçer",
+  "Oranı eksenleri tanımlanmış grafikle gösterir",
+  "Modeli yeni bir gözlemle karşılaştırır"
+ ],
+ "Kaynakçalı rapor ve 5 dakikalık jüri savunması": [
+  "Raporun ana iddialarını kaynaklarıyla eşler",
+  "Bulguları ve yöntem sınırlarını sunum sırasına koyar",
+  "Beş dakikalık savunmada soruya kanıtla yanıt verir"
+ ],
+ "Sınav temposu ile proje/BİLSEM üretim dengesi": [
+  "Haftalık zorunlu çalışma sürelerini belirler",
+  "Sınav ve proje için ayrı zaman dilimleri planlar",
+  "Hafta sonunda gerçekleşen sürelerle planı günceller"
+ ],
+ "Yönlendirici olmayan 6 soruluk anket hazırlayıp en az 25 katılımcıdan veri toplama": [
+  "Altı tarafsız soru ve yanıt seçenekleri yazar",
+  "Pilot yanıtlara göre belirsiz ifadeleri düzeltir",
+  "Gönüllü ve isimsiz yanıtların sayısını ve dağılımını raporlar"
+ ],
+ "Bir değişkenin (sıcaklık, derişim, pH) optimum değerini bulmaya yönelik 4 seviyeli deney tasarlama": [
+  "İncelenecek değişken için dört düzey belirler",
+  "Sabit koşulları ve ölçüm tekrarlarını planlar",
+  "Sonuçları grafiğe döküp denenen düzeyler arasındaki en uygun değeri seçer"
+ ],
+ "PhET, GeoGebra veya benzeri simülasyonla bir Fizik/Matematik varsayımını test etme": [
+  "Simülasyon öncesinde ölçülebilir tahmin yazar",
+  "Tek parametreyi değiştirip sonuçları kaydeder",
+  "Tahmin ve çıktıları model varsayımlarıyla karşılaştırır"
+ ],
+ "Bir arkadaşının veya kısa bir bilim yazısının yöntem ve kanıt gücünü 4 ölçütle değerlendirme": [
+  "Araştırma sorusunu ve dayanaklarını ayırır",
+  "Yöntem, örneklem, kanıt ve sonuç uyumunu puanlar",
+  "Her puanı metinden bir örnekle açıklar"
+ ],
+ "Problem durumu, hipotez, yöntem ve beklenen etki başlıklarıyla 2 sayfalık standart proje öneri taslağı hazırlama": [
+  "Problemi ve hipotezi birbirine bağlar",
+  "Yöntemi ve sonuç göstergesini tanımlar",
+  "Beklenen etkiyi ekleyerek öneriyi iki sayfada düzenler"
+ ],
+ "Topladığı en az 25 veriyi elektronik tabloda ortalama, yüzde ve 2 farklı grafikle (sütun/çizgi) sunma": [
+  "En az 25 gözlemi tutarlılık açısından denetler",
+  "Tablo formülleriyle ortalama ve yüzde hesaplar",
+  "Sütun ve çizgi grafiklerinin hangi soruları yanıtladığını açıklar"
+ ],
+ "Metin içi 4 atıf ve kaynakça listesini yazar-yıl (APA) düzeniyle doğru biçimlendirme ve doğrudan alıntıyı tırnakla ayırma": [
+  "Dört kaynağın yazar ve yıl bilgisini çıkarır",
+  "Doğrudan alıntıları tırnak ve konum bilgisiyle gösterir",
+  "Dört metin içi atfı kaynakçayla karşılaştırır"
+ ],
+ "Projesini görsel hiyerarşisi net tek sayfalık bilimsel postere döküp 90 saniyelik özlü anlatımla sunma": [
+  "Posterin ana mesajını tek cümleyle yazar",
+  "Başlık ve grafikleri okuma sırasına yerleştirir",
+  "Doksan saniyede problem, bulgu ve sonucu aktarır"
+ ],
+ "İlgi alanındaki 1 hakemli makale veya teknik raporu amaç, yöntem, kısıtlılık ve kendi yorumuyla 1 sayfada özetleme": [
+  "Makalenin amacını ve yöntemini çıkarır",
+  "Yöntemin bir sınırlılığını örnekle açıklar",
+  "Yazarın sonucuyla kendi yorumunu ayırarak bir sayfada özetler"
+ ],
+ "Ürettiği prototip veya araştırmanın 3 olası kısıtlılığını/riskini belirleyip her biri için 1 iyileştirme çözümü geliştirme": [
+  "Üç sınırlılığı kullanım koşullarıyla ilişkilendirir",
+  "Her birinin sonuca etkisini tahmin eder",
+  "Üç iyileştirmeyi sınama yollarıyla eşler"
+ ],
+ "Sunum sonrası gelebilecek 5 olası zorlu jüri sorusunu (yöntem, özgünlük, maliyet, etik) önceden hazırlayıp kanıtla yanıtlama": [
+  "Beş olası jüri sorusunu konuya göre sınıflar",
+  "Her soruya yanıt verecek kanıtı seçer",
+  "Deneme oturumunda yanıtlarını sunup eksik kanıtları işaretler"
+ ],
+ "Lise boyunca ürettiği proje, sertifika, yarışma ve gönüllülük çıktılarını kronolojik 1 akademik özgeçmişte bütünleştirme": [
+  "Akademik ürünlerini tarih ve türüne göre listeler",
+  "Her etkinlikteki rolünü somut çıktıyla açıklar",
+  "Kayıtları kronolojik özgeçmişte düzenleyip tarihleri doğrular"
+ ],
+ "Oran, perspektif veya renk uyumunu çalışmada uygulama": [
+  "Örnek resimde iki nesnenin büyüklüğünü karşılaştırır",
+  "Yakın ve uzak nesneleri farklı boyutlarda çizer",
+  "Çizimini modelle karşılaştırıp oranı düzeltir"
+ ],
+ "Farklı boya/çizim tekniklerini güvenli kullanma": [
+  "İki araç için sınıf kullanım kuralını gösterir",
+  "Örnek yüzeyde iki farklı iz oluşturur",
+  "Uygun tekniği seçip malzemeyi yerine kaldırır"
+ ],
+ "Sanat eseri veya tasarım ürününü 3 ölçütle inceleme": [
+  "Eserde baskın rengi gösterir",
+  "Biçim ve yerleşimi örneklerle açıklar",
+  "Renk, biçim ve yerleşim açısından üç gözlemini aktarır"
+ ],
+ "Atık veya şekillendirilebilir materyalle form üretme": [
+  "Amacına uygun temiz parçaları seçer",
+  "Parçaları örnek forma göre birleştirir",
+  "Üç boyutlu ürününü farklı açılardan kontrol eder"
+ ],
+ "Basit afiş veya görsel mesaj tasarlama": [
+  "İletmek istediği mesajı kısa bir cümleye dönüştürür",
+  "Mesaja uygun bir görsel seçer",
+  "Afişi bir arkadaşına gösterip okunaklılığını iyileştirir"
+ ],
+ "Kendi ürününü sunma ve çalışma alanını düzenleme": [
+  "Ürününde kullandığı malzemeleri tanıtır",
+  "Yapım sırasını iki adımla açıklar",
+  "Araçları ayırıp çalışma alanını kontrol listesine göre toplar"
+ ],
+ "Kendi düzeyine uygun ısınma ve esnetme rutini": [
+  "Öğretmenin uyarladığı hareket kartlarını sıraya dizer",
+  "Örnek hareketi kendi düzeyine uygun biçimde taklit eder",
+  "Rutini görsel sırayı izleyerek tamamlar"
+ ],
+ "Seçilen spor dalında temel pas/atış/hareket becerisi": [
+  "Hedefi ve başlangıç konumunu gösterir",
+  "Öğretmen modeliyle seçilen hareketi dener",
+  "Uyarlanmış oyunda aynı hareketi uygun sırada kullanır"
+ ],
+ "Takım oyununda kurala uyma ve sportmenlik": [
+  "Oyunun bir kuralını gösterir",
+  "Oyun sırasında sırasını bekler",
+  "Sonuç ne olursa olsun diğer takımı uygun biçimde tebrik eder"
+ ],
+ "Düzenli hareket, su tüketimi ve duruş bilinci": [
+  "Günlük planında hareket ve su molalarını işaretler",
+  "Öğretmenle belirlenen duruş kontrolünü uygular",
+  "Günün sonunda tamamladığı rutinleri çizelgeye kaydeder"
+ ],
+ "Spor yaralanmalarından korunma temel kuralları": [
+  "Örnek oyun alanında engelleri gösterir",
+  "Güvenli alan ile riskli alanı ayırır",
+  "Risk gördüğünde etkinliği durdurup öğretmene bildirir"
+ ],
+ "Grup etkinliğinde sorumluluk ve liderlik paylaşımı": [
+  "Grupta üstlendiği görevi belirtir",
+  "Sırası geldiğinde gruba bir yönerge verir",
+  "Görevi arkadaşına devredip yeni sorumluluğunu yerine getirir"
+ ],
+ "Günlük nesne ve eylem adlarını görselle eşleştirme": [
+  "Adı söylenen nesneyi iki resimden seçer",
+  "Eylemi gösteren resmi sözcükle eşler",
+  "Yeni bir sahnede nesne ve eylem kartlarını birlikte seçer"
+ ],
+ "15 yüksek frekanslı sözcüğü tek bakışta doğru okuma": [
+  "Beş sık kullanılan sözcüğü görsel destekle okur",
+  "On sözcüğü karışık sırada ayırt eder",
+  "On beş sözcüğü yeni sırada görselsiz okur"
+ ],
+ "70–90 kelimelik metni anlamlı vurgulama ile okuma": [
+  "Cümlede anlam gruplarını işaretler",
+  "Örnek okumadan sonra duraklara uyar",
+  "Yeni metni anlamlı vurguyla okuyup ana olayı söyler"
+ ],
+ "100–120 kelimelik metni anlayarak okuma": [
+  "Metindeki kişi ve yeri bulur",
+  "Olayların sırasını çıkarır",
+  "Beş soruyu yanıtlayıp dayanak cümlelerini gösterir"
+ ],
+ "120–140 kelimelik metni noktalama vurgusuyla akıcı okuma": [
+  "Nokta ve virgülde durak yerlerini belirler",
+  "Soru ve ünlem cümlelerine uygun ton verir",
+  "Yeni paragrafı kaydedip örnek okumayla karşılaştırır"
+ ],
+ "Aynı sözcüğün 4 farklı cümledeki yan ve mecaz anlamlarını eşleştirme": [
+  "Sözcüğün temel anlamını örnekte gösterir",
+  "Yan ve mecaz anlam için bağlam ipuçlarını ayırır",
+  "Dört cümleyi uygun anlam kartlarıyla eşler"
+ ],
+ "Metindeki öznel ve nesnel yargıları ayırt etme": [
+  "Doğrulanabilir bilgiyi metinde işaretler",
+  "Kişisel görüş bildiren sözleri bulur",
+  "Yeni cümlelerin öznel veya nesnel olduğunu gerekçelendirir"
+ ],
+ "Örtülü anlam, varsayım, koşul ve aşamalı durum": [
+  "Koşul bildiren sözü ve bağlı sonucu gösterir",
+  "Varsayım ile örtülü anlamı iki örnekte karşılaştırır",
+  "Aşamalı değişimi de içeren yeni örnekleri dört gruba ayırır"
+ ],
+ "Gönderici, alıcı, ileti, kanal ve bağlam ögelerini 5 diyalogda çözümleme": [
+  "Konuşan ve dinleyen rollerini belirler",
+  "İletiyi ve iletildiği kanalı eşler",
+  "Beş diyalogda bağlamı da ekleyip iletişim tablosunu tamamlar"
+ ],
+ "İslamiyet Öncesi, İslamiyet Etkisi ve Batı Etkisi dönemlerini temel ölçütleriyle sıralama": [
+  "Üç dönemi zaman çizgisine yerleştirir",
+  "Her döneme bir ayırt edici özellik bağlar",
+  "Karışık metin örneklerini gerekçeyle döneme yerleştirir"
+ ],
+ "Temel edebî akımları (Romantizm, Realizm vb.) tanıma": [
+  "Bir metinde duygu ve gözlem ifadelerini ayırır",
+  "Romantizm ve realizmi iki ölçütle karşılaştırır",
+  "Yeni metni iki kanıta dayanarak bir akımla ilişkilendirir"
+ ],
+ "Sözcükte ve cümlede anlam ilişkileri": [
+  "Cümlede anlam bağını kuran ifadeyi bulur",
+  "Amaç ve koşul cümlelerini ayırır",
+  "Karşılaştırma ve örtülü anlamı yeni örneklerde gerekçelendirir"
+ ]
+};
 function krPlanSteps(grade,item,score,kind){
-  const specific=krLocalSteps[grade+'|'+item[1]]||krLocalSteps['*|'+item[1]];
+  const specific=krLocalSteps[grade+'|'+item[1]]||krLocalSteps['*|'+item[1]]||krSharedSteps[item[1]];
   const z=kind==='ZEP';
   const guidance=z?
     ['','Bir örneği birlikte inceleyin.','İki örneği rehberli sorularla karşılaştırın.','İlk taslağa geri bildirim verip gerekçeli düzeltme isteyin.','Ürünü yeni bir koşula uyarlamasını isteyin.','Bağımsız ürüne alternatif bir yaklaşım geliştirmesini isteyin.']:
@@ -1499,7 +1992,7 @@ function renderSkills(){
       const details=document.createElement('details');
       const title=document.createElement('summary');
       const steps=krPlanSteps(gVal,item,sc,typeEl.value);
-      title.textContent=steps.length>2?'3 kısa dönemli amaç ve izleme önerisi':'Puanınıza göre izleme önerisi';
+      title.textContent=steps.length>2?'3 kısa dönemli amaç · yerel öneri':'Puanınıza göre izleme önerisi';
       title.style.cursor='pointer';
       details.append(title);
       for(const step of steps){const line=document.createElement('p');line.textContent=step;details.append(line);}
