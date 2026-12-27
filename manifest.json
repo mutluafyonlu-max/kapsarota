@@ -10,7 +10,11 @@
   "background_color": "#fffcfd",
   "theme_color": "#761c4c",
   "orientation": "any",
-  "categories": ["education", "productivity", "utilities"],
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "/logo.png",
@@ -31,35 +35,71 @@
       "short_name": "BEP / ZEP",
       "description": "21 kademe TYMM & MTAL tam BEP dosyası (.docx/.xlsx)",
       "url": "/otomatik-bep-olusturucu.html",
-      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/logo.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Dijital Rehberlik Servisi",
+      "short_name": "Rehberlik",
+      "url": "/rehberlik-servisi-2.html#yillik",
+      "icons": [
+        {
+          "src": "/logo.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "5395 Plan-3 & UDR",
       "short_name": "5395 Plan-3",
       "description": "Resmî Danışmanlık Tedbiri Planı-3 ve Dönemlik UDR",
       "url": "/danismanlik-tedbiri-formlari.html",
-      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/logo.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "DEO %40 Çizelge",
       "short_name": "DEO %40",
       "description": "Destek Eğitim Odası saat hesaplama ve yoklama",
       "url": "/destek-egitim-odasi-cizelgesi.html",
-      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/logo.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "Veli Akademileri (34 Sunum)",
       "short_name": "Veli Akademi",
       "description": "5. & 8. sınıf 34 ücretsiz PowerPoint semineri ve takvim",
       "url": "/veli-akademileri.html",
-      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/logo.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "81 İl Lise Tercih Robotu",
       "short_name": "Tercih Robotu",
       "description": "10.104 program · 2026 LGS, OBP ve Yetenek okulları",
       "url": "/turkiye-lise-tercih-robotu-2026.html",
-      "icons": [{ "src": "/logo.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "/logo.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

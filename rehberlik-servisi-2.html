@@ -21,7 +21,9 @@
 #arReport td,#arReport th{text-align:left;padding:5px;border-bottom:1px solid #dae7eb}
 #arRows>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #dae7eb}
 #arRows span{flex:1 1 270px}#arMsg{color:#925117}
-@media print{body.annual header,body.annual main>section:not(#yillik),body.annual #yillik>:not(#arReport){display:none!important}body.annual #yillik,body.annual #arReport .grid{display:block}body.annual #arReport article{display:inline-block;margin-right:10px}body.annual table{break-inside:avoid}body.annual #arReport{font-size:11pt}}#arPlan .grid,#arRange,#arCharts{margin:12px 0;align-items:end}#arAgenda article{padding:14px;margin:8px 0}#arAgenda button,#arAlert button{display:inline-block;padding:6px 10px;font-size:14px;margin:4px}#arAlert:not(:empty){padding:12px;background:#fff2d6;border-radius:12px;color:#663f03}#arCharts meter{width:100%;height:19px;display:block;accent-color:#096860}#arCharts label{display:block;margin:8px 0}#yillik button:disabled{opacity:.55;cursor:default}</style><header><a href="panel.html">KapsaRota · Çalışma paneli</a><h1>Dijital Rehberlik Servisi</h1><p>Öğrenci takibi için arşivi açın. Oturum planlamak için aşağıdan bir tema seçin.</p><nav><a href="#yillik">Faaliyetler ve yıllık rapor →</a><a href="ogrenci-arsivi.html">Arşiv ve takipler →</a><a href="pdr-ogrenci-merkezi.html#risk-izleme">Risk izleme →</a><a href="icerik-merkezi.html">İçerik merkezi →</a></nav></header>
+@media print{body.annual header,body.annual main>section:not(#yillik),body.annual #yillik>:not(#arReport){display:none!important}body.annual #yillik,body.annual #arReport .grid{display:block}body.annual #arReport article{display:inline-block;margin-right:10px}body.annual table{break-inside:avoid}body.annual #arReport{font-size:11pt}}#arPlan .grid,#arRange,#arCharts{margin:12px 0;align-items:end}#arAgenda article{padding:14px;margin:8px 0}#arAgenda button,#arAlert button{display:inline-block;padding:6px 10px;font-size:14px;margin:4px}#arAlert:not(:empty){padding:12px;background:#fff2d6;border-radius:12px;color:#663f03}#arCharts meter{width:100%;height:19px;display:block;accent-color:#096860}#arCharts label{display:block;margin:8px 0}#yillik button:disabled{opacity:.55;cursor:default}#yillik [hidden]{display:none!important}#arTerm .bar{height:12px;border-radius:6px;background:#08766c;print-color-adjust:exact;-webkit-print-color-adjust:exact}#arTerm p{margin:10px 0}#arTerm article{break-inside:avoid}
+@media print{body.termOnly>:not(#termCopy){display:none!important}#termCopy{display:block!important}#termCopy .bar{border-bottom:10px solid #08665f}#termCopy article{break-inside:avoid}}
+</style><header><a href="panel.html">KapsaRota · Çalışma paneli</a><h1>Dijital Rehberlik Servisi</h1><p>Öğrenci takibi için arşivi açın. Oturum planlamak için aşağıdan bir tema seçin.</p><nav><a href="#yillik">Faaliyetler ve yıllık rapor →</a><a href="ogrenci-arsivi.html">Arşiv ve takipler →</a><a href="pdr-ogrenci-merkezi.html#risk-izleme">Risk izleme →</a><a href="icerik-merkezi.html">İçerik merkezi →</a></nav></header>
 <main><section id="yillik">
 <h2>Faaliyet arşivi ve yıllık rapor</h2>
 <p>Kayıtlar yalnızca bu tarayıcıda tutulur. Aynı cihaz profilini kullananlar görebilir. Tarayıcı verileri silinirse arşiv de silinir.</p>
@@ -29,10 +31,10 @@
 <a href="rehberlik-faaliyet-raporu.html">Tek faaliyet raporu hazırla →</a><a href="standart-dosya-kodlari-160.html">Dosya kodlarına bak →</a></div>
 <p id="arAlert" role="status"></p>
 <details id="arPlan"><summary>Haftalık ve aylık takvim · Görevler</summary>
-<div class="grid"><label>Görünüm<select id="arMode"><option>Hafta</option><option>Ay</option></select></label><label>Takvim tarihi<input type="date" id="arFocus"></label></div>
+<div class="grid"><label>Görünüm<select id="arMode"><option>Hafta</option><option>Ay</option><option>Gün</option></select></label><label>Takvim tarihi<input type="date" id="arFocus"></label></div>
 <div class="grid"><button class="soft" id="arPrev">← Önceki</button><button class="soft" id="arNext">Sonraki →</button></div>
 <h3 id="arRange"></h3><div id="arAgenda"></div>
-<form id="arTask" class="grid"><label>Görev<select id="arJob"></select></label><label>Son tarih<input type="date" required id="arDue"></label><button>Görev ekle</button></form>
+<form id="arTask" class="grid"><label>Görev<select id="arJob"></select></label><label>Son tarih<input type="date" required id="arDue"></label><label>Randevu saati (isteğe bağlı)<input type="time" id="arTime"></label><button>Görev ekle</button></form>
 <small>Hatırlatmalar bu sayfada görünür. Tamamlanan görevler faaliyet sayılarına eklenmez.</small></details>
 <details id="arEntry"><summary>Faaliyet ekle veya düzenle</summary>
 <form id="arForm" class="grid">
@@ -40,8 +42,15 @@
 <label>Faaliyet türü<select id="arKind"></select></label>
 <label>Hedef grup<select id="arGroup"></select></label>
 <label>Katılım sayısı<input id="arCount" type="number" min="0" max="99999" step="1" required></label>
-<label>Belge durumu<select id="arDoc"><option>Hazırlanacak</option><option>Hazır</option><option>Arşivlendi</option></select></label>
+<label>Evrak konusu<select id="arSubject"></select><small id="arCode"></small></label><label>Belge durumu<select id="arDoc"><option>Hazırlanacak</option><option>Hazır</option><option>Arşivlendi</option></select></label>
 <button id="arSave">Kaydet</button><button type="button" class="soft" id="arCancel">Vazgeç</button></form></details>
+<small>Kodlar öneridir. <a href="https://baskale.meb.gov.tr/meb_iys_dosyalar/2020_02/18151133_guncel_desimal_kodlarY.pdf#page=6">MEB kod listesi (2020)</a> ile eşleştirilir. Güncel kurum planından teyit edin.</small>
+<details><summary>Yedekten geri yükle</summary><p>KapsaRota yıllık ZIP dosyasını veya içindeki Arsiv.json dosyasını seçin. Aynı eğitim yılındaki kayıtlar korunur. Önce eklenebilecek kayıtları göreceksiniz.</p>
+<input type="file" id="arBackup" accept=".json,.zip" aria-label="Yıllık yedek"><p id="arReview" role="status"></p><button id="arMerge" hidden>Eksikleri ekle</button></details>
+<details><summary>Okul yönetimi için dönem raporu</summary>
+<div class="grid"><label>Başlangıç<input type="date" id="arFrom"></label><label>Bitiş<input type="date" id="arTo"></label></div>
+<small>Dönem tarihlerini okul takviminize göre seçin.</small><div id="arTerm"></div>
+<button id="arTermPrint">Dönem raporunu yazdır / PDF kaydet</button></details>
 <p role="status" id="arMsg"></p>
 <div id="arReport"></div>
 <div class="grid"><button id="arPrint">Yazdır / PDF kaydet</button><button id="arWord">Word raporu</button><button id="arZip">Yıllık arşivi indir · ZIP</button></div>
@@ -65,4 +74,4 @@ el('theme').onchange=el('step').onchange=draw;draw();el('print').onclick=()=>win
 const links=[['5395 · Çocuk Koruma Kanunu','https://www.mevzuat.gov.tr/mevzuatmetin/1.5.5395.pdf','eğitim danışmanlık tedbir'],['Danışmanlık tedbiri · 24 Nisan 2026 tarihli Tebliğ','https://www.resmigazete.gov.tr/eskiler/2026/04/20260424-5.htm','5395 aile'],['MEB · Özel Eğitim ve Rehberlik Hizmetleri','https://orgm.meb.gov.tr/','bep ram pdr'],['KapsaRota · Okul rehberliği mevzuat dizini','pdr-toplanti-ve-mevzuat.html#mevzuat','rpd pdr disiplin']];
 function search(){const root=el('links');root.replaceChildren();for(const [label,url,tags] of links){if(!(label+' '+tags).toLocaleLowerCase('tr').includes(el('query').value.trim().toLocaleLowerCase('tr')))continue;const a=document.createElement('a');a.href=url;a.textContent=label;root.append(a)}if(!root.childElementCount)root.textContent='Eşleşme yok. Daha kısa bir konu deneyin.'}
 el('query').oninput=search;search();
-</script><script src="kr-docx.js?v=annual1"></script><script src="kr-yillik.js?v=annual2"></script></html>
+</script><script src="kr-docx.js?v=annual1"></script><script src="kr-yillik.js?v=annual3"></script></html>
