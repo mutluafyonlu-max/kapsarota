@@ -1234,6 +1234,712 @@ renderRoster();
 
 // Yerel öğretim önerileri. Dizideki puan sırası ve program kodları değişmez.
 const krLocalSteps={
+ "3|80 kelimelik metni dudak oynatmadan okuyup 4 temel soruyu yanıtlama": [
+  "Metni sessiz okuyup her bölümde durur",
+  "Sorudaki anahtar sözcüğü satırda bulur",
+  "Dört yanıtın dayandığı cümleleri gösterir"
+ ],
+ "3|İlk iki harfi aynı 5 sözcüğü alfabetik sıralayıp sözlükten 3 sözcük bulma": [
+  "Ortak iki harfin altını çizer",
+  "İlk farklı harfe göre beş sözcüğü sıralar",
+  "Sözlükten yerlerini bulup sırasını denetler"
+ ],
+ "3|Eş sesli sözcükleri ve temel deyimleri cümlede kullanma": [
+  "Aynı yazılan sözcüğün iki anlamını resimle eşler",
+  "Deyimi uygun bir durumla eşler",
+  "Eş sesli sözcüğü ve deyimi ayrı cümlelerde kullanır"
+ ],
+ "3|Metindeki gerçek ve hayal ürünü 6 ifadeyi ayırt etme": [
+  "Gerçekte olabilecek olayı seçer",
+  "Olamayacak ayrıntıyı gösterir",
+  "Altı ifadeyi gerekçesiyle iki gruba ayırır"
+ ],
+ "3|Şiir, hikâye ve bilgilendirici metin ayrımı": [
+  "Dize ve paragraf düzenlerini ayırır",
+  "Olay anlatan bölümle bilgi veren bölümü karşılaştırır",
+  "Yeni üç metni türlerine göre sınıflar"
+ ],
+ "3|Kısa metnin konusunu ve ana fikrini belirleme": [
+  "Metinde sık geçen kavramı bulur",
+  "Konuyu kısa bir söz grubuyla belirtir",
+  "Yazarın konuyla ilgili iletisini bir cümleyle açıklar"
+ ],
+ "3|Metindeki ana karakterin 2 özelliğini metin kanıtıyla söyleme": [
+  "Ana karakterin iki davranışını işaretler",
+  "Bir davranıştan kişilik özelliği çıkarır",
+  "İki özelliği ilgili cümlelerle eşler"
+ ],
+ "3|Metindeki neden-sonuç ilişkilerini bulma": [
+  "Metinde ne olduğunu söyler",
+  "Olayı doğuran nedeni bulur",
+  "İki olayı çünkü sözcüğüyle ilişkilendirir"
+ ],
+ "3|Metinde 'gibi, göre, daha, fakat' ile kurulan 4 karşılaştırmayı bulma": [
+  "Karşılaştırılan varlıkları bulur",
+  "Benzerlik ve farklılık bildiren sözü seçer",
+  "Dört karşılaştırmada hangi özelliğin ele alındığını söyler"
+ ],
+ "3|Basit afiş, karikatür veya krokiyi yorumlama": [
+  "Görseldeki simgeleri adlandırır",
+  "Başlıkla ayrıntı arasında bağ kurar",
+  "Görselden çıkardığı mesajı bir ayrıntıya dayandırır"
+ ],
+ "3|Noktalama işaretleri ve hece/satır sonu bölme": [
+  "Cümlenin bitiş işaretini seçer",
+  "Satıra sığmayan sözcüğü hecelerine ayırır",
+  "Satır sonunda kısa çizgiyi ve cümle sonunda uygun işareti kullanır"
+ ],
+ "3|Soru eki (mi) ve bağlaç/ek ayrımı temeli": [
+  "Soru bildiren eki bulur",
+  "Yer bildiren ek ile bağlacı örneklerde ayırır",
+  "Yeni cümlede soru ekini ve bağlacı ayrı yazar"
+ ],
+ "3|Özel adlar, tarihler ve temel kısaltmaları (Dr., Cad., TL) doğru yazma": [
+  "Özel adın ilk harfini düzeltir",
+  "Takvimdeki tarihi yazıya geçirir",
+  "Kısa notta tarih, özel ad ve kısaltmayı denetler"
+ ],
+ "3|Kök sözcüğe ek getirerek 6 yeni anlamlı sözcük türetme": [
+  "Sözcükte kökü gösterir",
+  "Aynı köke iki farklı ek getirip anlamı karşılaştırır",
+  "Altı yeni sözcük türetip uygun cümleyle eşler"
+ ],
+ "3|Giriş-gelişme-sonuçlu 4–5 cümlelik paragraf yazma": [
+  "Paragrafın konusunu girişte belirtir",
+  "İki ayrıntı ekler",
+  "Dört veya beş cümleyi uygun sonuçla tamamlar"
+ ],
+ "3|Seçtiği bir hayvan veya meslek hakkında 4 cümlelik bilgi kartı yazma": [
+  "Bir hayvan veya meslek seçer",
+  "Konuyla ilgili üç özelliği listeler",
+  "Tanıtım cümlesi ve üç bilgiyle metni oluşturur"
+ ],
+ "3|Okuduğu kısa kitabı 4 soruluk kartla tanıtma": [
+  "Kitabın adını ve yazarını bulur",
+  "Karttaki sorulara kısa notlar yazar",
+  "Dört yanıttan yararlanarak kitabı tanıtır"
+ ],
+ "3|Üç basamaklı sayıda yüzler, onlar ve birler basamağı değerini bulma": [
+  "Rakamları basamak tablosuna yerleştirir",
+  "Bir rakamın sayı ve basamak değerini ayırır",
+  "Üç basamaklı sayıyı değerlerin toplamı olarak yazar"
+ ],
+ "3|Üç basamaklı tek-çift sayıları ayırma ve 1–20 Romen rakamlarını okuma": [
+  "Birler basamağından tek veya çift olduğunu belirtir",
+  "I, V ve X simgelerini değerleriyle eşler",
+  "Birden yirmiye kadar örnek sayıları Romen rakamlarıyla gösterir"
+ ],
+ "3|Üç basamaklı eldeli toplama ve onluk bozarak çıkarma": [
+  "Basamakları alt alta hizalar",
+  "Toplamada eldeyi ve çıkarmada bozulan onluğu kaydeder",
+  "İki işlemi ters işlemle denetler"
+ ],
+ "3|100'ün katlarıyla zihinden toplama/çıkarma ve sonucu tahmin etme": [
+  "Sayıdaki yüzlükleri gösterir",
+  "Yüzlük ekleyip çıkarırken değişmeyen basamakları belirtir",
+  "Zihinden bulduğu sonucu tahminiyle karşılaştırır"
+ ],
+ "3|6, 7, 8 ve 9'larla temel çarpımları parçalama/tablo stratejisiyle bulma": [
+  "Bilinen beşli grubu modelde gösterir",
+  "Yedi grubu beş ve iki grup olarak ayırır",
+  "Altıdan dokuza kadar çarpanlarla yeni çarpımları parçalayarak bulur"
+ ],
+ "3|İki basamaklı ile bir basamaklı çarpma işlemi": [
+  "İki basamaklı çarpanı onluk ve birliklerine ayırır",
+  "Her parçayı tek basamaklı sayıyla çarpar",
+  "Ara çarpımları toplayıp modeliyle karşılaştırır"
+ ],
+ "3|Bir ve iki basamaklı sayıları 10 ve 100 ile kısa yoldan çarpma": [
+  "Bir sayının on katını tabloya yerleştirir",
+  "On katının tekrar on katını alır",
+  "On ve yüz ile çarpımın basamaklara etkisini açıklar"
+ ],
+ "3|İki basamaklıyı bir basamaklıya bölme (kalansız/kalanlı)": [
+  "Nesneleri eş gruplara ayırır",
+  "Grup sayısını ve artanı belirler",
+  "Bölen ile bölümü çarpıp kalanı ekleyerek doğrular"
+ ],
+ "3|Toplama-çıkarma veya çarpma-toplama içeren 2 adımlı problem çözme": [
+  "Sorudaki son isteği işaretler",
+  "Gerekli ara sonucu ilk işlemle bulur",
+  "Ara sonucu ikinci işlemde kullanarak yanıtı açıklar"
+ ],
+ "3|Bütün, yarım, çeyrek ve birim kesri modelleme": [
+  "Bütünü eş parçalara ayırır",
+  "Yarım ve çeyreği model üzerinde gösterir",
+  "Farklı bölünmüş bütünlerde birim kesri adlandırır"
+ ],
+ "3|Modellenmiş şeklin kesir ifadesini yazma ve birim kesri gösterme": [
+  "Eş parçaları sayıp paydayı yazar",
+  "Boyanan parçaları sayıp payı yazar",
+  "Modelin kesrini ve birim kesrini yan yana gösterir"
+ ],
+ "3|Doğru, ışın, doğru parçası ve çevredeki açı örneklerini ayırt etme": [
+  "Uç noktalarını işaretler",
+  "Uzama yönlerine göre doğru, ışın ve parçayı ayırır",
+  "Çevresinde iki ışının oluşturduğu açıya örnek gösterir"
+ ],
+ "3|Küp, prizma, silindir ve koninin temel özellikleri": [
+  "Düz ve eğri yüzeyleri gösterir",
+  "Küp ile prizmanın köşe ve ayrıtlarını karşılaştırır",
+  "Silindir ve koniyi taban ve tepe özellikleriyle ayırır"
+ ],
+ "3|Metre-santimetre dönüşümü ve çevre uzunluğu": [
+  "Bir metreyi santimetreyle gösterir",
+  "Kenarları aynı birime dönüştürür",
+  "Bütün kenarları toplayıp çevreyi birimiyle yazar"
+ ],
+ "3|Saat-dakika dönüşümü ve basit süre hesaplama": [
+  "Bir saati dakika olarak ifade eder",
+  "Tam saate kalan süreyi bulur",
+  "Tam saati geçen iki zaman arasındaki farkı hesaplar"
+ ],
+ "3|Litre-yarım litre ve kilogram-gram temel ilişkisi": [
+  "Bir litreyi yarım litrelik kaplarla modeller",
+  "Bir kilogramın gram karşılığını gösterir",
+  "Yeni bir alışveriş örneğinde miktarları aynı birimle karşılaştırır"
+ ],
+ "3|Çetele/sıklık tablosu ve basit sütun grafiği okuma": [
+  "Çeteleleri sayıp sıklık sütununu doldurur",
+  "Sıklıkları sütun yükseklikleriyle eşler",
+  "İki sütun arasındaki farkı tabloyla doğrular"
+ ],
+ "4|120 kelimelik metni sessiz okuyup 3 cümlelik özet çıkarma": [
+  "Sessiz okurken anahtar sözcükleri işaretler",
+  "Tekrar ve örnekleri ayırır",
+  "Önemli bilgileri koruyan üç cümlelik özet yazar"
+ ],
+ "4|Çok anlamlı bir sözcüğün cümledeki anlamını sözlükten bulma": [
+  "Sözcüğün sözlükteki anlamlarını bulur",
+  "Her anlamı cümleye yerleştirerek dener",
+  "Bağlama uygun anlamı bir ipucuyla gerekçelendirir"
+ ],
+ "4|Gerçek-mecaz anlam ve temel deyimleri tanıma": [
+  "Sözcüğün temel anlamına örnek verir",
+  "Mecaz kullanımın farkını açıklar",
+  "Deyimin cümledeki anlamını kendi sözüyle aktarır"
+ ],
+ "4|Sık kullanılan 6 atasözünü günlük durum örneğiyle eşleştirme": [
+  "Atasözünün verdiği öğüdü seçer",
+  "Bir günlük durumla öğüdü eşler",
+  "Altı atasözünü uygun durum kartlarıyla eşleştirir"
+ ],
+ "4|Hikâye edici ve bilgilendirici metni ayırt etme": [
+  "Metindeki olayı veya bilgiyi belirler",
+  "Kişi ve zaman ögeleriyle açıklama örneklerini ayırır",
+  "İki metnin yazılış amaçlarını karşılaştırarak türlerini belirler"
+ ],
+ "4|Paragrafta ana düşünceyi ayırt etme": [
+  "Paragrafın konusunu söyler",
+  "Örnek cümleleri genel yargıdan ayırır",
+  "Ana düşünceyi destekleyen iki ayrıntı gösterir"
+ ],
+ "4|Metindeki örtük duygu ve karakter özelliklerini bulma": [
+  "Karakterin söz ve davranışlarını işaretler",
+  "Açıkça söylenmeyen duyguyu tahmin eder",
+  "Çıkardığı özelliği metindeki iki ipucuyla savunur"
+ ],
+ "4|8 cümle içinde kanıtlanabilir nesnel ve kişisel öznel yargıları ayırma": [
+  "Cümlede kişisel beğeni bildiren ifadeyi seçer",
+  "Doğrulanabilir iddia için kaynak önerir",
+  "Sekiz cümleyi öznel ve nesnel olarak gerekçeyle ayırır"
+ ],
+ "4|Metindeki neden-sonuç ve amaç-sonuç cümlelerini ayırt etme": [
+  "Gerçekleşmiş olayın nedenini bulur",
+  "Ulaşılmak istenen amacı gösterir",
+  "Yeni cümleleri neden ve amaç ilişkilerine göre gruplar"
+ ],
+ "4|Çoktan seçmeli soru kökündeki olumsuz ifadeyi fark etme": [
+  "Soru kökündeki olumsuzluğu işaretler",
+  "Aranan seçeneği kendi sözleriyle tarif eder",
+  "Seçtiği yanıtı olumsuz soru köküyle yeniden okur"
+ ],
+ "4|Basit afiş, davetiye ve grafikten bilgi çıkarma": [
+  "Afişte ana mesajı gösterir",
+  "Davetiyede yer ve zamanı bulur",
+  "Grafikten çıkardığı bir bilgiyi sayıyla destekler"
+ ],
+ "4|Ad, ön ad (sıfat) ve adıl (zamir) temel farkı": [
+  "Varlık adlarını bulur",
+  "Adı niteleyen sözcüğü işaretler",
+  "Adın yerine kullanılan adılı bulup hangi ada karşılık geldiğini gösterir"
+ ],
+ "4|Bağlaç olan 'de/da' ile soru eki 'mi'yi 8 cümlede doğru yazma": [
+  "Yer bildiren eki bağlaçtan ayırır",
+  "Soru ekinin uygun biçimini seçer",
+  "Sekiz cümlede bağlaç ve soru ekinin yazımını düzeltir"
+ ],
+ "4|Diyalog metninde iki nokta, konuşma çizgisi ve tırnak işareti kullanma": [
+  "Konuşan kişileri ayırır",
+  "Açıklamadan sonra iki nokta kullanır",
+  "Konuşmaları çizgiyle veya tırnakla tutarlı biçimde aktarır"
+ ],
+ "4|Planlı kısa öykü veya bilgilendirici paragraf": [
+  "Yazının amacını seçer",
+  "Olayları veya ana bilgileri sıraya koyar",
+  "Taslağına göre metni yazıp konu dışı cümleyi düzeltir"
+ ],
+ "4|Araştırdığı konuda 2 paragraflık kısa bilgi notu": [
+  "Araştırma sorusuna uygun iki bilgi seçer",
+  "Her bilgi için bir konu cümlesi yazar",
+  "İki paragrafı bağlantı ifadesiyle birleştirip kaynağını belirtir"
+ ],
+ "4|Hazırladığı bilgi notunu 2 dakika boyunca akıcı biçimde sunma": [
+  "Bilgi notunu konuşma kartlarına böler",
+  "Kartlara bakarak süreli prova yapar",
+  "İki dakikada temel bilgileri anlaşılır sırayla sunar"
+ ],
+ "4|Metindeki neden-sonuç ve karşılaştırma ilişkilerini ayırt etme": [
+  "Metinde ileri sürülen nedeni gösterir",
+  "Karşılaştırmanın hangi ölçüte dayandığını bulur",
+  "Yazarın sonucunu destekleyen ve eksik kalan kanıtları ayırır"
+ ],
+ "4|4–5 basamaklı sayıları çözümleme ve en yakın onluğa/yüzlüğe yuvarlama": [
+  "Sayıyı basamak değerlerine ayırır",
+  "En yakın iki onluğu belirler",
+  "Birler basamağına göre uygun onluğu seçip farkı hesaplar"
+ ],
+ "4|4 basamaklı doğal sayılarda eldeli toplama ve onluk bozarak çıkarma": [
+  "Dört basamağı hizalar",
+  "Elde ve onluk bozma adımlarını işaretler",
+  "Çözümünü ters işlemle doğrular"
+ ],
+ "4|100'ün katlarıyla zihinden işlem ve sonucu yüzlüğe yuvarlayarak tahmin": [
+  "Sayıları yüzlüğe yuvarlar",
+  "Yüzlüklerle zihinden işlem yapar",
+  "Tahmini sonuçla kesin sonuç arasındaki farkı açıklar"
+ ],
+ "4|Üç basamaklı sayılarla çarpma ve iki basamaklıya bölme": [
+  "Çarpma işleminde ara çarpımları hizalar",
+  "İki basamaklı bölen için bölüm basamağını tahmin eder",
+  "Çarpım ve bölümü ters işlemle kontrol eder"
+ ],
+ "4|Doğal sayıları 10, 100 ve 1000 ile kısa yoldan çarpma ve bölme": [
+  "On ile çarpmayı basamak tablosunda gösterir",
+  "Yüz ve bin katını karşılaştırır",
+  "Tam bölünen sayıları on, yüz ve bine bölüp çarparak doğrular"
+ ],
+ "4|Bölme işleminde kalanın bölenden küçük olduğunu kontrol edip sağlama yapma": [
+  "Bölen, bölüm ve kalanı işaretler",
+  "Kalanı bölenle karşılaştırıp gerekirse bölümü düzeltir",
+  "Bölüneni çarpım ve kalanın toplamıyla yeniden bulur"
+ ],
+ "4|İki işlemli günlük yaşam problemlerini çözme": [
+  "Problemin verilenlerini listeler",
+  "İlk işlemle eksik bilgiyi hesaplar",
+  "İkinci işlemi tamamlayıp cevabı birimiyle yazar"
+ ],
+ "4|Kesir modellerini basit, bileşik ve tam sayılı kesir olarak ayırma": [
+  "Modelde tamları ve parçaları sayar",
+  "Payı paydayla karşılaştırır",
+  "Birden büyük modeli bileşik ve tam sayılı kesirle gösterir"
+ ],
+ "4|Payı veya paydası eşit kesirleri sıralama": [
+  "Eş paydalı kesirleri paylarına göre karşılaştırır",
+  "Eş paylı kesirlerde birim parçaların büyüklüğünü gösterir",
+  "Her grubu küçükten büyüğe sıralayıp modelle doğrular"
+ ],
+ "4|Verilen sayının basit kesir kadarını (ör. 24'ün 3/4'ü) hesaplama": [
+  "Çokluğu payda kadar eş gruba ayırır",
+  "Bir grubun miktarını bulur",
+  "Pay kadar grubun toplamını hesaplar"
+ ],
+ "4|Paydaları eşit kesirlerde toplama ve çıkarma": [
+  "Aynı büyüklükte parçaları belirler",
+  "Payları istenen işleme göre toplar veya çıkarır",
+  "Paydanın neden değişmediğini modelle açıklar"
+ ],
+ "4|Dar, dik, geniş ve doğru açıyı gönye/iletkiyle tanıma": [
+  "Köşeyi iletkinin merkezine yerleştirir",
+  "Başlangıç ışınına uygun ölçeği okur",
+  "Ölçüsünü dik ve doğru açıyla kıyaslayıp türünü adlandırır"
+ ],
+ "4|Eşkenar, ikizkenar ve çeşitkenar üçgenleri cetvelle ölçüp ayırma": [
+  "Üç kenarı aynı birimle ölçer",
+  "Eşit uzunlukları aynı işaretle belirtir",
+  "Eş kenar sayısına göre üçgenin türünü söyler"
+ ],
+ "4|Doğruya göre simetri çizimi ve eş küplerle yapı": [
+  "Noktaların eksene uzaklığını karelerle sayar",
+  "Karşı tarafa eş uzaklıkta noktalar yerleştirir",
+  "Küp dizisini yansımasına uygun biçimde tamamlar"
+ ],
+ "4|Kare ve dikdörtgenin çevre-alan hesabı": [
+  "Kenar uzunluklarını belirler",
+  "Sınırı izleyerek çevreyi hesaplar",
+  "Birim karelerle alanı bulup çevre ve alan birimlerini ayırır"
+ ],
+ "4|Saat-dakika, metre-cm, kg-g ve litre-mL dönüşümleri": [
+  "Her büyüklüğü uygun iki birimle eşler",
+  "Birimler arasındaki dönüşüm sayısını belirler",
+  "Süre, uzunluk, kütle ve hacim dönüşümlerini tersine çevirerek doğrular"
+ ],
+ "4|Sütun grafiğini yorumlama ve basit tablo oluşturma": [
+  "Grafik ölçeğini okur",
+  "Her sütunun değerini tabloya yazar",
+  "İki kategori arasındaki farkı tablodan hesaplar"
+ ],
+ "4|İki aşamalı günlük yaşam problemlerini şema çizerek çözme": [
+  "Verilenleri kutu veya şeritlerle gösterir",
+  "Ara sonucu şemada boş yere yazar",
+  "Son işlemden sonra şemayı geriye doğru izleyerek yanıtı sınar"
+ ],
+ "5|Bağlamdan sözcük, deyim ve atasözü anlamı çıkarma": [
+  "Bilinmeyen ifadenin çevresindeki ipuçlarını bulur",
+  "Sözcük veya deyimin yerine anlam önerisini koyar",
+  "Atasözünün verdiği mesajı örnek durumla doğrular"
+ ],
+ "5|8 cümlede sözcüğün gerçek, mecaz veya terim anlamını ayırt etme": [
+  "Sözcüğün temel anlamını söyler",
+  "Alan terimini mecaz kullanımdan ayırır",
+  "Sekiz cümlede anlam türünü bağlamla gerekçelendirir"
+ ],
+ "5|Metinde açık ve örtük bilgiyi ayırt etme": [
+  "Metinde doğrudan verilen bilgiyi gösterir",
+  "İki ipucunu birleştirerek çıkarım yapar",
+  "Açık bilgiyle kendi çıkarımını ayrı cümlelerde belirtir"
+ ],
+ "5|Çok paragraflı metnin konusunu ve ana fikrini bulma": [
+  "Her paragrafa kısa başlık verir",
+  "Ortak konuyu belirler",
+  "Metnin tamamını kapsayan ana fikri örneklerden ayırır"
+ ],
+ "5|Paragrafta 'ama, fakat, çünkü, özellikle' ifadelerinin işlevini belirleme": [
+  "Geçiş ifadelerini işaretler",
+  "Karşıtlık, açıklama ve vurguyu ayırır",
+  "Bağlayıcı değiştiğinde anlamdaki farkı açıklar"
+ ],
+ "5|Çok paragraflı metindeki neden-sonuç ve karşılaştırma cümlelerini ayırma": [
+  "Her paragraftaki sonuç cümlesini bulur",
+  "Nedenle sonucu oklarla bağlar",
+  "Karşılaştırılan durumları ortak ölçütle tabloya yerleştirir"
+ ],
+ "5|Masal, fabl, hikâye ve bilgilendirici metin farkı": [
+  "Metinde anlatıcı ve kahramanları belirler",
+  "Olağanüstü ögeleri ve ders verme amacını inceler",
+  "Dört metni ayırt edici özelliklerine göre sınıflandırır"
+ ],
+ "5|Kısa fabl ve şiirlerde benzetme ve kişileştirme örneklerini bulma": [
+  "Benzeyen ve benzetileni bulur",
+  "İnsan özelliği yüklenen varlığı gösterir",
+  "Yeni şiir ve fabl örneklerinde iki sanatı dayanaklarıyla ayırır"
+ ],
+ "5|Basit tablo ve sütun grafiği yorumlama": [
+  "Tablonun başlığını ve birimini okur",
+  "Bir satırın grafikteki karşılığını bulur",
+  "Grafikten çıkardığı sonucu tabloyla sınar"
+ ],
+ "5|Dinlediği metinden 3 anahtar not çıkarıp sunma": [
+  "Dinleme amacını belirler",
+  "Üç anahtar bilgi için kısa not tutar",
+  "Notlarını önem sırasıyla kendi cümleleriyle sunar"
+ ],
+ "5|Kök, yapım ve çekim eki temel ayrımı": [
+  "Sözcük kökünü bulur",
+  "Yeni anlam oluşturan eki ayırır",
+  "Çekim ekinin cümledeki görevini örnek üzerinde gösterir"
+ ],
+ "5|Ünlü düşmesi ve ünsüz yumuşaması örnekleri": [
+  "Sözcüğün eksiz ve ekli biçimini karşılaştırır",
+  "Düşen ünlüyü veya değişen ünsüzü işaretler",
+  "Yeni örnekleri ses olayına göre ayırır"
+ ],
+ "5|Sert ünsüzle biten 8 sözcüğe gelen ekteki benzeşmeyi doğru yazma": [
+  "Kökün son sesini belirler",
+  "Ekin başlangıç sesini köke göre seçer",
+  "Sekiz örnekte benzeşmeye uymayan yazımı düzeltir"
+ ],
+ "5|Büyük harf, kısaltma ve tırnak/iki nokta kullanımı": [
+  "Büyük harfle başlayan adları gösterir",
+  "Kısaltmayı uygun biçimde yazar",
+  "Alıntıyı iki nokta ve tırnakla aktarır"
+ ],
+ "5|Sıralı ögelerde virgül, kısa açıklamada yay ayraç kullanımını uygulama": [
+  "Sıralı ögeleri listeler",
+  "Ögeleri virgülle ayırır",
+  "Ek açıklamayı yay ayraç içine alıp cümleyi denetler"
+ ],
+ "5|Planlı giriş-gelişme-sonuç paragrafı yazma": [
+  "Ana düşünceyi tek cümlede belirtir",
+  "İki destekleyici ayrıntıyı sıralar",
+  "Giriş ve gelişmeyi bağlayan bir sonuç yazar"
+ ],
+ "5|Verilen basit tablo veya afişten 2 paragraflık bilgilendirici yazı oluşturma": [
+  "Tablo veya afişteki ana bilgiyi seçer",
+  "İlk paragrafta kaynağın konusunu tanıtır",
+  "İkinci paragrafta iki ayrıntıya dayanan yorum yazar"
+ ],
+ "5|Paragrafta ana düşünce ile yardımcı düşünceleri ayırt etme": [
+  "Paragraftaki genel yargıyı bulur",
+  "İki yardımcı düşünceyi işaretler",
+  "Yardımcı düşüncelerin ana yargıyı nasıl desteklediğini açıklar"
+ ],
+ "5|7–9 basamaklı sayıları milyonlar-binler-birler bölüğüne ayırıp okuma": [
+  "Sayıyı sağdan üçlü gruplara ayırır",
+  "Milyonlar, binler ve birler bölüklerini adlandırır",
+  "Sıfırlı bölükleri de içeren yeni sayıyı okuyup yazar"
+ ],
+ "5|Bir doğal sayının karesi (a²) ve küpünü (a³) tekrarlı çarpımla hesaplama": [
+  "Aynı çarpanları işaretler",
+  "İki ve üç çarpanı üs ile gösterir",
+  "Bir sayının karesini ve küpünü açarak hesaplar"
+ ],
+ "5|Parantez içeren 2 adımlı doğal sayı işlemlerini sırasıyla çözme": [
+  "Önce yapılacak işlemi parantez içinde gösterir",
+  "Ara sonucu ifadenin yerine yazar",
+  "İkinci işlemi yapıp parantezsiz durumla karşılaştırır"
+ ],
+ "5|Sayı ve şekil örüntüsünün kuralını bulup devam ettirme": [
+  "Ardışık adımların farkını gösterir",
+  "Sayı ilişkisini şekil üzerinde açıklar",
+  "Kuralı kullanarak sonraki iki adımı üretir"
+ ],
+ "5|Birim, denk ve bileşik kesirleri modelleme": [
+  "Birim kesri eş parçalarda gösterir",
+  "Aynı miktarı farklı bölünmüş modellerle ifade eder",
+  "Bir bütünü aşan parçaları bileşik kesir olarak yazar"
+ ],
+ "5|Denk kesir oluşturmak için basit kesirleri 2, 3 veya 5 ile genişletme/sadeleştirme": [
+  "Aynı bütünün her parçasını ikiye böler",
+  "Pay ve paydayı aynı sayıyla çarpar",
+  "Yeni denk kesirleri sayı doğrusunda doğrular"
+ ],
+ "5|Biri diğerinin katı olan paydalı kesirlerde toplama ve çıkarma yapma": [
+  "Paydaların kat ilişkisini belirler",
+  "Küçük paydayı eşitlemek için denk kesir kurar",
+  "Toplama veya çıkarmayı yapıp modelle sınar"
+ ],
+ "5|Ondalık gösterim ve temel yüzde (%10, %25, %50)": [
+  "Yüzlük tabloda on, yirmi beş ve elli kare boyar",
+  "Boyalı alanı ondalık gösterimle yazar",
+  "Üç gösterimi yüzde kartlarıyla eşler"
+ ],
+ "5|Ondalık gösterimlerde toplama ve çıkarma": [
+  "Ondalık basamakları hizalar",
+  "Boş basamakları eş değer sıfırlarla tamamlar",
+  "Toplamı veya farkı ters işlemle doğrular"
+ ],
+ "5|Paydası 10, 20, 25, 50, 100 olan kesirleri ondalık ve yüzdeyle eşleştirme": [
+  "Paydayı yüz yapmak için çarpanı bulur",
+  "Kesrin denk biçimini yazar",
+  "Ondalık gösterimi oluşturup basamak tablosunda doğrular"
+ ],
+ "5|Açı türleri, üçgen-dörtgen özellikleri ve çevre/alan": [
+  "Açıları türüne göre ayırır",
+  "Üçgen ve dörtgeni kenar ve açılarıyla karşılaştırır",
+  "Kareli zeminde çevre ve alanı uygun birimle hesaplar"
+ ],
+ "5|İki açısı verilen üçgende veya üç açısı verilen dörtgende bilinmeyen açıyı bulma": [
+  "Bilinen iç açıları toplar",
+  "Şekle göre toplamın 180 veya 360 derece olduğunu belirtir",
+  "Eksik açıyı bulup tüm açıların toplamını denetler"
+ ],
+ "5|Kenar uzunlukları verilen dikdörtgen ve karenin alanını ve verilmeyen kenarını bulma": [
+  "Dikdörtgende satır ve sütunları sayar",
+  "Kenarların çarpımıyla alanı bulur",
+  "Aynı yöntemi kareye uygulayıp sonucu kare birimle yazar"
+ ],
+ "5|Milimetre-cm-m-km dönüşümleri ve zaman problemleri": [
+  "Uzunluk birimlerini büyüklüğe göre dizer",
+  "Farklı uzunlukları ortak birime çevirir",
+  "Yolculuğun başlangıç ve bitişinden geçen süreyi hesaplar"
+ ],
+ "5|Dikdörtgenler prizmasının temel elemanları ve açınımı": [
+  "Prizmanın yüz, ayrıt ve köşelerini gösterir",
+  "Karşılıklı yüzleri açınımda eşler",
+  "Taslak açınımı katlayarak modelini kontrol eder"
+ ],
+ "5|Sıklık tablosu ve sütun grafiği yorumlama": [
+  "Sıklık tablosundaki toplamı bulur",
+  "Grafik aralığını kullanarak sütunları okur",
+  "Tablo ile grafikte uyuşmayan değeri düzeltir"
+ ],
+ "5|Çok adımlı günlük yaşam problemlerini çözme": [
+  "Soruyu ara sorulara ayırır",
+  "Ara sonuçları birimleriyle sıralar",
+  "Sonucun problem koşullarına uyup uymadığını tahminle sınar"
+ ],
+ "5|Günlük yaşam verilerini tablo ve sütun grafiğiyle yorumlama": [
+  "İsimsiz verileri kategorilere ayırır",
+  "Sıklık tablosuna uygun eş aralıklı ölçek seçer",
+  "Grafiği başlık ve eksen adlarıyla tamamlayıp toplamı denetler"
+ ],
+ "oe1|Etkinlik sonrası oyuncak ve araçları kutusuna kaldırma": [
+  "Oyuncağın resmini kutu etiketinde bulur",
+  "Aynı gruptaki araçları bir araya getirir",
+  "Etkinlik sonunda her aracı ilgili kutuya koyar"
+ ],
+ "oe1|Çorap, ayakkabı veya giysileri çift olarak eşleştirme": [
+  "Bir giysinin eşini iki seçenekten bulur",
+  "Benzer çiftleri desen ve boyuta göre ayırır",
+  "Karışık giysileri çiftleyip tek kalan parçayı gösterir"
+ ],
+ "oe1|Tabak, bardak ve peçeteyi masaya yerleştirme": [
+  "Örnek masa kartında tabağın yerini bulur",
+  "Bardağı ve peçeteyi işaretli yerlere koyar",
+  "İkinci kişilik düzeni modele bakarak kurar"
+ ],
+ "oe1|Kullanılmış tabak ve bardağı toplama tepsisine götürme": [
+  "Toplama tepsisinin yerini gösterir",
+  "Boş ve kırılmaz bardağı tepsiye bırakır",
+  "Kullandığı tabak ve bardağı sırayla toplar"
+ ],
+ "oe1|Sürahiden/sebilden bardağa taşırmadan su alma": [
+  "Bardağın dolum çizgisini gösterir",
+  "Hafif sürahiden bardağa su aktarır",
+  "İşaretli düzeye gelince dökmeyi durdurur"
+ ],
+ "oe1|Klipsli beslenme kabı ve matara kapağını açıp kapama": [
+  "Kapağın tutma yerini bulur",
+  "Klipsi açıp kabı yeniden kapatır",
+  "Matara kapağını açıp kapatarak yerleşimini kontrol eder"
+ ],
+ "oe1|Dökülen kırıntıyı bez veya küçük süpürgeyle silme": [
+  "Kırıntı olan bölgeyi gösterir",
+  "Uygun aracı seçip kırıntıları toplar",
+  "Masa yüzeyini kontrol edip aracı yerine koyar"
+ ],
+ "oe1|Küçük havlu veya peçeteyi ikiye katlama": [
+  "Havluyu düz yüzeye serer",
+  "Karşılıklı köşeleri eşler",
+  "İki kenarı hizalayıp kat yerini düzeltir"
+ ],
+ "oe1|Masadan kalkarken sandalyesini masanın altına itme": [
+  "Kalkınca sandalyesinin yerini gösterir",
+  "Sandalye ile masa arasındaki boşluğu kontrol eder",
+  "Sandalyesini geçiş yolunu açık bırakacak biçimde yerleştirir"
+ ],
+ "oe1|Kâğıt ve yemek atığını doğru kutuya atma": [
+  "İki kutunun simgelerini eşler",
+  "Kâğıt ve yiyecek görsellerini ayırır",
+  "Etkinlik atığını ilgili kutuya bırakır"
+ ],
+ "oe1|Ölçekli kapla sınıf saksısına su verme": [
+  "Ölçekli kaptaki işareti bulur",
+  "Kabı belirtilen çizgiye kadar doldurur",
+  "Sıradaki saksıyı sulayıp çizelgeye işaret koyar"
+ ],
+ "oe1|Kuru yemiş veya meyve dilimini tabağa paylaştırma": [
+  "Model meyve dilimlerini sayar",
+  "Her tabağa birer dilim koyar",
+  "Eşit paylaşımı kontrol edip artanı gösterir"
+ ],
+ "oe2|Atıkları kağıt, plastik ve organik olarak ayırma": [
+  "Üç atık simgesini adlandırır",
+  "Temiz örnekleri malzemesine göre gruplar",
+  "Yeni örnekleri üç kutuya yerleştirip kararını gösterir"
+ ],
+ "oe2|Kirli-temiz giysi ayırma ve tişört katlama": [
+  "Kirli ve temiz giysi kartlarını ayırır",
+  "Tişörtün kollarını içe katlar",
+  "Katladığı tişörtü temiz giysilerin yanına yerleştirir"
+ ],
+ "oe2|Yorganı düzeltme ve yastığı yerleştirerek yatağını toplama": [
+  "Yatak üzerindeki eşyaları ayırır",
+  "Yorganın kenarlarını hizalar",
+  "Yastığı yerleştirip son düzeni örnekle karşılaştırır"
+ ],
+ "oe2|Masa silme, süpürme ve bulaşık yerleştirme": [
+  "Temizlik araçlarını görevlerle eşler",
+  "Masa ve zemin işlerini çizelgeye göre tamamlar",
+  "Temiz kapları raf etiketlerine göre yerleştirir"
+ ],
+ "oe2|Tabaktaki artığı çöpe sıyırıp sudan geçirme": [
+  "Tabaktaki artığı belirler",
+  "Artığı ayrılan kutuya aktarır",
+  "Tabağı durulayıp toplama alanına koyar"
+ ],
+ "oe2|Sandviç hazırlama veya meyve yıkayıp servis etme": [
+  "Resimli karttan malzemeleri seçer",
+  "Hazır malzemelerle sandviçi modele göre düzenler",
+  "Servis tabağını hazırlayıp sıra kartlarını kontrol eder"
+ ],
+ "oe2|Güvenli biçimde ayran/meyve suyu veya ılık içecek hazırlama": [
+  "Soğuk içecek kartındaki araçları seçer",
+  "Örnek ölçülere göre ayran malzemelerini birleştirir",
+  "İçeceği karıştırıp bardaklara paylaştırır"
+ ],
+ "oe2|Bozulacak gıdaları buzdolabına, kuru gıdaları dolaba yerleştirme": [
+  "Örnek ambalajın saklama simgesini gösterir",
+  "Kartları dolap ve buzdolabı gruplarına ayırır",
+  "Yeni kartları örnek mutfak planına yerleştirir"
+ ],
+ "oe2|3 maddelik resimli/yazılı market listesi hazırlama": [
+  "Eksik ürünleri raf görselinde bulur",
+  "Üç ürünün resmini veya adını listeye ekler",
+  "Örnek sepeti listeyle karşılaştırıp eksikleri gösterir"
+ ],
+ "oe2|Gömlek veya montu askıya geçirip dolaba asma": [
+  "Giysinin yaka bölümünü gösterir",
+  "Askıyı iki omuza hizalar",
+  "Giysiyi belirlenen yere asıp duruşunu kontrol eder"
+ ],
+ "oe2|Ocak, priz ve temizlik maddelerinde güvenlik kuralları": [
+  "Resimde riskli durumu işaretler",
+  "Ocak, priz ve temizlik ürünü kartlarını uyarı simgeleriyle eşler",
+  "Canlandırmada tehlikeye dokunmadan yetişkinden yardım ister"
+ ],
+ "oe2|Odadan çıkarken ışığı ve kullanılmayan cihazı kapatma": [
+  "Odadaki açık ışığı gösterir",
+  "Kullanılmayan cihazı örnek resimde seçer",
+  "Çıkışta sınıfın kapanış listesini yetişkinle kontrol eder"
+ ],
+ "oe3|Oda toplama, yatak düzenleme ve elektrikli süpürge": [
+  "Eşyaları ait oldukları yere kaldırır",
+  "Yatağı örnek görsele göre düzenler",
+  "Gözetimli etkinlikte zemin temizliğini tamamlayıp listesini kontrol eder"
+ ],
+ "oe3|Çamaşır ayırma, makineye yerleştirme ve katlama": [
+  "Giysileri bakım etiketine göre ayırır",
+  "Seçili grubu gözetim altında makineye yerleştirir",
+  "Kuru parçaları katlayarak raflarına ayırır"
+ ],
+ "oe3|Çay/kahvaltı hazırlama ve mutfak güvenliği": [
+  "Kahvaltı için gerekli araçları seçer",
+  "Sıcak araç gerektiren adımları kartta ayırır",
+  "Soğuk kahvaltı tabağını hazırlayıp destek gerektiren işi bildirir"
+ ],
+ "oe3|Makarna haşlama veya omlet gibi tek tencereli öğün hazırlama": [
+  "Tek kaplı tarifin malzemelerini belirler",
+  "Hazırlık ve pişirme kartlarını sıraya dizer",
+  "Yetişkin gözetiminde görev paylaşımına göre öğün hazırlığına katılır"
+ ],
+ "oe3|Bulaşıkları makine sepetine yerleştirip programı başlatma": [
+  "Kırılmaz örnek kapları sepet bölümleriyle eşler",
+  "Kapları örnek yerleşime göre dizer",
+  "Program seçimi ve başlatmayı eğitim panelinde gösterir"
+ ],
+ "oe3|Bütçeye uygun 5 kalemlik market alışverişi yapma": [
+  "Beş kalemlik alışveriş listesini oluşturur",
+  "Fiyatları toplayıp bütçeyle karşılaştırır",
+  "Aşım varsa ürünü değiştirip yeni toplamı doğrular"
+ ],
+ "oe3|Haftalık temizlik ve ev işi çizelgesini takip etme": [
+  "Haftalık tabloda kendi görevlerini bulur",
+  "Günlük işi tamamladığında tarihini işaretler",
+  "Hafta sonunda eksik görev için yeni zaman belirler"
+ ],
+ "oe3|Bozulmuş gıda belirtilerini ve doğru saklama koşulunu belirleme": [
+  "Örnek ambalajda saklama bilgisini bulur",
+  "Hasar veya bozulma şüphesi taşıyan görselleri işaretler",
+  "Örnekleri uygun saklama ve yardım isteme kartlarıyla eşler"
+ ],
+ "oe3|Randevu takibi ve doktor/ebeveyn bilgisi paylaşma": [
+  "Kurgusal randevu kartında saat ve günü bulur",
+  "Takvimde ilgili zamanı işaretler",
+  "Canlandırmada yetkili kişiye yalnızca gerekli örnek bilgiyi iletir"
+ ],
+ "oe3|Kumanda/saat pili değiştirme ve küçük arızayı bildirme": [
+  "Örnek cihazda çalışmayan işlevi gösterir",
+  "Pil değişimiyle ilgili resimli adımları sıraya koyar",
+  "Arızayı bir yetişkine tarif edip destek ister"
+ ],
+ "oe3|Kapı güvenliği, doğalgaz/elektrik acil durumu": [
+  "Kapı güvenliği ve ev içi tehlike kartlarını ayırır",
+  "Canlandırmada yardım isteyeceği kişiyi seçer",
+  "Örnek olayın yerini ve türünü iletişim aracıyla bildirir"
+ ]
+,
  "0|İhtiyaç ve duygusunu 2–3 kelimelik cümleyle ifade etme": [
   "İhtiyacını gösteren simgeyi seçer",
   "İsteğini iki sözcükle iletir",
