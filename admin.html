@@ -35,7 +35,7 @@ html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gra
 <form id="accessForm" class="cms-grid"><label>Üye e-postası<input type="email" id="accessMail" required autocomplete="off"></label><label>Kurum kodu<input id="accessSchool" inputmode="numeric" maxlength="10" placeholder="6–10 rakam"></label><label>Rol<select id="accessRole"><option value="">Rol seçin</option><option>Okul Psikolojik Danışmanları (PDR)</option><option>Özel Eğitim Öğretmenleri</option><option>Sınıf / Branş Öğretmenleri</option><option>Veliler</option></select></label><div class="toolbar wide"><button value="read">Sorgula</button><button value="set">Yetkiyi kaydet</button><button value="remove" class="secondary">Yetkiyi kaldır</button></div></form><p role="status" id="accessResult"></p></section><section class="card sectionanchor" id="supportSection"><h2>Destek merkezi</h2><p class="muted">Üyelerden gelen talepleri ve yanıtları yönetin.</p><div class="supportgrid"><div><span>Yeni talepler</span><b id="supportNew">—</b></div><div><span>İncelenen talepler</span><b id="supportReview">—</b></div></div><p class="muted" id="supportStatus" role="status"></p><a class="btn" href="destek.html?yonetim=1">Destek yönetimini aç</a></section><section class="card sectionanchor" id="cmsSection">
   <div class="overview">
     <div>
-      <h2>İçerik ve Dosya Yönetimi (PDF · Word · Excel)</h2>
+      <h2>İçerik ve Dosya Yönetimi (PDF · Word · Excel · PowerPoint · Görsel)</h2>
       <p class="muted">Rehberlik etkinlikleri, 5395 tedbir içerikleri, mevzuat güncellemeleri ve duyurular ekleyin; taslak/onay/yayında durumunu yönetin.</p>
     </div>
     <a class="btn secondary" href="icerik-merkezi.html" target="_blank" rel="noopener">Canlı İçerik Merkezini Gör ↗</a>
@@ -78,8 +78,8 @@ html{scroll-behavior:smooth}body{background:#f8f5f7}header{background:linear-gra
       </select>
     </label>
     <label>Yayın tarihi (Türkiye) *<input type="date" id="cmsDate" required></label>
-    <label>Dosya Ekle (PDF, Word .doc/.docx, Excel .xls/.xlsx · Maks. 20 MB)
-      <input type="file" id="cmsFile" accept=".pdf,.doc,.docx,.xls,.xlsx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+    <label>Dosya Ekle (PDF, Word .doc/.docx, Excel, PowerPoint (.ppt/.pptx), JPG, PNG, WebP · Maks. 20 MB)
+      <input type="file" id="cmsFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp">
     </label>
     <label class="wide">Açıklama / İçerik Metni<textarea id="cmsSummary" rows="4" maxlength="4000" placeholder="Kısa açıklama, uygulama adımları veya mevzuat özeti... (Kişisel öğrenci verisi girmeyin)"></textarea></label>
     <div class="toolbar wide">
@@ -214,17 +214,44 @@ async function cmsApi(path,method='GET',body){
 
 async function uploadCmsFile(file,mod){
   const s=session();if(!s)throw Error('session');
+  if(!file.size||!file.name.includes('.'))throw Error('Geçerli, boş olmayan bir dosya seçin.');
   if(file.size>20*1024*1024) throw Error('Dosya 20 MB sınırını aşıyor.');
   const ext=(file.name.split('.').pop()||'').toLowerCase();
-  if(!['pdf','doc','docx','xls','xlsx'].includes(ext)) throw Error('Yalnızca PDF, Word (.doc/.docx) ve Excel (.xls/.xlsx) dosyaları yüklenebilir.');
+  const types={
+    "pdf": "application/pdf",
+    "doc": "application/msword",
+    "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "xls": "application/vnd.ms-excel",
+    "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "ppt": "application/vnd.ms-powerpoint",
+    "pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "jpg": "image/jpeg",
+    "jpeg": "image/jpeg",
+    "png": "image/png",
+    "webp": "image/webp"
+};
+  if(!Object.hasOwn(types,ext))throw Error('Desteklenmeyen dosya türü.');
+  const mime=types[ext];
+  if(file.type&&file.type!=='application/octet-stream'&&file.type!==mime)throw Error('Dosya türü ve uzantısı uyuşmuyor.');
+  if(['ppt','pptx','jpg','jpeg','png','webp'].includes(ext)){
+    const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
+    const starts=(...header)=>header.every((b,i)=>bytes[i]===b);
+    const valid={
+      ppt:starts(208,207,17,224,161,177,26,225),pptx:starts(80,75,3,4),
+      jpg:starts(255,216,255),jpeg:starts(255,216,255),
+      png:starts(137,80,78,71,13,10,26,10),
+      webp:starts(82,73,70,70)&&String.fromCharCode(...bytes.slice(8))==='WEBP'
+    };
+    if(!valid[ext])throw Error('Dosya başlığı geçersiz.');
+  }
   const path=`${mod}/${crypto.randomUUID()}-${sanitizeFileName(file.name)}`;
   const res=await fetch(`${URL_BASE}/storage/v1/object/${BUCKET}/${path}`,{
     method:'POST',
-    headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},
+    headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':mime,'x-upsert':'false'},
     body:file
   });
-  if(!res.ok) throw Error('Dosya depolama yüklemesi başarısız (Storage yetkisini kontrol edin).');
-  return {file_path:path,file_name:file.name,file_mime:file.type||'application/octet-stream',file_size:file.size};
+  if(!res.ok) throw Error('Yükleme başarısız. Depolama izinlerini ve desteklenen dosya türlerini kontrol edin.');
+  return {file_path:path,file_name:file.name,file_mime:mime,file_size:file.size};
 }
 
 async function cleanupCmsFile(path){
