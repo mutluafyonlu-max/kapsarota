@@ -468,6 +468,7 @@
 
   global.KR_DOCX = {
     version: '1.1',
+    makeZip,
     buildDocxUint8Array,
     downloadHtmlAsDocx,
     exportPdf

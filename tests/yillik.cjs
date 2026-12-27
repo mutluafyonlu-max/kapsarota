@@ -1,5 +1,7 @@
 const {JSDOM}=require('jsdom'),fs=require('fs'),assert=require('assert/strict');
 const w=new JSDOM(fs.readFileSync('rehberlik-servisi-2.html','utf8'),{url:'https://example.org',runScripts:'outside-only'}).window;
+w.TextEncoder=TextEncoder;
+w.eval(fs.readFileSync('kr-docx.js','utf8'));
 w.eval(fs.readFileSync('kr-yillik.js','utf8'));
 const g=id=>w.document.getElementById('ar'+id);
 const totals=()=>Array.from(g('Report').querySelectorAll('strong'),n=>+n.textContent);
@@ -15,6 +17,28 @@ g('Filter').click();assert.equal(g('Rows').querySelectorAll('button').length,0);
 switchYear(0);assert.deepEqual(totals(),[0,0,0]);assert.ok(!g('Checks').querySelector('input').checked);
 switchYear(1);assert.ok(g('Checks').querySelector('input').checked);
 assert.deepEqual(totals(),[1,20,1]);
+g('Task').querySelector('button').click();
+assert.equal(g('Agenda').querySelectorAll('button').length,2);
+g('Mode').selectedIndex=1;g('Mode').onchange();
+g('Next').click();assert.equal(g('Agenda').childElementCount,0);
+g('Prev').click();g('Agenda').querySelector('button').click();
+assert.equal(g('Agenda').querySelector('button').textContent,'Yeniden aç');
+assert.equal(g('Charts').querySelectorAll('meter').length,2);
+assert.deepEqual(totals(),[1,20,1]);
+let output;
+w.Blob=class{constructor(parts){output=Buffer.from(parts[0])}};
+w.URL.createObjectURL=()=>'blob:test';w.HTMLAnchorElement.prototype.click=()=>{};
+g('Word').click();assert.equal(output.slice(0,2).toString(),'PK');
+output=null;g('Zip').click();
+require('child_process').execFileSync('python3',['-c',`import sys,zipfile,io,json
+from xml.etree import ElementTree as ET
+z=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()))
+assert z.testzip() is None
+assert json.loads(z.read('Arsiv.json'))['tasks'][0]['done']
+assert 'Faaliyetler/Sınıf etkinlikleri.csv' in z.namelist()
+doc=zipfile.ZipFile(io.BytesIO(z.read('Rapor.docx')))
+assert doc.testzip() is None
+assert 'Katılım' in ''.join(ET.fromstring(doc.read('word/document.xml')).itertext())`],{input:output});
 w.print=()=>assert.ok(w.document.body.classList.contains('annual'));g('Print').click();
 w.dispatchEvent(new w.Event('afterprint'));assert.ok(!w.document.body.classList.contains('annual'));
 w.confirm=()=>true;g('Rows').querySelectorAll('button')[1].click();assert.deepEqual(totals(),[0,0,0]);
