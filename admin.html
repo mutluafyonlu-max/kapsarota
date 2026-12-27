@@ -206,9 +206,9 @@ async function cmsApi(path,method='GET',body){
     headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json',Prefer:'return=representation'},
     ...(body===undefined?{}:{body:JSON.stringify(body)})
   });
-  if(!res.ok){const t=await res.text().catch(()=>'');throw Error(t||('HTTP '+res.status));}
+  if(!res.ok){const t=await res.text().catch(()=>'');throw Object.assign(Error(t||('HTTP '+res.status)),{status:res.status});}
   const data=await res.json();
-  if(method!=='GET'&&data.length!==1)throw Error('Kayıt değişmedi. Listeyi yenileyin.');
+  if(method!=='GET'&&data.length!==1)throw Object.assign(Error('Kayıt değişmedi. Listeyi yenileyin.'),{status:method==='PATCH'&&data.length===0?409:0});
   return data;
 }
 
@@ -227,13 +227,44 @@ async function uploadCmsFile(file,mod){
   return {file_path:path,file_name:file.name,file_mime:file.type||'application/octet-stream',file_size:file.size};
 }
 
-async function deleteStorageFile(path){
-  if(!path)return;
-  const s=session();if(!s)return;
-  await fetch(`${URL_BASE}/storage/v1/object/${BUCKET}/${path}`,{
-    method:'DELETE',
-    headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token}
-  }).catch(()=>{});
+async function cleanupCmsFile(path){
+  if(!path)return '';
+  try{
+    if(!/^[\w-]+\/[\da-f-]{36}-[\w.-]+$/i.test(path))throw Error();
+    const refs=await cmsApi('?select=id&limit=1&file_path=eq.'+encodeURIComponent(path));
+    if(!Array.isArray(refs))throw Error();
+    if(refs.length)return '';
+    const s=session();
+    if(!s||$('dashboard').hidden)throw Error();
+    const res=await fetch(URL_BASE+'/storage/v1/object/'+BUCKET+'/'+path,{
+      method:'DELETE',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+s.access_token}
+    });
+    if(!res.ok)throw Error();
+    return '';
+  }catch{
+    return ' Dosya temizliği doğrulanamadı. Depolama alanını kontrol edin. '+path;
+  }
+}
+
+async function saveCmsRecord(editId,payload){
+  const previous=editId&&cmsItems.find(item=>String(item.id)===editId);
+  let query='';
+  try{
+    if(editId){
+      if(!previous)throw Object.assign(Error('Listeyi yenileyin.'),{status:409});
+      query='?id=eq.'+encodeURIComponent(editId);
+      if(payload.file_path)query+='&file_path='+(previous.file_path?'eq.'+encodeURIComponent(previous.file_path):'is.null');
+    }
+    await cmsApi(query,editId?'PATCH':'POST',payload);
+  }catch(err){
+    if(payload.file_path){
+      // Ambiguous network outcomes may still commit. Preserve the uploaded file.
+      if([400,409,422].includes(err.status))err.message+=await cleanupCmsFile(payload.file_path);
+      else err.message+=' Kaydı ve dosyayı kontrol edin. '+payload.file_path;
+    }
+    throw err;
+  }
+  return editId&&payload.file_path?cleanupCmsFile(previous.file_path):'';
 }
 
 function renderCmsList(){
@@ -289,9 +320,8 @@ function renderCmsList(){
       if(cmsBusy||!confirm(`"${it.title}" içeriği ve varsa ekli dosyası kalıcı olarak silinsin mi?`))return;
       cmsBusy=true;delBtn.disabled=true;
       try{
-        await cmsApi('?id=eq.'+encodeURIComponent(it.id),'DELETE');
-        if(it.file_path) await deleteStorageFile(it.file_path);
-        $('cmsMsg').textContent='İçerik silindi ve işlem kaydına işlendi.';
+        const [removed]=await cmsApi('?id=eq.'+encodeURIComponent(it.id),'DELETE');
+        $('cmsMsg').textContent='İçerik silindi.'+await cleanupCmsFile(removed.file_path);
         await loadCms();await loadAudit();
       }catch(err){$('cmsMsg').textContent='Silinemedi: '+err.message;}
       finally{cmsBusy=false;delBtn.disabled=false;}
@@ -365,14 +395,8 @@ $('cmsForm').onsubmit=async e=>{
       $('cmsMsg').textContent='Dosya güvenli depolamaya yükleniyor…';
       Object.assign(payload, await uploadCmsFile(f,payload.target_module));
     }
-    if(editId){
-      await cmsApi('?id=eq.'+encodeURIComponent(editId),'PATCH',payload);
-      $('cmsMsg').textContent='İçerik güncellendi ve işlem kaydına işlendi.';
-    }else{
-      await cmsApi('','POST',payload);
-      $('cmsMsg').textContent='Yeni içerik kaydedildi ve işlem kaydına işlendi.';
-    }
-    const saved=$('cmsMsg').textContent;
+    const warning=await saveCmsRecord(editId,payload);
+    const saved=(editId?'İçerik güncellendi.':'Yeni içerik kaydedildi.')+warning;
     $('cmsCancelEdit').click();$('cmsMsg').textContent=saved;
     await loadCms();await loadAudit();
   }catch(err){
