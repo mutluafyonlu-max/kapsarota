@@ -8,6 +8,12 @@ const readData=band=>JSON.parse(read('bep-data-'+band+'.json'));
 const data=Object.assign({},...['okuloncesi','ilkokul','ortaokul','lise','ozelegitim','mtal'].map(readData),{'*':readData('profiller').modules});
 const focus=new Set(["3|Türkçe","3|Matematik","4|Türkçe","4|Matematik","5|Türkçe","5|Matematik","oe1|Günlük Yaşam Becerileri","oe2|Günlük Yaşam ve Ev Becerileri","oe3|Bağımsız Yaşam ve Ev Yönetimi"]);
 ["6|Türkçe","6|Matematik","6|Fen Bilimleri","7|Türkçe","7|Matematik","7|Fen Bilimleri","8|Türkçe","8|Matematik","8|Fen Bilimleri","oe1|İletişim Becerileri (Sözel / PECS)","oe2|İletişim ve Sosyal Etkileşim","oe3|İletişim ve Öz Savunuculuk","oem|İş Yeri İletişimi ve Ekip Uyumu"].forEach(k=>focus.add(k));
+for(const grade of ['1','2','3','4','5','8','oe1','oe2','oe3']){
+ const area=({'1':'Hayat Bilgisi','2':'Hayat Bilgisi','8':'T.C. İnkılap Tarihi ve Atatürkçülük',oe1:'Toplumsal Uyum Becerileri',oe2:'Toplumsal Uyum ve Güvenlik',oe3:'Toplumsal Uyum ve Kamu Alanları'})[grade]||'Fen Bilimleri';
+ assert(data[grade][area].length>=12);
+ focus.add(grade+'|'+area);
+}
+focus.add('3|Hayat Bilgisi');
 const seen=new Set();
 let n=0, covered=0, zep=0;
 const matched=new Set();
@@ -43,6 +49,6 @@ assert.equal(seen.size,Object.keys(krLocalSteps).length);
 assert(seen.size>=43);
 assert.equal(matched.size,Object.keys(krSharedSteps).length);
 assert(zep>=132);
-assert(covered>=1474);
+assert(covered>=1608);
 console.log(zep+' ZEP dahil');
 console.log(n+' kayıt, '+covered+' basamaklı hedef doğrulandı.');
