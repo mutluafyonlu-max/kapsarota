@@ -2,7 +2,7 @@ name: KapsaRota Site Quality & SEO Audit
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, kapsarota-2.0-dev ]
   pull_request:
     branches: [ main ]
 
@@ -22,6 +22,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+
+      - name: CMS storage and upload tests
+        run: node tests/cms-storage.mjs
 
       - name: Validate JavaScript syntax across core scripts
         run: |
