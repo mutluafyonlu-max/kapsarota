@@ -76,6 +76,24 @@ const server=http.createServer((req,res)=>{
        assert.ok(meta.overflow<=1,path);
      }
    }
+   if(!old){
+     for(const [path,count] of [["bep-dosyasi-ornekleri.html",4],["sinif-rehberlik-etkinlikleri.html",4],["bilsem-yeni-nesil-atolye.html",6],["lgs-haftalik-calisma-programi.html",7]]){
+       await page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
+       await page.locator('.kr-jump').click({timeout:6000});
+       assert.equal(await page.locator('.kr-example').count(),count);
+       assert.ok(await page.evaluate(()=>{const r=document.querySelector('.kr-pack').getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1}));
+       if(count===6){
+         await page.locator('.kr-example summary').first().click();
+         assert.equal(await page.locator('.kr-example details[open]').count(),1);
+       }
+       await page.evaluate(()=>{window.print=()=>{window.printed=[document.querySelectorAll('#kr-copy .kr-example').length,document.querySelectorAll('#kr-copy details').length]}});
+       await page.locator('.kr-pack button').click({timeout:6000});
+       assert.deepEqual(await page.evaluate(()=>window.printed),[count,0]);
+       await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
+       assert.equal(await page.locator('#kr-copy').count(),0);
+       console.log('KR_PACK',path,count);
+     }
+   }
    await context.close();
  }
  }finally{await browser.close()}
