@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'kapsarota-offline-v12';
+const CACHE_NAME = 'kapsarota-offline-v13';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
@@ -10,6 +10,7 @@ const PRECACHE_URLS = [
   '/kr-kutuphane.js?v=1',
   '/kr-tercih-menu.js?v=2',
   '/kr-arama.js',
+  '/kr-arama.js?v=seo4',
   '/donem-sonu-asistani.html',
   '/kr-tedbir-saha-rehberi.js?v=2',
   '/manifest.json',

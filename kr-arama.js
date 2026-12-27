@@ -17,16 +17,18 @@
       key:clean([label, detail, synonyms, url.pathname].join(' '))});
   }
   [
+    ["otomatik-bep-olusturucu.html","Ücretsiz BEP hazırlama","BEP ve ZEP · Word ve PDF","Otomatik BEP ZEP oluşturucu planı bireyselleştirilmiş eğitim programı kazanımlar ve hedefler"],
+    ["rehber-pdr-dokumanlari.html","Rehberlik evrakları","10 Word formu ve PDR takvimi","okul PDR belgeleri görüşme gözlem RAM yönlendirme evrak formlar"],
+    ["bilsem-atolyesi.html","BİLSEM hazırlık","1, 2 ve 3. sınıf · Tablet alıştırmaları","bilsem zeka yetenek görsel mantık alıştırmaları çözümlü sorular"],
+    ["deneme-analizi-araci.html","LGS deneme analizi","İki denemeyi karşılaştır · Excel, PDF ve Word","sınav analiz raporu deneme karşılaştırma net okul öğrenci gelişim"],
     ['veli-giris.html','Veli girişi','Öğrenci takibi','veli giriş'],
     ['danismanlik-tedbiri-formlari.html#ara','Danışmanlık tedbiri ara raporu','Ara değerlendirme · Word','ara rapor süreç dönem içi 5395'],
     ['danismanlik-tedbiri-formlari.html#udr','3 aylık süreç raporu','Danışmanlık tedbiri · UDR','üç aylık rapor dönemlik 5395'],
     ['danismanlik-tedbiri-formlari.html#plan3','Danışmanlık tedbiri uygulama planı','Plan-3 · Oturumlar','5395 plan3'],
     ['standart-dosya-kodlari-160.html#ssdpBaslik','160 dosya kodları','Rehberlik evrakları · Kod ara','desimal ssdp ebys'],
     ['standart-dosya-kodlari-160.html#arsiv-sablonlari','Klasör sırtlığı indir','160 · Word şablonları','etiket arşiv'],
-    ['otomatik-bep-olusturucu.html','BEP ve ZEP hazırla','Kazanımlar ve hedefler','otomatik oluştur bireyselleştirilmiş eğitim planı'],
     ['bep-pro.html','BEP PRO gelişim karnesi','Ölçüm grafiği ve veli özeti','bep karne rapor aile'],
     ['donem-sonu-asistani.html','Dönem sonu asistanı','Öğretmenler için kontrol listesi','karne sene sonu'],
-    ['bilsem-atolyesi.html','BİLSEM alıştırmaları','1, 2 ve 3. sınıf · Çözümlü sorular','zeka yetenek hazırlık'],
     ['rehberlik-ve-egitim-atolyeleri.html#lgs','LGS deneme analizi','Net grafiği ve 7 günlük plan','gelişim takip yanlış hata konu hedef lise'],
     ['rehberlik-ve-egitim-atolyeleri.html#duygu','5. sınıf duygu düzenleme','Etkinlik ve veli mesajı','öfke rehberlik'],
     ['rehberlik-ve-egitim-atolyeleri.html#deneme-seti','8. sınıf deneme yanlışları','Sunum, pano, veli broşürü ve mesaj','lgs rehberlik'],

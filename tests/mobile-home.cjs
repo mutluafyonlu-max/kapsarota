@@ -47,12 +47,34 @@ const server=http.createServer((req,res)=>{
      if(await page.locator('#kr-cookie-reject').isVisible())await page.locator('#kr-cookie-reject').click();
      await page.locator('#kr-find').fill('Dijital Rehberlik Servisi');
      await page.locator('#kr-hits a[href*="rehberlik-servisi-2"]').first().waitFor({state:'visible',timeout:7000});
+     const targets=[["Ücretsiz BEP hazırlama","otomatik-bep-olusturucu.html"],["Rehberlik evrakları","rehber-pdr-dokumanlari.html"],["BİLSEM hazırlık","bilsem-atolyesi.html"],["LGS deneme analizi","deneme-analizi-araci.html"]];
+     for(const [query,path] of targets){
+       await page.locator('#kr-find').fill(query);
+       assert.equal(new URL(await page.locator('#kr-hits a').first().evaluate(a=>a.href)).pathname,'/'+path);
+     }
+     await page.locator('#kr-find').press('Escape');
      await page.locator('[data-drawer-open]').first().click({timeout:5000});
      assert.ok(await page.locator('#kr-drawer').isVisible());
      await page.goto(base+'/rehberlik-servisi-2.html');
      await page.waitForSelector('#arBars button');
      assert.equal(await page.locator('#arBars button').count(),12);
      assert.deepEqual(errors,[]);
+     for(const [,path] of targets){
+       await page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
+       const meta=await page.evaluate(()=>({
+         canonical:document.querySelector('link[rel=canonical]').href,
+         heading:document.querySelectorAll('h1').length,
+         description:document.querySelector('meta[name=description]').content,
+         schema:Array.from(document.querySelectorAll('script[type="application/ld+json"]')).flatMap(s=>JSON.parse(s.textContent)['@graph']||[]),
+         overflow:document.documentElement.scrollWidth-innerWidth
+       }));
+       assert.equal(meta.canonical,'https://www.kapsarota.com/'+path);
+       assert.equal(meta.heading,1);
+       assert.equal(meta.schema.find(s=>s['@type']==='WebApplication').description,meta.description);
+       assert.equal(meta.schema.find(s=>s['@type']==='BreadcrumbList').itemListElement.at(-1).item,meta.canonical);
+       console.log('KR_SEO',path,meta.overflow,errors);
+       assert.ok(meta.overflow<=1,path);
+     }
    }
    await context.close();
  }
