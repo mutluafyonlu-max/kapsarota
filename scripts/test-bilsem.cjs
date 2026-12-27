@@ -119,7 +119,8 @@ console.log('PASS: 13200 generated items, 22 topic keys, exactly one correct and
   assert(!JSON.stringify(cipher).includes('profile'));
   assert.equal((await a.openBackup(cipher,pw)).data.solved,1);
   await assert.rejects(a.openBackup(cipher,'hatali-test-parolasi-123'));
-  const changed={...cipher,c:cipher.c.replace(/^[A-Za-z0-9]/,m=>m==='A'?'B':'A')};
+  const changed={...cipher,c:cipher.c.replace(/^./,m=>m==='A'?'B':'A')};
+  assert.notEqual(changed.c,cipher.c);
   await assert.rejects(a.openBackup(changed,pw));
   a.selectProfile('A');assert.equal(a.state.solved,old);
   assert(a.applyBackup(await a.openBackup(cipher,pw)));assert.equal(a.state.solved,1);
