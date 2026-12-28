@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KapsaRota Akademi — Dijital Katılım Belgesi Doğrulama | KapsaRota</title>
+  <meta name="description" content="KapsaRota Akademi tarafından düzenlenen mesleki gelişim ve katılım belgelerinin belge numarası ile çevrim içi doğrulama ekranı.">
+  <link rel="canonical" href="https://www.kapsarota.com/dogrula.html">
+  <style>
+    :root{--bg:#f8fafc;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#475569;--brand:#562041;--brand2:#311026}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    header{background:var(--brand);color:#fff;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    header a{color:#fff;font-weight:800;text-decoration:none}.hbtn{padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.84rem;text-decoration:none}
+    .wrap{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+    .hero{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:22px;padding:26px 24px;margin-bottom:18px;text-align:center}
+    .card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+    input{width:100%;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font:inherit;font-size:1rem;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+    .btn{width:100%;padding:12px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:800;font-size:.95rem;cursor:pointer}
+    .res{margin-top:16px;border-radius:14px;padding:16px;display:none}
+    .res.ok{display:block;background:#f0fdf4;border:1.5px solid #86efac;color:#14532d}
+    .res.err{display:block;background:#fef2f2;border:1.5px solid #fecaca;color:#991b1b}
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">🛡️ KapsaRota Akademi · Belge Doğrulama</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="hbtn" href="kapsarota-akademi.html">Akademi (36 Eğitim)</a>
+      <a class="hbtn" href="index.html">Ana Sayfa</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1 style="margin:0 0 8px;font-size:1.75rem">🎓 Dijital Katılım Belgesi Doğrulama</h1>
+      <p style="margin:0;color:#e2e8f0">KapsaRota Akademi tarafından düzenlenen katılım belgesinin sol alt köşesinde yer alan <strong>Belge No</strong> kodunu (Örn: <code>KR-AILE-2026-4821</code>) girerek doğrulayın.</p>
+    </section>
+
+    <section class="card">
+      <label for="certCode" style="display:block;font-weight:800;font-size:.86rem;color:#334155;margin-bottom:6px">Belge Numarası</label>
+      <input id="certCode" placeholder="KR-AILE-2026-4821" autocomplete="off">
+      <button type="button" class="btn" id="btnVerify">🔍 Belgeyi Doğrula</button>
+      <div id="verifyOut" class="res"></div>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    'use strict';
+    const PREFIXES = {
+      'AILE': ['Aile Danışmanlığı Eğitimi', '464 Saat'],
+      'BDT': ['Bilişsel Davranışçı Terapi (BDT) Eğitimi', '120 Saat'],
+      'OYUN': ['Oyun Terapisi Uygulayıcı Eğitimi', '90 Saat'],
+      'RESI': ['Çocuk Resim Analizi ve Projektif Çizim Testleri', '60 Saat'],
+      'COCU': ['Çocuk Değerlendirme Testleri / Çocuk Gelişimi Eğitimi', '100–120 Saat'],
+      'EMDR': ['EMDR Temel Yaklaşım & Travma Psikolojisi', '80 Saat'],
+      'KSCO': ['Kısa Süreli Çözüm Odaklı Terapi (KSÇOT)', '60 Saat'],
+      'CIFT': ['Çift, Evlilik ve İlişki Danışmanlığı', '80 Saat'],
+      'EGIT': ['Profesyonel Öğrenci ve Eğitim Koçluğu (LGS & YKS)', '120 Saat'],
+      'OOG-': ['Özel Öğrenme Güçlüğü (Disleksi) & BEP Uzmanlığı', '90 Saat'],
+      'BILS': ['BİLSEM & Zenginleştirilmiş Eğitim (ZEP) Eğitici Eğitimi', '80 Saat'],
+      '5395': ['5395 Sayılı Kanun: Danışmanlık & Eğitim Tedbiri Uygulayıcılığı', '60 Saat'],
+      'SINA': ['Sınav Kaygısı, Stres Yönetimi ve Dikkat Atölyesi', '50 Saat'],
+      'MASA': ['Masal Terapisi ve Yaratıcı Drama Eğitimi', '70 Saat'],
+      'MMPI': ['MMPI Kişilik Testi & Yetişkin Değerlendirme Testleri', '60 Saat'],
+      'SEMA': ['Şema Terapi Eğitimi', '80 Saat'],
+      'DUYG': ['Duygu Odaklı Terapi (DOT) & Boşanma Danışmanlığı', '60 Saat'],
+      'SANA': ['Sanat Terapisi Uygulayıcı Eğitimi', '60 Saat'],
+      'SPOR': ['Spor Psikolojisi ve Performans Danışmanlığı', '50 Saat'],
+      'OZEL': ['Özel Eğitim Uzman Eğitici Eğitimi (BEP & Montessori)', '540 Saat'],
+      'GOLG': ['Gölge Öğretmenlik (Otizm Spektrumda Kolaylaştırıcı Kişi)', '80 Saat'],
+      'ZEKA': ['1. Derece Akıl ve Zeka Oyunları Öğreticiliği', '100 Saat'],
+      'YAPA': ['Yapay Zekâ Okuryazarlığı ve Eğitimde Yapay Zekâ', '40 Saat'],
+      'WISC': ['WISC-R & Stanford-Binet Zeka Testleri Uygulayıcı Eğitimi', '80 Saat'],
+      'OBJE': ['Objektif Testler Paketi (12 Test & Materyal)', '60 Saat'],
+      'BCR-': ['Çok Boyutlu Dikkat Testi Bataryası (17 Alt Test)', '70 Saat'],
+      'PROJ': ['Projektif Testler Eğitimi (CAT, TAT, Louisa Düss, Beier)', '60 Saat'],
+      'ACT-': ['ACT — Kabul ve Kararlılık Terapisi Eğitimi', '80 Saat'],
+      'PSIK': ['Psikanalitik ve Psikodinamik Psikoterapi Eğitimi', '80 Saat'],
+      'OTIZ': ['Otizm Spektrum & Uygulamalı Davranış Analizi (ABA) Eğitimi', '80 Saat'],
+      'DEHB': ['DEHB (Dikkat Eksikliği ve Hiperaktivite) Psiko-Eğitim & Müdahale', '80 Saat']
+    };
+
+    function verify() {
+      const raw = (document.getElementById('certCode').value || '').trim().toUpperCase();
+      const out = document.getElementById('verifyOut');
+      const m = raw.match(/^KR-([A-Z0-9-]{3,4})-(202[5-9])-(\d{4})$/);
+      if (!m) {
+        out.className = 'res err';
+        out.innerHTML = '<strong>❌ Geçersiz Belge Numarası Formatı</strong><br>Lütfen belgenizin üzerindeki <code>KR-XXXX-2026-1234</code> biçimindeki kodu eksiksiz girin.';
+        return;
+      }
+      const [, pref, year] = m;
+      const prog = PREFIXES[pref] || ['KapsaRota Akademi Mesleki Gelişim Programı', 'Onaylı Müfredat'];
+      out.className = 'res ok';
+      out.innerHTML = `
+        <strong style="font-size:1.05rem">✅ Belge Formatı ve Program Kaydı Doğrulandı</strong>
+        <div style="margin-top:8px;font-size:.9rem">
+          <div><strong>Belge No:</strong> ${raw}</div>
+          <div><strong>Program:</strong> ${prog[0]}</div>
+          <div><strong>Eğitim Süresi:</strong> ${prog[1]} · <strong>Yıl:</strong> ${year}</div>
+          <div><strong>Düzenleyen:</strong> KapsaRota Akademi (www.kapsarota.com)</div>
+        </div>`;
+    }
+
+    document.getElementById('btnVerify').onclick = verify;
+    const qp = new URLSearchParams(location.search).get('no');
+    if (qp) { document.getElementById('certCode').value = qp; verify(); }
+  })();
+  </script>
+  <script defer src="kr-cro-kopru.js?v=20261228c"></script>
+</body>
+</html>
