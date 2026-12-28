@@ -808,7 +808,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 <footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a> · <a href="yeni-calismalarimiz.html">30 Vakalık BEP/Tedbir Bankası</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
-<script src="kr-tymm-codes.js?v=mat123-60cc9d3"></script>
+<script src="kr-tymm-codes.js?v=ilk-20261228"></script>
 <script src="bep-dosya-ekleri.js?v=3"></script>
 <script>
 (function(){'use strict';
@@ -9151,7 +9151,7 @@ function renderSkills(){
       const a=document.createElement('a');a.href=ref.url;a.target='_blank';a.rel='noopener';a.textContent=ref.code+(ref.relation==='related'?' · İlgili MEB çıktısı ↗':' · MEB kaynağı ↗');
       if(ref.relation==='related'){
         const note=document.createElement('small');
-        note.textContent='Yerel hedef · '+ref.scope+' · Program s. '+ref.url.split('#page=')[1];
+        note.textContent='Yerel hedef · '+ref.scope+' · '+(ref.url.startsWith('https://mufredat.meb.gov.tr/')?'MEB':'TYMM')+' programı s. '+ref.url.split('#page=')[1];
         note.style.display='block';
         row.querySelector('.skill-text').append(note);
       }
