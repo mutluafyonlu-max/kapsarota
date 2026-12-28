@@ -66,6 +66,7 @@
 <meta property="og:description" content="1. sınıftan 12. sınıfa, LGS 8. sınıf ve YKS 12. sınıf/mezun öğrencilerine özel 15 günlük sömestr ve 9 günlük ara tatil ders çalışma programı, 1. dönem konu/kazanım tamamlama takibi ve Word (DOC) çıktı.">
 <meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
 <meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Sömestr kampı hangi sınıf düzeyleri için uygundur?", "acceptedAnswer": {"@type": "Answer", "text": "1. sınıftan 12. sınıfa ve mezun öğrencilere kadar 7 ayrı düzeyde (8. sınıf LGS ve 12. sınıf YKS özel kampları dahil) hazırlanmıştır."}}, {"@type": "Question", "name": "Programı Word (.doc) olarak yazdırabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, öğrenci adı ve hedefiyle kişiselleştirilmiş 15 günlük sömestr veya 9 günlük ara tatil programı ve kazanım karnesi tek tıkla Word olarak indirilir."}}]}</script>
 </head>
 <body>
   <header>
@@ -488,7 +489,8 @@
           <h2 style="color:#562041">2. Döneme Eksiksiz Geçiş Hedefleri</h2>
           <ul>${p2Html}</ul>
           <p style="margin-top:18px;color:#562041;font-size:9.5pt"><b>KapsaRota Rehberlik &amp; Eğitim Koçluğu</b> · www.kapsarota.com</p>
-        </body></html>`;
+          <script defer src="kr-cro-kopru.js?v=20261228"></script>
+</body></html>`;
 
       const blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a');

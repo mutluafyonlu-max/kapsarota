@@ -51,6 +51,7 @@
 <meta property="og:description" content="LGS, YKS (TYT/AYT/YDT), KPSS (Lisans/Ön Lisans/Ortaöğretim/AGS), DGS, MSÜ ve ALES için adım adım profesyonel tercih danışmanlığı protokolü, 3 bölge tercih bandı hesaplayıcı, ölü tercih kontrolü ve Word (DOC) rapor.">
 <meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
 <meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Tercih Danışmanlığı Merkezi hangi sınavları kapsar?", "acceptedAnswer": {"@type": "Answer", "text": "KPSS (Lisans, Ön Lisans, Ortaöğretim, AGS), YKS (TYT/AYT/YDT), LGS, DGS, MSÜ ve ALES sınavlarının tamamını kapsar."}}, {"@type": "Question", "name": "3 Bölge tercih stratejisi nasıl hesaplanır?", "acceptedAnswer": {"@type": "Answer", "text": "Girdiğiniz puan veya başarı sırasına göre %20 İdeal, %60 Gerçekçi ve %20 Garanti tercih bandı otomatik hesaplanır ve ölü tercih kontrolü yapılır."}}]}</script>
 </head>
 <body>
   <header>
@@ -374,7 +375,8 @@
         <table><tr><th>Sıra</th><th>Kurum / Program / Kadro</th><th>Taban Veri</th><th>Nitelik / Koşul</th><th>Bölge</th></tr>${rows || '<tr><td colspan="5">Tercih listesi görüşme sırasında doldurulacaktır.</td></tr>'}</table>
         <p style="margin-top:16px"><i>Not: Yukarıdaki tercih listesi güncel ÖSYM/MEB kılavuzları, özel koşullar ve nitelik kodları incelenerek danışanın kendi özgür iradesiyle oluşturulmuştur.</i></p>
         <p style="margin-top:26px"><b>Danışan İmza:</b> ............................ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>Tercih Danışmanı:</b> ${adv}</p>
-        <p style="color:#562041;font-size:10pt"><b>www.kapsarota.com</b></p></body></html>`;
+        <p style="color:#562041;font-size:10pt"><b>www.kapsarota.com</b></p>  <script defer src="kr-cro-kopru.js?v=20261228"></script>
+</body></html>`;
       const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `KapsaRota-Tercih-Danismanligi-${curExam.toUpperCase()}.doc`; a.click();
     };

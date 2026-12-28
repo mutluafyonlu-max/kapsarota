@@ -54,6 +54,7 @@
 <meta property="og:description" content="4–11. sınıflar için 20 veya 80 soruluk süreli hazırlık denemeleri ve ders bazında net analizi.">
 <meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
 <meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027 Bursluluk Sınavı (İOKBS) kaç soru ve kaç dakikadır?", "acceptedAnswer": {"@type": "Answer", "text": "MEB 2027 İOKBS tüm sınıf düzeylerinde 80 soru (20 Türkçe, 20 Matematik, 20 Fen, 20 Sosyal/Din) ve 100 dakika olarak uygulanır."}}, {"@type": "Question", "name": "Denemeyi Word kitapçık olarak indirebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, seçtiğiniz sınıf ve zorluk seviyesine göre 80 benzersiz soruluk Word (.doc) kitapçığı ve cevap anahtarını tek tıkla indirebilirsiniz."}}]}</script>
 </head>
 <body>
   <header>
@@ -658,7 +659,8 @@
       const ansHtml = qs.map(q => `${q.id}-${letters[q.ans]}`).join(' | ');
       const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${g}. Sınıf İOKBS Denemesi</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}</style></head><body>
         <h1 style="color:#562041;text-align:center">KapsaRota — ${g}. Sınıf Bursluluk (İOKBS) Hazırlık Denemesi (80 Soru · ${d.toUpperCase()})</h1><hr>
-        ${qHtml}<hr><h2 style="color:#562041">CEVAP ANAHTARI</h2><p>${ansHtml}</p><p style="color:#562041"><b>www.kapsarota.com</b></p></body></html>`;
+        ${qHtml}<hr><h2 style="color:#562041">CEVAP ANAHTARI</h2><p>${ansHtml}</p><p style="color:#562041"><b>www.kapsarota.com</b></p>  <script defer src="kr-cro-kopru.js?v=20261228"></script>
+</body></html>`;
       const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `KapsaRota-${g}-Sinif-Bursluluk-${d}-80-Soru.doc`; a.click();
     };
