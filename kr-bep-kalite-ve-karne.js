@@ -68,7 +68,7 @@
     wrap.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
         <div>
-          <span style="display:inline-block;background:#fdf2f8;color:#562041;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800">✨ PROFESYONEL BEP + BÖP + KDF SÜİTİ · 1.837 MEB/TYMM KODU</span>
+          <span style="display:inline-block;background:#fdf2f8;color:#562041;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800">✨ PROFESYONEL BEP + BÖP + KDF SÜİTİ · 2.982 MEB/TYMM KODU</span>
           <h2 style="margin:4px 0 0;font-size:1.15rem;color:#562041">Kademeli Kaba Değerlendirme (KDF), Hızlı BEP, BÖP &amp; Gelişim Karnesi</h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
