@@ -3,7 +3,7 @@
     "version": "2026.12.13-faz1",
     "checked": "2026-12-13",
     "source": "MEB Türkiye Yüzyılı Maarif Modeli (tymm.meb.gov.tr) & MEB ÖRGM / MTEGM",
-    "note": "Yalnızca resmî MEB/TYMM kaynaklarında birebir doğrulanan kazanımlar 'verified' listesinde yer alır; diğerleri açıkça doğrulama bekliyor olarak işaretlenir."
+    "note": "Kod ve kaynaklar MEB programına aittir. 'related' kayıtlarında yerel beceri, ilgili öğrenme çıktısının tamamını kapsamayabilir. Kontrol tarihi her kayıtta ayrıca belirtilir."
   },
   "courseUrls": {
     "okuloncesi": "https://tymm.meb.gov.tr/ogretim-programlari/okul-oncesi",
@@ -123,88 +123,110 @@
       "course": "Matematik",
       "topic": "0–10 arası rakamları okuma, yazma ve nesneyle eşleştirme",
       "code": "MAT.1.1.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/45",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=20",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "1–20 arası doğal sayıları okuma, yazma ve sıralama",
       "code": "MAT.1.1.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/45",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=20",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Nicelik ve sayı gösterimi"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "20 içinde az-çok, büyük-küçük ve sayı sıralama",
       "code": "MAT.1.1.4",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/45",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=20",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "Küp, silindir, küre modelleri ve 3'lü şekil örüntüsü kurma",
       "code": "MAT.1.1.6",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/45",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=20",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Şekil örüntüsü"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "Standart olmayan birimlerle (karış, adım) ölçme",
       "code": "MAT.1.1.8",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/86",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=26",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "1, 5, 10 ve 20 TL banknot/madeni paraları tanıma",
       "code": "MAT.1.1.9",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/95",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=31",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "Toplamı 20'yi geçmeyen eldesiz toplama",
       "code": "MAT.1.2.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=34",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "20 içinde onluk bozmadan çıkarma",
       "code": "MAT.1.2.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=34",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "20 içinde somut görselle tek adımlı toplama/çıkarma problemi",
       "code": "MAT.1.2.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=34",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "10 içinde somut nesneyle verilmeyen toplananı bulma",
       "code": "MAT.1.2.4",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=34",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "1",
       "course": "Matematik",
       "topic": "Aynı 3 sayıyla (ör. 3, 5, 8) toplama ve çıkarma bağı kurma",
       "code": "MAT.1.2.4",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/99",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=34",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "1",
@@ -395,48 +417,60 @@
       "course": "Matematik",
       "topic": "İki basamaklı sayıları onluk-birlik olarak çözümleme",
       "code": "MAT.2.1.2",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/116",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=51",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "2",
       "course": "Matematik",
       "topic": "Verilen 3 kategorili çetele tablosundan 4 soruyu yanıtlama",
-      "code": "MAT.2.1.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/116",
-      "checked": "2026-12-13"
+      "code": "MAT.2.4.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=80",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "2",
       "course": "Matematik",
       "topic": "Basit şekillerde simetri doğrusu ve örüntü",
-      "code": "MAT.2.1.5",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/116",
-      "checked": "2026-12-13"
+      "code": "MAT.2.3.7",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=76",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Simetrik şekli ayırt etme"
     },
     {
       "grade": "2",
       "course": "Matematik",
       "topic": "Santimetre/metre ile uzunluk ve kilogram ile tartma",
-      "code": "MAT.2.1.11",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/125",
-      "checked": "2026-12-13"
+      "code": "MAT.2.1.10",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=57",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "2",
       "course": "Matematik",
       "topic": "Kuruş-TL temel hesabı ve çeyrek saat okuma",
-      "code": "MAT.2.1.10",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/125",
-      "checked": "2026-12-13"
+      "code": "MAT.2.1.8",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=57",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Para değerleri"
     },
     {
       "grade": "2",
       "course": "Matematik",
       "topic": "Bütün, yarım ve çeyrek ilişkisini modelleme",
-      "code": "MAT.2.1.10",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/125",
-      "checked": "2026-12-13"
+      "code": "MAT.2.1.7",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=57",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "2",
@@ -611,72 +645,90 @@
       "course": "Matematik",
       "topic": "Üç basamaklı doğal sayıları okuma, yazma ve yuvarlama",
       "code": "MAT.3.1.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/249",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=84",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Sayıları okuma ve yazma"
     },
     {
       "grade": "3",
       "course": "Matematik",
       "topic": "Üç basamaklı sayıda yüzler, onlar ve birler basamağı değerini bulma",
-      "code": "MAT.3.1.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/249",
-      "checked": "2026-12-13"
+      "code": "MAT.3.1.2",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=84",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "3",
       "course": "Matematik",
       "topic": "Üç basamaklı tek-çift sayıları ayırma ve 1–20 Romen rakamlarını okuma",
       "code": "MAT.3.1.5",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/249",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=84",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Tek ve çift sayılar"
     },
     {
       "grade": "3",
       "course": "Matematik",
       "topic": "Saat-dakika dönüşümü ve basit süre hesaplama",
-      "code": "MAT.3.1.12",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/254",
-      "checked": "2026-12-13"
+      "code": "MAT.3.1.13",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=91",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Zaman birimleri"
     },
     {
       "grade": "3",
       "course": "Matematik",
       "topic": "Üç basamaklı eldeli toplama ve onluk bozarak çıkarma",
-      "code": "MAT.3.2.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/264",
-      "checked": "2026-12-13"
+      "code": "MAT.3.2.2",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=99",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "3",
       "course": "Matematik",
       "topic": "Toplama-çıkarma veya çarpma-toplama içeren 2 adımlı problem çözme",
-      "code": "MAT.3.2.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/264",
-      "checked": "2026-12-13"
+      "code": "MAT.3.2.6",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=99",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "3",
       "course": "Matematik",
       "topic": "Küp, prizma, silindir ve koninin temel özellikleri",
       "code": "MAT.3.3.1",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/275",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=107",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
     },
     {
       "grade": "3",
       "course": "Matematik",
       "topic": "Metre-santimetre dönüşümü ve çevre uzunluğu",
       "code": "MAT.3.3.4",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/275",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=107",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Uzunluk ölçümü"
     },
     {
       "grade": "3",
       "course": "Matematik",
       "topic": "Litre-yarım litre ve kilogram-gram temel ilişkisi",
       "code": "MAT.3.3.5",
-      "url": "https://tymm.meb.gov.tr/ilkokul-matematik-dersi/unite/275",
-      "checked": "2026-12-13"
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=107",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Sıvı ölçümü"
     },
     {
       "grade": "7",
@@ -2733,9 +2785,269 @@
       "code": "HB.3.5.1",
       "url": "https://tymm.meb.gov.tr/hayat-bilgisi-dersi/unite/324",
       "checked": "2026-12-13"
+    },
+    {
+      "grade": "1",
+      "course": "Matematik",
+      "topic": "11–20 arası sayıları 1 onluk ve birlikler olarak modelleme",
+      "code": "MAT.1.1.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=20",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Nesne grubunu sayıyla gösterme"
+    },
+    {
+      "grade": "1",
+      "course": "Matematik",
+      "topic": "100'e kadar 1'er, 5'er ve 10'ar ritmik sayma",
+      "code": "MAT.1.1.5",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=20",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "1",
+      "course": "Matematik",
+      "topic": "20'ye kadar 2'şer ileri ve 10'dan geriye 1'er ritmik sayma",
+      "code": "MAT.1.1.5",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=20",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "1",
+      "course": "Matematik",
+      "topic": "Toplamı 10 eden sayı ikililerini somut materyalle bulma",
+      "code": "MAT.1.2.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=34",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Toplama işlemi"
+    },
+    {
+      "grade": "1",
+      "course": "Matematik",
+      "topic": "Temel geometrik şekilleri köşe/kenarıyla tanıma",
+      "code": "MAT.1.3.4",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=43",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "1",
+      "course": "Matematik",
+      "topic": "Nesne grafiği ve basit çetele tablosu okuma",
+      "code": "MAT.1.4.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=47",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "1",
+      "course": "Matematik",
+      "topic": "Şekil ve renk örüntülerinde eksik öğeyi bulma",
+      "code": "MAT.1.1.6",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=20",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Artan ve azalan örüntüler"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "100 içinde 2'şer, 3'er, 4'er ve 5'er ritmik sayma",
+      "code": "MAT.2.1.4",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=51",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Sayma sınırları için programı inceleyin"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "İki basamaklı eldeli toplama işlemi",
+      "code": "MAT.2.2.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=65",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Problem çözmede toplama"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "İki basamaklı sayıya 10'un katlarını (10, 20, 30) zihinden ekleme",
+      "code": "MAT.2.2.2",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=65",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "İki basamaklı onluk bozarak çıkarma",
+      "code": "MAT.2.2.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=65",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Problem çözmede çıkarma"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "50 içinde basit toplama ve çıkarma işleminde verilmeyeni bulma",
+      "code": "MAT.2.2.3",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=65",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "Tekrarlı toplama olarak 2, 3, 4 ve 5'lerle çarpma",
+      "code": "MAT.2.2.4",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=65",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "0 ve 1 ile çarpmanın etkisini somut gruplarla gösterme",
+      "code": "MAT.2.2.5",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=65",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "Eşit paylaştırma ve gruplama olarak bölme",
+      "code": "MAT.2.2.4",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=65",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "Tek işlemli toplama-çıkarma günlük problemi",
+      "code": "MAT.2.2.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=65",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "2, 3, 4 ve 5'lerle tek adımlı çarpma veya paylaştırma problemi",
+      "code": "MAT.2.2.5",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=65",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "2",
+      "course": "Matematik",
+      "topic": "Küp, prizma, silindir, koni ve küreyi yuvarlanma/yüzeyine göre ayırma",
+      "code": "MAT.2.3.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=71",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "3",
+      "course": "Matematik",
+      "topic": "100'ün katlarıyla zihinden toplama/çıkarma ve sonucu tahmin etme",
+      "code": "MAT.3.2.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=99",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "3",
+      "course": "Matematik",
+      "topic": "6, 7, 8 ve 9'larla temel çarpımları parçalama/tablo stratejisiyle bulma",
+      "code": "MAT.3.2.3",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=99",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "3",
+      "course": "Matematik",
+      "topic": "İki basamaklı ile bir basamaklı çarpma işlemi",
+      "code": "MAT.3.2.4",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=99",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "3",
+      "course": "Matematik",
+      "topic": "Bir ve iki basamaklı sayıları 10 ve 100 ile kısa yoldan çarpma",
+      "code": "MAT.3.2.3",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=99",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "3",
+      "course": "Matematik",
+      "topic": "İki basamaklıyı bir basamaklıya bölme (kalansız/kalanlı)",
+      "code": "MAT.3.2.4",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=99",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "3",
+      "course": "Matematik",
+      "topic": "Bütün, yarım, çeyrek ve birim kesri modelleme",
+      "code": "MAT.3.1.9",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=91",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Bütün, yarım ve çeyrek"
+    },
+    {
+      "grade": "3",
+      "course": "Matematik",
+      "topic": "Modellenmiş şeklin kesir ifadesini yazma ve birim kesri gösterme",
+      "code": "MAT.3.1.10",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=91",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Yerel hedefle ilişkili öğrenme çıktısı"
+    },
+    {
+      "grade": "3",
+      "course": "Matematik",
+      "topic": "Çetele/sıklık tablosu ve basit sütun grafiği okuma",
+      "code": "MAT.3.4.1",
+      "url": "https://tymm.meb.gov.tr/upload/program/2024programmat1234Onayli.pdf#page=117",
+      "checked": "2026-12-28",
+      "relation": "related",
+      "scope": "Çetele ve sıklık tablosu"
     }
   ],
-  "verifiedCount": 339,
-  "updated": "2026-12-13",
-  "lastUpdated": "2026-12-13"
+  "verifiedCount": 365,
+  "updated": "2026-12-28",
+  "lastUpdated": "2026-12-28"
 }
