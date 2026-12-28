@@ -72,6 +72,7 @@ assert.equal(seen.size,Object.keys(krLocalSteps).length);
 assert(seen.size>=43);
 assert.equal(matched.size,Object.keys(krSharedSteps).length);
 assert(zep>=132);
-assert(covered>=2826);
+assert(covered>=3323);
+assert(n-covered<=1,`Eksik basamak sayısı: ${n-covered}`);
 console.log(zep+' ZEP dahil');
 console.log(n+' kayıt, '+covered+' basamaklı hedef doğrulandı.');
