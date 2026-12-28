@@ -94,3 +94,26 @@ for(const [grade,topic,code] of [["1","100'e kadar 1'er, 5'er ve 10'ar ritmik sa
   assert.equal(ctx.KR_TYMM.reference(grade,'Matematik',topic).code,code);
 }
 console.log(related.length+' matematik bağlantısı doğrulandı.');
+
+const primary=refs.verified.filter(r=>['Türkçe','Hayat Bilgisi','Fen Bilimleri'].includes(r.course)&&['1','2','3','4'].includes(r.grade)&&r.relation==='related');
+assert(primary.length>=115);
+const keys=new Set();
+for(const r of primary){
+ const key=[r.grade,r.course,r.topic].join('|');
+ assert(!keys.has(key),key);
+ keys.add(key);
+ assert(data[r.grade][r.course].some(i=>i[1]===r.topic),key);
+ const hit=ctx.KR_TYMM.reference(r.grade,r.course,r.topic);
+ assert.deepEqual(JSON.parse(JSON.stringify(hit)),r);
+ const legacy=r.grade==='4';
+ const url=new URL(r.url);
+ assert.equal(url.protocol,'https:');
+ assert.equal(url.hostname,legacy?'mufredat.meb.gov.tr':'tymm.meb.gov.tr');
+ assert(/^#page=[1-9]\d*$/.test(url.hash)&&r.scope,key);
+ const prefix=legacy?(r.course==='Türkçe'?'T.4.':'F.4.'):r.course==='Türkçe'?null:(r.course==='Hayat Bilgisi'?'HB.':'FB.')+r.grade+'.';
+ assert(prefix?r.code.startsWith(prefix):/^T\.[DOKY]\.[123]\.\d+$/.test(r.code)&&r.code.split('.')[2]===r.grade,key);
+}
+for(const [grade,course,topic,expected] of [["1","Hayat Bilgisi","Adını, soyadını, sınıfını ve sevdiği 2 etkinliği ifade etme","HB.1.1.1"],["3","Hayat Bilgisi","Okulun ve sınıfın basit krokisini çizme/okuma","HB.3.5.2"],["3","Fen Bilimleri","Priz, yıpranmış kablo ve ıslak zemin risklerinde güvenli davranışı seçme","FB.3.6.2"],["4","Türkçe","Paragrafta ana düşünceyi ayırt etme","T.4.3.17"],["4","Fen Bilimleri","Pil, ampul, anahtar ve kablo ile basit devre kurma","F.4.7.1.2"]]){
+ assert.equal(ctx.KR_TYMM.reference(grade,course,topic).code,expected);
+}
+console.log(primary.length+' ilkokul Türkçe, Hayat Bilgisi ve Fen Bilimleri bağlantısı doğrulandı.');
