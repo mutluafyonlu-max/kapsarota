@@ -3707,9 +3707,1385 @@
       "checked": "2026-12-28",
       "relation": "related",
       "scope": "Kaynak tasarrufu"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "8 cümlede sözcüğün gerçek, mecaz veya terim anlamını ayırt etme",
+      "code": "T.O.5.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Metinde açık ve örtük bilgiyi ayırt etme",
+      "code": "T.O.5.4",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Çok paragraflı metnin konusunu ve ana fikrini bulma",
+      "code": "T.O.5.5",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Paragrafta 'ama, fakat, çünkü, özellikle' ifadelerinin işlevini belirleme",
+      "code": "T.O.5.6",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Çok paragraflı metindeki neden-sonuç ve karşılaştırma cümlelerini ayırma",
+      "code": "T.O.5.7",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Masal, fabl, hikâye ve bilgilendirici metin farkı",
+      "code": "T.O.5.8",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Kısa fabl ve şiirlerde benzetme ve kişileştirme örneklerini bulma",
+      "code": "T.O.5.9",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Basit tablo ve sütun grafiği yorumlama",
+      "code": "T.O.5.10",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Kök, yapım ve çekim eki temel ayrımı",
+      "code": "T.O.5.12",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Ünlü düşmesi ve ünsüz yumuşaması örnekleri",
+      "code": "T.O.5.13",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Sert ünsüzle biten 8 sözcüğe gelen ekteki benzeşmeyi doğru yazma",
+      "code": "T.Y.5.14",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Büyük harf, kısaltma ve tırnak/iki nokta kullanımı",
+      "code": "T.Y.5.15",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Sıralı ögelerde virgül, kısa açıklamada yay ayraç kullanımını uygulama",
+      "code": "T.O.5.16",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Verilen basit tablo veya afişten 2 paragraflık bilgilendirici yazı oluşturma",
+      "code": "T.Y.5.18",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Türkçe",
+      "topic": "Paragrafta ana düşünce ile yardımcı düşünceleri ayırt etme",
+      "code": "T.O.5.19",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Çok basamaklı doğal sayılar ve dört işlem",
+      "code": "MAT.5.1.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Bir doğal sayının karesi (a²) ve küpünü (a³) tekrarlı çarpımla hesaplama",
+      "code": "MAT.5.1.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Denk kesir oluşturmak için basit kesirleri 2, 3 veya 5 ile genişletme/sadeleştirme",
+      "code": "MAT.5.3.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Biri diğerinin katı olan paydalı kesirlerde toplama ve çıkarma yapma",
+      "code": "MAT.5.3.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Ondalık gösterimlerde toplama ve çıkarma",
+      "code": "MAT.5.4.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "İki açısı verilen üçgende veya üç açısı verilen dörtgende bilinmeyen açıyı bulma",
+      "code": "MAT.5.5.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Kenar uzunlukları verilen dikdörtgen ve karenin alanını ve verilmeyen kenarını bulma",
+      "code": "MAT.5.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Milimetre-cm-m-km dönüşümleri ve zaman problemleri",
+      "code": "MAT.5.5.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Dikdörtgenler prizmasının temel elemanları ve açınımı",
+      "code": "MAT.5.6.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Sıklık tablosu ve sütun grafiği yorumlama",
+      "code": "MAT.5.6.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Matematik",
+      "topic": "Günlük yaşam verilerini tablo ve sütun grafiğiyle yorumlama",
+      "code": "MAT.5.6.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Fen Bilimleri",
+      "topic": "Canlıları temel gruplarına (bitki, hayvan, mantar, mikroskobik) ayırma",
+      "code": "FB.5.2.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Fen Bilimleri",
+      "topic": "Kök, gövde, yaprak ve çiçeğin temel görevlerini şema üzerinde eşleştirme",
+      "code": "FB.5.2.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Fen Bilimleri",
+      "topic": "Isı etkisiyle hâl değişimi, genleşme ve büzülme",
+      "code": "FB.5.3.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Fen Bilimleri",
+      "topic": "Isı (enerji/kalori-joule) ile sıcaklık (termometre/°C) kavramlarını 6 ifadede ayırma",
+      "code": "FB.5.4.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Fen Bilimleri",
+      "topic": "Devre sembolleri ve ampul parlaklığını etkileyen değişkenler",
+      "code": "FB.5.4.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Fen Bilimleri",
+      "topic": "Bağımsız (pil/ampul sayısı), bağımlı (parlaklık) ve sabit değişkeni belirleme",
+      "code": "FB.5.4.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Fen Bilimleri",
+      "topic": "Biyoçeşitlilik, çevre kirliliği ve yıkıcı doğa olayları",
+      "code": "FB.5.5.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Fen Bilimleri",
+      "topic": "Basit deney tablosundan sonuç cümlesi çıkarma",
+      "code": "FB.5.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Sosyal Bilgiler",
+      "topic": "Tek bir toplumsal olayın birden fazla neden ve sonucunu şemada gösterme",
+      "code": "SB.5.1.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Sosyal Bilgiler",
+      "topic": "Türkiye fiziki haritasında yeşil, sarı ve kahverengi yükselti basamaklarını okuma",
+      "code": "SB.5.2.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Sosyal Bilgiler",
+      "topic": "Temel haklar, etkin vatandaşlık ve okul meclisi",
+      "code": "SB.5.3.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Sosyal Bilgiler",
+      "topic": "Belediye, kaymakamlık ve valiliğin temel 6 hizmetini doğru kurumla eşleştirme",
+      "code": "SB.5.3.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Sosyal Bilgiler",
+      "topic": "Bilinçli tüketici hakları, bütçe ve meslekler",
+      "code": "SB.5.3.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Sosyal Bilgiler",
+      "topic": "Bir ürünün (ekmek/süt/pamuk) tarladan eve 4 aşamasını sıraya koyma",
+      "code": "SB.5.4.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Sosyal Bilgiler",
+      "topic": "Dijital güvenlik, güvenilir bilgi ve kaynak gösterme",
+      "code": "SB.5.4.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Sosyal Bilgiler",
+      "topic": "İnternette .gov.tr ve .edu.tr uzantılı güvenilir kaynakları reklam/dedikodudan ayırma",
+      "code": "SB.5.4.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "5",
+      "course": "Sosyal Bilgiler",
+      "topic": "Basit nüfus/iklim tablosu ve harita lejantı okuma",
+      "code": "SB.5.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Türkçe",
+      "topic": "Metindeki neden-sonuç ve amaç-sonuç ilişkileri",
+      "code": "T.O.6.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Türkçe",
+      "topic": "Metinde '-sa/-se, yeter ki, üzere' ile kurulan koşul cümlelerini bulma",
+      "code": "T.O.6.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Türkçe",
+      "topic": "5 cümlelik kısa paragrafta konu dışına çıkan cümleyi bulma",
+      "code": "T.O.6.8",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Türkçe",
+      "topic": "Bir sayfalık metni 4–5 cümlede özetleme",
+      "code": "T.O.6.9",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Türkçe",
+      "topic": "İsim, sıfat, zamir ve temel ek işlevleri",
+      "code": "T.O.6.12",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Türkçe",
+      "topic": "Metindeki belirtili/belirtisiz isim tamlaması ile sıfat tamlamasını ayırma",
+      "code": "T.O.6.13",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Türkçe",
+      "topic": "Edat, bağlaç ve ünlemin cümledeki işlevi",
+      "code": "T.O.6.14",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Türkçe",
+      "topic": "Yapısına göre 9 sözcüğü basit, türemiş ve birleşik olarak sınıflandırma",
+      "code": "T.O.6.15",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Türkçe",
+      "topic": "Belirli bir okul talebi için resmî formatlı kısa dilekçe yazma",
+      "code": "T.Y.6.18",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "İşlem önceliği, üslü ifadeler ve bölünebilme",
+      "code": "MAT.6.1.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "Küme kavramı, eleman sayısı, kesişim ve birleşim",
+      "code": "MAT.6.2.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "Tam sayıları sayı doğrusunda gösterme ve karşılaştırma",
+      "code": "MAT.6.2.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "Sıcaklık, asansör katı ve borç/alacak durumlarını tam sayı ve mutlak değerle ifade etme",
+      "code": "MAT.6.2.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "Kesirlerle dört işlem ve ondalık yuvarlama",
+      "code": "MAT.6.3.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "Ondalık gösterimleri 10, 100 ile kısa yoldan ve tek basamaklı sayıyla çarpma/bölme",
+      "code": "MAT.6.3.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "Komşu açıları tanıma ve açıölçerle bir açıyı iki eş parçaya (açıortay) ayırma",
+      "code": "MAT.6.4.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "m²–cm² dönüşümü ve dönüm/dekar/hektar temel ilişkisini günlük problemde kullanma",
+      "code": "MAT.6.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "Birim küplerle hacim ve dikdörtgenler prizması hacmi",
+      "code": "MAT.6.5.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "Litre–mililitre dönüşümü ve 1 L = 1 dm³ ilişkisini günlük problemlerde kullanma",
+      "code": "MAT.6.6.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "Aritmetik ortalama ve açıklık hesaplama",
+      "code": "MAT.6.6.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Matematik",
+      "topic": "İki farklı veri grubunu (ör. kız-erkek veya iki hafta) ikili sütun grafiğinden yorumlama",
+      "code": "MAT.6.6.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Fen Bilimleri",
+      "topic": "Destek-hareket, sindirim, dolaşım ve solunum organları",
+      "code": "FB.6.1.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Fen Bilimleri",
+      "topic": "Böbrek, üreter, idrar kesesi ve üretranın görevlerini ve organ bağışı bilincini tanıma",
+      "code": "FB.6.2.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Fen Bilimleri",
+      "topic": "Maddenin tanecikli yapısı ve yoğunluk (d = m/V) kavramı",
+      "code": "FB.6.3.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Fen Bilimleri",
+      "topic": "Yoğunluğu farklı 3 sıvı ve katının (su, yağ, bal, mantar, taş) kap içi sırasını tahmin etme",
+      "code": "FB.6.3.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Fen Bilimleri",
+      "topic": "Isı iletkeni-yalıtkanı maddeler ve ısı yalıtımı",
+      "code": "FB.6.3.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Fen Bilimleri",
+      "topic": "Katı, sıvı, gaz yakıtlar ile yenilenebilir enerji (güneş/rüzgâr) farkını sınıflandırma",
+      "code": "FB.6.4.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Fen Bilimleri",
+      "topic": "Sesin yayılma ortamları, yansıma ve yalıtım",
+      "code": "FB.6.4.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Fen Bilimleri",
+      "topic": "Sesin katı, sıvı ve gaz ortamlardaki yayılma hızını tanecik sıklığıyla ilişkilendirme",
+      "code": "FB.6.4.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Fen Bilimleri",
+      "topic": "İletken ve yalıtkan maddeler, ampul parlaklığı (direnç)",
+      "code": "FB.6.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Sosyal Bilgiler",
+      "topic": "Kızılay, Yeşilay, TEMA ve LÖSEV gibi 6 sivil toplum kuruluşunun alanını eşleştirme",
+      "code": "SB.6.1.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Sosyal Bilgiler",
+      "topic": "Ekvatoral, kutup, çöl ve Akdeniz iklimlerinde giyim/konut uyumunu eşleştirme",
+      "code": "SB.6.2.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Sosyal Bilgiler",
+      "topic": "Bilimsel araştırma basamakları, patent ve telif hakkı",
+      "code": "SB.6.3.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Sosyal Bilgiler",
+      "topic": "Araştırma ödevinde kopyala-yapıştır yerine kaynakça yazma kuralını uygulama",
+      "code": "SB.6.3.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Sosyal Bilgiler",
+      "topic": "Doğal kaynaklar, nitelikli insan gücü ve vergi bilinci",
+      "code": "SB.6.3.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Sosyal Bilgiler",
+      "topic": "Kendi 2 ilgisini ve 2 yeteneğini uygun meslek alanlarıyla eşleştirme",
+      "code": "SB.6.4.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Sosyal Bilgiler",
+      "topic": "Yasama, yürütme, yargı ve temel hakların korunması",
+      "code": "SB.6.4.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Sosyal Bilgiler",
+      "topic": "Millî egemenlik, özgürlük, eşitlik ve katılımcılık ilkelerini 6 örnekle eşleştirme",
+      "code": "SB.6.4.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "6",
+      "course": "Sosyal Bilgiler",
+      "topic": "Kısa tarihî/coğrafi metinden 2 temel sonuç çıkarma",
+      "code": "SB.6.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Metindeki öznel ve nesnel yargıları ayırt etme",
+      "code": "T.O.7.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Cümlede doğrudan söylenmeyen örtülü anlamı ('yine, artık, sadece, bile') belirleme",
+      "code": "T.O.7.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Tartışmacı paragrafta yazarın savunduğu tezi ve karşı çıktığı düşünceyi bulma",
+      "code": "T.Y.7.4",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Basit sözel mantık ve tablo yerleştirme",
+      "code": "T.O.7.6",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "İş, oluş, durum fiilleri ve temel kip anlamları",
+      "code": "T.O.7.7",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Haber ve dilek kiplerini ayırt etme ve cümledeki kip/zaman kaymasını fark etme",
+      "code": "T.O.7.8",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "İsmi yüklem yapan ve fiili birleşik zamanlı kılan ek fiil (-di/-miş/-se) görevlerini ayırma",
+      "code": "T.O.7.9",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Basit, türemiş ve birleşik (kurallı/yardımcı/deyimleşmiş) fiilleri sınıflandırma",
+      "code": "T.O.7.10",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Durum, zaman, yer-yön ve miktar zarflarını tanıma",
+      "code": "T.O.7.11",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Fiillerde anlam, kip ve temel anlatım bozuklukları",
+      "code": "T.O.7.12",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Biyografi, otobiyografi, gezi yazısı ve anı türlerini ayırt etme",
+      "code": "T.Y.7.14",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Türkçe",
+      "topic": "Yazdığı düşünce metnini yazım, noktalama ve anlatım akışı açısından gözden geçirme",
+      "code": "T.Y.7.17",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "Negatif/pozitif tam sayıların 2. ve 3. kuvvetlerini ve sıcaklık/irtifa problemlerini çözme",
+      "code": "MAT.7.1.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "Doğru orantı ve indirim/artış yüzde hesabı",
+      "code": "MAT.7.3.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "İşçi-süre gibi ters orantılı çoklukları doğru orantıdan ayırıp basit hesaplama yapma",
+      "code": "MAT.7.4.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "Etiket fiyatına %10, %20, %25 indirim/zam uygulayarak yeni fiyatı hesaplama",
+      "code": "MAT.7.4.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "Doğruda açılar, çokgenler ve çemberde açı/alan",
+      "code": "MAT.7.4.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "İki paralel doğrunun kesenle yaptığı iç ters (Z), yöndeş (F) ve karşı durumlu (U) açıları bulma",
+      "code": "MAT.7.5.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "Düzgün çokgenlerde iç açı toplamı ve dörtgen özellikleri",
+      "code": "MAT.7.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "Köşegenleri verilen eşkenar dörtgen ile taban-yüksekliği verilen yamuğun alanını bulma",
+      "code": "MAT.7.5.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "Çemberde merkez açı, yay uzunluğu ve daire alanı",
+      "code": "MAT.7.6.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "Çizgi ve daire grafiği yorumlama, medyan-mod",
+      "code": "MAT.7.6.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Matematik",
+      "topic": "Birim küplerle oluşan yapıların farklı yönlerden görünümü",
+      "code": "MAT.7.6.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Bitki-hayvan hücresi farkı ve mitoz-mayoz karşılaştırması",
+      "code": "FB.7.1.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Hücre → Doku → Organ → Sistem → Organizma basamaklarını ve organel görevlerini eşleştirme",
+      "code": "FB.7.2.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Atom yapısı, ilk 18 element, bileşik ve karışım ayırma",
+      "code": "FB.7.3.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Çözünme hızını etkileyen 3 değişkeni (sıcaklık, karıştırma, temas yüzeyi) deneyle belirleme",
+      "code": "FB.7.3.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Işığın soğurulması, düz-çukur-tümsek aynalar ve mercekler",
+      "code": "FB.7.3.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Az yoğun–çok yoğun ortamda ışığın kırılmasını ve ince/kalın kenarlı mercek kullanım alanlarını ayırma",
+      "code": "FB.7.4.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Bitki ve hayvanlarda büyüme-gelişme ve başkalaşım",
+      "code": "FB.7.4.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Bölünme, tomurcuklanma, vejetatif ve rejenerasyon üremeyi örnek canlılarla eşleştirme",
+      "code": "FB.7.4.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Seri ve paralel bağlama, akım-gerilim temel ilişkisi",
+      "code": "FB.7.5.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Fen Bilimleri",
+      "topic": "Evsel atıkların yeniden kullanımı ve sürdürülebilirlik",
+      "code": "FB.7.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Sosyal Bilgiler",
+      "topic": "Türkiye'de nüfus dağılışı ve göçün neden-sonuçları",
+      "code": "SB.7.2.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Sosyal Bilgiler",
+      "topic": "İklim, yer şekilleri, sanayi ve ulaşımın nüfus yoğunluğuna etkisini Türkiye haritasında okuma",
+      "code": "SB.7.2.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Sosyal Bilgiler",
+      "topic": "Türk-İslam bilginleri ve Avrupa'da bilimsel gelişmeler",
+      "code": "SB.7.3.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Sosyal Bilgiler",
+      "topic": "Matbaa, pusula ve özgür düşünce ortamının bilimsel gelişmeye etkisini 5 örnekle ilişkilendirme",
+      "code": "SB.7.3.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Sosyal Bilgiler",
+      "topic": "Toprak yönetimi, Ahilik teşkilatı ve vakıf kültürü",
+      "code": "SB.7.3.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Sosyal Bilgiler",
+      "topic": "Çevrim içi alışverişte güvenli ödeme, cayma hakkı ve meslek dönüşümünü kavrama",
+      "code": "SB.7.4.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Sosyal Bilgiler",
+      "topic": "Demokrasinin serüveni, temel ilkeleri ve cumhuriyet",
+      "code": "SB.7.4.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Sosyal Bilgiler",
+      "topic": "Ayrımcılık, şiddet ve anti-demokratik uygulamaları temel anayasal ilkelerle (laik, sosyal, hukuk devleti) ayırma",
+      "code": "SB.7.4.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "7",
+      "course": "Sosyal Bilgiler",
+      "topic": "Nüfus/ekonomi grafiğinden artma-azalma eğilimi okuma",
+      "code": "SB.7.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/sosyal-bilgiler-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Örtülü anlam, varsayım, koşul ve aşamalı durum",
+      "code": "T.O.8.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "8 cümlede sitem, yakınma, hayıflanma, pişmanlık ve öz eleştiri duygularını ayırt etme",
+      "code": "T.O.8.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Uzun paragrafta ana fikir ve değinilmeyen yargı",
+      "code": "T.O.8.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Paragrafta boş bırakılan cümleyi bağlaç ipucuyla tamamlama ve yeni konuya geçişi bulma",
+      "code": "T.O.8.4",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Makale, fıkra, deneme, sohbet ve eleştiri ayrımı",
+      "code": "T.O.8.5",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Tablo, grafik ve sözel mantık sorularını çözme",
+      "code": "T.O.8.6",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Fiilimsiler ve cümlenin temel ögeleri",
+      "code": "T.O.8.8",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "İsim-fiil (-ma/-ış/-mak), sıfat-fiil ve zarf-fiili kalıcı isimden ('dolma, dondurma') ayırma",
+      "code": "T.O.8.9",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Özne-yüklem sonrası belirtili/belirtisiz nesne, yer tamlayıcısı ve zarf tamlayıcısını bulma",
+      "code": "T.O.8.10",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Özne-yüklem (etken/edilgen) ve nesne-yüklem (onu getir testi) çatı özelliklerini belirleme",
+      "code": "T.O.8.11",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Yüklemin türü/yeri ve anlamına göre cümleler",
+      "code": "T.O.8.12",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Tek yüklemli, fiilimsili (birleşik), sıralı ve bağlı cümleleri 8 örnekte sınıflandırma",
+      "code": "T.O.8.13",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Özne-yüklem uyumsuzluğu, ek eksikliği ve çatı uyuşmazlığını 6 cümlede düzeltme",
+      "code": "T.O.8.14",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Turlama tekniğiyle Türkçe bölüm süresini yönetme",
+      "code": "T.O.8.16",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Türkçe deneme yanlışlarını alt konuya göre kaydetme",
+      "code": "T.O.8.17",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Türkçe",
+      "topic": "Görsel, grafik ve metin bütünleştirerek çıkarım yapma",
+      "code": "T.O.8.19",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-turkce-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "İki sayının aralarında asal olduğunu belirleme ve bölme/birleştirme problemini ayırma",
+      "code": "MAT.8.1.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Çok büyük/küçük sayıları 10'un kuvvetiyle yazma",
+      "code": "MAT.8.2.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Tam kare olmayan bir sayının hangi iki tam sayı arasında olduğunu bulma ve a√b yazma",
+      "code": "MAT.8.2.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Doğal, tam, rasyonel ve irrasyonel (√2, π) sayıları Venn şemasına yerleştirme",
+      "code": "MAT.8.3.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Basit olayların olma olasılığı ve grafik okuma",
+      "code": "MAT.8.3.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Daire grafiğindeki merkez açıyı (360°) yüzde veya sayı değerine çevirip yorumlama",
+      "code": "MAT.8.3.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Basit cebirsel çarpma ve ortak çarpan parantezi",
+      "code": "MAT.8.4.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "(a+b)², (a−b)² ve a²−b² özdeşliklerini alan modeliyle tanıyıp çarpanlarına ayırma",
+      "code": "MAT.8.4.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Birinci dereceden eşitsizlik çözme ve sayı doğrusu",
+      "code": "MAT.8.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Verilen 3 kenarın üçgen oluşturup oluşturmayacağını ve en uzun kenarı belirleme",
+      "code": "MAT.8.5.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Dik üçgende Pisagor bağıntısı ve temel eşlik",
+      "code": "MAT.8.6.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Benzer üçgenlerde kenar oranı hesaplama",
+      "code": "MAT.8.6.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Öteleme, yansıma ve dik prizma/silindir hacmi",
+      "code": "MAT.8.6.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Matematik",
+      "topic": "Uzun metinli matematik sorularını alt adımlara bölerek çözme",
+      "code": "MAT.8.6.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/ortaokul-matematik-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "Mendel tek karakter çaprazlamasında (Aa × Aa) genotip/fenotip oranını Punnett karesiyle bulma",
+      "code": "FB.8.2.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "Katı (P=F/S), sıvı (derinlik/yoğunluk) ve açık hava basıncı",
+      "code": "FB.8.2.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "Hidrolik fren, berber koltuğu, kar ayakkabısı ve bıçak örneklerini basınç ilkesiyle eşleştirme",
+      "code": "FB.8.2.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "Periyodik sistem, fiziksel-kimyasal değişim, asitler ve bazlar",
+      "code": "FB.8.3.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "Tepkime denkleminde giren-ürün kütle toplamının korunduğunu ve pH ölçeğini (0–14) yorumlama",
+      "code": "FB.8.3.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "Öz ısısı küçük maddenin çabuk ısınıp soğuduğunu ve hâl değişim grafiğindeki yatay düzlüğü okuma",
+      "code": "FB.8.3.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "Besin zinciri, fotosentez, solunum ve madde döngüleri",
+      "code": "FB.8.4.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "Sera etkisini artıran etkenleri ve ekolojik ayak izini küçülten 4 önlemi belirleme",
+      "code": "FB.8.4.3",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "Elektriklenme türleri, elektroskop ve topraklama",
+      "code": "FB.8.5.1",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "Fen Bilimleri",
+      "topic": "LGS tipi kontrollü deney sorusunda değişken analizi",
+      "code": "FB.8.5.2",
+      "url": "https://tymm.meb.gov.tr/ogretim-programlari/ders/fen-bilimleri-dersi",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Sevr Antlaşması ile Lozan Barış Antlaşması'nın bağımsızlık ve kapitülasyon farklarını ayırma",
+      "code": "İTA.8.2.2",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/372",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Cepheler ve sınır değişim haritalarını okuma",
+      "code": "İTA.8.2.3",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/372",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "8 temel inkılabı (Saltanatın kaldırılması, Medeni Kanun, Tevhid-i Tedrisat, Kabotaj vb.) ilgili ilkeyle eşleme",
+      "code": "İTA.8.3.3",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/372",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Çok partili hayata geçiş denemeleri ve Cumhuriyet'in kazanımları",
+      "code": "İTA.8.4.1",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/372",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Atatürk dönemi barışçıl dış politika (Montrö, Balkan/Sadabat, Hatay)",
+      "code": "İTA.8.4.2",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/372",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Türkiye'nin II. Dünya Savaşı'na girmeme stratejisini ve savaş sonrası çok partili yaşamı özetleme",
+      "code": "İTA.8.4.3",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/372",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Kısa tarihî alıntıdan ana düşünce çıkarma",
+      "code": "İTA.8.5.1",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/372",
+      "checked": "2026-12-28"
+    },
+    {
+      "grade": "8",
+      "course": "T.C. İnkılap Tarihi ve Atatürkçülük",
+      "topic": "Öncüllü (I-II-III) sorularda eleme yöntemi",
+      "code": "İTA.8.5.2",
+      "url": "https://tymm.meb.gov.tr/tc-inkilap-tarihi-ve-ataturkculuk-dersi/unite/372",
+      "checked": "2026-12-28"
     }
   ],
-  "verifiedCount": 419,
+  "verifiedCount": 591,
   "updated": "2026-12-28",
   "lastUpdated": "2026-12-28"
 }
