@@ -14,6 +14,16 @@ for(const grade of ['1','2','3','4','5','8','oe1','oe2','oe3']){
  focus.add(grade+'|'+area);
 }
 focus.add('3|Hayat Bilgisi');
+for(const grade of ['oe1','oe2','oe3','oem']){
+ for(const area of Object.keys(data[grade])){
+  if(grade==='oem'||/^(Uyarlanmış (Görsel Sanatlar|Beden Eğitimi)|Psikomotor|İş Eğitimi)/.test(area)) focus.add(grade+'|'+area);
+ }
+}
+for(const grade of Array.from({length:12},(_,i)=>String(i+1))){
+ const subjects=Object.keys(data[grade]).filter(area=>/^(Görsel Sanatlar|Müzik|Beden Eğitimi)/.test(area));
+ assert.equal(subjects.length,Number(grade)<9?3:2);
+ for(const area of subjects) focus.add(grade+'|'+area);
+}
 const seen=new Set();
 let n=0, covered=0, zep=0;
 const matched=new Set();
@@ -49,6 +59,6 @@ assert.equal(seen.size,Object.keys(krLocalSteps).length);
 assert(seen.size>=43);
 assert.equal(matched.size,Object.keys(krSharedSteps).length);
 assert(zep>=132);
-assert(covered>=1608);
+assert(covered>=2015);
 console.log(zep+' ZEP dahil');
 console.log(n+' kayıt, '+covered+' basamaklı hedef doğrulandı.');
