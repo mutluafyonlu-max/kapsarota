@@ -32,6 +32,11 @@ for(const [grade,areas] of Object.entries(data)){
 for(const grade of ['mtal9','mtal10','mtal11','mtal12']){
  for(const area of Object.keys(data[grade])) focus.add(grade+'|'+area);
 }
+for(const [grade,areas] of Object.entries(data)){
+ for(const area of Object.keys(areas)){
+  if(/Bağımsız Çalışma|^OSB ·|^DEHB ·|^Bedensel ·|^ZEP \/ BİLSEM/.test(area)) focus.add(grade+'|'+area);
+ }
+}
 const seen=new Set();
 let n=0, covered=0, zep=0;
 const matched=new Set();
@@ -67,6 +72,6 @@ assert.equal(seen.size,Object.keys(krLocalSteps).length);
 assert(seen.size>=43);
 assert.equal(matched.size,Object.keys(krSharedSteps).length);
 assert(zep>=132);
-assert(covered>=2549);
+assert(covered>=2826);
 console.log(zep+' ZEP dahil');
 console.log(n+' kayıt, '+covered+' basamaklı hedef doğrulandı.');
