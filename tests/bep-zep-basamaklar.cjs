@@ -76,3 +76,21 @@ assert(covered>=3323);
 assert(n-covered<=1,`Eksik basamak sayısı: ${n-covered}`);
 console.log(zep+' ZEP dahil');
 console.log(n+' kayıt, '+covered+' basamaklı hedef doğrulandı.');
+
+const ctx={};
+require('node:vm').runInNewContext(read('kr-tymm-codes.js'),ctx);
+const refs=JSON.parse(read('data/bep-meb-dogrulama.json'));
+assert.equal(refs.verifiedCount,refs.verified.length);
+const related=refs.verified.filter(r=>r.relation==='related'&&r.course==='Matematik'&&['1','2','3'].includes(r.grade));
+assert(related.length>=52);
+for(const r of related){
+  assert(data[r.grade][r.course].some(i=>i[1]===r.topic),r.topic);
+  const hit=ctx.KR_TYMM.reference(r.grade,r.course,r.topic);
+  assert.deepEqual(JSON.parse(JSON.stringify(hit)),r);
+  assert(r.code.startsWith('MAT.'+r.grade+'.'));
+  assert(r.scope && r.url.startsWith('https://tymm.meb.gov.tr/') && /#page=\d+$/.test(r.url));
+}
+for(const [grade,topic,code] of [["1","100'e kadar 1'er, 5'er ve 10'ar ritmik sayma","MAT.1.1.5"],["1","20'ye kadar 2'şer ileri ve 10'dan geriye 1'er ritmik sayma","MAT.1.1.5"],["2","Bütün, yarım ve çeyrek ilişkisini modelleme","MAT.2.1.7"],["2","Verilen 3 kategorili çetele tablosundan 4 soruyu yanıtlama","MAT.2.4.1"],["3","Üç basamaklı sayıda yüzler, onlar ve birler basamağı değerini bulma","MAT.3.1.2"]]){
+  assert.equal(ctx.KR_TYMM.reference(grade,'Matematik',topic).code,code);
+}
+console.log(related.length+' matematik bağlantısı doğrulandı.');
