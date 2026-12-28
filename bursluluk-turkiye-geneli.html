@@ -596,7 +596,8 @@
           <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
       document.getElementById('btnWaShare').onclick = () => {
-        const txt = `🏆 KapsaRota ${grade}. Sınıf Bursluluk (İOKBS) Denemesini tamamladım!\n📊 Puan: ${puan}/500 · Net: ${net.toFixed(2)}\n🇹🇷 Türkiye Sırası: ${trSira.toLocaleString('tr-TR')}. · 📍 ${city}: ${ilSira.toLocaleString('tr-TR')}.\n👉 Sen de ücretsiz dene: https://www.kapsarota.com/bursluluk-turkiye-geneli.html`;
+        const gVal = document.getElementById('stGrade').value;
+        const txt = ['🏆 KapsaRota ' + gVal + '. Sınıf Bursluluk (İOKBS) Denemesini tamamladım!', '📊 Net: ' + net.toFixed(2) + ' (Doğru: ' + dTot + ' · Yanlış: ' + yTot + ' · Doğruluk: %' + accuracy + ')', '👉 Sen de ücretsiz dene: https://www.kapsarota.com/bursluluk-turkiye-geneli.html'].join(String.fromCharCode(10));
         window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
       };
       document.getElementById('btnNewTry').onclick = () => {
