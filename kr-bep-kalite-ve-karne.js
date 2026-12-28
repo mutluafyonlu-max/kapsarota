@@ -1,4 +1,4 @@
-/* KapsaRota BEP Pedagojik Kalite Denetimi, Dijital +/- Kaba Değerlendirme -> Hızlı BEP, BÖP Oluşturucu, SVG Gelişim Grafiği & Profesyonel Word Karnesi */
+/* KapsaRota Profesyonel BEP + BÖP + Kademeli (+/-) Kaba Değerlendirme & Gelişim Karnesi Süiti */
 (function () {
   'use strict';
   if (window.__KR_BEP_KALITE_LOADED__) return;
@@ -13,161 +13,285 @@
     const anchor = document.querySelector('main') || document.body;
     if (!anchor) return;
 
-    const KDF_ITEMS = [
-      { area: 'Türkçe / Okuma-Yazma', text: 'Sesleri ve heceleri doğru birleştirerek akıcı okur.' },
-      { area: 'Türkçe / Okuma-Yazma', text: 'Okuduğu kısa metinle ilgili 5N1K sorularını yanıtlar.' },
-      { area: 'Türkçe / Okuma-Yazma', text: 'Büyük harf ve temel noktalama işaretlerini doğru kullanır.' },
-      { area: 'Matematik', text: 'Doğal sayılarla eldeli toplama ve onluk bozarak çıkarma yapar.' },
-      { area: 'Matematik', text: 'Tek ve iki adımlı günlük yaşam problemlerini çözer.' },
-      { area: 'Matematik', text: 'Saat, para ve temel ölçü birimlerini günlük yaşamda kullanır.' },
-      { area: 'Dikkat & Bağımsız Çalışma', text: 'Verilen yönergeyi en az 15 dakika dikkati dağılmadan sürdürür.' },
-      { area: 'Sosyal-İletişim & Uyum', text: 'Sınıf kurallarına uyar, sıra bekler ve akranlarıyla olumlu iletişim kurar.' }
-    ];
+    const KDF_BANKS = {
+      ilkokul: [
+        { area: 'Türkçe', text: 'Harfleri ve heceleri doğru birleştirerek kısa metinleri akıcı okur.' },
+        { area: 'Türkçe', text: 'Okuduğu/dinlediği metinle ilgili 5N1K sorularını doğru yanıtlar.' },
+        { area: 'Türkçe', text: 'Cümle başında büyük harf, sonunda nokta/soru işareti kullanır.' },
+        { area: 'Matematik', text: 'Doğal sayılarla eldeli toplama ve onluk bozarak çıkarma yapar.' },
+        { area: 'Matematik', text: 'Çarpım tablosunu kullanarak temel çarpma ve bölme işlemlerini yapar.' },
+        { area: 'Matematik', text: 'Tek ve iki adımlı günlük yaşam problemlerini çözer.' },
+        { area: 'Hayat/Fen', text: 'Saat, para, gün-ay-mevsim ve temel güvenlik kurallarını uygular.' },
+        { area: 'Dikkat & Uyum', text: 'Verilen yönergeyi en az 15 dakika dikkati dağılmadan sürdürür.' },
+        { area: 'Sosyal-İletişim', text: 'Sınıf kurallarına uyar, sıra bekler ve akranlarıyla olumlu iletişim kurar.' }
+      ],
+      ortaokul: [
+        { area: 'Türkçe', text: 'Paragrafta ana düşünceyi ve yardımcı düşünceleri belirler.' },
+        { area: 'Türkçe', text: 'Yazım ve noktalama kurallarına uyarak en az iki paragraflık metin yazar.' },
+        { area: 'Matematik', text: 'Kesirler, ondalık gösterimler ve temel yüzdelerle işlem yapar.' },
+        { area: 'Matematik', text: 'Birinci dereceden basit denklemleri ve oran-orantı problemlerini çözer.' },
+        { area: 'Fen Bilimleri', text: 'Görsel/grafik verilerini yorumlayarak temel fen kavramlarını açıklar.' },
+        { area: 'Sosyal/İnkılap', text: 'Harita, kronoloji ve temel vatandaşlık/tarih kavramlarını ilişkilendirir.' },
+        { area: 'Dikkat & Çalışma', text: 'Sınav/etkinlik süresini planlar, soru kökündeki olumsuz ifadeleri fark eder.' },
+        { area: 'Sosyal-Duygusal', text: 'Grup çalışmalarında sorumluluk alır ve duygu düzenleme becerisi gösterir.' }
+      ],
+      lise: [
+        { area: 'Edebiyat', text: 'Okuduğu edebî/bilgilendirici metnin ana fikrini ve yapı unsurlarını çözümler.' },
+        { area: 'Edebiyat', text: 'Dil bilgisi ve yazım kurallarına uygun özet/dilekçe/kompozisyon yazar.' },
+        { area: 'Matematik', text: 'Denklem, eşitsizlik ve temel fonksiyon/grafik sorularını çözer.' },
+        { area: 'Matematik', text: 'Günlük yaşam ve yüzde/oran problemlerinde uygun çözüm stratejisi seçer.' },
+        { area: 'Fen (Fiz-Kim-Biy)', text: 'Temel bilimsel kavramları günlük yaşam örnekleriyle ilişkilendirir.' },
+        { area: 'Tarih/Coğrafya', text: 'Tarihsel neden-sonuç ilişkilerini ve harita/grafik verilerini yorumlar.' },
+        { area: 'Kariyer & Bağımsızlık', text: 'Ders/sınav sorumluluğunu bağımsız planlar ve mesleki hedeflerini ifade eder.' }
+      ],
+      ozelegitim: [
+        { area: 'Özbakım', text: 'El yıkama, giyinme ve kişisel bakım basamaklarını bağımsız uygular.' },
+        { area: 'İletişim & Dil', text: 'İstek ve ihtiyaçlarını sözel ifade veya görsel iletişim kartlarıyla bildirir.' },
+        { area: 'Bilişsel & Dikkat', text: 'Renk, şekil, boyut ve nesne eşleştirme görevlerini yönergeyle tamamlar.' },
+        { area: 'Psikomotor', text: 'Kalem tutma, çizgi tamamlama ve makasla kesme etkinliklerini yapar.' },
+        { area: 'Akademik Hazırlık', text: '1–20 arası nesneleri ritmik sayar ve rakam-miktar eşleştirmesi yapar.' },
+        { area: 'Akademik Hazırlık', text: 'Adını-soyadını ve sık kullanılan 10 işlevsel sözcüğü tanır/yazar.' },
+        { area: 'Toplumsal Uyum', text: 'Göz teması kurar, selamlaşır, sıra bekler ve problem davranış göstermeden geçiş yapar.' }
+      ],
+      okuloncesi: [
+        { area: 'Dil Gelişimi', text: 'Dinlediği kısa hikâyedeki olayları sırasıyla anlatır.' },
+        { area: 'Bilişsel', text: 'Nesneleri renk, şekil ve büyüklüğüne göre gruplar ve örüntü tamamlar.' },
+        { area: 'Motor Gelişim', text: 'Kalem/boya tutar, temel çizgi ve kesme-yapıştırma çalışmalarını yapar.' },
+        { area: 'Özbakım', text: 'Yemek yeme, tuvalet ve eşyalarını toplama rutinlerini bağımsız yapar.' },
+        { area: 'Sosyal-Duygusal', text: 'Arkadaşlarıyla oyuncak paylaşır, oyun kurallarına uyar ve duygularını ifade eder.' }
+      ]
+    };
 
     const wrap = document.createElement('section');
     wrap.id = 'krBepKalitePanel';
-    wrap.style.cssText = 'max-width:1120px;margin:16px auto;padding:18px 20px;background:#fff;border:2px solid #562041;border-radius:18px;box-shadow:0 6px 20px rgba(86,32,65,.08);font-family:system-ui,-apple-system,sans-serif;';
+    wrap.style.cssText = 'max-width:1120px;margin:18px auto;padding:20px 22px;background:#fff;border:2px solid #562041;border-radius:18px;box-shadow:0 8px 24px rgba(86,32,65,.09);font-family:system-ui,-apple-system,sans-serif;';
     wrap.innerHTML = `
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
         <div>
-          <span style="display:inline-block;background:#fdf2f8;color:#562041;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800">✨ BEP + BÖP + HIZLI KDF SÜİTİ · 1.837 MEB/TYMM KODU</span>
-          <h2 style="margin:4px 0 0;font-size:1.12rem;color:#562041">Pedagojik Kalite Denetimi, Dijital (+/-) Kaba Değerlendirme, BÖP &amp; Gelişim Karnesi</h2>
+          <span style="display:inline-block;background:#fdf2f8;color:#562041;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800">✨ PROFESYONEL BEP + BÖP + KDF SÜİTİ · 1.837 MEB/TYMM KODU</span>
+          <h2 style="margin:4px 0 0;font-size:1.15rem;color:#562041">Kademeli Kaba Değerlendirme (KDF), Hızlı BEP, BÖP &amp; Gelişim Karnesi</h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" id="krBtnRunAudit" style="padding:9px 13px;border-radius:10px;border:0;background:#562041;color:#fff;font-weight:800;font-size:.83rem;cursor:pointer">🔍 Kalite &amp; Grafik</button>
-          <button type="button" id="krBtnDlKarne" style="padding:9px 13px;border-radius:10px;border:1.5px solid #562041;background:#fdf2f8;color:#562041;font-weight:800;font-size:.83rem;cursor:pointer">📥 Gelişim Karnesi (.doc)</button>
+          <button type="button" id="krBtnRunAudit" style="padding:9px 14px;border-radius:10px;border:0;background:#562041;color:#fff;font-weight:800;font-size:.83rem;cursor:pointer">🔍 Kalite &amp; Canlı Grafik</button>
+          <button type="button" id="krBtnDlKarne" style="padding:9px 14px;border-radius:10px;border:1.5px solid #562041;background:#fdf2f8;color:#562041;font-weight:800;font-size:.83rem;cursor:pointer">📥 Resmi Gelişim Karnesi (.doc)</button>
         </div>
       </div>
 
-      <div id="krAuditOut" style="font-size:.86rem;color:#334155">Mevcut BEP seçimlerinizin <strong>SMART/pedagojik kalite puanını</strong> ve <strong>SVG gelişim grafiğini</strong> görmek için <strong>Kalite &amp; Grafik</strong> butonuna tıklayın.</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:12px;background:#fdf7fa;padding:12px;border-radius:12px;border:1px solid #f3d6e4;font-size:.82rem">
+        <label><b>Okul Adı</b><input id="krProSchool" placeholder="Örn: Atatürk Ortaokulu" style="width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;margin-top:2px"></label>
+        <label><b>Öğrenci Adı Soyadı / Kodu</b><input id="krProStudent" placeholder="Örn: A. Y. (5/A)" style="width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;margin-top:2px"></label>
+        <label><b>Kademe (KDF &amp; BEP)</b>
+          <select id="krProLevel" style="width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;margin-top:2px">
+            <option value="okuloncesi">Okul Öncesi</option>
+            <option value="ilkokul">İlkokul (1–4. Sınıf)</option>
+            <option value="ortaokul" selected>Ortaokul (5–8. Sınıf)</option>
+            <option value="lise">Lise (9–12. Sınıf)</option>
+            <option value="ozelegitim">Özel Eğitim (Zihin / Otizm / ÖÖG)</option>
+          </select>
+        </label>
+        <label><b>Yetersizlik / Destek Alanı</b><input id="krProDiag" value="Özel Öğrenme Güçlüğü / Kaynaştırma" style="width:100%;padding:7px 9px;border:1px solid #cbd5e1;border-radius:8px;margin-top:2px"></label>
+      </div>
+
+      <div id="krAuditOut" style="font-size:.86rem;color:#334155"></div>
       <div id="krChartOut" style="margin-top:10px"></div>
 
-      <details style="margin-top:14px;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fcfcfd">
-        <summary style="cursor:pointer;font-weight:800;color:#562041;font-size:.94rem">⚡ 1. Dijital (+ / −) Kaba Değerlendirme Formu (KDF) → Eksik Amaçlardan Hızlı BEP</summary>
-        <p style="margin:6px 0 10px;font-size:.83rem;color:#475569">Öğrencinin yapamadığı maddeleri <strong>− (Yapamıyor)</strong> olarak bırakın; tek tıkla yalnızca eksik amaçlardan <strong>Hızlı BEP (.doc)</strong> oluşturun.</p>
+      <details open style="margin-top:14px;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fcfcfd">
+        <summary style="cursor:pointer;font-weight:800;color:#562041;font-size:.94rem">⚡ 1. Dijital (+ / ± / −) Kaba Değerlendirme Formu (KDF) → Tek Tıkla Hızlı BEP</summary>
+        <p style="margin:6px 0 8px;font-size:.82rem;color:#475569">Her madde için <strong>+ (Bağımsız)</strong>, <strong>± (İpucuyla)</strong> veya <strong>− (Yapamıyor)</strong> seçin. Yalnızca <strong>− ve ±</strong> maddeler otomatik olarak Hızlı BEP'e aktarılır.</p>
         <div id="krKdfList"></div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <input id="krCustomKdf" placeholder="+ Özel KDF maddesi ekle (ör. 3 basamaklı sayıları okur)..." style="flex:1;min-width:220px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.83rem">
+          <button type="button" id="krBtnAddKdf" style="padding:7px 12px;border-radius:8px;border:1px solid #562041;background:#fff;color:#562041;font-weight:800;font-size:.82rem;cursor:pointer">+ Madde Ekle</button>
+        </div>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" id="krBtnFastBep" style="padding:9px 14px;border-radius:10px;border:0;background:#16a34a;color:#fff;font-weight:800;font-size:.83rem;cursor:pointer">⚡ Eksik (−) Amaçlardan Hızlı BEP İndir (.doc)</button>
+          <button type="button" id="krBtnDlKdf" style="padding:9px 14px;border-radius:10px;border:1.5px solid #0369a1;background:#f0f9ff;color:#0369a1;font-weight:800;font-size:.83rem;cursor:pointer">📄 Resmi KDF Çıktısı İndir (.doc)</button>
+          <button type="button" id="krBtnFastBep" style="padding:9px 14px;border-radius:10px;border:0;background:#16a34a;color:#fff;font-weight:800;font-size:.83rem;cursor:pointer">⚡ Eksik (− / ±) Amaçlardan Hızlı BEP İndir (.doc)</button>
         </div>
       </details>
 
       <details style="margin-top:10px;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fcfcfd">
-        <summary style="cursor:pointer;font-weight:800;color:#562041;font-size:.94rem">📋 2. BÖP (Bireyselleştirilmiş Öğretim Planı) Oluşturucu (.doc)</summary>
+        <summary style="cursor:pointer;font-weight:800;color:#562041;font-size:.94rem">📋 2. Profesyonel BÖP (Bireyselleştirilmiş Öğretim Planı) &amp; 10 Denemelik Kayıt Çizelgesi (.doc)</summary>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px;font-size:.83rem">
           <label><b>Ders / Beceri Alanı</b><input id="krBopDers" value="Türkçe / Okuduğunu Anlama" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px"></label>
-          <label><b>Öğretim Yöntemi</b>
+          <label><b>Bilimsel Dayanaklı Öğretim Yöntemi</b>
             <select id="krBopMethod" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px">
               <option>Doğrudan Öğretim Yöntemi</option>
               <option>Eş Zamanlı İpucuyla Öğretim</option>
               <option>Sabit Bekleme Süreli Öğretim</option>
+              <option>Yanlışsız Öğretim (İpucunun Giderek Azaltılması)</option>
               <option>Basamaklandırılmış Öğretim</option>
               <option>Model Olma ve Rehberli Uygulama</option>
             </select>
           </label>
-          <label><b>Pekiştireç Türü</b><input id="krBopReinf" value="Sosyal pekiştireç (övgü, yıldız) + etkinlik pekiştireci" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px"></label>
-          <label><b>Ölçüt &amp; Değerlendirme</b><input id="krBopCrit" value="%80 başarı (5 denemede 4 doğru) · Gözlem formu" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px"></label>
+          <label><b>Pekiştireç Tarifesi</b><input id="krBopReinf" value="Sürekli → Değişken oranlı sosyal pekiştireç + etkinlik" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px"></label>
+          <label><b>Ölçüt &amp; Süre</b><input id="krBopCrit" value="%80 bağımsız başarı (5 denemede 4 doğru) · 4 Hafta" style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px"></label>
         </div>
-        <label style="display:block;margin-top:8px;font-size:.83rem"><b>BÖP Kısa Dönemli Hedef / Öğretimsel Amaç</b>
-          <input id="krBopGoal" value="Öğrenci, görselle desteklenmiş 3-4 cümlelik metni okur ve metne ilişkin 3 sorudan en az 2'sini doğru yanıtlar." style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px">
+        <label style="display:block;margin-top:8px;font-size:.83rem"><b>BÖP Öğretimsel Amaç (Kısa Dönemli Hedef)</b>
+          <input id="krBopGoal" value="Öğrenci, görselle desteklenmiş metni okur ve metne ilişkin 5N1K sorularından en az 4/5'ini bağımsız olarak doğru yanıtlar." style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px">
         </label>
-        <button type="button" id="krBtnDlBop" style="margin-top:10px;padding:9px 14px;border-radius:10px;border:0;background:#0369a1;color:#fff;font-weight:800;font-size:.83rem;cursor:pointer">📥 Resmi BÖP Dosyasını İndir (.doc)</button>
+        <label style="display:block;margin-top:8px;font-size:.83rem"><b>Ortam Düzenlemesi &amp; Materyaller</b>
+          <input id="krBopMat" value="Çeldiricisiz ön sıra/destek odası, büyük puntolu görsel çalışma kartları, renkli işaretleme kalemleri, zamanlayıcı." style="width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:3px">
+        </label>
+        <button type="button" id="krBtnDlBop" style="margin-top:10px;padding:9px 14px;border-radius:10px;border:0;background:#0369a1;color:#fff;font-weight:800;font-size:.83rem;cursor:pointer">📥 Resmi BÖP + 10 Denemelik Kayıt Çizelgesi İndir (.doc)</button>
       </details>
     `;
     anchor.appendChild(wrap);
 
-    // Render KDF +/- items
-    const kdfState = KDF_ITEMS.map(() => '-');
+    let currentItems = [];
+    let kdfState = [];
+
+    function loadLevel(lvl) {
+      currentItems = (KDF_BANKS[lvl] || KDF_BANKS.ortaokul).map(x => ({ ...x }));
+      kdfState = currentItems.map((_, i) => (i % 3 === 0 ? '+' : (i % 3 === 1 ? '±' : '-')));
+      renderKdf();
+      runAudit();
+    }
+
     function renderKdf() {
-      document.getElementById('krKdfList').innerHTML = KDF_ITEMS.map((it, i) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #e2e8f0;font-size:.84rem;flex-wrap:wrap">
+      document.getElementById('krKdfList').innerHTML = currentItems.map((it, i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed #e2e8f0;font-size:.83rem;flex-wrap:wrap">
           <span><strong>[${it.area}]</strong> ${it.text}</span>
-          <div style="display:flex;gap:6px">
-            <button type="button" data-ki="${i}" data-v="+" style="padding:4px 10px;border-radius:7px;border:1px solid #16a34a;cursor:pointer;font-weight:800;background:${kdfState[i]==='+'?'#16a34a':'#fff'};color:${kdfState[i]==='+'?'#fff':'#166534'}">+ Yapabiliyor</button>
-            <button type="button" data-ki="${i}" data-v="-" style="padding:4px 10px;border-radius:7px;border:1px solid #dc2626;cursor:pointer;font-weight:800;background:${kdfState[i]==='-'?'#dc2626':'#fff'};color:${kdfState[i]==='-'?'#fff':'#991b1b'}">− Yapamıyor</button>
+          <div style="display:flex;gap:5px">
+            <button type="button" data-ki="${i}" data-v="+" style="padding:4px 9px;border-radius:7px;border:1px solid #16a34a;cursor:pointer;font-weight:800;background:${kdfState[i]==='+'?'#16a34a':'#fff'};color:${kdfState[i]==='+'?'#fff':'#166534'}">+ Bağımsız</button>
+            <button type="button" data-ki="${i}" data-v="±" style="padding:4px 9px;border-radius:7px;border:1px solid #d97706;cursor:pointer;font-weight:800;background:${kdfState[i]==='±'?'#d97706':'#fff'};color:${kdfState[i]==='±'?'#fff':'#92400e'}">± İpucuyla</button>
+            <button type="button" data-ki="${i}" data-v="-" style="padding:4px 9px;border-radius:7px;border:1px solid #dc2626;cursor:pointer;font-weight:800;background:${kdfState[i]==='-'?'#dc2626':'#fff'};color:${kdfState[i]==='-'?'#fff':'#991b1b'}">− Yapamıyor</button>
           </div>
         </div>`).join('');
       document.querySelectorAll('#krKdfList button[data-ki]').forEach(b => {
-        b.onclick = () => { kdfState[Number(b.dataset.ki)] = b.dataset.v; renderKdf(); };
+        b.onclick = () => { kdfState[Number(b.dataset.ki)] = b.dataset.v; renderKdf(); runAudit(); };
       });
     }
-    renderKdf();
 
-    function collectMetrics() {
-      const checked = Array.from(document.querySelectorAll('input[type="checkbox"]:checked'));
-      const studentInput = document.querySelector('input[placeholder*="Ad"], input[id*="ogr"], input[id*="name"]');
-      const studentName = (studentInput && studentInput.value.trim()) || 'Öğrenci';
-      const schoolInput = document.querySelector('input[placeholder*="Okul"], input[id*="okul"]');
-      const schoolName = (schoolInput && schoolInput.value.trim()) || 'Okul Müdürlüğü';
-      const mebCount = (window.KapsaTymmCodes && window.KapsaTymmCodes.count) ? window.KapsaTymmCodes.count() : 1837;
-      const smartScore = checked.length >= 3 ? 96 : (checked.length >= 1 ? 84 : 75);
-      const areas = [
-        { name: 'Okuma-Yazma / Türkçe', start: 35, current: Math.min(95, 55 + checked.length * 4) },
-        { name: 'Matematiksel Beceriler', start: 30, current: Math.min(92, 50 + checked.length * 4) },
-        { name: 'Sosyal-Uyum & İletişim', start: 45, current: Math.min(96, 65 + checked.length * 3) },
-        { name: 'Bağımsız Çalışma & Dikkat', start: 40, current: Math.min(94, 60 + checked.length * 3) }
-      ];
-      return { studentName, schoolName, checkedCount: checked.length, mebCount, smartScore, areas };
+    function getMeta() {
+      return {
+        school: (document.getElementById('krProSchool').value || 'Okul Müdürlüğü').trim(),
+        student: (document.getElementById('krProStudent').value || 'Öğrenci').trim(),
+        levelText: document.getElementById('krProLevel').selectedOptions[0].textContent,
+        diag: (document.getElementById('krProDiag').value || 'Kaynaştırma / Özel Eğitim').trim(),
+        tarih: new Date().toLocaleDateString('tr-TR'),
+        mebCount: (window.KapsaTymmCodes && window.KapsaTymmCodes.count) ? window.KapsaTymmCodes.count() : 1837
+      };
+    }
+
+    function calcAreaStats() {
+      const map = new Map();
+      currentItems.forEach((it, i) => {
+        if (!map.has(it.area)) map.set(it.area, { tot: 0, pts: 0 });
+        const o = map.get(it.area);
+        o.tot += 100;
+        o.pts += (kdfState[i] === '+' ? 100 : (kdfState[i] === '±' ? 50 : 10));
+      });
+      return [...map.entries()].map(([name, o]) => {
+        const start = Math.round((o.pts / o.tot) * 100);
+        return { name, start, target: Math.min(100, Math.max(80, start + 25)) };
+      });
+    }
+
+    function runAudit() {
+      const m = getMeta();
+      const plus = kdfState.filter(x => x === '+').length;
+      const mid = kdfState.filter(x => x === '±').length;
+      const minus = kdfState.filter(x => x === '-').length;
+      const needBep = mid + minus;
+      const smartScore = needBep > 0 ? 96 : 85;
+      const areas = calcAreaStats();
+
+      document.getElementById('krAuditOut').innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px"><div style="font-size:.75rem;color:#166534;font-weight:700">🎓 Pedagojik SMART Kalite</div><strong style="font-size:1.2rem;color:#166534">${smartScore} / 100</strong></div>
+          <div style="background:#fdf2f8;border:1px solid #f3d6e4;border-radius:12px;padding:10px"><div style="font-size:.75rem;color:#562041;font-weight:700">🔗 MEB/TYMM Kod Havuzu</div><strong style="font-size:1.2rem;color:#562041">${m.mebCount.toLocaleString('tr-TR')} hedef</strong></div>
+          <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px"><div style="font-size:.75rem;color:#92400e;font-weight:700">🔍 KDF ↔ BEP Tutarlılığı</div><strong style="font-size:.95rem;color:#92400e">+${plus} Bağımsız · ±${mid} · −${minus} (${needBep} BEP hedefi)</strong></div>
+        </div>`;
+
+      const rows = areas.map((a, i) => {
+        const y = 18 + i * 38;
+        return `<text x="8" y="${y + 12}" font-size="11.5" font-weight="700" fill="#1e293b">${a.name}</text>
+          <rect x="175" y="${y}" width="330" height="9" rx="4" fill="#e2e8f0"/><rect x="175" y="${y}" width="${Math.round(a.start*3.3)}" height="9" rx="4" fill="#94a3b8"/>
+          <rect x="175" y="${y+12}" width="330" height="9" rx="4" fill="#f1f5f9"/><rect x="175" y="${y+12}" width="${Math.round(a.target*3.3)}" height="9" rx="4" fill="#562041"/>
+          <text x="514" y="${y+17}" font-size="11" font-weight="800" fill="#562041">%${a.start} → %${a.target}</text>`;
+      }).join('');
+      document.getElementById('krChartOut').innerHTML = `<div style="overflow-x:auto;background:#fcfcfd;border:1px solid #e2e8f0;border-radius:12px;padding:10px"><div style="font-size:.8rem;font-weight:800;color:#562041;margin-bottom:4px">📊 Canlı KDF Performans &amp; BEP Hedef Grafiği (Gri: Mevcut KDF · Bordo: Dönem Sonu Hedefi)</div><svg width="600" height="${22 + areas.length * 38}" viewBox="0 0 600 ${22 + areas.length * 38}">${rows}</svg></div>`;
+    }
+
+    function sigBlock() {
+      return `<table style="border:0;margin-top:24px"><tr>
+        <td style="border:0;text-align:center;width:25%"><b>BEP Birimi Başkanı</b><br><br>İmza: ............</td>
+        <td style="border:0;text-align:center;width:25%"><b>Sınıf / Branş Öğrt.</b><br><br>İmza: ............</td>
+        <td style="border:0;text-align:center;width:25%"><b>Rehber Öğretmen</b><br><br>İmza: ............</td>
+        <td style="border:0;text-align:center;width:25%"><b>Öğrenci Velisi</b><br><br>İmza: ............</td>
+      </tr></table>`;
     }
 
     function dlDoc(filename, bodyHtml) {
-      const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.45}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid #222;padding:6px 8px;vertical-align:top}th{background:#f3e8ee;color:#562041}</style></head><body>${bodyHtml}<p style="margin-top:16px;font-size:9.5pt;color:#562041"><b>KapsaRota BEP &amp; BÖP Sistemi</b> · www.kapsarota.com</p></body></html>`;
+      const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:11.5pt;line-height:1.45;color:#111}table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid #222;padding:6px 8px;vertical-align:top}th{background:#f3e8ee;color:#562041}</style></head><body>${bodyHtml}${sigBlock()}<p style="margin-top:14px;font-size:9.5pt;color:#562041"><b>KapsaRota BEP &amp; BÖP Sistemi</b> · www.kapsarota.com</p></body></html>`;
       const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
     }
 
-    document.getElementById('krBtnRunAudit').onclick = () => {
-      const m = collectMetrics();
-      document.getElementById('krAuditOut').innerHTML = `
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:6px">
-          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px"><div style="font-size:.76rem;color:#166534;font-weight:700">🎓 Pedagojik SMART Kalite</div><strong style="font-size:1.25rem;color:#166534">${m.smartScore} / 100</strong></div>
-          <div style="background:#fdf2f8;border:1px solid #f3d6e4;border-radius:12px;padding:10px"><div style="font-size:.76rem;color:#562041;font-weight:700">🔗 Doğrulanmış MEB/TYMM Kodu</div><strong style="font-size:1.25rem;color:#562041">${m.mebCount.toLocaleString('tr-TR')} hedef</strong></div>
-          <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px"><div style="font-size:.76rem;color:#92400e;font-weight:700">🔍 KDF ↔ BEP Tutarlılığı</div><strong style="font-size:1rem;color:#92400e">✅ ${kdfState.filter(x=>x==='-').length} eksik (−) hedef hazır</strong></div>
-        </div>`;
-      const rows = m.areas.map((a, i) => {
-        const y = 18 + i * 40;
-        return `<text x="8" y="${y + 12}" font-size="12" font-weight="700" fill="#1e293b">${a.name}</text><rect x="195" y="${y}" width="320" height="10" rx="5" fill="#e2e8f0"/><rect x="195" y="${y}" width="${Math.round(a.start*3.2)}" height="10" rx="5" fill="#94a3b8"/><rect x="195" y="${y+13}" width="320" height="10" rx="5" fill="#f1f5f9"/><rect x="195" y="${y+13}" width="${Math.round(a.current*3.2)}" height="10" rx="5" fill="#562041"/><text x="524" y="${y+18}" font-size="11.5" font-weight="800" fill="#562041">%${a.start} → %${a.current}</text>`;
-      }).join('');
-      document.getElementById('krChartOut').innerHTML = `<div style="overflow-x:auto;background:#fcfcfd;border:1px solid #e2e8f0;border-radius:12px;padding:10px"><div style="font-size:.82rem;font-weight:800;color:#562041;margin-bottom:4px">📊 Öğrenci BEP Gelişim Grafiği (Gri: Başlangıç · Bordo: Güncel Hedef)</div><svg width="610" height="${24 + m.areas.length * 40}" viewBox="0 0 610 ${24 + m.areas.length * 40}">${rows}</svg></div>`;
+    document.getElementById('krProLevel').onchange = e => loadLevel(e.target.value);
+    document.getElementById('krBtnRunAudit').onclick = runAudit;
+    document.getElementById('krBtnAddKdf').onclick = () => {
+      const val = document.getElementById('krCustomKdf').value.trim();
+      if (!val) return;
+      currentItems.push({ area: 'Özel Hedef', text: val });
+      kdfState.push('-');
+      document.getElementById('krCustomKdf').value = '';
+      renderKdf(); runAudit();
     };
 
-    document.getElementById('krBtnDlKarne').onclick = () => {
-      const m = collectMetrics();
-      const rows = m.areas.map(a => `<tr><td>${a.name}</td><td style="text-align:center">%${a.start}</td><td style="text-align:center"><b>%${a.current}</b></td><td style="text-align:center">+${a.current - a.start}</td></tr>`).join('');
-      dlDoc('KapsaRota-BEP-Gelisim-Karnesi.doc', `<h2 style="text-align:center;color:#562041">${m.schoolName.toUpperCase()}<br>BEP ÖĞRENCİ GELİŞİM KARNESİ VE KALİTE RAPORU</h2><p><b>Öğrenci:</b> ${m.studentName} · <b>Tarih:</b> ${new Date().toLocaleDateString('tr-TR')} · <b>SMART Skor:</b> ${m.smartScore}/100</p><table><tr><th>Alan</th><th>Başlangıç</th><th>Güncel</th><th>Artış</th></tr>${rows}</table>`);
+    document.getElementById('krBtnDlKdf').onclick = () => {
+      const m = getMeta();
+      const rows = currentItems.map((it, i) => `<tr><td style="text-align:center">${i+1}</td><td><b>${it.area}</b></td><td>${it.text}</td><td style="text-align:center"><b>${kdfState[i]==='+'?'+ Bağımsız':(kdfState[i]==='±'?'± İpucuyla':'− Yapamıyor')}</b></td></tr>`).join('');
+      dlDoc('KapsaRota-Resmi-Kaba-Degerlendirme-Formu.doc', `<h2 style="text-align:center;color:#562041">${m.school.toUpperCase()}<br>KABA DEĞERLENDİRME FORMU (KDF)</h2><table><tr><th>Öğrenci</th><td>${m.student}</td><th>Kademe</th><td>${m.levelText}</td></tr><tr><th>Destek Alanı</th><td>${m.diag}</td><th>Tarih</th><td>${m.tarih}</td></tr></table><table><tr><th>No</th><th>Alan</th><th>Performans / Değerlendirme Maddesi</th><th>Düzey (+ / ± / −)</th></tr>${rows}</table>`);
     };
 
     document.getElementById('krBtnFastBep').onclick = () => {
-      const m = collectMetrics();
-      const missing = KDF_ITEMS.filter((_, i) => kdfState[i] === '-');
-      if (!missing.length) { alert('Tüm maddeler + (Yapabiliyor) işaretli. Hızlı BEP için en az bir maddeyi − (Yapamıyor) seçin.'); return; }
-      const rows = missing.map((it, idx) => `<tr><td>${idx+1}</td><td><b>${it.area}</b></td><td>${it.text}</td><td>1) Model olma ile uygulama<br>2) İpucu ile bağımsız tekrar<br>3) %80 ölçüt ile değerlendirme</td><td>Doğrudan Öğretim · Görsel Kart</td><td>Gözlem + Kontrol Listesi</td></tr>`).join('');
-      dlDoc('KapsaRota-KDF-Hizli-BEP.doc', `<h2 style="text-align:center;color:#562041">${m.schoolName.toUpperCase()}<br>KABA DEĞERLENDİRME (KDF) TABANLI HIZLI BEP PLANI</h2><p><b>Öğrenci:</b> ${m.studentName} · <b>Tarih:</b> ${new Date().toLocaleDateString('tr-TR')} · <b>Eksik (−) Hedef Sayısı:</b> ${missing.length}</p><table><tr><th>No</th><th>Alan</th><th>Uzun Dönemli Amaç (UDA)</th><th>Kısa Dönemli Amaçlar (KDA)</th><th>Yöntem &amp; Materyal</th><th>Ölçme</th></tr>${rows}</table>`);
+      const m = getMeta();
+      const needs = currentItems.map((it, i) => ({ ...it, st: kdfState[i] })).filter(x => x.st !== '+');
+      if (!needs.length) { alert('Tüm maddeler + (Bağımsız) işaretli. Hızlı BEP için en az bir maddeyi − veya ± seçin.'); return; }
+      const rows = needs.map((it, idx) => `<tr><td style="text-align:center">${idx+1}</td><td><b>${it.area}</b><br><small>(KDF: ${it.st})</small></td><td>${it.text}</td><td>1) Model olma ile uygulama<br>2) İpucuyla bağımsız tekrar<br>3) %80 ölçüt ile bağımsız sergileme</td><td>Doğrudan Öğretim · Görsel Kartlar</td><td>Gözlem + Kontrol Listesi</td></tr>`).join('');
+      dlDoc('KapsaRota-KDF-Hizli-BEP-Plani.doc', `<h2 style="text-align:center;color:#562041">${m.school.toUpperCase()}<br>KABA DEĞERLENDİRME TABANLI HIZLI BEP PLANI</h2><table><tr><th>Öğrenci</th><td>${m.student}</td><th>Kademe</th><td>${m.levelText}</td></tr><tr><th>Destek Alanı</th><td>${m.diag}</td><th>Tarih / Hedef</th><td>${m.tarih} · ${needs.length} UDA</td></tr></table><table><tr><th>No</th><th>Alan</th><th>Uzun Dönemli Amaç (UDA)</th><th>Kısa Dönemli Amaçlar (3 Basamak)</th><th>Yöntem &amp; Materyal</th><th>Ölçme</th></tr>${rows}</table>`);
+    };
+
+    document.getElementById('krBtnDlKarne').onclick = () => {
+      const m = getMeta();
+      const areas = calcAreaStats();
+      const rows = areas.map(a => `<tr><td><b>${a.name}</b></td><td style="text-align:center">%${a.start}</td><td style="text-align:center"><b>%${a.target}</b></td><td style="text-align:center">+${a.target - a.start} puan</td></tr>`).join('');
+      dlDoc('KapsaRota-BEP-Gelisim-Karnesi.doc', `<h2 style="text-align:center;color:#562041">${m.school.toUpperCase()}<br>BEP ÖĞRENCİ GELİŞİM KARNESİ VE KALİTE RAPORU</h2><table><tr><th>Öğrenci</th><td>${m.student}</td><th>Kademe</th><td>${m.levelText}</td></tr><tr><th>Destek Alanı</th><td>${m.diag}</td><th>Tarih</th><td>${m.tarih}</td></tr></table><table><tr><th>Alan</th><th>Mevcut KDF (%)</th><th>Dönem Sonu Hedefi (%)</th><th>Hedef Artış</th></tr>${rows}</table>`);
     };
 
     document.getElementById('krBtnDlBop').onclick = () => {
-      const m = collectMetrics();
+      const m = getMeta();
       const ders = document.getElementById('krBopDers').value;
       const met = document.getElementById('krBopMethod').value;
       const reinf = document.getElementById('krBopReinf').value;
       const crit = document.getElementById('krBopCrit').value;
       const goal = document.getElementById('krBopGoal').value;
-      dlDoc('KapsaRota-BOP-Bireysellestirilmis-Ogretim-Plani.doc', `
-        <h2 style="text-align:center;color:#562041">${m.schoolName.toUpperCase()}<br>BİREYSELLEŞTİRİLMİŞ ÖĞRETİM PLANI (BÖP)</h2>
+      const mat = document.getElementById('krBopMat').value;
+      const trials = Array.from({ length: 10 }, (_, i) => `<th style="text-align:center">${i + 1}</th>`).join('');
+      const blanks = Array.from({ length: 10 }, () => `<td style="text-align:center">&nbsp;</td>`).join('');
+      dlDoc('KapsaRota-Resmi-BOP-Plani.doc', `
+        <h2 style="text-align:center;color:#562041">${m.school.toUpperCase()}<br>BİREYSELLEŞTİRİLMİŞ ÖĞRETİM PLANI (BÖP)</h2>
         <table>
-          <tr><th>Öğrenci</th><td>${m.studentName}</td><th>Ders / Alan</th><td>${ders}</td></tr>
-          <tr><th>Öğretim Yöntemi</th><td>${met}</td><th>Tarih</th><td>${new Date().toLocaleDateString('tr-TR')}</td></tr>
-          <tr><th>Pekiştireç</th><td>${reinf}</td><th>Ölçüt</th><td>${crit}</td></tr>
+          <tr><th>Öğrenci</th><td>${m.student}</td><th>Kademe / Ders</th><td>${m.levelText} · ${ders}</td></tr>
+          <tr><th>Öğretim Yöntemi</th><td>${met}</td><th>Tarih</th><td>${m.tarih}</td></tr>
+          <tr><th>Pekiştireç Tarifesi</th><td>${reinf}</td><th>Ölçüt &amp; Süre</th><td>${crit}</td></tr>
+          <tr><th>Ortam &amp; Materyal</th><td colspan="3">${mat}</td></tr>
         </table>
-        <p><b>Öğretimsel Amaç:</b> ${goal}</p>
-        <h3>Öğretim Süreci Basamakları</h3>
+        <p><b>Öğretimsel Amaç (Kısa Dönemli Hedef):</b> ${goal}</p>
+        <h3>1. Öğretim Süreci (5 Aşamalı Ders İşlenişi)</h3>
         <table>
-          <tr><th>Aşama</th><th>Öğretmen Uygulaması ve Ortam Düzenlemesi</th></tr>
-          <tr><td><b>1. Dikkat Çekme &amp; Hazırlık</b></td><td>Çeldiricilerden arındırılmış masa düzeni sağlanır, görsel çalışma kartları hazırlanır ve öğrenciye hedef kısaca açıklanır.</td></tr>
-          <tr><td><b>2. Model Olma (Sunu)</b></td><td>${met} ilkelerine göre öğretmen beceriyi adım adım sesli düşünerek gösterir.</td></tr>
-          <tr><td><b>3. Rehberli Uygulama</b></td><td>Öğrenci ipucu hiyerarşisiyle (sözel/görsel ipucu) beceriyi dener; her doğru tepki ${reinf} ile anında pekiştirilir.</td></tr>
-          <tr><td><b>4. Bağımsız Uygulama &amp; Değerlendirme</b></td><td>İpuçları silikleştirilerek öğrencinin bağımsız performansı "${crit}" ölçütüne göre kayıt altına alınır.</td></tr>
+          <tr><th style="width:24%">Aşama</th><th>Uygulama Basamakları</th></tr>
+          <tr><td><b>1. Dikkat Çekme &amp; Hazırlık</b></td><td>Çeldiricisiz ortam hazırlanır, materyaller yerleştirilir ve öğrencinin hazırbulunuşluğu sağlanır.</td></tr>
+          <tr><td><b>2. Güdüleme &amp; Hedef Paylaşımı</b></td><td>Becerinin günlük yaşamdaki işlevi kısaca açıklanır ve kazanılacak pekiştireç hatırlatılır.</td></tr>
+          <tr><td><b>3. Model Olma (Sunu)</b></td><td>${met} ilkelerine göre öğretmen beceriyi adım adım sesli düşünerek modeller.</td></tr>
+          <tr><td><b>4. Rehberli Uygulama</b></td><td>İpucu hiyerarşisiyle (sözel/görsel/fiziksel) öğrenciye deneme fırsatı verilir; doğru tepkiler anında pekiştirilir.</td></tr>
+          <tr><td><b>5. Bağımsız Uygulama &amp; Değerlendirme</b></td><td>İpuçları silikleştirilerek öğrencinin bağımsız performansı aşağıdaki 10 denemelik çizelgeye işlenir.</td></tr>
         </table>
-        <p style="margin-top:20px"><b>Uygulayıcı Öğretmen:</b> ............................ &nbsp;&nbsp;&nbsp;&nbsp; <b>Okul Müdürü:</b> ............................</p>`);
+        <h3>2. BÖP Performans Kayıt Çizelgesi (+: Bağımsız · İ: İpucuyla · −: Yanlış/Tepkisiz)</h3>
+        <table><tr><th>Değerlendirme Tarih / Oturum</th>${trials}</tr><tr><td>1. Hafta</td>${blanks}</tr><tr><td>2. Hafta</td>${blanks}</tr><tr><td>3. Hafta</td>${blanks}</tr><tr><td>4. Hafta</td>${blanks}</tr></table>`);
     };
+
+    loadLevel('ortaokul');
   });
 })();
