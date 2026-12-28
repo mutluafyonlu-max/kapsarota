@@ -592,8 +592,13 @@
         </table>
         <div class="btn-row no-print">
           <button type="button" class="btn primary" onclick="window.print()">🖨️ Karnemi Yazdır / PDF</button>
+          <button type="button" class="btn ok" id="btnWaShare">📲 WhatsApp’ta Sonucumu Paylaş</button>
           <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
+      document.getElementById('btnWaShare').onclick = () => {
+        const txt = `🏆 KapsaRota ${grade}. Sınıf Bursluluk (İOKBS) Denemesini tamamladım!\n📊 Puan: ${puan}/500 · Net: ${net.toFixed(2)}\n🇹🇷 Türkiye Sırası: ${trSira.toLocaleString('tr-TR')}. · 📍 ${city}: ${ilSira.toLocaleString('tr-TR')}.\n👉 Sen de ücretsiz dene: https://www.kapsarota.com/bursluluk-turkiye-geneli.html`;
+        window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+      };
       document.getElementById('btnNewTry').onclick = () => {
         document.getElementById('setupCard').classList.remove('hidden');
         document.getElementById('resultCard').classList.add('hidden');
