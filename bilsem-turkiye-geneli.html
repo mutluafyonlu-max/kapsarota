@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/bilsem.png">
 
-  <meta name="description" content="1., 2. ve 3. sınıflar için ücretsiz ve üyeliksiz Türkiye Geneli BİLSEM tablet deneme sınavı: 60 soru gerçek sınav modu, 18 bilişsel beceri, sesli soru okuma, anlık sıralama ve PDF karne.">
+  <meta name="description" content="1., 2. ve 3. sınıflar için ücretsiz ve üyeliksiz Türkiye Geneli BİLSEM tablet deneme sınavı: 60 soru gerçek sınav modu, 20 bilişsel beceri, sesli soru okuma, anlık sıralama ve PDF karne.">
   <link rel="canonical" href="https://www.kapsarota.com/bilsem-turkiye-geneli.html">
   <script defer src="auth-config.js"></script>
   <style>
@@ -114,7 +114,7 @@
   <main class="wrap">
     <section class="hero no-print">
       <div class="badge"><span class="dot"></span> KAPSAROTA · BAĞIMSIZ ALIŞTIRMA</div>
-      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1><p class="sub">Oklarla yol bulma, desenleri birleştirme ve kayan kare sorularını dene. Denemeden sonra yanlış ve boş soruları görselleriyle yeniden çözebilir, her soru türü için ipucu alabilirsin.</p><p class="sub">KapsaRota’nın hazırladığı bir alıştırmadır. Sonuçlar MEB değerlendirmesi veya Türkiye genelindeki tüm öğrencilerin sıralaması olarak yorumlanamaz.</p>
+      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1><p class="sub">Kulelerin önden görünüşünü bul, eksik küpleri tamamla. Denemeden sonra yanlış ve boş soruları görselleriyle yeniden çözebilir, her soru türü için ipucu alabilirsin.</p><p class="sub">KapsaRota’nın hazırladığı bir alıştırmadır. Sonuçlar MEB değerlendirmesi veya Türkiye genelindeki tüm öğrencilerin sıralaması olarak yorumlanamaz.</p>
       <p class="sub">1., 2. ve 3. sınıflar için çok katmanlı <strong>Raven Matrisleri, Parça-Bütün, 3D Küp Yığınları, Izgara Hafıza, Kod Çözme ve Analoji</strong> sorularından oluşan 25, 40 veya 60 soruluk pratik deneme! Sesli soru okuma, soru haritası, sınav sonu <strong>soru-soru çözüm inceleme</strong>, anlık Türkiye sıralaması ve A4 PDF karne.</p>
       <div class="meta-row">
         <div class="meta-box"><small>📅 İlk yayın</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
@@ -164,7 +164,7 @@
         </div>
       </div>
       <div class="kvkk">
-        <strong>KapsaRota Pratiği Kuralları:</strong> Seçtiğiniz uzunluğa göre <strong>25, 40 veya 60 soru (pratik uzunluğu)</strong> (18 farklı bilişsel beceriden her girişte yenilenen havuz) sunulur. Şıkkı işaretledikten sonra <strong>Sonraki Soru</strong> ile ilerleyin; klavyede <strong>A/B/C/D</strong> ve <strong>← / →</strong> tuşlarını da kullanabilirsiniz. 1. sınıflar için her soruda <strong>🔊 Soruyu Dinle</strong> desteği vardır.
+        <strong>KapsaRota Pratiği Kuralları:</strong> Seçtiğiniz uzunluğa göre <strong>25, 40 veya 60 soru (pratik uzunluğu)</strong> (20 farklı bilişsel beceriden her girişte yenilenen havuz) sunulur. Şıkkı işaretledikten sonra <strong>Sonraki Soru</strong> ile ilerleyin; klavyede <strong>A/B/C/D</strong> ve <strong>← / →</strong> tuşlarını da kullanabilirsiniz. 1. sınıflar için her soruda <strong>🔊 Soruyu Dinle</strong> desteği vardır.
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <button id="btn-start" class="btn btn-gold" type="button">🚀 Denemeyi Başlat</button>
@@ -570,7 +570,26 @@
     const stage='<div style="text-align:center;color:#312e81;font-size:22px">'+[0,1,2].map(i=>tileGrid(n,[at(i)],64)).join(' ')+' ?</div>';
     return gridChoice('Kayan kare','Kare her adımda aynı yönde bir kutu kayıyor. Kenarı geçince satırın diğer ucundan devam ediyor. Sıradaki tablo hangisi?',stage,n,[at(3)],shuffle(Array.from({length:n*n},(_,i)=>i).filter(i=>i!==at(3))).map(i=>[i]),'İlk iki tabloyu karşılaştır. Satır aynı kalırken sütun hangi yönde değişiyor?','Kare '+(right?'sağa':'sola')+' kayıyor. Soldan sayınca sütunlar '+[0,1,2,3].map(i=>at(i)%n+1).join(' → ')+'.');
   }
-  const GENS = [qFootsteps,qLayers,qSlide,qRavenMatrix, qTileComplete, qCubes3D, qGridMemory, qAsymRotation, qGridMirror, qDeductionCipher, qAnalogySwap, qArrowSeq, qOddDetail, qPaperFold, qTopView, qBalanceScale, qDominoMatrix, qCompositeSilhouette];
+  function towerTask(g,fill){
+    const n=2+g, top=g+2;
+    const heights=Array.from({length:n},()=>1+Math.floor(Math.random()*top));
+    if(heights.every(h=>h===heights[0]))heights[0]=heights[0]%top+1;
+    const blocks=heights.map((h,i)=>Array.from({length:h},(_,j)=>
+      '<g transform="translate('+(3+i*42)+' '+(12+32*(top-j-1))+')" stroke="#312e81" stroke-linejoin="round"><path fill="#c7d2fe" d="M0 0l9 -9h32l-9 9z"/><path fill="#6366f1" d="M32 0l9 -9v32l-9 9z"/><rect width="32" height="32" fill="#a5b4fc"/></g>').join('')).join('');
+    const stage='<svg width="220" style="max-width:100%" viewBox="0 0 '+(n*42+6)+' '+(top*32+18)+'">'+blocks+'</svg>';
+    const hint='Soldan sağa her kulenin ön yüzündeki kareleri say. Üst ve yan yüzler aynı küpe ait.';
+    const work='Soldan sağa yükseklikler '+heights.join(', ')+'. ';
+    if(fill){
+      const gaps=heights.map(h=>top-h),sum=gaps.reduce((a,b)=>a+b,0);
+      const values=shuffle([sum,sum+1,sum-1,sum+2]);
+      return {cat:'Kuleleri eşitleme',text:'Her kule '+top+' küp yüksekliğinde olsun. Toplam kaç küp eklemelisin?',stage,opts:values.map(String),ans:values.indexOf(sum),hint:hint+' Her kulede kaç küp eksik?',work:work+'Eksikler toplamı '+gaps.join(' + ')+' = '+sum+'.'};
+    }
+    const alternatives=shuffle(heights.map((h,i)=>heights.map((x,j)=>i===j?(x===top?x-1:x+1):x)));
+    const choices=shuffle([heights,...alternatives.slice(0,3)]);
+    const opts=choices.map(row=>'<svg width="88" viewBox="0 0 '+(20*n)+' '+(20*top)+'">'+row.map((h,i)=>'<rect fill="#3730a3" x="'+(i*20+1)+'" y="'+((top-h)*20)+'" width="18" height="'+h*20+'"/>').join('')+'</svg>');
+    return {cat:'Önden görünüş',text:'Bu kulelere tam karşıdan bak. Hangi gölgeyi görürsün?',stage,opts,ans:choices.indexOf(heights),hint,work:work+'Gölgedeki sütunlar da aynı sırada ve aynı yükseklikte olmalı.'};
+  }
+  const GENS = [g=>towerTask(g,false),g=>towerTask(g,true),qFootsteps,qLayers,qSlide,qRavenMatrix, qTileComplete, qCubes3D, qGridMemory, qAsymRotation, qGridMirror, qDeductionCipher, qAnalogySwap, qArrowSeq, qOddDetail, qPaperFold, qTopView, qBalanceScale, qDominoMatrix, qCompositeSilhouette];
 
   function buildExam(grade, qCount) {
     const qs = [];
