@@ -72,6 +72,14 @@
 @media print{#retryPanel{display:none!important}}
 #memoryPanel[open]{display:block}#memoryPanel>*{margin-block:12px}#memoryPanel [hidden]{display:none}
 #memGrid{width:min(100%,320px);display:grid;gap:6px}#memGrid button{aspect-ratio:1;padding:0;font-size:22px;border:1px solid #7587aa}#memGrid button:disabled{opacity:1}
+#guide{background:#0b172f;padding:14px;border-left:4px solid #fcd34d;border-radius:12px;width:100%;box-sizing:border-box}
+#guide p{margin:6px 0 12px}#badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#badges span{font-size:13px;color:#cbd5e1;padding:7px 12px;border:1px solid #475569;border-radius:14px}
+#badges .earned{background:#064e3b;color:#d1fae5}
+#familyReport table{border-collapse:collapse;width:100%;font-size:clamp(12px,2vw,15px)}
+#familyReport td,#familyReport th{text-align:left;padding:8px 4px;border-bottom:1px solid #475569}
+#familyReport th{color:#fde68a}#passage{line-height:1.85}
+@media print{#familyReport,#familyReport *{color:black!important;background:white!important}#familyReport{break-inside:avoid}#growth{break-inside:avoid}.live-strip,#sessionSummary,#tab-bilsem>div:first-child{display:none!important}#tab-bilsem #familyReport small{display:block!important}#tab-bilsem{border:0;padding:0}}
 </style>
 </head>
 <body>
@@ -110,18 +118,20 @@
         <button type="button" id="btnSignUp" class="btn btn-primary" style="flex:1">✨ Ücretsiz Üye Ol</button>
       </div>
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:#cbd5e1">
-        <div>📖 <strong>Okumak:</strong> 100 metin + yanlış kutusu</div>
+        <div>📖 <strong>Okumak:</strong> 106 metin + yanlış kutusu</div>
         <div>🧠 <strong>Dikkat Zekâ:</strong> Sayı, renk ve hafıza</div>
         <div>🎯 <strong>Odak:</strong> 18 senaryo + zamanlayıcı</div>
-        <div>💡 <strong>BİLSEM:</strong> 300 görsel soru</div>
+        <div>💡 <strong>BİLSEM:</strong> 300 görsel soru + veli raporu</div>
       </div>
     </section>
 
     <!-- 4'LÜ PROFESYONEL STÜDYO (GİRİŞ SONRASI AÇILIR) -->
     <main id="studioApp" class="hidden">
-      <section class="lesson" id="daily"><label for="level">Bugün ne çalışalım? · 100 metin ve 300 görsel soru</label>
+      <section class="lesson" id="daily"><label for="level">Bugün ne çalışalım? · 106 metin ve 300 görsel soru</label>
 <select id="level"><option>1–3. sınıf · İlk adımlar</option><option>4–6. sınıf · İpucu avı</option><option>7. sınıf ve üzeri · Derin okuma</option></select>
 <div class="choices"><button class="btn btn-primary" id="syncNow">Şimdi eşitle</button><span role="status" id="syncStatus">Bağlantı bekleniyor</span></div><div class="choices" id="missions"></div><span id="advice"></span>
+<div id="guide"><strong>Bir sonraki adımım</strong><p id="reason"></p><button class="btn btn-gold" id="route"></button></div>
+<details><summary style="cursor:pointer">Rozetlerim · Seçili seviyedeki tüm çalışmalar</summary><div id="badges"></div></details>
 <small id="storageNote">Aynı üyelikle başka cihazda devam edebilirsin. İlk eşitlenen cevap sayılır. Ayrı odak süreleri toplanır. Ortak cihazda yerel kopyayı temizleyip çıkış yap.</small></section>
 <details class="lesson" id="retryPanel"><summary style="cursor:pointer;font-weight:800">Yanlış kutum · <span id="reviewCount"></span></summary>
 <p>Bir metin ya da soru seç. Metindeki tüm soruları veya seçtiğin görsel soruyu doğru yanıtladığında kart kutudan çıkar. İlk puanın korunur.</p>
@@ -130,7 +140,7 @@
         <button type="button" class="tab-btn active" data-tab="okumak"><strong>📖 1. KapsaRota Okumak</strong><small>Hızlı ve Anlamlı Okuma (RSVP)</small></button>
         <button type="button" class="tab-btn" data-tab="dikkat"><strong>🧠 2. Dikkat &amp; Zekâ</strong><small>Sayı avı, renk ve hafıza</small></button>
         <button type="button" class="tab-btn" data-tab="odak"><strong>🎯 3. KapsaRota Odak</strong><small>Pomodoro &amp; 4–6 Nefes</small></button>
-        <button type="button" class="tab-btn" data-tab="bilsem"><strong>💡 4. BİLSEM &amp; Karne</strong><small>Yetenek Merkezi &amp; Rapor</small></button>
+        <button type="button" class="tab-btn" data-tab="bilsem"><strong>💡 4. BİLSEM &amp; Karne</strong><small>Beceri çalışması ve veli raporu</small></button>
       </nav>
 
       <!-- PANEL 1: HIZLI VE ANLAMLI OKUMA -->
@@ -144,7 +154,7 @@
             <button type="button" id="rsvpStop" class="btn btn-ghost">⏹ Durdur</button>
           </div>
         </div>
-        <div class="lesson"><label for="story">Bugün hangi hikâyeyi okumak istersin?</label><select id="story"></select><p id="passage"></p></div><div id="rsvpDisplay" class="rsvp-box">Başlat’a basarak hızlı okuma seansını başlatın</div>
+        <div class="lesson"><label for="story">Bugün hangi hikâyeyi okumak istersin?</label><select id="story"></select><button class="btn btn-primary" id="openWorkshop">Okuma atölyesi · 3 soruyla derinleş</button><p id="passage"></p></div><div id="rsvpDisplay" class="rsvp-box">Başlat’a basarak hızlı okuma seansını başlatın</div>
         <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)">
           <span id="rsvpProg">İlerleme: 0 / 0 kelime</span>
           <span>Olayı anlatmak zorlaştıysa hızı biraz düşür.</span>
@@ -209,7 +219,7 @@
       <section id="tab-bilsem" class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
           <div><h2 style="margin:0;font-size:19px">💡 BİLSEM Yetenek Merkezi &amp; Anlık Gelişim Karnesi</h2><small style="color:var(--muted)">Tüm KapsaRota BİLSEM ve Bursluluk modüllerine tek merkezden erişim</small></div>
-          <button type="button" onclick="window.print()" class="btn btn-gold">🖨️ Gelişim Karnesini Yazdır</button>
+          <button type="button" onclick="window.print()" class="btn btn-gold">🖨️ Veli Raporunu Yazdır</button>
         </div>
         <div id="sessionSummary" style="background:#0b1021;border:1.5px solid var(--emerald);border-radius:14px;padding:14px 16px;margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;font-size:13.5px">
           <div>📖 Hız ayarı (kelime/dk): <strong id="sumWpm" style="color:var(--gold)">240</strong></div>
@@ -218,7 +228,13 @@
           <div>⏱️ Odak Oturumu: <strong id="sumPom" style="color:#f472b6">0 dk</strong></div>
           <div><span id="sumTitle"></span> · Anlama <strong id="sumRead">—</strong></div><div>Mantık <strong id="sumLogic">—</strong></div><div style="grid-column:1/-1">Görsel tur <strong id="sumVisual">—</strong> · Yukarıdaki özet bu oturuma aittir. Bugün hangi yöntem işine yaradı?</div>
         </div>
-        <div class="lesson" id="growth"><strong>Son 7 çalışma günüm · Seçili seviye</strong><span>5×5 kişisel rekorum · <b id="gridBest">—</b></span><p>Okuma, görsel sorular ve ilk renk turu için günün ilk sonuçları. Çubuklar doğru oranını gösterir. Soru sayısı ve türü günden güne değişebilir.</p><div id="chart" style="width:100%"></div><button class="btn btn-ghost" id="erase">Yerel kopyayı temizle ve bu cihazdan çık</button></div>
+        <section class="lesson" id="familyReport">
+<strong style="font-size:19px">Öğrenci ve veli gelişim raporu</strong><span id="period"></span><p id="totals"></p>
+<table><thead><tr><th>Beceri</th><th>Doğru / soru</th><th>Oran</th></tr></thead><tbody id="skillRows"></tbody></table>
+<small>Son 7 çalışma gününde her metin ve görsel soru için günün ilk kaydı kullanılır. Dört sorudan az olduğunda yalnız sayı gösterilir. Bu özet bir yetenek testi değildir.</small>
+<strong>Evde 5 dakika</strong><p id="family"></p><p id="reflection"></p><small>Öneri, seçili seviyedeki tüm bekleyen tekrarları ve son çalışmaların dağılımını dikkate alır.</small>
+<button class="btn btn-ghost" onclick="window.print()">Raporu yazdır / PDF kaydet</button></section>
+<div class="lesson" id="growth"><strong>Son 7 çalışma günüm · Seçili seviye</strong><span>5×5 kişisel rekorum · <b id="gridBest">—</b></span><p>Okuma, görsel sorular ve ilk renk turu için günün ilk sonuçları. Çubuklar doğru oranını gösterir. Soru sayısı ve türü günden güne değişebilir.</p><div id="chart" style="width:100%"></div><button class="btn btn-ghost" id="erase">Yerel kopyayı temizle ve bu cihazdan çık</button></div>
 <div class="choices"><strong id="round"></strong><button class="btn btn-ghost" id="prevTour">← Önceki tur</button><button class="btn btn-primary" id="nextTour">Sonraki tur →</button></div>
 <div class="lesson" id="visual"></div>
 <div class="lesson" id="logic"></div>
@@ -449,6 +465,37 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
     });
     const groups=[[0],[1],[2]];
     bank.forEach((_,i)=>groups[Math.min(2,Math.floor(i/32))].push(i+3));
+    const workshops=[
+      ['Kırmızı tebeşir','Ekin bahçeye bir seksek çizdi. İlk kareyi küçük yaptı. Son kareye bir güneş çizdi. Toprak çizginin yanında durdu. “Benim ayağım buraya sığmıyor,” dedi. Ekin önce kendi ayağına baktı. Sonra tebeşiri Toprak’a uzattı. Toprak ayakkabısının çevresini çizdi. İkisi de güldü. Yeni kareleri bu çizgiden biraz daha büyük yaptılar. Zil çalınca oyunu henüz bitirmemişlerdi. Tebeşiri ertesi teneffüs için sakladılar.',
+      ['Toprak neden bekledi?','Ayağı kareye sığmadı.','Güneş çizmek istedi.','Tebeşiri kaybetti.','Toprak’ın söylediği ilk cümleyi bul. Sorunu kendi sözleriyle anlatıyor.'],
+      ['Karelerin yeni boyunu nasıl seçtiler?','Ayakkabının izini ölçü aldılar.','Zilin sesini dinlediler.','Güneşin boyuna baktılar.','Yeni kareler ayakkabı çizgisinden biraz daha büyük. İz burada bir ölçü oldu.'],
+      ['Hangisi birlikte karar verdiklerini gösterir?','İzi çizip kareleri beraber büyüttüler.','Ekin ilk kareyi çizdi.','Zil çaldı.','İlk adımı Ekin attı. Toprak’ın fikriyle oyunun kuralı değişti.'],'Bir arkadaşının da katılabilmesi için bir oyunda neyi değiştirirdin?'],
+      ['Çantadaki çıtırtı','Yasemin yürüdükçe çantasından çıt çıt ses geldi. Durdu. Ses kesildi. Suluk kapağını sıktı. İki adım attı. Çıt çıt! Kalem kutusunu eline aldı. Yine yürüdü. Bu kez çantası sessizdi ama avucunda bir şey tıkırdıyordu. Kutuyu açtı. İki küçük deniz kabuğu yan yana duruyordu. Birini mendiline sardı. Kutuyu kapatıp hafifçe salladı. Koridorda artık yalnız ayak sesleri vardı.',
+      ['Yasemin ilk olarak neyi denedi?','Suluk kapağını sıkmayı','Kutuyu sallamayı','Bir kabuğu sarmayı','Durduktan hemen sonra ne yaptığını bul. Mendil çok sonra geliyor.'],
+      ['Hangi ipucu sesi kutuya kadar izlememizi sağlıyor?','Kutu eline geçince sesi elinden duydu.','Koridorda yürüyordu.','Çantasında bir suluk vardı.','Sesin geldiği yer kutuyla birlikte değişti.'],
+      ['Mendil nasıl işe yaramış olabilir?','Kabukların birbirine çarpmasını önledi.','Suluğu doldurdu.','Ayak seslerini kesti.','Kabuklardan yalnız biri sarıldı. İkisinin arasına yumuşak bir kat girdi.'],'Gözlerini kapatmadan çevrendeki iki sesi ayırt et. Hangi ipucunu kullandın?'],
+      ['İki saat, tek buluşma','Bilim şenliği için duyuruyu Deniz hazırladı. Afişte “Köprü deneyi 13.00’te başlıyor” yazıyordu. Sınıf grubuna ise “12.40’ta salonda olun” mesajı geldi. Selin, “Yine saat değişmiş,” diye düşündü. Mesajın üst kısmını açınca alıcılar arasında yalnızca deney ekibinin olduğunu gördü. Masaları kurmak on dakika, ağırlıkları sıraya koymak beş dakika sürecekti. Deniz son beş dakikayı, iplerden biri koparsa yenisini takabilmek için boş bırakmıştı. Selin afişi sökmekten vazgeçti. Bunun yerine ekibin malzeme listesine yedek ip ekledi.',
+      ['12.40 mesajı kime gönderilmişti?','Deney ekibine','Bütün ziyaretçilere','Yalnızca Selin’e','Alıcı listesini anlatan cümle, mesajın kime yönelik olduğunu gösteriyor.'],
+      ['Her şey yolunda giderse hazırlık kaçta biter?','12.55','12.50','13.05','12.40 üzerine on ve beş dakika ekle. Son beş dakika beklenmedik bir durum için ayrıldı.'],
+      ['İki saati en açık nasıl duyurursun?','Ekip 12.40’ta kurulumda, ziyaretçiler 13.00’te deneyde.','Herkes 12.40’ta deneyi izleyecek.','Deney saati henüz belli değil.','Saatin yanına kişiyi ve işi eklemek yanlış anlamayı önler.'],'Bir etkinlik için hazırlık ve başlangıç saatlerini ayıran tek cümlelik duyuru yaz.'],
+      ['Yağmurdan sonraki iz','Okulun arka kapısında her yağmurdan sonra çamurlu bir iz oluşuyordu. Nöbetçi öğrenciler önce herkesin çimlerden geçtiğini düşündü. Bir sabah Nisa yolu baştan sona yürüdü. Taşların çoğu kuruydu. Yalnızca son iki taşın arasında derin bir su birikintisi vardı. Nisa on dakika boyunca kapıdan geçenleri saydı. On iki kişinin dokuzu tam o noktada çime basıyordu. Ertesi yağmurda görevli birikintinin yanına güvenli bir geçiş tahtası yerleştirdi. Nisa aynı saatte yeniden sayım yaptı. Bu kez on iki kişiden ikisi çime bastı.',
+      ['İlk sayımda kaç kişi taş yoldan ayrıldı?','Dokuz','İki','On iki','On iki kişi toplam geçenler. Dokuzu çime adım attı.'],
+      ['İkinci gözlem hangi açıklamayı destekliyor?','Birikintiyi aşmak için yoldan çıkıyor olabilirler.','Herkes çimde yürümeyi tercih ediyor.','Tahta yağmuru durdurdu.','Geçiş kolaylaşınca çime basanların sayısı azaldı. Bu bir ipucu, herkesin niyetini bilmiyoruz.'],
+      ['Hangi bilgi metinde yok?','İki gün aynı kişilerin geçip geçmediği','Gözlem saati değişti mi?','İlk sayımda kaç kişi geçtiği','İki grupta da on iki kişi var. Sayıların eşit olması kişiler hakkında bilgi vermez.'],'Okulunda fark ettiğin bir soruna iki olası açıklama bul. Hangisini gözlemle sınayabilirsin?'],
+      ['Daha hızlı mı, daha isabetli mi?','İdil, paragraf sorularında süre kazanmak için bir hafta boyunca önce soru kökünü okudu. Pazartesi on soruyu on sekiz dakikada tamamlayıp sekiz doğru yaptı. Cuma günü başka bir kaynaktan seçtiği on soruda süre on dört dakikaya inerken doğrusu altıya düştü. İlk tepkisi yöntemi bırakmak oldu. Sonra iki kitapçığı açtı. Cuma günkü metinler daha uzundu ve üç soru iki ayrı görüşü karşılaştırmasını istiyordu. Pazartesi böyle bir soru yoktu. İdil defterine iki sütun çizdi. Birine zamanı, diğerine yanıtını dayandırdığı cümleyi yazmaya karar verdi. Sonraki denemede benzer uzunlukta ve benzer soru türlerinde iki set kullanacaktı.',
+      ['İki çalışmada birlikte gözlenen değişim hangisi?','Süre dört dakika, doğru sayısı iki azaldı.','Süre dört dakika uzadı.','Doğru oranı aynı kaldı.','Süre için 18 ile 14’ü, doğrular için 8 ile 6’yı karşılaştır.'],
+      ['Neden yöntemin etkisi hakkında kesin karar veremeyiz?','İki gün de aynı yöntemi kullandı ve setler farklıydı.','Her iki sette de on soru vardı.','İdil süre tuttu.','Değişen metin özellikleri sonucu etkileyebilir. Ayrıca yöntem kullanılmadan yapılan eşdeğer bir ölçüm yok.'],
+      ['Yöntemi karşılaştırmak için planına hangi adımı eklemeli?','Benzer setlerin birinde önce metni, diğerinde önce soru kökünü okumalı.','İki sette de yalnızca süreyi kaydetmeli.','Zor soruları ikinci setten çıkarmalı.','Karşılaştırmak istediğin okuma sırasını değiştirirken süreyi ve doğruluğu birlikte izle.'],'Bir sonraki denemende tek bir yöntemi karşılaştır. İki sonuçtan sonra hâlâ bilmediğin bir şeyi yaz.'],
+      ['Bir tercihin görünmeyen saati','Emir iki okulun tanıtımına gitti. A okulunda çok istediği robotik kulübü vardı. Okulun servisi 16.10’da kalkıyor, kulüp perşembe günleri 17.00’de bitiyordu. B okulunda ise tasarım atölyesi haftada iki gün ders saatleri içindeydi. Emir’in ablası, “A’yı hemen elemek zorunda mısın?” diye sordu. Emir önce belediye otobüsünün tarifesine baktı. İnternetteki çizelgenin başında “Yaz dönemi” yazıyordu. Sonra kulüp danışmanına bir mesaj taslağı hazırladı. Geçen yıl bazı günler geç servis olduğunu bir öğrenciden duymuştu. Defterinde A okulunun ulaşım hanesine soru işareti koydu. B okulunun atölyesinde hangi projelerin yapıldığını da henüz bilmiyordu.',
+      ['A okulunda hangi iki saat çakışma yaratıyor?','16.10 servis kalkışı ile 17.00 kulüp bitişi','16.10 ders başlangıcı ile 17.00 servis kalkışı','İki kulübün aynı anda başlaması','Kulüp bittiğinde normal servis elli dakika önce ayrılmış olacak.'],
+      ['Hangi bilgi güncel bir karar için doğrulanmalı?','Bu öğretim döneminde perşembe geç servisinin olup olmadığı','Geçen yıl bir öğrencinin kulübe gittiği','Yaz çizelgesinin başlığındaki yazı tipi','Geçen yılki uygulama ve yaz tarifesi bu dönem için yeterli kanıt sağlamıyor.'],
+      ['Emir hangi soruyla iki okulu daha adil karşılaştırır?','Her okulda ilgimi çeken hangi projeye düzenli katılabilirim?','Hangi okulun tanıtım afişi daha parlak?','Hangi okulun adı daha kısa?','Düzenli katılım hem ilgi alanını hem ulaşım saatlerini birlikte düşünmeyi gerektirir.'],'İlgilendiğin okul için üç satır yaz. Bildiğim, doğrulayacağım, kime soracağım.']
+    ];
+    workshops.forEach(([title,body,a,b,c,task],i)=>{
+      const id=stories.length;
+      groups[Math.floor(i/2)].push(id);
+      stories.push(['Atölye · '+title,body,...[a,b,c].map((q,j)=>options(...q,i*3+j)),task]);
+    });
     const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
     let historyData={},level=0,selected=0,tour=0;
     let confirming=[],firstPull=true,syncing=false,queued=false,dirtyLevel=false,syncTimer,revision=0;
@@ -570,7 +617,7 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
         b.textContent=reading?stories[r.id][0]:['Yön','Örüntü','Ters sıra','Şekil sayma'][r.id%4]+' · '+(r.id%100+1);
         b.onclick=()=>{
           const rows=reading?stories[r.id].slice(2,-1):[visualRow(r.id)];
-          get('retryText').textContent=reading?stories[r.id][1]:['Her okun ne kadar döndüğünü parmağınla göster.','Tekrar eden en küçük grubu işaretle.','Sağdaki şekilden başla.','Her eşleşmede bir parmağını kaldır.'][r.id%4];
+          get('retryText').textContent=reading?'İpucu: Önce soruyu oku. Metinde kararını değiştirebilecek bir sözcük ara. '+stories[r.id][1]:['Her okun ne kadar döndüğünü parmağınla göster.','Tekrar eden en küçük grubu işaretle.','Sağdaki şekilden başla.','Her eşleşmede bir parmağını kaldır.'][r.id%4];
           get('retryScore').textContent='';
           const shuffled=rows.map(([q,a,b,c,k,why])=>[q,b,c,a,(k+2)%3,why]);
           practice('retryBox',shuffled,'retryScore','Kuralı bir arkadaşına anlatacak olsan ilk ne söylerdin?',r);
@@ -598,6 +645,81 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       historyData[key]={date,level,kind,id,points,total,seconds};
       renderStats();persist();requestSync();
     }
+    const areas=[
+      ['Okuduğunu anlama','Yanıtını destekleyen cümleyi bul. Sonra metni kapatıp nedenini anlat.','Birlikte kısa bir paragraf okuyun. “Bunu düşünmene hangi cümle yardım etti?” diye sorun. Yanıt için zaman tanıyın.'],
+      ['Yön takibi','İlk iki ok arasında parmağınla dön. Aynı dönüşü son oka uygula.','Bir kalemi masaya koyun. Sırayla çeyrek tur döndürüp bir sonraki yönü tahmin edin.'],
+      ['Örüntü','Tekrar eden en küçük grubu seslendir. Son grupta kaç şekil kaldı?','Kaşık, kapak, kapak dizisini iki kez kurun. Bir parçayı saklayıp çocuğunuzdan kuralı açıklamasını isteyin.'],
+      ['Ters sıralama','En sağdaki şekli önce söyle. Sıralamayı değiştirirken yönünü koru.','Üç nesneyi yan yana koyun. Sırayı tersten kurmasını isteyin. Sonra rolleri değiştirin.'],
+      ['Görsel tarama','Satırı küçük gruplara ayır. Her gruptaki hedefleri ayrı sayıp topla.','Bir dergi sayfasında aynı harfi ayrı ayrı sayın. Sonuç farklıysa birlikte satır satır kontrol edin.']
+    ];
+    function learningPlan(all,dates){
+      const rows=all.filter(r=>dates.includes(r.date));
+      const count=kind=>rows.filter(r=>r.kind===kind).length;
+      const open=reviewList(all);
+      const key=r=>r.kind==='read'?0:r.kind==='visual'?1+r.id%4:-1;
+      const skills=areas.map((area,i)=>{
+        const sample=rows.filter(r=>key(r)===i);
+        const sum=field=>sample.reduce((s,r)=>s+r[field],0);
+        return {i,ok:sum('points'),total:sum('total'),waiting:open.filter(r=>key(r)===i).length};
+      });
+      const pending=skills.filter(x=>x.waiting).sort((a,b)=>b.waiting-a.waiting);
+      const target=pending[0]||skills.slice().sort((a,b)=>a.total-b.total)[0];
+      const [name,tip,home]=areas[target.i];
+      const medals=[
+        [new Set(all.filter(r=>r.kind==='read').map(r=>r.id)).size,3,'Kitap kaşifi','farklı metin'],
+        [all.filter(r=>r.kind==='retry').length,1,'Yeniden denedim','başarılı tekrar'],
+        [new Set(all.filter(r=>r.kind==='visual').map(r=>r.id%4)).size,4,'Dört bakış','görsel soru türü'],
+        [new Set(all.filter(r=>r.kind==='focus').map(r=>r.date)).size,3,'Odak alışkanlığı','ayrı günde odak çalışması']
+      ];
+      get('badges').replaceChildren();
+      for(const [value,goal,label,unit] of medals){
+        const tag=document.createElement('span');
+        tag.className=value>=goal?'earned':'';
+        tag.textContent=(value>=goal?'✓ ':'')+label+' · '+Math.min(value,goal)+'/'+goal+' '+unit;
+        get('badges').append(tag);
+      }
+      const route=get('route');
+      get('reason').textContent=(pending.length?target.waiting+' kart tekrar bekliyor. ':target.total===0?'Bu beceri için son günlerde henüz kayıt yok. ':'Kısa bir alıştırmayla devam et. ')+tip;
+      route.textContent=(pending.length?'Tekrar et · ':'Çalış · ')+name;
+      route.onclick=()=>{
+        if(pending.length){
+          get('retryPanel').open=true;
+          get('retryList').children[open.findIndex(r=>key(r)===target.i)].click();
+        }else if(!target.i){
+          document.querySelector('[data-tab="okumak"]').click();
+          const list=groups[level],done=new Set(all.filter(r=>r.kind==='read').map(r=>r.id));
+          const index=list.findIndex(id=>!done.has(id));
+          get('story').selectedIndex=index<0?0:index;loadStory();get('passage').scrollIntoView();
+        }else{
+          document.querySelector('[data-tab="bilsem"]').click();
+          const seen=new Set(all.filter(r=>r.kind==='visual').map(r=>r.id));
+          const pool=Array.from({length:25},(_,j)=>level*100+4*j+target.i-1);
+          const picks=[...pool.filter(n=>!seen.has(n)),...pool.filter(n=>seen.has(n))].slice(0,3);
+          get('round').textContent='Beceri çalışması · '+name;
+          get('sumVisual').textContent='—';
+          practice('visual',picks.map(visualRow),'sumVisual',tip,null,picks);
+          get('visual').scrollIntoView();
+        }
+      };
+      const fmt=d=>d.split('-').reverse().join('.');
+      get('period').textContent=['1–3. sınıf','4–6. sınıf','7. sınıf ve üzeri'][level]+' · '+(dates.length?fmt(dates[0])+' – '+fmt(dates.at(-1))+' · '+dates.length+' çalışma günü':'Henüz çalışma kaydı yok');
+      get('totals').textContent=count('read')+' metin çalışması · '+minutes(rows)+' dk tamamlanan odak süresi · '+count('retry')+' başarılı tekrar';
+      get('skillRows').replaceChildren();
+      for(const {i,total,ok} of skills){
+        const line=document.createElement('tr');
+        for(const v of [areas[i][0],total?ok+' / '+total:'—',total<4?'Az veri':Math.round(ok/total*100)+'%']){
+          const cell=document.createElement('td');cell.textContent=v;line.append(cell)
+        }
+        get('skillRows').append(line);
+      }
+      get('family').textContent=(pending.length?'Tekrar önerisi · ':'Birlikte deneyin · ')+name+'. '+home;
+      get('reflection').textContent=count('retry')?'“İkinci denemende neyi farklı yaptın?” diye sorun.':'“Bugün en çok hangi adımda düşündün?” diye sorun.';
+    }
+    get('openWorkshop').onclick=()=>{
+      const list=groups[level],ids=list.filter(n=>n>=100),done=new Set(records().filter(r=>r.kind==='read').map(r=>r.id));
+      const id=ids.find(n=>!done.has(n))??ids[(ids.indexOf(selected)+1)%ids.length];
+      get('story').selectedIndex=list.indexOf(id);loadStory();get('passage').scrollIntoView();
+    };
     function renderStats(){
       const all=records(),today=all.filter(x=>x.date===day());
       const read=today.filter(x=>x.kind==='read').length, visual=today.filter(x=>x.kind==='visual').length;
@@ -617,6 +739,7 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       const weak=reviewList(all)[0]||all.filter(x=>x.kind==='color'&&x.points<x.total).slice(-1)[0];
       get('advice').textContent=tasks.every(t=>t[1]>=t[2])?'Bugünkü dört görevi tamamladın. En çok hangi yöntem işine yaradı?':weak?({read:'Bir sonraki soruda seçmeden önce metindeki ipucunu bul.',visual:'Şekillerin yönünü ve sayısını ayrı ayrı incele.',color:'Renk turunda her dokunuştan önce bir an dur.'})[weak.kind]:'İstediğin görevden başla. Bitiremediğin bir turu sonra yeniden deneyebilirsin.';
       const dates=[...new Set(all.map(x=>x.date))].sort().slice(-7);
+      learningPlan(all,dates);
       get('chart').replaceChildren();
       if(!dates.length)get('chart').textContent='Bir etkinlik tamamladığında ilk sütunun burada görünecek.';
       dates.forEach(date=>{
@@ -734,7 +857,7 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       }catch{}
       get('level').selectedIndex=level;setup();requestSync();
     }
-    function practice(id, rows, summary, finish, retry=null) {
+    function practice(id, rows, summary, finish, retry=null, visualIds=null) {
       const box=get(id);
       let index=0, score=0;
       function draw(){
@@ -749,7 +872,7 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
             choices.querySelectorAll('button').forEach(x=>x.disabled=true);
             choices.children[key].className='btn btn-emerald';
             if(i===key) score++;
-            if(id==='visual')record('visual',tour*5+index,Number(i===key),1);
+            if(id==='visual')record('visual',visualIds?visualIds[index]:tour*5+index,Number(i===key),1);
             if(id==='quiz'&&index===rows.length-1)record('read',selected,score,rows.length);
             get(summary).textContent=score+' / '+(index+1)+' doğru';
             const last=index===rows.length-1;
