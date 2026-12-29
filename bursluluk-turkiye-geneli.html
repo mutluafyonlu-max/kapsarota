@@ -73,7 +73,7 @@
       <p>4–11. sınıflar için 20 soruluk hızlı deneme veya 80 soruluk tam deneme seçin. Süre dolunca yanıtlarınız otomatik değerlendirilir. Ders bazında doğru, yanlış, boş ve netlerinizi inceleyebilirsiniz. Bu çalışma resmî sınav değildir.</p>
     </section>
 
-    <section class="card" id="setupCard"><p>Denemeden sonra yanlış ve boş sorularına tekrar dönebilirsin. Matematikte ikinci yanıtının ardından çözüm adımlarını görebilirsin.</p>
+    <section class="card" id="setupCard"><p>Yeni paragraf ve çubuk grafik sorularını dene. Denemeden sonra yanlış ve boş sorularına tekrar dönebilirsin. Matematikte ikinci yanıtının ardından çözüm adımlarını görebilirsin.</p>
       <h2>1️⃣ Sınav Bilgilerini ve Zorluk Seviyesini Seçin</h2>
       <div class="grid">
         <div>
@@ -484,6 +484,34 @@
       return out;
     }
 
+    function chartQuestion(g,m,rng,k){
+      const unit=m+1+Math.floor(rng()*4),base=unit*(4+Math.floor(rng()*6));
+      const vals=[base,base+2*unit,base+4*unit,base+6*unit];
+      const series=shuffleCopy(vals,rng),labels=['Pazartesi','Salı','Çarşamba','Perşembe'];
+      const context=k?'Okul bahçesinde toplanan atık pil sayısı':'Kütüphaneden ödünç alınan kitap sayısı';
+      let q,answer,work,hint;
+      if(g<=5){
+        q=k?'İlk iki günün toplamı kaçtır?':'En yüksek ve en düşük değer arasındaki fark kaçtır?';
+        answer=k?series[0]+series[1]:6*unit;
+        work=k?series[0]+' + '+series[1]:vals[3]+' − '+vals[0];
+        hint=k?'Pazartesi ve salı çubuklarını bul.':'En uzun ve en kısa çubuğu karşılaştır.';
+      }else if(g<=7||k){
+        q=k?'Cuma günü de eklenince beş günlük ortalamanın '+(base+4*unit)+' olması için cuma gününün değeri kaç olmalıdır?':'Dört günün aritmetik ortalaması kaçtır?';
+        const sum=4*(base+3*unit);
+        answer=k?base+8*unit:sum/4;
+        work='Dört günün toplamı '+sum+'. '+(k?'Beş günlük hedeften bu toplamı çıkar. 5 × '+(base+4*unit)+' − '+sum:sum+' ÷ 4');
+        hint=k?'Hedef ortalamayı gün sayısıyla çarparak toplam hedefi bul.':'Değerleri toplayıp gün sayısına böl.';
+      }else{
+        series.splice(0,4,base*4,base*3,base*8,base*(5+Math.floor(rng()*3)));
+        q=g===8?'Perşembe gününün değeri pazartesiye göre yüzde kaç artmıştır?':'Salıdan çarşambaya ve çarşambadan perşembeye geçişteki değişimlerin ardından salıya göre net artış oranı yüzde kaçtır? (En yakın tam sayıya yuvarla.)';
+        const ref=g===8?series[0]:series[1];
+        answer=Math.round(100*(series[3]-ref)/ref);work='Başlangıç değerini payda olarak kullan. ('+series[3]+' − '+ref+') × 100 ÷ '+ref+(g===8?'':' ≈ '+(100*(series[3]-ref)/ref).toLocaleString('tr-TR',{maximumFractionDigits:2}));
+        hint='Yüzde değişimi hesaplarken ilk günü temel al.';
+      }
+      const chart='<div style="max-width:410px;padding:10px 0;color:#172554;background:white"><b>'+context+'</b>'+series.map((v,i)=>'<div style="display:flex;align-items:center;gap:6px;margin:6px"><span style="width:84px">'+labels[i]+'</span><div style="flex:1"><div style="background:#0f766e;height:13px;width:'+v*100/Math.max(...series)+'%"></div></div><b>'+v+'</b></div>').join('')+'</div>';
+      const word='<table border="1" cellspacing="0" cellpadding="4"><caption>'+context+'</caption>'+series.map((v,i)=>'<tr><td>'+labels[i]+'</td><td>'+v+'</td><td>'+('■'.repeat(v/series.reduce((x,y)=>{while(y){const t=x%y;x=y;y=t}return x})))+'</td></tr>').join('')+'</table>';
+      return {subj:'Matematik',q,chart,word,series,work:work+' → '+answer,hint,...makeUniqueOpts(answer,[unit,-unit,2*unit],rng)};
+    }
     function generateExam(grade, diff, totalQ) {
       const g = Number(grade);
       const band = g <= 5 ? 'A' : (g <= 8 ? 'B' : 'C');
@@ -496,6 +524,13 @@
       const fenList = shuffleCopy(BANKS[band].fen, rng).slice(0, per).map(x => ({ subj: 'Fen Bilimleri', q: x[0], opts: x[1], ans: x[2] }));
       const sosList = shuffleCopy(BANKS[band].sos, rng).slice(0, per).map(x => ({ subj: 'Sosyal Bilgiler', q: x[0], opts: x[1], ans: x[2] }));
 
+      const texts=[[["Elif, kitaplıkta masalları bulmak için her kitabı tek tek açıyordu. Masalların sırtına küçük bir yıldız yapıştırdı. Ertesi gün arkadaşı da yıldızlara bakarak bir masal buldu. Elif yıldızları niçin kullandı?","Masalları kolayca ayırt etmek için","Kitapları boy sırasına dizmek için","Kitapları arkadaşına vermek için","Masal sayısını artırmak için","Arkadaşı kitabı açmadan yıldızdan tanıdı. İşaret, kitap türünü gösteriyor."],["Duru, bahçeye bıraktığı su kabını her sabah kontrol etti. Güneşteki kap öğlene kadar ısınıyordu. Kabı ağacın altına taşıdı. Öğlen su hâlâ serindi. Duru hangi soruna çözüm buldu?","Suyun kısa sürede ısınmasına","Kabın çok küçük olmasına","Ağacın susuz kalmasına","Kabın devrilmesine","Kabın yeri değişince su serin kaldı. Sorunu bulmak için önceki durumla son durumu karşılaştır."]],[["Okul radyosunda ilk hafta yalnızca şarkı çaldık. İkinci hafta öğrencilerden gelen kısa ses kayıtlarına da yer verdik. Cuma günü kutumuzda onlarca yeni kayıt vardı. Bu parçadan hangisi kesin olarak çıkarılır?","Öğrenciler yayına içerik göndermiştir.","Şarkı yayını sona ermiştir.","Her öğrenci radyo dinlemiştir.","Kayıtların tümü yayımlanmıştır.","Kutudaki kayıtlar katılımı gösterir. Kaç kişinin dinlediğini veya hangi kayıtların yayımlandığını bilmiyoruz."],["Arda, ilk maketinde köprünün ayaklarını ince kartondan yaptı. Köprü yükü taşıyamayınca kartonu katlayarak yeniden denedi. İkinci maket aynı yükü taşıdı. Bu parçaya en uygun başlık hangisidir?","Bir Denemeden Öğrenmek","Köprülerin Tarihi","Karton Üretimi","En Hafif Yük","Parçanın odağında ilk denemeden sonra tasarımı değiştirip sonuca ulaşmak var."]],[["Kütüphanenin yeni okuma salonunu kullananlara sessizlikten memnun olup olmadıkları soruldu. Katılanların çoğu memnundu. Bülten bu sonucu “Okulumuzdaki herkes yeni salonu seviyor.” diye aktardı. Bültenin yorumundaki temel sorun nedir?","Sınırlı bir grubun yanıtını herkese genellemesi","Salonun yerini belirtmemesi","Görüşleri doğrudan öğrencilere sorması","Sessizlikle ilgili soru sorması","Yalnızca salonu kullananların çoğu sessizlikten memnun. Bu veri bütün okulun salonu sevdiğini göstermez."],["Bir sözcüğü sözlükte bulduğumda onu tanıdığımı sanırdım. Oysa aynı sözcük bir şiirde karşıma çıktığında durup yeniden düşünmem gerekirdi. Artık defterime tanımın yanına sözcüğün geçtiği cümleyi de yazıyorum. Anlatıcının tutumunu değiştiren düşünce hangisidir?","Anlamın bağlam içinde daha iyi kavrandığı","Sözlüklerin gereksiz olduğu","Her sözcüğün tek anlam taşıdığı","Şiirin yalnızca ezberle öğrenildiği","Tanımı silmiyor, yanına örnek cümle ekliyor. Bu ayrıntı bağlamın katkısını gösteriyor."]],[["Bir kentin eski fotoğraflarında hep aynı meydanı görünce orada hayatın yalnızca bu meydanda aktığını sanabiliriz. Oysa fotoğrafçıların makinelerini kurmaya elverişli buldukları yer de belki yalnızca orasıydı. Yazar hangi noktaya dikkat çekiyor?","Belgenin üretilme koşulları yorumumuzu etkileyebilir.","Eski fotoğraflar tarihsel değer taşımaz.","Kent hayatı meydanlarla sınırlıdır.","Fotoğrafçılar aynı amaçla çalışır.","“Belki” sözüyle alternatif bir açıklama sunuluyor. Bir yerin sık görüntülenmesi tek başına toplumsal önemini kanıtlamaz."],["Bir çevirinin akıcılığını överken bazen metnin pürüzlerini de çevirmene yükleriz. Oysa kimi yazarlar okurun duraksamasını özellikle ister. Böyle bir metni bütünüyle akıcı hâle getirmek, yazarın kurduğu ritmi bozabilir. Yazara göre çeviri değerlendirilirken ne gözetilmelidir?","Kaynak metindeki anlatım tercihleri","Çevirinin her durumda kolay okunması","Cümlelerin eşit uzunlukta olması","Yazarın bütün eserlerinin çevrilmesi","Duraksama bilinçli bir anlatım tercihi olabilir. Salt akıcılık bu tercihi gözden kaçırabilir."]]];
+      const sample=shuffleCopy(texts[g<=5?0:g<=7?1:g===8?2:3],rng);
+      for(let j=0;j<(per>=10?2:1);j++){
+        const [q,correct,x,y,z,work]=sample[j],opts=shuffleCopy([correct,x,y,z],rng);
+        trList[j]={subj:'Türkçe',q,opts,ans:opts.indexOf(correct),work,hint:'Metinde hangi cümle seçimini destekliyor? Metnin söylemediği bilgileri ele.'};
+        matList[per-1-j]=chartQuestion(g,mult,rng,j);
+      }
       return [...trList, ...matList, ...fenList, ...sosList].map((q, idx) => ({ id: idx + 1, ...q }));
     }
 
@@ -531,7 +566,7 @@
         const picked = answers[q.id];
         return `<article class="q-card">
           <div class="q-head"><span>Soru ${q.id} · ${q.subj} (${grade}. Sınıf)</span><span>${picked !== undefined ? 'Seçilen: ' + letters[picked] : 'Boş'}</span></div>
-          <div><strong>${q.q}</strong></div>
+          ${q.chart||''}<div><strong>${q.q}</strong></div>
           <div class="opts">
             ${q.opts.map((o, idx) => {
               let cls = 'opt';
@@ -583,6 +618,7 @@
       }
       const {q,no,pick,hint}=item;
       add(body,'strong',no+'. soru · '+item.group+(pick===-1?' · Boş':' · Yanlış'));
+      if(q.chart)add(body,'div','').innerHTML=q.chart;
       add(body,'p',visual?q.text:q.q);
       if(visual){
         const stage=add(body,'div','','kr-stage');stage.innerHTML=q.stage;
@@ -653,7 +689,7 @@
         </div>`;
       const area=document.createElement('section');area.id='krAgain';rc.append(area);
       const hints={'Matematik':'İstenen büyüklüğü ve birimini belirle. Sonucu tahmin et, sonra işlemini kontrol et.','Türkçe':'Soru kökünde olumsuzluk var mı? Her seçeneği istenen kuralla karşılaştır.','Fen Bilimleri':'Sorudaki olayı kendi sözlerinle anlat. Seçeneklerden hangileri gözlemle çelişiyor?','Sosyal Bilgiler':'Kişi, yer ve zaman ipuçlarını ayır. Her seçeneği bu ipuçlarına göre kontrol et.'};
-      practiceAgain(area,QUESTIONS.map(q=>({q,no:q.id,pick:answers[q.id]??-1,group:q.subj,hint:hints[q.subj]})),false);
+      practiceAgain(area,QUESTIONS.map(q=>({q,no:q.id,pick:answers[q.id]??-1,group:q.subj,hint:q.hint||hints[q.subj]})),false);
       document.getElementById('btnWaShare').onclick = () => {
         const gVal = document.getElementById('stGrade').value;
         const txt = ['🏆 KapsaRota ' + gVal + '. Sınıf Bursluluk (İOKBS) Denemesini tamamladım!', '📊 Net: ' + net.toFixed(2) + ' (Doğru: ' + dTot + ' · Yanlış: ' + yTot + ' · Doğruluk: %' + accuracy + ')', '👉 Sen de ücretsiz dene: https://www.kapsarota.com/bursluluk-turkiye-geneli.html'].join(String.fromCharCode(10));
@@ -720,7 +756,7 @@
       const d = document.getElementById('stDiff').value;
       const qs = generateExam(g, d, 80);
       const letters = ['A','B','C','D'];
-      const qHtml = qs.map(q => `<p><b>${q.id}. (${q.subj})</b> ${q.q}<br>${q.opts.map((o,i) => `${letters[i]}) ${o}`).join(' &nbsp;&nbsp; ')}</p>`).join('');
+      const qHtml = qs.map(q => `${q.word||''}<p><b>${q.id}. (${q.subj})</b> ${q.q}<br>${q.opts.map((o,i) => `${letters[i]}) ${o}`).join(' &nbsp;&nbsp; ')}</p>`).join('');
       const ansHtml = qs.map(q => `${q.id}-${letters[q.ans]}`).join(' | ');
       const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${g}. Sınıf İOKBS Denemesi</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}</style></head><body>
         <h1 style="color:#562041;text-align:center">KapsaRota — ${g}. Sınıf Bursluluk (İOKBS) Hazırlık Denemesi (80 Soru · ${d.toUpperCase()})</h1><hr>
