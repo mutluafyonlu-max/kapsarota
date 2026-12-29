@@ -48,7 +48,7 @@
     th{background:#fdf7fa;color:var(--brand)}
     .hidden{display:none!important}
     @media print{header,.bar,#setupCard,.no-print{display:none!important}}
-  </style>
+  #krAgain{margin:16px 0;padding:14px;border:1px solid #94a3b8;border-radius:16px;background:#f8fafc;color:#172554;text-align:left;overflow-wrap:anywhere}#krAgain p{color:#334155}#krAgain button{background:white;color:#1e3a8a;border:1px solid #94a3b8;border-radius:10px;padding:10px;margin:3px;min-height:44px;cursor:pointer;font:inherit;max-width:100%}#krAgain button:disabled{opacity:1}#krAgain .kr-good{background:#dcfce7;border-color:#15803d}#krAgain .kr-miss{background:#ffe4e6;border-color:#be123c}#krAgain .kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr));gap:6px}#krAgain summary{cursor:pointer;padding:12px 0}#krAgain .kr-stage{overflow:auto;text-align:center;background:white;padding:6px}#krAgain svg{max-width:100%;height:auto}#krAgain .kr-grid span{display:block}#krAgain .kr-nav{max-height:145px;overflow:auto}@media print{#krAgain{display:none!important}}</style>
 <meta property="og:url" content="https://www.kapsarota.com/bursluluk-turkiye-geneli.html">
 <meta property="og:title" content="İOKBS Hazırlık Denemesi ve Bireysel Karne | KapsaRota">
 <meta property="og:description" content="4–11. sınıflar için 20 veya 80 soruluk süreli hazırlık denemeleri ve ders bazında net analizi.">
@@ -73,7 +73,7 @@
       <p>4–11. sınıflar için 20 soruluk hızlı deneme veya 80 soruluk tam deneme seçin. Süre dolunca yanıtlarınız otomatik değerlendirilir. Ders bazında doğru, yanlış, boş ve netlerinizi inceleyebilirsiniz. Bu çalışma resmî sınav değildir.</p>
     </section>
 
-    <section class="card" id="setupCard">
+    <section class="card" id="setupCard"><p>Denemeden sonra yanlış ve boş sorularına tekrar dönebilirsin. Matematikte ikinci yanıtının ardından çözüm adımlarını görebilirsin.</p>
       <h2>1️⃣ Sınav Bilgilerini ve Zorluk Seviyesini Seçin</h2>
       <div class="grid">
         <div>
@@ -474,7 +474,12 @@
           else { ans = (a + c) * b; q = `Eğimi ${b} olan y = ${b}x + ${b * c} doğrusunun x = ${a} noktasındaki ordinatı kaçtır?`; }
         }
         const { opts, ans: ansIdx } = makeUniqueOpts(ans, [2, -3, 5, -2, 4, 7], rng);
-        out.push({ subj: 'Matematik', q, opts, ans: ansIdx });
+        const work=[
+[`Önce çarp. ${a} × ${b} = ${a*b}. Sonra ${c} ekle.`,`İki kısa ve iki uzun kenar var. 2 × (${a} + ${b})`,`Dört eşit kenarı topla. 4 × ${a+2}`,`${a} kutunun her birinde ${b} kalem var. ${a} × ${b}`,`Bir kilogram 1000 gramdır. ${a*1000} + ${b*100}`,`Üç türü topla. ${a} + ${b} + ${c}`,`Önce ${a*4} km ilerler. Geri döndüğü ${c} km’yi çıkar.`,`Saatleri dakikaya çevir. ${b} × 60 + ${c}`,`Önce parantezi hesapla. ${a+b} × 10`,`Her adımda ${b} ekleniyor. ${a+3*b} + ${b}`],
+[`İki taraftan ${c} çıkar. Kalan ${b*a} sayısını ${b} ile böl.`,`Taban ile yüksekliği çarpıp ikiye böl. ${a} × ${2*b} ÷ 2`,`Yol, hız ile sürenin çarpımıdır. ${a+b} × ${c}`,`Önce kareleri al. ${a*a} − ${b*b}`,`%20 beşte birdir. ${a*5} ÷ 5`,`İç açıların toplamı 180°. 180 − ${a%50+40} − ${b%40+30}`,`İşlemleri tersine çevir. ${a} × 2 + ${b}`,`Üç kenarı topla. ${a+b} + ${b+c} + ${a+c}`,`Önce çarp. ${3*a} − ${b}`,`Oturanlara ayaktakileri ekle. ${b*c} + ${a}`],
+[`x yerine ${a} yaz. ${a*a} − ${b}`,`İki tarafa ${b} ekle. ${2*(a+b)} ÷ 2`,`Böleni sıfır yapan değeri kullan. P(${a}) = ${b} × ${a} + ${c}`,`Ortak elemanları iki kez saymamak için kesişimi çıkar. ${a} + ${b} − ${Math.min(c,a-1,b-1)}`,`x yerine ${a} yaz. ${2*a} + ${3*b}`,`Baş katsayı 1 olduğu için kökler çarpımı sabit terimdir.`,`Baş katsayı 1 olduğu için x katsayısının işaretini değiştir.`,`İlk terime iki ortak fark ekle. (${a-c}) + 2 × ${a}`,`Negatif sayının karesi pozitiftir. ${a*a} + ${b}`,`x yerine ${a} yaz. ${b*a} + ${b*c}`]
+][g<=5?0:g<=8?1:2][i%10]+' → '+ans;
+        out.push({ subj: 'Matematik', q, opts, ans: ansIdx, work });
       }
       return out;
     }
@@ -552,6 +557,57 @@
       }
     }
 
+    function practiceAgain(root,items,visual){
+    root.replaceChildren();
+    function add(el,tag,txt,cls=''){
+      const child=document.createElement(tag);child.textContent=txt;child.className=cls;
+      if(tag==='button')child.type='button';
+      el.append(child);return child;
+    }
+    const missed=items.filter(x=>x.pick!==x.q.ans);
+    if(!missed.length){add(root,'strong','Tüm soruları doğru yanıtladın. Bir sorunun çözümünü arkadaşına anlatmayı dene.');return}
+    add(root,'h3','İkinci denemem');
+    add(root,'p','Yanlış ve boş soruları yeniden çöz. Bu çalışma ilk sonucunu değiştirmez.');
+    const nav=add(root,'div','','kr-nav'),body=add(root,'div',''),done=new Map();
+    function render(group){
+      body.replaceChildren();
+      const pool=missed.filter(x=>!group||x.group===group),item=pool.find(x=>!done.has(x));
+      const solved=pool.filter(x=>done.get(x)===true).length;
+      const status=add(body,'p',(group||'Tümü')+' · '+solved+' doğru · '+pool.filter(x=>!done.has(x)).length+' bekliyor');
+      if(!item){
+        const again=pool.filter(x=>!done.get(x));
+        if(again.length)add(body,'button','Tekrar çalış · '+again.length).onclick=()=>{again.forEach(x=>done.delete(x));render(group)};
+        else add(body,'strong','Bu grubu tamamladın. Sana en çok hangi ipucu yardımcı oldu?');
+        if(group)add(body,'button','Tümüne dön').onclick=()=>render('');
+        return;
+      }
+      const {q,no,pick,hint}=item;
+      add(body,'strong',no+'. soru · '+item.group+(pick===-1?' · Boş':' · Yanlış'));
+      add(body,'p',visual?q.text:q.q);
+      if(visual){
+        const stage=add(body,'div','','kr-stage');stage.innerHTML=q.stage;
+        if(q.memoryMs)add(body,'button','Deseni gizle ve hatırla').onclick=function(){stage.hidden=!stage.hidden;this.textContent=stage.hidden?'Desene bak':'Deseni gizle ve hatırla'};
+      }
+      const help=add(body,'details','');add(help,'summary','İpucu al');add(help,'p',hint);
+      const grid=add(body,'div','','kr-grid'),feedback=add(body,'div','');feedback.setAttribute('role','status');
+      q.opts.forEach((opt,j)=>{
+        const btn=add(grid,'button','ABCD'[j]+' ');
+        if(visual)add(btn,'span','').innerHTML=opt;else add(btn,'span',String(opt));
+        btn.onclick=()=>{
+          if(done.has(item))return;
+          done.set(item,j===q.ans);status.textContent=(group||'Tümü')+' · '+(solved+Number(j===q.ans))+' doğru · '+pool.filter(x=>!done.has(x)).length+' bekliyor';
+          for(const b of grid.children)b.disabled=true;
+          grid.children[q.ans].classList.add('kr-good');
+          if(j!==q.ans)btn.classList.add('kr-miss');
+          add(feedback,'p',(j===q.ans?'Doğru! ':'Doğru seçenek '+ 'ABCD'[q.ans]+'. ')+(q.work||hint));
+          add(feedback,'button','Devam et').onclick=()=>{render(group);body.scrollIntoView({block:'start'})};
+        };
+      });
+    }
+    const groups=['',...new Set(missed.map(x=>x.group))];
+    for(const g of groups)add(nav,'button',(g||'Tümü')+' ('+missed.filter(x=>!g||x.group===g).length+')').onclick=()=>render(g);
+    render('');
+  }
     function finishExam() {
       if (finished || !QUESTIONS.length) return;
       const expired = Date.now() >= deadline;
@@ -595,6 +651,9 @@
           <button type="button" class="btn ok" id="btnWaShare">📲 WhatsApp’ta Sonucumu Paylaş</button>
           <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
+      const area=document.createElement('section');area.id='krAgain';rc.append(area);
+      const hints={'Matematik':'İstenen büyüklüğü ve birimini belirle. Sonucu tahmin et, sonra işlemini kontrol et.','Türkçe':'Soru kökünde olumsuzluk var mı? Her seçeneği istenen kuralla karşılaştır.','Fen Bilimleri':'Sorudaki olayı kendi sözlerinle anlat. Seçeneklerden hangileri gözlemle çelişiyor?','Sosyal Bilgiler':'Kişi, yer ve zaman ipuçlarını ayır. Her seçeneği bu ipuçlarına göre kontrol et.'};
+      practiceAgain(area,QUESTIONS.map(q=>({q,no:q.id,pick:answers[q.id]??-1,group:q.subj,hint:hints[q.subj]})),false);
       document.getElementById('btnWaShare').onclick = () => {
         const gVal = document.getElementById('stGrade').value;
         const txt = ['🏆 KapsaRota ' + gVal + '. Sınıf Bursluluk (İOKBS) Denemesini tamamladım!', '📊 Net: ' + net.toFixed(2) + ' (Doğru: ' + dTot + ' · Yanlış: ' + yTot + ' · Doğruluk: %' + accuracy + ')', '👉 Sen de ücretsiz dene: https://www.kapsarota.com/bursluluk-turkiye-geneli.html'].join(String.fromCharCode(10));
