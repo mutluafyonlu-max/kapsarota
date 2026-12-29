@@ -102,6 +102,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 #playBoard span,#playFigure span{display:block;color:inherit;letter-spacing:2px;font-size:20px;line-height:1}
 #playBoard button:disabled{opacity:1}#playFeedback,#playEnd{margin:12px 0!important}#playFeedback{color:#9df0e5}#playEnd{color:#ffe19e}#playTrack button{white-space:normal}
 #sequence[open]{display:block}#sequence>*{margin:12px 0}#sequence [hidden]{display:none!important}#seqFace{background:#06162a;border-radius:16px;text-align:center;padding:18px 5px;font-size:clamp(21px,5vw,32px);min-height:48px;color:#ffe49b;font-weight:bold}#digitPad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:340px;margin:auto}#digitPad button{font-size:22px;min-height:49px}#seqCheck:disabled{opacity:.55}#sequence select{min-width:0}
+#echoSteps{display:flex;flex-wrap:wrap;gap:8px}#echoSteps div{display:grid;justify-items:center;border-radius:10px;padding:9px;min-width:54px}#echoSteps .matched{background:#10433f;color:#b6ffea}#echoSteps .missed{background:#532b30;color:#ffe0b7}#echoSteps>small{width:100%}#echoFamily{width:100%}#echoGoal{color:#99f6e4}#echoFamily table{font-size:14px} @media print{#echoFamily{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -143,7 +144,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
       </div>
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:#cbd5e1">
         <div>📖 <strong>Okumak:</strong> 500 okuma çalışması + yanlış kutusu</div>
-        <div>🧠 <strong>Dikkat Zekâ:</strong> Sayı yankısı + 3 keşif oyunu</div>
+        <div>🧠 <strong>Dikkat Zekâ:</strong> Sayı Yankısı + hafıza raporu</div>
         <div>🎯 <strong>Odak:</strong> 18 senaryo + zamanlayıcı</div>
         <div>💡 <strong>BİLSEM:</strong> Geometri + 7 günlük öğretmen görevleri</div>
       </div>
@@ -212,10 +213,10 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 <details id="sequence" class="lesson"><summary>Sayı yankısı · Görsel ve işitsel hafıza</summary>
 <p>Üç tur boyunca her adımda bir sayı eklenir. Sayıları izle veya dinle. Dizi bitince seçtiğin sıraya göre tuşlara dokun. Mod değişirse oyun yeniden başlar.</p>
 <div class="choices"><select id="seqMode" aria-label="Sunum"><option>İzle</option><option>Dinle · Türkçe</option></select><select id="seqOrder" aria-label="Sıralama"><option>Aynı sırayla</option><option>Ters sırayla</option></select></div>
-<div id="seqFace"></div><p id="seqAnswer"></p><div id="digitPad"></div><p id="seqFeedback" role="status"></p>
+<p id="echoGoal"></p><div id="seqFace"></div><p id="seqAnswer"></p><div id="digitPad"></div><p id="seqFeedback" role="status"></p><small id="echoSaved"></small><div id="echoSteps" aria-label="Adım karşılaştırması"></div>
 <div id="digitActions" class="choices" hidden><button class="btn btn-ghost" id="seqUndo">Geri al</button><button class="btn btn-ghost" id="seqAgain">Tekrar sun</button><button class="btn btn-emerald" id="seqCheck">Kontrol et</button></div>
 <button class="btn btn-gold" id="seqGo">Başlat</button> <button class="btn btn-ghost" id="seqReset">Sıfırla</button>
-<p>Ses için cihazında Türkçe konuşma desteği gerekir. Tur puanları yalnızca bu oyunda görünür.</p></details>
+<p>Ses için cihazında Türkçe konuşma desteği gerekir. Her gün her mod, yön ve dizi uzunluğu için ilk yanıt kaydedilir. Sonraki denemeler alıştırmadır. Sayı dizileri ve girdiğin sayılar saklanmaz.</p></details>
 <section id="playLab" class="lesson"><strong>Keşif oyunları · Beş adım</strong>
 <p>Bir oyun seç. İki doğru üst üste geldiğinde bir üst düzeyi denersin. Takılırsan sonraki adım kolaylaşır. Süre sınırı yok.</p>
 <div class="choices" id="playTrack"></div>
@@ -295,7 +296,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 <strong style="font-size:19px">Öğrenci ve veli gelişim raporu</strong><span id="period"></span><p id="totals"></p>
 <table><thead><tr><th>Beceri</th><th>Doğru / soru</th><th>Oran</th></tr></thead><tbody id="skillRows"></tbody></table>
 <small>Son 7 çalışma gününde her metin ve görsel soru için günün ilk kaydı kullanılır. Dört sorudan az olduğunda yalnız sayı gösterilir. Bu özet bir yetenek testi değildir.</small>
-<strong>Evde 5 dakika</strong><p id="family"></p><p id="reflection"></p><strong>Keşif oyunları · Son 7 gün</strong><p id="playFamily"></p><small>Oyun puanları diğer çalışma oranlarından ayrı tutulur. Bu puanlar tanı veya zekâ ölçümü amacıyla kullanılmaz.</small><strong>Haftalık ve aylık karşılaştırma</strong><div id="periods"></div><p>Bugün dahil son 7 ve 30 gün, önceki eşit uzunluktaki dönemle karşılaştırılır. Çubuklar okuma, görsel, geometri ve renk sorularındaki doğru oranını gösterir. Sayılar doğru / soru ve odak dakikasıdır. — işareti veri olmadığını gösterir.</p><small>Öneri, seçili seviyedeki tüm bekleyen tekrarları ve son çalışmaların dağılımını dikkate alır.</small>
+<strong>Evde 5 dakika</strong><p id="family"></p><p id="reflection"></p><strong>Sayı Yankısı · Son 7 gün</strong><div id="echoFamily"></div><p id="echoAdvice"></p><strong>Keşif oyunları · Son 7 gün</strong><p id="playFamily"></p><small>Oyun puanları diğer çalışma oranlarından ayrı tutulur. Bu puanlar tanı veya zekâ ölçümü amacıyla kullanılmaz.</small><strong>Haftalık ve aylık karşılaştırma</strong><div id="periods"></div><p>Bugün dahil son 7 ve 30 gün, önceki eşit uzunluktaki dönemle karşılaştırılır. Çubuklar okuma, görsel, geometri ve renk sorularındaki doğru oranını gösterir. Sayılar doğru / soru ve odak dakikasıdır. — işareti veri olmadığını gösterir.</p><small>Öneri, seçili seviyedeki tüm bekleyen tekrarları ve son çalışmaların dağılımını dikkate alır.</small>
 <button class="btn btn-ghost" onclick="window.print()">Raporu yazdır / PDF kaydet</button></section>
 <details id="pairs" class="lesson"><summary>Öğretmen ve öğrenci bağlantısı · Canlı sınıf takibi</summary>
 <p>Etkin bağlantıda yalnız seçilen seviyenin son 7 günlük doğru ve soru sayıları ile odak dakikaları görünür. İlk gün, onay gününün tamamıdır. Paylaşım 90 gün sürer. İki taraf da bağlantıyı kaldırabilir.</p>
@@ -729,10 +730,10 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
     }
     function validResult(item,r){
       return r && /^\d{4}-\d\d-\d\d$/.test(r.date)&&[0,1,2].includes(r.level)&&
-        ['read','visual','color','focus','grid','retry','geo','play'].includes(r.kind)&&
+        ['read','visual','color','focus','grid','retry','geo','play','echo'].includes(r.kind)&&
         item===[r.date,r.level,r.kind,r.id].join('.')&&item.length<=100&&
         Number.isInteger(r.points)&&Number.isInteger(r.total)&&r.points>=0&&
-        (r.kind==='play'?[0,1,2].includes(r.id)&&r.total===5&&r.points<=5:r.kind==='retry'?r.total===0&&r.points===0&&typeof r.id==='string':r.kind==='grid'?Number.isFinite(r.seconds)&&r.seconds>=0&&r.total===0&&r.points===0:r.kind==='focus'?r.total===0&&r.points<=1440:r.total>0&&r.total<=8&&r.points<=r.total);
+        (r.kind==='echo'?Number.isInteger(r.id)&&r.id>=0&&r.id<12&&r.total===1&&typeof r.replayed==='boolean'&&Number.isInteger(r.miss)&&r.miss>=0&&r.miss<=3+r.level+r.id%3&&r.points===Number(r.miss===0):r.kind==='play'?[0,1,2].includes(r.id)&&r.total===5&&r.points<=5:r.kind==='retry'?r.total===0&&r.points===0&&typeof r.id==='string':r.kind==='grid'?Number.isFinite(r.seconds)&&r.seconds>=0&&r.total===0&&r.points===0:r.kind==='focus'?r.total===0&&r.points<=1440:r.total>0&&r.total<=8&&r.points<=r.total);
     }
     async function syncCloud(){
       if(!member||!sb)return;
@@ -859,12 +860,12 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       catch{get('storageNote').textContent='Bu tarayıcı kayda izin vermiyor. Sonuçlar sayfa kapanınca silinebilir.'}
     }
     function records(){return Object.values(historyData).filter(x=>x.level===level)}
-    function record(kind,id,points,total,seconds){
+    function record(kind,id,points,total,seconds,echo){
       if(!member)return;
       if(kind==='focus')id=crypto.randomUUID();
       const date=day(),key=[date,level,kind,id].join('.');
       if(historyData[key])return;
-      historyData[key]={date,level,kind,id,points,total,seconds};
+      historyData[key]={date,level,kind,id,points,total,seconds,...echo};
       renderStats();persist();requestSync();
     }
     const areas=[
@@ -944,8 +945,8 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       get('story').selectedIndex=list.indexOf(id);loadStory();get('passage').scrollIntoView();
     };
     function renderStats(){
-      const fullHistory=records();playHistory(fullHistory);
-      const all=fullHistory.filter(x=>x.kind!=='play'),dateNow=day(),today=all.filter(x=>x.date===dateNow);
+      const fullHistory=records();playHistory(fullHistory);echoHistory(fullHistory);
+      const all=fullHistory.filter(x=>x.kind!=='play'&&x.kind!=='echo'),dateNow=day(),today=all.filter(x=>x.date===dateNow);
       const read=today.filter(x=>x.kind==='read').length, visual=today.filter(x=>x.kind==='visual').length;
       const mins=minutes(today);
       const target=[5,15,20][level];
@@ -1572,9 +1573,46 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       if(!game||game.lock)return;
       game.hint=true;get('playFeedback').textContent=game.task.help;
     };
+    function echoHistory(all){
+      const start=calendar(-6),end=day();
+      const recent=all.filter(x=>x.kind==='echo'&&x.date>=start&&x.date<=end);
+      const box=get('echoFamily');box.replaceChildren();
+      if(!recent.length){
+        box.textContent='İlk diziyi tamamladığında burada sonuçlarını görebilirsin.';
+        get('echoGoal').textContent='İlk hedefin bir diziyi kendi hızında tamamlamak. Gerektiğinde tekrar iste.';
+        get('echoAdvice').textContent='Evde üç nesne gösterin. Üstlerini örtüp sırayla adlarını söylemesini isteyin. Sonra rolleri değiştirin.';
+        return;
+      }
+      const labels=['Görsel · düz','Görsel · ters','İşitsel · düz','İşitsel · ters'];
+      const table=field(box,'table','');
+      function row(values,tag){
+        const tr=field(table,'tr','');
+        values.forEach(v=>field(tr,tag,v));
+      }
+      row(['Mod','Doğru / dizi','Tekrarsız doğru'],'th');
+      const stats=labels.map((label,i)=>{
+        const items=recent.filter(x=>Math.floor(x.id/3)===i);
+        const ok=items.filter(x=>x.points),solo=ok.filter(x=>!x.replayed);
+        row([label,items.length?ok.length+'/'+items.length:'—',items.length?String(solo.length):'—'],'td');
+        return {i,items,ok,solo};
+      });
+      const today=recent.filter(x=>x.date===end);
+      const best=recent.filter(x=>x.points&&!x.replayed).map(x=>3+x.level+x.id%3);
+      const lastMiss=recent.filter(x=>x.miss).sort((a,b)=>b.date.localeCompare(a.date)||b.id%3-a.id%3)[0];
+      get('echoGoal').textContent='Bugün '+today.length+' ilk deneme · '+today.filter(x=>x.points).length+' doğru. '+(best.length?'Bu hafta tekrarsız tamamladığın en uzun dizi '+Math.max(...best)+' sayı. ':'İstersen diziyi bir kez daha dinle veya izle.');
+      const focus=lastMiss?Math.floor(lastMiss.id/3):stats.find(x=>x.items.length)?.i;
+      const suggestion=[
+        'Üç renkli kalemi sıraya dizin. Üzerini kapatın ve aynı sırayı yeniden kurmasını isteyin.',
+        'Üç kartı soldan sağa gösterin. Son karttan başlayıp geriye doğru saymasını isteyin.',
+        'Üç sayıyı aralarında kısa boşluk bırakarak söyleyin. Aynı sırayla tekrarladıktan sonra rolleri değiştirin.',
+        'İki sayı söyleyin. Önce son sayıyı, ardından ilkini söylemesini isteyin. Rahat ederse üçüncü sayıyı ekleyin.'
+      ];
+      get('echoAdvice').textContent=(lastMiss?labels[focus]+' çalışmasında '+(3+level+lastMiss.id%3)+' sayılık bir dizide ilk fark '+lastMiss.miss+'. adımdaydı. ':'Doğru tamamladığı bir diziyi nasıl hatırladığını sorun. ')+suggestion[focus]+' Çizgi, o modda kayıt olmadığını gösterir.';
+    }
+    function clearEchoSteps(){get('echoSteps').replaceChildren();get('echoSaved').textContent=''}
     let seq=[],entry=[],run=0,seqTimer,seqVoice,seqMode=0,seqReverse=false,seqRound=0,seqScore=0,seqReplay=false,seqSolo=0;
     function stopSeq(){
-      run++;clearTimeout(seqTimer);
+      run++;clearTimeout(seqTimer);clearEchoSteps();
       if(seqVoice){seqVoice=null;window.speechSynthesis?.cancel()}
       get('digitPad').replaceChildren();get('digitActions').hidden=true;
       get('seqFace').textContent='—';get('seqAnswer').textContent='';
@@ -1597,7 +1635,7 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       get('seqCheck').disabled=entry.length!==seq.length;
     }
     function presentSeq(){
-      const ticket=++run;
+      const ticket=++run;clearEchoSteps();
       entry=[];get('digitPad').replaceChildren();get('digitActions').hidden=true;
       get('seqAnswer').textContent='';
       get('seqFeedback').textContent='Tur '+seqRound+'/3 · '+seq.length+' sayı · '+(seqReverse?'Ters sırayla hatırla.':'Aynı sırayla hatırla.');
@@ -1647,6 +1685,18 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       const expected=seqReverse?seq.slice().reverse():seq;
       const wrong=expected.findIndex((x,i)=>x!==entry[i]);
       if(wrong<0){seqScore++;if(!seqReplay)seqSolo++}
+      const echoId=seqMode*6+Number(seqReverse)*3+seqRound-1;
+      const already=records().some(r=>r.date===day()&&r.kind==='echo'&&r.id===echoId);
+      if(!already)record('echo',echoId,Number(wrong<0),1,undefined,{miss:wrong+1,replayed:seqReplay});
+      get('echoSaved').textContent=(already?'Alıştırma · İlk sonuç korundu. ':'Günün ilk sonucu · ')+(seqMode?'İşitsel':'Görsel')+(seqReverse?' ters sıra':' düz sıra');
+      const steps=get('echoSteps');
+      expected.forEach((n,i)=>{
+        const tile=field(steps,'div','');
+        tile.className=entry[i]===n?'matched':'missed';
+        field(tile,'small',(i+1)+'. adım');
+        field(tile,'b',entry[i]===n?'✓ '+n:entry[i]+' → '+n);
+      });
+      if(wrong>=0)field(steps,'small','Okun solu seçimin, sağı beklenen sayı.');
       get('digitPad').replaceChildren();get('digitActions').hidden=true;
       get('seqFace').textContent=expected.join(' · ');
       get('seqAnswer').textContent='Senin sıran · '+entry.join(' · ');
