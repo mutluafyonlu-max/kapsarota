@@ -118,6 +118,8 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
     <section id="authGate" class="gate">
       <h1>🔐 KapsaRota Pro Stüdyo — Üye Girişi</h1>
       <p><strong>4’lü Profesyonel Gelişim Sistemi</strong> (Hızlı Okuma · Dikkat &amp; Zekâ · Odak &amp; Nefes · BİLSEM Stüdyo) yalnızca kayıtlı KapsaRota üyelerine açıktır. İlerlemenizi cihazlar arasında eşitlemek için mevcut hesabınızla giriş yapın veya ücretsiz üye olun.</p>
+      <div class="field"><label for="loginName">Adınız Soyadınız <small style="color:#fbbf24">(Üye olurken zorunlu)</small></label><input id="loginName" type="text" placeholder="Örn: Ahmet Yılmaz" autocomplete="name"></div>
+      <div class="field"><label for="loginPhone">Telefon Numaranız <small style="color:#fbbf24">(İletişim için zorunlu — 05xx...)</small></label><input id="loginPhone" type="tel" placeholder="05XX XXX XX XX" autocomplete="tel"></div>
       <div class="field"><label for="loginEmail">E-posta Adresiniz</label><input id="loginEmail" type="email" placeholder="ornek@eposta.com" autocomplete="email"></div>
       <div class="field"><label for="loginPass">Şifreniz</label><input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
       <div id="authMsg" style="font-size:13px;font-weight:700;margin-bottom:10px;min-height:18px;color:#fbbf24"></div>
@@ -134,6 +136,26 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
     </section>
 
     <!-- 4'LÜ PROFESYONEL STÜDYO (GİRİŞ SONRASI AÇILIR) -->
+    
+    <section id="approvalGate" class="gate hidden">
+      <h1 id="appTitle">⏳ Yönetici Onayı Gerekli</h1>
+      <p id="appDesc">KapsaRota Pro Stüdyo erişiminiz yönetici onayına tabidir. İletişim bilgilerinizi doldurup onay talebi gönderin; onaylandığında 4 sistem otomatik açılacaktır.</p>
+      <div id="appForm">
+        <div class="field"><label for="reqName">Adınız Soyadınız *</label><input id="reqName" type="text" placeholder="Ad Soyad" required></div>
+        <div class="field"><label for="reqPhone">Telefon Numaranız (WhatsApp / İletişim) *</label><input id="reqPhone" type="tel" placeholder="05XX XXX XX XX" required></div>
+        <div id="reqMsg" style="font-size:13px;font-weight:700;margin-bottom:10px;color:#fbbf24"></div>
+        <button type="button" id="btnSendReq" class="btn btn-gold" style="width:100%">📩 Onay Talebi Gönder</button>
+      </div>
+    </section>
+
+    <section id="adminPanel" class="panel hidden" style="margin-bottom:16px;border-color:#fbbf24">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <strong style="color:#fbbf24;font-size:16px">👑 Yönetici Üye Onay Paneli (Pro Stüdyo)</strong>
+        <button type="button" id="btnRefreshAdmin" class="btn btn-ghost" style="padding:5px 11px;font-size:12px">🔄 Yenile</button>
+      </div>
+      <div id="adminList" style="display:grid;gap:8px;font-size:13px"></div>
+    </section>
+
     <main id="studioApp" class="hidden">
       <section class="lesson" id="daily"><label for="level">Bugün ne çalışalım? · 500 okuma çalışması ve 300 görsel soru</label>
 <select id="level"><option>1–3. sınıf · İlk adımlar</option><option>4–6. sınıf · İpucu avı</option><option>7. sınıf ve üzeri · Derin okuma</option></select>
@@ -287,23 +309,101 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
     const authMsg = document.getElementById('authMsg');
 
     let member='',ready=false;
-    function setLoggedUI(user) {
-      member=user?.id||'';
-      if(ready&&member)restore();
-      if (user) {
-        authGate.classList.add('hidden');
-        studioApp.classList.remove('hidden');
-        logoutBtn.classList.remove('hidden');
-        userBadge.textContent = '✅ Üye: ' + (user.email || 'KapsaRota Üyesi');
-        userBadge.style.color = '#10b981';
-      } else {
+    const approvalGate = document.getElementById('approvalGate');
+    const adminPanel = document.getElementById('adminPanel');
+    let currentUser = null;
+
+    async function loadAdminList() {
+      if (!sb) return;
+      const box = document.getElementById('adminList');
+      box.innerHTML = '<div style="color:#94a3b8">Başvurular yükleniyor…</div>';
+      const { data, error } = await sb.from('pro_studyo_erisim').select('*').order('created_at', { ascending: false });
+      if (error) { box.innerHTML = '<div style="color:#f87171">Hata: ' + error.message + '</div>'; return; }
+      if (!data || !data.length) { box.innerHTML = '<div style="color:#94a3b8">Henüz başvuru yok.</div>'; return; }
+      box.innerHTML = data.map(r => {
+        const cleanTel = (r.telefon || '').replace(/\D/g, '');
+        const waTel = cleanTel.startsWith('0') ? '90' + cleanTel.slice(1) : (cleanTel.startsWith('90') ? cleanTel : '90' + cleanTel);
+        const badge = r.durum === 'onayli' ? '✅ Onaylı' : (r.durum === 'reddedildi' ? '❌ Reddedildi' : '⏳ Beklemede');
+        return `<div style="background:#0b1021;border:1px solid #2a3868;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <strong>${r.ad_soyad}</strong> · <span style="color:#94a3b8">${r.email}</span> · <a href="https://wa.me/${waTel}" target="_blank" style="color:#34d399;font-weight:700">📞 ${r.telefon || '-'} (WhatsApp)</a><br>
+            <small style="color:#fbbf24">${badge} · ${r.paket}</small>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-emerald adm-act" data-id="${r.id}" data-st="onayli" style="padding:5px 10px;font-size:12px">✅ Onayla</button>
+            <button type="button" class="btn btn-ghost adm-act" data-id="${r.id}" data-st="reddedildi" style="padding:5px 10px;font-size:12px">❌ Reddet</button>
+          </div>
+        </div>`;
+      }).join('');
+      box.querySelectorAll('.adm-act').forEach(btn => {
+        btn.onclick = async () => {
+          await sb.from('pro_studyo_erisim').update({ durum: btn.dataset.st, updated_at: new Date().toISOString() }).eq('id', btn.dataset.id);
+          loadAdminList();
+        };
+      });
+    }
+
+    async function setLoggedUI(user) {
+      currentUser = user;
+      member = user?.id || '';
+      if (ready && member) restore();
+      if (!user) {
         authGate.classList.remove('hidden');
+        approvalGate.classList.add('hidden');
+        adminPanel.classList.add('hidden');
         studioApp.classList.add('hidden');
         logoutBtn.classList.add('hidden');
         userBadge.textContent = '🔒 Üye Girişi Gerekli';
         userBadge.style.color = '#94a3b8';
+        return;
+      }
+      authGate.classList.add('hidden');
+      logoutBtn.classList.remove('hidden');
+      let isAdmin = false;
+      try { const r = await sb.rpc('kapsarota_is_admin_v1'); isAdmin = !!r.data; } catch(e) {}
+      if (isAdmin) {
+        userBadge.textContent = '👑 Yönetici: ' + (user.email || '');
+        userBadge.style.color = '#fbbf24';
+        approvalGate.classList.add('hidden');
+        adminPanel.classList.remove('hidden');
+        studioApp.classList.remove('hidden');
+        loadAdminList();
+        return;
+      }
+      adminPanel.classList.add('hidden');
+      const { data: rec } = await sb.from('pro_studyo_erisim').select('*').eq('user_id', user.id).maybeSingle();
+      if (rec && rec.durum === 'onayli') {
+        userBadge.textContent = '✅ Onaylı Üye: ' + (rec.ad_soyad || user.email);
+        userBadge.style.color = '#10b981';
+        approvalGate.classList.add('hidden');
+        studioApp.classList.remove('hidden');
+      } else if (rec && rec.durum === 'beklemede') {
+        userBadge.textContent = '⏳ Onay Bekliyor: ' + user.email;
+        userBadge.style.color = '#fbbf24';
+        studioApp.classList.add('hidden');
+        approvalGate.classList.remove('hidden');
+        document.getElementById('appTitle').textContent = '⏳ Başvurunuz Yönetici Onayı Bekliyor';
+        document.getElementById('appDesc').textContent = `Sayın ${rec.ad_soyad}, (${rec.telefon}) telefon numaranızla yaptığınız başvuru alındı. Yönetici onayladığında 4’lü Pro Stüdyo otomatik açılacaktır.`;
+        document.getElementById('appForm').classList.add('hidden');
+      } else {
+        userBadge.textContent = '📝 Başvuru Gerekli: ' + user.email;
+        userBadge.style.color = '#38bdf8';
+        studioApp.classList.add('hidden');
+        approvalGate.classList.remove('hidden');
+        document.getElementById('appForm').classList.remove('hidden');
       }
     }
+
+    document.getElementById('btnRefreshAdmin').onclick = loadAdminList;
+    document.getElementById('btnSendReq').onclick = async () => {
+      if (!sb || !currentUser) return;
+      const ad = document.getElementById('reqName').value.trim();
+      const tel = document.getElementById('reqPhone').value.trim();
+      if (!ad || tel.replace(/\D/g, '').length < 10) { document.getElementById('reqMsg').textContent = '❌ Lütfen ad soyad ve geçerli bir telefon numarası (en az 10 rakam) girin.'; return; }
+      const { error } = await sb.from('pro_studyo_erisim').insert({ user_id: currentUser.id, email: currentUser.email, ad_soyad: ad, telefon: tel, durum: 'beklemede' });
+      if (error) { document.getElementById('reqMsg').textContent = '❌ ' + error.message; return; }
+      setLoggedUI(currentUser);
+    };
 
     async function loadLiveStats() {
       if (!sb) return;
@@ -341,14 +441,21 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 
     document.getElementById('btnSignUp').onclick = async () => {
       if (!sb) return;
+      const ad = document.getElementById('loginName').value.trim();
+      const tel = document.getElementById('loginPhone').value.trim();
       const email = document.getElementById('loginEmail').value.trim();
       const password = document.getElementById('loginPass').value;
-      if (!email || password.length < 6) { authMsg.textContent = 'E-posta ve en az 6 karakterli şifre girin.'; return; }
-      authMsg.textContent = 'Üyelik oluşturuluyor…';
-      const { data, error } = await sb.auth.signUp({ email, password });
+      if (!ad || tel.replace(/\D/g, '').length < 10) { authMsg.textContent = '❌ Üye olmak için Ad Soyad ve geçerli Telefon Numarası (05xx...) zorunludur.'; return; }
+      if (!email || password.length < 6) { authMsg.textContent = '❌ E-posta ve en az 6 karakterli şifre girin.'; return; }
+      authMsg.textContent = 'Üyelik ve onay talebi oluşturuluyor…';
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { ad_soyad: ad, telefon: tel } } });
       if (error) { authMsg.textContent = '❌ ' + error.message; return; }
-      if (data?.user && data?.session) { setLoggedUI(data.user); loadLiveStats(); }
-      else { authMsg.textContent = '✅ Kayıt alındı! E-postanızı doğrulayıp giriş yapabilirsiniz.'; }
+      if (data?.user && data?.session) {
+        await sb.from('pro_studyo_erisim').insert({ user_id: data.user.id, email, ad_soyad: ad, telefon: tel, durum: 'beklemede' });
+        setLoggedUI(data.user); loadLiveStats();
+      } else {
+        authMsg.textContent = '✅ Kayıt alındı! E-postanızı doğrulayıp giriş yaptığınızda yönetici onayına düşecektir.';
+      }
     };
 
     logoutBtn.onclick = async () => {
