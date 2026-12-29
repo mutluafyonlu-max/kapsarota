@@ -68,6 +68,10 @@
 #visual strong{font-size:clamp(18px,4vw,24px);overflow-wrap:anywhere;letter-spacing:.04em}
 #visual button{font-size:19px}#visual{scroll-margin-top:16px}
 @media print{#tab-bilsem>div#growth.lesson{display:flex!important;background:white;color:black}#growth *{color:black!important}#daily{display:none}}
+#retryPanel[open]{display:block}#retryPanel>*{margin:10px 0}#retryList{max-height:210px;overflow:auto}#retryBox{display:grid;gap:12px;overflow-wrap:anywhere}#retryBox strong{font-size:18px}#retryBox .btn{min-height:44px}
+@media print{#retryPanel{display:none!important}}
+#memoryPanel[open]{display:block}#memoryPanel>*{margin-block:12px}#memoryPanel [hidden]{display:none}
+#memGrid{width:min(100%,320px);display:grid;gap:6px}#memGrid button{aspect-ratio:1;padding:0;font-size:22px;border:1px solid #7587aa}#memGrid button:disabled{opacity:1}
 </style>
 </head>
 <body>
@@ -106,9 +110,9 @@
         <button type="button" id="btnSignUp" class="btn btn-primary" style="flex:1">✨ Ücretsiz Üye Ol</button>
       </div>
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:#cbd5e1">
-        <div>📖 <strong>Okumak:</strong> 100 metin + anlama</div>
-        <div>🧠 <strong>Dikkat Zekâ:</strong> Schulte + Stroop</div>
-        <div>🎯 <strong>Odak:</strong> Pomodoro + 4-6 Nefes</div>
+        <div>📖 <strong>Okumak:</strong> 100 metin + yanlış kutusu</div>
+        <div>🧠 <strong>Dikkat Zekâ:</strong> Sayı, renk ve hafıza</div>
+        <div>🎯 <strong>Odak:</strong> 18 senaryo + zamanlayıcı</div>
         <div>💡 <strong>BİLSEM:</strong> 300 görsel soru</div>
       </div>
     </section>
@@ -119,9 +123,12 @@
 <select id="level"><option>1–3. sınıf · İlk adımlar</option><option>4–6. sınıf · İpucu avı</option><option>7. sınıf ve üzeri · Derin okuma</option></select>
 <div class="choices"><button class="btn btn-primary" id="syncNow">Şimdi eşitle</button><span role="status" id="syncStatus">Bağlantı bekleniyor</span></div><div class="choices" id="missions"></div><span id="advice"></span>
 <small id="storageNote">Aynı üyelikle başka cihazda devam edebilirsin. İlk eşitlenen cevap sayılır. Ayrı odak süreleri toplanır. Ortak cihazda yerel kopyayı temizleyip çıkış yap.</small></section>
+<details class="lesson" id="retryPanel"><summary style="cursor:pointer;font-weight:800">Yanlış kutum · <span id="reviewCount"></span></summary>
+<p>Bir metin ya da soru seç. Metindeki tüm soruları veya seçtiğin görsel soruyu doğru yanıtladığında kart kutudan çıkar. İlk puanın korunur.</p>
+<div class="choices" id="retryList"></div><p id="retryText"></p><span id="retryScore"></span><div id="retryBox" aria-live="polite"></div></details>
 <nav class="tabs" role="tablist">
         <button type="button" class="tab-btn active" data-tab="okumak"><strong>📖 1. KapsaRota Okumak</strong><small>Hızlı ve Anlamlı Okuma (RSVP)</small></button>
-        <button type="button" class="tab-btn" data-tab="dikkat"><strong>🧠 2. Dikkat &amp; Zekâ</strong><small>Schulte 5×5 &amp; Stroop Testi</small></button>
+        <button type="button" class="tab-btn" data-tab="dikkat"><strong>🧠 2. Dikkat &amp; Zekâ</strong><small>Sayı avı, renk ve hafıza</small></button>
         <button type="button" class="tab-btn" data-tab="odak"><strong>🎯 3. KapsaRota Odak</strong><small>Pomodoro &amp; 4–6 Nefes</small></button>
         <button type="button" class="tab-btn" data-tab="bilsem"><strong>💡 4. BİLSEM &amp; Karne</strong><small>Yetenek Merkezi &amp; Rapor</small></button>
       </nav>
@@ -146,6 +153,10 @@
 
       <!-- PANEL 2: DİKKAT & ZEKÂ (SCHULTE + STROOP) -->
       <section id="tab-dikkat" class="panel">
+<details class="lesson" id="memoryPanel"><summary style="cursor:pointer;font-weight:bold">Yıldızlar neredeydi? · Görsel hafıza</summary>
+<p>Yıldızların yerini aklında tut. Kareler kapanınca yıldızlı yerleri seç. Bir daha dokunarak seçimini değiştirebilirsin.</p>
+<div class="choices"><button class="btn btn-primary" id="memGo">Yeni oyun</button><button class="btn btn-ghost" id="memHide" hidden>Hazırım</button><label><input type="checkbox" id="memFree"> Süresiz incele</label></div>
+<p id="memState" role="status"></p><div id="memGrid"></div><button class="btn btn-gold" id="memCheck" hidden>Kontrol et</button></details>
         <div class="grid2">
           <div class="mod-card">
             <div style="display:flex;justify-content:space-between;align-items:center">
@@ -169,7 +180,7 @@
 
       <!-- PANEL 3: ODAK & NEFES -->
       <section id="tab-odak" class="panel">
-<details><summary style="cursor:pointer;padding:14px">Bugün ben olsam… · İki kısa canlandırma · <span id="sceneScore">—</span></summary><div class="lesson" id="scene"></div></details>
+<details><summary style="cursor:pointer;padding:14px">Bugün ben olsam… · Seviyene göre 6 kısa canlandırma · <span id="sceneScore">—</span></summary><div class="lesson" id="scene"></div></details>
         <div class="grid2">
           <div class="mod-card" style="text-align:center">
             <strong style="font-size:16px">⏱️ Tek bir iş seç</strong>
@@ -308,7 +319,7 @@
     // Sekme Geçişleri
     document.querySelectorAll('.tab-btn').forEach(b => {
       b.onclick = () => {
-        pauseRead(); if(brTimer)get('breathToggle').click();
+        pauseRead(); if(memPhase==='show')resetMem(); if(brTimer)get('breathToggle').click();
         document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
         document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
         b.classList.add('active');
@@ -440,7 +451,7 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
     bank.forEach((_,i)=>groups[Math.min(2,Math.floor(i/32))].push(i+3));
     const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
     let historyData={},level=0,selected=0,tour=0;
-    let confirming=false,firstPull=true,syncing=false,queued=false,dirtyLevel=false,syncTimer,revision=0;
+    let confirming=[],firstPull=true,syncing=false,queued=false,dirtyLevel=false,syncTimer,revision=0;
     const minutes=rows=>rows.reduce((s,r)=>s+(r.kind==='focus'?r.points:0),0);
     function requestSync(){
       if(!member||!sb)return;
@@ -449,10 +460,10 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
     }
     function validResult(item,r){
       return r && /^\d{4}-\d\d-\d\d$/.test(r.date)&&[0,1,2].includes(r.level)&&
-        ['read','visual','color','focus','grid'].includes(r.kind)&&
+        ['read','visual','color','focus','grid','retry'].includes(r.kind)&&
         item===[r.date,r.level,r.kind,r.id].join('.')&&item.length<=100&&
         Number.isInteger(r.points)&&Number.isInteger(r.total)&&r.points>=0&&
-        (r.kind==='grid'?Number.isFinite(r.seconds)&&r.seconds>=0&&r.total===0&&r.points===0:r.kind==='focus'?r.total===0&&r.points<=1440:r.total>0&&r.total<=8&&r.points<=r.total);
+        (r.kind==='retry'?r.total===0&&r.points===0&&typeof r.id==='string':r.kind==='grid'?Number.isFinite(r.seconds)&&r.seconds>=0&&r.total===0&&r.points===0:r.kind==='focus'?r.total===0&&r.points<=1440:r.total>0&&r.total<=8&&r.points<=r.total);
     }
     async function syncCloud(){
       if(!member||!sb)return;
@@ -477,15 +488,16 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
             else if(validResult(item,payload))remote[item]=payload;
           }
           start+=batch.length;
-          if(batch.length<400)break;
+
         }
         for(const [item,payload] of Object.entries(historyData)){
           if(!remote[item]&&validResult(item,payload))missing.push({owner_id:uid,item,payload});
         }
         const write=rows=>check(table().upsert(rows,{onConflict:'owner_id,item',ignoreDuplicates:true}));
         for(let i=0;i<missing.length;i+=100)await write(missing.slice(i,i+100));
-        if(missing.length&&!confirming)queued=true;
-        confirming=missing.length>0&&!confirming;
+        if(confirming.some(key=>!remote[key])){confirming=[];throw Error('verify')}
+        if(missing.length)queued=true;
+        confirming=missing.map(x=>x.item);
         if(rev===revision&&(dirtyLevel||pref===undefined)){
           if(pref===undefined)await write([{owner_id:uid,item:'level',payload:{level:chosen}}]);
           if(dirtyLevel)await check(table().update({payload:{level:chosen}}).eq('owner_id',uid).eq('item','level'));
@@ -517,8 +529,59 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       ['Denemede iki seçenek arasında kaldın. Son üç dakikada altı boşun var. Daha önce denediğin hangi yöntem diğer soruları görmene fırsat verir?','Soruyu işaretleyip kalanları tarar, zaman kalırsa dönerim.','Süre bitene kadar aynı satırı okurum.','Diğerlerinin hepsini görmeden zor sayarım.','Önce kalan soruları görmek zamanını nereye ayıracağına karar vermeni sağlar. Prova sınavında geri dönmeyi de çalış.'],
       ['Arkadaşın “Puanım düştü, evde ne diyeceğim?” dedi. İlk karşılığın ne olabilir?','Seni en çok düşündüren ne? İstersen dinleyebilirim.','Benim sonucum daha iyi.','Bence hemen daha çok test çöz.','Öneri vermeden önce onu neyin kaygılandırdığını sor. İsterse birlikte bir öğretmenden destek isteyebilirsiniz.']
     ];
+    const extraScenes=[
+      [
+        ['Sırada beklerken biri önüne geçti. Nasıl seslenirsin?','Ben burada bekliyordum. Sıranın sonunu gösterebilirim.','Ben de başkasının önüne geçerim.','Herkese onunla küselim derim.','Önce gördüğün durumu söyle. Sonra ne istediğini ekle. Şimdi aynı şeyi sakin bir sesle söylemeyi dene.'],
+        ['Resminde boya taşınca kâğıdı buruşturmak istedin. Hangi deneme sana yeni bir fikir verebilir?','Taşan bölüme bakıp onu bir buluta çevirmeyi denerim.','Kendime bir daha resim yapmayacağımı söylerim.','Arkadaşımın resmini kendi adıma veririm.','Bir leke kuş, ada veya bulut olabilir. Parmağınla havada bir leke çiz. Sen neye dönüştürürdün?'],
+        ['Bir arkadaşın sana sarılmak istiyor. Bugün sarılmak istemiyorsun. Ne diyebilirsin?','Şimdi sarılmak istemiyorum. İstersen el sallayalım.','O üzülmesin diye kabul etmek zorundayım.','Yarın herkesin yanında onunla dalga geçerim.','Nasıl selamlaşacağına sen karar verebilirsin. İstemediğin hâlde ısrar ederse güvendiğin bir yetişkine anlat.'],
+        ['Okul bahçesinde bir çocuk her gün aynı çocuğun şapkasını alıp kaçıyor. Arkadaşın üzgün. Ne yapabilirsin?','Yanında kalıp nöbetçi öğretmene birlikte anlatmayı öneririm.','Şapkayı alanın çantasını saklarım.','Bir dahaki sefere ben de gülerim.','Tek başına kavgaya girmeden yanında olabilirsin. Öğretmene nerede ve ne gördüğünü anlatmayı dene.']
+      ],[
+        ['Sınıf sohbetinde bir arkadaşın özel mesajının ekran görüntüsünü istiyor. Nasıl cevap verirsin?','Bu özel bir konuşma. İzin almadan paylaşmayacağım.','Yalnız sana gönderirsem sorun olmaz.','Bir dakika sonra silmek üzere gruba yollarım.','Bir mesaj gönderildikten sonra başka biri kopyalayabilir. Bu sınırı kendi sözcüklerinle ifade et.'],
+        ['Grup ödevinde iki kişi bütün işi üstlendi. Sunuma az kaldı. Nasıl katkı istersin?','Görselleri ben düzenleyip akşam size gösterebilir miyim?','Sunumdan sonra ismimi ekletirim.','Son anda bütün dosyayı değiştiririm.','Bir görev ve teslim zamanı önermek ekibin işini kolaylaştırır. Sen hangi işi üstlenmek isterdin?'],
+        ['Oyunun ortasında arkadaşların bir tur daha istiyor. Ailenle konuştuğun kapanış saati geldi. Ne dersin?','Bugün burada bırakıyorum. Yarın hangi saatte buluşalım?','Her tur sonunda bir tur daha derim.','Kimse anlamasın diye saati değiştiririm.','Arkadaşlığı sürdürürken zamanı da koruyabilirsin. Oyun başlamadan bitiş zamanını söylemek nasıl olurdu?'],
+        ['Arkadaşının yanına oturmak istedin. “Bugün biraz yalnız kalacağım” dedi. Bundan ne anlayabilirsin?','Şu anda yalnız kalmak istiyor. Daha sonra selam verebilirim.','Bütün sınıf bana kızmış olmalı.','Bir daha benimle konuşmayacağı kesin.','Duyduğun cümleyi bir kez tekrarla. Hangi düşüncelerini sen ekledin? Bir anlık istek arkadaşlığın tamamını anlatmaz.']
+      ],[
+        ['Deneme sonucunu gören bir yakının seni kuzeninle karşılaştırıyor. İhtiyacını nasıl dile getirirsin?','Kıyaslanınca geriliyorum. Önceki sınavıma göre değişenlere birlikte bakabilir miyiz?','Ben de kuzenimin eksiklerini sayarım.','Bundan sonra tüm sonuçları gizlerim.','Duygunu ve isteğini birlikte söyle. Önceki denemeden bir gelişme ve bir çalışma alanı seç.'],
+        ['Lise tercihi konuşulurken herkes aynı okulu öneriyor. Sen ulaşım ve kulüpleri de merak ediyorsun. İlk adımın ne olabilir?','İki okul için yol süresi ve ilgi alanlarıma uygun etkinlikleri karşılaştırırım.','Sadece arkadaşlarımın seçimine uyarım.','Adını en çok duyduğumu seçerim.','Kendine sıradan bir okul günü hayal et. Karar vermeden önce okulda kime hangi soruyu sorardın?'],
+        ['Bir videoda “Bu yıl kesin çıkacak sorular” yazıyor. Arkadaşın gruba yaymanı istedi. Ne yaparsın?','Kaynağı ve tarihi kontrol eder, doğrulanmamış iddiayı yaymam.','Çok görüntülendiği için hemen aktarırım.','Sadece bu videodaki konulara çalışırım.','Bir başlığın ikna edici olması kanıt sayılmaz. Hangi bilginin resmî duyurudan doğrulanabileceğini düşün.'],
+        ['Akşam çalışmanın sonunda aynı satırı üçüncü kez okuyorsun. Yarın için nasıl bir not bırakabilirsin?','Sayfa 42, ikinci örnek. Sabah çözümü kapatıp ilk adımı yaz.','Yarın her şeyi bitir.','Bugün hiçbir şey yapamadım.','Yeniden başlamayı kolaylaştıran not, yeri ve ilk hareketi gösterir. Kendi kitabın için tek satırlık bir not yaz.']
+      ]
+    ];
+    function reviewList(all){
+      const solved=new Set(all.filter(x=>x.kind==='retry').map(x=>x.id));
+      const recent=new Map();
+      for(const r of [...all].sort((a,b)=>a.date.localeCompare(b.date))){
+        if(!Number.isInteger(r.id))continue;
+        if(r.kind==='read'&&groups[level].includes(r.id)||r.kind==='visual'&&r.id>=100*level&&r.id<100*(level+1)){
+          recent.set(r.kind+'-'+r.id,r);
+        }
+      }
+      return [...recent.values()].filter(r=>r.points<r.total&&!solved.has(retryKey(r))).sort((a,b)=>a.date.localeCompare(b.date));
+    }
+    const retryKey=r=>[r.date,r.kind,r.id].join('-');
+    function updateReview(all){
+      const list=reviewList(all);
+      get('reviewCount').textContent=list.length+' tekrar · '+all.filter(x=>x.kind==='retry').length+' başarılı tekrar';
+      get('retryList').replaceChildren();
+      list.forEach(r=>{
+        const b=document.createElement('button');
+        b.className='btn btn-ghost';
+        const reading=r.kind==='read';
+        b.textContent=reading?stories[r.id][0]:['Yön','Örüntü','Ters sıra','Şekil sayma'][r.id%4]+' · '+(r.id%100+1);
+        b.onclick=()=>{
+          const rows=reading?stories[r.id].slice(2,-1):[visualRow(r.id)];
+          get('retryText').textContent=reading?stories[r.id][1]:['Her okun ne kadar döndüğünü parmağınla göster.','Tekrar eden en küçük grubu işaretle.','Sağdaki şekilden başla.','Her eşleşmede bir parmağını kaldır.'][r.id%4];
+          get('retryScore').textContent='';
+          const shuffled=rows.map(([q,a,b,c,k,why])=>[q,b,c,a,(k+2)%3,why]);
+          practice('retryBox',shuffled,'retryScore','Kuralı bir arkadaşına anlatacak olsan ilk ne söylerdin?',r);
+          get('retryBox').scrollIntoView({block:'nearest'});
+        };
+        get('retryList').append(b);
+      });
+      if(!list.length)get('retryList').textContent='Bekleyen tekrar yok. Okuma ve görsel sorularda takıldıkların burada toplanır.';
+    }
     function scene(){
-      const rows=cases.slice(level*2,level*2+2).map(([q,a,b,c,why],i)=>options(q,a,b,c,why,level*2+i+1));
+      const rows=cases.slice(level*2,level*2+2).concat(extraScenes[level]).map(([q,a,b,c,why],i)=>options(q,a,b,c,why,level*2+i+1));
       practice('scene',rows,'sceneScore','Şimdi bu cümleyi kendi sözcüklerinle söyle. Yarın hangi durumda kullanabilirsin?');
     }
     function persist(){
@@ -548,9 +611,10 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
         b.onclick=()=>{if(tab==='odak'&&!pomTimer)document.querySelector('[data-m="'+target+'"]').click();document.querySelector('[data-tab="'+tab+'"]').click();get(tab==='bilsem'?'visual':'tab-'+tab).scrollIntoView({block:'start'})};
         get('missions').append(b);
       });
+      updateReview(all);
       const best=all.filter(x=>x.kind==='grid').map(x=>x.seconds);
       get('gridBest').textContent=best.length?Math.min(...best).toLocaleString('tr-TR')+' sn':'Henüz tamamlanmadı';
-      const weak=all.filter(x=>x.points<x.total).slice(-1)[0];
+      const weak=reviewList(all)[0]||all.filter(x=>x.kind==='color'&&x.points<x.total).slice(-1)[0];
       get('advice').textContent=tasks.every(t=>t[1]>=t[2])?'Bugünkü dört görevi tamamladın. En çok hangi yöntem işine yaradı?':weak?({read:'Bir sonraki soruda seçmeden önce metindeki ipucunu bul.',visual:'Şekillerin yönünü ve sayısını ayrı ayrı incele.',color:'Renk turunda her dokunuştan önce bir an dur.'})[weak.kind]:'İstediğin görevden başla. Bitiremediğin bir turu sonra yeniden deneyebilirsin.';
       const dates=[...new Set(all.map(x=>x.date))].sort().slice(-7);
       get('chart').replaceChildren();
@@ -591,7 +655,65 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       get('sumVisual').textContent='—';
       practice('visual',Array.from({length:5},(_,j)=>visualRow(start+j)),'sumVisual','Bir kural seçip arkadaşın için yeni bir örnek çiz.');
     }
+    const memBoard=get('memGrid'),memText=get('memState');
+    let memTimer,targets=new Set(),picked=new Set(),memRound=0,memHits=0,memPhase='idle';
+    function resetMem(){
+      clearTimeout(memTimer);memBoard.replaceChildren();memPhase='idle';memRound=memHits=0;
+      get('memGo').textContent='Yeni oyun';get('memCheck').hidden=get('memHide').hidden=true;
+      memText.textContent='Üç tur · '+(level+3)+' × '+(level+3)+' kare';
+    }
+    function beginMem(){
+      clearTimeout(memTimer);
+      if(memPhase!=='next'){memRound=0;memHits=0}
+      memRound++;memPhase='show';memBoard.replaceChildren();
+      const side=3+level,count=1+level+memRound;
+      const pool=Array.from({length:side*side},(_,i)=>i);
+      targets=new Set();picked=new Set();
+      while(targets.size<count)targets.add(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);
+      memBoard.style.gridTemplateColumns='repeat('+side+',1fr)';
+      memText.textContent='Tur '+memRound+' / 3 · '+count+' yıldız. '+(get('memFree').checked?'Bitirince Hazırım’a bas.':(4+level)+' saniye incele.');
+      get('memHide').hidden=false;get('memCheck').hidden=true;get('memGo').textContent='Baştan başla';
+      for(let i=0;i<side*side;i++){
+        const b=document.createElement('button');
+        b.className='btn btn-ghost';b.disabled=true;b.textContent=targets.has(i)?'★':'';
+        b.setAttribute('aria-label',(Math.floor(i/side)+1)+'. satır '+(i%side+1)+'. sütun');
+        b.onclick=()=>{
+          if(memPhase!=='choose')return;
+          if(picked.has(i))picked.delete(i);
+          else if(picked.size<count)picked.add(i);
+          else {memText.textContent='Başka bir kare seçmek için önce bir seçimi kaldır.';return}
+          b.setAttribute('aria-pressed',String(picked.has(i)));
+          b.textContent=picked.has(i)?'●':'';
+          memText.textContent=picked.size+' / '+count+' kare seçtin.';
+          get('memCheck').hidden=picked.size!==count;
+        };
+        memBoard.append(b);
+      }
+      if(!get('memFree').checked)memTimer=setTimeout(hideMem,(4+level)*1000);
+    }
+    function hideMem(){
+      if(memPhase!=='show')return;
+      clearTimeout(memTimer);memPhase='choose';get('memHide').hidden=true;
+      for(const b of memBoard.children){b.textContent='';b.disabled=false;b.setAttribute('aria-pressed','false')}
+      memText.textContent=targets.size+' kare seç.';
+    }
+    function checkMem(){
+      if(memPhase!=='choose'||picked.size!==targets.size)return;
+      let hits=0;
+      Array.from(memBoard.children).forEach((b,i)=>{
+        b.disabled=true;
+        if(targets.has(i)&&picked.has(i)){hits++;b.className='btn btn-emerald';b.textContent='✓'}
+        else if(targets.has(i)){b.className='btn btn-gold';b.textContent='★'}
+        else if(picked.has(i))b.textContent='×';
+      });
+      memHits+=hits;memPhase=memRound===3?'end':'next';
+      get('memCheck').hidden=true;get('memGo').textContent=memRound===3?'Yeni oyun':'Sonraki tur';
+      memText.textContent=hits+' / '+targets.size+' doğru. '+(hits<targets.size?'★ kaçırdığın yer, × fazladan seçtiğin kare. ':'Hepsini buldun! ')+(memRound===3?'Toplam '+memHits+' / '+(9+3*level)+'. Hangi yöntem işine yaradı?':'Bir sonraki turda yıldızları hayalî çizgilerle birleştir.');
+    }
+    get('memGo').onclick=beginMem;get('memHide').onclick=hideMem;get('memCheck').onclick=checkMem;
     function setup(){
+      resetMem();
+      for(const id of ['retryText','retryScore','retryBox'])get(id).replaceChildren();
       const list=groups[level],all=records();
       const seed=Math.floor(Date.parse(day())/86400000);
       const next=list.find((_,j)=>!all.some(x=>x.kind==='read'&&x.id===list[(seed+j)%list.length]));
@@ -612,7 +734,7 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       }catch{}
       get('level').selectedIndex=level;setup();requestSync();
     }
-    function practice(id, rows, summary, finish) {
+    function practice(id, rows, summary, finish, retry=null) {
       const box=get(id);
       let index=0, score=0;
       function draw(){
@@ -631,6 +753,10 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
             if(id==='quiz'&&index===rows.length-1)record('read',selected,score,rows.length);
             get(summary).textContent=score+' / '+(index+1)+' doğru';
             const last=index===rows.length-1;
+            if(last&&retry&&score===rows.length){
+              record('retry',retryKey(retry),0,0);
+              get(summary).textContent='Başardın! Kartı kutudan çıkardın. İlk puanın aynı kaldı.';
+            }
             box.querySelector('span').textContent=(i===key?'Buldun! ':'Birlikte bakalım. Doğru cevap “'+parts[key]+'”. ')+why;
             const next=document.createElement('button');
             next.className='btn btn-gold';
