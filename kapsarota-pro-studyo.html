@@ -144,7 +144,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
       </div>
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:#cbd5e1">
         <div>📖 <strong>Okumak:</strong> 500 okuma çalışması + yanlış kutusu</div>
-        <div>🧠 <strong>Dikkat Zekâ:</strong> 36 yönerge + tekrar kutusu</div>
+        <div>🧠 <strong>Dikkat Zekâ:</strong> 36 yönerge + beceri karnesi</div>
         <div>🎯 <strong>Odak:</strong> 18 senaryo + zamanlayıcı</div>
         <div>💡 <strong>BİLSEM:</strong> Geometri + 7 günlük öğretmen görevleri</div>
       </div>
@@ -301,7 +301,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 <strong style="font-size:19px">Öğrenci ve veli gelişim raporu</strong><span id="period"></span><p id="totals"></p>
 <table><thead><tr><th>Beceri</th><th>Doğru / soru</th><th>Oran</th></tr></thead><tbody id="skillRows"></tbody></table>
 <small>Son 7 çalışma gününde her metin ve görsel soru için günün ilk kaydı kullanılır. Dört sorudan az olduğunda yalnız sayı gösterilir. Bu özet bir yetenek testi değildir.</small>
-<strong>Evde 5 dakika</strong><p id="family"></p><p id="reflection"></p><strong>Dinle ve seç · Son 7 gün</strong><p id="bp"></p><strong>Sayı Yankısı · Son 7 gün</strong><div id="echoFamily"></div><p id="echoAdvice"></p><strong>Keşif oyunları · Son 7 gün</strong><p id="playFamily"></p><small>Oyun puanları diğer çalışma oranlarından ayrı tutulur. Bu puanlar tanı veya zekâ ölçümü amacıyla kullanılmaz.</small><strong>Haftalık ve aylık karşılaştırma</strong><div id="periods"></div><p>Bugün dahil son 7 ve 30 gün, önceki eşit uzunluktaki dönemle karşılaştırılır. Çubuklar okuma, görsel, geometri ve renk sorularındaki doğru oranını gösterir. Sayılar doğru / soru ve odak dakikasıdır. — işareti veri olmadığını gösterir.</p><small>Öneri, seçili seviyedeki tüm bekleyen tekrarları ve son çalışmaların dağılımını dikkate alır.</small>
+<strong>Evde 5 dakika</strong><p id="family"></p><p id="reflection"></p><strong>Dinle ve seç · Son 7 gün</strong><p id="bp"></p><div id="briefPlan" class="lesson"></div><strong>Sayı Yankısı · Son 7 gün</strong><div id="echoFamily"></div><p id="echoAdvice"></p><strong>Keşif oyunları · Son 7 gün</strong><p id="playFamily"></p><small>Oyun puanları diğer çalışma oranlarından ayrı tutulur. Bu puanlar tanı veya zekâ ölçümü amacıyla kullanılmaz.</small><strong>Haftalık ve aylık karşılaştırma</strong><div id="periods"></div><p>Bugün dahil son 7 ve 30 gün, önceki eşit uzunluktaki dönemle karşılaştırılır. Çubuklar okuma, görsel, geometri ve renk sorularındaki doğru oranını gösterir. Sayılar doğru / soru ve odak dakikasıdır. — işareti veri olmadığını gösterir.</p><small>Öneri, seçili seviyedeki tüm bekleyen tekrarları ve son çalışmaların dağılımını dikkate alır.</small>
 <button class="btn btn-ghost" onclick="window.print()">Raporu yazdır / PDF kaydet</button></section>
 <details id="pairs" class="lesson"><summary>Öğretmen ve öğrenci bağlantısı · Canlı sınıf takibi</summary>
 <p>Etkin bağlantıda yalnız seçilen seviyenin son 7 günlük doğru ve soru sayıları ile odak dakikaları görünür. İlk gün, onay gününün tamamıdır. Paylaşım 90 gün sürer. İki taraf da bağlantıyı kaldırabilir.</p>
@@ -1751,10 +1751,51 @@ Bir öğretmen iki sınıfa aynı konuyu anlattı. Bir sınıf hemen sınava gir
     const bList=()=>Array.from({length:12},(_,i)=>level*6+i%6+(i>=6?18:0));
     const bIndex=id=>id%18+(id>=36?18:0);
     const bText=id=>Math.floor(id/18)%2===1;
+    const briefSkills=[
+      ['Olay sırası','Olanları parmaklarınla sırala. “Hemen önce” denirse olayın bir adım gerisine dön.','Üç hareket yap. Bir arkadaşın ortadakini bulsun. Sonra yer değiştirin.'],
+      ['Ayrıntıları eşleştirme','Her nesneyi yeriyle veya ait olduğu grupla birlikte söyle. “Top ortada” gibi kısa sözler kullan.','İki eşyayı farklı yerlere koy. Gözlerini kapatıp her birinin yerini söyle.'],
+      ['Koşul ve değişiklik','“Eğer”, “ama” ve “artık” sözlerine dikkat et. Önce hangi kuralın sana uyduğunu bul.','Bir gezi planı kur. Sadece yerini değiştir. Günün ve yerin ne olduğunu yeniden söyle.'],
+      ['Sayı ve süre takibi','Önce neyi saydığını söyle. Eklenenleri ve çıkarılanları ayrı ayrı işaretle.','Beş küçük çizgi çiz. İkisini, sonra birini daha sil. Kaç çizgi kaldığını anlat.'],
+      ['Oran karşılaştırma','Her grup için “Kaç kişiden kaçı?” diye sor. Grupları aynı büyüklüğe getirip karşılaştır.','4 kişiden 3’ü ile 8 kişiden 5’ini karşılaştır. İlk grubu iki katına çıkarınca 8 kişiden 6’sı olur.'],
+      ['Kanıttan sonuç çıkarma','Duyduğun kesin bilgiyi söyle. Sonra hangi bilginin hâlâ eksik olduğunu bul.','“On öğrenciye sorduk, altısı satrancı seviyor.” Tüm okul için ne söyleyebiliriz? Diğer öğrencilerin yanıtlarını bilmiyoruz.']
+    ];
+    const briefMap=[0,1,2,1,2,0,1,0,2,3,2,0,3,2,4,0,5,5,1,3,0,1,1,2,1,3,2,0,2,2,5,4,3,5,3,5];
+    function skillPlan(data,list){
+      const box=get('briefPlan');box.replaceChildren();
+      const ids=bList(), groups=[...new Set(ids.map(n=>briefMap[n]))].map(k=>{
+        const match=r=>briefMap[bIndex(r.id)]===k;
+        const rows=data.filter(match),pending=list.filter(match);
+        return {k,rows,pending};
+      });
+      groups.sort((a,b)=>b.pending.length-a.pending.length||a.rows.length-b.rows.length);
+      const focus=groups[0],retry=focus.pending[0];
+      field(box,'strong',retry?'Bugünkü tekrarım':'Bugünkü alıştırmam');
+      const [name,tip,practice]=briefSkills[focus.k];
+      field(box,'p',name+' · '+tip);
+      field(box,'p','Birlikte deneyin · '+practice);
+      const btn=field(box,'button',retry?(bText(retry.id)?'Metin tekrarına başla':'Dinleme tekrarına başla'):'Yönergeyi aç');
+      btn.className='btn btn-emerald';
+      btn.onclick=()=>{
+        document.querySelector('[data-tab="dikkat"]').click();
+        get('brief').open=true;
+        if(retry){get('bReview').children[list.indexOf(retry)].click();return}
+        const pool=ids.filter(n=>briefMap[n]===focus.k);
+        prepB(pool.find(n=>!data.some(r=>bIndex(r.id)===n))??pool[0]);
+        get('bq').scrollIntoView({block:'center'});
+      };
+      const detail=field(box,'details','');detail.className='lesson';
+      field(detail,'summary','Beceri karnem · Son 7 gün');
+      field(detail,'small','Seçili seviyede her günün ilk yanıtları sayılır. Bekleyen tekrarlar önceki günlerden de gelebilir.');
+      for(const {k,rows,pending} of groups){
+        const score=xs=>xs.length?xs.filter(r=>r.points).length+'/'+xs.length+' doğru':'henüz denenmedi';
+        field(detail,'p',briefSkills[k][0]+' · Dinleme '+score(rows.filter(r=>!bText(r.id)))+' · Metin '+score(rows.filter(r=>bText(r.id)))+' · Bekleyen tekrar '+pending.length);
+      }
+    }
     function briefReview(rows){
       const latest=new Map(),fixed=new Set(rows.filter(r=>r.kind==='bfix').map(r=>r.id));
       for(const r of rows.filter(r=>r.kind==='brief').sort((a,b)=>a.date.localeCompare(b.date)))latest.set(r.id,r);
       const list=[...latest.values()].filter(r=>!r.points&&!fixed.has(r.date+'-'+r.id));
+      skillPlan(rows.filter(r=>r.kind==='brief'&&r.date>=calendar(-6)&&r.date<=day()),list);
       const box=get('bReview');box.replaceChildren();
       get('bCount').textContent=list.length?'Tekrar bekleyen yönergeler · '+list.length:'Bekleyen tekrar yok.';
       for(const r of list){
