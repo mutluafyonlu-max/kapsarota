@@ -84,6 +84,10 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 #geoFig{width:min(210px,65vw);align-self:center;color:#7dd3fc}#geoFig svg{width:100%;max-height:29vh}#geoBtns{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}#geoBtns button{flex-direction:column}#geoBtns svg{height:52px;width:54px}#teacher[open]{display:block}#teacher>*{margin:12px 0}#teacher input,#storyFind{max-width:100%;box-sizing:border-box;padding:10px;border-radius:8px;background:#10172d;color:white;border:1px solid #64748b}#roster{overflow:auto}#roster table{width:100%;text-align:left}#roster td,#roster th{padding:9px;border-bottom:1px solid #64748b}#periods{width:100%;display:grid;gap:12px}.windowReport{padding:10px;border:1px solid #475569;border-radius:12px}.windowReport .trend{grid-template-columns:60px 1fr auto}
 @media(max-width:600px){.btn,.tab-btn{min-height:44px}.lesson,.panel{min-width:0;overflow-wrap:anywhere}#geoBtns{grid-template-columns:repeat(2,minmax(0,1fr))}#guide{padding:9px}.windowReport{font-size:12px}.windowReport .trend{grid-template-columns:54px minmax(15px,1fr) auto}}
 @media print{#geometry,#teacher{display:none!important}#familyReport{font-size:11px;gap:6px}#periods{gap:4px}}
+#pairs[open]{display:block}#pairs details,#pairs p,#pairs label,#pairList section{display:block;margin:12px 0}
+#pairs input{font:inherit;color:white;background:#0b1021;max-width:100%;border:1px solid #64748b;border-radius:9px;padding:9px;box-sizing:border-box}
+.pairCard{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#101a30;padding:12px;border:1px solid #44526d;border-radius:12px;margin:8px 0}.pairCard code{font-size:20px;color:#fde68a}.pairCard input[readonly]{width:min(390px,100%)}#pairMsg{display:block}
+@media print{#pairs{display:none!important}}
 </style>
 </head>
 <body>
@@ -125,7 +129,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
         <div>📖 <strong>Okumak:</strong> 500 okuma çalışması + yanlış kutusu</div>
         <div>🧠 <strong>Dikkat Zekâ:</strong> Sayı, renk ve hafıza</div>
         <div>🎯 <strong>Odak:</strong> 18 senaryo + zamanlayıcı</div>
-        <div>💡 <strong>BİLSEM:</strong> 300 görsel soru + geometri</div>
+        <div>💡 <strong>BİLSEM:</strong> Geometri + canlı sınıf takibi</div>
       </div>
     </section>
 
@@ -134,7 +138,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
       <section class="lesson" id="daily"><label for="level">Bugün ne çalışalım? · 500 okuma çalışması ve 300 görsel soru</label>
 <select id="level"><option>1–3. sınıf · İlk adımlar</option><option>4–6. sınıf · İpucu avı</option><option>7. sınıf ve üzeri · Derin okuma</option></select>
 <div class="choices"><button class="btn btn-primary" id="syncNow">Şimdi eşitle</button><span role="status" id="syncStatus">Bağlantı bekleniyor</span></div><div class="choices" id="missions"></div><span id="advice"></span>
-<div id="guide"><details><summary><svg width="42" height="36" viewBox="0 0 48 40" aria-hidden="true" style="vertical-align:middle"><path d="M7 18 5 3 20 9Q42 3 39 27Q35 40 18 37Q7 35 7 18" fill="#39d1bc"/><circle cx="30" cy="16" r="8" fill="white"/><circle cx="32" cy="15" r="4" fill="#122542"/><path d="M38 16 47 20 38 24M4 22Q24 16 24 29Q9 35 4 22" fill="#ffcc65"/></svg> Haftalık yolculuğum</summary><p id="coach"></p><button id="adaptive" class="btn btn-primary">Bana uygun görsel turu aç</button><div id="week"></div><small>★ Bugün · ✓ Tamamlandı. Günler pazartesiden pazara ilerler. Çalışma önerisi son 7 gündeki görsel sorulara göre değişir.</small></details><strong>Bir sonraki adımım</strong><p id="reason"></p><button class="btn btn-gold" id="route"></button></div>
+<button class="btn btn-ghost" id="openPairs">Öğretmen ve öğrenci bağlantısı</button><div id="guide"><details><summary><svg width="42" height="36" viewBox="0 0 48 40" aria-hidden="true" style="vertical-align:middle"><path d="M7 18 5 3 20 9Q42 3 39 27Q35 40 18 37Q7 35 7 18" fill="#39d1bc"/><circle cx="30" cy="16" r="8" fill="white"/><circle cx="32" cy="15" r="4" fill="#122542"/><path d="M38 16 47 20 38 24M4 22Q24 16 24 29Q9 35 4 22" fill="#ffcc65"/></svg> Haftalık yolculuğum</summary><p id="coach"></p><button id="adaptive" class="btn btn-primary">Bana uygun görsel turu aç</button><div id="week"></div><small>★ Bugün · ✓ Tamamlandı. Günler pazartesiden pazara ilerler. Çalışma önerisi son 7 gündeki görsel sorulara göre değişir.</small></details><strong>Bir sonraki adımım</strong><p id="reason"></p><button class="btn btn-gold" id="route"></button></div>
 <details><summary style="cursor:pointer">Rozetlerim · Seçili seviyedeki tüm çalışmalar</summary><div id="badges"></div></details>
 <small id="storageNote">Aynı üyelikle başka cihazda devam edebilirsin. İlk eşitlenen cevap sayılır. Ayrı odak süreleri toplanır. Ortak cihazda yerel kopyayı temizleyip çıkış yap.</small></section>
 <details class="lesson" id="retryPanel"><summary style="cursor:pointer;font-weight:800">Yanlış kutum · <span id="reviewCount"></span></summary>
@@ -240,7 +244,18 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 <small>Son 7 çalışma gününde her metin ve görsel soru için günün ilk kaydı kullanılır. Dört sorudan az olduğunda yalnız sayı gösterilir. Bu özet bir yetenek testi değildir.</small>
 <strong>Evde 5 dakika</strong><p id="family"></p><p id="reflection"></p><strong>Haftalık ve aylık karşılaştırma</strong><div id="periods"></div><p>Bugün dahil son 7 ve 30 gün, önceki eşit uzunluktaki dönemle karşılaştırılır. Çubuklar okuma, görsel, geometri ve renk sorularındaki doğru oranını gösterir. Sayılar doğru / soru ve odak dakikasıdır. — işareti veri olmadığını gösterir.</p><small>Öneri, seçili seviyedeki tüm bekleyen tekrarları ve son çalışmaların dağılımını dikkate alır.</small>
 <button class="btn btn-ghost" onclick="window.print()">Raporu yazdır / PDF kaydet</button></section>
-<details id="teacher" class="lesson"><summary>Öğretmen paneli · Sınıf ve öğrenci özeti</summary>
+<details id="pairs" class="lesson"><summary>Öğretmen ve öğrenci bağlantısı · Canlı sınıf takibi</summary>
+<p>Etkin bağlantıda yalnız seçilen seviyenin son 7 günlük doğru ve soru sayıları ile odak dakikaları görünür. İlk gün, onay gününün tamamıdır. Paylaşım 90 gün sürer. İki taraf da bağlantıyı kaldırabilir.</p>
+<p>Öğretmen hesabının kimliğini sistem doğrulamaz. Kodları özel olarak paylaşın. Öğrenciler, daveti öğretmeni ve velisiyle birlikte kontrol etmelidir.</p>
+<details><summary>Öğretmen · Bireysel davet oluştur</summary><p>Önce sayfanın üst kısmından seviyeyi seçin. Her öğrenci için ayrı bir kod belirleyin. Ad veya okul numarası kullanmayın. Davet ve onay kodu 24 saat geçerlidir.</p>
+<label>Sınıf kodu <input id="pairRoom" maxlength="16" placeholder="5A" autocomplete="off"></label>
+<label>Öğrenci kodu <input id="pairCode" maxlength="16" placeholder="K12" autocomplete="off"></label>
+<button class="btn btn-primary" id="newPair">Davet oluştur</button></details>
+<details><summary>Öğrenci ve veli · Daveti incele</summary><p>Öğretmeninden aldığın daveti yapıştır. Sınıf ve kod doğruysa paylaşımı kabul et. Açılan onay kodunu öğretmenine ilet.</p>
+<label>Davet kodu <input id="pairToken" autocomplete="off" maxlength="36"></label><button class="btn btn-primary" id="joinPair">Daveti kontrol et</button></details>
+<p>Panel açıkken yaklaşık her dakika yenilenir. Sonuçlar öğrenci hesabından eşitlenen çalışmalara dayanır.</p>
+<button class="btn btn-ghost" id="reloadPairs">Şimdi yenile</button><span role="status" id="pairMsg"></span><div id="pairList"></div></details>
+<details id="teacher" class="lesson"><summary>Dosyayla sınıf özeti · Çevrim dışı aktarım</summary>
 <p>Öğrenci · Öğretmeninin verdiği sınıf içi kodu kullan. Adını yazma. Dosyada kod, tarih, seviye, son 7 günün doğru ve soru sayıları ile odak dakikası yer alır. Otomatik gönderim yapılmaz.</p>
 <label>Kod <input id="alias" maxlength="16" autocomplete="off" placeholder="K12"></label> <button class="btn btn-primary" id="downloadSummary">Özetimi indir</button><p id="shareNote" role="status"></p>
 <p>Öğretmen · Tek sınıf için aynı bitiş tarihli ve aynı seviyedeki JSON özetlerini seçin. Her öğrenciye ayrı kod verin. Aynı kod tekrar gelirse son dosya kullanılır. Paylaşılan sonuçlar öğrenci beyanıdır.</p>
@@ -1044,6 +1059,90 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
         [0,1,2].includes(r.level)&&Number.isInteger(r.minutes)&&r.minutes>=0&&r.minutes<=10080&&
         Array.isArray(r.skills)&&r.skills.length===4&&r.skills.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(x=>Number.isInteger(x)&&x>=0&&x<=10000)&&pair[0]<=pair[1]);
     }
+    const notice=get('pairMsg');
+    let pairBusy=false;
+    const grades=['1–3','4–6','7+'];
+    async function callPair(op,params={}){
+      const uid=member;
+      if(!uid||!sb)throw Error();
+      const {data,error}=await sb.rpc('kr_studio_link',{op,...params});
+      if(error||uid!==member)throw error||Error();
+      return data;
+    }
+    async function pairing(task){
+      if(pairBusy)return;
+      pairBusy=true;notice.textContent='Kontrol ediliyor…';
+      try{notice.textContent=await task()||'Bağlantılar güncel.'}
+      catch(e){notice.textContent=e?.code==='23505'?'Bu kod sınıfta kullanılıyor veya bu seviyede zaten eşleştiniz.':'İşlem tamamlanamadı. Kodu, davet süresini ve bağlantını kontrol et.'}
+      finally{pairBusy=false}
+    }
+    function field(parent,tag,text){
+      const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+    }
+    async function refreshPairs(){
+      const list=await callPair('list');
+      const root=get('pairList');root.replaceChildren();
+      if(!list.length)field(root,'p','Henüz bağlantı yok.');
+      const rooms=new Map();
+      for(const r of list){
+        const key=(r.mentor?'Sınıfım':'Paylaşımlarım')+' · '+r.room+' · '+grades[r.level]+'. sınıf';
+        if(!rooms.has(key))rooms.set(key,[]);
+        rooms.get(key).push(r);
+      }
+      for(const [key,group] of rooms){
+        const area=field(root,'section','');
+        field(area,'strong',key);
+        const sums=[[0,0],[0,0],[0,0],[0,0]];let mins=0,num=0;
+        for(const r of group){
+          const card=field(area,'div','');card.className='pairCard';
+          const end=new Date(r.expires).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',dateStyle:'short',timeStyle:'short'});
+          field(card,'strong',r.alias+' · '+(r.active?'Etkin':'Onay bekliyor')+' · Bitiş '+end);
+          if(r.invite){
+            const code=field(card,'input','');code.readOnly=true;code.value=r.invite;code.setAttribute('aria-label','Tek kullanımlık davet');
+            const copy=field(card,'button','Daveti kopyala');copy.className='btn btn-primary';copy.onclick=async()=>{
+              try{await navigator.clipboard.writeText(r.invite);notice.textContent='Kopyalandı. Yalnız ilgili öğrenci veya velisine iletin.'}catch{code.select();notice.textContent='Seçili kodu kopyalayın.'}
+            };
+          }else if(!r.active&&r.mentor){
+            const pin=field(card,'input','');pin.placeholder='12 karakterli onay kodu';pin.maxLength=12;pin.autocomplete='off';pin.setAttribute('aria-label',r.alias+' onay kodu');
+            const accept=field(card,'button','Öğrenciyi doğrula');accept.className='btn btn-emerald';
+            accept.onclick=()=>pairing(async()=>{await callPair('verify',{token:r.id,nick:pin.value.trim()});await refreshPairs();return 'Bağlantı etkin.'});
+          }else if(!r.active){
+            field(card,'p','Bu onay kodunu yalnız daveti veren öğretmenine özel olarak ilet.');field(card,'code',r.proof);
+          }else if(r.mentor){
+            num++;
+            const scores=r.scores||{};
+            const cells=['read','visual','geo','color'].map((kind,i)=>{
+              const [a,b]=scores[kind]||[0,0];sums[i][0]+=a;sums[i][1]+=b;
+              return ['Okuma','Şekil','Geometri','Renk'][i]+' '+(b?a+'/'+b:'—');
+            });
+            const focus=scores.focus?.[0]||0;mins+=focus;
+            field(card,'p',r.since+' itibarıyla · '+cells.join(' · ')+' · '+focus+' dk');
+          }else field(card,'p','Bu seviyedeki son 7 günün özetini paylaşıyorsun. Başlangıç '+r.since+'.');
+          const remove=field(card,'button',r.active?'Bağlantıyı kaldır':'Daveti iptal et');remove.className='btn btn-ghost';
+          remove.onclick=()=>{if(confirm('Bu eşleştirme sona ersin mi? Kişisel çalışma kayıtları korunur.'))pairing(async()=>{await callPair('remove',{token:r.id});await refreshPairs();return 'Erişim sona erdi.'})};
+        }
+        if(num)field(area,'p',num+' etkin öğrenci · Sınıf toplamı · '+sums.map(([a,b],i)=>['Okuma','Şekil','Geometri','Renk'][i]+' '+(b?a+'/'+b:'—')).join(' · ')+' · '+mins+' dk');
+      }
+    }
+    get('newPair').onclick=()=>pairing(async()=>{
+      const grp=get('pairRoom').value.trim(),nick=get('pairCode').value.trim();
+      if(!/^[A-Za-z0-9_-]{1,16}$/.test(grp)||!/^[A-Za-z0-9_-]{2,16}$/.test(nick))return 'Sınıf ve öğrenci kodunda harf, rakam, alt çizgi veya tire kullanın. Örneğin 5A ve K12.';
+      await callPair('create',{grp,nick,lvl:level});get('pairCode').value='';await refreshPairs();return 'Davet hazır. İki aşamayı 24 saat içinde tamamlayın.';
+    });
+    get('joinPair').onclick=()=>pairing(async()=>{
+      const token=get('pairToken').value.trim();
+      const info=await callPair('inspect',{token});
+      if(!confirm(info.room+' / '+info.alias+' · '+grades[info.level]+'. sınıf. Daveti veren hesabın öğretmenine ait olduğunu doğruladın mı? Öğretmenin onayından itibaren 90 gün boyunca bu seviyenin son 7 günlük doğru ve soru sayıları ile odak dakikaları paylaşılır. İlk günün tamamı dahildir. İstediğin zaman durdurabilirsin. Kabul ediyor musun?'))return 'Paylaşım başlatılmadı.';
+      await callPair('join',{token});get('pairToken').value='';await refreshPairs();return 'Aşağıdaki onay kodunu öğretmenine özel olarak ilet.';
+    });
+    get('openPairs').onclick=()=>{document.querySelector('[data-tab="bilsem"]').click();get('pairs').open=true;get('pairs').scrollIntoView()};
+    function updatePairs(){
+      if(member&&get('pairs').open&&!document.hidden&&!(document.activeElement?.tagName==='INPUT'&&get('pairList').contains(document.activeElement)))pairing(refreshPairs);
+    }
+    get('pairs').ontoggle=()=>{if(get('pairs').open)updatePairs();else get('pairList').replaceChildren()};
+    get('reloadPairs').onclick=()=>pairing(refreshPairs);
+    setInterval(updatePairs,60000);
+    document.addEventListener('visibilitychange',updatePairs);
     const roster=new Map();
     function showRoster(){
       const box=get('roster');box.replaceChildren();
