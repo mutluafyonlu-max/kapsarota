@@ -80,6 +80,10 @@
 #familyReport td,#familyReport th{text-align:left;padding:8px 4px;border-bottom:1px solid #475569}
 #familyReport th{color:#fde68a}#passage{line-height:1.85}
 @media print{#familyReport,#familyReport *{color:black!important;background:white!important}#familyReport{break-inside:avoid}#growth{break-inside:avoid}.live-strip,#sessionSummary,#tab-bilsem>div:first-child{display:none!important}#tab-bilsem #familyReport small{display:block!important}#tab-bilsem{border:0;padding:0}}
+summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px}#geometry:fullscreen,#geometry.wide{background:#0b172f;overflow:auto;display:flex;align-items:center;justify-content:safe center;padding:24px;margin:0}#geometry.wide{position:fixed;inset:0;z-index:9999}
+#geoFig{width:min(210px,65vw);align-self:center;color:#7dd3fc}#geoFig svg{width:100%;max-height:29vh}#geoBtns{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}#geoBtns button{flex-direction:column}#geoBtns svg{height:52px;width:54px}#teacher[open]{display:block}#teacher>*{margin:12px 0}#teacher input,#storyFind{max-width:100%;box-sizing:border-box;padding:10px;border-radius:8px;background:#10172d;color:white;border:1px solid #64748b}#roster{overflow:auto}#roster table{width:100%;text-align:left}#roster td,#roster th{padding:9px;border-bottom:1px solid #64748b}#periods{width:100%;display:grid;gap:12px}.windowReport{padding:10px;border:1px solid #475569;border-radius:12px}.windowReport .trend{grid-template-columns:60px 1fr auto}
+@media(max-width:600px){.btn,.tab-btn{min-height:44px}.lesson,.panel{min-width:0;overflow-wrap:anywhere}#geoBtns{grid-template-columns:repeat(2,minmax(0,1fr))}#guide{padding:9px}.windowReport{font-size:12px}.windowReport .trend{grid-template-columns:54px minmax(15px,1fr) auto}}
+@media print{#geometry,#teacher{display:none!important}#familyReport{font-size:11px;gap:6px}#periods{gap:4px}}
 </style>
 </head>
 <body>
@@ -118,19 +122,19 @@
         <button type="button" id="btnSignUp" class="btn btn-primary" style="flex:1">✨ Ücretsiz Üye Ol</button>
       </div>
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:#cbd5e1">
-        <div>📖 <strong>Okumak:</strong> 106 metin + yanlış kutusu</div>
+        <div>📖 <strong>Okumak:</strong> 500 okuma çalışması + yanlış kutusu</div>
         <div>🧠 <strong>Dikkat Zekâ:</strong> Sayı, renk ve hafıza</div>
         <div>🎯 <strong>Odak:</strong> 18 senaryo + zamanlayıcı</div>
-        <div>💡 <strong>BİLSEM:</strong> 300 görsel soru + veli raporu</div>
+        <div>💡 <strong>BİLSEM:</strong> 300 görsel soru + geometri</div>
       </div>
     </section>
 
     <!-- 4'LÜ PROFESYONEL STÜDYO (GİRİŞ SONRASI AÇILIR) -->
     <main id="studioApp" class="hidden">
-      <section class="lesson" id="daily"><label for="level">Bugün ne çalışalım? · 106 metin ve 300 görsel soru</label>
+      <section class="lesson" id="daily"><label for="level">Bugün ne çalışalım? · 500 okuma çalışması ve 300 görsel soru</label>
 <select id="level"><option>1–3. sınıf · İlk adımlar</option><option>4–6. sınıf · İpucu avı</option><option>7. sınıf ve üzeri · Derin okuma</option></select>
 <div class="choices"><button class="btn btn-primary" id="syncNow">Şimdi eşitle</button><span role="status" id="syncStatus">Bağlantı bekleniyor</span></div><div class="choices" id="missions"></div><span id="advice"></span>
-<div id="guide"><strong>Bir sonraki adımım</strong><p id="reason"></p><button class="btn btn-gold" id="route"></button></div>
+<div id="guide"><details><summary><svg width="42" height="36" viewBox="0 0 48 40" aria-hidden="true" style="vertical-align:middle"><path d="M7 18 5 3 20 9Q42 3 39 27Q35 40 18 37Q7 35 7 18" fill="#39d1bc"/><circle cx="30" cy="16" r="8" fill="white"/><circle cx="32" cy="15" r="4" fill="#122542"/><path d="M38 16 47 20 38 24M4 22Q24 16 24 29Q9 35 4 22" fill="#ffcc65"/></svg> Haftalık yolculuğum</summary><p id="coach"></p><button id="adaptive" class="btn btn-primary">Bana uygun görsel turu aç</button><div id="week"></div><small>★ Bugün · ✓ Tamamlandı. Günler pazartesiden pazara ilerler. Çalışma önerisi son 7 gündeki görsel sorulara göre değişir.</small></details><strong>Bir sonraki adımım</strong><p id="reason"></p><button class="btn btn-gold" id="route"></button></div>
 <details><summary style="cursor:pointer">Rozetlerim · Seçili seviyedeki tüm çalışmalar</summary><div id="badges"></div></details>
 <small id="storageNote">Aynı üyelikle başka cihazda devam edebilirsin. İlk eşitlenen cevap sayılır. Ayrı odak süreleri toplanır. Ortak cihazda yerel kopyayı temizleyip çıkış yap.</small></section>
 <details class="lesson" id="retryPanel"><summary style="cursor:pointer;font-weight:800">Yanlış kutum · <span id="reviewCount"></span></summary>
@@ -154,7 +158,7 @@
             <button type="button" id="rsvpStop" class="btn btn-ghost">⏹ Durdur</button>
           </div>
         </div>
-        <div class="lesson"><label for="story">Bugün hangi hikâyeyi okumak istersin?</label><select id="story"></select><button class="btn btn-primary" id="openWorkshop">Okuma atölyesi · 3 soruyla derinleş</button><p id="passage"></p></div><div id="rsvpDisplay" class="rsvp-box">Başlat’a basarak hızlı okuma seansını başlatın</div>
+        <div class="lesson"><label for="story">Bugün hangi hikâyeyi okumak istersin?</label><small>106 metin ve 394 kısa uygulama · Seçili seviyeye göre listelenir.</small><label for="storyFind">Konu bul</label><input id="storyFind" type="search" placeholder="Örneğin köprü, yüzde, kuş"><button class="btn btn-ghost" id="findNext">Sonraki eşleşme</button><span id="matches"></span><select id="story"></select><button class="btn btn-primary" id="openWorkshop">Okuma atölyesi · 3 soruyla derinleş</button><p id="passage"></p></div><div id="rsvpDisplay" class="rsvp-box">Başlat’a basarak hızlı okuma seansını başlatın</div>
         <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)">
           <span id="rsvpProg">İlerleme: 0 / 0 kelime</span>
           <span>Olayı anlatmak zorlaştıysa hızı biraz düşür.</span>
@@ -228,13 +232,21 @@
           <div>⏱️ Odak Oturumu: <strong id="sumPom" style="color:#f472b6">0 dk</strong></div>
           <div><span id="sumTitle"></span> · Anlama <strong id="sumRead">—</strong></div><div>Mantık <strong id="sumLogic">—</strong></div><div style="grid-column:1/-1">Görsel tur <strong id="sumVisual">—</strong> · Yukarıdaki özet bu oturuma aittir. Bugün hangi yöntem işine yaradı?</div>
         </div>
-        <section class="lesson" id="familyReport">
+        <section class="lesson" id="geometry"><div class="choices"><strong>Geometri laboratuvarı</strong><button class="btn btn-ghost" id="expand">Tam ekran</button></div>
+<p id="geoQ"></p><div id="geoFig"></div><div id="geoBtns" class="choices"></div><span role="status" id="geoNote"></span><div class="choices"><button class="btn btn-ghost" id="geoPrev">← Geri</button><button class="btn btn-gold" id="geoNext">İleri →</button></div></section>
+<section class="lesson" id="familyReport">
 <strong style="font-size:19px">Öğrenci ve veli gelişim raporu</strong><span id="period"></span><p id="totals"></p>
 <table><thead><tr><th>Beceri</th><th>Doğru / soru</th><th>Oran</th></tr></thead><tbody id="skillRows"></tbody></table>
 <small>Son 7 çalışma gününde her metin ve görsel soru için günün ilk kaydı kullanılır. Dört sorudan az olduğunda yalnız sayı gösterilir. Bu özet bir yetenek testi değildir.</small>
-<strong>Evde 5 dakika</strong><p id="family"></p><p id="reflection"></p><small>Öneri, seçili seviyedeki tüm bekleyen tekrarları ve son çalışmaların dağılımını dikkate alır.</small>
+<strong>Evde 5 dakika</strong><p id="family"></p><p id="reflection"></p><strong>Haftalık ve aylık karşılaştırma</strong><div id="periods"></div><p>Bugün dahil son 7 ve 30 gün, önceki eşit uzunluktaki dönemle karşılaştırılır. Çubuklar okuma, görsel, geometri ve renk sorularındaki doğru oranını gösterir. Sayılar doğru / soru ve odak dakikasıdır. — işareti veri olmadığını gösterir.</p><small>Öneri, seçili seviyedeki tüm bekleyen tekrarları ve son çalışmaların dağılımını dikkate alır.</small>
 <button class="btn btn-ghost" onclick="window.print()">Raporu yazdır / PDF kaydet</button></section>
-<div class="lesson" id="growth"><strong>Son 7 çalışma günüm · Seçili seviye</strong><span>5×5 kişisel rekorum · <b id="gridBest">—</b></span><p>Okuma, görsel sorular ve ilk renk turu için günün ilk sonuçları. Çubuklar doğru oranını gösterir. Soru sayısı ve türü günden güne değişebilir.</p><div id="chart" style="width:100%"></div><button class="btn btn-ghost" id="erase">Yerel kopyayı temizle ve bu cihazdan çık</button></div>
+<details id="teacher" class="lesson"><summary>Öğretmen paneli · Sınıf ve öğrenci özeti</summary>
+<p>Öğrenci · Öğretmeninin verdiği sınıf içi kodu kullan. Adını yazma. Dosyada kod, tarih, seviye, son 7 günün doğru ve soru sayıları ile odak dakikası yer alır. Otomatik gönderim yapılmaz.</p>
+<label>Kod <input id="alias" maxlength="16" autocomplete="off" placeholder="K12"></label> <button class="btn btn-primary" id="downloadSummary">Özetimi indir</button><p id="shareNote" role="status"></p>
+<p>Öğretmen · Tek sınıf için aynı bitiş tarihli ve aynı seviyedeki JSON özetlerini seçin. Her öğrenciye ayrı kod verin. Aynı kod tekrar gelirse son dosya kullanılır. Paylaşılan sonuçlar öğrenci beyanıdır.</p>
+<label>Dosyaları seç <input type="file" id="files" multiple accept=".json"></label><p id="classCount"></p><p id="fileNote" role="status"></p><div id="roster"></div>
+<p>Doğru / soru · Dk = odak dakikası. Liste bu sekmede kalır. Başka sınıfa geçmeden temizleyin.</p><button class="btn btn-ghost" id="clearList">Listeyi temizle</button></details>
+<div class="lesson" id="growth"><strong>Son 7 çalışma günüm · Seçili seviye</strong><span>5×5 kişisel rekorum · <b id="gridBest">—</b></span><p>Okuma, görsel sorular, geometri ve ilk renk turu için günün ilk sonuçları. Çubuklar doğru oranını gösterir. Soru sayısı ve türü günden güne değişebilir.</p><div id="chart" style="width:100%"></div><button class="btn btn-ghost" id="erase">Yerel kopyayı temizle ve bu cihazdan çık</button></div>
 <div class="choices"><strong id="round"></strong><button class="btn btn-ghost" id="prevTour">← Önceki tur</button><button class="btn btn-primary" id="nextTour">Sonraki tur →</button></div>
 <div class="lesson" id="visual"></div>
 <div class="lesson" id="logic"></div>
@@ -496,7 +508,64 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       groups[Math.floor(i/2)].push(id);
       stories.push(['Atölye · '+title,body,...[a,b,c].map((q,j)=>options(...q,i*3+j)),task]);
     });
-    const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+    // Stable IDs: append to preserve previously synced attempts.
+    const projects=[
+      ['Kuş gözlemi','kuş çizimi','dürbün','bahçe','kanat biçimi','Kuşlar yaklaşınca uçtu.','Uzaktan sessizce izledik.'],
+      ['Masal saati','masal kartı','kukla','kitaplık','kahramanın seçimi','Arka sıradakiler kuklayı göremedi.','Sahneyi biraz yükselttik.'],
+      ['Tohum takası','tohum paketi','büyüteç','sera','ekim tarihi','İki tohum birbirine çok benziyordu.','Paketlere ad ve tarih yazdık.'],
+      ['Kıyı temizliği','gözlem notu','çöp maşası','sahil','atık türü','Aynı bölgeyi iki kez saydık.','Haritada biten yerleri boyadık.'],
+      ['Gölge tiyatrosu','sahne taslağı','fener','sahne','ışığın yönü','Kahramanın gölgesi perdeye sığmadı.','Figürü perdeye yaklaştırdık.'],
+      ['Robot günü','komut kartı','tablet','kodlama odası','dönüş yönü','Robot her seferinde duvara yöneldi.','Sağ ve sol komutlarını kontrol ettik.'],
+      ['Mahalle tarihi','anı kartı','ses kayıt cihazı','müze','anlatıcının anısı','Bir konuğumuz ses kaydı istemedi.','İzin verdiği bölümü deftere yazdık.'],
+      ['Spor şenliği','parkur krokisi','kronometre','spor salonu','bitiş süresi','İki grup aynı anda koşmaya başladı.','Başlangıçları farklı saatlere aldık.'],
+      ['Sessiz sinema','hareket kartı','kum saati','çok amaçlı salon','beden dili','İlk oyunda kimse ne yapacağını anlamadı.','Bir örnek tur gösterdik.'],
+      ['Gökyüzü gecesi','yıldız haritası','teleskop','gözlem terası','gözlem saati','Bulutlar gökyüzünü kapladı.','Eski gözlemleri içeride karşılaştırdık.'],
+      ['Okul gazetesi','haber taslağı','fotoğraf makinesi','basın odası','bilginin kaynağı','İki haber farklı tarih veriyordu.','İlk duyuruyu bulup kontrol ettik.'],
+      ['Köprü deneyi','köprü çizimi','cetvel','fen odası','taşınan yük','İlk köprü ortadan büküldü.','Ortaya bir destek koyduk.'],
+      ['Renk sergisi','renk örneği','fırça','resim atölyesi','renk tonu','Etiketler uzaktan okunmadı.','Harfleri büyüttük.'],
+      ['Su günlüğü','ölçüm kartı','ölçü kabı','laboratuvar','su miktarı','Bazıları litre, bazıları mililitre yazmıştı.','Bütün ölçüleri mililitreye çevirdik.'],
+      ['Bisiklet rotası','rota haritası','pusula','okul avlusu','yol uzunluğu','Yolun bir bölümünde çalışma vardı.','Öğretmenimizle güvenli bir yol seçtik.'],
+      ['Ses avı','ses haritası','kulaklık','müzik odası','sesin kaynağı','Kayıtta rüzgârdan başka ses duyulmadı.','Mikrofonu rüzgârdan koruduk.'],
+      ['Sıfır atık','ayırma kartı','terazi','geri dönüşüm köşesi','malzeme türü','Kutular karıştırılıyordu.','Her kutuya bir örnek resmi ekledik.'],
+      ['Geometri pazarı','şekil kartı','gönye','matematik sınıfı','köşe sayısı','Bazı şekiller dönünce tanınmadı.','Aynı şekli farklı yönlerde gösterdik.'],
+      ['Dostluk haftası','davet kartı','renkli kalem','rehberlik odası','davet cümlesi','Yeni gelenler oyunları bilmiyordu.','Her oyunun başına bir anlatıcı koyduk.'],
+      ['Erişilebilir okul','yön levhası','şerit metre','giriş katı','geçiş genişliği','Çantalar koridoru daraltmıştı.','Çantaları raflara taşıdık.']
+    ];
+    const kinds=['Eşya','Olay sırası','Davet','Sayma','Çözüm','Dinleme','Başlık','Zaman','İş bölümü','Kaynak','Düzeltme','Yönerge','Özet','Bütçe','Örneklem','Karşılaştırma','Kanıt','Öncelik','Yüzde','Eleştiri'];
+    for(let j=0;j<20;j++)for(let i=0;i<20;i++){
+      if(i===19&&j%3===0&&j<18)continue;
+      const [title,obj,tool,place,detail,issue,fix]=projects[i];
+      const n=i+3,m=i%4+2,h=9+i%4,minute=10+i,team=['Ada','Can','Nil','Efe','İpek'][i%5];
+      const time=x=>h+'.'+String(minute+x).padStart(2,'0');
+      const [other,alt,distractor]=projects[(i+7)%20];
+      const [body,q,a,b,c,why]=[
+        ['Bugün “'+title+'” günü. Çantamı açtım. İçinde defter ve '+tool+' vardı. Defteri masaya bıraktım. Çantamda tek eşya kaldı.','Çantada ne kaldı?',tool,'defter',distractor,'Başta iki eşya vardı. Defteri çıkarınca öteki kaldı.'],
+        ['Önce kapıya “'+title+'” yazdık. Sonra '+team+' bir '+obj+' getirdi. En son hepimiz el salladık.','İkinci olay hangisi?',obj+' geldi','Kapıya yazı yazıldı','El salladık','“Sonra” sözcüğünün arkasındaki işi bul.'],
+        ['Bir zarf buldum. Kartta “'+title+'” yazıyordu. Altında iki satır vardı. Yer: '+place+'. Saat: '+time(0)+'. Saati defterime yazdım. Gideceğim yeri de çizdim.','Kartta yer olarak ne yazıyor?',place,projects[(i+1)%20][3],projects[(i+2)%20][3],'Yer satırını oku. Saat satırı ne zaman gideceğini anlatır.'],
+        ['“'+title+'” masasında '+n+' tane '+obj+' vardı. Küçük grup için '+m+' tane daha hazırladık. Hiçbirini dağıtmadan saydık.','Şimdi kaç tane var?',n+m,n,n+m+1,'Yeni hazırlananları ekle. '+n+' + '+m+' = '+(n+m)+'.'],
+        ['Bugünkü çalışmanın adı “'+title+'” idi. '+issue+' Önce durup düşündük. '+fix+' Günlüğüme bir yıldız çizdim.','Ekip hangi yolu denedi?',fix,projects[(i+3)%20][6],'Etkinliği iptal ettik.','Düşündükten sonra yapılan işi bul. Yıldız, günlüğe eklenen son işaret.'],
+        ['“'+title+'” bitince '+team+' bana bir şey anlatmak istedi. Elimde bir '+obj+' vardı. Onu masaya bıraktım. “Seni dinliyorum,” dedim. Konuşması bittiğinde bir soru sordum.','Soruyu ne zaman sordum?','Arkadaşım sözünü bitirince','Kartı masaya bırakmadan','Etkinlik başlamadan','Son cümledeki “bittiğinde” zaman ipucu veriyor.'],
+        ['Dosyanın kapağı düştü. İçeride bir '+obj+' ve kenara iliştirilmiş bir not bulduk. Notta “'+detail+' mutlaka belirtilecek” yazıyordu. Aynı rafta üç kapak vardı.','Hangi başlık iki ipucuna da uyuyor?',title,other,projects[(i+8)%20][0],'Ürün ile notu birlikte düşün. Tek bir sözcük yerine iki ipucunu eşleştir.'],
+        ['“'+title+'” buluşması '+time(20)+' için duyuruldu. '+team+' hazırlığa '+time(0)+' saatinde başladı. İlk '+m+' dakika araçları aradı. Ardından on dakika boyunca masayı hazırladı.','Buluşmaya kaç dakika kaldı?',10-m,10,20-m,'Toplam 20 dakikadan önce '+m+', sonra 10 dakika çıkar.'],
+        ['“'+title+'” için üç görev var. Bir kişi '+obj+' hazırlayacak, biri süre tutacak, biri de sunacak. '+team+' sunumu seçti. Deniz süreyi takip etmeyi üstlendi. Herkes yalnız bir iş yapacak.','Geriye hangi görev kaldı?',obj+' hazırlamak','Sunmak','Süre tutmak','İsimlerin yanına seçtikleri işleri yaz. Listede işaretlenmeyen görev senin.'],
+        ['“'+title+'” afişinde yer olarak '+place+' yazıyor. Dün bir arkadaşım yerin değişeceğini duymuş. Bugün düzenleyici öğretmen, eski afişin karışıklık yarattığını ve son yer bilgisini imzalı duyuruya yazdığını söyledi.','Yola çıkmadan hangi kaynağa bakarsın?','Son imzalı duyuruya','Eski afişe','Dünkü söylentiye','Hem tarih hem bilgiyi veren kişi önemli. Son duyuru doğrudan düzenleyiciden geliyor.'],
+        ['“'+title+'” için hazırladığımız taslakta “Herkes yanına '+tool+' getirsin” yazıyordu. Oysa okul her gruba bir tane sağlayacaktı. Öğretmen metinde yalnız araç gereç cümlesini düzeltmemizi istedi.','Hangi değişiklik yeterli?','Her gruba okul bir '+tool+' verecek.','Herkes iki tane getirsin.','Buluşma yeri değişti.','Yeni cümle aracın kimden geleceğini ve sayısını açıklamalı.'],
+        ['“'+title+'” dosyasına girecek her '+obj+' için kural şu. Önce tarih yaz. Ardından “'+detail+'” bölümünü doldur. Son olarak bir arkadaşına kontrol ettir. '+team+' tarih yazdıktan hemen sonra kâğıdı arkadaşına verdi.','Hangi adımı atladı?',detail+' bölümünü doldurma','Tarih yazma','Arkadaşına gösterme','Yönergede “ardından” sözcüğüyle başlayan bölümü yeniden oku.'],
+        ['“'+title+'” çalışmasında bir aksilik yaşadık. '+issue+' İki öneriyi tartıştık. '+fix+' Sonucu gelecek hafta aynı koşullarda yeniden gözlemleyeceğiz.','Hangisi doğru bir özet?','Bir çözüm denendi, etkisi izlenecek.','Sorunun sonsuza kadar çözüldüğü kanıtlandı.','Hiçbir öneri uygulanmadı.','Son cümle gelecek zaman taşıyor. Uygulama var ama sonucu henüz bilinmiyor.'],
+        ['“'+title+'” için '+n+' adet '+obj+' basılacak. Bir baskı '+m+' lira. Toplu siparişte toplam ücretten 2 lira düşülüyor. Teslim ücretsiz. Ekip '+(n*m+3)+' lira ayırdı.','Ödeme sonrasında kaç lira kalır?',5,3,1,'Baskı '+n*m+' lira tutuyor. İndirimden sonra '+(n*m-2)+' lira ödenir.'],
+        ['“'+title+'” programını yalnız son oturuma kadar kalan '+(n+12)+' kişiye sorduk. Yanıt verenlerin '+n+' tanesi “'+detail+' konusuna daha çok zaman ayrılmalı” dedi. Erken ayrılanlarla görüşülmedi.','Hangi ifade veriyi aşmaz?','Görüşülen grupta '+n+' kişi ek süre istedi.','Tüm öğrenciler ek süre istedi.','Erken ayrılanlar süreyi yeterli buldu.','Görüşülmeyen kişilerin fikri bilinmiyor. Sonucu yanıt veren grupla sınırla.'],
+        ['“'+title+'” sırasında ilk ekip '+n+' dakikada '+n+' adet '+obj+' hazırladı. İkinci ekip '+(n*2)+' dakikada '+(n+2)+' adet hazırladı. Ekipler eşit büyüklükteydi. Ürünler henüz değerlendirilmedi.','Dakika başına hangi ekip daha fazla üretti?','İlk ekip','İkinci ekip','İkisi eşit','İlk ekip dakikada bir ürün yaptı. İkinci ekipte '+(n+2)+' sayısı '+(2*n)+' değerinden küçük. Kaliteyi bu bilgilerle ölçemeyiz.'],
+        ['“'+title+'” çalışmasına ilişkin notta şu iki cümle var. “'+issue+'” ve “'+fix+'” Editör bunların arkasına “Herkes bu karardan memnun kaldı” yazdı. Ancak notlarda görüşme ya da oylama sonucu bulunmuyor.','Hangi ek bilgi son cümleyi sınar?','Tüm katılımcıların karar hakkındaki yanıtları','Masadaki '+obj+' sayısı','Toplantının başlangıç saati','Memnuniyet iddiası katılımcıların görüşünü gerektirir. Sessiz kalmak tek başına onay göstermez.'],
+        ['“'+title+'” raporu yarın teslim edilecek. Rapora bir '+obj+' ve “'+detail+'” açıklaması eklemek zorunlu. Çizimlerin renkli olması isteğe bağlı. Ekip açıklamayı henüz yazmadı ve elinde yalnız '+(m+4)+' dakika kaldı.','Önce ne yapılmalı?','Zorunlu açıklamayı tamamlamak','Renk paletini genişletmek','İkinci kapak tasarlamak','Zaman sınırlıysa zorunlu ölçütleri isteğe bağlı ayrıntılardan ayır.'],
+        ['“'+title+'” sergisine sunulan '+(5*n)+' adet '+obj+' incelendi. Tam '+n+' tanesinde “'+detail+'” bilgisi eksikti. Bu kayıtlar düzeltme için geri gönderildi. Başka eksik bulunmadı.','İlk kontrolde yüzde kaçı eksiksizdi?','%80','%20','%60','Eksik oranı '+n+'/'+(5*n)+' yani beşte bir. Kalan beşte dört yüzde 80 eder.'],
+        ['“'+title+'” için hazırlanan yeni yönergede “'+detail+'” bölümü örnekle açıklandı. İlk hafta '+(n+5)+' eksik kayıt varken ikinci hafta '+n+' eksik kayıt vardı. İkinci hafta toplam başvuru sayısı da azaldı. Yazar, yeni yönergenin hata oranını kesin düşürdüğünü öne sürdü.','Önce hangi veriler istenmeli?','İki haftanın toplam başvuru sayıları','Yalnızca eksik kayıtların rengi','Yazarın kaç yıldır çalıştığı','Eksik sayısı azalsa da toplam daha hızlı azalabilir. Önce iki oranı hesapla, ardından diğer etkenleri incele.']
+      ][j];
+      const id=stories.length;
+      stories.push([title+' · '+kinds[j],body,options(q,String(a),String(b),String(c),why,id+j*2),'Yanıtını destekleyen sözü veya sayıyı bul. Bir ayrıntıyı değiştirirsen cevap nasıl değişir?']);
+      groups[j<6?0:j<13?1:2].push(id);
+    }
+    const clockTR=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'});
+    const day=()=>clockTR.format(new Date());
     let historyData={},level=0,selected=0,tour=0;
     let confirming=[],firstPull=true,syncing=false,queued=false,dirtyLevel=false,syncTimer,revision=0;
     const minutes=rows=>rows.reduce((s,r)=>s+(r.kind==='focus'?r.points:0),0);
@@ -507,7 +576,7 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
     }
     function validResult(item,r){
       return r && /^\d{4}-\d\d-\d\d$/.test(r.date)&&[0,1,2].includes(r.level)&&
-        ['read','visual','color','focus','grid','retry'].includes(r.kind)&&
+        ['read','visual','color','focus','grid','retry','geo'].includes(r.kind)&&
         item===[r.date,r.level,r.kind,r.id].join('.')&&item.length<=100&&
         Number.isInteger(r.points)&&Number.isInteger(r.total)&&r.points>=0&&
         (r.kind==='retry'?r.total===0&&r.points===0&&typeof r.id==='string':r.kind==='grid'?Number.isFinite(r.seconds)&&r.seconds>=0&&r.total===0&&r.points===0:r.kind==='focus'?r.total===0&&r.points<=1440:r.total>0&&r.total<=8&&r.points<=r.total);
@@ -664,6 +733,7 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       });
       const pending=skills.filter(x=>x.waiting).sort((a,b)=>b.waiting-a.waiting);
       const target=pending[0]||skills.slice().sort((a,b)=>a.total-b.total)[0];
+      showWeek(all,target);
       const [name,tip,home]=areas[target.i];
       const medals=[
         [new Set(all.filter(r=>r.kind==='read').map(r=>r.id)).size,3,'Kitap kaşifi','farklı metin'],
@@ -716,12 +786,12 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       get('reflection').textContent=count('retry')?'“İkinci denemende neyi farklı yaptın?” diye sorun.':'“Bugün en çok hangi adımda düşündün?” diye sorun.';
     }
     get('openWorkshop').onclick=()=>{
-      const list=groups[level],ids=list.filter(n=>n>=100),done=new Set(records().filter(r=>r.kind==='read').map(r=>r.id));
+      const list=groups[level],ids=list.filter(n=>n>=100&&n<106),done=new Set(records().filter(r=>r.kind==='read').map(r=>r.id));
       const id=ids.find(n=>!done.has(n))??ids[(ids.indexOf(selected)+1)%ids.length];
       get('story').selectedIndex=list.indexOf(id);loadStory();get('passage').scrollIntoView();
     };
     function renderStats(){
-      const all=records(),today=all.filter(x=>x.date===day());
+      const all=records(),dateNow=day(),today=all.filter(x=>x.date===dateNow);
       const read=today.filter(x=>x.kind==='read').length, visual=today.filter(x=>x.kind==='visual').length;
       const mins=minutes(today);
       const target=[5,15,20][level];
@@ -834,14 +904,187 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       memText.textContent=hits+' / '+targets.size+' doğru. '+(hits<targets.size?'★ kaçırdığın yer, × fazladan seçtiğin kare. ':'Hepsini buldun! ')+(memRound===3?'Toplam '+memHits+' / '+(9+3*level)+'. Hangi yöntem işine yaradı?':'Bir sonraki turda yıldızları hayalî çizgilerle birleştir.');
     }
     get('memGo').onclick=beginMem;get('memHide').onclick=hideMem;get('memCheck').onclick=checkMem;
+    const geoNames=['Eksik parçayı bul','Şekli döndür','Küpü katla'];
+    function geometry(n){
+      const mode=n%3,k=Math.floor(n/3),rot=k%4,idx=(k+mode+level)%(n%3===1?4:3);
+      const svg=(view,body)=>'<svg aria-hidden="true" viewBox="'+view+'" fill="none" stroke="currentColor" stroke-width="2">'+body+'</svg>';
+      const glyph=['<path d="M0 -13 L12 10 H-12 Z"/>','<circle r="11"/>','<rect x="-10" y="-10" width="20" height="20"/>'];
+      let prompt,diagram,choices,why;
+      if(mode===0){
+        const side=level===0?2:3;
+        const val=(x,y)=>(Math.floor(k/4)+x*(1+k%2)+y*(1+Math.floor(k/2)%2))%3;
+        let body='';
+        for(let y=0;y<side;y++)for(let x=0;x<side;x++){
+          const missing=y===side-1&&x===side-1;
+          body+='<g transform="translate('+(24+48*x)+' '+(24+48*y)+')"><rect x="-22" y="-22" width="44" height="44" rx="6" stroke="#536783"/>'+(missing?'<text y="6" text-anchor="middle" fill="white">?</text>':glyph[val(x,y)])+'</g>';
+        }
+        diagram=svg('0 0 '+48*side+' '+48*side,body);
+        const labels=['Üçgen','Daire','Kare'];
+        const key=val(side-1,side-1);
+        choices=[0,1,2].map(d=>svg('-20 -20 40 40',glyph[(key+d)%3])+labels[(key+d)%3]);
+        prompt='Her satırda '+(k%2?'üçgen → kare → daire':'üçgen → daire → kare')+' sırası döngü halinde sürüyor. Son kutu hangisi?';
+        why='Son satırdaki '+labels[val(side-2,side-1)].toLocaleLowerCase('tr')+' şeklinin ardından '+labels[key].toLocaleLowerCase('tr')+' gelir.';
+      }else if(mode===1){
+        const turns=1+(Math.floor(k/4)+level)%3;
+        const arrow=d=>svg('-40 -40 80 80','<g transform="rotate('+90*d+')"><path d="M-18 25 V-24 H-28 L-8 -38 L12 -24 H2 V7 H27 V25 Z" fill="#36b6b0"/><circle cx="17" cy="16" r="5" fill="#ffd679"/></g>');
+        diagram=arrow(rot);prompt='Şekli saat yönünde '+turns+' çeyrek tur döndür. Sarı nokta hangi köşeye gelir?';
+        const pos=['Sağ alt','Sol alt','Sol üst','Sağ üst'];
+        choices=[0,1,2,3].map(d=>arrow(rot+turns+d)+pos[(rot+turns+d)%4]);
+        why='Nokta '+pos[rot].toLocaleLowerCase('tr')+' köşeden başlıyor. '+Array.from({length:turns+1},(_,i)=>pos[(rot+i)%4]).join(' → ')+'.';
+      }else{
+        const coords=[[0,1],[1,1],[2,1],[3,1],[1,0],[1,2]],op=[2,3,0,1,5,4];
+        const labels=Array.from({length:6},(_,i)=>'ABCDEF'[(i+k+level)%6]);
+        const face=(Math.floor(k/2)+level)%6,answer=op[face];
+        diagram=svg('0 0 164 124',coords.map(([x,y],i)=>'<g transform="translate('+(2+x*40)+' '+(2+y*40)+')"><rect width="40" height="40" fill="'+(i===face?'#0f766e':'#172744')+'"/><text x="20" y="26" fill="white" stroke="none" text-anchor="middle" font-size="18">'+labels[i]+'</text></g>').join(''));
+        prompt='Bu açınımı katladığında '+labels[face]+' yüzünün karşısında hangi harf olur?';
+        choices=[labels[answer],...labels.filter((v,i)=>i!==face&&i!==answer).slice(0,2)];
+        why='Ortadaki dört kare yan yüzleri sarar. Karşılıklı çiftler '+[0,1,4].map(i=>labels[i]+'–'+labels[op[i]]).join(', ')+'. Kâğıda çizip katlayarak kontrol et.';
+      }
+      const correct=choices.shift();choices.splice(idx,0,correct);
+      return {prompt,diagram,choices,why,idx};
+    }
+    let currentGeo=0;
+    function showGeo(n){
+      currentGeo=n;
+      const task=geometry(n),box=get('geoBtns');
+      get('geoQ').textContent=geoNames[n%3]+' · '+(n+1)+'/36 · '+task.prompt;
+      get('geoFig').innerHTML=task.diagram;box.replaceChildren();get('geoNote').textContent='';
+      task.choices.forEach((label,i)=>{
+        const b=document.createElement('button');b.className='btn btn-ghost';b.innerHTML=label;box.append(b);
+        b.onclick=()=>{
+          for(const el of box.children)el.disabled=true;
+          box.children[task.idx].className='btn btn-emerald';
+          get('geoNote').textContent=(i===task.idx?'Buldun! ':'Yeşil seçeneği incele. ')+task.why;
+          record('geo',n,Number(i===task.idx),1);
+        };
+      });
+    }
+    get('geoNext').onclick=()=>showGeo((currentGeo+1)%36);
+    get('geoPrev').onclick=()=>showGeo((currentGeo+35)%36);
+    get('expand').onclick=async()=>{
+      const card=get('geometry');
+      if(document.fullscreenElement){await document.exitFullscreen();return}
+      try{await card.requestFullscreen()}catch{card.classList.toggle('wide');get('expand').textContent=card.classList.contains('wide')?'Kapat':'Tam ekran'}
+    };
+    document.addEventListener('fullscreenchange',()=>get('expand').textContent=document.fullscreenElement?'Kapat':'Tam ekran');
+    function calendar(offset){
+      const d=new Date(day()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10);
+    }
+    function spanRows(all,days,back=0){const start=calendar(1-days-back),end=calendar(-back);return all.filter(x=>x.date>=start&&x.date<=end)}
+    const rate=rows=>rows.reduce(([a,b],x)=>[a+(x.total?x.points:0),b+x.total],[0,0]);
+    function showWeek(all,target){
+      const weekday=(new Date(day()).getUTCDay()+6)%7;
+      const days=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+      const labels=['Bir metin çöz','Beş şekil sorusu','Bir renk turu','Bir geometri sorusu','Bir odak oturumu','Yeni bir metin','Bir tekrar veya metin'];
+      const tests=[x=>x.kind==='read',x=>x.kind==='visual',x=>x.kind==='color',x=>x.kind==='geo',x=>x.kind==='focus',x=>x.kind==='read',x=>['retry','read'].includes(x.kind)];
+      const map=get('week');map.replaceChildren();let done=0;
+      days.forEach((label,i)=>{
+        const date=calendar(i-weekday),rows=all.filter(x=>x.date===date);
+        const reached=rows.filter(tests[i]).length>=(i===1?5:1);
+        if(reached)done++;
+        const b=document.createElement('button');b.className='btn '+(reached?'btn-emerald':weekday===i?'btn-gold':'btn-ghost');
+        b.textContent=(reached?'✓ ':weekday===i?'★ ':'')+label+' · '+labels[i];
+        b.onclick=()=>{
+          if(i===6&&reviewList(all).length){get('retryPanel').open=true;get('retryPanel').scrollIntoView();return}
+          const tab=['okumak','bilsem','dikkat','bilsem','odak','okumak','okumak'][i];
+          document.querySelector('[data-tab="'+tab+'"]').click();
+          if(i===4&&!pomTimer)document.querySelector('[data-m="'+[5,15,20][level]+'"]').click();
+          if(i===5)get('openWorkshop').click();
+          get(['story','visual','stroopWord','geometry','pomClock','story','story'][i]).scrollIntoView({block:'center'});
+        };map.append(b);
+      });
+      const last=spanRows(all,7).filter(x=>x.kind==='visual');
+      const [ok,total]=rate(last);
+      get('adaptive').onclick=()=>{
+        const seen=new Set(all.filter(r=>r.kind==='visual').map(r=>r.id));
+        const type=target.i>0?target.i-1:weekday%4;
+        const ids=Array.from({length:100},(_,i)=>level*100+i).filter(n=>mode==='Meydan okuma'||n%4===type);
+        if(mode==='Meydan okuma')ids.reverse();
+        const picks=[...ids.filter(n=>!seen.has(n)),...ids.filter(n=>seen.has(n))].slice(0,mode==='İpuçlu'?3:mode==='Meydan okuma'?8:5);
+        document.querySelector('[data-tab="bilsem"]').click();
+        get('round').textContent=mode+' · '+picks.length+' soru';
+        get('sumVisual').textContent='—';
+        const rows=picks.map(n=>{const row=visualRow(n);if(mode==='İpuçlu')row[0]=areas[type+1][1]+' '+row[0];return row});
+        practice('visual',rows,'sumVisual','Hangi adımda durup düşündün?',null,picks);
+        get('visual').scrollIntoView();
+      };
+      const mode=total<5?'Keşif':ok/total<0.6?'İpuçlu':ok/total>=0.85?'Meydan okuma':'Pekiştirme';
+      get('coach').textContent='Pusula kuşu · '+done+'/7 gün · '+mode+' · Bu haftanın odağı: '+areas[target.i][0]+'. '+(mode==='İpuçlu'?areas[target.i][1]:mode==='Meydan okuma'?'Her cevabın ardından ikinci bir çözüm yolu bul.':'İlk adımını sesli anlat.');
+      get('periods').replaceChildren();
+      for(const size of [7,30]){
+        const section=document.createElement('div');section.className='windowReport';
+        const title=document.createElement('strong');title.textContent='Son '+size+' gün · '+calendar(1-size)+' – '+day();section.append(title);
+        for(let back of [0,size]){
+          const rows=spanRows(all,size,back),[p,t]=rate(rows);
+          const line=document.createElement('div');line.className='trend';
+          const tag=document.createElement('span');tag.textContent=back?'Önceki':'Şimdi';
+          const meter=document.createElement('progress');meter.max=100;meter.value=t?100*p/t:0;meter.setAttribute('aria-label',tag.textContent+' doğru oranı');
+          const note=document.createElement('span');note.textContent=(t?p+'/'+t:'—')+' · '+minutes(rows)+' dk';
+          line.append(tag,meter,note);section.append(line);
+        }
+        get('periods').append(section);
+      }
+    }
+    function exportSummary(alias){
+      const rows=spanRows(records(),7);
+      const skills=['read','visual','geo','color'].map(kind=>rate(rows.filter(x=>x.kind===kind)));
+      return {version:'KR1',alias,day:day(),level,skills,minutes:minutes(rows)};
+    }
+    get('downloadSummary').onclick=()=>{
+      const alias=get('alias').value.trim();
+      if(!/^[A-Za-z0-9_-]{2,16}$/.test(alias)){get('shareNote').textContent='2–16 karakterlik bir kod kullan. Örneğin K12.';return}
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([JSON.stringify(exportSummary(alias))],{type:'application/json'}));
+      link.download='KR-'+alias+'-'+day()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+      get('shareNote').textContent='İndirme başlatıldı. Dosyayı yalnızca öğretmeninle paylaş.';
+    };
+    function safeSummary(r){
+      return r?.version==='KR1'&&typeof r.alias==='string'&&/^[A-Za-z0-9_-]{2,16}$/.test(r.alias)&&
+        typeof r.day==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(r.day)&&r.day<=day()&&
+        [0,1,2].includes(r.level)&&Number.isInteger(r.minutes)&&r.minutes>=0&&r.minutes<=10080&&
+        Array.isArray(r.skills)&&r.skills.length===4&&r.skills.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(x=>Number.isInteger(x)&&x>=0&&x<=10000)&&pair[0]<=pair[1]);
+    }
+    const roster=new Map();
+    function showRoster(){
+      const box=get('roster');box.replaceChildren();
+      const rows=[...roster.values()];
+      if(!rows.length){get('classCount').textContent='Henüz özet eklenmedi.';return}
+      get('classCount').textContent=rows.length+' öğrenci · '+rows[0].day+' bitişli 7 gün · '+['1–3','4–6','7+'][rows[0].level]+'. sınıf grubu';
+      const table=document.createElement('table');
+      function line(parts,head=false){
+        const tr=document.createElement('tr');
+        for(const value of parts){const cell=document.createElement(head?'th':'td');cell.textContent=value;tr.append(cell)}
+        table.append(tr);
+      }
+      line(['Kod','Metin','Şekil','Geometri','Renk','Dk'],true);
+      const sums=Array.from({length:4},()=>[0,0]);let mins=0;
+      for(const r of rows){
+        line([r.alias,...r.skills.map(([a,b],i)=>{sums[i][0]+=a;sums[i][1]+=b;return b?a+'/'+b:'—'}),r.minutes]);mins+=r.minutes;
+      }
+      line(['Toplam',...sums.map(([a,b])=>b?a+'/'+b:'—'),mins],true);box.append(table);
+    }
+    get('files').onchange=async e=>{
+      let rejected=0;
+      for(const file of Array.from(e.target.files)){
+        try{
+          if(file.size>2048)throw Error();
+          const r=JSON.parse(await file.text()),first=roster.values().next().value;
+          if(!safeSummary(r)||first&&(first.day!==r.day||first.level!==r.level))throw Error();
+          roster.set(r.alias.toUpperCase(),r);
+        }catch{rejected++}
+      }
+      e.target.value='';showRoster();get('fileNote').textContent=rejected?'Eklenmeyen dosya: '+rejected+'. Tarih, seviye ve biçimi kontrol et.':'Özetler hazır.';
+    };
+    get('clearList').onclick=()=>{roster.clear();showRoster();get('fileNote').textContent=''};
     function setup(){
+      showGeo(0);
       resetMem();
       for(const id of ['retryText','retryScore','retryBox'])get(id).replaceChildren();
       const list=groups[level],all=records();
       const seed=Math.floor(Date.parse(day())/86400000);
       const next=list.find((_,j)=>!all.some(x=>x.kind==='read'&&x.id===list[(seed+j)%list.length]));
       const index=next===undefined?seed%list.length:(seed+list.indexOf(next))%list.length;
-      get('story').replaceChildren();
+      get('matches').textContent='';get('storyFind').value='';get('story').replaceChildren();
       list.forEach(id=>get('story').add(new Option(stories[id][0],String(id))));
       get('story').selectedIndex=index;loadStory();
       tour=seed%20;
@@ -935,6 +1178,12 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       practice('quiz',rest,'sumRead',task);
     }
     get('story').onchange=loadStory;
+    get('findNext').onclick=()=>{
+      const term=get('storyFind').value.trim().toLocaleLowerCase('tr'),list=groups[level];
+      const matches=list.filter(id=>stories[id][0].toLocaleLowerCase('tr').includes(term));
+      get('matches').textContent=matches.length+' başlık bulundu.';
+      if(matches.length){get('story').selectedIndex=list.indexOf(matches[(matches.indexOf(selected)+1)%matches.length]);loadStory()}
+    };
     get('level').onchange=()=>{revision++;dirtyLevel=true;get('level').dataset.touched='1';requestSync();level=get('level').selectedIndex;setup();persist();get('stroopNew').click();};
     get('prevTour').onclick=()=>{tour=(tour+19)%20;showVisual()};
     get('nextTour').onclick=()=>{tour=(tour+1)%20;showVisual()};
