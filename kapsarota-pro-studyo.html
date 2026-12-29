@@ -109,6 +109,8 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 #briefMedals{display:flex;flex-wrap:wrap;gap:6px}#briefMedals span{border:1px solid #64748b;border-radius:14px;padding:5px 9px;font-size:13px}#briefMedals .earned{border-color:#10b981}
 #fourReport h3{margin:4px 0 8px}.fourGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;margin:14px 0}.fourGrid section{display:flex;flex-direction:column;border:1px solid #64748b;border-radius:14px;padding:14px;min-width:0;overflow-wrap:anywhere}.fourGrid strong{color:#fde68a}.fourGrid .btn{margin-top:auto}#fourReport p{margin:6px 0 10px;line-height:1.5}
 @media print{#familyReport{break-inside:auto}.fourGrid{grid-template-columns:1fr 1fr}.fourGrid section,#fourReport,#familyReport table{break-inside:avoid}#fourReport p{margin:4px 0}#fourReport .btn{display:none!important}}
+#learningMonth progress{width:100%;accent-color:#34d399}#learningMonth summary{cursor:pointer;padding:9px 0;font-weight:bold}#learningMonth p{line-height:1.55;overflow-wrap:anywhere}#learningMonth h3{margin:0}
+@media print{#learningMonth p{break-inside:avoid}#learningMonth progress{display:none}}
 </style>
 </head>
 <body>
@@ -152,7 +154,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
         <div>📖 <strong>Okumak:</strong> 500 okuma çalışması + yanlış kutusu</div>
         <div>🧠 <strong>Dikkat Zekâ:</strong> 36 yönerge + haftalık beceri grafiği</div>
         <div>🎯 <strong>Odak:</strong> 18 senaryo + zamanlayıcı</div>
-        <div>💡 <strong>BİLSEM:</strong> Geometri + dört alanlı gelişim karnesi</div>
+        <div>💡 <strong>BİLSEM:</strong> Gelişim karnesi + 30 günlük program</div>
       </div>
     </section>
 
@@ -304,7 +306,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
         <section class="lesson" id="geometry"><div class="choices"><strong>Geometri laboratuvarı</strong><button class="btn btn-ghost" id="expand">Tam ekran</button></div>
 <p id="geoQ"></p><div id="geoFig"></div><div id="geoBtns" class="choices"></div><span role="status" id="geoNote"></span><div class="choices"><button class="btn btn-ghost" id="geoPrev">← Geri</button><button class="btn btn-gold" id="geoNext">İleri →</button></div></section>
 <section class="lesson" id="familyReport">
-<strong style="font-size:19px">Öğrenci ve veli gelişim raporu</strong><section id="fourReport"></section><strong>Okuma ve görsel beceriler · Son 7 çalışma günü</strong><span id="period"></span><p id="totals"></p>
+<strong style="font-size:19px">Öğrenci ve veli gelişim raporu</strong><section id="fourReport"></section><section id="learningMonth" class="lesson"></section><strong>Okuma ve görsel beceriler · Son 7 çalışma günü</strong><span id="period"></span><p id="totals"></p>
 <table><thead><tr><th>Beceri</th><th>Doğru / soru</th><th>Oran</th></tr></thead><tbody id="skillRows"></tbody></table>
 <small>Son 7 çalışma gününde her metin ve görsel soru için günün ilk kaydı kullanılır. Dört sorudan az olduğunda yalnız sayı gösterilir. Bu özet bir yetenek testi değildir.</small>
 <strong>Evde 5 dakika</strong><p id="family"></p><p id="reflection"></p><strong>Dinle ve seç · Son 7 gün</strong><p id="bp"></p><div id="briefPlan" class="lesson"></div><div id="briefWeek" class="lesson"></div><strong>Sayı Yankısı · Son 7 gün</strong><div id="echoFamily"></div><p id="echoAdvice"></p><strong>Keşif oyunları · Son 7 gün</strong><p id="playFamily"></p><small>Oyun puanları diğer çalışma oranlarından ayrı tutulur. Bu puanlar tanı veya zekâ ölçümü amacıyla kullanılmaz.</small><strong>Haftalık ve aylık karşılaştırma</strong><div id="periods"></div><p>Bugün dahil son 7 ve 30 gün, önceki eşit uzunluktaki dönemle karşılaştırılır. Çubuklar okuma, görsel, geometri ve renk sorularındaki doğru oranını gösterir. Sayılar doğru / soru ve odak dakikasıdır. — işareti veri olmadığını gösterir.</p><small>Öneri, seçili seviyedeki tüm bekleyen tekrarları ve son çalışmaların dağılımını dikkate alır.</small>
@@ -1139,7 +1141,75 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
     function spanRows(all,days,back=0){const start=calendar(1-days-back),end=calendar(-back);return all.filter(x=>x.date>=start&&x.date<=end)}
     const rate=rows=>rows.reduce(([a,b],x)=>[a+(x.total?x.points:0),b+x.total],[0,0]);
     get('jumpFour').onclick=()=>get('fourReport').scrollIntoView({block:'start'});
+    function learningMonth(history){
+      const box=get('learningMonth');box.replaceChildren();
+      const today=day(), rows=history.filter(x=>x.date<=today);
+      const names=['Okuma','Dikkat','Odak','BİLSEM'];
+      const kinds=['read','brief','focus','visual'];
+      const prompts=[
+        ['Başlıktan bir tahmin yap. Metni oku, soruları yanıtla ve tahminini kontrol et.','Bir yönerge çöz. Senden ne istendiğini kendi sözlerinle anlat.','Bir iş seç. Kısa bir odak oturumunu tamamla. İşin ilk adımını söyle.','Bir görsel soruda iki şeklin ortak özelliğini bul, sonra seçimini yap.'],
+        ['Metnin başında ve sonunda değişen bir şeyi bul. Soruları çözerken o iki cümleye dön.','Yönergeyi dinle veya oku. Önce ve sonra olanları sırala, ardından yanıtla.','Oturumdan önce masandan gereksiz bir eşyayı kaldır. Bitince farkı anlat.','Bir görsel soruda yalnız yönlere bak. Yön yeterli olmazsa ikinci bir özellik ara.'],
+        ['Bir soruyu yanıtladıktan sonra cevabını destekleyen sözcüğü göster. Kalan soruları tamamla.','Yönergedeki iki ayrıntıyı aklında tut. Seçeneklerden hangisi ikisine de uyuyor?','Bir kâğıda oturum hedefini yaz. Bitince yaptığın kısmın altını çiz.','Bir görsel soruda iki seçeneği karşılaştır. Birini hangi ipucuyla elediğini anlat.'],
+        ['Metni oku. Soruları çözmeden önce konuyu tek cümleyle özetle.','Yönergeyi çöz. Bir ayrıntıyı değiştirip cevabın nasıl değişeceğini düşün.','Aklına başka bir iş gelirse bir sözcükle not alıp görevine dön. Oturumu tamamla.','Bir görsel soruda şekilleri say. Sayı aynıysa konumlarını karşılaştır.'],
+        ['Bir metnin sorularını tamamla. Zorlandığın bir soru için arkadaşına ipucu hazırla.','Bir yönergeyi yanıtla. Aynı bilgiyi daha kısa bir yönergeyle anlat.','Oturum sonunda kaldığın yere işaret koy. Yarın nereden başlayacağını söyle.','Bir görsel soruyu çöz. Kullandığın kuralı kalemlerle veya çizerek göster.'],
+        ['Metni ve soruları tamamla. İlk günkü tahmin yöntemiyle bugünkü yöntemini karşılaştır.','Yönergeyi çöz. Hangi sözcüğü kaçırırsan yanıtın değişirdi?','En yararlı bulduğun hazırlığı tekrarla. Oturumu bitirince bu yöntemi ne zaman kullanacağını belirle.','Bir görsel soruyu çöz. Aynı kuralı kullanan yeni bir soru çiz.']
+      ];
+      const buckets=new Map();
+      for(const r of rows){
+        const a=kinds.indexOf(r.kind);if(a<0||a===2&&!r.points)continue;
+        if(!buckets.has(r.date))buckets.set(r.date,new Set());
+        buckets.get(r.date).add(a);
+      }
+      const dates=[...buckets.keys()].sort(),counts=[0,0,0,0],tasks=[];
+      let cursor=0,last='',done=0;
+      for(let i=0;i<30;i++){
+        const part=Math.floor(i/5),adapt=i%5===4;
+        const a=adapt?counts.indexOf(Math.min(...counts)):(i%5+part)%4;
+        let date='';
+        while(cursor<dates.length){
+          const d=dates[cursor],seen=buckets.get(d);
+          if(!seen.has(a)&&d===today)break;
+          cursor++;for(const j of seen)counts[j]++;
+          if(seen.has(a)){date=d;last=d;done++;break}
+        }
+        const tip=adapt?['Yeni bir metnin sorularını tamamla. İki cümleyle bir arkadaşına anlat.','Yeni bir yönerge çöz. Doğru seçeneğe götüren ayrıntıyı göster.','Bir oturum tamamla. Dikkatini geri toplamana yardım eden bir şeyi paylaş.','Yeni bir görsel soru çöz. Yanlış bir seçeneği nasıl düzeltebilirsin?'][a]:prompts[part][a];
+        tasks.push({a,date,tip,adapt});
+      }
+      field(box,'h3','30 günlük çalışma programım · '+done+'/30');
+      const meter=field(box,'progress','');meter.max=30;meter.value=done;meter.setAttribute('aria-label','Tamamlanan çalışma günleri');
+      field(box,'p','Bu seviyedeki geçmiş kayıtlar da sayılır. Her gün sıradaki etkinlik türünden bir kayıt yeterli. Ara verirsen kaldığın yerden sürdür. Her beşinci görev, o ana kadar daha az gün çalıştığın alana göre güncellenir.');
+      const next=tasks[done];
+      if(next){
+        field(box,'strong',(last===today?'Bugünü tamamladın. Sonraki çalışma':'Sıradaki çalışma')+' · '+(done+1)+'. gün · '+names[next.a]);
+        field(box,'p',next.tip);
+        field(box,'small',['Metnin tüm sorularını yanıtla.','Dinle ve Seç’te bir yönerge yanıtla.','Zamanlayıcıyı başlat ve süreyi tamamla.','Görsel sorulardan birini yanıtla.'][next.a]);
+        const btn=field(box,'button',last===today?'Ön izleme · '+names[next.a]:names[next.a]+' çalışmasına git');
+        btn.className='btn btn-emerald';btn.type='button';
+        btn.onclick=()=>{
+          document.querySelector('[data-tab="'+['okumak','dikkat','odak','bilsem'][next.a]+'"]').click();
+          const el=get(['story','brief','pomClock','visual'][next.a]);
+          if(next.a===1)el.open=true;
+          el.scrollIntoView({block:'center'});
+        };
+      }else field(box,'p','30 günü tamamladın! İlk gün zor gelen ama şimdi kendi başına yapabildiğin bir işi anlat.');
+      const outline=field(box,'details','');field(outline,'summary','30 günün görevleri ve kayıt tarihleri');
+      tasks.forEach(({a,date,tip,adapt},i)=>{
+        field(outline,'p',(i+1)+'. gün · '+names[a]+(adapt?' · Kişisel tekrar':'')+(date?' ✓ '+date.split('-').reverse().join('.'):'')+' — '+tip);
+      });
+      const guide=field(box,'details','');field(guide,'summary','Öğretmen için gözlem ve değerlendirme');
+      field(guide,'p','Son 7 takvim günü · Doğru yanıtlar ve oturum süreleri otomatik kaydedilir. Sözlü açıklamaları derste ayrıca gözlemleyin.');
+      const recent=spanRows(rows,7);
+      kinds.forEach((kind,a)=>{
+        const xs=recent.filter(r=>r.kind===kind),[ok,n]=rate(xs);
+        const evidence=['Cevabını destekleyen cümleyi gösterebiliyor mu?','Yönergeyi kendi sözleriyle aktarabiliyor mu? Dinleme ve metin sonuçlarını yukarıda ayrı inceleyin.','Oturum sonunda bir sonraki adımı söyleyebiliyor mu?','Kuralı başka bir şekle uygulayabiliyor mu?'][a];
+        const help=['İki cümle sunup hangisinin kanıt olduğunu sorabilirsiniz.','Yönergeyi iki parçaya ayırıp her parçadan sonra bekleyin.','Başlamadan önce tek bir küçük hedef belirleyin.','İki seçenek arasındaki tek farkı birlikte işaretleyin.'][a];
+        const note=!xs.length?'Kayıt yok. İlk denemeyi birlikte gözlemleyin.':a===2?xs.length+' oturum, '+minutes(xs)+' dk.':ok+'/'+n+' doğru.';
+        field(guide,'p',names[a]+' · '+note+' '+evidence+' '+(a!==2&&n>=4&&ok===n?'Benzer bir örneği ipucu vermeden denetin.':help));
+      });
+      field(guide,'p','Bir sonraki görüşmede aynı beceriyi yeni bir örnekle yoklayın. Tarihi, öğrencinin kullandığı yöntemi ve gereken yardımı not edin.');
+    }
     function fourReport(history){
+      learningMonth(history);
       const root=get('fourReport');root.replaceChildren();
       const current=spanRows(history,7),previous=spanRows(history,7,7);
       const title=['1–3. sınıf','4–6. sınıf','7. sınıf ve üzeri'][level];
