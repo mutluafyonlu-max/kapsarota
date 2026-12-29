@@ -80,6 +80,65 @@
 #krPixel .pxGrid .done{background:#cdf4e5;color:#075647;border-radius:7px}
 #krPixel .pxBar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 </style>
+<style>
+#krSky{max-width:800px;margin:16px auto;padding:16px;background:white;border:1px solid #bbd9dc;border-radius:18px;color:#163454}
+#krSky summary{cursor:pointer;color:#09675c;font-weight:800}
+#krSky button{font:inherit;font-weight:700;color:#144161;background:#eef6ff;border:1px solid #a6bcd3;min-height:44px;padding:8px;border-radius:10px;cursor:pointer}
+#krSky button:focus-visible{outline:3px solid #cf6000}
+#krSky button[aria-pressed=true],#krSky button[data-next]{background:#106960;color:white}
+#krSky .skyRow{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+#krSky .skyTown{display:flex;align-items:end;gap:5px;padding:10px 5px 0;background:linear-gradient(#d9eeff,#f6fcff);border-bottom:4px solid #326474;margin:8px auto 14px;max-width:410px}
+#krSky .skyTown button{flex:1;min-width:0;display:flex;align-items:end;justify-content:center;height:155px;padding:0;background:transparent;border:1px dashed #7097b5}
+#krSky .skyTown span{display:block;width:100%;border-radius:7px 7px 0 0;color:white;background:repeating-linear-gradient(#166884 0 24px,#8addeb 24px 28px);line-height:24px}
+#krSky .skyTown .fixed span{background:repeating-linear-gradient(#684594 0 24px,#cebbf2 24px 28px)}
+</style>
+<details id="krSky" class="no-print"><summary>Kuleler · 18 soruda iki yönden bakış</summary>
+<p>Her yüksekliği bir kez kullan. Boş alana her dokunduğunda kule bir kat yükselir, en üstten sonra sıfırlanır. Mor kuleler sabittir.</p>
+<p>Bir uçtan bakınca önündeki yüksek kule arkadaki kısa kuleyi gizler. Örneğin <b>2, 1, 3</b> dizisinde soldan 2 ve 3, sağdan yalnızca 3 görünür.</p>
+<div class="skyRow" id="skyLevels"></div>
+<h3 id="skyGoal" style="text-align:center"></h3>
+<div class="skyTown" id="skyTown"></div>
+<div class="skyRow"><button type="button" id="skyHint">İpucu</button><button type="button" id="skyReset">Temizle</button><button type="button" id="skyCheck">Kontrol et</button><button type="button" data-next id="skyNext" hidden>Sonraki soru →</button></div>
+<p id="skyMsg" role="status"></p></details>
+<script>
+(()=>{
+const data=[[[0,0,0],3,1],[[0,0,0],1,3],[[0,0,0],1,2],[[0,0,0],2,1],[[0,2,0,0],1,2],[[2,0,0,0],2,3],[[0,0,0,2],3,2],[[1,0,0,0],3,1],[[1,0,0,0],2,2],[[1,0,0,0],2,3],[[0,3,1,0,0],1,2],[[1,3,0,0,0],3,3],[[5,2,0,0,0],1,4],[[0,3,1,0,0],2,1],[[0,2,1,0,0],2,1],[[1,2,0,0,0],3,3],[[0,3,1,0,0],2,2],[[4,0,3,0,0],2,3]];
+const get=k=>document.getElementById('sky'+k),say=s=>get('Msg').textContent=s;
+const visible=a=>a.filter((v,i)=>v>Math.max(0,...a.slice(0,i)));
+let j,a,left,right,locked;
+const levels=get('Levels');
+function start(i){
+ j=i;const [base,l,r]=data[i];a=base.slice();left=l;right=r;locked=false;
+ const n=a.length,level=n-3;
+ Array.from(levels.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===level)));
+ get('Goal').textContent='Soru '+(i-[0,4,10][level]+1)+' / '+[4,6,8][level]+' · Soldan '+l+' →   ← Sağdan '+r;
+ get('Town').replaceChildren();
+ a.forEach((v,k)=>{
+ const b=document.createElement('button'),s=document.createElement('span');
+ b.type='button';b.append(s);get('Town').append(b);
+ if(v){b.className='fixed';b.disabled=true}
+ function draw(){s.style.height=(a[k]*28||28)+'px';s.textContent=a[k]||'+';s.style.backgroundColor=a[k]?'':'#edf5ff';s.style.backgroundImage=a[k]?'':'none';s.style.color=a[k]?'white':'#174567';b.setAttribute('aria-label',(k+1)+'. kule, '+(a[k]?a[k]+' kat':'boş')+(v?', sabit':''))}
+ b.onclick=()=>{if(!locked&&!v){a[k]=(a[k]+1)%(n+1);draw();say('Kalan yükseklikler · '+(a.map((_,p)=>p+1).filter(x=>!a.includes(x)).join(', ')||'Hepsi yerinde. Kontrol et.'))}};draw()
+ });
+ get('Next').hidden=true;get('Check').disabled=get('Hint').disabled=false;
+ say('1 ile '+n+' arasındaki sayıları yerleştir. Hedef, iki uçtan görünen kule sayısıdır.')
+}
+['Kolay','Orta','Zor'].forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t+' · '+(k+3)+' kule';b.onclick=()=>start([0,4,10][k]);levels.append(b)});
+get('Reset').onclick=()=>start(j);
+get('Hint').onclick=()=>say(left===1||right===1?'Yalnız bir kule görünen uçta en yüksek kule en önde olmalı.':Math.max(left,right)===a.length?'Hepsini görmek için o uçtan başlayıp kısa kuleden uzuna doğru ilerle.':'En yüksek kuleyi dene. Soldan en az '+left+'. sırada, en fazla '+(a.length-right+1)+'. sırada olabilir.');
+get('Check').onclick=()=>{
+ if(a.includes(0))return say('Önce boş yerleri doldur.');
+ if(new Set(a).size<a.length)return say('Aynı yükseklikte iki kule var. Her sayıyı bir kez kullan.');
+ const l=visible(a),r=visible(a.slice().reverse());
+ locked=l.length===left&&r.length===right;
+ say((locked?'Başardın! ': 'Tekrar dene. ')+ 'Soldan görünen yükseklikler ('+l.length+' kule) '+l.join(' → ')+'. Sağdan ('+r.length+' kule) '+r.join(' → ')+'.');
+ get('Next').hidden=!locked;get('Hint').disabled=get('Check').disabled=locked;
+ get('Next').textContent=j===17?'İlk soruya dön':'Sonraki soru →'
+};
+get('Next').onclick=()=>{start((j+1)%data.length);get('Town').querySelector('button:enabled').focus()};
+start(0)
+})();
+</script>
 <details id="krPixel" class="no-print"><summary>Piksel Bulmacası · 18 görsel mantık sorusu</summary>
 <p>Soldaki sayılar satırları, üsttekiler sütunları anlatır. <b>2</b> yan yana ya da alt alta iki boyalı kare demek. <b>1 1</b> ise aralarında en az bir boşluk olan iki ayrı kare demek. Boyamak için dokun, silmek için tekrar dokun. Sayılar yeşile dönünce o çizgideki kural sağlanır.</p>
 <div class="pxBar" id="pxLevels"></div>
