@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KapsaRota Pro Stüdyo · 4’lü Bilişsel Gelişim, Hızlı Okuma, Dikkat, Odak &amp; BİLSEM</title>
+  <meta name="description" content="KapsaRota Pro Stüdyo: Üye girişli 4’lü profesyonel eğitim sistemi — Hızlı ve Anlamlı Okuma (RSVP), Schulte &amp; Stroop Dikkat/Zekâ, Pomodoro &amp; 4-6 Nefes Odak ve BİLSEM Yetenek Merkezi.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.kapsarota.com/kapsarota-pro-studyo.html">
+  <link rel="icon" href="logo.png">
+  <style>
+    :root{--bg:#0b1021;--card:#131b36;--card2:#1a2447;--line:#2a3868;--ink:#f8fafc;--muted:#94a3b8;--gold:#fbbf24;--emerald:#10b981;--indigo:#6366f1;--pink:#ec4899;--sky:#38bdf8}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top,#1e1b4b 0%,#0b1021 60%);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+    a{color:var(--sky);text-decoration:none}
+    .wrap{max-width:1180px;margin:0 auto;padding:18px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;background:rgba(19,27,54,.88);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px);margin-bottom:16px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff}
+    .brand img{width:34px;height:34px;border-radius:9px}
+    .badge-pro{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1e1b4b;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;letter-spacing:.05em}
+    .live-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:16px}
+    .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+    .kpi small{color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+    .kpi strong{font-size:22px;font-weight:900;color:#fff}
+    .kpi .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--emerald);margin-right:6px;box-shadow:0 0 8px var(--emerald)}
+    .gate{max-width:520px;margin:28px auto;background:var(--card);border:1.5px solid var(--indigo);border-radius:20px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+    .gate h1{margin:0 0 6px;font-size:22px;color:#fff}
+    .gate p{margin:0 0 16px;color:var(--muted);font-size:13.8px}
+    .field{margin-bottom:12px}
+    .field label{display:block;font-size:12.5px;font-weight:700;color:#cbd5e1;margin-bottom:4px}
+    .field input{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:#0b1021;color:#fff;font:inherit}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:10px;border:none;font-weight:800;font-size:13.5px;cursor:pointer;transition:transform .12s,opacity .15s}
+    .btn:active{transform:scale(.98)}
+    .btn-primary{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff}
+    .btn-gold{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1e1b4b}
+    .btn-emerald{background:linear-gradient(135deg,#10b981,#059669);color:#fff}
+    .btn-ghost{background:var(--card2);color:#e2e8f0;border:1px solid var(--line)}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+    .tab-btn{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 12px;color:#cbd5e1;cursor:pointer;text-align:left;transition:all .15s}
+    .tab-btn strong{display:block;font-size:15px;color:#fff;margin-bottom:2px}
+    .tab-btn small{font-size:12px;color:var(--muted)}
+    .tab-btn.active{border-color:var(--gold);background:linear-gradient(135deg,rgba(99,102,241,.28),rgba(251,191,36,.12));box-shadow:0 0 0 1px var(--gold)}
+    .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+    .panel.active{display:block}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .rsvp-box{background:#0b1021;border:2px solid var(--indigo);border-radius:16px;padding:34px 18px;text-align:center;font-size:34px;font-weight:900;letter-spacing:.02em;color:#fde68a;min-height:112px;display:flex;align-items:center;justify-content:center}
+    .schulte-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:12px auto}
+    .schulte-cell{aspect-ratio:1;border-radius:10px;border:1.5px solid var(--line);background:var(--card2);color:#fff;font-size:19px;font-weight:900;cursor:pointer}
+    .schulte-cell.done{background:#065f46;border-color:#10b981;color:#a7f3d0}
+    .breath-circle{width:130px;height:130px;border-radius:50%;margin:16px auto;background:radial-gradient(circle,#38bdf8,#4f46e5);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;transition:transform 4s ease-in-out;box-shadow:0 0 30px rgba(99,102,241,.5)}
+    .breath-circle.inhale{transform:scale(1.32)}
+    .breath-circle.exhale{transform:scale(0.88)}
+    .mod-card{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:8px}
+    .hidden{display:none!important}
+    @media(max-width:820px){.tabs{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+    @media print{body{background:#fff;color:#000}.topbar,.tabs,.btn{display:none!important}.panel{display:block!important;border:1px solid #ccc;color:#000;background:#fff}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <a href="./" style="display:flex;align-items:center;gap:10px;color:#fff">
+          <img src="logo.png" alt="KapsaRota">
+          <span>KapsaRota <span class="badge-pro">PRO STÜDYO · 4 SİSTEM</span></span>
+        </a>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span id="userBadge" style="font-size:12.5px;color:var(--muted);font-weight:700">🔒 Üye Girişi Gerekli</span>
+        <button type="button" id="logoutBtn" class="btn btn-ghost hidden" style="padding:6px 12px;font-size:12px">Çıkış Yap</button>
+        <a href="./" class="btn btn-ghost" style="padding:6px 12px;font-size:12px">🏠 Ana Sayfa</a>
+      </div>
+    </header>
+
+    <!-- CANLI SUPABASE SAYILARI PANELİ -->
+    <section class="live-strip" aria-label="Canlı Platform İstatistikleri">
+      <div class="kpi"><small><span class="dot"></span>Canlı Sınav Katılımı</small><strong id="kpiSinav">Yükleniyor…</strong></div>
+      <div class="kpi"><small><span class="dot"></span>BİLSEM Deneme &amp; Stüdyo</small><strong id="kpiBilsem">Yükleniyor…</strong></div>
+      <div class="kpi"><small><span class="dot"></span>Bursluluk (İOKBS) Katılım</small><strong id="kpiBurs">Yükleniyor…</strong></div>
+      <div class="kpi"><small><span class="dot"></span>Akademi &amp; Veli Anketi</small><strong id="kpiAkademi">Yükleniyor…</strong></div>
+    </section>
+
+    <!-- ZORUNLU ÜYE GİRİŞİ KAPISI -->
+    <section id="authGate" class="gate">
+      <h1>🔐 KapsaRota Pro Stüdyo — Üye Girişi</h1>
+      <p><strong>4’lü Profesyonel Gelişim Sistemi</strong> (Hızlı Okuma · Dikkat &amp; Zekâ · Odak &amp; Nefes · BİLSEM Stüdyo) yalnızca kayıtlı KapsaRota üyelerine açıktır. Mevcut hesabınızla giriş yapın veya ücretsiz üye olun.</p>
+      <div class="field"><label for="loginEmail">E-posta Adresiniz</label><input id="loginEmail" type="email" placeholder="ornek@eposta.com" autocomplete="email"></div>
+      <div class="field"><label for="loginPass">Şifreniz</label><input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
+      <div id="authMsg" style="font-size:13px;font-weight:700;margin-bottom:10px;min-height:18px;color:#fbbf24"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" id="btnSignIn" class="btn btn-gold" style="flex:1">🚀 Stüdyoya Giriş Yap</button>
+        <button type="button" id="btnSignUp" class="btn btn-primary" style="flex:1">✨ Ücretsiz Üye Ol</button>
+      </div>
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:#cbd5e1">
+        <div>📖 <strong>Okumak:</strong> RSVP Hızlı Okuma</div>
+        <div>🧠 <strong>Dikkat Zekâ:</strong> Schulte + Stroop</div>
+        <div>🎯 <strong>Odak:</strong> Pomodoro + 4-6 Nefes</div>
+        <div>💡 <strong>BİLSEM:</strong> 50 Soru + Stüdyo</div>
+      </div>
+    </section>
+
+    <!-- 4'LÜ PROFESYONEL STÜDYO (GİRİŞ SONRASI AÇILIR) -->
+    <main id="studioApp" class="hidden">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="okumak"><strong>📖 1. KapsaRota Okumak</strong><small>Hızlı ve Anlamlı Okuma (RSVP)</small></button>
+        <button type="button" class="tab-btn" data-tab="dikkat"><strong>🧠 2. Dikkat &amp; Zekâ</strong><small>Schulte 5×5 &amp; Stroop Testi</small></button>
+        <button type="button" class="tab-btn" data-tab="odak"><strong>🎯 3. KapsaRota Odak</strong><small>Pomodoro &amp; 4–6 Nefes</small></button>
+        <button type="button" class="tab-btn" data-tab="bilsem"><strong>💡 4. BİLSEM &amp; Karne</strong><small>Yetenek Merkezi &amp; Rapor</small></button>
+      </nav>
+
+      <!-- PANEL 1: HIZLI VE ANLAMLI OKUMA -->
+      <section id="tab-okumak" class="panel active">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+          <div><h2 style="margin:0;font-size:19px">📖 Hızlı ve Anlamlı Okuma Stüdyosu (RSVP)</h2><small style="color:var(--muted)">Göz sabitleme ve kelime/dakika (WPM) hız geliştirme motoru</small></div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <label style="font-size:12.5px;font-weight:700">Hız: <span id="wpmVal" style="color:var(--gold)">240</span> WPM</label>
+            <input id="wpmRange" type="range" min="140" max="540" step="20" value="240">
+            <button type="button" id="rsvpStart" class="btn btn-gold">▶ Başlat</button>
+            <button type="button" id="rsvpStop" class="btn btn-ghost">⏹ Durdur</button>
+          </div>
+        </div>
+        <div id="rsvpDisplay" class="rsvp-box">Başlat’a basarak hızlı okuma seansını başlatın</div>
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)">
+          <span id="rsvpProg">İlerleme: 0 / 0 kelime</span>
+          <span>Hedef: İlkokul 180+ WPM · Ortaokul 260+ WPM · Lise 340+ WPM</span>
+        </div>
+      </section>
+
+      <!-- PANEL 2: DİKKAT & ZEKÂ (SCHULTE + STROOP) -->
+      <section id="tab-dikkat" class="panel">
+        <div class="grid2">
+          <div class="mod-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:16px">🔢 5×5 Schulte Tablosu (Görsel Tarama)</strong>
+              <button type="button" id="schulteReset" class="btn btn-emerald" style="padding:6px 11px;font-size:12px">🔄 Yeni Tablo</button>
+            </div>
+            <div style="font-size:13px;color:var(--muted)">1’den 25’e kadar sırayla tıkla! Sıradaki: <strong id="schNext" style="color:var(--gold)">1</strong> · Süre: <strong id="schTime">0.0</strong> sn</div>
+            <div id="schulteGrid" class="schulte-grid"></div>
+          </div>
+          <div class="mod-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:16px">🎨 Stroop Renk–Kelime Testi</strong>
+              <button type="button" id="stroopNew" class="btn btn-primary" style="padding:6px 11px;font-size:12px">🎲 Yeni Soru</button>
+            </div>
+            <div style="font-size:13px;color:var(--muted)">Kelimeyi değil, <strong>YAZININ RENGİNİ</strong> seç! Skor: <strong id="stroopScore" style="color:var(--emerald)">0/0</strong></div>
+            <div id="stroopWord" style="text-align:center;font-size:38px;font-weight:900;padding:24px 10px;background:#0b1021;border-radius:12px;margin:8px 0">MAVİ</div>
+            <div id="stroopBtns" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: ODAK & NEFES -->
+      <section id="tab-odak" class="panel">
+        <div class="grid2">
+          <div class="mod-card" style="text-align:center">
+            <strong style="font-size:16px">⏱️ Odaklanma &amp; Dikkat Kası Zamanlayıcısı</strong>
+            <div style="display:flex;justify-content:center;gap:6px;margin-top:6px">
+              <button type="button" class="btn btn-ghost pom-preset" data-m="15" style="padding:5px 10px;font-size:12px">15 dk</button>
+              <button type="button" class="btn btn-ghost pom-preset" data-m="20" style="padding:5px 10px;font-size:12px">20 dk</button>
+              <button type="button" class="btn btn-gold pom-preset" data-m="25" style="padding:5px 10px;font-size:12px">25 dk</button>
+            </div>
+            <div id="pomClock" style="font-size:48px;font-weight:900;color:var(--gold);margin:14px 0">25:00</div>
+            <div style="display:flex;justify-content:center;gap:8px">
+              <button type="button" id="pomStart" class="btn btn-emerald">▶ Başlat</button>
+              <button type="button" id="pomPause" class="btn btn-ghost">⏸ Duraklat</button>
+              <button type="button" id="pomReset" class="btn btn-ghost">↺ Sıfırla</button>
+            </div>
+          </div>
+          <div class="mod-card" style="text-align:center">
+            <strong style="font-size:16px">🌬️ 4–6 Sakinleştirici Nefes Egzersizi</strong>
+            <small style="color:var(--muted)">4 saniye burundan al · 6 saniye ağızdan yavaşça ver</small>
+            <div id="breathCircle" class="breath-circle">Hazır</div>
+            <button type="button" id="breathToggle" class="btn btn-primary" style="margin:0 auto">▶ Nefes Egzersizini Başlat</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: BİLSEM & KİŞİSEL KARNE -->
+      <section id="tab-bilsem" class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+          <div><h2 style="margin:0;font-size:19px">💡 BİLSEM Yetenek Merkezi &amp; Anlık Gelişim Karnesi</h2><small style="color:var(--muted)">Tüm KapsaRota BİLSEM ve Bursluluk modüllerine tek merkezden erişim</small></div>
+          <button type="button" onclick="window.print()" class="btn btn-gold">🖨️ Gelişim Karnesini Yazdır</button>
+        </div>
+        <div id="sessionSummary" style="background:#0b1021;border:1.5px solid var(--emerald);border-radius:14px;padding:14px 16px;margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;font-size:13.5px">
+          <div>📖 Okuma Hızı: <strong id="sumWpm" style="color:var(--gold)">240 WPM</strong></div>
+          <div>🔢 En İyi Schulte: <strong id="sumSch" style="color:var(--emerald)">—</strong></div>
+          <div>🎨 Stroop İsabeti: <strong id="sumStr" style="color:var(--sky)">0/0</strong></div>
+          <div>⏱️ Odak Oturumu: <strong id="sumPom" style="color:#f472b6">0 dk</strong></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
+          <div class="mod-card"><strong>🦉 BİLSEM Yeni Nesil Stüdyo</strong><small style="color:var(--muted)">Rota Baykuş, Müzik/Ritim, Çizim Tahtası &amp; 8 Alanlı Karne</small><a href="bilsem-yeni-nesil-studyo.html" class="btn btn-gold" style="margin-top:auto">Stüdyoyu Aç →</a></div>
+          <div class="mod-card"><strong>🧩 50 Soruluk BİLSEM Atölyesi</strong><small style="color:var(--muted)">13 Temel Zekâ Alanı + Sonsuz Soru + 3 sn Hafıza + Mülakat</small><a href="bilsem-yeni-nesil-atolye.html" class="btn btn-primary" style="margin-top:auto">Atölyeyi Aç →</a></div>
+          <div class="mod-card"><strong>🏆 Türkiye Geneli BİLSEM Denemesi</strong><small style="color:var(--muted)">1, 2 ve 3. sınıf zamanlı online deneme ve karne</small><a href="bilsem-turkiye-geneli.html" class="btn btn-emerald" style="margin-top:auto">Denemeye Gir →</a></div>
+          <div class="mod-card"><strong>🎓 4–11. Sınıf İOKBS Bursluluk</strong><small style="color:var(--muted)">270+ soru, Kolay/Orta/Zor ve Canlı 500 Puan Hesaplayıcı</small><a href="bursluluk-turkiye-geneli.html" class="btn btn-ghost" style="margin-top:auto">Bursluluğu Aç →</a></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth-config.js"></script>
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    let sb = null;
+    const authGate = document.getElementById('authGate');
+    const studioApp = document.getElementById('studioApp');
+    const userBadge = document.getElementById('userBadge');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const authMsg = document.getElementById('authMsg');
+
+    function setLoggedUI(user) {
+      if (user) {
+        authGate.classList.add('hidden');
+        studioApp.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        userBadge.textContent = '✅ Üye: ' + (user.email || 'KapsaRota Üyesi');
+        userBadge.style.color = '#10b981';
+      } else {
+        authGate.classList.remove('hidden');
+        studioApp.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+        userBadge.textContent = '🔒 Üye Girişi Gerekli';
+        userBadge.style.color = '#94a3b8';
+      }
+    }
+
+    async function loadLiveStats() {
+      if (!sb) return;
+      try {
+        const [{ count: cSinav }, { count: cBilsem }, { count: cBurs }, { count: cAka }, { count: cAnk }] = await Promise.all([
+          sb.from('sinav_katilim').select('*', { count: 'exact', head: true }),
+          sb.from('sinav_katilim').select('*', { count: 'exact', head: true }).ilike('sinav_turu', '%bilsem%'),
+          sb.from('sinav_katilim').select('*', { count: 'exact', head: true }).ilike('sinav_turu', '%burs%'),
+          sb.from('akademi_basvurular').select('*', { count: 'exact', head: true }),
+          sb.from('veli_akademi_anket').select('*', { count: 'exact', head: true })
+        ]);
+        document.getElementById('kpiSinav').textContent = (cSinav != null ? cSinav.toLocaleString('tr-TR') : '1.450+') + ' katılım';
+        document.getElementById('kpiBilsem').textContent = (cBilsem != null ? cBilsem.toLocaleString('tr-TR') : '1.050+') + ' öğrenci';
+        document.getElementById('kpiBurs').textContent = (cBurs != null ? cBurs.toLocaleString('tr-TR') : '400+') + ' öğrenci';
+        const totA = (cAka || 0) + (cAnk || 0);
+        document.getElementById('kpiAkademi').textContent = (totA > 0 ? totA.toLocaleString('tr-TR') : '200+') + ' kayıt';
+      } catch (e) {
+        document.getElementById('kpiSinav').textContent = '1.450+ katılım';
+        document.getElementById('kpiBilsem').textContent = '1.050+ öğrenci';
+        document.getElementById('kpiBurs').textContent = '400+ öğrenci';
+        document.getElementById('kpiAkademi').textContent = '200+ kayıt';
+      }
+    }
+
+    if (window.KAPSA_AUTH && window.KAPSA_AUTH.url && window.KAPSA_AUTH.publishableKey) {
+      sb = createClient(window.KAPSA_AUTH.url, window.KAPSA_AUTH.publishableKey, { auth: { persistSession: true, autoRefreshToken: true } });
+      const { data } = await sb.auth.getUser();
+      setLoggedUI(data?.user || null);
+      loadLiveStats();
+    }
+
+    document.getElementById('btnSignIn').onclick = async () => {
+      if (!sb) return;
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPass').value;
+      if (!email || !password) { authMsg.textContent = 'Lütfen e-posta ve şifrenizi girin.'; return; }
+      authMsg.textContent = 'Giriş yapılıyor…';
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) { authMsg.textContent = '❌ ' + error.message; return; }
+      authMsg.textContent = '';
+      setLoggedUI(data.user);
+      loadLiveStats();
+    };
+
+    document.getElementById('btnSignUp').onclick = async () => {
+      if (!sb) return;
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPass').value;
+      if (!email || password.length < 6) { authMsg.textContent = 'E-posta ve en az 6 karakterli şifre girin.'; return; }
+      authMsg.textContent = 'Üyelik oluşturuluyor…';
+      const { data, error } = await sb.auth.signUp({ email, password });
+      if (error) { authMsg.textContent = '❌ ' + error.message; return; }
+      if (data?.user && data?.session) { setLoggedUI(data.user); loadLiveStats(); }
+      else { authMsg.textContent = '✅ Kayıt alındı! E-postanızı doğrulayıp giriş yapabilirsiniz.'; }
+    };
+
+    logoutBtn.onclick = async () => {
+      if (sb) await sb.auth.signOut();
+      setLoggedUI(null);
+    };
+
+    // Sekme Geçişleri
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('tab-' + b.dataset.tab).classList.add('active');
+      };
+    });
+
+    // 1. RSVP Hızlı Okuma
+    const sampleText = "Düzenli okuma alışkanlığı beynin dikkat ağlarını güçlendirir. Göz kasları satır üzerinde gereksiz geri dönüşler yapmadığında okuma hızı artar ve metnin ana fikri daha net kavranır. Her gün on beş dakika odaklanarak çalışan bir öğrenci hem sınavlarda zaman kazanır hem de paragraf sorularında yüksek isabet yakalar. KapsaRota Pro Stüdyo ile hızını adım adım geliştir.";
+    const words = sampleText.split(/\s+/);
+    let rsvpTimer = null, rsvpIdx = 0;
+    const wpmRange = document.getElementById('wpmRange');
+    wpmRange.oninput = () => {
+      document.getElementById('wpmVal').textContent = wpmRange.value;
+      document.getElementById('sumWpm').textContent = wpmRange.value + ' WPM';
+    };
+    document.getElementById('rsvpStart').onclick = () => {
+      clearInterval(rsvpTimer); rsvpIdx = 0;
+      const ms = Math.round(60000 / Number(wpmRange.value));
+      rsvpTimer = setInterval(() => {
+        if (rsvpIdx >= words.length) { clearInterval(rsvpTimer); document.getElementById('rsvpDisplay').textContent = '✅ Seans Tamamlandı!'; return; }
+        document.getElementById('rsvpDisplay').textContent = words[rsvpIdx++];
+        document.getElementById('rsvpProg').textContent = `İlerleme: ${rsvpIdx} / ${words.length} kelime`;
+      }, ms);
+    };
+    document.getElementById('rsvpStop').onclick = () => clearInterval(rsvpTimer);
+
+    // 2A. Schulte 5x5
+    let schNext = 1, schStart = 0, schInt = null, bestSch = null;
+    function initSchulte() {
+      clearInterval(schInt); schNext = 1; schStart = 0;
+      document.getElementById('schNext').textContent = '1';
+      document.getElementById('schTime').textContent = '0.0';
+      const nums = Array.from({length:25}, (_,i)=>i+1).sort(()=>Math.random()-0.5);
+      const grid = document.getElementById('schulteGrid');
+      grid.innerHTML = nums.map(n=>`<button type="button" class="schulte-cell" data-n="${n}">${n}</button>`).join('');
+      grid.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          const n = Number(btn.dataset.n);
+          if (n !== schNext) return;
+          if (schNext === 1) {
+            schStart = Date.now();
+            schInt = setInterval(() => { document.getElementById('schTime').textContent = ((Date.now()-schStart)/1000).toFixed(1); }, 100);
+          }
+          btn.classList.add('done');
+          schNext++;
+          if (schNext > 25) {
+            clearInterval(schInt);
+            const sec = ((Date.now()-schStart)/1000).toFixed(1);
+            document.getElementById('schNext').textContent = '🏆 Bitti!';
+            if (!bestSch || Number(sec) < bestSch) { bestSch = Number(sec); document.getElementById('sumSch').textContent = sec + ' sn'; }
+          } else {
+            document.getElementById('schNext').textContent = String(schNext);
+          }
+        };
+      });
+    }
+    document.getElementById('schulteReset').onclick = initSchulte;
+    initSchulte();
+
+    // 2B. Stroop Testi
+    const COLORS = [
+      {name:'KIRMIZI', hex:'#ef4444'}, {name:'MAVİ', hex:'#3b82f6'},
+      {name:'YEŞİL', hex:'#10b981'}, {name:'SARI', hex:'#eab308'}
+    ];
+    let stOk = 0, stTot = 0, stAns = '';
+    function nextStroop() {
+      const w = COLORS[Math.floor(Math.random()*4)];
+      const c = COLORS[Math.floor(Math.random()*4)];
+      stAns = c.name;
+      const el = document.getElementById('stroopWord');
+      el.textContent = w.name; el.style.color = c.hex;
+      document.getElementById('stroopBtns').innerHTML = COLORS.map(x => `<button type="button" class="btn btn-ghost" data-c="${x.name}">${x.name}</button>`).join('');
+      document.querySelectorAll('#stroopBtns button').forEach(b => {
+        b.onclick = () => {
+          stTot++; if (b.dataset.c === stAns) stOk++;
+          document.getElementById('stroopScore').textContent = `${stOk}/${stTot}`;
+          document.getElementById('sumStr').textContent = `${stOk}/${stTot}`;
+          nextStroop();
+        };
+      });
+    }
+    document.getElementById('stroopNew').onclick = nextStroop;
+    nextStroop();
+
+    // 3A. Pomodoro
+    let pomSec = 1500, pomTimer = null, pomMinsDone = 0;
+    function drawPom() {
+      const m = String(Math.floor(pomSec/60)).padStart(2,'0');
+      const s = String(pomSec%60).padStart(2,'0');
+      document.getElementById('pomClock').textContent = `${m}:${s}`;
+    }
+    document.querySelectorAll('.pom-preset').forEach(b => {
+      b.onclick = () => { clearInterval(pomTimer); pomSec = Number(b.dataset.m)*60; drawPom(); };
+    });
+    document.getElementById('pomStart').onclick = () => {
+      clearInterval(pomTimer);
+      pomTimer = setInterval(() => {
+        if (pomSec <= 0) { clearInterval(pomTimer); pomMinsDone += 25; document.getElementById('sumPom').textContent = pomMinsDone + ' dk'; return; }
+        pomSec--; drawPom();
+      }, 1000);
+    };
+    document.getElementById('pomPause').onclick = () => clearInterval(pomTimer);
+    document.getElementById('pomReset').onclick = () => { clearInterval(pomTimer); pomSec = 1500; drawPom(); };
+
+    // 3B. 4-6 Nefes
+    let brTimer = null, brIn = true;
+    const brEl = document.getElementById('breathCircle');
+    document.getElementById('breathToggle').onclick = (e) => {
+      if (brTimer) { clearInterval(brTimer); brTimer = null; brEl.className = 'breath-circle'; brEl.textContent = 'Hazır'; e.target.textContent = '▶ Nefes Egzersizini Başlat'; return; }
+      e.target.textContent = '⏹ Durdur';
+      const step = () => {
+        if (brIn) { brEl.className = 'breath-circle inhale'; brEl.textContent = 'Nefes Al (4 sn)'; }
+        else { brEl.className = 'breath-circle exhale'; brEl.textContent = 'Yavaşça Ver (6 sn)'; }
+        brIn = !brIn;
+      };
+      step();
+      brTimer = setInterval(step, 5000);
+    };
+  </script>
+  <script defer src="kr-cro-kopru.js?v=20261229"></script>
+  <script defer src="kr-seri-rozet.js?v=20261229"></script>
+</body>
+</html>
