@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/bilsem.png">
 
-  <meta name="description" content="1., 2. ve 3. sınıflar için ücretsiz ve üyeliksiz Türkiye Geneli BİLSEM tablet deneme sınavı: 60 soru gerçek sınav modu, 15 bilişsel beceri, sesli soru okuma, anlık sıralama ve PDF karne.">
+  <meta name="description" content="1., 2. ve 3. sınıflar için ücretsiz ve üyeliksiz Türkiye Geneli BİLSEM tablet deneme sınavı: 60 soru gerçek sınav modu, 18 bilişsel beceri, sesli soru okuma, anlık sıralama ve PDF karne.">
   <link rel="canonical" href="https://www.kapsarota.com/bilsem-turkiye-geneli.html">
   <script defer src="auth-config.js"></script>
   <style>
@@ -114,7 +114,7 @@
   <main class="wrap">
     <section class="hero no-print">
       <div class="badge"><span class="dot"></span> KAPSAROTA · BAĞIMSIZ ALIŞTIRMA</div>
-      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1><p class="sub">Denemeden sonra yanlış ve boş soruları görselleriyle yeniden çözebilir, her soru türü için ipucu alabilirsin.</p><p class="sub">KapsaRota’nın hazırladığı bir alıştırmadır. Sonuçlar MEB değerlendirmesi veya Türkiye genelindeki tüm öğrencilerin sıralaması olarak yorumlanamaz.</p>
+      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1><p class="sub">Oklarla yol bulma, desenleri birleştirme ve kayan kare sorularını dene. Denemeden sonra yanlış ve boş soruları görselleriyle yeniden çözebilir, her soru türü için ipucu alabilirsin.</p><p class="sub">KapsaRota’nın hazırladığı bir alıştırmadır. Sonuçlar MEB değerlendirmesi veya Türkiye genelindeki tüm öğrencilerin sıralaması olarak yorumlanamaz.</p>
       <p class="sub">1., 2. ve 3. sınıflar için çok katmanlı <strong>Raven Matrisleri, Parça-Bütün, 3D Küp Yığınları, Izgara Hafıza, Kod Çözme ve Analoji</strong> sorularından oluşan 25, 40 veya 60 soruluk pratik deneme! Sesli soru okuma, soru haritası, sınav sonu <strong>soru-soru çözüm inceleme</strong>, anlık Türkiye sıralaması ve A4 PDF karne.</p>
       <div class="meta-row">
         <div class="meta-box"><small>📅 İlk yayın</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
@@ -164,7 +164,7 @@
         </div>
       </div>
       <div class="kvkk">
-        <strong>KapsaRota Pratiği Kuralları:</strong> Seçtiğiniz uzunluğa göre <strong>25, 40 veya 60 soru (pratik uzunluğu)</strong> (15 farklı bilişsel beceriden her girişte yenilenen havuz) sunulur. Şıkkı işaretledikten sonra <strong>Sonraki Soru</strong> ile ilerleyin; klavyede <strong>A/B/C/D</strong> ve <strong>← / →</strong> tuşlarını da kullanabilirsiniz. 1. sınıflar için her soruda <strong>🔊 Soruyu Dinle</strong> desteği vardır.
+        <strong>KapsaRota Pratiği Kuralları:</strong> Seçtiğiniz uzunluğa göre <strong>25, 40 veya 60 soru (pratik uzunluğu)</strong> (18 farklı bilişsel beceriden her girişte yenilenen havuz) sunulur. Şıkkı işaretledikten sonra <strong>Sonraki Soru</strong> ile ilerleyin; klavyede <strong>A/B/C/D</strong> ve <strong>← / →</strong> tuşlarını da kullanabilirsiniz. 1. sınıflar için her soruda <strong>🔊 Soruyu Dinle</strong> desteği vardır.
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <button id="btn-start" class="btn btn-gold" type="button">🚀 Denemeyi Başlat</button>
@@ -539,7 +539,38 @@
     return { cat: 'Gölge & Siluet Eşleştirme', text: 'Yukarıdaki siyah siluet aşağıdaki şekillerden hangisine tam olarak uyar?', stage, opts, ans };
   }
 
-  const GENS = [qRavenMatrix, qTileComplete, qCubes3D, qGridMemory, qAsymRotation, qGridMirror, qDeductionCipher, qAnalogySwap, qArrowSeq, qOddDetail, qPaperFold, qTopView, qBalanceScale, qDominoMatrix, qCompositeSilhouette];
+  function tileGrid(n,marks,size=90){
+    const cells=Array.from({length:n*n},(_,i)=>'<rect x="'+(i%n*30+1)+'" y="'+(Math.floor(i/n)*30+1)+'" width="28" height="28" rx="4" stroke="#94a3b8" fill="'+(marks.includes(i)?'#4338ca':'#f8fafc')+'"/>');
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 '+30*n+' '+30*n+'">'+cells.join('')+'</svg>';
+  }
+  function gridChoice(cat,text,stage,n,answer,others,hint,work){
+    const cards=shuffle([answer,...others.slice(0,3)]);
+    return {cat,text,stage,opts:cards.map(x=>tileGrid(n,x)),ans:cards.indexOf(answer),hint,work};
+  }
+  function qFootsteps(g){
+    const n=g+2,all=Array.from({length:n*n},(_,i)=>i),start=pick(all);
+    let pos=start;const steps=[],visited=[start];
+    for(let i=0;i<g+1;i++){
+      const choices=[[1,'→'],[-1,'←'],[n,'↓'],[-n,'↑']].filter(([d])=>all.includes(pos+d)&&!visited.includes(pos+d)&&(Math.abs(d)>1||Math.floor(pos/n)===Math.floor((pos+d)/n)));
+      if(!choices.length)break;
+      const [delta,arrow]=pick(choices);steps.push(arrow);pos+=delta;visited.push(pos);
+    }
+    const stage='<div style="text-align:center;color:#312e81;font-size:26px">'+tileGrid(n,[start],130)+'<div>'+steps.join(' ')+'</div></div>';
+    return gridChoice('Oklarla yol bulma','Boyalı kareden başla. Her ok için bir kare ilerle. Nerede durursun?',stage,n,[pos],shuffle(all.filter(x=>x!==pos)).map(x=>[x]),'İlk oku izledikten sonra parmağını yeni karede tut. Sonraki oka oradan başla.','Üstten satır ve soldan sütun sırasıyla yolun (satır, sütun) '+visited.map(i=>'('+(Math.floor(i/n)+1)+', '+(i%n+1)+')').join(' → '));
+  }
+  function qLayers(g){
+    const n=g===3?4:3,cells=shuffle(Array.from({length:n*n},(_,i)=>i)),a=cells.slice(0,g+1),b=cells.slice(g,2*g+1),union=cells.slice(0,2*g+1);
+    const stage='<div style="display:flex;align-items:center;gap:6px;color:#334155">'+tileGrid(n,a,96)+' + '+tileGrid(n,b,96)+'</div>';
+    const variants=shuffle(union).map((x,i)=>union.map(v=>v===x?cells[union.length+i%(cells.length-union.length)]:v));
+    return gridChoice('Desenleri birleştirme','İki tabloyu çevirmeden üst üste koy. En az birinde boyalı olan her kare boyalı kalıyor. Hangi desen oluşur?',stage,n,union,variants,'Sol üstten başla. İki tabloda da boş olan bir kare sonuçta da boş kalmalı.','Bir kare iki tabloda da boyalı. Onu bir kez sayınca '+union.length+' kare kalır. Üstten alta satır başına boyalı kare sayıları '+Array.from({length:n},(_,r)=>union.filter(v=>Math.floor(v/n)===r).length).join(', ')+'.');
+  }
+  function qSlide(g){
+    const n=g+2,start=Math.floor(Math.random()*n),right=pick([true,false]),r=Math.floor(Math.random()*n);
+    const at=i=>r*n+(start+(right?i:-i)+n*4)%n;
+    const stage='<div style="text-align:center;color:#312e81;font-size:22px">'+[0,1,2].map(i=>tileGrid(n,[at(i)],64)).join(' ')+' ?</div>';
+    return gridChoice('Kayan kare','Kare her adımda aynı yönde bir kutu kayıyor. Kenarı geçince satırın diğer ucundan devam ediyor. Sıradaki tablo hangisi?',stage,n,[at(3)],shuffle(Array.from({length:n*n},(_,i)=>i).filter(i=>i!==at(3))).map(i=>[i]),'İlk iki tabloyu karşılaştır. Satır aynı kalırken sütun hangi yönde değişiyor?','Kare '+(right?'sağa':'sola')+' kayıyor. Soldan sayınca sütunlar '+[0,1,2,3].map(i=>at(i)%n+1).join(' → ')+'.');
+  }
+  const GENS = [qFootsteps,qLayers,qSlide,qRavenMatrix, qTileComplete, qCubes3D, qGridMemory, qAsymRotation, qGridMirror, qDeductionCipher, qAnalogySwap, qArrowSeq, qOddDetail, qPaperFold, qTopView, qBalanceScale, qDominoMatrix, qCompositeSilhouette];
 
   function buildExam(grade, qCount) {
     const qs = [];
@@ -554,7 +585,7 @@
       let q = null;
       for (let tries = 0; tries < 10; tries++) {
         const cand = gen(gEff);
-        const sig = (cand.cat || '') + '|' + (cand.stage || '').slice(0, 260);
+        const sig = (cand.cat || '') + '|' + (cand.hint ? cand.stage : (cand.stage || '').slice(0, 260));
         if (!seen.has(sig) || tries === 9) { seen.add(sig); q = cand; break; }
       }
       qs.push(q);
@@ -721,7 +752,7 @@
 
     // Build question-by-question review
     const clues={"Raven Matrisi (3×3)":"Önce üst satırda neyin değiştiğini bul. Aynı kuralı ikinci satırda dene. Son kutuyu sütundan da kontrol et.","Parça – Bütün":"Eksik parçanın üst ve sol kenarına bak. Çizgiler nereden girip nereden çıkmalı?","3D Küp Sayma":"En üstten aşağıya kat kat say. Üstte duran bir küpün altında görünmeyen bir destek olabilir.","Görsel Hafıza (Izgara)":"Her satırda kaç boyalı kare olduğunu say. Sonra köşelere en yakın kareleri kontrol et.","Zihinsel Döndürme":"L’nin uzun kolunu parmağınla izle. Her 90 derece için saat yönünde bir çeyrek tur dön.","Ayna Simetrisi":"Aynaya en yakın noktayı bul. Karşıya geçirirken çizgiye uzaklığını ve yüksekliğini koru.","Şifre & Çıkarım":"Önce yalnız aynı sembollerin olduğu ipucunu kullan. Bulduğun değeri diğer eşitlikte yerine koy.","Görsel Analoji":"İlk çiftte dış şeklin ve iç şeklin yeni yerlerini izle. İkinci çifte aynı değişikliği uygula.","Dönüşüm Örüntüsü":"Önce okun yönünü tahmin et. Sonra renk sırasına bak. İki koşulu da sağlayanı seç.","Farklı Olanı Bul":"Üç şekilde ortak olan bir özellik ara. İç deseni ve köşelerdeki noktaları ayrı ayrı kontrol et.","Kağıt Katlama & Delme":"Son katlamayı önce aç. Deliği kat çizgisinin öteki yanına aynı uzaklıkta taşı. Her kat için tekrarla.","Üstten Görünüm (Kuş Bakışı)":"Her sütuna tepeden bak. O sütunda en üstte hangi renk var? Soldan sağa sırala.","Terazi & Denge Mantığı":"Bir terazideki şekli diğer terazide ona denk gelen şekillerle değiştir. Sonra üçgenleri say.","Nokta / Domino Matrisi":"Üst sırada noktalar nasıl değişiyor? Dominonun iki yarısını ayrı ayrı kontrol et.","Gölge & Siluet Eşleştirme":"Önce dış çizgiye bak. En belirgin çıkıntı ve girintileri say, sonra yönlerini karşılaştır."};
-    practiceAgain($('krAgain'),examQs.map((q,i)=>({q,no:i+1,pick:answers[i],group:q.cat,hint:clues[q.cat]})),true);
+    practiceAgain($('krAgain'),examQs.map((q,i)=>({q,no:i+1,pick:answers[i],group:q.cat,hint:q.hint||clues[q.cat]})),true);
     const letters = ['A','B','C','D'];
     $('review-list').innerHTML = examQs.map((q, i) => {
       const u = answers[i], isOk = u === q.ans;
