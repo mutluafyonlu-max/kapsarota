@@ -101,6 +101,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 #playBoard b,#playFigure b{display:block;font-size:30px;line-height:1.3}
 #playBoard span,#playFigure span{display:block;color:inherit;letter-spacing:2px;font-size:20px;line-height:1}
 #playBoard button:disabled{opacity:1}#playFeedback,#playEnd{margin:12px 0!important}#playFeedback{color:#9df0e5}#playEnd{color:#ffe19e}#playTrack button{white-space:normal}
+#sequence[open]{display:block}#sequence>*{margin:12px 0}#sequence [hidden]{display:none!important}#seqFace{background:#06162a;border-radius:16px;text-align:center;padding:18px 5px;font-size:clamp(21px,5vw,32px);min-height:48px;color:#ffe49b;font-weight:bold}#digitPad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:340px;margin:auto}#digitPad button{font-size:22px;min-height:49px}#seqCheck:disabled{opacity:.55}#sequence select{min-width:0}
 </style>
 </head>
 <body>
@@ -142,7 +143,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
       </div>
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:#cbd5e1">
         <div>📖 <strong>Okumak:</strong> 500 okuma çalışması + yanlış kutusu</div>
-        <div>🧠 <strong>Dikkat Zekâ:</strong> 3 yeni oyun + dikkat ve hafıza</div>
+        <div>🧠 <strong>Dikkat Zekâ:</strong> Sayı yankısı + 3 keşif oyunu</div>
         <div>🎯 <strong>Odak:</strong> 18 senaryo + zamanlayıcı</div>
         <div>💡 <strong>BİLSEM:</strong> Geometri + 7 günlük öğretmen görevleri</div>
       </div>
@@ -199,7 +200,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
             <button type="button" id="rsvpStop" class="btn btn-ghost">⏹ Durdur</button>
           </div>
         </div>
-        <div class="lesson"><label for="story">Bugün hangi hikâyeyi okumak istersin?</label><small>106 metin ve 394 kısa uygulama · Seçili seviyeye göre listelenir.</small><label for="storyFind">Konu bul</label><input id="storyFind" type="search" placeholder="Örneğin köprü, yüzde, kuş"><button class="btn btn-ghost" id="findNext">Sonraki eşleşme</button><span id="matches"></span><select id="story"></select><button class="btn btn-primary" id="openWorkshop">Okuma atölyesi · 3 soruyla derinleş</button><p id="passage"></p></div><div id="rsvpDisplay" class="rsvp-box">Başlat’a basarak hızlı okuma seansını başlatın</div>
+        <div class="lesson"><label for="story">Bugün hangi hikâyeyi okumak istersin?</label><small>106 metin ve 394 kısa uygulama · Seçili seviyeye göre listelenir.</small><label for="storyFind">Konu bul</label><input id="storyFind" type="search" placeholder="Örneğin köprü, yüzde, kuş"><button class="btn btn-ghost" id="findNext">Sonraki eşleşme</button><span id="matches"></span><select id="story"></select><button class="btn btn-primary" id="openWorkshop">Okuma atölyesi · 3 soruyla derinleş</button><p id="passage"></p></div><div class="lesson"><label for="chunk">Bir bakışta kaç kelime?</label><select id="chunk"><option>1 kelime</option><option>2 kelime</option><option>3 kelime</option></select><p>Önce kısa bir bölüm dene. Duraklatıp son cümleyi kendi sözlerinle anlat. Anlamı kaçırırsan bir grup geri dön.</p><button class="btn btn-ghost" id="backGroup">Önceki grubu göster</button></div><div id="rsvpDisplay" class="rsvp-box">Başlat’a basarak hızlı okuma seansını başlatın</div>
         <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)">
           <span id="rsvpProg">İlerleme: 0 / 0 kelime</span>
           <span>Olayı anlatmak zorlaştıysa hızı biraz düşür.</span>
@@ -208,6 +209,13 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 
       <!-- PANEL 2: DİKKAT & ZEKÂ (SCHULTE + STROOP) -->
       <section id="tab-dikkat" class="panel">
+<details id="sequence" class="lesson"><summary>Sayı yankısı · Görsel ve işitsel hafıza</summary>
+<p>Üç tur boyunca her adımda bir sayı eklenir. Sayıları izle veya dinle. Dizi bitince seçtiğin sıraya göre tuşlara dokun. Mod değişirse oyun yeniden başlar.</p>
+<div class="choices"><select id="seqMode" aria-label="Sunum"><option>İzle</option><option>Dinle · Türkçe</option></select><select id="seqOrder" aria-label="Sıralama"><option>Aynı sırayla</option><option>Ters sırayla</option></select></div>
+<div id="seqFace"></div><p id="seqAnswer"></p><div id="digitPad"></div><p id="seqFeedback" role="status"></p>
+<div id="digitActions" class="choices" hidden><button class="btn btn-ghost" id="seqUndo">Geri al</button><button class="btn btn-ghost" id="seqAgain">Tekrar sun</button><button class="btn btn-emerald" id="seqCheck">Kontrol et</button></div>
+<button class="btn btn-gold" id="seqGo">Başlat</button> <button class="btn btn-ghost" id="seqReset">Sıfırla</button>
+<p>Ses için cihazında Türkçe konuşma desteği gerekir. Tur puanları yalnızca bu oyunda görünür.</p></details>
 <section id="playLab" class="lesson"><strong>Keşif oyunları · Beş adım</strong>
 <p>Bir oyun seç. İki doğru üst üste geldiğinde bir üst düzeyi denersin. Takılırsan sonraki adım kolaylaşır. Süre sınırı yok.</p>
 <div class="choices" id="playTrack"></div>
@@ -492,7 +500,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
     // Sekme Geçişleri
     document.querySelectorAll('.tab-btn').forEach(b => {
       b.onclick = () => {
-        pauseRead(); if(memPhase==='show')resetMem(); if(brTimer)get('breathToggle').click();
+        pauseRead(); if(seq.length)startSeqOver(); if(memPhase==='show')resetMem(); if(brTimer)get('breathToggle').click();
         document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
         document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
         b.classList.add('active');
@@ -1564,7 +1572,93 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       if(!game||game.lock)return;
       game.hint=true;get('playFeedback').textContent=game.task.help;
     };
+    let seq=[],entry=[],run=0,seqTimer,seqVoice,seqMode=0,seqReverse=false,seqRound=0,seqScore=0,seqReplay=false,seqSolo=0;
+    function stopSeq(){
+      run++;clearTimeout(seqTimer);
+      if(seqVoice){seqVoice=null;window.speechSynthesis?.cancel()}
+      get('digitPad').replaceChildren();get('digitActions').hidden=true;
+      get('seqFace').textContent='—';get('seqAnswer').textContent='';
+      get('seqFeedback').textContent='';get('seqGo').textContent='Başlat';
+      seqRound=0;seqScore=0;seqSolo=0;seq=[];
+    }
+    function answerSeq(){
+      clearTimeout(seqTimer);seqVoice=null;
+      get('seqFace').textContent=seqReverse?'Sondan başa':'Baştan sona';
+      get('digitActions').hidden=false;
+      const pad=get('digitPad');pad.replaceChildren();
+      for(let n=1;n<=9;n++){
+        const b=field(pad,'button',String(n));b.className='btn btn-ghost';
+        b.onclick=()=>{if(entry.length<seq.length){entry.push(n);displayEntry()}};
+      }
+      displayEntry();
+    }
+    function displayEntry(){
+      get('seqAnswer').textContent=entry.join(' · ')+'  ('+entry.length+'/'+seq.length+')';
+      get('seqCheck').disabled=entry.length!==seq.length;
+    }
+    function presentSeq(){
+      const ticket=++run;
+      entry=[];get('digitPad').replaceChildren();get('digitActions').hidden=true;
+      get('seqAnswer').textContent='';
+      get('seqFeedback').textContent='Tur '+seqRound+'/3 · '+seq.length+' sayı · '+(seqReverse?'Ters sırayla hatırla.':'Aynı sırayla hatırla.');
+      get('seqGo').hidden=true;
+      let i=0;
+      function flash(){
+        if(ticket!==run)return;
+        if(i===seq.length){answerSeq();return}
+        get('seqFace').textContent=String(seq[i++]);
+        seqTimer=setTimeout(()=>{get('seqFace').textContent='';seqTimer=setTimeout(flash,220)},800);
+      }
+      function fallback(){
+        if(ticket!==run)return;
+        run++;clearTimeout(seqTimer);if(seqVoice)window.speechSynthesis?.cancel();seqVoice=null;
+        seqMode=0;get('seqMode').selectedIndex=0;seqReplay=true;
+        get('seqFace').textContent='Görsel moda geçildi';
+        get('seqFeedback').textContent='Türkçe ses kullanılamadı. Aynı diziyi görmek için devam et.';
+        get('seqGo').hidden=false;get('seqGo').textContent='Görsel göster';get('seqGo').onclick=presentSeq;
+      }
+      if(!seqMode){flash();return}
+      get('seqFace').textContent='Dinle…';
+      try{
+        const voice=new SpeechSynthesisUtterance(seq.map(n=>['','bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz'][n]).join('. '));
+        voice.lang='tr-TR';voice.rate=0.78;
+        const voices=window.speechSynthesis.getVoices(),tr=voices.find(v=>/^tr/i.test(v.lang));
+        if(voices.length&&!tr){fallback();return}
+        if(tr)voice.voice=tr;
+        seqVoice=voice;voice.onend=()=>{if(ticket===run)answerSeq()};voice.onerror=fallback;
+        seqTimer=setTimeout(fallback,18000);window.speechSynthesis.speak(voice);
+      }catch{fallback()}
+    }
+    function nextSeq(){
+      if(seqRound===3)stopSeq();
+      seqMode=get('seqMode').selectedIndex;seqReverse=get('seqOrder').selectedIndex===1;
+      seqRound++;seqReplay=false;
+      seq=mix([1,2,3,4,5,6,7,8,9]).slice(0,2+level+seqRound);
+      presentSeq();
+    }
+    function startSeqOver(){
+      stopSeq();get('seqGo').hidden=false;get('seqGo').onclick=nextSeq;
+    }
+    get('seqMode').onchange=get('seqOrder').onchange=get('seqReset').onclick=startSeqOver;
+    get('seqUndo').onclick=()=>{entry.pop();displayEntry()};
+    get('seqAgain').onclick=()=>{seqReplay=true;presentSeq()};
+    get('seqCheck').onclick=()=>{
+      if(!seq.length||entry.length!==seq.length||get('digitActions').hidden)return;
+      const expected=seqReverse?seq.slice().reverse():seq;
+      const wrong=expected.findIndex((x,i)=>x!==entry[i]);
+      if(wrong<0){seqScore++;if(!seqReplay)seqSolo++}
+      get('digitPad').replaceChildren();get('digitActions').hidden=true;
+      get('seqFace').textContent=expected.join(' · ');
+      get('seqAnswer').textContent='Senin sıran · '+entry.join(' · ');
+      get('seqFeedback').textContent=(wrong<0?'Tüm sıra doğru! ':('İlk fark '+(wrong+1)+'. sırada. Sen '+entry[wrong]+' seçtin, beklenen '+expected[wrong]+'. '))+
+        (seqRound===3?'Üç turda '+seqScore+' doğru, '+seqSolo+' ilk gösterimde doğru. '+(seqScore===3&&!seqReverse?'Şimdi ters sırayı deneyebilirsin.':'Hangi gruplama işine yaradı?'):(seqReverse?'Son sayıyı başlangıç noktası yap.':'Sayıları ikişer ikişer grupla.'));
+      get('seqGo').textContent=seqRound===3?'Yeni oyun':'Sonraki tur';
+      get('seqGo').hidden=false;get('seqGo').onclick=nextSeq;
+    };
+    get('sequence').ontoggle=()=>{if(!get('sequence').open)startSeqOver()};
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&seq.length)startSeqOver()});
     function setup(){
+      startSeqOver();
       resetGame();
       showGeo(0);
       resetMem();
@@ -1656,6 +1750,13 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       clearTimeout(reader);
       get('rsvpStart').textContent=pos && pos<words.length?'Devam et':'Başlat';
     }
+    get('chunk').onchange=()=>{pauseRead();pos=0;progress();display.textContent='Baştan başlayalım.'};
+    get('backGroup').onclick=()=>{
+      pauseRead();const size=get('chunk').selectedIndex+1;
+      const from=Math.max(0,(Math.ceil(pos/size)-2)*size);
+      pos=Math.min(words.length,from+size);
+      display.textContent=words.slice(from,pos).join(' ');progress();pauseRead();
+    };
     function progress(){get('rsvpProg').textContent=pos+' / '+words.length+' kelime'}
     function loadStory(){
       selected=Number(get('story').value);
@@ -1691,8 +1792,10 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
       pauseRead(); if(pos===words.length)pos=0;
       function tick(){
         if(pos===words.length){pauseRead();display.textContent='Şimdi sıra sende';return}
-        display.textContent=words[pos++];progress();
-        reader=setTimeout(tick,60000/Number(speed.value));
+        const from=pos;
+        pos=Math.min(words.length,pos+1+get('chunk').selectedIndex);
+        display.textContent=words.slice(from,pos).join(' ');progress();
+        reader=setTimeout(tick,(pos-from)*60000/Number(speed.value));
       }
       tick();
     };
