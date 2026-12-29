@@ -88,6 +88,11 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
 #pairs input{font:inherit;color:white;background:#0b1021;max-width:100%;border:1px solid #64748b;border-radius:9px;padding:9px;box-sizing:border-box}
 .pairCard{display:flex;align-items:center;flex-wrap:wrap;gap:10px;background:#101a30;padding:12px;border:1px solid #44526d;border-radius:12px;margin:8px 0}.pairCard code{font-size:20px;color:#fde68a}.pairCard input[readonly]{width:min(390px,100%)}#pairMsg{display:block}
 @media print{#pairs{display:none!important}}
+#missionsPanel{width:100%;border:1px solid #397b86;border-radius:14px;background:#0c1a31;padding:12px;box-sizing:border-box}
+#missionsPanel p,#missionStatus{display:block;margin:10px 0;font-size:14px}.goalLine,.goalRoom{display:grid;gap:10px;margin:12px 0;padding:12px;background:#172945;border-radius:12px;min-width:0}
+.goalLine progress{width:100%;accent-color:#2dd4bf}.goalLine small{color:#b6cce1}.goalRoom .goalLine{background:#0b172f}
+.goalRoom select,.goalRoom input{box-sizing:border-box;max-width:100%;padding:10px;color:white;background:#0b172f;border:1px solid #7491ad;border-radius:9px}.goalRoom input{width:88px}
+@media print{#adminPanel,#missionsPanel{display:none!important}}
 </style>
 </head>
 <body>
@@ -131,7 +136,7 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
         <div>📖 <strong>Okumak:</strong> 500 okuma çalışması + yanlış kutusu</div>
         <div>🧠 <strong>Dikkat Zekâ:</strong> Sayı, renk ve hafıza</div>
         <div>🎯 <strong>Odak:</strong> 18 senaryo + zamanlayıcı</div>
-        <div>💡 <strong>BİLSEM:</strong> Geometri + canlı sınıf takibi</div>
+        <div>💡 <strong>BİLSEM:</strong> Geometri + 7 günlük öğretmen görevleri</div>
       </div>
     </section>
 
@@ -160,6 +165,8 @@ summary{cursor:pointer;font-weight:700}#week{display:grid;grid-template-columns:
       <section class="lesson" id="daily"><label for="level">Bugün ne çalışalım? · 500 okuma çalışması ve 300 görsel soru</label>
 <select id="level"><option>1–3. sınıf · İlk adımlar</option><option>4–6. sınıf · İpucu avı</option><option>7. sınıf ve üzeri · Derin okuma</option></select>
 <div class="choices"><button class="btn btn-primary" id="syncNow">Şimdi eşitle</button><span role="status" id="syncStatus">Bağlantı bekleniyor</span></div><div class="choices" id="missions"></div><span id="advice"></span>
+<details id="missionsPanel"><summary>Öğretmen görevleri · 7 günlük hedefler</summary><p>Görevler etkin öğrenci bağlantılarına verilir. Hedefler bugün dahil 7 gün veya bağlantı bitene kadar geçerlidir. Her gün aynı metin ve soru yalnız bir kez sayılır. Odak süresine tamamlanan oturumlar eklenir. İlerleme buluta kaydedilen çalışmalardan hesaplanır.</p><p>Öğretmenler güncel sonuçlar için yenileme düğmesini kullanabilir. Aynı türde yeni görev verilirse önceki hedef değişir.</p>
+<button id="missionRefresh" class="btn btn-primary">Görevleri yenile</button><span id="missionStatus" role="status"></span><div id="missionBoard"></div></details>
 <button class="btn btn-ghost" id="openPairs">Öğretmen ve öğrenci bağlantısı</button><div id="guide"><details><summary><svg width="42" height="36" viewBox="0 0 48 40" aria-hidden="true" style="vertical-align:middle"><path d="M7 18 5 3 20 9Q42 3 39 27Q35 40 18 37Q7 35 7 18" fill="#39d1bc"/><circle cx="30" cy="16" r="8" fill="white"/><circle cx="32" cy="15" r="4" fill="#122542"/><path d="M38 16 47 20 38 24M4 22Q24 16 24 29Q9 35 4 22" fill="#ffcc65"/></svg> Haftalık yolculuğum</summary><p id="coach"></p><button id="adaptive" class="btn btn-primary">Bana uygun görsel turu aç</button><div id="week"></div><small>★ Bugün · ✓ Tamamlandı. Günler pazartesiden pazara ilerler. Çalışma önerisi son 7 gündeki görsel sorulara göre değişir.</small></details><strong>Bir sonraki adımım</strong><p id="reason"></p><button class="btn btn-gold" id="route"></button></div>
 <details><summary style="cursor:pointer">Rozetlerim · Seçili seviyedeki tüm çalışmalar</summary><div id="badges"></div></details>
 <small id="storageNote">Aynı üyelikle başka cihazda devam edebilirsin. İlk eşitlenen cevap sayılır. Ayrı odak süreleri toplanır. Ortak cihazda yerel kopyayı temizleyip çıkış yap.</small></section>
@@ -1186,6 +1193,113 @@ Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yıl�
     function field(parent,tag,text){
       const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
     }
+    const missionTypes={
+      read:['Okuma','metin',14,3,'okumak','story'],
+      visual:['Görsel düşünme','soru',70,10,'bilsem','visual'],
+      geo:['Geometri','soru',36,5,'bilsem','geometry'],
+      focus:['Odak','dakika',180,15,'odak','pomClock']
+    };
+    const missionStatus=get('missionStatus'),missionBoard=get('missionBoard');
+    let loadingMissions=false;
+    function drawMissions(links,jobs){
+      missionBoard.replaceChildren();
+      const own=jobs.filter(j=>!j.mentor);
+      if(!own.length)field(missionBoard,'p','Sana verilmiş etkin görev yok. Haftalık yolculuğundaki çalışmalara devam edebilirsin.');
+      function progress(parent,j){
+        const [title,unit,,,tab,dest]=missionTypes[j.kind];
+        const box=field(parent,'div','');box.className='goalLine';
+        field(box,'strong',(j.done>=j.goal?'✓ ':'')+title+' · '+j.done+' / '+j.goal+' '+unit);
+        const meter=field(box,'progress','');meter.max=j.goal;meter.value=Math.min(j.done,j.goal);meter.setAttribute('aria-label',title);
+        field(box,'small',j.start+' — '+j.end);
+        if(!j.mentor){
+          const start=field(box,'button',j.done>=j.goal?'Pekiştir':'Başla');start.className='btn btn-gold';
+          start.onclick=()=>{
+            if(level!==j.tier){
+              if(!confirm('Bu görev için '+grades[j.tier]+'. sınıf seviyesine geçilsin mi? Açık alıştırma yeniden başlar.'))return;
+              get('level').selectedIndex=j.tier;get('level').onchange();
+            }
+            const today=records().filter(x=>x.date===day()&&x.kind===j.kind);
+            const used=new Set(today.map(x=>x.id));
+            document.querySelector('[data-tab="'+tab+'"]').click();
+            if(j.kind==='read'){
+              const index=groups[level].findIndex(id=>!used.has(id));
+              if(index>=0){get('story').selectedIndex=index;loadStory()}
+            }else if(j.kind==='geo'){
+              showGeo(Array.from({length:36},(_,i)=>i).find(i=>!used.has(i))??0);
+            }else if(j.kind==='visual'){
+              const pool=Array.from({length:100},(_,i)=>level*100+i).filter(id=>!used.has(id));
+              if(pool.length){
+                const ids=pool.slice(0,5);get('round').textContent='Öğretmen görevi';get('sumVisual').textContent='—';
+                practice('visual',ids.map(visualRow),'sumVisual','Çözüm yolunu bir arkadaşına anlat.',null,ids);
+              }
+            }
+            get(dest).scrollIntoView({block:'center'});
+          };
+        }else{
+          const stop=field(box,'button','Kaldır');stop.className='btn btn-ghost';
+          stop.onclick=()=>{if(confirm(j.alias+' için '+title+' hedefi kaldırılsın mı? Çalışma kayıtları korunur.'))loadMissions({action:'clear',ids:[j.pair],category:j.kind})};
+        }
+      }
+      for(const job of own){
+        field(missionBoard,'strong',job.room+' · '+job.alias+' · '+grades[job.tier]+'. sınıf');
+        progress(missionBoard,job);
+      }
+      const rooms=new Map();
+      links.filter(r=>r.active&&r.mentor).forEach(r=>{
+        const key=r.room+' · '+grades[r.level]+'. sınıf';
+        if(!rooms.has(key))rooms.set(key,[]);
+        rooms.get(key).push(r);
+      });
+      for(const [key,group] of rooms){
+        const section=field(missionBoard,'section','');section.className='goalRoom';
+        const jobsHere=jobs.filter(j=>j.mentor&&group.some(r=>r.id===j.pair));
+        field(section,'strong',key+' · '+group.length+' öğrenci · '+jobsHere.filter(j=>j.done>=j.goal).length+'/'+jobsHere.length+' görev tamamlandı');
+        const form=field(section,'div','');form.className='choices';
+        const pick=field(form,'select','');pick.setAttribute('aria-label','Görev alıcısı');
+        pick.add(new Option('Alıcı seç',''));pick.add(new Option('Etkin sınıfın tamamı','all'));
+        group.forEach(x=>pick.add(new Option(x.alias,x.id)));
+        const type=field(form,'select','');type.setAttribute('aria-label','Çalışma türü');
+        Object.entries(missionTypes).forEach(([k,v])=>type.add(new Option(v[0],k)));
+        const qty=field(form,'input','');qty.type='number';qty.min=1;qty.setAttribute('aria-label','Hedef miktarı');
+        const info=field(form,'span','');
+        type.onchange=()=>{const v=missionTypes[type.value||'read'];qty.max=v[2];qty.value=v[3];info.textContent=v[1]+' (1–'+v[2]+')'};type.onchange();
+        const save=field(form,'button','Görevi tanımla');save.className='btn btn-primary';
+        save.onclick=()=>{
+          const amount=Number(qty.value),category=type.value,v=missionTypes[category];
+          const recipients=group.filter(x=>pick.value==='all'||pick.value===x.id);
+          if(!recipients.length||!Number.isInteger(amount)||amount<1||amount>v[2]){missionStatus.textContent='Alıcı seçin ve belirtilen aralıkta bir tam sayı yazın.';return}
+          const who=pick.value==='all'?key+' · '+recipients.length+' öğrenci':recipients[0].nickname||recipients[0].alias;
+          if(confirm(who+' için '+v[0]+' hedefi '+amount+' '+v[1]+' olsun mu? Aynı türdeki mevcut hedefin yerini alır. Bugünkü çalışmalar sayılır.'))loadMissions({action:'set',ids:recipients.map(x=>x.id),category,amount});
+        };
+        for(const r of group){
+          const items=jobsHere.filter(j=>j.pair===r.id);
+          field(section,'p',r.alias+(items.length?'':' · Görev yok'));
+          items.forEach(j=>progress(section,j));
+        }
+      }
+    }
+    async function loadMissions(change){
+      if(!member||!sb||loadingMissions)return;
+      loadingMissions=true;const uid=member;
+      missionStatus.textContent='Görevler kontrol ediliyor…';
+      let saved=false;
+      try{
+        if(change){const r=await sb.rpc('kr_studio_tasks_v1',change);if(r.error)throw r.error;saved=true}
+        const [links,res]=await Promise.all([callPair('list'),sb.rpc('kr_studio_tasks_v1',{action:'list'})]);
+        if(res.error||uid!==member)throw Error();
+        if(!get('missionsPanel').open)return;
+        drawMissions(links,res.data);
+        missionStatus.textContent=(saved?'Güncellendi · ':'Son kontrol · ')+new Date().toLocaleTimeString('tr-TR');
+      }catch{
+        missionBoard.replaceChildren();missionStatus.textContent=(saved?'Değişiklik kaydedildi. ':'')+'Görev listesi alınamadı. Üyelik onayını ve bağlantını kontrol edip yenile.';
+      }finally{loadingMissions=false}
+    }
+    function autoMissions(){
+      if(get('missionsPanel').open&&!document.hidden&&!missionBoard.querySelector("select")&&!get('missionBoard').contains(document.activeElement))loadMissions();
+    }
+    get('missionsPanel').ontoggle=()=>{if(get('missionsPanel').open)loadMissions();else missionBoard.replaceChildren()};
+    get('missionRefresh').onclick=()=>loadMissions();
+    setInterval(autoMissions,60000);
     async function refreshPairs(){
       const list=await callPair('list');
       const root=get('pairList');root.replaceChildren();
