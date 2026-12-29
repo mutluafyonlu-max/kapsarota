@@ -89,7 +89,7 @@
     <!-- CANLI SUPABASE SAYILARI PANELİ -->
     <section class="live-strip" aria-label="Canlı Platform İstatistikleri">
       <div class="kpi"><small><span class="dot"></span>Canlı Sınav Katılımı</small><strong id="kpiSinav">Yükleniyor…</strong></div>
-      <div class="kpi"><small><span class="dot"></span>BİLSEM Deneme &amp; Stüdyo</small><strong id="kpiBilsem">Yükleniyor…</strong></div>
+      <div class="kpi"><small><span class="dot"></span>BİLSEM Katılımı</small><strong id="kpiBilsem">Yükleniyor…</strong></div>
       <div class="kpi"><small><span class="dot"></span>Bursluluk (İOKBS) Katılım</small><strong id="kpiBurs">Yükleniyor…</strong></div>
       <div class="kpi"><small><span class="dot"></span>Akademi &amp; Veli Anketi</small><strong id="kpiAkademi">Yükleniyor…</strong></div>
     </section>
@@ -97,7 +97,7 @@
     <!-- ZORUNLU ÜYE GİRİŞİ KAPISI -->
     <section id="authGate" class="gate">
       <h1>🔐 KapsaRota Pro Stüdyo — Üye Girişi</h1>
-      <p><strong>4’lü Profesyonel Gelişim Sistemi</strong> (Hızlı Okuma · Dikkat &amp; Zekâ · Odak &amp; Nefes · BİLSEM Stüdyo) yalnızca kayıtlı KapsaRota üyelerine açıktır. Mevcut hesabınızla giriş yapın veya ücretsiz üye olun.</p>
+      <p><strong>4’lü Profesyonel Gelişim Sistemi</strong> (Hızlı Okuma · Dikkat &amp; Zekâ · Odak &amp; Nefes · BİLSEM Stüdyo) yalnızca kayıtlı KapsaRota üyelerine açıktır. İlerlemenizi cihazlar arasında eşitlemek için mevcut hesabınızla giriş yapın veya ücretsiz üye olun.</p>
       <div class="field"><label for="loginEmail">E-posta Adresiniz</label><input id="loginEmail" type="email" placeholder="ornek@eposta.com" autocomplete="email"></div>
       <div class="field"><label for="loginPass">Şifreniz</label><input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
       <div id="authMsg" style="font-size:13px;font-weight:700;margin-bottom:10px;min-height:18px;color:#fbbf24"></div>
@@ -106,10 +106,10 @@
         <button type="button" id="btnSignUp" class="btn btn-primary" style="flex:1">✨ Ücretsiz Üye Ol</button>
       </div>
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;color:#cbd5e1">
-        <div>📖 <strong>Okumak:</strong> RSVP Hızlı Okuma</div>
+        <div>📖 <strong>Okumak:</strong> 100 metin + anlama</div>
         <div>🧠 <strong>Dikkat Zekâ:</strong> Schulte + Stroop</div>
         <div>🎯 <strong>Odak:</strong> Pomodoro + 4-6 Nefes</div>
-        <div>💡 <strong>BİLSEM:</strong> 50 Soru + Stüdyo</div>
+        <div>💡 <strong>BİLSEM:</strong> 300 görsel soru</div>
       </div>
     </section>
 
@@ -254,14 +254,9 @@
     async function loadLiveStats() {
       if (!sb) return;
       try {
-        const [{ count: cSinav }, { count: cBilsem }, { count: cBurs }, { count: cAka }, { count: cAnk }] = await Promise.all([
-          sb.from('sinav_katilim').select('*', { count: 'exact', head: true }),
-          sb.from('sinav_katilim').select('*', { count: 'exact', head: true }).ilike('sinav_turu', '%bilsem%'),
-          sb.from('sinav_katilim').select('*', { count: 'exact', head: true }).ilike('sinav_turu', '%burs%'),
-          sb.from('akademi_basvurular').select('*', { count: 'exact', head: true }),
-          sb.from('veli_akademi_anket').select('*', { count: 'exact', head: true })
-        ]);
-        const counts=[cSinav,cBilsem,cBurs,cAka==null||cAnk==null?null:cAka+cAnk];
+        const {data,error}=await sb.from('kr_studio_counts').select('exams,bilsem,burs,academy').single();
+        if(error||!data)throw Error('counts');
+        const counts=[data.exams,data.bilsem,data.burs,data.academy];
         ['Sinav','Bilsem','Burs','Akademi'].forEach((key,i)=>{
           document.getElementById('kpi'+key).textContent=counts[i]==null?'Veri alınamadı':counts[i].toLocaleString('tr-TR')+(i===3?' kayıt':' katılım');
         });
