@@ -99,7 +99,7 @@
       .kpi strong{color:#0f172a!important}
       th,td{color:#000!important;border-color:#cbd5e1!important}
     }
-  </style>
+  #krAgain{margin:16px 0;padding:14px;border:1px solid #94a3b8;border-radius:16px;background:#f8fafc;color:#172554;text-align:left;overflow-wrap:anywhere}#krAgain p{color:#334155}#krAgain button{background:white;color:#1e3a8a;border:1px solid #94a3b8;border-radius:10px;padding:10px;margin:3px;min-height:44px;cursor:pointer;font:inherit;max-width:100%}#krAgain button:disabled{opacity:1}#krAgain .kr-good{background:#dcfce7;border-color:#15803d}#krAgain .kr-miss{background:#ffe4e6;border-color:#be123c}#krAgain .kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr));gap:6px}#krAgain summary{cursor:pointer;padding:12px 0}#krAgain .kr-stage{overflow:auto;text-align:center;background:white;padding:6px}#krAgain svg{max-width:100%;height:auto}#krAgain .kr-grid span{display:block}#krAgain .kr-nav{max-height:145px;overflow:auto}@media print{#krAgain{display:none!important}}</style>
 </head>
 <body>
   <header class="topbar no-print">
@@ -114,7 +114,7 @@
   <main class="wrap">
     <section class="hero no-print">
       <div class="badge"><span class="dot"></span> KAPSAROTA · BAĞIMSIZ ALIŞTIRMA</div>
-      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1><p class="sub">KapsaRota’nın hazırladığı bir alıştırmadır. Sonuçlar MEB değerlendirmesi veya Türkiye genelindeki tüm öğrencilerin sıralaması olarak yorumlanamaz.</p>
+      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1><p class="sub">Denemeden sonra yanlış ve boş soruları görselleriyle yeniden çözebilir, her soru türü için ipucu alabilirsin.</p><p class="sub">KapsaRota’nın hazırladığı bir alıştırmadır. Sonuçlar MEB değerlendirmesi veya Türkiye genelindeki tüm öğrencilerin sıralaması olarak yorumlanamaz.</p>
       <p class="sub">1., 2. ve 3. sınıflar için çok katmanlı <strong>Raven Matrisleri, Parça-Bütün, 3D Küp Yığınları, Izgara Hafıza, Kod Çözme ve Analoji</strong> sorularından oluşan 25, 40 veya 60 soruluk pratik deneme! Sesli soru okuma, soru haritası, sınav sonu <strong>soru-soru çözüm inceleme</strong>, anlık Türkiye sıralaması ve A4 PDF karne.</p>
       <div class="meta-row">
         <div class="meta-box"><small>📅 İlk yayın</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
@@ -223,8 +223,8 @@
       <div id="sync-note" class="kvkk"></div>
       <div id="pedagogy-note" class="kvkk" style="border-left-color:#fbbf24"></div>
 
-      <h3>10 Bilişsel Beceri Alanı Performans Profili</h3>
-      <div id="skill-bars"></div>
+      <h3>Denemendeki beceriler</h3>
+      <div id="skill-bars"></div><section id="krAgain"></section>
 
       <div class="kvkk" style="margin-top:18px;border-left-color:#22c55e">
         <strong>Veli Bilgilendirme Notu:</strong> Bu karne öğrencinin <em>sadece bu denemede çözdüğü sorulardaki</em> performansını gösterir; resmî MEB barajı değildir. Çocuğumuzun merakı, özgüveni ve kişiliği her türlü sınav sonucundan daha değerlidir.
@@ -630,6 +630,57 @@
     }
   }
 
+  function practiceAgain(root,items,visual){
+    root.replaceChildren();
+    function add(el,tag,txt,cls=''){
+      const child=document.createElement(tag);child.textContent=txt;child.className=cls;
+      if(tag==='button')child.type='button';
+      el.append(child);return child;
+    }
+    const missed=items.filter(x=>x.pick!==x.q.ans);
+    if(!missed.length){add(root,'strong','Tüm soruları doğru yanıtladın. Bir sorunun çözümünü arkadaşına anlatmayı dene.');return}
+    add(root,'h3','İkinci denemem');
+    add(root,'p','Yanlış ve boş soruları yeniden çöz. Bu çalışma ilk sonucunu değiştirmez.');
+    const nav=add(root,'div','','kr-nav'),body=add(root,'div',''),done=new Map();
+    function render(group){
+      body.replaceChildren();
+      const pool=missed.filter(x=>!group||x.group===group),item=pool.find(x=>!done.has(x));
+      const solved=pool.filter(x=>done.get(x)===true).length;
+      const status=add(body,'p',(group||'Tümü')+' · '+solved+' doğru · '+pool.filter(x=>!done.has(x)).length+' bekliyor');
+      if(!item){
+        const again=pool.filter(x=>!done.get(x));
+        if(again.length)add(body,'button','Tekrar çalış · '+again.length).onclick=()=>{again.forEach(x=>done.delete(x));render(group)};
+        else add(body,'strong','Bu grubu tamamladın. Sana en çok hangi ipucu yardımcı oldu?');
+        if(group)add(body,'button','Tümüne dön').onclick=()=>render('');
+        return;
+      }
+      const {q,no,pick,hint}=item;
+      add(body,'strong',no+'. soru · '+item.group+(pick===-1?' · Boş':' · Yanlış'));
+      add(body,'p',visual?q.text:q.q);
+      if(visual){
+        const stage=add(body,'div','','kr-stage');stage.innerHTML=q.stage;
+        if(q.memoryMs)add(body,'button','Deseni gizle ve hatırla').onclick=function(){stage.hidden=!stage.hidden;this.textContent=stage.hidden?'Desene bak':'Deseni gizle ve hatırla'};
+      }
+      const help=add(body,'details','');add(help,'summary','İpucu al');add(help,'p',hint);
+      const grid=add(body,'div','','kr-grid'),feedback=add(body,'div','');feedback.setAttribute('role','status');
+      q.opts.forEach((opt,j)=>{
+        const btn=add(grid,'button','ABCD'[j]+' ');
+        if(visual)add(btn,'span','').innerHTML=opt;else add(btn,'span',String(opt));
+        btn.onclick=()=>{
+          if(done.has(item))return;
+          done.set(item,j===q.ans);status.textContent=(group||'Tümü')+' · '+(solved+Number(j===q.ans))+' doğru · '+pool.filter(x=>!done.has(x)).length+' bekliyor';
+          for(const b of grid.children)b.disabled=true;
+          grid.children[q.ans].classList.add('kr-good');
+          if(j!==q.ans)btn.classList.add('kr-miss');
+          add(feedback,'p',(j===q.ans?'Doğru! ':'Doğru seçenek '+ 'ABCD'[q.ans]+'. ')+(q.work||hint));
+          add(feedback,'button','Devam et').onclick=()=>{render(group);body.scrollIntoView({block:'start'})};
+        };
+      });
+    }
+    const groups=['',...new Set(missed.map(x=>x.group))];
+    for(const g of groups)add(nav,'button',(g||'Tümü')+' ('+missed.filter(x=>!g||x.group===g).length+')').onclick=()=>render(g);
+    render('');
+  }
   async function finishExam(auto = false) {
     const emptyCnt = answers.filter(x => x === -1).length;
     if (!auto && emptyCnt > 0 && !confirm(`${emptyCnt} soru henüz boş. Sınavı bitirip karneni görmek istiyor musun?`)) return;
@@ -669,6 +720,8 @@
     $('skill-bars').innerHTML = rankedCats.map(x => `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:4px"><span>${x.cat}</span><strong>${x.ok}/${x.tot} (%${x.pct})</strong></div><div class="bar-bg"><div class="bar-in" style="width:${x.pct}%"></div></div></div>`).join('');
 
     // Build question-by-question review
+    const clues={"Raven Matrisi (3×3)":"Önce üst satırda neyin değiştiğini bul. Aynı kuralı ikinci satırda dene. Son kutuyu sütundan da kontrol et.","Parça – Bütün":"Eksik parçanın üst ve sol kenarına bak. Çizgiler nereden girip nereden çıkmalı?","3D Küp Sayma":"En üstten aşağıya kat kat say. Üstte duran bir küpün altında görünmeyen bir destek olabilir.","Görsel Hafıza (Izgara)":"Her satırda kaç boyalı kare olduğunu say. Sonra köşelere en yakın kareleri kontrol et.","Zihinsel Döndürme":"L’nin uzun kolunu parmağınla izle. Her 90 derece için saat yönünde bir çeyrek tur dön.","Ayna Simetrisi":"Aynaya en yakın noktayı bul. Karşıya geçirirken çizgiye uzaklığını ve yüksekliğini koru.","Şifre & Çıkarım":"Önce yalnız aynı sembollerin olduğu ipucunu kullan. Bulduğun değeri diğer eşitlikte yerine koy.","Görsel Analoji":"İlk çiftte dış şeklin ve iç şeklin yeni yerlerini izle. İkinci çifte aynı değişikliği uygula.","Dönüşüm Örüntüsü":"Önce okun yönünü tahmin et. Sonra renk sırasına bak. İki koşulu da sağlayanı seç.","Farklı Olanı Bul":"Üç şekilde ortak olan bir özellik ara. İç deseni ve köşelerdeki noktaları ayrı ayrı kontrol et.","Kağıt Katlama & Delme":"Son katlamayı önce aç. Deliği kat çizgisinin öteki yanına aynı uzaklıkta taşı. Her kat için tekrarla.","Üstten Görünüm (Kuş Bakışı)":"Her sütuna tepeden bak. O sütunda en üstte hangi renk var? Soldan sağa sırala.","Terazi & Denge Mantığı":"Bir terazideki şekli diğer terazide ona denk gelen şekillerle değiştir. Sonra üçgenleri say.","Nokta / Domino Matrisi":"Üst sırada noktalar nasıl değişiyor? Dominonun iki yarısını ayrı ayrı kontrol et.","Gölge & Siluet Eşleştirme":"Önce dış çizgiye bak. En belirgin çıkıntı ve girintileri say, sonra yönlerini karşılaştır."};
+    practiceAgain($('krAgain'),examQs.map((q,i)=>({q,no:i+1,pick:answers[i],group:q.cat,hint:clues[q.cat]})),true);
     const letters = ['A','B','C','D'];
     $('review-list').innerHTML = examQs.map((q, i) => {
       const u = answers[i], isOk = u === q.ans;
