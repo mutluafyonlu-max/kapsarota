@@ -68,6 +68,76 @@
 #iz blockquote{background:#fff6db;padding:14px;margin:12px 0;border-left:4px solid #eeae31;line-height:1.65}
 #iz small{color:#08665d;font-weight:bold}
 </style>
+<style>
+#krPixel{max-width:800px;margin:16px auto;padding:16px;background:white;border:1px solid #bbd9dc;border-radius:18px;color:#163454}
+#krPixel summary{cursor:pointer;color:#09675c;font-weight:800}
+#krPixel button{font:inherit;font-weight:bold;padding:8px;border-radius:9px;background:#edf4ff;border:1px solid #a6bcd3;color:#17365a;cursor:pointer;min-height:42px}
+#krPixel button[aria-pressed=true]{background:#106960;color:white}
+#krPixel button:focus-visible{outline:3px solid #dc7900}
+#krPixel .pxGrid{display:grid;gap:3px;max-width:340px;margin:16px auto}
+#krPixel .pxGrid>*{display:grid;place-items:center;font-weight:bold;padding:0;min-width:0;line-height:1.15;font-size:16px;min-height:38px}
+#krPixel .pxGrid button{aspect-ratio:1;width:100%;min-height:0}
+#krPixel .pxGrid .done{background:#cdf4e5;color:#075647;border-radius:7px}
+#krPixel .pxBar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+</style>
+<details id="krPixel" class="no-print"><summary>Piksel Bulmacası · 18 görsel mantık sorusu</summary>
+<p>Soldaki sayılar satırları, üsttekiler sütunları anlatır. <b>2</b> yan yana ya da alt alta iki boyalı kare demek. <b>1 1</b> ise aralarında en az bir boşluk olan iki ayrı kare demek. Boyamak için dokun, silmek için tekrar dokun. Sayılar yeşile dönünce o çizgideki kural sağlanır.</p>
+<div class="pxBar" id="pxLevels"></div>
+<h3 id="pxTitle" style="text-align:center"></h3>
+<div class="pxGrid" id="pxGrid"></div>
+<div class="pxBar"><button type="button" id="pxUndo">Geri al</button><button type="button" id="pxHint">İpucu</button><button type="button" id="pxNext" hidden>Sonraki soru →</button></div>
+<p id="pxMsg" role="status"></p></details>
+<script>
+(()=>{
+const puzzles=[["010","101","010"],["101","110","110"],["111","001","001"],["111","001","101"],["111","101","110"],["110","101","100"],["1111","0010","1011","1110"],["0111","1101","0010","0110"],["0100","0110","1011","0010"],["0101","1101","0100","0010"],["0110","1001","0111","0110"],["1100","1111","1011","0100"],["00001","11010","11101","11000","10111"],["11111","10000","11101","01000","00010"],["10010","00010","01010","10011","11101"],["10111","01100","01101","10000","10111"],["10101","01110","00011","11010","11010"],["10110","11011","11100","11110","00101"]];
+const el=id=>document.getElementById('px'+id),grid=el('Grid'),levels=el('Levels');
+const clue=s=>s.split('0').filter(Boolean).map(x=>x.length).join(' ')||'0';
+const col=(a,i)=>a.map(row=>row[i]).join('');
+let index,n,target,marks,history,labels,cells,solved;
+function make(parent,tag,t){
+ const b=document.createElement(tag);b.textContent=t;if(tag==='button')b.type='button';parent.append(b);return b
+}
+function refresh(){
+ let count=0;
+ cells.forEach((b,i)=>{b.textContent=marks[i]?'◆':'';b.setAttribute('aria-pressed',String(!!marks[i]))});
+ labels.forEach(([b,line,k])=>{
+ const now=line?marks.slice(k*n,k*n+n).join(''):marks.filter((_,i)=>i%n===k).join('');
+ const ok=clue(now)===clue(line?target[k]:col(target,k));
+ b.classList.toggle('done',ok);if(ok)count++;
+ });
+ solved=count===2*n;
+ el('Undo').disabled=!history.length||solved;el('Hint').disabled=solved;
+ el('Next').hidden=!solved;el('Next').textContent=index===17?'İlk soruya dön':'Sonraki soru →';
+ el('Msg').textContent=solved?'Başardın! Tüm satırlar ve sütunlar kurala uyuyor.':count+' / '+2*n+' kural tamam.';
+}
+function start(j){
+ index=j;target=puzzles[j];n=target.length;marks=Array(n*n).fill(0);history=[];labels=[];cells=[];
+ Array.from(levels.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n-3)));
+ el('Title').textContent=n+' × '+n+' · Soru '+(j%6+1)+' / 6';
+ grid.replaceChildren();grid.style.gridTemplateColumns='repeat('+(n+1)+',minmax(0,1fr))';
+ make(grid,'span','');
+ for(let k=0;k<n;k++){const b=make(grid,'span',clue(col(target,k)).split(' ').join('\n'));b.style.whiteSpace='pre';labels.push([b,false,k])}
+ target.forEach((row,r)=>{
+ labels.push([make(grid,'span',clue(row)),true,r]);
+ for(let c=0;c<n;c++){
+ const i=r*n+c,b=make(grid,'button','');cells.push(b);
+ b.setAttribute('aria-label',(r+1)+'. satır ('+clue(row)+'), '+(c+1)+'. sütun ('+clue(col(target,c))+')');
+ b.onclick=()=>{if(solved)return;history.push(i);marks[i]^=1;refresh()}
+ }
+ });refresh()
+}
+['Kolay','Orta','Zor'].forEach((t,i)=>make(levels,'button',t+' · '+(i+3)+'×'+(i+3)).onclick=()=>start(i*6));
+el('Undo').onclick=()=>{if(history.length&&!solved){marks[history.pop()]^=1;refresh()}};
+el('Hint').onclick=()=>{
+ const answer=target.join('');
+ let i=marks.findIndex((v,k)=>v&&answer[k]==='0');
+ if(i<0)i=marks.findIndex((v,k)=>!v&&answer[k]==='1');
+ if(i>=0)el('Msg').textContent=(Math.floor(i/n)+1)+'. satırdaki '+(i%n+1)+'. kareyi '+(marks[i]?'sil.':'boya.')+' Ardından sütunun sayılarını kontrol et.'
+};
+el('Next').onclick=()=>{start((index+1)%18);cells[0].focus()};
+start(0)
+})();
+</script>
 <details id="iz" class="no-print"><summary>İpucu Dedektifi · 9 kısa öyküyle okuma ve mantık</summary>
 <p>Öyküyü oku. Önce cevabı, sonra seni o cevaba götüren cümleyi bul.</p>
 <div id="izAlan" aria-live="polite"></div></details>
