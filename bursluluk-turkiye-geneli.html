@@ -73,7 +73,7 @@
       <p>4–11. sınıflar için 20 soruluk hızlı deneme veya 80 soruluk tam deneme seçin. Süre dolunca yanıtlarınız otomatik değerlendirilir. Ders bazında doğru, yanlış, boş ve netlerinizi inceleyebilirsiniz. Bu çalışma resmî sınav değildir.</p>
     </section>
 
-    <section class="card" id="setupCard"><p>Fen deneylerini yorumla, paragraf ve grafik sorularını çöz. Denemeden sonra yanlış ve boş sorularına tekrar dönebilirsin. Matematikte ikinci yanıtının ardından çözüm adımlarını görebilirsin.</p>
+    <section class="card" id="setupCard"><p>Günlük yaşamdan çok aşamalı problemleri çöz, fen deneylerini yorumla. Denemeden sonra yanlış ve boş sorularına tekrar dönebilirsin. Matematikte ikinci yanıtının ardından çözüm adımlarını görebilirsin.</p>
       <h2>1️⃣ Sınav Bilgilerini ve Zorluk Seviyesini Seçin</h2>
       <div class="grid">
         <div>
@@ -512,6 +512,22 @@
       const word='<table border="1" cellspacing="0" cellpadding="4"><caption>'+context+'</caption>'+series.map((v,i)=>'<tr><td>'+labels[i]+'</td><td>'+v+'</td><td>'+('■'.repeat(v/series.reduce((x,y)=>{while(y){const t=x%y;x=y;y=t}return x})))+'</td></tr>').join('')+'</table>';
       return {subj:'Matematik',q,chart,word,series,work:work+' → '+answer,hint,...makeUniqueOpts(answer,[unit,-unit,2*unit],rng)};
     }
+    function dailyProblem(g,m,j,rng){
+      const n=3+m+Math.floor(rng()*5),p=10*n;
+      const [q,answer,hint,method]=g<=5?(j?
+        [`Kütüphanede ${4*n} öykü ve ${2*n} şiir kitabı var. Kitaplar 3 rafa eşit paylaştırılıyor. Bir raftan 2 kitap ödünç alınırsa o rafta kaç kitap kalır?`,2*n-2,'Önce bir raftaki kitap sayısını bul.',`Toplam ${6*n} kitap var. Her rafa ${2*n} kitap düşer. O raftan 2 çıkar.`]:
+        [`Kulüp ${n} kutu boya aldı. Her kutuda 12 boya var. Boyaların 8 tanesi ayrıldı. Kalanlar 4 masaya eşit dağıtıldı. Her masaya kaç boya düştü?`,3*n-2,'Masalara dağıtılacak miktarı bul.',`Toplam ${12*n} boya var. 8 ayrılınca ${12*n-8} kalır. 4’e böl.`]):
+      g<=7?(j?
+        [`Bir bisikletçi ${6*n} km’lik parkurun üçte birini sabah, kalan yolun yarısını öğleden sonra gidiyor. Kaç km yolu kaldı?`,2*n,'İkinci kesir kalan yola ait.',`Sabah ${2*n} km gidince ${4*n} km kalır. Bunun yarısı daha gidilince kalan da yarısıdır.`]:
+        [`Bir defterin fiyatı ${p} TL. Üç defterin toplamına %20 indirim uygulanıyor. Kargo 15 TL ise toplam ödeme kaç TL olur?`,24*n+15,'Kargoyu indirimden sonra ekle.',`Üç defter ${3*p} TL. Beşte biri olan ${6*n} TL’yi çıkarıp 15 TL ekle.`]):
+      g===8?(j?
+        [`Kısa kenarı ${n} m olan dikdörtgen bahçenin uzun kenarı kısa kenarından 5 m fazladır. Çevrede 2 m kapı boşluğu bırakılıyor. Telin metresi 12 TL ise tel kaç TL tutar?`,(4*n+8)*12,'Alan yerine çevreyi hesapla.',`Uzun kenar ${n+5} m, çevre ${4*n+10} m. Kapıyı çıkarınca ${4*n+8} m kalır. 12 ile çarp.`]:
+        [`Bir etkinlikte öğrenci bileti ${n} TL, yetişkin bileti ${2*n} TL. Toplam 30 bilet satılıp ${(30+n)*n} TL toplandı. Kaç yetişkin bileti satıldı?`,n,'Herkes öğrenci olsaydı ne kadar toplanırdı?',`Tümü öğrenci olsa ${30*n} TL toplanırdı. Aradaki ${n*n} TL’yi bilet başına ${n} TL farka böl.`]):
+      (j?
+        [`Bir atölyenin sabit gideri ${p*6} TL. Her ürünün maliyeti 25 TL, satış fiyatı 40 TL. Giderleri karşıladıktan sonra 150 TL kâr için kaç ürün satılmalı?`,4*n+10,'Her ürünün sabit gideri karşılamaya katkısını bul.',`Ürün başına 15 TL kalır. Sabit gider ve hedef kâr toplamı ${p*6+150} TL. 15’e böl.`]:
+        [`Bir ürünün ${p*10} TL olan fiyatı önce %20 artırılıyor, sonra yeni fiyattan %25 indirim yapılıyor. Son fiyat ilk fiyattan kaç TL düşüktür?`,p,'İndirimi zamlı fiyat üzerinden hesapla.',`Zamlı fiyat ${p*12} TL. Dörtte biri çıkarılınca ${p*9} TL kalır. İlk fiyattan bu değeri çıkar.`]);
+      return {subj:'Matematik',q,hint,work:method+' Sonuç '+answer+'.',...makeUniqueOpts(answer,[1,-2,3],rng)};
+    }
     function generateExam(grade, diff, totalQ) {
       const g = Number(grade);
       const band = g <= 5 ? 'A' : (g <= 8 ? 'B' : 'C');
@@ -537,6 +553,7 @@
         const [q,correct,x,y,z,work]=sample[j],opts=shuffleCopy([correct,x,y,z],rng);
         trList[j]={subj:'Türkçe',q,opts,ans:opts.indexOf(correct),work,hint:'Metinde hangi cümle seçimini destekliyor? Metnin söylemediği bilgileri ele.'};
         matList[per-1-j]=chartQuestion(g,mult,rng,j);
+        matList[j]=dailyProblem(g,mult,j,seededRng(g*233+mult*71+totalQ*19+j*109));
       }
       return [...trList, ...matList, ...fenList, ...sosList].map((q, idx) => ({ id: idx + 1, ...q }));
     }
