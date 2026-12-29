@@ -54,7 +54,16 @@
     .hidden{display:none!important}
     @media(max-width:820px){.tabs{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
     @media print{body{background:#fff;color:#000}.topbar,.tabs,.btn{display:none!important}.panel{display:block!important;border:1px solid #ccc;color:#000;background:#fff}}
-  </style>
+  .lesson,.choices{display:flex;gap:12px;flex-wrap:wrap}
+.lesson{flex-direction:column;align-items:flex-start;background:linear-gradient(110deg,#152745,#10172d);padding:18px;border-radius:16px;margin:16px 0;line-height:1.6;border:1px solid #334568}
+.lesson small,.lesson span{color:#99f6e4}.lesson select{max-width:100%;font:inherit;background:#0b1021;color:white;padding:9px;border-radius:10px}
+.lesson p{margin:0;max-width:68ch}.lesson button{white-space:normal;min-height:44px}
+.rsvp-box{overflow-wrap:anywhere;font-size:clamp(21px,5vw,34px)}
+.mod-card>div{flex-wrap:wrap;gap:6px}.mod-card{min-width:0}
+.breath-circle.inhale{transition:transform 4s linear}.breath-circle.exhale{transition:transform 6s linear}
+@media(max-width:520px){.panel{padding:10px}.lesson{padding:12px}.schulte-cell{padding:0;min-width:0}.choices{flex-direction:column;width:100%}}
+@media print{#studioApp .panel:not(#tab-bilsem),#tab-bilsem>div:not(#sessionSummary):not(:first-child),#tab-bilsem small{display:none!important}#sessionSummary,#sessionSummary *{background:white!important;color:black!important}#sessionSummary{grid-template-columns:1fr!important}}
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -111,38 +120,38 @@
       <!-- PANEL 1: HIZLI VE ANLAMLI OKUMA -->
       <section id="tab-okumak" class="panel active">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
-          <div><h2 style="margin:0;font-size:19px">📖 Hızlı ve Anlamlı Okuma Stüdyosu (RSVP)</h2><small style="color:var(--muted)">Göz sabitleme ve kelime/dakika (WPM) hız geliştirme motoru</small></div>
+          <div><h2 style="margin:0;font-size:19px">📖 Hızlı ve Anlamlı Okuma Stüdyosu (RSVP)</h2><small style="color:var(--muted)">Bir hikâye seç. Kendi hızında oku ya da kelimeleri sırayla izle.</small></div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <label style="font-size:12.5px;font-weight:700">Hız: <span id="wpmVal" style="color:var(--gold)">240</span> WPM</label>
-            <input id="wpmRange" type="range" min="140" max="540" step="20" value="240">
+            <input id="wpmRange" type="range" aria-label="Dakikadaki kelime ayarı" min="60" max="540" step="20" value="240">
             <button type="button" id="rsvpStart" class="btn btn-gold">▶ Başlat</button>
             <button type="button" id="rsvpStop" class="btn btn-ghost">⏹ Durdur</button>
           </div>
         </div>
-        <div id="rsvpDisplay" class="rsvp-box">Başlat’a basarak hızlı okuma seansını başlatın</div>
+        <div class="lesson"><label for="story">Bugün hangi hikâyeyi okumak istersin?</label><select id="story"></select><p id="passage"></p></div><div id="rsvpDisplay" class="rsvp-box">Başlat’a basarak hızlı okuma seansını başlatın</div>
         <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--muted)">
           <span id="rsvpProg">İlerleme: 0 / 0 kelime</span>
-          <span>Hedef: İlkokul 180+ WPM · Ortaokul 260+ WPM · Lise 340+ WPM</span>
+          <span>Olayı anlatmak zorlaştıysa hızı biraz düşür.</span>
         </div>
-      </section>
+      <div class="lesson" id="quiz"></div></section>
 
       <!-- PANEL 2: DİKKAT & ZEKÂ (SCHULTE + STROOP) -->
       <section id="tab-dikkat" class="panel">
         <div class="grid2">
           <div class="mod-card">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong style="font-size:16px">🔢 5×5 Schulte Tablosu (Görsel Tarama)</strong>
+              <strong style="font-size:16px">🔢 Sayı avı · Schulte</strong>
               <button type="button" id="schulteReset" class="btn btn-emerald" style="padding:6px 11px;font-size:12px">🔄 Yeni Tablo</button>
             </div>
-            <div style="font-size:13px;color:var(--muted)">1’den 25’e kadar sırayla tıkla! Sıradaki: <strong id="schNext" style="color:var(--gold)">1</strong> · Süre: <strong id="schTime">0.0</strong> sn</div>
+            <div style="font-size:13px;color:var(--muted)"><select id="size" aria-label="Tablo boyutu"><option value="3">3 × 3</option><option value="4">4 × 4</option><option selected value="5">5 × 5</option></select> 1’den başlayarak sırayla dokun. <p id="hint" role="status"></p> Sıradaki: <strong id="schNext" style="color:var(--gold)">1</strong> · Süre: <strong id="schTime">0.0</strong> sn</div>
             <div id="schulteGrid" class="schulte-grid"></div>
           </div>
           <div class="mod-card">
             <div style="display:flex;justify-content:space-between;align-items:center">
-              <strong style="font-size:16px">🎨 Stroop Renk–Kelime Testi</strong>
-              <button type="button" id="stroopNew" class="btn btn-primary" style="padding:6px 11px;font-size:12px">🎲 Yeni Soru</button>
+              <strong style="font-size:16px">🎨 Renk dedektifi · Stroop</strong>
+              <button type="button" id="stroopNew" class="btn btn-primary" style="padding:6px 11px;font-size:12px">Yeni tur</button>
             </div>
-            <div style="font-size:13px;color:var(--muted)">Kelimeyi değil, <strong>YAZININ RENGİNİ</strong> seç! Skor: <strong id="stroopScore" style="color:var(--emerald)">0/0</strong></div>
+            <div style="font-size:13px;color:var(--muted)">“MAVİ” sarıyla yazılmışsa SARI tuşuna bas. <p id="colorHint" role="status">8 soruluk bir tur dene.</p> Skor: <strong id="stroopScore" style="color:var(--emerald)">0/0</strong></div>
             <div id="stroopWord" style="text-align:center;font-size:38px;font-weight:900;padding:24px 10px;background:#0b1021;border-radius:12px;margin:8px 0">MAVİ</div>
             <div id="stroopBtns" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
           </div>
@@ -153,13 +162,13 @@
       <section id="tab-odak" class="panel">
         <div class="grid2">
           <div class="mod-card" style="text-align:center">
-            <strong style="font-size:16px">⏱️ Odaklanma &amp; Dikkat Kası Zamanlayıcısı</strong>
+            <strong style="font-size:16px">⏱️ Tek bir iş seç</strong>
             <div style="display:flex;justify-content:center;gap:6px;margin-top:6px">
-              <button type="button" class="btn btn-ghost pom-preset" data-m="15" style="padding:5px 10px;font-size:12px">15 dk</button>
+              <button class="btn btn-ghost pom-preset" data-m="5">5 dk</button><button type="button" class="btn btn-ghost pom-preset" data-m="15" style="padding:5px 10px;font-size:12px">15 dk</button>
               <button type="button" class="btn btn-ghost pom-preset" data-m="20" style="padding:5px 10px;font-size:12px">20 dk</button>
               <button type="button" class="btn btn-gold pom-preset" data-m="25" style="padding:5px 10px;font-size:12px">25 dk</button>
             </div>
-            <div id="pomClock" style="font-size:48px;font-weight:900;color:var(--gold);margin:14px 0">25:00</div>
+            <div class="lesson" style="text-align:left"><select id="goal" aria-label="Çalışma hedefi"><option>Başlamak zor geliyor</option><option>Yanlışım aklıma takıldı</option><option>Okuduğumu unutuyorum</option></select><p id="plan"></p><small id="done" role="status"></small></div><div id="pomClock" style="font-size:48px;font-weight:900;color:var(--gold);margin:14px 0">25:00</div>
             <div style="display:flex;justify-content:center;gap:8px">
               <button type="button" id="pomStart" class="btn btn-emerald">▶ Başlat</button>
               <button type="button" id="pomPause" class="btn btn-ghost">⏸ Duraklat</button>
@@ -168,7 +177,7 @@
           </div>
           <div class="mod-card" style="text-align:center">
             <strong style="font-size:16px">🌬️ 4–6 Sakinleştirici Nefes Egzersizi</strong>
-            <small style="color:var(--muted)">4 saniye burundan al · 6 saniye ağızdan yavaşça ver</small>
+            <small style="color:var(--muted)">4 saniye burundan al · 6 saniye ağızdan yavaşça ver. Kendi ritmini koru, rahatsız olursan dur.</small>
             <div id="breathCircle" class="breath-circle">Hazır</div>
             <button type="button" id="breathToggle" class="btn btn-primary" style="margin:0 auto">▶ Nefes Egzersizini Başlat</button>
           </div>
@@ -182,11 +191,13 @@
           <button type="button" onclick="window.print()" class="btn btn-gold">🖨️ Gelişim Karnesini Yazdır</button>
         </div>
         <div id="sessionSummary" style="background:#0b1021;border:1.5px solid var(--emerald);border-radius:14px;padding:14px 16px;margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;font-size:13.5px">
-          <div>📖 Okuma Hızı: <strong id="sumWpm" style="color:var(--gold)">240 WPM</strong></div>
-          <div>🔢 En İyi Schulte: <strong id="sumSch" style="color:var(--emerald)">—</strong></div>
+          <div>📖 Hız ayarı (kelime/dk): <strong id="sumWpm" style="color:var(--gold)">240</strong></div>
+          <div>🔢 En iyi 5×5: <strong id="sumSch" style="color:var(--emerald)">—</strong></div>
           <div>🎨 Stroop İsabeti: <strong id="sumStr" style="color:var(--sky)">0/0</strong></div>
           <div>⏱️ Odak Oturumu: <strong id="sumPom" style="color:#f472b6">0 dk</strong></div>
+          <div><span id="sumTitle"></span> · Anlama <strong id="sumRead">—</strong></div><div>Mantık <strong id="sumLogic">—</strong></div><div style="grid-column:1/-1">Bu sayfadaki son alıştırmalar ve tamamlanan süreler. Sayfa yenilenince sıfırlanır. Bugün hangi yöntem işine yaradı?</div>
         </div>
+        <div class="lesson" id="logic"></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
           <div class="mod-card"><strong>🦉 BİLSEM Yeni Nesil Stüdyo</strong><small style="color:var(--muted)">Rota Baykuş, Müzik/Ritim, Çizim Tahtası &amp; 8 Alanlı Karne</small><a href="bilsem-yeni-nesil-studyo.html" class="btn btn-gold" style="margin-top:auto">Stüdyoyu Aç →</a></div>
           <div class="mod-card"><strong>🧩 50 Soruluk BİLSEM Atölyesi</strong><small style="color:var(--muted)">13 Temel Zekâ Alanı + Sonsuz Soru + 3 sn Hafıza + Mülakat</small><a href="bilsem-yeni-nesil-atolye.html" class="btn btn-primary" style="margin-top:auto">Atölyeyi Aç →</a></div>
@@ -234,16 +245,12 @@
           sb.from('akademi_basvurular').select('*', { count: 'exact', head: true }),
           sb.from('veli_akademi_anket').select('*', { count: 'exact', head: true })
         ]);
-        document.getElementById('kpiSinav').textContent = (cSinav != null ? cSinav.toLocaleString('tr-TR') : '1.450+') + ' katılım';
-        document.getElementById('kpiBilsem').textContent = (cBilsem != null ? cBilsem.toLocaleString('tr-TR') : '1.050+') + ' öğrenci';
-        document.getElementById('kpiBurs').textContent = (cBurs != null ? cBurs.toLocaleString('tr-TR') : '400+') + ' öğrenci';
-        const totA = (cAka || 0) + (cAnk || 0);
-        document.getElementById('kpiAkademi').textContent = (totA > 0 ? totA.toLocaleString('tr-TR') : '200+') + ' kayıt';
-      } catch (e) {
-        document.getElementById('kpiSinav').textContent = '1.450+ katılım';
-        document.getElementById('kpiBilsem').textContent = '1.050+ öğrenci';
-        document.getElementById('kpiBurs').textContent = '400+ öğrenci';
-        document.getElementById('kpiAkademi').textContent = '200+ kayıt';
+        const counts=[cSinav,cBilsem,cBurs,cAka==null||cAnk==null?null:cAka+cAnk];
+        ['Sinav','Bilsem','Burs','Akademi'].forEach((key,i)=>{
+          document.getElementById('kpi'+key).textContent=counts[i]==null?'Veri alınamadı':counts[i].toLocaleString('tr-TR')+(i===3?' kayıt':' katılım');
+        });
+      } catch {
+        document.querySelectorAll('.kpi strong').forEach(el=>el.textContent='Veri alınamadı');
       }
     }
 
@@ -281,12 +288,13 @@
 
     logoutBtn.onclick = async () => {
       if (sb) await sb.auth.signOut();
-      setLoggedUI(null);
+      setLoggedUI(null); location.reload();
     };
 
     // Sekme Geçişleri
     document.querySelectorAll('.tab-btn').forEach(b => {
       b.onclick = () => {
+        pauseRead(); if(brTimer)get('breathToggle').click();
         document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
         document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
         b.classList.add('active');
@@ -294,57 +302,123 @@
       };
     });
 
-    // 1. RSVP Hızlı Okuma
-    const sampleText = "Düzenli okuma alışkanlığı beynin dikkat ağlarını güçlendirir. Göz kasları satır üzerinde gereksiz geri dönüşler yapmadığında okuma hızı artar ve metnin ana fikri daha net kavranır. Her gün on beş dakika odaklanarak çalışan bir öğrenci hem sınavlarda zaman kazanır hem de paragraf sorularında yüksek isabet yakalar. KapsaRota Pro Stüdyo ile hızını adım adım geliştir.";
-    const words = sampleText.split(/\s+/);
-    let rsvpTimer = null, rsvpIdx = 0;
-    const wpmRange = document.getElementById('wpmRange');
-    wpmRange.oninput = () => {
-      document.getElementById('wpmVal').textContent = wpmRange.value;
-      document.getElementById('sumWpm').textContent = wpmRange.value + ' WPM';
+    const get = id => document.getElementById(id);
+    const stories = [
+      ['İlk adım · Boş sandalye','Ece tepsisini aldı. Yemekhanede herkes bir şeyler anlatıyordu. Yeni gelen Ali, boş bir masaya doğru yürüdü. Ece yanındaki sandalyeden çantasını kaldırdı. “İstersen burada oturabilirsin.” Ali başını salladı ama konuşmadı. Ece ona soru yağdırmak yerine masadaki kâğıda bir kale çizdi. Ali kalemi aldı ve kalenin önüne kocaman bir ejderha ekledi.',
+      ['Ece çantasını neden kaldırdı?','Ali’ye yer açmak için','Kalemini aramak için','Yemeğini bitirdiği için',0,'Çantayı kaldırır kaldırmaz Ali’yi yanına çağırıyor. İki hareketi birlikte düşün.'],
+      ['Birlikte bir şey yapmaya başladıklarını nereden anlıyoruz?','Aynı yemeği aldılar.','Ali çizime bir ejderha ekledi.','Ali bir hikâye anlattı.',1,'Kale Ece’nin, ejderha Ali’nin fikri. Tek resimde iki kişinin izi var.'],'Yarın birini oyuna çağırırken ona seçme hakkı veren nasıl bir cümle kurarsın?'],
+      ['Biraz düşün · Kırmızı kutu','Deneme dağıtıldığında Duru önce arkadaşının kâğıdına baktı. Sonra kendi kâğıdını katlayıp çantasına koydu. Akşam babası “En çok hangi soruyu merak ettin?” diye sordu. Duru kâğıdı açtı. Üç soruda da “değildir” sözcüğünü atlamıştı. Kırmızı bir kutuya üç küçük kart attı. Her karta bir soru ve arkasına kaçırdığı sözcüğü yazdı. Pazar günü kartları yeniden çözerken önce sorunun kendisinden ne istediğini söyledi. Birinde yine duraksadı. O kartı öğretmenine götürmek için ayırdı.',
+      ['Üç sorunun ortak noktası neydi?','Hepsi matematikti.','Hepsini boş bırakmıştı.','Olumsuzluk bildiren sözcüğü kaçırmıştı.',2,'“Değildir” sözcüğü aranacak seçeneği değiştiriyor.'],
+      ['Duru son kartı neden ayırmış olabilir?','Nerede takıldığını konuşmak için','Puanını gizlemek için','Kutuyu boşaltmak için',0,'Kartı öğretmenine götüreceğini biliyoruz. Yardım istemek bu ipucuna uyuyor.'],'Bir yanlışını seç. Öğretmenine “Şu adıma kadar geldim, sonra…” diye başlayan bir soru hazırla.'],
+      ['İpucu avı · Sessiz bahçe','Öğrenci meclisi bahçeye yeni bir oyun çizgisi çizmeyi önerdi. Anketi yanıtlayan kırk öğrenciden otuzu bu fikri seçmişti. Elif, anketin yalnızca futbol maçının ardından saha kapısında yapıldığını öğrendi. Ertesi gün öğle arasında kütüphaneye gitti. Oradaki bazı öğrenciler bahçede oturacak gölgeli bir yer bulamadıkları için içeride kaldıklarını söyledi. Elif çizgi önerisini silmedi. Okulun farklı köşelerine aynı soruyu ve boş bir öneri kutusunu bıraktı. Bir hafta sonra meclisin masasında hem oyun çizgisinin hem de bir ağacın altına kurulacak bankın krokisi vardı.',
+      ['İlk ankette hangi sesler eksik kalmış olabilir?','Maçtan çıkanların','Sahaya uğramayanların','Saha kapısında bekleyenlerin',1,'Sorunun sorulduğu yer, kimlerin cevap verme fırsatı bulduğunu etkiliyor.'],
+      ['Metinden kesin olarak ne biliyoruz?','Bank yerleştirildi.','Herkes oyun çizgisini istedi.','İki fikir için de çizim hazırlandı.',2,'Kroki bir plandır. Uygulamanın başladığına dair bilgi yok.'],'Sınıfta bir karar alınacak. Söz istemeyen arkadaşlarının fikrini nasıl öğrenebilirsin?']
+    ];
+    function practice(id, rows, summary, finish) {
+      const box=get(id);
+      let index=0, score=0;
+      function draw(){
+        const [q,...parts]=rows[index], [a,b,c,key,why]=parts;
+        box.innerHTML='<small>Çalışma '+(index+1)+' / '+rows.length+'</small><strong>'+q+'</strong><div class="choices"></div><span role="status"></span>';
+        const choices=box.querySelector('div');
+        [a,b,c].forEach((label,i)=>{
+          const btn=document.createElement('button');
+          btn.className='btn btn-ghost'; btn.textContent=label;
+          choices.append(btn);
+          btn.onclick=()=>{
+            choices.querySelectorAll('button').forEach(x=>x.disabled=true);
+            choices.children[key].className='btn btn-emerald';
+            if(i===key) score++;
+            get(summary).textContent=score+' / '+(index+1)+' doğru';
+            const last=index===rows.length-1;
+            box.querySelector('span').textContent=(i===key?'Buldun! ':'Birlikte bakalım. Doğru cevap “'+parts[key]+'”. ')+why;
+            const next=document.createElement('button');
+            next.className='btn btn-gold';
+            next.textContent=last?'Tekrar dene':'Sıradaki →';
+            if(last){
+              const note=document.createElement('strong');
+              note.textContent=score+' / '+rows.length+' doğru · '+finish;
+              box.append(note);
+            }
+            box.append(next);
+            next.onclick=()=>{if(last){index=score=0;get(summary).textContent='—'}else index++;draw();box.querySelector('button').focus()};
+          };
+        });
+      }
+      draw();
+    }
+    practice('logic',[
+      ['Şekil treni · ● ▲ ▲ ● ▲ ▲ ● ?','●','▲','■',1,'Üçlü grubu seslendir. Bir daire, iki üçgen. Yeni daireden sonra ilk üçgen geliyor.'],
+      ['Yön bul · ↑ → ↓ ← ↑ ?','→','↓','←',0,'Her ok saat yönünde çeyrek tur dönüyor. Parmağınla havada çiz.'],
+      ['İlişki kur · Kuş için yuva, arı için hangisi?','Bal','Çiçek','Kovan',2,'İlk ikili canlı ve yaşadığı yer. Bal, arının ürettiği şey.'],
+      ['Sıra kimde? Ada, Efe’den önce. Efe, Can’dan önce. Ortada kim var?','Ada','Efe','Can',1,'Üç ismi sırayla yaz. Ada → Efe → Can.'],
+      ['Sayı merdiveni · 2, 3, 5, 8, 12, ?','16','18','17',2,'Adımlar birer büyüyor. +1, +2, +3, +4 ve şimdi +5.'],
+      ['Gizli makine · 2 → 5, 3 → 7, 4 → 9. Aynı artış sürerse 6 → ?','13','11','12',0,'Çıkışlar ikişer artıyor. 5 için 11, 6 için 13. İkiyle çarpıp bir ekleyerek de bulabilirsin.']
+    ],'sumLogic','Kendi şekil trenini çiz. Bir parçayı sakla ve arkadaşından kuralını anlatmasını iste.');
+    let words=[], pos=0, reader;
+    const display=get('rsvpDisplay'), speed=get('wpmRange');
+    function pauseRead(){
+      clearTimeout(reader);
+      get('rsvpStart').textContent=pos && pos<words.length?'Devam et':'Başlat';
+    }
+    function progress(){get('rsvpProg').textContent=pos+' / '+words.length+' kelime'}
+    function loadStory(){
+      const [title,body,q1,q2,task]=stories[get('story').selectedIndex];
+      words=body.split(/\s+/); pos=0; pauseRead(); progress();
+      display.textContent='Hazır mısın?';
+      get('passage').textContent=body;
+      get('sumRead').textContent='—';get('sumTitle').textContent=title;
+      practice('quiz',[q1,q2],'sumRead',task);
+    }
+    stories.forEach(([title])=>get('story').add(new Option(title)));
+    get('story').onchange=loadStory;loadStory();
+    speed.oninput=()=>get('wpmVal').textContent=get('sumWpm').textContent=speed.value;
+    get('rsvpStop').onclick=pauseRead;
+    get('rsvpStart').onclick=()=>{
+      pauseRead(); if(pos===words.length)pos=0;
+      function tick(){
+        if(pos===words.length){pauseRead();display.textContent='Şimdi sıra sende';return}
+        display.textContent=words[pos++];progress();
+        reader=setTimeout(tick,60000/Number(speed.value));
+      }
+      tick();
     };
-    document.getElementById('rsvpStart').onclick = () => {
-      clearInterval(rsvpTimer); rsvpIdx = 0;
-      const ms = Math.round(60000 / Number(wpmRange.value));
-      rsvpTimer = setInterval(() => {
-        if (rsvpIdx >= words.length) { clearInterval(rsvpTimer); document.getElementById('rsvpDisplay').textContent = '✅ Seans Tamamlandı!'; return; }
-        document.getElementById('rsvpDisplay').textContent = words[rsvpIdx++];
-        document.getElementById('rsvpProg').textContent = `İlerleme: ${rsvpIdx} / ${words.length} kelime`;
-      }, ms);
-    };
-    document.getElementById('rsvpStop').onclick = () => clearInterval(rsvpTimer);
-
     // 2A. Schulte 5x5
     let schNext = 1, schStart = 0, schInt = null, bestSch = null;
     function initSchulte() {
       clearInterval(schInt); schNext = 1; schStart = 0;
       document.getElementById('schNext').textContent = '1';
       document.getElementById('schTime').textContent = '0.0';
-      const nums = Array.from({length:25}, (_,i)=>i+1).sort(()=>Math.random()-0.5);
+      const size=Number(get('size').value);
+      get('hint').textContent='Önce ilk üç sayının yerini bul. Süren ilk doğru dokunuşla başlar.';
+      get('schulteGrid').style.gridTemplateColumns='repeat('+size+',1fr)';
+      const nums = Array.from({length:size*size}, (_,i)=>i+1).sort(()=>Math.random()-0.5);
       const grid = document.getElementById('schulteGrid');
       grid.innerHTML = nums.map(n=>`<button type="button" class="schulte-cell" data-n="${n}">${n}</button>`).join('');
       grid.querySelectorAll('button').forEach(btn => {
         btn.onclick = () => {
           const n = Number(btn.dataset.n);
-          if (n !== schNext) return;
+          if(n!==schNext){get('hint').textContent='Bir an dur. Şimdi '+schNext+' sayısını satır satır ara.';return}
+          btn.disabled=true;get('hint').textContent='Sırayı koruyorsun.';
           if (schNext === 1) {
             schStart = Date.now();
             schInt = setInterval(() => { document.getElementById('schTime').textContent = ((Date.now()-schStart)/1000).toFixed(1); }, 100);
           }
           btn.classList.add('done');
           schNext++;
-          if (schNext > 25) {
+          if (schNext > size*size) {
             clearInterval(schInt);
             const sec = ((Date.now()-schStart)/1000).toFixed(1);
             document.getElementById('schNext').textContent = '🏆 Bitti!';
-            if (!bestSch || Number(sec) < bestSch) { bestSch = Number(sec); document.getElementById('sumSch').textContent = sec + ' sn'; }
+            get('schTime').textContent=sec;get('hint').textContent='Tamamladın! Hangi sayıyı bulmak zordu? Yeni turda önce köşelere göz at.';
+            if (size===5 && (bestSch===null || Number(sec)<bestSch)) { bestSch = Number(sec); document.getElementById('sumSch').textContent = sec + ' sn'; }
           } else {
             document.getElementById('schNext').textContent = String(schNext);
           }
         };
       });
     }
-    document.getElementById('schulteReset').onclick = initSchulte;
+    get('size').onchange=document.getElementById('schulteReset').onclick = initSchulte;
     initSchulte();
 
     // 2B. Stroop Testi
@@ -365,11 +439,13 @@
           stTot++; if (b.dataset.c === stAns) stOk++;
           document.getElementById('stroopScore').textContent = `${stOk}/${stTot}`;
           document.getElementById('sumStr').textContent = `${stOk}/${stTot}`;
+          get('colorHint').textContent=(b.dataset.c===stAns?'Doğru! ':'Önceki yazının rengi '+stAns+' idi. ')+(stTot===8?'Tur bitti. Yeni turda önce renge bak.':'');
+          if(stTot===8){get('stroopBtns').replaceChildren();el.textContent=stOk+' / 8';return}
           nextStroop();
         };
       });
     }
-    document.getElementById('stroopNew').onclick = nextStroop;
+    document.getElementById('stroopNew').onclick=()=>{stOk=stTot=0;get('stroopScore').textContent=get('sumStr').textContent='0/0';get('colorHint').textContent='Yazının rengini seç.';nextStroop()};
     nextStroop();
 
     // 3A. Pomodoro
@@ -379,32 +455,55 @@
       const s = String(pomSec%60).padStart(2,'0');
       document.getElementById('pomClock').textContent = `${m}:${s}`;
     }
-    document.querySelectorAll('.pom-preset').forEach(b => {
-      b.onclick = () => { clearInterval(pomTimer); pomSec = Number(b.dataset.m)*60; drawPom(); };
+    let duration=25, deadline;
+    const goal=get('goal');
+    goal.onchange=()=>get('plan').textContent=[
+      '5 dakikayla başla. Masanda tek bir defter bırak. İlk soruyu oku, verilenleri işaretle. Süre sonunda bir sonraki adımı yaz.',
+      'Yanlış yaptığın bir soruyu çözümüne bakmadan dene. İlk farklı adımı bulup yanına “Burada ne düşündüm?” yaz. Benzer bir soruda yeni yolunu dene.',
+      'Kısa bir bölüm oku. Kitabı kapatıp bir arkadaşına anlatır gibi iki cümle söyle. Tekrar açıp unuttuğun bir ayrıntıyı bul.'
+    ][goal.selectedIndex];
+    goal.onchange();
+    function resetPom(){
+      clearInterval(pomTimer);pomSec=duration*60;drawPom();get('done').textContent='';
+    }
+    document.querySelectorAll('.pom-preset').forEach(b=>{
+      b.onclick=()=>{
+        duration=Number(b.dataset.m);
+        document.querySelectorAll('.pom-preset').forEach(x=>x.className='btn pom-preset '+(x===b?'btn-gold':'btn-ghost'));
+        resetPom();
+      };
     });
-    document.getElementById('pomStart').onclick = () => {
+    get('pomStart').onclick=()=>{
       clearInterval(pomTimer);
-      pomTimer = setInterval(() => {
-        if (pomSec <= 0) { clearInterval(pomTimer); pomMinsDone += 25; document.getElementById('sumPom').textContent = pomMinsDone + ' dk'; return; }
-        pomSec--; drawPom();
-      }, 1000);
+      if(!pomSec)resetPom();
+      deadline=Date.now()+pomSec*1000;
+      get('done').textContent='Aklına başka bir iş gelirse kâğıda not alıp kaldığın yere dön.';
+      pomTimer=setInterval(()=>{
+        pomSec=Math.max(0,Math.ceil((deadline-Date.now())/1000));drawPom();
+        if(!pomSec){
+          clearInterval(pomTimer);pomMinsDone+=duration;
+          get('sumPom').textContent=pomMinsDone+' dk';
+          get('done').textContent='Süre doldu. Neyi tamamladın? Kaldığın yere bir işaret koy ve kısa bir mola ver.';
+        }
+      },250);
     };
-    document.getElementById('pomPause').onclick = () => clearInterval(pomTimer);
-    document.getElementById('pomReset').onclick = () => { clearInterval(pomTimer); pomSec = 1500; drawPom(); };
+    get('pomPause').onclick=()=>{clearInterval(pomTimer);if(pomSec)get('done').textContent='Duraklatıldı. Hazır olduğunda Başlat’a dokun.'};
+    get('pomReset').onclick=resetPom;
 
     // 3B. 4-6 Nefes
     let brTimer = null, brIn = true;
     const brEl = document.getElementById('breathCircle');
     document.getElementById('breathToggle').onclick = (e) => {
-      if (brTimer) { clearInterval(brTimer); brTimer = null; brEl.className = 'breath-circle'; brEl.textContent = 'Hazır'; e.target.textContent = '▶ Nefes Egzersizini Başlat'; return; }
+      if (brTimer) { clearTimeout(brTimer); brTimer = null; brEl.className = 'breath-circle'; brEl.textContent = 'Hazır'; e.target.textContent = '▶ Nefes Egzersizini Başlat'; return; }
       e.target.textContent = '⏹ Durdur';
+      brIn=true;
       const step = () => {
         if (brIn) { brEl.className = 'breath-circle inhale'; brEl.textContent = 'Nefes Al (4 sn)'; }
         else { brEl.className = 'breath-circle exhale'; brEl.textContent = 'Yavaşça Ver (6 sn)'; }
-        brIn = !brIn;
+        brTimer=setTimeout(step,brIn?4000:6000);brIn = !brIn;
       };
       step();
-      brTimer = setInterval(step, 5000);
+
     };
   </script>
   <script defer src="kr-cro-kopru.js?v=20261229"></script>
