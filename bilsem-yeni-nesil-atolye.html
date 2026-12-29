@@ -80,6 +80,42 @@
       <div id="veliOzetBody" style="margin-top:6px;color:#1e293b"></div>
     </div>
     <div id="qList"></div>
+    <section id="bilsemOyunlar" style="margin-top:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px">
+      <!-- 1. Sonsuz Soru Üretici -->
+      <div style="background:#fff;border:1.5px solid #c7d2fe;border-radius:14px;padding:15px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="color:#312e81;font-size:15px">♾️ Sonsuz Soru Üretici</strong>
+          <button type="button" id="infNewBtn" style="background:#4f46e5;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer">🎲 Yeni Soru</button>
+        </div>
+        <div id="infQ" style="font-weight:700;font-size:14px;color:#1e293b;margin-bottom:10px"></div>
+        <div id="infOpts" style="display:grid;grid-template-columns:1fr 1fr;gap:7px"></div>
+        <div id="infMsg" style="margin-top:8px;font-size:12.5px;font-weight:700;min-height:18px"></div>
+      </div>
+
+      <!-- 2. 3 Saniye Görsel Hafıza Oyunu -->
+      <div style="background:#fff;border:1.5px solid #a7f3d0;border-radius:14px;padding:15px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="color:#065f46;font-size:15px">⚡ 3 Saniye Görsel Hafıza</strong>
+          <button type="button" id="memStartBtn" style="background:#059669;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer">▶ Başlat</button>
+        </div>
+        <div id="memGrid" style="display:grid;grid-template-columns:repeat(3,52px);gap:6px;justify-content:center;margin:8px 0"></div>
+        <div id="memMsg" style="text-align:center;font-size:12.5px;font-weight:700;color:#065f46">Başlat’a bas, 3 saniye yıldızları ezberle!</div>
+      </div>
+
+      <!-- 3. BİLSEM 2. Aşama Mülakat Provası -->
+      <div style="background:#fff;border:1.5px solid #fde68a;border-radius:14px;padding:15px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+          <strong style="color:#92400e;font-size:15px">🎤 2. Aşama Mülakat Provası</strong>
+          <button type="button" id="mulNextBtn" style="background:#d97706;color:#fff;border:none;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer">➡ Yeni Kart</button>
+        </div>
+        <div id="mulPrompt" style="font-size:13.5px;font-weight:700;color:#1e293b;margin-bottom:8px"></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button type="button" id="mulSpeakBtn" style="background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer">🔊 Yönergeyi Dinle</button>
+          <span id="mulTip" style="font-size:12px;color:#64748b"></span>
+        </div>
+      </div>
+    </section>
+
 
     <section class="reflect">
       <h3 style="margin:0 0 6px;color:var(--brand)">✍️ Nasıl Düşündüm? (Öğrenci Öz Değerlendirme Alanı)</h3>
@@ -348,5 +384,111 @@
   </script>
   <script defer src="kr-cro-kopru.js?v=20261228c"></script>
   <script defer src="kr-seri-rozet.js?v=20261228"></script>
+
+  <script>
+  (function(){
+    // 1. Sonsuz Soru Üretici
+    function genInf(){
+      const kind = Math.floor(Math.random()*3);
+      let q='', ans=0, opts=[];
+      if(kind===0){
+        const a=Math.floor(Math.random()*6)+2, b=Math.floor(Math.random()*4)+2, c=Math.floor(Math.random()*2)+1;
+        const seq=[a, a+b, a+b-c, a+2*b-c, a+2*b-2*c];
+        ans = a+3*b-2*c;
+        q = `Örüntüyü tamamla: ${seq.join(' – ')} – ?`;
+        opts = [ans, ans+1, ans-1, ans+2];
+      } else if(kind===1){
+        const w=Math.floor(Math.random()*4)+2, n=Math.floor(Math.random()*3)+2;
+        ans = w*n;
+        q = `Terazi Dengesi: 1 kare = ${w} daire ise, ${n} kare kaç daireye eşittir?`;
+        opts = [ans, ans+1, ans-1, ans+w];
+      } else {
+        const k=Math.floor(Math.random()*5)+2, m=Math.floor(Math.random()*4)+1;
+        ans = k*2 + m;
+        q = `Sayı Makinesi: ${k} sayısını önce 2 ile çarp, sonra ${m} ekle. Sonuç kaçtır?`;
+        opts = [ans, ans+2, ans-1, k+m];
+      }
+      opts = [...new Set(opts)].sort(()=>Math.random()-0.5);
+      while(opts.length<4) opts.push(ans+opts.length+3);
+      document.getElementById('infQ').textContent = q;
+      document.getElementById('infMsg').textContent = '';
+      const box = document.getElementById('infOpts');
+      box.innerHTML = opts.map(v=>`<button type="button" style="padding:7px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-weight:700;cursor:pointer" data-v="${v}">${v}</button>`).join('');
+      box.querySelectorAll('button').forEach(btn=>{
+        btn.onclick=()=>{
+          const ok = Number(btn.dataset.v)===ans;
+          btn.style.background = ok ? '#dcfce7' : '#fee2e2';
+          btn.style.borderColor = ok ? '#16a34a' : '#dc2626';
+          document.getElementById('infMsg').textContent = ok ? '✅ Harika! Doğru cevap.' : `❌ Doğru cevap: ${ans}`;
+        };
+      });
+    }
+    const infBtn = document.getElementById('infNewBtn');
+    if(infBtn){ infBtn.onclick = genInf; genInf(); }
+
+    // 2. 3 Saniye Görsel Hafıza Oyunu
+    let target=[], picked=[], lock=true;
+    function drawMem(showTarget){
+      const g = document.getElementById('memGrid');
+      if(!g) return;
+      g.innerHTML = Array.from({length:9},(_,i)=>{
+        const isT = showTarget && target.includes(i);
+        const isP = picked.includes(i);
+        const bg = isT ? '#fde047' : (isP ? (target.includes(i)?'#86efac':'#fca5a5') : '#f1f5f9');
+        const txt = isT ? '⭐' : (isP ? (target.includes(i)?'✅':'❌') : '');
+        return `<button type="button" data-i="${i}" style="width:52px;height:52px;border-radius:10px;border:1.5px solid #cbd5e1;background:${bg};font-size:20px;cursor:pointer">${txt}</button>`;
+      }).join('');
+      g.querySelectorAll('button').forEach(b=>{
+        b.onclick=()=>{
+          if(lock) return;
+          const idx=Number(b.dataset.i);
+          if(picked.includes(idx)) return;
+          picked.push(idx);
+          drawMem(false);
+          if(!target.includes(idx)){
+            lock=true;
+            document.getElementById('memMsg').textContent='❌ Yanlış kare! Tekrar dene.';
+          } else if(picked.length===target.length){
+            lock=true;
+            document.getElementById('memMsg').textContent='🏆 Süpersin! Tüm yıldızları buldun!';
+          }
+        };
+      });
+    }
+    const memBtn = document.getElementById('memStartBtn');
+    if(memBtn){
+      drawMem(false);
+      memBtn.onclick=()=>{
+        target=[]; picked=[]; lock=true;
+        while(target.length<4){ const r=Math.floor(Math.random()*9); if(!target.includes(r)) target.push(r); }
+        drawMem(true);
+        document.getElementById('memMsg').textContent='👀 3 saniye boyunca yıldızları ezberle...';
+        setTimeout(()=>{ lock=false; drawMem(false); document.getElementById('memMsg').textContent='👆 Şimdi 4 yıldızın yerini tıkla!'; }, 3000);
+      };
+    }
+
+    // 3. BİLSEM 2. Aşama Mülakat Provası
+    const MUL = [
+      {q:'Bir şemsiye yağmurdan korunmak dışında başka hangi 3 farklı amaçla kullanılabilir?', tip:'Yaratıcı akıcılık & esnek düşünme'},
+      {q:'Eğer tüm hayvanlar konuşabilseydi, ilk olarak hangi hayvanla ne konuşmak isterdin? Neden?', tip:'Sözel ifade & empatik akıl yürütme'},
+      {q:'Sınıfındaki bütün sıralar bir sabah yok olsaydı dersi nasıl yapardınız? 2 çözüm öner.', tip:'Problem çözme & özgünlük'},
+      {q:'Bir elma ile bir topun 2 benzer yönünü ve 2 farklı yönünü söyle.', tip:'Kavram geliştirme & karşılaştırma'},
+      {q:'Karanlık bir odada fenerin yok ama bir ayna ve küçük bir mum var. Odayı nasıl daha çok aydınlatırsın?', tip:'Bilimsel akıl yürütme'}
+    ];
+    let mi=0;
+    function showMul(){
+      const item=MUL[mi%MUL.length];
+      document.getElementById('mulPrompt').textContent = item.q;
+      document.getElementById('mulTip').textContent = '🎯 Ölçülen alan: ' + item.tip;
+    }
+    const mn=document.getElementById('mulNextBtn');
+    if(mn){
+      showMul();
+      mn.onclick=()=>{ mi++; showMul(); };
+      document.getElementById('mulSpeakBtn').onclick=()=>{ if(window.krOku) window.krOku(MUL[mi%MUL.length].q); };
+    }
+  })();
+  </script>
+
 </body>
 </html>
