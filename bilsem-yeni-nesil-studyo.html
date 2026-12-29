@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KapsaRota · BİLSEM Yeni Nesil Stüdyo</title>
+  <meta name="description" content="KapsaRota BİLSEM Yeni Nesil Stüdyo: 8 alanlı bilişsel gelişim karnesi, Rota Baykuş maskotu, Web Audio müzik/ritim soruları, çizim tahtası, odak pomodorosu ve sesli okuma — tamamen ücretsiz.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.kapsarota.com/bilsem-yeni-nesil-studyo.html">
+  <link rel="icon" href="logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KapsaRota · BİLSEM Yeni Nesil Stüdyo (Ücretsiz)">
+  <meta property="og:description" content="Rota Baykuş, Müzik/Ritim, Çizim Tahtası, 8 Alanlı Bilişsel Karne ve Odak Pomodorosu tek stüdyoda.">
+  <meta property="og:url" content="https://www.kapsarota.com/bilsem-yeni-nesil-studyo.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .tab-btn.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+    .option-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #3b82f6;
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.14);
+    }
+    .option-correct {
+      border-color: #16a34a !important;
+      background: #f0fdf4 !important;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2) !important;
+    }
+    .option-wrong {
+      border-color: #dc2626 !important;
+      background: #fef2f2 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16) !important;
+    }
+    @keyframes floatOwl {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .owl-float {
+      animation: floatOwl 3.2s ease-in-out infinite;
+    }
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .owl-pop {
+      animation: popBounce 0.45s ease;
+    }
+    #scratchCanvas {
+      touch-action: none;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+<div style="background:#1e1b4b;color:#fff;padding:8px 14px;font-size:12.5px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;text-align:center">
+  <span>✨ <strong>KapsaRota BİLSEM Ekosistemi:</strong></span>
+  <a href="./" style="color:#fde68a;font-weight:700;text-decoration:none">🏠 Ana Sayfa</a>
+  <a href="bilsem-yeni-nesil-atolye.html" style="color:#a7f3d0;font-weight:700;text-decoration:none">🧩 50 Soruluk Atölye + 3 Oyun →</a>
+  <a href="bilsem-turkiye-geneli.html" style="color:#bfdbfe;font-weight:700;text-decoration:none">🏆 Türkiye Geneli Deneme →</a>
+</div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl transition-opacity"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur no-print">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-md">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">KapsaRota · BİLSEM Stüdyo</h1>
+            <span class="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">1–3. Sınıf</span>
+          </div>
+          <p class="text-xs text-slate-500">Yeni Nesil Soru Motoru · Maskot &amp; Odak · Veli Paneli</p>
+        </div>
+      </div>
+
+      <!-- Status Pills -->
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <div class="flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1.5 text-amber-800 border border-amber-200">
+          <span>⭐</span>
+          <span id="headerStars">40</span>
+          <span class="hidden sm:inline">Yıldız</span>
+        </div>
+        <div class="flex items-center gap-1.5 rounded-full bg-orange-50 px-3 py-1.5 text-orange-800 border border-orange-200">
+          <span>🔥</span>
+          <span id="headerStreak">1</span>
+          <span class="hidden sm:inline">Seri</span>
+        </div>
+        <div class="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1.5 text-emerald-800 border border-emerald-200">
+          <span>🎯</span>
+          <span id="headerAccuracy">%0</span>
+        </div>
+        <span class="rounded-full bg-slate-100 px-2.5 py-1.5 text-slate-600" title="KVKK gereği anonim öğrenci kodu">OGR-01</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="mx-auto max-w-6xl px-4 pb-3">
+      <nav class="flex flex-wrap gap-2" aria-label="Ana Sekmeler">
+        <button type="button" data-tab="pratik" class="tab-btn active rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          🧩 Soru Motoru (8 Alan)
+        </button>
+        <button type="button" data-tab="maskot" class="tab-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          🦉 Rota Maskot &amp; Pomodoro
+        </button>
+        <button type="button" data-tab="veli" class="tab-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          📊 Veli Paneli &amp; Karne
+        </button>
+        <button type="button" data-tab="analiz" class="tab-btn rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+          🔍 Sayfa Analizi &amp; Entegrasyon
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
+    <!-- ==================== TAB 1: SORU MOTORU ==================== -->
+    <section id="tab-pratik" class="tab-panel space-y-5">
+      <!-- Top Filter & Action Bar -->
+      <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Sınıf:</span>
+            <button type="button" data-grade="all" class="grade-btn rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white">Tümü</button>
+            <button type="button" data-grade="1" class="grade-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">1. Sınıf</button>
+            <button type="button" data-grade="2" class="grade-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">2. Sınıf</button>
+            <button type="button" data-grade="3" class="grade-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">3. Sınıf</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="categoryFilter" class="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none">
+              <option value="all">Tüm 8 BİLSEM Alanı</option>
+              <option value="Matris">3×3 Mantık Matrisi</option>
+              <option value="Simetri">Simetri &amp; Ayna</option>
+              <option value="Küp">3B Küp Açınımı</option>
+              <option value="Hafıza">Görsel Hafıza</option>
+              <option value="Şifreleme">Şifreleme &amp; Örüntü</option>
+              <option value="Gölge">Gölge &amp; Silüet</option>
+              <option value="İşitsel">İşitsel &amp; Ritim</option>
+              <option value="Parça-Bütün">Parça–Bütün (Tangram)</option>
+            </select>
+            <button type="button" id="btnWeakPractice" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition">
+              🎯 Zayıf Alan Tekrarı (<span id="weakCount">0</span>)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Stage -->
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <!-- Left/Main Question Card -->
+        <div class="lg:col-span-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <!-- Question Meta & Tools -->
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="qBadgeCat" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">Matris</span>
+              <span id="qBadgeGrade" class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">1–2. Sınıf</span>
+              <span id="qProgress" class="text-xs font-semibold text-slate-500">Soru 1 / 12</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btnSpeak" class="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
+                🔊 Sesli Oku
+              </button>
+              <button type="button" id="btnDrawToggle" class="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition">
+                ✏️ Çizim Kalemi
+              </button>
+              <button type="button" id="btnDrawClear" class="hidden rounded-lg border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-200">
+                Temizle
+              </button>
+            </div>
+          </div>
+
+          <!-- Drawing Color Bar (hidden until draw toggled) -->
+          <div id="drawToolbar" class="mb-3 hidden flex flex-wrap items-center justify-between gap-2 rounded-xl bg-amber-50/80 px-3 py-2 border border-amber-200">
+            <span class="text-xs font-semibold text-amber-900">✏️ Soru üzerinde çizim modu aktif (parmak veya fare ile işaretleyebilirsiniz)</span>
+            <div class="flex items-center gap-2">
+              <button type="button" data-color="#ef4444" class="draw-color h-5 w-5 rounded-full bg-red-500 ring-2 ring-offset-1 ring-slate-900"></button>
+              <button type="button" data-color="#2563eb" class="draw-color h-5 w-5 rounded-full bg-blue-600"></button>
+              <button type="button" data-color="#16a34a" class="draw-color h-5 w-5 rounded-full bg-green-600"></button>
+            </div>
+          </div>
+
+          <!-- Prompt Text -->
+          <h2 id="qTitle" class="mb-3 text-base sm:text-lg font-bold text-slate-900 leading-snug"></h2>
+
+          <!-- Memory / Audio Special Controls -->
+          <div id="specialBar" class="mb-3 hidden flex flex-wrap items-center gap-2"></div>
+
+          <!-- Visual Stage with Scratchpad Canvas Overlay -->
+          <div id="visualWrapper" class="relative mb-5 flex min-h-[230px] items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+            <div id="qVisual" class="flex w-full items-center justify-center"></div>
+            <canvas id="scratchCanvas" class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
+          </div>
+
+          <!-- Options Grid -->
+          <div id="qOptions" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+
+          <!-- Feedback & Step-by-Step Explanation -->
+          <div id="qFeedback" class="mt-5 hidden rounded-2xl border p-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p id="feedbackHeadline" class="text-sm font-extrabold"></p>
+                <p id="feedbackSteps" class="mt-1.5 text-sm text-slate-700 leading-relaxed"></p>
+                <p id="feedbackCoach" class="mt-2 rounded-lg bg-white/80 px-3 py-2 text-xs font-medium text-indigo-800 border border-indigo-100"></p>
+              </div>
+              <button type="button" id="btnSpeakSolution" class="shrink-0 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                🔊 Çözümü Dinle
+              </button>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation -->
+          <div class="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+            <button type="button" id="btnPrevQ" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-50">
+              ← Önceki
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" id="btnHint" class="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-xs sm:text-sm font-semibold text-amber-800 hover:bg-amber-100">
+                💡 İpucu
+              </button>
+              <button type="button" id="btnNextQ" class="rounded-xl bg-blue-600 px-4 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-blue-700 shadow-sm">
+                Sonraki →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Sidebar: Mini Progress & Category Pills -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900">Günlük BİLSEM Hedefi</h3>
+            <p class="mt-1 text-xs text-slate-500">Süre baskısı olmadan önce doğru düşünmeye odaklanın.</p>
+            <div class="mt-3">
+              <div class="flex justify-between text-xs font-semibold text-slate-700">
+                <span>Çözülen Soru</span>
+                <span id="dailySolvedText">0 / 12</span>
+              </div>
+              <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                <div id="dailyProgressBar" class="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-emerald-50 p-2.5">
+                <div id="statCorrect" class="text-lg font-extrabold text-emerald-700">0</div>
+                <div class="text-[11px] font-semibold text-emerald-800">Doğru</div>
+              </div>
+              <div class="rounded-xl bg-rose-50 p-2.5">
+                <div id="statWrong" class="text-lg font-extrabold text-rose-700">0</div>
+                <div class="text-[11px] font-semibold text-rose-800">Tekrar</div>
+              </div>
+              <div class="rounded-xl bg-amber-50 p-2.5">
+                <div id="statStarsSide" class="text-lg font-extrabold text-amber-700">40</div>
+                <div class="text-[11px] font-semibold text-amber-800">Yıldız</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <h3 class="mb-2.5 text-sm font-bold text-slate-900">8 Bilişsel Alan Haritası</h3>
+            <div id="miniSkillList" class="space-y-2 text-xs"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MASKOT & POMODORO ==================== -->
+    <section id="tab-maskot" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-12">
+        <!-- Mascot Care Card -->
+        <div class="md:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">🦉 Rota Baykuş Bakım Alanı</h2>
+              <p class="text-xs text-slate-500">Soru çözerek kazandığın yıldızlarla maskotunu büyüt!</p>
+            </div>
+            <span id="mascotLevelBadge" class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">Seviye 1 · Kaşif Çırağı</span>
+          </div>
+
+          <div class="my-6 flex flex-col items-center justify-center rounded-2xl bg-gradient-to-b from-sky-50 to-indigo-50/60 p-6 border border-indigo-100">
+            <div id="owlContainer" class="owl-float">
+              <svg width="160" height="160" viewBox="0 0 160 160" aria-label="Rota Baykuş Maskotu">
+                <!-- Shadow -->
+                <ellipse cx="80" cy="146" rx="44" ry="8" fill="#cbd5e1" opacity="0.6" />
+                <!-- Body -->
+                <ellipse cx="80" cy="92" rx="48" ry="50" fill="#4f46e5" />
+                <!-- Belly -->
+                <ellipse cx="80" cy="105" rx="31" ry="33" fill="#e0e7ff" />
+                <path d="M62 96 Q80 104 98 96" stroke="#818cf8" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M66 110 Q80 117 94 110" stroke="#818cf8" stroke-width="3" fill="none" stroke-linecap="round" />
+                <!-- Ears -->
+                <polygon points="40,56 54,32 66,52" fill="#3730a3" />
+                <polygon points="120,56 106,32 94,52" fill="#3730a3" />
+                <!-- Wings -->
+                <ellipse cx="32" cy="96" rx="13" ry="26" fill="#3730a3" transform="rotate(14 32 96)" />
+                <ellipse cx="128" cy="96" rx="13" ry="26" fill="#3730a3" transform="rotate(-14 128 96)" />
+                <!-- Eyes -->
+                <circle cx="62" cy="70" r="16" fill="#ffffff" />
+                <circle cx="98" cy="70" r="16" fill="#ffffff" />
+                <circle cx="64" cy="70" r="8" fill="#0f172a" />
+                <circle cx="96" cy="70" r="8" fill="#0f172a" />
+                <circle cx="67" cy="67" r="3" fill="#ffffff" />
+                <circle cx="99" cy="67" r="3" fill="#ffffff" />
+                <!-- Beak -->
+                <polygon points="73,79 87,79 80,90" fill="#f59e0b" />
+                <!-- Graduation Cap -->
+                <polygon points="80,22 114,34 80,46 46,34" fill="#1e293b" />
+                <rect x="64" y="38" width="32" height="7" rx="3" fill="#334155" />
+                <line x1="110" y1="36" x2="116" y2="54" stroke="#f59e0b" stroke-width="3" />
+                <circle cx="116" cy="56" r="4" fill="#f59e0b" />
+                <!-- Feet -->
+                <ellipse cx="64" cy="140" rx="10" ry="5" fill="#f59e0b" />
+                <ellipse cx="96" cy="140" rx="10" ry="5" fill="#f59e0b" />
+              </svg>
+            </div>
+            <p id="mascotMoodText" class="mt-3 text-sm font-semibold text-indigo-900">“Harika gidiyorsun! Birlikte yeni sorular çözelim mi?”</p>
+          </div>
+
+          <!-- Bars -->
+          <div class="space-y-3">
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-700"><span>🍎 Enerji</span><span id="barEnergyVal">70%</span></div>
+              <div class="mt-1 h-2.5 rounded-full bg-slate-100"><div id="barEnergy" class="h-full rounded-full bg-emerald-500 transition-all" style="width:70%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-700"><span>📚 Bilgelik</span><span id="barWisdomVal">55%</span></div>
+              <div class="mt-1 h-2.5 rounded-full bg-slate-100"><div id="barWisdom" class="h-full rounded-full bg-blue-500 transition-all" style="width:55%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-semibold text-slate-700"><span>🎈 Mutluluk</span><span id="barHappyVal">80%</span></div>
+              <div class="mt-1 h-2.5 rounded-full bg-slate-100"><div id="barHappy" class="h-full rounded-full bg-amber-500 transition-all" style="width:80%"></div></div>
+            </div>
+          </div>
+
+          <!-- Care Actions -->
+          <div class="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <button type="button" data-care="feed" class="care-btn rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-center hover:bg-emerald-100 transition">
+              <div class="text-lg">🍎</div>
+              <div class="text-xs font-bold text-emerald-900">Besle</div>
+              <div class="text-[11px] font-semibold text-emerald-700">10 ⭐</div>
+            </button>
+            <button type="button" data-care="read" class="care-btn rounded-xl border border-blue-200 bg-blue-50 p-3 text-center hover:bg-blue-100 transition">
+              <div class="text-lg">📖</div>
+              <div class="text-xs font-bold text-blue-900">Kitap Okut</div>
+              <div class="text-[11px] font-semibold text-blue-700">15 ⭐</div>
+            </button>
+            <button type="button" data-care="play" class="care-btn rounded-xl border border-amber-200 bg-amber-50 p-3 text-center hover:bg-amber-100 transition">
+              <div class="text-lg">🧩</div>
+              <div class="text-xs font-bold text-amber-900">Oyun Oyna</div>
+              <div class="text-[11px] font-semibold text-amber-700">10 ⭐</div>
+            </button>
+            <button type="button" data-care="rest" class="care-btn rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-center hover:bg-indigo-100 transition">
+              <div class="text-lg">🌙</div>
+              <div class="text-xs font-bold text-indigo-900">Dinlendir</div>
+              <div class="text-[11px] font-semibold text-indigo-700">5 ⭐</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Reading & Focus Pomodoro -->
+        <div class="md:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">⏱️ Okuma &amp; Odak Pomodorosu</h2>
+            <p class="mt-1 text-xs text-slate-500">Günde 20–25 dakikalık kısa ve düzenli odaklanma BİLSEM başarısını destekler.</p>
+
+            <div class="mt-5 flex justify-center gap-2">
+              <button type="button" data-pomo="15" class="pomo-preset rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">15 dk</button>
+              <button type="button" data-pomo="20" class="pomo-preset rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white">20 dk</button>
+              <button type="button" data-pomo="25" class="pomo-preset rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200">25 dk</button>
+            </div>
+
+            <div class="my-6 rounded-2xl bg-slate-900 py-8 text-center text-white shadow-inner">
+              <div id="pomoDisplay" class="text-5xl font-extrabold tracking-widest tabular-nums">20:00</div>
+              <div id="pomoStatus" class="mt-2 text-xs font-medium text-slate-300">Hazır · Tamamlayınca +25 ⭐ kazan</div>
+            </div>
+
+            <div class="flex justify-center gap-2.5">
+              <button type="button" id="btnPomoStart" class="rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white hover:bg-emerald-700">Başlat</button>
+              <button type="button" id="btnPomoPause" class="rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-white hover:bg-amber-600">Duraklat</button>
+              <button type="button" id="btnPomoReset" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Sıfırla</button>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-xl bg-blue-50 p-3.5 border border-blue-100 text-xs text-blue-900">
+            <span class="font-bold">💡 Günün Kelimesi (Sözel Zenginleştirme):</span>
+            <p class="mt-1"><strong>Örüntü:</strong> Şekillerin, renklerin veya sayıların belirli bir kurala göre düzenli biçimde sıralanmasıdır.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: VELİ PANELİ & KARNE ==================== -->
+    <section id="tab-veli" class="tab-panel hidden space-y-5">
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <!-- Chart -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">📈 Bilişsel Gelişim Karnesi (8 Alan)</h2>
+              <p class="text-xs text-slate-500">Öğrenci soru çözdükçe alan bazlı başarı oranları canlı güncellenir.</p>
+            </div>
+            <div class="flex gap-2 no-print">
+              <button type="button" id="btnExportJson" class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
+                ⬇️ KapsaRota JSON
+              </button>
+              <button type="button" id="btnPrintReport" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-800">
+                🖨️ Karne Yazdır
+              </button>
+            </div>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="skillsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Parent Controls & Coaching -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-900">🛡️ Veli Kontrolü &amp; Süre Sınırı</h3>
+            <p class="mt-1 text-xs text-slate-500">BilsemMerkezi ve BİLSEM Zeka Atölyesi pedagojik standartlarına göre sağlıklı ekran süresi planlayın.</p>
+
+            <div class="mt-4 space-y-3">
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-700">
+                  <label for="dailyLimitRange">Günlük Çalışma Limiti</label>
+                  <span id="dailyLimitVal" class="text-blue-700">25 dakika</span>
+                </div>
+                <input id="dailyLimitRange" type="range" min="10" max="45" step="5" value="25" class="mt-1 w-full accent-blue-600" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="quietStart" class="block text-xs font-semibold text-slate-700">Sessiz Saat Başlangıç</label>
+                  <input id="quietStart" type="time" value="21:00" class="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold" />
+                </div>
+                <div>
+                  <label for="quietEnd" class="block text-xs font-semibold text-slate-700">Sessiz Saat Bitiş</label>
+                  <input id="quietEnd" type="time" value="08:00" class="mt-1 w-full rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold" />
+                </div>
+              </div>
+
+              <button type="button" id="btnSaveParent" class="w-full rounded-xl bg-blue-600 py-2 text-xs font-bold text-white hover:bg-blue-700">
+                Ayarları Kaydet
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4">
+            <h3 class="text-sm font-extrabold text-indigo-950">💬 Ebeveyn Koçluğu Kartı</h3>
+            <ul class="mt-2 space-y-1.5 text-xs text-indigo-900">
+              <li>• Yanlış cevapta hemen doğruyu söylemek yerine: <strong>“Burada hangi kuralı fark ettin?”</strong> diye sorun.</li>
+              <li>• Çocuğu başka öğrencilerle kıyaslamayın; yalnızca kendi önceki pratiğiyle gelişimini kutlayın.</li>
+              <li>• Dijital pratiği somut tangram, küp ve kitap okuma etkinlikleriyle dengeleyin.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SAYFA ANALİZİ & ENTEGRASYON ==================== -->
+    <section id="tab-analiz" class="tab-panel hidden space-y-5">
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-base font-extrabold text-slate-900">🔍 İncelenen BİLSEM Sayfaları &amp; KapsaRota Entegrasyon Haritası</h2>
+        <p class="mt-1 text-xs text-slate-600">
+          KapsaRota'nın mevcut BİLSEM Hazırlık modülü (1–3. sınıf kişisel pratik, 22 alan, dinleme, 3B küp, 24 SVG, Türkiye Geneli Deneme ve PDF karne) aşağıdaki doğrulanmış kaynaklardan esinlenen yeni modüllerle zenginleştirilmiştir.
+        </p>
+
+        <div class="mt-4 overflow-x-auto">
+          <table class="w-full border-collapse text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                <th class="p-3 font-bold">Hesap / Platform</th>
+                <th class="p-3 font-bold">Öne Çıkan Soru Türleri &amp; Özellikler</th>
+                <th class="p-3 font-bold">KapsaRota'ya Eklenen Özgün Karşılık</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="p-3 font-bold text-slate-900">@bilsem2026<br><span class="font-normal text-slate-500">BİLSEM Zeka Atölyesi (2× link)</span></td>
+                <td class="p-3">Matris, örüntü, şekil tamamlama, tangram, görsel hafıza; günlük 20–25 dk baskısız süreç odaklı veli rehberi.</td>
+                <td class="p-3 text-blue-800 font-medium">3×3 Matris, Tangram, Görsel Hafıza flaş modu ve “Nasıl Düşündün?” ebeveyn koçluğu kartları.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-900">@multigoo<br><span class="font-normal text-slate-500">Multigoo (Yükselen Zeka)</span></td>
+                <td class="p-3">Sanal maskot bakımı (Zeko), okuma bilmeyenler için sesli anlatım, günlük 21 soru, 10 bilişsel alan, Şampiyonlar Ligi.</td>
+                <td class="p-3 text-blue-800 font-medium">Rota Baykuş maskot bakım sistemi (Besle/Okut/Oyna/Dinlendir) ve Türkçe Web Speech sesli soru okuma.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-900">@bilsemmerkezi<br><span class="font-normal text-slate-500">BilsemMerkezi</span></td>
+                <td class="p-3">Adım adım animasyonlu &amp; sesli çözümler, Genel Zihinsel + Resim + Müzik, Veli Paneli süre sınırı &amp; sessiz saatler.</td>
+                <td class="p-3 text-blue-800 font-medium">Adım adım sesli çözüm paneli, Web Audio işitsel/ritim sorusu, Veli Paneli süre limiti ve sessiz saat ayarı.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-900">@bilsem_zeka<br><span class="font-normal text-slate-500">Bilsem Zeka</span></td>
+                <td class="p-3">Zayıf alana göre otomatik özel test, fasikül üzeri çizim/not alma, küp açınımı, “Aynalının Peşinde”, okuma pomodorosu, günlük seri.</td>
+                <td class="p-3 text-blue-800 font-medium">Adaptif Zayıf Alan Tekrarı, soru üstü Canvas çizim kalemi, 3B küp açınımı, simetri/ayna soruları ve Pomodoro sayacı.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-900">@bilsemce_<br><span class="font-normal text-slate-500">Bilsemce / Beyni Kullan</span></td>
+                <td class="p-3">Orta ve ileri düzey görsel mantık matrisleri, şekil şifreleme ve akıl yürütme bulmacaları.</td>
+                <td class="p-3 text-blue-800 font-medium">Çok kuralı birleştiren 3×3 dönüş/nokta matrisleri ve sembol–sayı şifreleme soruları.</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-slate-900">@bilsem.yetenekzeka<br><span class="font-normal text-slate-500">ZEN Yetenek Zeka</span></td>
+                <td class="p-3">BİLSEM hazırlık ile ebeveyn koçluğu ve eğitim koçluğunu birleştiren rehberlik yaklaşımı.</td>
+                <td class="p-3 text-blue-800 font-medium">Veli Paneli içinde ebeveyn koçluğu geri bildirim rehberi ve yazdırılabilir gelişim karnesi.</td>
+              </tr>
+              <tr class="bg-amber-50/50">
+                <td class="p-3 font-bold text-slate-900">@fundaogretmen.ile.bilsem &amp; Reel (Dg2AFfjorKK)</td>
+                <td class="p-3 text-amber-900">Instagram bağlantılarına doğrudan erişim kısıtlı olduğu ve açık web indeksinde yer almadığı için içerikleri canlı okunamadı.</td>
+                <td class="p-3 text-slate-600">Bu iki kaynaktaki özel soru veya konuyu paylaşırsanız mevcut JSON soru havuzuna anında ekleyebiliriz.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== SVG HELPERS ====================
+      function shapeSvg(type, color, rot = 0, dots = 0) {
+        let inner = '';
+        if (type === 'circle') inner = `<circle cx="40" cy="40" r="24" fill="${color}" stroke="#1e293b" stroke-width="2.5"/>`;
+        if (type === 'square') inner = `<rect x="17" y="17" width="46" height="46" rx="6" fill="${color}" stroke="#1e293b" stroke-width="2.5"/>`;
+        if (type === 'triangle') inner = `<polygon points="40,14 66,62 14,62" fill="${color}" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>`;
+        if (type === 'arrow') {
+          inner = `<g transform="rotate(${rot} 40 40)"><path d="M40 12 L62 36 H49 V66 H31 V36 H18 Z" fill="${color}" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+        }
+        if (dots > 0) {
+          const xs = dots === 1 ? [40] : dots === 2 ? [30, 50] : [24, 40, 56];
+          xs.forEach(x => { inner += `<circle cx="${x}" cy="73" r="4.5" fill="#0f172a"/>`; });
+        }
+        return `<svg width="72" height="72" viewBox="0 0 80 80">${inner}</svg>`;
+      }
+
+      function matrix3x3Svg(cells) {
+        let rects = '';
+        cells.forEach((cell, i) => {
+          const r = Math.floor(i / 3), c = i % 3;
+          const x = 10 + c * 84, y = 10 + r * 84;
+          rects += `<rect x="${x}" y="${y}" width="78" height="78" rx="10" fill="${cell === '?' ? '#eff6ff' : '#ffffff'}" stroke="${cell === '?' ? '#2563eb' : '#cbd5e1'}" stroke-width="${cell === '?' ? '3' : '2'}" stroke-dasharray="${cell === '?' ? '6 4' : ''}"/>`;
+          if (cell === '?') {
+            rects += `<text x="${x + 39}" y="${y + 50}" text-anchor="middle" font-size="34" font-weight="800" fill="#2563eb">?</text>`;
+          } else {
+            rects += `<g transform="translate(${x + 3},${y + 3}) scale(0.9)">${cell}</g>`;
+          }
+        });
+        return `<svg width="268" height="268" viewBox="0 0 268 268" class="max-w-full h-auto">${rects}</svg>`;
+      }
+
+      function mirrorFlagSvg(flipX = false, flipY = false) {
+        const tx = flipX ? 'translate(100,0) scale(-1,1)' : '';
+        const ty = flipY ? 'translate(0,100) scale(1,-1)' : '';
+        return `<svg width="86" height="86" viewBox="0 0 100 100">
+          <g transform="${tx} ${ty}">
+            <rect x="20" y="42" width="52" height="44" rx="4" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/>
+            <polygon points="14,44 46,16 78,44" fill="#ef4444" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="28" y="60" width="14" height="26" rx="2" fill="#2563eb"/>
+            <circle cx="76" cy="24" r="10" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+          </g>
+        </svg>`;
+      }
+
+      function mirrorArrowSvg(rot, starSide) {
+        const sx = starSide === 'right' ? 76 : 24;
+        return `<svg width="84" height="84" viewBox="0 0 100 100">
+          <g transform="rotate(${rot} 44 50)">
+            <path d="M44 16 L64 42 H52 V82 H36 V42 H24 Z" fill="#0ea5e9" stroke="#0f172a" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          <polygon points="${sx},20 ${sx + 4},30 ${sx + 14},30 ${sx + 6},36 ${sx + 9},46 ${sx},40 ${sx - 9},46 ${sx - 6},36 ${sx - 14},30 ${sx - 4},30" fill="#f59e0b" stroke="#92400e" stroke-width="1.5"/>
+        </svg>`;
+      }
+
+      function rocketSvg(fill = '#3b82f6', variant = 'correct', isShadow = false) {
+        const f = isShadow ? '#0f172a' : fill;
+        const wingL = variant === 'shortWing' ? '26,64 38,52 38,72' : '12,68 38,48 38,72';
+        const ant = variant === 'noAnt' ? '' : (variant === 'leftAnt' ? '<line x1="36" y1="30" x2="22" y2="18" stroke="' + f + '" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="16" r="5" fill="' + f + '"/>' : '<line x1="64" y1="30" x2="78" y2="18" stroke="' + f + '" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="16" r="5" fill="' + f + '"/>');
+        const tip = variant === 'flatTop' ? `<rect x="38" y="20" width="24" height="54" rx="4" fill="${f}"/>` : `<path d="M50 10 L64 30 V74 H36 V30 Z" fill="${f}"/>`;
+        return `<svg width="86" height="86" viewBox="0 0 100 100">
+          ${tip}
+          <polygon points="${wingL}" fill="${f}"/>
+          <polygon points="62,56 76,72 62,72" fill="${f}"/>
+          ${ant}
+          ${isShadow ? '' : '<circle cx="50" cy="44" r="7" fill="#fef08a"/>'}
+        </svg>`;
+      }
+
+      function rhythmBarsSvg(heights) {
+        const bars = heights.map((h, i) => {
+          const y = 70 - h;
+          return `<rect x="${12 + i * 20}" y="${y}" width="13" height="${h}" rx="4" fill="#6366f1"/>`;
+        }).join('');
+        return `<svg width="96" height="78" viewBox="0 0 96 78">${bars}</svg>`;
+      }
+
+      function tangramPieceSvg(cells, color) {
+        let rects = '';
+        cells.forEach(([r, c]) => {
+          rects += `<rect x="${12 + c * 24}" y="${12 + r * 24}" width="22" height="22" rx="4" fill="${color}" stroke="#0f172a" stroke-width="2"/>`;
+        });
+        return `<svg width="88" height="88" viewBox="0 0 96 96">${rects}</svg>`;
+      }
+
+      // ==================== 12 HANDCRAFTED BİLSEM QUESTIONS ====================
+      const QUESTIONS = [
+        {
+          id: 'q1',
+          category: 'Matris',
+          grades: ['1', '2'],
+          gradeLabel: '1–2. Sınıf',
+          title: '3×3 mantık matrisinde soru işareti (?) yerine hangi şekil gelmelidir?',
+          visual: matrix3x3Svg([
+            '<circle cx="40" cy="40" r="24" fill="#3b82f6" stroke="#1e293b" stroke-width="2.5"/>',
+            '<circle cx="40" cy="40" r="24" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>',
+            '<circle cx="40" cy="40" r="24" fill="#22c55e" stroke="#1e293b" stroke-width="2.5"/>',
+            '<rect x="17" y="17" width="46" height="46" rx="6" fill="#3b82f6" stroke="#1e293b" stroke-width="2.5"/>',
+            '<rect x="17" y="17" width="46" height="46" rx="6" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>',
+            '<rect x="17" y="17" width="46" height="46" rx="6" fill="#22c55e" stroke="#1e293b" stroke-width="2.5"/>',
+            '<polygon points="40,14 66,62 14,62" fill="#3b82f6" stroke="#1e293b" stroke-width="2.5"/>',
+            '<polygon points="40,14 66,62 14,62" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>',
+            '?'
+          ]),
+          options: [
+            { label: 'A', html: shapeSvg('triangle', '#22c55e'), text: 'Yeşil Üçgen' },
+            { label: 'B', html: shapeSvg('square', '#22c55e'), text: 'Yeşil Kare' },
+            { label: 'C', html: shapeSvg('triangle', '#3b82f6'), text: 'Mavi Üçgen' },
+            { label: 'D', html: shapeSvg('circle', '#f97316'), text: 'Turuncu Daire' }
+          ],
+          correct: 0,
+          hint: 'Her satırda şekil sabit kalıyor; her sütunda ise renk aynı kalıyor.',
+          solution: '1. satır daire, 2. satır kare, 3. satır üçgenlerden oluşur. 3. sütundaki tüm şekiller yeşil olduğu için eksik parça Yeşil Üçgen olmalıdır.',
+          coach: 'Veli Sorusu: "Satırlara ve sütunlara ayrı ayrı baktığında hangi iki kuralı fark ettin?"'
+        },
+        {
+          id: 'q2',
+          category: 'Matris',
+          grades: ['2', '3'],
+          gradeLabel: '2–3. Sınıf',
+          title: 'Okun dönüş yönüne ve altındaki nokta sayısına dikkat et. Soru işareti (?) yerine hangisi gelir?',
+          visual: matrix3x3Svg([
+            '<g transform="rotate(0 40 36)"><path d="M40 8 L60 30 H48 V56 H32 V30 H20 Z" fill="#6366f1" stroke="#1e293b" stroke-width="2.5"/></g><circle cx="40" cy="70" r="4.5" fill="#0f172a"/>',
+            '<g transform="rotate(90 40 36)"><path d="M40 8 L60 30 H48 V56 H32 V30 H20 Z" fill="#6366f1" stroke="#1e293b" stroke-width="2.5"/></g><circle cx="40" cy="70" r="4.5" fill="#0f172a"/>',
+            '<g transform="rotate(180 40 36)"><path d="M40 8 L60 30 H48 V56 H32 V30 H20 Z" fill="#6366f1" stroke="#1e293b" stroke-width="2.5"/></g><circle cx="40" cy="70" r="4.5" fill="#0f172a"/>',
+            '<g transform="rotate(90 40 36)"><path d="M40 8 L60 30 H48 V56 H32 V30 H20 Z" fill="#6366f1" stroke="#1e293b" stroke-width="2.5"/></g><circle cx="30" cy="70" r="4.5" fill="#0f172a"/><circle cx="50" cy="70" r="4.5" fill="#0f172a"/>',
+            '<g transform="rotate(180 40 36)"><path d="M40 8 L60 30 H48 V56 H32 V30 H20 Z" fill="#6366f1" stroke="#1e293b" stroke-width="2.5"/></g><circle cx="30" cy="70" r="4.5" fill="#0f172a"/><circle cx="50" cy="70" r="4.5" fill="#0f172a"/>',
+            '<g transform="rotate(270 40 36)"><path d="M40 8 L60 30 H48 V56 H32 V30 H20 Z" fill="#6366f1" stroke="#1e293b" stroke-width="2.5"/></g><circle cx="30" cy="70" r="4.5" fill="#0f172a"/><circle cx="50" cy="70" r="4.5" fill="#0f172a"/>',
+            '<g transform="rotate(180 40 36)"><path d="M40 8 L60 30 H48 V56 H32 V30 H20 Z" fill="#6366f1" stroke="#1e293b" stroke-width="2.5"/></g><circle cx="24" cy="70" r="4.5" fill="#0f172a"/><circle cx="40" cy="70" r="4.5" fill="#0f172a"/><circle cx="56" cy="70" r="4.5" fill="#0f172a"/>',
+            '<g transform="rotate(270 40 36)"><path d="M40 8 L60 30 H48 V56 H32 V30 H20 Z" fill="#6366f1" stroke="#1e293b" stroke-width="2.5"/></g><circle cx="24" cy="70" r="4.5" fill="#0f172a"/><circle cx="40" cy="70" r="4.5" fill="#0f172a"/><circle cx="56" cy="70" r="4.5" fill="#0f172a"/>',
+            '?'
+          ]),
+          options: [
+            { label: 'A', html: shapeSvg('arrow', '#6366f1', 0, 3), text: 'Yukarı Ok · 3 Nokta' },
+            { label: 'B', html: shapeSvg('arrow', '#6366f1', 90, 3), text: 'Sağ Ok · 3 Nokta' },
+            { label: 'C', html: shapeSvg('arrow', '#6366f1', 0, 2), text: 'Yukarı Ok · 2 Nokta' },
+            { label: 'D', html: shapeSvg('arrow', '#6366f1', 180, 3), text: 'Aşağı Ok · 3 Nokta' }
+          ],
+          correct: 0,
+          hint: 'Soldan sağa her adımda ok saat yönünde çeyrek tur (90°) dönüyor.',
+          solution: '3. satırda tüm kutularda 3 nokta var. Ok soldan sağa: Aşağı → Sol → Yukarı şeklinde 90° saat yönünde döndüğü için cevap Yukarı Ok ve 3 Nokta olur.',
+          coach: 'Veli Sorusu: "İki farklı kuralı (yön ve nokta sayısı) aynı anda nasıl takip ettin?"'
+        },
+        {
+          id: 'q3',
+          category: 'Simetri',
+          grades: ['1', '2'],
+          gradeLabel: '1–2. Sınıf',
+          title: 'Aynalının Peşinde: Mavi çizgi bir aynadır. Soldaki ev ve güneşin aynadaki yansıması hangisidir?',
+          visual: `<div class="flex items-center justify-center gap-4">
+            ${mirrorFlagSvg(false, false)}
+            <div class="flex flex-col items-center">
+              <span class="text-[10px] font-bold text-blue-600 mb-1">AYNA</span>
+              <div class="h-24 w-1.5 rounded-full bg-blue-500"></div>
+            </div>
+            <div class="flex h-20 w-20 items-center justify-center rounded-xl border-2 border-dashed border-blue-400 bg-blue-50 text-2xl font-extrabold text-blue-600">?</div>
+          </div>`,
+          options: [
+            { label: 'A', html: mirrorFlagSvg(false, false), text: 'Aynısı' },
+            { label: 'B', html: mirrorFlagSvg(true, false), text: 'Yatay Yansıma' },
+            { label: 'C', html: mirrorFlagSvg(false, true), text: 'Ters Dönmüş' },
+            { label: 'D', html: mirrorFlagSvg(true, true), text: 'Tam Ters' }
+          ],
+          correct: 1,
+          hint: 'Aynaya en yakın olan güneş, aynanın diğer tarafında da aynaya en yakın yerde durmalıdır.',
+          solution: 'Dikey aynada sağ ve sol yer değiştirir. Soldaki resimde aynaya yakın olan güneş sağdaydı; yansımada aynaya yakın olacak şekilde sol üstte görünür, kapı da sağ alta geçer.',
+          coach: 'Veli Sorusu: "Aynaya yakın olan parça yansımada nereye gitti?"'
+        },
+        {
+          id: 'q4',
+          category: 'Simetri',
+          grades: ['2', '3'],
+          gradeLabel: '2–3. Sınıf',
+          title: 'Yatay su yüzeyine (ayna çizgisine) göre üstteki şeklin yansıması aşağıdakilerden hangisidir?',
+          visual: `<div class="flex flex-col items-center justify-center gap-2">
+            ${mirrorArrowSvg(0, 'right')}
+            <div class="h-1.5 w-44 rounded-full bg-cyan-500"></div>
+            <div class="flex h-14 w-24 items-center justify-center rounded-xl border-2 border-dashed border-cyan-400 bg-cyan-50 text-xl font-extrabold text-cyan-700">?</div>
+          </div>`,
+          options: [
+            { label: 'A', html: mirrorArrowSvg(180, 'left'), text: 'Aşağı + Sol Yıldız' },
+            { label: 'B', html: mirrorArrowSvg(0, 'right'), text: 'Yukarı + Sağ Yıldız' },
+            { label: 'C', html: mirrorArrowSvg(180, 'right'), text: 'Aşağı + Sağ Yıldız' },
+            { label: 'D', html: mirrorArrowSvg(90, 'right'), text: 'Sağa + Sağ Yıldız' }
+          ],
+          correct: 2,
+          hint: 'Yatay aynada yukarı-aşağı yönü ters döner, fakat sağ-sol konumu değişmez.',
+          solution: 'Yatay yansımada yukarı bakan ok aşağı bakar; sağ taraftaki yıldız ise yine sağ tarafta kalır. Doğru seçenek C şıkkıdır.',
+          coach: 'Veli Sorusu: "Dikey ayna ile yatay ayna arasında hangi farkı gördün?"'
+        },
+        {
+          id: 'q5',
+          category: 'Küp',
+          grades: ['2', '3'],
+          gradeLabel: '2–3. Sınıf',
+          title: 'Bu açık küp katlandığında ortadaki KARE (■) yüzünün tam karşısında hangi sembol yer alır?',
+          visual: `<svg width="210" height="240" viewBox="0 0 210 240" class="max-w-full h-auto">
+            <!-- Cross cube net -->
+            <rect x="75" y="10" width="54" height="54" rx="6" fill="#fef3c7" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="102" y="46" text-anchor="middle" font-size="26">⭐</text>
+            <rect x="21" y="64" width="54" height="54" rx="6" fill="#dbeafe" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="48" y="100" text-anchor="middle" font-size="24">●</text>
+            <rect x="75" y="64" width="54" height="54" rx="6" fill="#e0e7ff" stroke="#2563eb" stroke-width="3.5"/>
+            <text x="102" y="100" text-anchor="middle" font-size="26" fill="#1e3a8a">■</text>
+            <rect x="129" y="64" width="54" height="54" rx="6" fill="#dcfce7" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="156" y="100" text-anchor="middle" font-size="24">▲</text>
+            <rect x="75" y="118" width="54" height="54" rx="6" fill="#fce7f3" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="102" y="154" text-anchor="middle" font-size="24">♥</text>
+            <rect x="75" y="172" width="54" height="54" rx="6" fill="#ede9fe" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="102" y="208" text-anchor="middle" font-size="26">◆</text>
+          </svg>`,
+          options: [
+            { label: 'A', html: '<span class="text-3xl">⭐</span>', text: 'Yıldız' },
+            { label: 'B', html: '<span class="text-3xl">♥</span>', text: 'Kalp' },
+            { label: 'C', html: '<span class="text-3xl">◆</span>', text: 'Elmas' },
+            { label: 'D', html: '<span class="text-3xl">▲</span>', text: 'Üçgen' }
+          ],
+          correct: 2,
+          hint: 'Küp açınımında aynı doğrultuda bir kare atlayarak ilerlediğinde tam karşı yüzü bulursun.',
+          solution: 'Dikey sütunda Kare (■) yüzünden bir yüz (Kalp) atlayıp aşağı indiğimizde Elmas (◆) yüzüne ulaşırız. Katlandığında Kare ve Elmas tam karşı karşıya gelir.',
+          coach: 'Veli Sorusu: "Bu açınımı bir kâğıda çizip katlasaydık hangi iki yüz daha karşı karşıya gelirdi?"'
+        },
+        {
+          id: 'q6',
+          category: 'Küp',
+          grades: ['3'],
+          gradeLabel: '3. Sınıf',
+          title: 'Renkli küp açınımı katlandığında KIRMIZI yüzün tam karşısında hangi renk bulunur?',
+          visual: `<svg width="210" height="220" viewBox="0 0 210 220" class="max-w-full h-auto">
+            <rect x="21" y="20" width="54" height="54" rx="6" fill="#ef4444" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="48" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">KIRMIZI</text>
+            <rect x="75" y="20" width="54" height="54" rx="6" fill="#3b82f6" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="102" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">MAVİ</text>
+            <rect x="129" y="20" width="54" height="54" rx="6" fill="#22c55e" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="156" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">YEŞİL</text>
+            <rect x="75" y="74" width="54" height="54" rx="6" fill="#eab308" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="102" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">SARI</text>
+            <rect x="75" y="128" width="54" height="54" rx="6" fill="#a855f7" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="102" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">MOR</text>
+            <rect x="129" y="128" width="54" height="54" rx="6" fill="#f97316" stroke="#1e293b" stroke-width="2.5"/>
+            <text x="156" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">TURUNCU</text>
+          </svg>`,
+          options: [
+            { label: 'A', html: '<div class="h-10 w-10 rounded-lg bg-green-500 border-2 border-slate-800"></div>', text: 'Yeşil' },
+            { label: 'B', html: '<div class="h-10 w-10 rounded-lg bg-purple-500 border-2 border-slate-800"></div>', text: 'Mor' },
+            { label: 'C', html: '<div class="h-10 w-10 rounded-lg bg-yellow-400 border-2 border-slate-800"></div>', text: 'Sarı' },
+            { label: 'D', html: '<div class="h-10 w-10 rounded-lg bg-orange-500 border-2 border-slate-800"></div>', text: 'Turuncu' }
+          ],
+          correct: 0,
+          hint: 'Üst sıradaki üç kareye (Kırmızı – Mavi – Yeşil) yan yana bak.',
+          solution: 'Kırmızı, Mavi ve Yeşil aynı yatay sırada yer alır. Mavi yüzü taban kabul edip Kırmızı ve Yeşil yüzleri yukarı katladığımızda Kırmızı ile Yeşil tam karşı karşıya gelir.',
+          coach: 'Veli Sorusu: "Zihninde hangi yüzü taban (alt yüz) olarak seçtin?"'
+        },
+        {
+          id: 'q7',
+          category: 'Hafıza',
+          grades: ['1', '2'],
+          gradeLabel: '1–2. Sınıf',
+          memorySeconds: 4,
+          title: 'Görsel Hafıza: Karttaki sembollerin yerini aklında tut! SAĞ ALT kutuda hangi sembol vardı?',
+          visual: `<div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-white border-2 border-slate-200 shadow-sm">
+            <div class="flex h-20 w-20 items-center justify-center rounded-xl bg-amber-50 text-4xl border border-amber-200">☀️</div>
+            <div class="flex h-20 w-20 items-center justify-center rounded-xl bg-indigo-50 text-4xl border border-indigo-200">🌙</div>
+            <div class="flex h-20 w-20 items-center justify-center rounded-xl bg-yellow-50 text-4xl border border-yellow-200">⭐</div>
+            <div class="flex h-20 w-20 items-center justify-center rounded-xl bg-sky-50 text-4xl border border-sky-200">☁️</div>
+          </div>`,
+          hiddenVisual: `<div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-slate-100 border-2 border-slate-300">
+            <div class="flex h-20 w-20 items-center justify-center rounded-xl bg-slate-200 text-2xl font-bold text-slate-400">?</div>
+            <div class="flex h-20 w-20 items-center justify-center rounded-xl bg-slate-200 text-2xl font-bold text-slate-400">?</div>
+            <div class="flex h-20 w-20 items-center justify-center rounded-xl bg-slate-200 text-2xl font-bold text-slate-400">?</div>
+            <div class="flex h-20 w-20 items-center justify-center rounded-xl bg-blue-100 text-2xl font-extrabold text-blue-700 border-2 border-blue-500">?</div>
+          </div>`,
+          options: [
+            { label: 'A', html: '<span class="text-3xl">☀️</span>', text: 'Güneş' },
+            { label: 'B', html: '<span class="text-3xl">🌙</span>', text: 'Ay' },
+            { label: 'C', html: '<span class="text-3xl">☁️</span>', text: 'Bulut' },
+            { label: 'D', html: '<span class="text-3xl">⭐</span>', text: 'Yıldız' }
+          ],
+          correct: 2,
+          hint: 'Üst sırada Güneş–Ay, alt sırada Yıldız–Bulut dizilmişti.',
+          solution: 'Kartta sol üstte Güneş, sağ üstte Ay, sol altta Yıldız ve sağ altta Bulut (☁️) yer alıyordu.',
+          coach: 'Veli Sorusu: "Sembolleri aklında tutarken küçük bir hikâye kurdun mu?"'
+        },
+        {
+          id: 'q8',
+          category: 'Hafıza',
+          grades: ['2', '3'],
+          gradeLabel: '2–3. Sınıf',
+          memorySeconds: 5,
+          title: 'Sıralı Hafıza: Soldan sağa 4 şekli incele. 3. SIRADA hangi şekil ve renk vardı?',
+          visual: `<div class="flex flex-wrap items-center justify-center gap-3 p-3 rounded-2xl bg-white border-2 border-slate-200">
+            <div class="flex flex-col items-center">${shapeSvg('circle', '#ef4444')}<span class="text-xs font-bold text-slate-500">1</span></div>
+            <div class="flex flex-col items-center">${shapeSvg('triangle', '#3b82f6')}<span class="text-xs font-bold text-slate-500">2</span></div>
+            <div class="flex flex-col items-center">${shapeSvg('square', '#22c55e')}<span class="text-xs font-bold text-slate-500">3</span></div>
+            <div class="flex flex-col items-center">${shapeSvg('circle', '#eab308')}<span class="text-xs font-bold text-slate-500">4</span></div>
+          </div>`,
+          hiddenVisual: `<div class="flex flex-wrap items-center justify-center gap-3 p-4 rounded-2xl bg-slate-100 border-2 border-slate-300">
+            <div class="flex h-16 w-16 items-center justify-center rounded-xl bg-slate-200 font-bold text-slate-400">1</div>
+            <div class="flex h-16 w-16 items-center justify-center rounded-xl bg-slate-200 font-bold text-slate-400">2</div>
+            <div class="flex h-16 w-16 items-center justify-center rounded-xl bg-blue-100 font-extrabold text-blue-700 border-2 border-blue-500">3 (?)</div>
+            <div class="flex h-16 w-16 items-center justify-center rounded-xl bg-slate-200 font-bold text-slate-400">4</div>
+          </div>`,
+          options: [
+            { label: 'A', html: shapeSvg('triangle', '#3b82f6'), text: 'Mavi Üçgen' },
+            { label: 'B', html: shapeSvg('square', '#22c55e'), text: 'Yeşil Kare' },
+            { label: 'C', html: shapeSvg('square', '#ef4444'), text: 'Kırmızı Kare' },
+            { label: 'D', html: shapeSvg('circle', '#eab308'), text: 'Sarı Daire' }
+          ],
+          correct: 1,
+          hint: 'Sıralama: Kırmızı Daire → Mavi Üçgen → ...',
+          solution: '3. sırada Yeşil Kare yer alıyordu.',
+          coach: 'Veli Sorusu: "Hem rengi hem şekli birlikte hatırlamak için hangi yöntemi kullandın?"'
+        },
+        {
+          id: 'q9',
+          category: 'Şifreleme',
+          grades: ['1', '2', '3'],
+          gradeLabel: '1–3. Sınıf',
+          title: 'Sembollerin sayı karşılıklarını bul ve son satırdaki şifreyi çöz:',
+          visual: `<div class="space-y-3 rounded-2xl bg-white p-5 border border-slate-200 text-center">
+            <div class="flex items-center justify-center gap-4 text-2xl font-extrabold">
+              <span class="tracking-widest text-amber-500">★ ● ▲</span>
+              <span class="text-slate-400">→</span>
+              <span class="rounded-lg bg-slate-100 px-3 py-1 text-slate-900">2 5 3</span>
+            </div>
+            <div class="flex items-center justify-center gap-4 text-2xl font-extrabold">
+              <span class="tracking-widest text-indigo-600">▲ ★ ●</span>
+              <span class="text-slate-400">→</span>
+              <span class="rounded-lg bg-slate-100 px-3 py-1 text-slate-900">3 2 5</span>
+            </div>
+            <div class="flex items-center justify-center gap-4 text-2xl font-extrabold border-t border-slate-100 pt-3">
+              <span class="tracking-widest text-emerald-600">● ▲ ★</span>
+              <span class="text-slate-400">→</span>
+              <span class="rounded-lg bg-blue-50 px-4 py-1 text-blue-700 border-2 border-dashed border-blue-400">? ? ?</span>
+            </div>
+          </div>`,
+          options: [
+            { label: 'A', html: '<span class="text-xl font-extrabold text-slate-900">5 2 3</span>', text: '5 2 3' },
+            { label: 'B', html: '<span class="text-xl font-extrabold text-slate-900">3 5 2</span>', text: '3 5 2' },
+            { label: 'C', html: '<span class="text-xl font-extrabold text-slate-900">5 3 2</span>', text: '5 3 2' },
+            { label: 'D', html: '<span class="text-xl font-extrabold text-slate-900">2 3 5</span>', text: '2 3 5' }
+          ],
+          correct: 2,
+          hint: 'İlk satıra bakarak her sembolün hangi sayıya eşit olduğunu eşleştir.',
+          solution: '★ = 2, ● = 5 ve ▲ = 3 olur. Buna göre ● ▲ ★ dizilimi sırasıyla 5 3 2 şeklinde çözülür.',
+          coach: 'Veli Sorusu: "İkinci satır kuralı doğrulamanda sana nasıl yardımcı oldu?"'
+        },
+        {
+          id: 'q10',
+          category: 'Gölge',
+          grades: ['1', '2', '3'],
+          gradeLabel: '1–3. Sınıf',
+          title: 'Yukarıdaki roketin döndürülmemiş GERÇEK GÖLGESİ aşağıdakilerden hangisidir?',
+          visual: `<div class="flex flex-col items-center gap-2 rounded-2xl bg-white px-8 py-4 border border-slate-200">
+            ${rocketSvg('#2563eb', 'correct', false)}
+            <span class="text-xs font-semibold text-slate-500">Sol kanada, sağdaki antene ve sivri uca dikkat et</span>
+          </div>`,
+          options: [
+            { label: 'A', html: rocketSvg('#0f172a', 'shortWing', true), text: 'Kısa Kanat' },
+            { label: 'B', html: rocketSvg('#0f172a', 'leftAnt', true), text: 'Sol Anten' },
+            { label: 'C', html: rocketSvg('#0f172a', 'flatTop', true), text: 'Düz Burun' },
+            { label: 'D', html: rocketSvg('#0f172a', 'correct', true), text: 'Tam Eşleşme' }
+          ],
+          correct: 3,
+          hint: 'Sol kanat uzun, sağ üstte anten var ve roketin tepesi sivri.',
+          solution: 'A şıkkında sol kanat kısa, B şıkkında anten solda, C şıkkında roketin burnu düz. Sadece D şıkkı tüm detaylarla birebir eşleşir.',
+          coach: 'Veli Sorusu: "Yanlış şıkları elerken önce hangi detaya baktın?"'
+        },
+        {
+          id: 'q11',
+          category: 'İşitsel',
+          grades: ['1', '2', '3'],
+          gradeLabel: '1–3. Sınıf',
+          audioNotes: [261.63, 392.00, 392.00, 261.63], // Do - Sol - Sol - Do (Alçak - Yüksek - Yüksek - Alçak)
+          title: 'İşitsel & Ritmik Algı: Melodiyi dinle! Duyduğun seslerin alçak–yüksek grafiği hangisidir?',
+          visual: `<div class="flex flex-col items-center gap-3 rounded-2xl bg-indigo-50/70 px-8 py-6 border border-indigo-200">
+            <div class="text-4xl">🎵</div>
+            <p class="text-xs font-semibold text-indigo-900">4 notalık melodi: Alçak ses = kısa çubuk, Yüksek ses = uzun çubuk</p>
+            <button type="button" id="btnPlayMelodyInline" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow hover:bg-indigo-700 transition">
+              ▶️ Melodiyi Dinle
+            </button>
+          </div>`,
+          options: [
+            { label: 'A', html: rhythmBarsSvg([22, 54, 54, 22]), text: 'Alçak-Yüksek-Yüksek-Alçak' },
+            { label: 'B', html: rhythmBarsSvg([54, 22, 22, 54]), text: 'Yüksek-Alçak-Alçak-Yüksek' },
+            { label: 'C', html: rhythmBarsSvg([22, 34, 46, 58]), text: 'Giderek Yükselen' },
+            { label: 'D', html: rhythmBarsSvg([58, 46, 34, 22]), text: 'Giderek Alçalan' }
+          ],
+          correct: 0,
+          hint: 'İlk ve son ses birbirinin aynısı ve kalın (alçak); ortadaki iki ses ince (yüksek).',
+          solution: 'Melodi Do–Sol–Sol–Do (Alçak–Yüksek–Yüksek–Alçak) biçiminde çalındı. Bu ses grafiğini A şıkkı gösterir.',
+          coach: 'Veli Sorusu: "Melodiyi elinle havada çizerek tekrar mırıldanabilir misin?"'
+        },
+        {
+          id: 'q12',
+          category: 'Parça-Bütün',
+          grades: ['1', '2', '3'],
+          gradeLabel: '1–3. Sınıf',
+          title: 'Büyük karedeki beyaz boşluğu döndürmeden tam dolduracak parça hangisidir?',
+          visual: `<svg width="160" height="160" viewBox="0 0 160 160">
+            <rect x="10" y="10" width="140" height="140" rx="8" fill="#1e293b"/>
+            <!-- 3x3 grid where cells (1,0), (2,0), (2,1) are missing (L shape bottom-left) -->
+            <rect x="16" y="16" width="40" height="40" rx="4" fill="#38bdf8"/>
+            <rect x="60" y="16" width="40" height="40" rx="4" fill="#38bdf8"/>
+            <rect x="104" y="16" width="40" height="40" rx="4" fill="#38bdf8"/>
+            <rect x="16" y="60" width="40" height="40" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="60" y="60" width="40" height="40" rx="4" fill="#38bdf8"/>
+            <rect x="104" y="60" width="40" height="40" rx="4" fill="#38bdf8"/>
+            <rect x="16" y="104" width="40" height="40" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="60" y="104" width="40" height="40" rx="4" fill="#ffffff" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3"/>
+            <rect x="104" y="104" width="40" height="40" rx="4" fill="#38bdf8"/>
+          </svg>`,
+          options: [
+            { label: 'A', html: tangramPieceSvg([[0, 0], [1, 0], [1, 1]], '#f59e0b'), text: 'Sol Alt L' },
+            { label: 'B', html: tangramPieceSvg([[0, 1], [1, 1], [1, 0]], '#f59e0b'), text: 'Ters L' },
+            { label: 'C', html: tangramPieceSvg([[0, 0], [0, 1], [1, 0]], '#f59e0b'), text: 'Üst L' },
+            { label: 'D', html: tangramPieceSvg([[0, 0], [1, 0], [2, 0]], '#f59e0b'), text: 'Düz Çubuk' }
+          ],
+          correct: 0,
+          hint: 'Boşluk sol tarafta üst üste 2 kare ve sağ altta 1 kare (normal L harfi) şeklinde.',
+          solution: 'Eksik bölge tam bir L harfi şeklindedir (solda 2 kare dikey, altta sağa 1 kare uzantı). Döndürmeden tam oturan parça A şıkkıdır.',
+          coach: 'Veli Sorusu: "Boşluğun kaç küçük kareden oluştuğunu sayarak başlamak işini kolaylaştırdı mı?"'
+        }
+      ];
+
+      // ==================== APP STATE ====================
+      const ALL_CATS = ['Matris', 'Simetri', 'Küp', 'Hafıza', 'Şifreleme', 'Gölge', 'İşitsel', 'Parça-Bütün'];
+      const state = {
+        stars: 40,
+        streak: 1,
+        gradeFilter: 'all',
+        catFilter: 'all',
+        weakMode: false,
+        currentIndex: 0,
+        answers: {}, // qId -> { chosen, correct }
+        mascot: { energy: 70, wisdom: 55, happy: 80, xp: 0 },
+        drawActive: false,
+        drawColor: '#ef4444',
+        memoryTimer: null,
+        pomoTimer: null,
+        pomoTotalSec: 20 * 60,
+        pomoLeftSec: 20 * 60,
+        parent: { dailyLimit: 25, quietStart: '21:00', quietEnd: '08:00' }
+      };
+
+      // Load saved parent settings safely
+      try {
+        const saved = localStorage.getItem('kapsarota_bilsem_parent_v1');
+        if (saved) Object.assign(state.parent, JSON.parse(saved));
+      } catch (e) {}
+
+      // ==================== TOAST ====================
+      let toastTimeout = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => el.classList.add('hidden'), 2800);
+      }
+
+      // ==================== SPEECH & AUDIO ====================
+      function speakText(text) {
+        try {
+          if (!('speechSynthesis' in window)) {
+            showToast('Tarayıcınız sesli okuma özelliğini desteklemiyor.');
+            return;
+          }
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'tr-TR';
+          utter.rate = 0.95;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          showToast('Sesli okuma başlatılamadı.');
+        }
+      }
+
+      function playMelody(notes) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.45);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.45);
+            gain.gain.exponentialRampToValueAtTime(0.28, now + idx * 0.45 + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.45 + 0.38);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.45);
+            osc.stop(now + idx * 0.45 + 0.4);
+          });
+        } catch (e) {
+          showToast('Ses çalmak için ekrana tekrar dokunun.');
+        }
+      }
+
+      // ==================== FILTERED QUESTION LIST ====================
+      function getWeakIds() {
+        return Object.keys(state.answers).filter(id => !state.answers[id].correct);
+      }
+
+      function getFilteredQuestions() {
+        if (state.weakMode) {
+          const weakIds = getWeakIds();
+          const list = QUESTIONS.filter(q => weakIds.includes(q.id));
+          if (list.length > 0) return list;
+        }
+        return QUESTIONS.filter(q => {
+          const gradeOk = state.gradeFilter === 'all' || q.grades.includes(state.gradeFilter);
+          const catOk = state.catFilter === 'all' || q.category === state.catFilter;
+          return gradeOk && catOk;
+        });
+      }
+
+      // ==================== SCRATCHPAD CANVAS ====================
+      const canvas = document.getElementById('scratchCanvas');
+      const ctx2d = canvas.getContext('2d');
+      let drawing = false;
+
+      function resizeCanvas() {
+        const rect = document.getElementById('visualWrapper').getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width));
+        canvas.height = Math.max(1, Math.floor(rect.height));
+      }
+
+      function clearCanvas() {
+        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      }
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      }
+
+      function startDraw(e) {
+        if (!state.drawActive) return;
+        drawing = true;
+        const p = getPos(e);
+        ctx2d.beginPath();
+        ctx2d.moveTo(p.x, p.y);
+      }
+
+      function moveDraw(e) {
+        if (!drawing || !state.drawActive) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx2d.lineWidth = 3.5;
+        ctx2d.lineCap = 'round';
+        ctx2d.strokeStyle = state.drawColor;
+        ctx2d.lineTo(p.x, p.y);
+        ctx2d.stroke();
+      }
+
+      function endDraw() { drawing = false; }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      window.addEventListener('touchend', endDraw);
+      window.addEventListener('resize', resizeCanvas);
+
+      // ==================== RENDER QUESTION ====================
+      function renderQuestion() {
+        clearInterval(state.memoryTimer);
+        const list = getFilteredQuestions();
+        if (list.length === 0) {
+          document.getElementById('qTitle').textContent = 'Bu filtreye uygun soru bulunamadı. Filtreyi "Tümü" yapabilirsiniz.';
+          document.getElementById('qVisual').innerHTML = '';
+          document.getElementById('qOptions').innerHTML = '';
+          return;
+        }
+        if (state.currentIndex >= list.length) state.currentIndex = 0;
+        if (state.currentIndex < 0) state.currentIndex = list.length - 1;
+
+        const q = list[state.currentIndex];
+        const prevAns = state.answers[q.id];
+
+        document.getElementById('qBadgeCat').textContent = q.category;
+        document.getElementById('qBadgeGrade').textContent = q.gradeLabel;
+        document.getElementById('qProgress').textContent = (state.weakMode ? 'Zayıf Alan Tekrarı · ' : '') + `Soru ${state.currentIndex + 1} / ${list.length}`;
+        document.getElementById('qTitle').textContent = q.title;
+
+        const visualEl = document.getElementById('qVisual');
+        const specialBar = document.getElementById('specialBar');
+        specialBar.innerHTML = '';
+        specialBar.classList.add('hidden');
+
+        visualEl.innerHTML = q.visual;
+
+        // Handle Memory flash card timer
+        if (q.memorySeconds && !prevAns) {
+          specialBar.classList.remove('hidden');
+          let left = q.memorySeconds;
+          specialBar.innerHTML = `
+            <span id="memCountdown" class="rounded-lg bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">⏱️ Kart kapanıyor: ${left} sn</span>
+            <button type="button" id="btnReplayMem" class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100">🔄 Tekrar Göster</button>
+          `;
+          const runMem = () => {
+            clearInterval(state.memoryTimer);
+            left = q.memorySeconds;
+            visualEl.innerHTML = q.visual;
+            const cd = document.getElementById('memCountdown');
+            if (cd) cd.textContent = `⏱️ Kart kapanıyor: ${left} sn`;
+            state.memoryTimer = setInterval(() => {
+              left--;
+              const el = document.getElementById('memCountdown');
+              if (left > 0) {
+                if (el) el.textContent = `⏱️ Kart kapanıyor: ${left} sn`;
+              } else {
+                clearInterval(state.memoryTimer);
+                visualEl.innerHTML = q.hiddenVisual;
+                if (el) el.textContent = '🙈 Kart kapandı! Şimdi doğru şıkkı seç.';
+              }
+            }, 1000);
+          };
+          runMem();
+          document.getElementById('btnReplayMem').addEventListener('click', runMem);
+        }
+
+        // Handle Audio melody button
+        if (q.audioNotes) {
+          const btn = document.getElementById('btnPlayMelodyInline');
+          if (btn) btn.addEventListener('click', () => playMelody(q.audioNotes));
+        }
+
+        // Render Options
+        const optEl = document.getElementById('qOptions');
+        optEl.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-card flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-slate-200 bg-white p-3.5 text-center';
+          if (prevAns) {
+            if (idx === q.correct) btn.classList.add('option-correct');
+            else if (idx === prevAns.chosen && !prevAns.correct) btn.classList.add('option-wrong');
+          }
+          btn.innerHTML = `
+            <span class="self-start rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-extrabold text-slate-600">${opt.label}</span>
+            <div class="flex h-20 items-center justify-center">${opt.html}</div>
+            <span class="text-xs font-semibold text-slate-700">${opt.text}</span>
+          `;
+          btn.addEventListener('click', () => handleAnswer(q, idx));
+          optEl.appendChild(btn);
+        });
+
+        // Feedback box
+        const fb = document.getElementById('qFeedback');
+        if (prevAns) {
+          showFeedbackBox(q, prevAns.correct);
+        } else {
+          fb.classList.add('hidden');
+        }
+
+        resizeCanvas();
+        clearCanvas();
+        updateAllStats();
+      }
+
+      function showFeedbackBox(q, isCorrect) {
+        const fb = document.getElementById('qFeedback');
+        fb.classList.remove('hidden', 'border-emerald-200', 'bg-emerald-50/70', 'border-rose-200', 'bg-rose-50/70');
+        fb.classList.add(isCorrect ? 'border-emerald-200' : 'border-rose-200', isCorrect ? 'bg-emerald-50/70' : 'bg-rose-50/70');
+        document.getElementById('feedbackHeadline').textContent = isCorrect
+          ? '✅ Harika! Doğru cevap (+15 ⭐)'
+          : '💡 Tekrar düşünelim — Adım Adım Çözüm:';
+        document.getElementById('feedbackHeadline').className = 'text-sm font-extrabold ' + (isCorrect ? 'text-emerald-800' : 'text-rose-800');
+        document.getElementById('feedbackSteps').textContent = q.solution;
+        document.getElementById('feedbackCoach').textContent = q.coach;
+      }
+
+      function handleAnswer(q, chosenIdx) {
+        clearInterval(state.memoryTimer);
+        if (q.memorySeconds) document.getElementById('qVisual').innerHTML = q.visual;
+
+        const isCorrect = chosenIdx === q.correct;
+        const alreadyAnswered = Boolean(state.answers[q.id]);
+        state.answers[q.id] = { chosen: chosenIdx, correct: isCorrect };
+
+        if (isCorrect) {
+          if (!alreadyAnswered) {
+            state.stars += 15;
+            state.streak += 1;
+            state.mascot.xp += 15;
+          }
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+          }
+        } else if (!alreadyAnswered) {
+          state.streak = 0;
+        }
+
+        renderQuestion();
+      }
+
+      // ==================== STATS & CHART ====================
+      let skillsChart = null;
+
+      function computeCategoryStats() {
+        return ALL_CATS.map(cat => {
+          const qs = QUESTIONS.filter(q => q.category === cat);
+          const answered = qs.filter(q => state.answers[q.id]);
+          const correct = answered.filter(q => state.answers[q.id].correct);
+          const pct = answered.length === 0 ? 0 : Math.round((correct.length / answered.length) * 100);
+          return { cat, total: qs.length, answered: answered.length, correct: correct.length, pct };
+        });
+      }
+
+      function updateAllStats() {
+        const answeredKeys = Object.keys(state.answers);
+        const correctCount = answeredKeys.filter(k => state.answers[k].correct).length;
+        const wrongCount = answeredKeys.length - correctCount;
+        const acc = answeredKeys.length === 0 ? 0 : Math.round((correctCount / answeredKeys.length) * 100);
+
+        document.getElementById('headerStars').textContent = state.stars;
+        document.getElementById('statStarsSide').textContent = state.stars;
+        document.getElementById('headerStreak').textContent = state.streak;
+        document.getElementById('headerAccuracy').textContent = '%' + acc;
+        document.getElementById('statCorrect').textContent = correctCount;
+        document.getElementById('statWrong').textContent = wrongCount;
+        document.getElementById('weakCount').textContent = wrongCount;
+        document.getElementById('dailySolvedText').textContent = `${answeredKeys.length} / ${QUESTIONS.length}`;
+        document.getElementById('dailyProgressBar').style.width = `${Math.round((answeredKeys.length / QUESTIONS.length) * 100)}%`;
+
+        // Sidebar skill list
+        const stats = computeCategoryStats();
+        const miniEl = document.getElementById('miniSkillList');
+        miniEl.innerHTML = stats.map(s => `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-slate-700">${s.cat}</span>
+            <div class="flex items-center gap-2">
+              <div class="h-2 w-20 overflow-hidden rounded-full bg-slate-100">
+                <div class="h-full rounded-full ${s.answered === 0 ? 'bg-slate-300' : s.pct >= 70 ? 'bg-emerald-500' : 'bg-amber-500'}" style="width:${s.answered === 0 ? 8 : s.pct}%"></div>
+              </div>
+              <span class="w-9 text-right font-bold text-slate-600">${s.answered === 0 ? '—' : '%' + s.pct}</span>
+            </div>
+          </div>
+        `).join('');
+
+        updateChart(stats);
+        updateMascotUI();
+      }
+
+      function updateChart(stats) {
+        const ctx = document.getElementById('skillsChart');
+        if (!ctx || typeof Chart === 'undefined') return;
+        const labels = stats.map(s => s.cat);
+        const values = stats.map(s => s.pct);
+
+        if (skillsChart) {
+          skillsChart.data.labels = labels;
+          skillsChart.data.datasets[0].data = values;
+          skillsChart.update();
+          return;
+        }
+        skillsChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: 'Başarı Yüzdesi (%)',
+              data: values,
+              backgroundColor: '#3b82f6',
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { callback: v => '%' + v } }
+            },
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+
+      // ==================== MASCOT & POMODORO ====================
+      function updateMascotUI() {
+        const m = state.mascot;
+        document.getElementById('barEnergy').style.width = m.energy + '%';
+        document.getElementById('barEnergyVal').textContent = m.energy + '%';
+        document.getElementById('barWisdom').style.width = m.wisdom + '%';
+        document.getElementById('barWisdomVal').textContent = m.wisdom + '%';
+        document.getElementById('barHappy').style.width = m.happy + '%';
+        document.getElementById('barHappyVal').textContent = m.happy + '%';
+
+        const lvl = m.xp >= 120 ? 'Seviye 4 · BİLSEM Ustası' : m.xp >= 70 ? 'Seviye 3 · Bilge Baykuş' : m.xp >= 30 ? 'Seviye 2 · Meraklı Kaşif' : 'Seviye 1 · Kaşif Çırağı';
+        document.getElementById('mascotLevelBadge').textContent = lvl;
+      }
+
+      document.querySelectorAll('.care-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.dataset.care;
+          const costs = { feed: 10, read: 15, play: 10, rest: 5 };
+          const cost = costs[action];
+          if (state.stars < cost) {
+            showToast(`Yeterli yıldız yok! Bu etkinlik için ${cost} ⭐ gerekiyor. Soru çözerek kazanabilirsin.`);
+            return;
+          }
+          state.stars -= cost;
+          state.mascot.xp += cost;
+          if (action === 'feed') {
+            state.mascot.energy = Math.min(100, state.mascot.energy + 20);
+            document.getElementById('mascotMoodText').textContent = '“Mmm! Çok lezzetliydi, enerjim tavan yaptı!”';
+          } else if (action === 'read') {
+            state.mascot.wisdom = Math.min(100, state.mascot.wisdom + 20);
+            document.getElementById('mascotMoodText').textContent = '“Yeni bir kitap okuduk, bilgeliğim arttı!”';
+          } else if (action === 'play') {
+            state.mascot.happy = Math.min(100, state.mascot.happy + 20);
+            document.getElementById('mascotMoodText').textContent = '“Zekâ oyunu oynamak çok eğlenceli!”';
+          } else if (action === 'rest') {
+            state.mascot.energy = Math.min(100, state.mascot.energy + 15);
+            state.mascot.happy = Math.min(100, state.mascot.happy + 10);
+            document.getElementById('mascotMoodText').textContent = '“Güzelce dinlendim, yeni denemeye hazırım!”';
+          }
+          const owl = document.getElementById('owlContainer');
+          owl.classList.remove('owl-pop');
+          void owl.offsetWidth;
+          owl.classList.add('owl-pop');
+          updateAllStats();
+        });
+      });
+
+      function renderPomo() {
+        const m = String(Math.floor(state.pomoLeftSec / 60)).padStart(2, '0');
+        const s = String(state.pomoLeftSec % 60).padStart(2, '0');
+        document.getElementById('pomoDisplay').textContent = `${m}:${s}`;
+      }
+
+      document.querySelectorAll('.pomo-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearInterval(state.pomoTimer);
+          state.pomoTimer = null;
+          document.querySelectorAll('.pomo-preset').forEach(b => {
+            b.className = 'pomo-preset rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200';
+          });
+          btn.className = 'pomo-preset rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white';
+          state.pomoTotalSec = Number(btn.dataset.pomo) * 60;
+          state.pomoLeftSec = state.pomoTotalSec;
+          document.getElementById('pomoStatus').textContent = 'Hazır · Tamamlayınca +25 ⭐ kazan';
+          renderPomo();
+        });
+      });
+
+      document.getElementById('btnPomoStart').addEventListener('click', () => {
+        if (state.pomoTimer) return;
+        document.getElementById('pomoStatus').textContent = 'Odaklanma sürüyor...';
+        state.pomoTimer = setInterval(() => {
+          state.pomoLeftSec--;
+          renderPomo();
+          if (state.pomoLeftSec <= 0) {
+            clearInterval(state.pomoTimer);
+            state.pomoTimer = null;
+            state.stars += 25;
+            state.mascot.wisdom = Math.min(100, state.mascot.wisdom + 15);
+            document.getElementById('pomoStatus').textContent = '🎉 Tebrikler! +25 ⭐ kazandın!';
+            updateAllStats();
+            showToast('Pomodoro tamamlandı! +25 ⭐ eklendi.');
+          }
+        }, 1000);
+      });
+
+      document.getElementById('btnPomoPause').addEventListener('click', () => {
+        clearInterval(state.pomoTimer);
+        state.pomoTimer = null;
+        document.getElementById('pomoStatus').textContent = 'Duraklatıldı';
+      });
+
+      document.getElementById('btnPomoReset').addEventListener('click', () => {
+        clearInterval(state.pomoTimer);
+        state.pomoTimer = null;
+        state.pomoLeftSec = state.pomoTotalSec;
+        document.getElementById('pomoStatus').textContent = 'Sıfırlandı · Hazır';
+        renderPomo();
+      });
+
+      // ==================== CONTROLS & NAVIGATION ====================
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const target = btn.dataset.tab;
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+          document.getElementById('tab-' + target).classList.remove('hidden');
+          if (target === 'veli') updateAllStats();
+          if (target === 'pratik') resizeCanvas();
+        });
+      });
+
+      document.querySelectorAll('.grade-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.weakMode = false;
+          state.gradeFilter = btn.dataset.grade;
+          state.currentIndex = 0;
+          document.querySelectorAll('.grade-btn').forEach(b => {
+            b.className = 'grade-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200';
+          });
+          btn.className = 'grade-btn rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white';
+          renderQuestion();
+        });
+      });
+
+      document.getElementById('categoryFilter').addEventListener('change', (e) => {
+        state.weakMode = false;
+        state.catFilter = e.target.value;
+        state.currentIndex = 0;
+        renderQuestion();
+      });
+
+      document.getElementById('btnWeakPractice').addEventListener('click', () => {
+        if (getWeakIds().length === 0) {
+          showToast('Harika! Şu an tekrar edilmesi gereken yanlış cevaplı soru bulunmuyor.');
+          return;
+        }
+        state.weakMode = !state.weakMode;
+        state.currentIndex = 0;
+        showToast(state.weakMode ? 'Zayıf alanlara özel tekrar modu açıldı.' : 'Tüm sorular moduna dönüldü.');
+        renderQuestion();
+      });
+
+      document.getElementById('btnPrevQ').addEventListener('click', () => {
+        state.currentIndex--;
+        renderQuestion();
+      });
+
+      document.getElementById('btnNextQ').addEventListener('click', () => {
+        state.currentIndex++;
+        renderQuestion();
+      });
+
+      document.getElementById('btnHint').addEventListener('click', () => {
+        const list = getFilteredQuestions();
+        const q = list[state.currentIndex];
+        if (q) showToast('💡 İpucu: ' + q.hint);
+      });
+
+      document.getElementById('btnSpeak').addEventListener('click', () => {
+        const list = getFilteredQuestions();
+        const q = list[state.currentIndex];
+        if (q) speakText(q.title);
+      });
+
+      document.getElementById('btnSpeakSolution').addEventListener('click', () => {
+        const list = getFilteredQuestions();
+        const q = list[state.currentIndex];
+        if (q) speakText(q.solution);
+      });
+
+      document.getElementById('btnDrawToggle').addEventListener('click', () => {
+        state.drawActive = !state.drawActive;
+        canvas.classList.toggle('pointer-events-none', !state.drawActive);
+        document.getElementById('drawToolbar').classList.toggle('hidden', !state.drawActive);
+        document.getElementById('btnDrawClear').classList.toggle('hidden', !state.drawActive);
+        document.getElementById('btnDrawToggle').classList.toggle('bg-amber-100', state.drawActive);
+        resizeCanvas();
+      });
+
+      document.getElementById('btnDrawClear').addEventListener('click', clearCanvas);
+
+      document.querySelectorAll('.draw-color').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.drawColor = btn.dataset.color;
+          document.querySelectorAll('.draw-color').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-slate-900'));
+          btn.classList.add('ring-2', 'ring-offset-1', 'ring-slate-900');
+        });
+      });
+
+      // Parent settings & export
+      const limitRange = document.getElementById('dailyLimitRange');
+      limitRange.value = state.parent.dailyLimit;
+      document.getElementById('dailyLimitVal').textContent = state.parent.dailyLimit + ' dakika';
+      document.getElementById('quietStart').value = state.parent.quietStart;
+      document.getElementById('quietEnd').value = state.parent.quietEnd;
+
+      limitRange.addEventListener('input', () => {
+        document.getElementById('dailyLimitVal').textContent = limitRange.value + ' dakika';
+      });
+
+      document.getElementById('btnSaveParent').addEventListener('click', () => {
+        state.parent.dailyLimit = Number(limitRange.value);
+        state.parent.quietStart = document.getElementById('quietStart').value;
+        state.parent.quietEnd = document.getElementById('quietEnd').value;
+        try {
+          localStorage.setItem('kapsarota_bilsem_parent_v1', JSON.stringify(state.parent));
+        } catch (e) {}
+        showToast('Veli kontrol ayarları kaydedildi.');
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const payload = {
+          platform: 'KapsaRota BİLSEM Stüdyo',
+          studentCode: 'OGR-01',
+          exportedAt: new Date().toISOString(),
+          parentSettings: state.parent,
+          categoryStats: computeCategoryStats(),
+          questionsSchema: QUESTIONS.map(({ id, category, gradeLabel, title, hint, solution, coach }) => ({
+            id, category, gradeLabel, title, hint, solution, coach
+          }))
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kapsarota_bilsem_modul.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('KapsaRota JSON soru şeması ve karne indirildi.');
+      });
+
+      document.getElementById('btnPrintReport').addEventListener('click', () => window.print());
+
+      // ==================== INIT ====================
+      renderPomo();
+      renderQuestion();
+    })();
+  </script>
+  <script defer src="kr-cro-kopru.js?v=20261229"></script>
+  <script defer src="kr-seri-rozet.js?v=20261229"></script>
+</body>
+</html>
