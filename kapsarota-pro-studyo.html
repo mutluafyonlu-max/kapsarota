@@ -63,6 +63,11 @@
 .breath-circle.inhale{transition:transform 4s linear}.breath-circle.exhale{transition:transform 6s linear}
 @media(max-width:520px){.panel{padding:10px}.lesson{padding:12px}.schulte-cell{padding:0;min-width:0}.choices{flex-direction:column;width:100%}}
 @media print{#studioApp .panel:not(#tab-bilsem),#tab-bilsem>div:not(#sessionSummary):not(:first-child),#tab-bilsem small{display:none!important}#sessionSummary,#sessionSummary *{background:white!important;color:black!important}#sessionSummary{grid-template-columns:1fr!important}}
+.trend{display:grid;grid-template-columns:48px minmax(38px,1fr) auto;align-items:center;gap:8px;font-size:13px}
+.trend progress{accent-color:#34d399;width:100%}
+#visual strong{font-size:clamp(18px,4vw,24px);overflow-wrap:anywhere;letter-spacing:.04em}
+#visual button{font-size:19px}#visual{scroll-margin-top:16px}
+@media print{#tab-bilsem>div#growth.lesson{display:flex!important;background:white;color:black}#growth *{color:black!important}#daily{display:none}}
 </style>
 </head>
 <body>
@@ -110,7 +115,11 @@
 
     <!-- 4'LÜ PROFESYONEL STÜDYO (GİRİŞ SONRASI AÇILIR) -->
     <main id="studioApp" class="hidden">
-      <nav class="tabs" role="tablist">
+      <section class="lesson" id="daily"><label for="level">Bugün ne çalışalım? · 100 metin ve 300 görsel soru</label>
+<select id="level"><option>1–3. sınıf · İlk adımlar</option><option>4–6. sınıf · İpucu avı</option><option>7. sınıf ve üzeri · Derin okuma</option></select>
+<div class="choices" id="missions"></div><span id="advice"></span>
+<small id="storageNote">Geçmişin bu tarayıcıda üyeliğine göre saklanır. Ortak cihazda işin bitince çıkış yap.</small></section>
+<nav class="tabs" role="tablist">
         <button type="button" class="tab-btn active" data-tab="okumak"><strong>📖 1. KapsaRota Okumak</strong><small>Hızlı ve Anlamlı Okuma (RSVP)</small></button>
         <button type="button" class="tab-btn" data-tab="dikkat"><strong>🧠 2. Dikkat &amp; Zekâ</strong><small>Schulte 5×5 &amp; Stroop Testi</small></button>
         <button type="button" class="tab-btn" data-tab="odak"><strong>🎯 3. KapsaRota Odak</strong><small>Pomodoro &amp; 4–6 Nefes</small></button>
@@ -195,9 +204,12 @@
           <div>🔢 En iyi 5×5: <strong id="sumSch" style="color:var(--emerald)">—</strong></div>
           <div>🎨 Stroop İsabeti: <strong id="sumStr" style="color:var(--sky)">0/0</strong></div>
           <div>⏱️ Odak Oturumu: <strong id="sumPom" style="color:#f472b6">0 dk</strong></div>
-          <div><span id="sumTitle"></span> · Anlama <strong id="sumRead">—</strong></div><div>Mantık <strong id="sumLogic">—</strong></div><div style="grid-column:1/-1">Bu sayfadaki son alıştırmalar ve tamamlanan süreler. Sayfa yenilenince sıfırlanır. Bugün hangi yöntem işine yaradı?</div>
+          <div><span id="sumTitle"></span> · Anlama <strong id="sumRead">—</strong></div><div>Mantık <strong id="sumLogic">—</strong></div><div style="grid-column:1/-1">Görsel tur <strong id="sumVisual">—</strong> · Yukarıdaki özet bu oturuma aittir. Bugün hangi yöntem işine yaradı?</div>
         </div>
-        <div class="lesson" id="logic"></div>
+        <div class="lesson" id="growth"><strong>Son 7 çalışma günüm · Seçili seviye</strong><p>Okuma, görsel sorular ve ilk renk turu için günün ilk sonuçları. Çubuklar doğru oranını gösterir. Soru sayısı ve türü günden güne değişebilir.</p><div id="chart" style="width:100%"></div><button class="btn btn-ghost" id="erase">Bu tarayıcıdaki stüdyo geçmişimi sil</button></div>
+<div class="choices"><strong id="round"></strong><button class="btn btn-ghost" id="prevTour">← Önceki tur</button><button class="btn btn-primary" id="nextTour">Sonraki tur →</button></div>
+<div class="lesson" id="visual"></div>
+<div class="lesson" id="logic"></div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px">
           <div class="mod-card"><strong>🦉 BİLSEM Yeni Nesil Stüdyo</strong><small style="color:var(--muted)">Rota Baykuş, Müzik/Ritim, Çizim Tahtası &amp; 8 Alanlı Karne</small><a href="bilsem-yeni-nesil-studyo.html" class="btn btn-gold" style="margin-top:auto">Stüdyoyu Aç →</a></div>
           <div class="mod-card"><strong>🧩 50 Soruluk BİLSEM Atölyesi</strong><small style="color:var(--muted)">13 Temel Zekâ Alanı + Sonsuz Soru + 3 sn Hafıza + Mülakat</small><a href="bilsem-yeni-nesil-atolye.html" class="btn btn-primary" style="margin-top:auto">Atölyeyi Aç →</a></div>
@@ -219,7 +231,10 @@
     const logoutBtn = document.getElementById('logoutBtn');
     const authMsg = document.getElementById('authMsg');
 
+    let member='',ready=false;
     function setLoggedUI(user) {
+      member=user?.id||'';
+      if(ready&&member)restore();
       if (user) {
         authGate.classList.add('hidden');
         studioApp.classList.remove('hidden');
@@ -314,6 +329,207 @@
       ['İlk ankette hangi sesler eksik kalmış olabilir?','Maçtan çıkanların','Sahaya uğramayanların','Saha kapısında bekleyenlerin',1,'Sorunun sorulduğu yer, kimlerin cevap verme fırsatı bulduğunu etkiliyor.'],
       ['Metinden kesin olarak ne biliyoruz?','Bank yerleştirildi.','Herkes oyun çizgisini istedi.','İki fikir için de çizim hazırlandı.',2,'Kroki bir plandır. Uygulamanın başladığına dair bilgi yok.'],'Sınıfta bir karar alınacak. Söz istemeyen arkadaşlarının fikrini nasıl öğrenebilirsin?']
     ];
+    const bank=`Kayıp düğme|İpek montunu giydi. Bir düğme eksikti. Sabah oturduğu sıranın altına baktı. Yerde küçük, mavi bir yuvarlak parlıyordu.|İpek neden sıranın altına baktı?|Düğme oraya düşmüş olabilir|Sırasını taşımak istedi|Mavi kalemini açacaktı
+İki dilim|Eren elmasını ikiye böldü. Birini yedi. Ötekini peçeteye sarıp maçtan dönecek kardeşinin tabağına koydu.|İkinci parça kimin için?|Kardeşi|Eren|Takımın tamamı
+Çamurlu izler|Kapıdan mindere kadar minik pati izleri vardı. Minderde uyuyan Boncuk’un burnunda bir yaprak duruyordu.|Boncuk az önce neredeydi?|Dışarıda|Kapalı dolapta|Küvette
+Sıra bende|Defne’nin salıncakta on kez sallanmasına karar verdik. Dokuzda yavaşladı. Onda ayaklarını yere bastı ve bana gülümsedi.|Defne neye hazırlanıyor?|Sırasını vermeye|Daha hızlı sallanmaya|Eve koşmaya
+Sessiz yardım|Kitaplıkta aradığım rafa uzanamadım. Emir küçük basamağı yanıma çekti. Artık en üstteki kitabın adını okuyordum.|Ne değişti?|Daha yükseğe çıktım|Raf yere indi|Harfler büyüdü
+Kâğıt gemi|Gemim suyun üstünde durdu. İçine bir taş koyunca yana yattı. Taşı çıkardım. Bu kez yolcusu bir çiçek yaprağı oldu.|Yaprağı neden seçmiş olabilirim?|Taştan hafif olduğu için|Gemiyi batırmak için|Suyu kurutmak için
+Yeni ses|Lale sınıfta ilk kez şiir okuyacaktı. Önce oyuncağına okudu. Sonra ablasına. Ertesi gün sınıfta ilk dizeyi söylerken ablasının alkışını hatırladı.|Lale nasıl hazırlandı?|Küçük adımlarla prova yaptı|Şiiri değiştirdi|Sınıftan çıktı
+Yarım ay|Tabağımda yuvarlak bir kurabiye vardı. Bir yanından kocaman bir ısırık aldım. Babam gökyüzünü gösterdi. İkimiz de güldük.|Kurabiye neye benzemiş olabilir?|Ayın bir hâline|Uzun bir cetvele|Dört köşeli kutuya
+Köprü|İki kitabın arasına bir kâğıt serdim. Oyuncak araba ortada kaldı. Kâğıdı yelpaze gibi katladım. Bu kez araba karşıya geçti.|İkinci denemede ne değişti?|Kâğıdın biçimi|Arabanın rengi|Kitap sayısı
+Bir kişilik yer|Bahçede üçümüz ip atlıyorduk. Nil uzaktan bakıyordu. “İstersen ipi birlikte çevirelim,” dedim. Nil yanıma geldi.|Nil’e nasıl yer açtım?|Oyunda bir görev önerdim|İpi sakladım|Ona kural koydum
+Fasulye|Pamuğun arasına bir fasulye koydum. Her sabah baktım. Dördüncü sabah beyaz bir uç gördüm. Defterime ilk kez bir çizgi ekledim.|Çizgi neyi gösteriyor olabilir?|Yeni çıkan ucu|Pamuğun fiyatını|Okul yolunu
+Ters çorap|Mert aceleyle iki ayrı çorap giydi. Arkadaşı fark edince ayaklarını yan yana koydu. “Bugün iki renk de benimle gelmek istedi!” dedi.|Mert nasıl karşılık verdi?|Şaka yaptı|Arkadaşını suçladı|Ağladı
+Yağmur konseri|Damlalar cama tık tık vurdu. Teneke kutu daha kalın bir ses çıkardı. Kutuyu içeri alınca geriye yalnız tık tık kaldı.|Kutu içeri alınınca hangi ses kesildi?|Kutunun sesi|Camın sesi|Kuş sesi
+Minik not|Çantamın içinden katlı bir kâğıt çıktı. “İlk günümde ben de heyecanlıydım. Çıkışta seni bekliyorum. Ablan.” Kâğıdı cebime koydum.|Ablam ne anlatmak istiyor?|Bu duyguyu o da yaşamış|Okul bugün kapalı|Çantamı evde unutmuşum
+Güneşli sıra|Tahtanın bir köşesi parlıyordu. Ne yazdığını seçemedim. Öğretmen perdeyi biraz çekti. Birden bütün sayılar göründü.|Okumamı ne zorlaştırmış?|Işığın yansıması|Silinmiş sayılar|Kapalı defter
+Renkli yol|Ada eve gelirken önce fırını geçiyor. Sonra sarı kapılı evden sağa dönüyor. Köşedeki dut ağacı kendi bahçelerinde.|Ada en son neyi görüyor?|Dut ağacını|Fırını|Sarı kapıyı
+Pofuduk|Kedim boş kutuya girdi. Kutunun kapağını açık bıraktım. Bir süre sonra iki kulak göründü. Ardından bir pati bana uzandı.|Önce ne göründü?|Kulaklar|Pati|Kuyruk
+Sınıf postası|Herkes bir teşekkür yazdı. Ben kâğıdıma “Dün yere düşen boyalarımı topladın,” diye başladım. Sonuna bir güneş çizdim.|Neye teşekkür ediyorum?|Bana yardım edilmesine|Yeni boya alınmasına|Güneşin açmasına
+Küçük şef|Annem çorbaya tuz koymuştu. Ben de ekleyecektim. Kaşığı bırakıp önce tadına baktım. Tuzluğu rafa geri koydum.|Neden tuz eklemedim?|Tuzu yeterli buldum|Çorba döküldü|Kaşığı kaybettim
+Saklı zil|Bisikletimin zilini çaldım. Çitin ardından aynı ses geldi. Bir daha çaldım. Bu kez kuzenim bisikletiyle köşeden çıktı.|İkinci sesin en olası kaynağı ne?|Kuzenimin zili|Çitin boyası|Bisikletin gölgesi
+Uzun kuyruk|Uçurtmamın kuyruğuna üç kurdele bağladım. Biri ağaca takılıp koptu. Eve dönerken kalanları çözüp tek tek katladım.|Kaç kurdele katladım?|İki|Üç|Bir
+Eldiven|Kar topu oynarken sağ elim üşüdü. Sol elim sıcacıktı. Sağ eldivenimin başparmağından biraz kar çıktı.|Önce nereyi kontrol etmeliyim?|Sağ eldivenin başparmağını|Sol ayakkabımı|Atkımın ucunu
+Boş sayfa|Resim dersinde ne çizeceğimi bulamadım. Gözümü kapatıp bir çizgi çizdim. Gözümü açınca çizginin ucuna bir kuyruk ekledim. İşte balığım!|Başlamama ne yardım etti?|Tek bir çizgi|Hazır bir resim|Yeni bir silgi
+Küçük mola|Bulmacanın son parçası uymuyordu. Su içip geri geldim. Parçayı çevirdim. Kırmızı çatının eksik köşesi tamamlandı.|Parça nasıl yerine oturdu?|Yönünü değiştirdim|Bir kenarını kestim|Yeni parça aldım
+İlk misafir|Pencerenin önüne sığ bir su kabı koyduk. Sabah bir serçe kenarına kondu. Gagasını suya uzatınca halkalar oluştu.|Halkalar nerede oluştu?|Suyun yüzünde|Pencerenin camında|Serçenin kanadında
+Kısa mesaj|Arkadaşım konuşurken araya girdim. Yüzü düştü. “Sözünü kestim. Devam eder misin?” dedim. Yeniden anlatmaya başladı.|Neyi düzelttim?|Dinleme sıramı|Sesinin yüksekliğini|Öykünün sonunu
+Sıcak taş|Bahçede iki taş seçtim. Birini gölgeye, birini güneşe koydum. Öğle vakti güneşteki taş daha sıcaktı.|Taşları ayıran koşul neydi?|Güneş alıp almamaları|Farklı günlerde bulunmaları|Birinin suda olması
+Kayıp sayfa|Dün masalın ortasında uyumuşum. Sabah kitabı açtım. Dedemin koyduğu kurdele tam devin kapıyı çaldığı yerdeydi.|Kurdele ne işe yaradı?|Kaldığım yeri gösterdi|Kitabı kapalı tuttu|Devin boyunu ölçtü
+Bir tabak daha|Sofrada dört tabak vardı. Kapı çaldı. Teyzem içeri girince babam bana bir tabak daha uzattı.|Sofraya kaç tabak konmuş oldu?|Beş|Dört|Altı
+Kardan kulaklar|Kardan bir tavşan yaptık. Sabah kulakları kısalmıştı. Öğleye doğru yerinde iki havuç ve küçük bir su birikintisi kaldı.|Tavşana ne olmuş olabilir?|Erimiş|Bahçeden kaçmış|Havuçları yemiş
+Gölge oyunu|Feneri duvara tuttum. Elimle bir kuş yaptım. Kardeşim kanat çırpsın istedi. Parmaklarımı oynatınca duvardaki kuş uçmaya başladı.|Kuşu ne hareket ettirdi?|Parmaklarım|Duvardaki boya|Açık pencere
+Sarı kart|Öğretmenimiz “Bir daha anlatmamı isterseniz sarı kartı kaldırın,” dedi. Sorunun sonunu kaçırdım. Sıradan iki sarı kart yükseldi. Biri benimdi.|Kartımla ne istedim?|Tekrar anlatılmasını|Dersin bitmesini|Yeni bir kart
+İlk beş dakika|Kerem ödev listesini her açtığında gözünde bütün akşam canlanıyordu. Bir gün listenin üstünü kapatıp yalnız ilk satırı açık bıraktı. Beş dakika sonra ilk sorunun şekli defterindeydi. Listenin geri kalanı hâlâ uzundu.|Kerem neyi değiştirdi?|Aynı anda düşündüğü iş miktarını|Teslim tarihini|Ödev sayısını
+Takım fotoğrafı|Takımın fotoğrafında herkes gülüyordu. Fotoğrafı çeken Zeynep görünmüyordu. Pano hazırlanırken Eylül fotoğrafın altına bir satır ekledi. Ertesi gün Zeynep o satırın önünde durup arkadaşını çağırdı.|Eylül ne yazmış olabilir?|Fotoğrafı çeken kişinin adını|Gelecek yılın tarihini|Rakip takımın listesini
+Kırık ritim|Sınıf birlikte alkış tutarken tempo hep üçüncü vuruşta dağılıyordu. Öğretmen o vuruşta herkesin sessizce dizine dokunmasını istedi. İlk kez hep birlikte dördüncü vuruşa geçtiler.|Dize dokunmak ne sağladı?|Ortak bir zaman işareti|Daha yüksek ses|Daha kısa bir şarkı
+Pencere kenarı|İki saksıya eşit su verdik. Penceredeki hızla büyüdü. “Demek ki ışık!” dedim. Bahar saksıların altındaki etiketleri gösterdi. Biri nane, öteki fesleğendi.|Karşılaştırmayı nasıl iyileştiririz?|Aynı tür bitki kullanırız|Suyu da farklı veririz|Etiketleri sökeriz
+Kısa yol|Haritada parkın içinden geçen yol kısaydı. Akşam kapının altıda kapandığını okuduk. Saat altıyı on geçiyordu. Uzun yolu seçip buluşmaya tam zamanında yetiştik.|Kararı hangi bilgi değiştirdi?|Parkın kapanış saati|Haritanın rengi|Yürüyüş hızımız
+İki kaptan|Basketbol maçında iki arkadaşım da kaptan olmak istiyordu. Birine ilk yarıda, ötekine ikinci yarıda takımı yönetmeyi önerdim. İkisi de kabul etti. Devre arasında birbirlerine taktik anlattılar.|Öneri hangi fırsatı verdi?|Sorumluluğu sırayla almalarını|Maçı erken bitirmelerini|Rakibi seçmelerini
+Kitap tamircisi|Kütüphaneden aldığım kitabın sayfası gevşemişti. Bant aradım ama durdum. Görevliye gösterince özel bir kâğıt çıkardı. Bana da onarım boyunca sayfayı düz tutma görevi verdi.|Hangi davranış uygun onarımı sağladı?|Görevliye danışmak|Sayfayı koparmak|Kitabı saklamak
+Unutulan çanta|Üç sabah üst üste spor çantamı evde bıraktım. Akşam onu kapının yanına, ayakkabılarımın hemen arkasına koydum. Sabah bağcıklarımı bağlarken çantanın sapı elime değdi.|Bu düzen neden işe yaradı?|Çantayı günlük bir işle eşleştirdim|Daha erken uyandım|Spor dersi iptal oldu
+Aynı soru|Öğretmen aynı problemi iki kez okudu. İkinci okumada her sayıdan sonra neyin sayıldığını yazdım. İlk çözümde elmaları sepetlerle topladığımı o zaman gördüm.|Hatayı ne görünür kıldı?|Sayıların yanına birimleri yazmak|Sayıları büyütmek|Sonucu yuvarlamak
+Kulüp masası|Satranç kulübünün masasında “Bilenler buyursun” yazıyordu. İlk gün iki kişi geldi. Yazıyı “İlk hamleni birlikte yapalım” diye değiştirdik. Ertesi gün biri taşların adını sordu.|Yeni çağrı kime daha çok alan açtı?|Yeni başlayanlara|Yalnızca şampiyonlara|Sadece velilere
+Soluk afiş|Afiş ekranda harika görünüyordu. Koridora astığımızda karşı duvardan yalnız başlığı okuyabildik. Açık sarı harfleri laciverte çevirdik ve yazıyı büyüttük.|Değişikliği nasıl sınayabiliriz?|Aynı duvardan yeniden okuyarak|Dosyanın adını değiştirerek|Afişi yakından katlayarak
+Çift çizgi|Defterimde her sayfayı ikiye böldüm. Solda öğretmenin çözdüğü örnek, sağda benim anlatımım var. Sağ tarafı boş kalan sayfalara çıkışta küçük bir yıldız çiziyorum.|Yıldızlı sayfalar neyi gösterir?|Kendi sözlerimle henüz açıklayamadıklarımı|En sevdiğim renkleri|Kesinlikle bildiğim konuları
+Sürpriz mektup|Geçen eylülde kendime yazdığım mektupta “Bir kişiye selam verebilirsem yeter” demişim. Bugün sınıfa yeni gelen öğrenciyi arkadaşlarımla tanıştırdım. Akşam mektubu yeniden okudum.|İki an arasındaki değişim ne?|İletişim kurarken daha çok girişim gösteriyorum|Artık kimseyle konuşmuyorum|Başka okula geçtim
+Sesli prova|Sunumumu içimden okurken süre yetiyordu. Ayağa kalkıp slaytları değiştirerek anlatınca iki dakika taştı. İki benzer örnekten birini çıkardım.|Gerçek süreyi hangi prova daha iyi gösterdi?|Slaytlarla sesli anlatım|Yalnız başlıkları okumak|Dosyayı açmak
+Taşan kutu|Sınıfın geri dönüşüm kutusu her cuma taşıyordu. İkinci bir kutu istemeden önce içine baktık. Karton kutuların çoğu boştu ama hiçbiri katlanmamıştı.|İlk hangi denemeyi yapabiliriz?|Kartonları düzleştirip bir hafta izlemek|Kutuyu boyamak|Daha büyük kartonlar getirmek
+Soru arkadaşı|Bora cevabı söylemek için elini kaldırdı. Öğretmen “Önce yanındakiyle hangi yolu seçtiğini paylaş,” dedi. Yanındaki arkadaşı aynı cevaba çizimle ulaşmıştı.|Bora ne keşfetti?|Aynı sonuca farklı yollardan ulaşılabildiğini|Çizimlerin yasak olduğunu|Cevabın yanlış olduğunu
+Geç kalan davet|Cumartesi etkinliği için mesaj cuma gecesi gönderildi. Pazartesi “Kimse ilgilenmiyor” dedik. İki arkadaşımız mesajı etkinlik bittikten sonra gördüklerini anlattı.|Bir sonraki davette neyi deneyebiliriz?|Daha erken bildirmeyi|Saati gizlemeyi|Davet listesini silmeyi
+Karton şehir|Maketimizde okul ile parkın arasına geniş bir cadde çizdik. Küçük kardeşim oyuncak insanı kaldırımda durdurdu. “Buradan nasıl geçecek?” diye sordu. Masaya beyaz boya getirdik.|Makete ne eklemeyi düşündük?|Yaya geçidi|Yeni bir çatı|Otopark duvarı
+Pazar hesabı|Bir defter 18 liraydı. İki defterlik paket 34 liraydı. Yalnız bir deftere ihtiyacım vardı ve cebimde 25 lira bulunuyordu. Tek defter aldım.|Paket neden uygun değildi?|Toplam fiyatı bütçemi aşıyordu|Tek defter daha pahalıydı|Paket boştu
+Kalem kutusu|Masamda on renk kalem açık duruyordu. Her cümlede başka renk seçiyordum. Ertesi gün yalnız bilmediğim sözcükleri işaretlemek için tek kalem bıraktım.|Renk artık hangi bilgiyi taşıyor?|Hangi sözcükleri araştıracağımı|Metnin kaç sayfa olduğunu|Yazarın yaşını
+Bahçe nöbeti|Fidanları pazartesi iki kişi suladı. Salı kimse sulamadı. Çarşamba bir çizelge astık. Sulayan kişi günün yanına bir damla çizdi.|Damla hangi soruyu yanıtlar?|Bugün sulama yapıldı mı?|Fidanın yaşı kaç?|Yarın yağmur yağacak mı?
+Kapalı mikrofon|Çevrim içi toplantıda Dila birkaç kez konuşmaya çalıştı. Sesi kesildi. Sohbet kutusuna fikrini yazdı. Grup sözcüsü, Dila’nın izniyle mesajı yüksek sesle okudu.|Dila gruba nasıl katıldı?|Başka bir iletişim yolu kullandı|Toplantıdan ayrıldı|Mikrofon satın aldı
+Yarım kalan maç|Teneffüs zili çaldığında skor eşitti. Ertesi gün herkes kaldığı yerden devam etmek istedi ama kimse hangi takımın topu kullanacağını hatırlamıyordu.|Bir dahaki sefere skora ne eklenmeli?|Sıranın kimde olduğu|Formaların fiyatı|Havanın sıcaklığı
+Küçük müze|Dedemin eski radyosunu sergiye götürdüm. İlk gün etikette yalnız üretim yılı vardı. İkinci gün dedemin ilk maç yayınını o radyodan dinlediğini ekledim. Bir ziyaretçi kendi dedesini anlatmaya başladı.|Yeni etiket ne kattı?|Eşyaya bağlı bir insan öyküsü|Radyonun tamir ücretini|Maçın kesin skorunu
+Tersine takvim|Projemi cuma sunacağım. Perşembeyi provaya ayırdım. Çarşamba görseller hazır olmalı. Bu yüzden salı günü hangi fotoğrafları kullanacağıma karar verdim.|Planı hangi noktadan kurdum?|Sunum gününden geriye doğru|Tatilin ilk gününden|Fotoğraf sayısından
+İki dakika sessizlik|Grup çalışmasında hep aynı üç kişi konuşuyordu. Bu kez herkes önce iki dakika boyunca bir fikir yazdı. Sonra kâğıtları sırayla okuduk. Masada altı farklı öneri vardı.|Yeni yöntem neyi kolaylaştırdı?|Herkesin fikrini duyurmasını|En hızlı kişinin kazanmasını|Fikirlerin aynı olmasını
+Sözlük dedektifi|“Çocuk kıyıya yanaşan sandalı tuttu.” cümlesinde sandal sözcüğünü anlayamadım. Önce koltuğa benzeyen bir şey düşündüm. Kıyı ve yanaşmak sözcükleri fikrimi değiştirdi.|Burada sandal ne olabilir?|Küçük tekne|Oturma minderi|Dağ yolu
+Kuru yaprak|Aynı ağacın iki yaprağını defterime koydum. Birini hemen, ötekini bir hafta sonra çizdim. İkinci çizimde kıvrımlar çok daha belirgindi. Arkadaşım iki ayrı ağaç sandı.|Arkadaşım hangi bilgiyi bilmiyordu?|Çizimler arasında zaman geçtiğini|Kalemimin markasını|Okulun açılış saatini
+Dürüst skor|Evde çözdüğüm testte iki yanıtı tahmin ettim. İkisi de doğru çıktı. Sonuç kâğıdına ikisinin yanına da soru işareti koydum. Yarın bu soruları seçenekleri kapatarak çözeceğim.|Neyi kontrol etmek istiyorum?|Çözümü gerçekten açıklayabilmeyi|Kâğıdın kalınlığını|Şıkların rengini
+Gizemli sıra|Sergide önce robotu görmek istiyorduk. Robot gösterisi her saat başı, resim sergisi ise gün boyu açıktı. Saat on bire beş vardı. Robot salonuna yöneldik.|Bu sıra neden uygun?|Gösterinin belirli bir başlangıcı var|Resimler saat on birde kaldırılıyor|Robot salonu hep boş
+Görünmez emek|Tiyatro sonrası oyuncular alkışlandı. Perdenin arkasında dekoru taşıyanları gördüm. Bir sonraki gösteride son selamı hep birlikte verdik.|Son selam neyi vurguladı?|Sahne arkasındaki katkıyı|Oyunun kısa sürdüğünü|Dekorun pahalı olduğunu
+Bir adım geri|Labirenti girişten üç kez denedim. Aynı çıkmaza geldim. Kalemi çıkışa koyunca geriye doğru tek bir yol gördüm. Yol daha önce atladığım dar bir aralığa ulaştı.|Hangi strateji işe yaradı?|Soruna ters yönden bakmak|Aynı çıkmazı tekrarlamak|Labirenti küçültmek
+Üç net|Son denemede üç net kaybeden Naz, “Her şeyi unutuyorum,” dedi. İki sınavın kâğıtlarını yan yana koydu. Konu sorularında aynı sayıda doğru yapmıştı. Son sayfada ise bu kez dört boş vardı. Naz saatine en son sınavın başında baktığını hatırladı.|Naz hangi varsayımı önce sınamalı?|Süreyi son sayfaya yetiştirip yetiştiremediğini|Bütün konuları unuttuğunu|Soruların basılmadığını
+Ekrandaki alkış|Okul hesabındaki bir video diğerinden iki kat fazla beğeni aldı. İlkini yüz, ikincisini bin kişi görmüştü. Beğenisi fazla olan, bin kişiye gösterilendi. Editör “İzleyenler bunu daha çok sevdi,” demeden önce hesap makinesini açtı.|Editör neyi karşılaştırmalı?|Beğenilerin görüntülenmelere oranını|Dosyaların boyutunu|Videoların ad uzunluğunu
+Köşe yazısı|Gazete için “Okulda kimse şiir okumuyor” başlığını seçtim. Bunu yalnız kütüphaneden ödünç alınan şiir kitaplarına dayanarak yazmıştım. Editör çantasından evden getirdiği yıpranmış şiir kitabını çıkarıp masama bıraktı.|Kitabın gösterdiği eksik ne?|Ödünç kayıtları okul dışından gelen kitapları kapsamıyor|Kütüphane her gün kapalı|Şiir kitapları hep yeni
+Gürültü çizelgesi|Etüt odasında pazartesi müzikle, salı sessizlikte çalıştım. Salı daha çok soru çözdüm. Pazartesi ilk defa gördüğüm bir konuyu, salı çok iyi bildiğim kesirleri çalışmıştım. Deneyi tekrar etmeye karar verdim.|Hangi koşulu eşleştirmeliyim?|Soruların güçlük düzeyini|Günlerin adını|Defter kapağının desenini
+Bir cümlenin yükü|Arkadaşım mesajıma yalnız “Peki” yazdı. Bütün akşam bana kızdığını düşündüm. Sabah otobüse yetişmeye çalışırken yazdığını anlattı. O an kısa cevabın üzerine zihnimde ne kadar uzun bir hikâye kurduğumu fark ettim.|Hangisi doğrudan gözlemdi?|Yanıtın tek sözcük olması|Arkadaşımın kırılması|Beni görmek istememesi
+İlk taslak|Kompozisyon yarışması için ilk paragrafı yedi kez sildim. Zil çaldığında sayfa boştu. Ertesi gün ilk on dakika silgiyi çantamda bıraktım. Sonunda beğenmediğim üç cümle ve devam ettirmek istediğim bir fikir vardı.|İkinci gün hangi işleri ayırdım?|Fikir üretmeyi ve düzeltmeyi|Okumayı ve dinlenmeyi|Yazmayı ve kâğıt almayı
+Kayıp durak|Öğrenciler otobüsün hep geç geldiğini söylüyordu. Bir hafta boyunca yalnız geciktiği günleri not ettik. Sonunda elimizde üç kayıt vardı. “Çoğu zaman geç kalıyor mu?” sorusu hâlâ masadaydı.|Hangi kayıt eksik?|Zamanında gelen seferlerin sayısı|Sürücünün adı|Otobüsün rengi
+Dört pencere|Bir tarihi olay için dört internet sayfası buldum. Üçünde aynı tuhaf yazım yanlışı vardı. Sayfaların altındaki bağlantılar beni aynı eski habere götürdü. Kaynak listeme bir de dönemin gazetesini eklemeye karar verdim.|Üç sayfayı ayrı kanıt saymak neden sakıncalı?|Aynı metinden türemiş olabilirler|Üçü de uzun olduğu için|Basılı metinler daima doğru olduğu için
+Yanlış kutusu|Mina yanlışlarını bir kutuda biriktiriyordu. Cuma akşamı kutu doldu ama hangi hatanın tekrarlandığını söyleyemedi. Bu kez kartların köşesine “bilgi”, “işlem” ya da “soru kökü” yazdı. Bir hafta sonra çalışma planının ilk maddesi değişti.|Etiketlerin yararı neydi?|Sık tekrarlanan hata türünü ayırt etmek|Yanlışları otomatik düzeltmek|Soruları daha uzun yapmak
+Yavaş sayfa|Okuma uygulamasında hızımı artırdım. Hikâyenin sonunda kahramanın neden döndüğünü açıklayamadım. Metni yeniden açınca “ancak” sözcüğünden sonraki gerekçeyi atladığımı gördüm. Ertesi gün sonuç çizelgeme ikinci bir sütun ekledim.|Hangi sütun en yararlı olur?|Metinden gerekçe gösterebildim mi?|Ekran kaç santim?|Başlık kaç harf?
+Sahanın kenarı|Antrenör, oyuna giremeyenleri her hafta kenarda bekletiyordu. Bir gün onlardan pasların nerede kesildiğini işaretlemelerini istedi. Devre arasında takımın göremediği bir boşluğu gösterdiler. İkinci yarı oyuncu değişiminde bu boşluğa göre yerleştiler.|Kenardan izlemek ne sağladı?|Oyunun bütününe farklı bir bakış|Maçın sonucunu önceden bilmeyi|Antrenmana gerek kalmamasını
+Sessiz oylama|Toplantıda ilk öneriyi sınıf başkanı yaptı. Herkes el kaldırdı. Aynı seçenekler isimsiz kâğıtlarla sunulunca başka bir öneri öne geçti. İki oylama arasında yeni bilgi verilmemişti.|Hangi etken araştırılmaya değer?|Tercihin başkalarınca görülmesi|Önerilerin tümüyle değişmesi|Yeni kanıtların sunulması
+Kaybolan dakika|Yirmi dakikalık çalışmada telefonumu yalnız iki kez elime aldığımı sanıyordum. Masaya bir kâğıt koyup her uzandığımda çizgi çektim. Süre bitince kâğıtta altı çizgi vardı. Telefonun ekranını her seferinde açmamıştım.|Altı çizgiden hangi sonuç çıkar?|Altı kez telefona uzandım|Altı dakika kaybettim|Altı mesaj geldi
+Kütüphane saati|Kütüphane bir saat daha açık kaldığında günlük ziyaret sayısı arttı. Aynı hafta sınavlar da başlamıştı. Müdür, yeni saatlerin etkisini anlamak için sınavsız bir haftada da aynı uygulamayı sürdürdü.|Müdür neyi ayırmaya çalıştı?|Sınav döneminin etkisini|Kitapların ağırlığını|Görevlilerin yaşını
+İki hedef|“Bu ay matematiğim düzelecek” diye yazdım. Bir hafta sonra takvime bakıp neyi tamamladığımı anlayamadım. Yeni satıra “Salı ve perşembe iki eski yanlışı çözüp nedenlerini yazacağım” dedim.|Yeni hedefi izlenebilir yapan ne?|Zamanın ve yapılacak işin belirli olması|Daha iddialı görünmesi|Sonucun garanti edilmesi
+Davetin dili|“Aramıza katılmak zorundasın, yoksa üzülürüz” yazan mesajı göndermeden önce durdum. “Seni aramızda görmek isteriz. Uygun değilsen başka gün de buluşabiliriz” diye değiştirdim. Arkadaşım o gün gelemedi ama ertesi hafta kendisi bir tarih önerdi.|İkinci mesaj hangi alanı açtı?|Baskı hissetmeden karar verme|Herkes adına karar alma|Buluşmayı zorunlu kılma
+Eksik başlık|Grafikte mavi sütun kırmızının iki katıydı. Arkadaşım “Demek ki iki kat fazla kitap okuduk” dedi. Grafiği hazırlayan kişi dikey eksene “Okumaya ayrılan dakika” yazınca cümlemizi değiştirdik.|Grafik neyi karşılaştırabilir?|Okumaya ayrılan süreyi|Bitirilen kitap sayısını|Okunan kitapların niteliğini
+Ters köşe|Bir polisiye öyküde bekçi kapının gece hiç açılmadığını söyledi. İlk okumada odadan kimsenin çıkmadığını düşündüm. Son sayfada açık pencerenin altındaki ıslak izler anlatılıyordu. Bekçinin sözünü yeniden okudum.|Hangi çıkarım daha dikkatli?|Bekçinin sözü diğer çıkışları dışlamıyor|Bekçi kesinlikle yalan söylüyor|Odada kimse yokmuş
+Aynı ortalama|İki takımın üç turdaki puan ortalaması ondu. Birinci takım her tur on aldı. İkinci takım sırasıyla dört, on ve on altı puan topladı. Koç son turdaki gelişimi konuşmak istedi.|Ortalama tek başına neyi gizledi?|Puanların zaman içindeki değişimini|Takımların aynı ortalamada olduğunu|Tur sayısının sonsuz olduğunu
+Sergi rotası|Maket sergisinde yön levhalarını kendi göz hizamıza astık. İlkokul grubundan gelenler kalabalıkta sürekli yolu sordu. Bir öğrenci çömelip girişten baktı. Levhaların önünde yalnız yetişkinlerin sırtı görünüyordu.|Öğrenci hangi yöntemi kullandı?|Ziyaretçinin bakış açısından denedi|Levhaları saydı|Giriş saatini değiştirdi
+Hızlı yanıt|Bir arkadaşım her soruya benden önce cevap veriyordu. Ona yetişmek için sorunun son satırını okumadan işaretlemeye başladım. Bir hafta sonra yanlışlarımın çoğunda “en az” ve “en çok” ifadelerini karıştırdığımı fark ettim.|Hangi alışkanlık doğrudan bu soruna yönelir?|İstenen karşılaştırmayı işaretlemek|Daha kısa kalem kullanmak|Son satırı kapatmak
+İkinci okur|Öykümü arkadaşıma verdim. “Burada odaya kim girdi?” diye sordu. Ben kahramanı zihnimde gördüğüm için adını yazmadığımı fark etmemiştim. Metindeki üç “o” sözcüğünden birini isimle değiştirdim.|İkinci okur neyi ortaya çıkardı?|Kişinin belirsiz kaldığını|Öykünün çok kısa olduğunu|Odanın kilitli olduğunu
+Boş kutucuk|Ders çizelgemde her dakika doluydu. Salı günü otobüs gecikince üç görevi birden erteledim. Yeni çizelgede akşamın bir bölümünü boş bıraktım. Perşembe o boşluğu yarım kalan deney raporu için kullandım.|Boşluk hangi işlevi gördü?|Beklenmeyen gecikmeleri karşılamak|Bütün dersleri iptal etmek|Otobüs saatini değiştirmek
+Kayıt dışı|Okulun bisiklet parkı hep doluydu. “On kişilik daha yer yeter,” dedik. Güvenlik görevlisi yer bulamayacağını bildiği için bisikletini evde bırakanları nasıl saydığımızı sordu. Ertesi gün sınıflara kısa bir anket götürdük.|Anket kimi görünür kılabilir?|Yer olsa bisikletle gelecekleri|Yalnız parkta duran bisikletleri|Mezun olan öğretmenleri
+Başka bir başarı|Sınıf yarışmasında en yüksek puana ödül veriliyordu. Bir öğrenci önceki beş denemesinde kendi sonucunu düzenli yükseltmişti ama sıralaması değişmemişti. Öğretmen iki ayrı grafik çizdi. İkincisinde yalnız o öğrencinin tarih ve puanları vardı.|İkinci grafik hangi soruya yanıt verir?|Öğrenci kendi içinde nasıl ilerledi?|Okulun birincisi kim?|Sınavı kim hazırladı?
+Kapalı defter|Konu anlatımını üçüncü kez okurken her satır tanıdık geliyordu. Defteri kapatıp boş kâğıda bir örnek yazmayı denedim. İlk adımı hatırladım, ikinci adımda durdum. Bu kez yalnız o bölümü açtım.|Boş kâğıt neyi sınadı?|Yardımsız hatırlayıp uygulayabildiklerimi|Yazının ne kadar güzel olduğunu|Okuma sayfasının rengini
+Kırpılan kare|Okul bahçesinin fotoğrafında yalnız yerdeki çöpler görünüyordu. Daha geniş karede eldiven takmış öğrenciler ve yan yana dizilmiş çuvallar da vardı. İlk kareye bakıp “Kimse ilgilenmiyor” yazmıştım. Başlığı sildim.|Başlık neden değişti?|Geniş kare ek bağlam sundu|Çöpler fotoğraftan silindi|İlk fotoğraf kesinlikle sahteydi
+Fikir defteri|Grup olarak köprü maketi yaparken ilk tasarımımız çöktü. Kâğıdı çöpe atmak üzereydim. Arkadaşım kırılan noktayı daire içine aldı. Sonraki tasarımda yalnız o bölgeyi güçlendirdik ve aynı ağırlıkla tekrar denedik.|Aynı ağırlık neden önemli?|Değişikliğin etkisini karşılaştırmak için|Köprünün rengini korumak için|Sonucu kesinleştirmek için
+Önce dinle|Denemeden sonra kardeşime hemen bir çalışma listesi çıkardım. Listeyi masada bıraktı. Akşam “Şu an dinlememi mi istersin, birlikte plan mı yapalım?” diye sordum. “Önce anlatayım,” dedi ve sandalyesini yaklaştırdı.|İkinci yaklaşım hangi bilgiyi öğrenmeyi sağladı?|O an nasıl bir destek istediğini|Gelecek sınavın sonucunu|Sınıftaki tüm öğrencilerin fikrini
+Başlangıç çizgisi|Okuma kulübünün son gününde katılanlar ayda ortalama dört kitap bitiriyordu. Katılmayanların ortalaması ikiydi. Kulübün etkisini yazmadan önce danışman, kayıt sırasında tutulan ilk ay verilerini istedi.|Başlangıç verisi neden gerekli?|Grupların önceden farklı olup olmadığını görmek için|Kitapların fiyatını hesaplamak için|Üye adlarını yayımlamak için
+Sesin sahibi|Okul podcastinde arkadaşımın anlattığı komik olayı kullanmak istedim. Kaydı yaparken bana gülümsemişti. Yayından önce bölümü ona dinlettim. Bir ismin çıkarılmasını istedi. Düzenlediğim hâli birlikte tekrar dinledik.|Bu süreç hangi ayrımı gösteriyor?|Anlatmak ile yayımlanmasına onay vermek|Konuşmak ile ses çıkarmak|Dinlemek ile kulaklık takmak
+Farklı bir soru|Meslek gününde herkese “İşinizi seviyor musunuz?” diye sordum. Çoğu evet dedi. Son konuşmacıya “Dün sabah işe gidince ilk üç saatte ne yaptınız?” dedim. Yanıtını dinlerken defterime ilk kez üç yeni soru yazdım.|Son soru neden daha çok ipucu verdi?|Somut bir iş gününü anlattırdı|Tek sözcükle yanıtlandı|Meslekleri maaşa göre sıraladı
+Son basamak|Uzun süredir istediğim liseyi araştırırken yalnız geçen yılın puanına bakıyordum. Bir gün o okuldan bir öğrenciyle konuştum. Sabah yolculuğunu, laboratuvar saatlerini ve kulüpleri anlattı. Eve dönünce listeme “Bu okulda sıradan bir çarşambam nasıl geçer?” yazdım.|Yeni soru karara ne katıyor?|Günlük yaşamla kişisel beklentilerin uyumunu|Gelecek yılın kesin puanını|Yerleşme garantisini`.split('\n');
+    function options(q,correct,b,c,why,n){
+      const choices=[b,c],key=(n*7+Math.floor(n/4))%3;
+      choices.splice(key,0,correct);
+      return [q,...choices,key,why];
+    }
+    bank.forEach((line,i)=>{
+      const [title,body,q,a,b,c]=line.split('|');
+      const evidence=body.split(/(?<=[.!?]) /);
+      const clue=evidence.slice(-2).join(' ');
+      stories.push([title,body,options(q,a,b,c,'Metne dön ve şu bölümü kendi sözlerinle anlat. “'+clue+'”',i),'Cevabını destekleyen bir cümle seç. Bu cümle olmasaydı fikrin değişir miydi?']);
+    });
+    const groups=[[0],[1],[2]];
+    bank.forEach((_,i)=>groups[Math.min(2,Math.floor(i/32))].push(i+3));
+    const day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+    let historyData={},level=0,selected=0,tour=0;
+    function persist(){
+      if(!member)return;
+      try{localStorage.setItem('kr.studio.v2.'+member,JSON.stringify({level,historyData}))}
+      catch{get('storageNote').textContent='Bu tarayıcı kayda izin vermiyor. Sonuçlar sayfa kapanınca silinebilir.'}
+    }
+    function records(){return Object.values(historyData).filter(x=>x.level===level)}
+    function record(kind,id,points,total){
+      if(!member)return;
+      const date=day(),key=[date,level,kind,id].join('.');
+      if(kind==='focus')points+=(historyData[key]?.points||0);
+      else if(historyData[key])return;
+      historyData[key]={date,level,kind,id,points,total};
+      renderStats();persist();
+    }
+    function renderStats(){
+      const all=records(),today=all.filter(x=>x.date===day());
+      const read=today.filter(x=>x.kind==='read').length, visual=today.filter(x=>x.kind==='visual').length;
+      const mins=today.find(x=>x.kind==='focus')?.points||0;
+      const target=[5,15,20][level];
+      const tasks=[['Metin',read,1,'okumak'],['Görsel soru',visual,5,'bilsem'],['Odak (dk)',mins,target,'odak'],['Renk turu',today.filter(x=>x.kind==='color').length,1,'dikkat']];
+      get('missions').replaceChildren();
+      tasks.forEach(([label,value,max,tab])=>{
+        const b=document.createElement('button');b.className='btn '+(value>=max?'btn-emerald':'btn-ghost');
+        b.textContent=(value>=max?'✓ ':'')+label+' '+value+'/'+max;
+        b.onclick=()=>{if(tab==='odak'&&!pomTimer)document.querySelector('[data-m="'+target+'"]').click();document.querySelector('[data-tab="'+tab+'"]').click();get(tab==='bilsem'?'visual':'tab-'+tab).scrollIntoView({block:'start'})};
+        get('missions').append(b);
+      });
+      const weak=all.filter(x=>x.points<x.total).slice(-1)[0];
+      get('advice').textContent=tasks.every(t=>t[1]>=t[2])?'Bugünkü dört görevi tamamladın. En çok hangi yöntem işine yaradı?':weak?({read:'Bir sonraki soruda seçmeden önce metindeki ipucunu bul.',visual:'Şekillerin yönünü ve sayısını ayrı ayrı incele.',color:'Renk turunda her dokunuştan önce bir an dur.'})[weak.kind]:'İstediğin görevden başla. Bitiremediğin bir turu sonra yeniden deneyebilirsin.';
+      const dates=[...new Set(all.map(x=>x.date))].sort().slice(-7);
+      get('chart').replaceChildren();
+      if(!dates.length)get('chart').textContent='Bir etkinlik tamamladığında ilk sütunun burada görünecek.';
+      dates.forEach(date=>{
+        const rows=all.filter(x=>x.date===date),sum=k=>rows.reduce((a,x)=>a+(x.kind==='focus'?0:x[k]),0);
+        const total=sum('total'),ok=sum('points'),pct=total?Math.round(ok*100/total):0;
+        const line=document.createElement('div');line.className='trend';
+        const label=document.createElement('span');label.textContent=date.slice(5).split('-').reverse().join('.');
+        const bar=document.createElement('progress');bar.max=100;bar.value=pct;bar.setAttribute('aria-label',date+' doğru oranı');
+        const count=document.createElement('span');count.textContent=(total?ok+'/'+total+' · %'+pct:'—')+' · '+(rows.find(x=>x.kind==='focus')?.points||0)+' dk';
+        line.append(label,bar,count);get('chart').append(line);
+      });
+    }
+    function visualRow(n){
+      const tier=Math.floor(n/100),i=n%100,type=i%4,k=Math.floor(i/4),a=k%5,b=Math.floor(k/5);
+      const shapes=['●','▲','■','◆','★'],arrows=['↑','↗','→','↘','↓','↙','←','↖'];
+      const row=(q,x,y,z,why)=>options(q,x,y,z,why,n+tour);
+      if(type===0){
+        const step=[2,1,3][tier]*(b%2?-1:1),len=3+Math.floor(b/2);
+        const at=j=>arrows[(a+step*j+32)%8];
+        return row('Yönü sürdür · '+Array.from({length:len},(_,j)=>at(j)).join('  ')+'  ?',at(len),at(len-1),at(len+1),'Her adımda saat yönü'+(step<0?'nün tersine':'nde')+' '+(Math.abs(step)*45)+'° dön. '+at(len-1)+' işaretinden sonra '+at(len)+' gelir.');
+      }
+      if(type===1){
+        const x=shapes[a],y=arrows[b],unit=[x+y,x+y+y,x+x+y+x+y][tier],cut=1+(a+b)% (unit.length-1);
+        return row('Tekrar eden grubu bul · '+unit+'   '+unit+'   '+unit.slice(0,cut)+'?',unit[cut],unit[cut]===x?y:x,'◇','Grup '+unit+'. Baştan sayınca eksik olan '+(cut+1)+'. şekil.');
+      }
+      if(type===2){
+        const x=shapes[a],y=arrows[b],src=[x+y,x+y+y,x+y+x+y+y][tier],ans=[...src].reverse().join('');
+        return row('Sadece sırayı ters çevir · '+src,ans,src,x.repeat(src.length),'Son şekli başa alıp sağdan sola oku. Şekillerin yönü aynı kalır.');
+      }
+      const x=shapes[a],y=arrows[b],count=2+b+tier,seq=Array.from({length:9+tier*3},(_,j)=>(j*7+a)%(9+tier*3)<count?x:y);
+      return row('Kaç tane '+x+' var?  '+seq.join(' '),String(count),String(count+1),String(count-1),'Soldan sağa say. '+x+' olan yerler → '+seq.flatMap((v,j)=>v===x?[j+1]:[]).join(', ')+'.');
+    }
+    function showVisual(){
+      const start=level*100+tour*5;
+      get('round').textContent='Görsel tur '+(tour+1)+' / 20';
+      get('sumVisual').textContent='—';
+      practice('visual',Array.from({length:5},(_,j)=>visualRow(start+j)),'sumVisual','Bir kural seçip arkadaşın için yeni bir örnek çiz.');
+    }
+    function setup(){
+      const list=groups[level],all=records();
+      const seed=Math.floor(Date.parse(day())/86400000);
+      const next=list.find((_,j)=>!all.some(x=>x.kind==='read'&&x.id===list[(seed+j)%list.length]));
+      const index=next===undefined?seed%list.length:(seed+list.indexOf(next))%list.length;
+      get('story').replaceChildren();
+      list.forEach(id=>get('story').add(new Option(stories[id][0],String(id))));
+      get('story').selectedIndex=index;loadStory();
+      tour=seed%20;
+      for(let j=0;j<20;j++){if(all.filter(x=>x.kind==='visual'&&Math.floor(x.id/5)===tour).length<5)break;tour=(tour+1)%20}
+      showVisual();renderStats();
+    }
+    function restore(){
+      historyData={};level=0;
+      try{
+        const data=JSON.parse(localStorage.getItem('kr.studio.v2.'+member)||'{}');
+        if([0,1,2].includes(data.level))level=data.level;
+        if(data.historyData&&typeof data.historyData==='object')historyData=data.historyData;
+      }catch{}
+      get('level').selectedIndex=level;setup();
+    }
     function practice(id, rows, summary, finish) {
       const box=get(id);
       let index=0, score=0;
@@ -329,6 +545,8 @@
             choices.querySelectorAll('button').forEach(x=>x.disabled=true);
             choices.children[key].className='btn btn-emerald';
             if(i===key) score++;
+            if(id==='visual')record('visual',tour*5+index,Number(i===key),1);
+            if(id==='quiz'&&index===rows.length-1)record('read',selected,score,rows.length);
             get(summary).textContent=score+' / '+(index+1)+' doğru';
             const last=index===rows.length-1;
             box.querySelector('span').textContent=(i===key?'Buldun! ':'Birlikte bakalım. Doğru cevap “'+parts[key]+'”. ')+why;
@@ -363,15 +581,20 @@
     }
     function progress(){get('rsvpProg').textContent=pos+' / '+words.length+' kelime'}
     function loadStory(){
-      const [title,body,q1,q2,task]=stories[get('story').selectedIndex];
+      selected=Number(get('story').value);
+      const [title,body,...rest]=stories[selected],task=rest.pop();
       words=body.split(/\s+/); pos=0; pauseRead(); progress();
       display.textContent='Hazır mısın?';
       get('passage').textContent=body;
       get('sumRead').textContent='—';get('sumTitle').textContent=title;
-      practice('quiz',[q1,q2],'sumRead',task);
+      practice('quiz',rest,'sumRead',task);
     }
-    stories.forEach(([title])=>get('story').add(new Option(title)));
-    get('story').onchange=loadStory;loadStory();
+    get('story').onchange=loadStory;
+    get('level').onchange=()=>{level=get('level').selectedIndex;setup();persist();get('stroopNew').click();};
+    get('prevTour').onclick=()=>{tour=(tour+19)%20;showVisual()};
+    get('nextTour').onclick=()=>{tour=(tour+1)%20;showVisual()};
+    get('erase').onclick=()=>{if(confirm('Bu üyeliğin bu tarayıcıdaki tüm stüdyo seviyelerinin geçmişi silinsin mi?')){historyData={};persist();setup()}};
+    ready=true;restore();
     speed.oninput=()=>get('wpmVal').textContent=get('sumWpm').textContent=speed.value;
     get('rsvpStop').onclick=pauseRead;
     get('rsvpStart').onclick=()=>{
@@ -440,7 +663,7 @@
           document.getElementById('stroopScore').textContent = `${stOk}/${stTot}`;
           document.getElementById('sumStr').textContent = `${stOk}/${stTot}`;
           get('colorHint').textContent=(b.dataset.c===stAns?'Doğru! ':'Önceki yazının rengi '+stAns+' idi. ')+(stTot===8?'Tur bitti. Yeni turda önce renge bak.':'');
-          if(stTot===8){get('stroopBtns').replaceChildren();el.textContent=stOk+' / 8';return}
+          if(stTot===8){record("color",0,stOk,8);get('stroopBtns').replaceChildren();el.textContent=stOk+' / 8';return}
           nextStroop();
         };
       });
@@ -481,7 +704,7 @@
       pomTimer=setInterval(()=>{
         pomSec=Math.max(0,Math.ceil((deadline-Date.now())/1000));drawPom();
         if(!pomSec){
-          clearInterval(pomTimer);pomMinsDone+=duration;
+          clearInterval(pomTimer);pomMinsDone+=duration;record("focus",0,duration,0);
           get('sumPom').textContent=pomMinsDone+' dk';
           get('done').textContent='Süre doldu. Neyi tamamladın? Kaldığın yere bir işaret koy ve kısa bir mola ver.';
         }
@@ -490,6 +713,9 @@
     get('pomPause').onclick=()=>{clearInterval(pomTimer);if(pomSec)get('done').textContent='Duraklatıldı. Hazır olduğunda Başlat’a dokun.'};
     get('pomReset').onclick=resetPom;
 
+    if(sb)sb.auth.onAuthStateChange((event,session)=>{
+      if(member&&member!==(session?.user?.id||'')){studioApp.classList.add('hidden');location.reload()}
+    });
     // 3B. 4-6 Nefes
     let brTimer = null, brIn = true;
     const brEl = document.getElementById('breathCircle');
