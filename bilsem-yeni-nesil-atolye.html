@@ -60,6 +60,56 @@
       <p style="margin:0;color:#e2e8f0">Dişli çarklar, aynadaki saat, su boruları &amp; vanalar, zincir halkaları, 3B kesit, alttan üste katman, kibrit çubuğu, Euler çizimi, güvercin yuvası, takvim, asansör ve mantık eşleştirme soruları. Her soruda anında <strong>"💡 Nasıl Düşündüm?"</strong> çözüm anlatımı!</p><a class="kr-jump" href="#uygulama-ornekleri">6 çözümlü BİLSEM hazırlık sorusu ↓</a>
     </section>
 
+<style>
+#iz{background:white;color:#163454;border:1px solid #bbd9dc;border-radius:18px;padding:16px;margin:16px auto;max-width:800px}
+#iz summary{font-weight:800;cursor:pointer;color:#09675c}
+#iz button{display:block;width:100%;text-align:left;background:#eff6ff;border:1px solid #bad3ef;color:#153a61;font:inherit;padding:12px;border-radius:12px;margin:7px 0;cursor:pointer}
+#iz button:hover,#iz button:focus-visible{outline:2px solid #08776a}
+#iz blockquote{background:#fff6db;padding:14px;margin:12px 0;border-left:4px solid #eeae31;line-height:1.65}
+#iz small{color:#08665d;font-weight:bold}
+</style>
+<details id="iz" class="no-print"><summary>İpucu Dedektifi · 9 kısa öyküyle okuma ve mantık</summary>
+<p>Öyküyü oku. Önce cevabı, sonra seni o cevaba götüren cümleyi bul.</p>
+<div id="izAlan" aria-live="polite"></div></details>
+<script>
+(()=>{
+// Öykü, soru, doğru seçenek, iki çeldirici, kanıtın dizini, açıklama
+const cases=[
+["Ece bahçeye çıktı.|Kardan adamın burnuna bir havuç taktı.|Sonra eve döndü.","Bahçede hangi mevsimin izini görüyoruz?","Kış","Yaz","Sonbahar",1,"Kardan adam yapmak için kar gerekir. En güçlü ipucu kardan adam."],
+["Mert kitabın arasına ince bir ayraç koydu.|Masadaki bardağı aldı.|Mutfağa gitti.","Mert daha sonra neyi kolayca bulabilir?","Kaldığı sayfayı","Bardağın fiyatını","Kitabın yazarının yaşını",0,"Ayraç, kitabı yeniden açarken kaldığımız yeri gösterir."],
+["Duru çantasını açtı.|Defterini çıkardı.|Kaleminin ucu kırılınca kalemtıraşını aradı.","Duru şimdi ne yapmak istiyor?","Kalemini açmak","Defterini kaplamak","Çantasını yıkamak",2,"Kırık uç ve kalemtıraş birlikte kalemi açma amacını gösterir."],
+["Üç çocuk sıraya girdi.|Bora hem Ekin’in arkasında hem de Su’nun önündeydi.|Üçü de bilet aldı.","Ortada kim var?","Bora","Su","Ekin",1,"Önden arkaya sıra Ekin, Bora, Su olur."],
+["Sepette yalnız elma ve armut vardı.|Ada bir meyve aldı.|Aldığı meyve armut değildi.","Ada hangisini aldı?","Elma","Armut","Bilinemez",2,"İlk cümle iki seçenek verir. Son cümle armudu eler."],
+["Kütüphane pazartesi kapalı, diğer günler açıktı.|Can kitabını pazartesi günü bitirdi.|Kitabın kapağı maviydi.","Can bitirdiği kitabı en erken hangi gün açık kütüphaneye götürebilir?","Salı","Pazartesi","Çarşamba",0,"Pazartesiden sonraki ilk açık gün salıdır. Kapağın rengi günü etkilemez."],
+["Kırmızı, mavi ve sarı kutuların birinde bir bilye var.|Kırmızı kutu boş.|Mavi kutuyu sallayınca içinden bilye sesi geldi.","Bilye hangi kutuda?","Mavi","Sarı","Kırmızı",2,"Kırmızıyı elemek tek başına yetmez. Ses, maviyi sarıdan ayırır."],
+["Atölye saat üçte başlayacak.|Yol yirmi dakika sürüyor.|Deniz saat ikiyi elli geçe yola çıktı.","Deniz hiç durmadan giderse ne olur?","On dakika geç kalır","Tam zamanında varır","On dakika erken varır",2,"Çıkış saatine yirmi dakika ekleyince üçü on geçer. Son cümle eksik olan çıkış saatini verir."],
+["Her öğrenci yalnız bir kulüp seçti.|Resim kulübündeki herkes önlük taktı.|Nil de önlük taktı.","Nil’in resim kulübünde olduğu kesin mi?","Kesin değil","Kesinlikle evet","Kesinlikle hayır",1,"Kural, resim kulübündekilerin önlük taktığını söylüyor. Başka kulüplerde önlük takmayı engellemiyor."]
+];
+const area=document.getElementById('izAlan');
+let i=0,step=0,miss=false,retry=[],order=cases.map((_,j)=>j);
+function add(tag,t){const e=document.createElement(tag);e.textContent=t;area.append(e);return e}
+function show(){
+ area.replaceChildren();
+ if(i===order.length){
+ add('strong',retry.length?'Bu turda '+retry.length+' öyküde tekrar denedin.':'Bu turdaki tüm cevapları ve kanıtları ilk denemede buldun.');
+ add('button',retry.length?'Zorlandığım öyküleri yeniden çöz':'Baştan başla').onclick=()=>{order=retry.length?retry:cases.map((_,j)=>j);retry=[];i=0;show()};return}
+ const j=order[i], [story,q,a,b,c,k,why]=cases[j],lines=story.split('|');
+ add('small','Öykü '+(i+1)+' / '+order.length+' · '+['Başlangıç','Orta','İleri'][Math.floor(j/3)]);
+ add('blockquote',lines.join(' '));
+ if(window.krOku)add('button','Öyküyü ve soruyu dinle').onclick=()=>window.krOku(lines.join(' ')+' '+q);
+ const h=add('h3',q);h.tabIndex=-1;if(document.getElementById('iz').open)h.focus({preventScroll:true});
+ if(step)add('p','Cevabın doğru! '+a);
+ if(step===2){add('p',why);add('button',i+1===order.length?'Tur sonucunu gör':'Sonraki öykü →').onclick=()=>{if(miss)retry.push(j);i++;step=0;miss=false;show()};return}
+ if(step)add('strong',['Hangi cümlede mevsim ipucu var?','Hangi cümle sayfayı bulmaya yardım ediyor?','Hangi cümle Duru’nun amacını gösteriyor?','Hangi cümle sırayı belirliyor?','Hangi cümle bir meyveyi eliyor?','Hangi cümle açık günleri bildiriyor?','Hangi cümle kutunun rengini kesinleştiriyor?','Hangi cümle yola çıkış saatini veriyor?','Hangi cümle kulübün önlük kuralını söylüyor?'][j]);
+ const note=add('p','');
+ const choices=step?lines:[a,b,c];const shift=step?0:Math.floor(Math.random()*3);
+ for(let n=0;n<3;n++){const x=(n+shift)%3;const btn=add('button',choices[x]);btn.onclick=()=>{
+ if(x===(step?k:0)){step++;show()}else{miss=true;btn.disabled=true;btn.style.background='#ffe5d9';note.textContent=step?'Bu cümle tek başına istediğimiz bilgiyi vermiyor. Bir daha bak.':'Bir daha düşün. '+['Hava durumunu gösteren nesneyi bul.','Ayraç ne işe yarar?','Kırılan şey ne?','İki kişinin arasındaki kişiyi ara.','İki meyveden birini ele.','Kapalı günü atla.','Ses nereden geldi?','Önce saate on dakika ekle, sonra bir on dakika daha.','Kuralda “yalnızca” sözcüğü var mı?'][j]}
+ }}
+}
+show()
+})();
+</script>
     <p class="no-print"><a href="#qList" id="yeni-sorular">Yeni 12 soruya geç →</a></p><div class="bar no-print">
       <div class="tabs" id="catTabs">
         <button type="button" class="tab active" data-c="all">Tümü (36)</button>
