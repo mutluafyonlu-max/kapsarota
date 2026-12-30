@@ -8449,12 +8449,82 @@ function krPlanSteps(grade,item,score,kind){
     ['','Bir örneği birlikte inceleyin.','İki örneği rehberli sorularla karşılaştırın.','İlk taslağa geri bildirim verip gerekçeli düzeltme isteyin.','Ürünü yeni bir koşula uyarlamasını isteyin.','Bağımsız ürüne alternatif bir yaklaşım geliştirmesini isteyin.']:
     ['','İlk adımı modelleyin, öğrencinin tepkisini kaydedin.','Modelden sonra aynı adımı daha az ipucuyla deneyin.','Geçici ipucunu azaltıp bağımsız tepkiyi kaydedin.','Yeni araçla bağımsız uygulamayı yoklayın.','Kalıcılığı farklı bir zamanda kontrol edin.'];
   const steps=specific?specific.map((s,i)=>'KDA '+(i+1)+' · '+s+'.'):[];
-  steps.push('Başlangıç '+score+'/5 · '+guidance[score]);
+  steps.push('Başlangıç '+score+'/5 · '+(z?guidance[score]:krSupportLine(score)));
   steps.push(z?'Ürün takibi · İlk ve son çalışmada kanıt kullanımı, özgünlük ve gerekçeyi ayrı puanlayın (0 yok, 1 kısmen, 2 tam).':'İzleme · Hedefteki ölçüte göre doğru/deneme sayısını ve ipucu düzeyini kaydedin. Sonraki yoklamada materyali değiştirin.');
   return steps;
 }
+function krSupportLine(score){
+  return ['',
+    'İlk çalışma · Beceriyi tek adıma indirin. Modelden sonra öğrencinin katıldığı adımı ve kullandığı desteği kaydedin.',
+    'İlk çalışma · Bir örneği birlikte tamamlayın. İkinci örnekte model sunmadan önce bekleyin ve gereken en az desteği kaydedin.',
+    'İlk çalışma · Aynı güçlükte iki yeni örnek sunun. İlkinde ipucunu geciktirin, ikincisinde bağımsız yanıtı gözleyin.',
+    'Genelleme · Alışılmış materyalle ve farklı bir materyalle birer uygulama yapın. Bağımsız tamamlanan adımları karşılaştırın.',
+    'Kalıcılık · Bir hafta sonra farklı bir doğal ortamda yeniden gözleyin. Bağımsız uygulama sürüyorsa rutin izlemeye alın.'
+  ][score];
+}
+function krRank(rows,points,focus){
+  const result=[],used=new Set(),order=focus==='independent'?[3,2,1]:[1,2,3];
+  const pool=rows.flatMap((item,i)=>{
+    if(!order.includes(points[i]))return [];
+    const parent=item[2]?.match(/^Üst hedef · (.*?)\. Örnek ölçüt/);
+    const context=item[1].split(' — ');
+    const group=context.length>1?context[0]:parent?parent[1]:item[1];
+    return [{i,score:points[i],group,name:item[1]}];
+  });
+  pool.sort((a,b)=>order.indexOf(a.score)-order.indexOf(b.score)||a.i-b.i);
+  for(const r of pool){
+    if(used.has(r.group))continue;
+    used.add(r.group);result.push(r);
+    if(result.length===3)break;
+  }
+  return result;
+}
+function krAdvice(){
+ const root=document.getElementById('krAdvice');
+ if(!root)return;
+ const out=document.getElementById('krSuggestions'),focus=document.getElementById('krFocus');
+ root.hidden=typeEl.value!=='BEP';
+ out.replaceChildren();
+ if(root.hidden)return;
+ const make=(tag,label)=>{const el=document.createElement(tag);el.textContent=label;return el};
+ const button=(label,fn)=>{const b=make('button',label);b.className='btn';b.type='button';b.onclick=fn;return b};
+ const measured=scores.filter(Boolean).length,maintenance=scores.filter(s=>s>=4).length;
+ const picks=krRank(currentItems,scores,focus.value);
+ const note=make('p',measured?'Ölçülen '+measured+' beceri · '+maintenance+' genelleme veya kalıcılık adayı · '+selectedTargets.filter(Boolean).length+' seçili hedef':'Beceri puanlarını girdikçe burada gerekçeli öneriler görünür.');
+ note.setAttribute('role','status');out.append(note);
+ if(!measured)return;
+ if(!picks.length){
+   out.append(make('p','Ölçülen beceriler 4–5 puanda. Yeni edinim hedefi önermiyoruz. Farklı araç veya ortamda kullanımı ve bir hafta sonra kalıcılığı kontrol edin.'));return;
+ }
+ out.append(make('p','Seçili dersin tüm puanları kullanılır. Her üst hedef veya uygulama konusundan bir örnek seçilir. Eşit puanda liste sırası kullanılır. Önerileri gözlem ve öğrenci öncelikleriyle karşılaştırın.'));
+ const list=make('div','');list.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px';
+ const checks=[];
+ for(const pick of picks){
+   const card=make('div','');card.style.cssText='background:white;padding:12px;border:1px solid #d7e3e5;border-radius:10px;overflow-wrap:anywhere';
+   const label=make('label',''),check=document.createElement('input');check.type='checkbox';check.checked=true;check.style.width='auto';
+   label.append(check,document.createTextNode(' '+pick.name));checks.push(check);
+   card.append(label,make('p',pick.score+'/5 · '+['','Yoğun destekle başlama','Model desteğini azaltma','İpucundan bağımsızlığa geçiş'][pick.score]),make('p',krSupportLine(pick.score)));
+   list.append(card);
+ }
+ out.append(list);
+ const actions=make('div','');actions.className='actions';
+ function apply(only){
+   const ids=picks.filter((r,i)=>checks[i].checked).map(r=>r.i);
+   if(!ids.length){note.textContent='Önerilerden en az birini işaretleyin.';return}
+   const next=scores.map((v,i)=>!!v&&(ids.includes(i)||(!only&&selectedTargets[i])));
+   const removed=selectedTargets.filter((v,i)=>v&&!next[i]).length;
+   if(removed&&!confirm(removed+' hedefin işareti kaldırılacak. Ölçüm puanları korunacak. Yalnızca işaretlediğiniz önerilerle devam edilsin mi?'))return;
+   selectedTargets=next;renderSkills();onDraftChange(true);
+   if(only)document.getElementById('buildBepBtn').click();
+ }
+ actions.append(button('Seçtiklerime ekle',()=>apply(false)),button('Yalnız bu önerilerle taslak oluştur',()=>apply(true)));
+ out.append(actions);
+}
+document.getElementById('krFocus')?.addEventListener('change',krAdvice);
+
 function renderSkills(){
   if(selectedTargets.length!==scores.length) selectedTargets=scores.map(n=>n>0&&n<=3);
+  krAdvice();
   document.getElementById('bepProgress').textContent=scores.filter(Boolean).length+' / '+currentItems.length+' ölçüm · '+selectedTargets.filter(Boolean).length+' hedef';
   if(document.getElementById('resultSec')) document.getElementById('resultSec').hidden=true;
   const q=(searchEl?searchEl.value.trim().toLocaleLowerCase('tr'):'');
