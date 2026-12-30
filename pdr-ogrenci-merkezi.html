@@ -399,21 +399,7 @@
     <a href="egitim-koclugu-analiz-ve-evrak-merkezi.html" style="padding:7px 11px;border-radius:9px;background:#1d4ed8;color:#fff;font-weight:700;font-size:12.5px;text-decoration:none">📊 4’lü Hata Analizi →</a>
   </div>
 </section>
-</body></html>';
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',d],{type:'application/msword;charset=utf-8'})); a.download=fn; a.click();
-  }
-  const t=new Date().toLocaleDateString('tr-TR');
-  const b1=document.getElementById('btnOrgmVeli');
-  const b2=document.getElementById('btnOrgmOgrt');
-  const b3=document.getElementById('btnOrgmAylik');
-  if(b1) b1.onclick=()=>dlW('ORGM-Veli-Gorusme-Formu.doc','ÖRGM VELİ GÖRÜŞME FORMU (360° PDR)','<p><strong>Tarih:</strong> '+t+' | <strong>Öğrenci Kodu / Sınıf:</strong> ÖĞR-… / …</p><table><tr><th>Görüşülen Veli</th><td></td><th>Yakınlık Derecesi</th><td>Anne / Baba / Vasi</td></tr><tr><th>Görüşme Konusu</th><td colspan="3"></td></tr><tr><th>Görüşme Özeti</th><td colspan="3" style="height:65pt"></td></tr><tr><th>Sonuç, Evde Uygulanacak Öneriler &amp; Takip Tarihi</th><td colspan="3" style="height:55pt"></td></tr></table><table><tr><th>Veli (İmza)</th><th>Psikolojik Danışman (İmza)</th></tr><tr><td style="height:40pt"></td><td></td></tr></table>');
-  if(b2) b2.onclick=()=>dlW('ORGM-Ogretmen-Gorusme-Formu.doc','ÖRGM ÖĞRETMEN GÖRÜŞME FORMU (MÜŞAVİRLİK)','<p><strong>Tarih:</strong> '+t+' | <strong>Öğrenci Kodu / Sınıf:</strong> ÖĞR-… / …</p><table><tr><th>Görüşülen Öğretmen &amp; Branş</th><td></td><th>Başvuru Şekli</th><td>Öğretmen / PDR Daveti</td></tr><tr><th>Sınıf İçi Gözlem &amp; Görüşme Özeti</th><td colspan="3" style="height:65pt"></td></tr><tr><th>Sınıf İçi Uyarlama &amp; Ortak Eylem Planı</th><td colspan="3" style="height:55pt"></td></tr></table><table><tr><th>Öğretmen (İmza)</th><th>Psikolojik Danışman (İmza)</th></tr><tr><td style="height:40pt"></td><td></td></tr></table>');
-  if(b3) b3.onclick=()=>{
-    let r=''; for(let i=1;i<=12;i++) r+='<tr><td>'+i+'</td><td></td><td></td><td></td><td></td><td></td></tr>';
-    dlW('ORGM-Aylik-Gorusme-Kayit-Cizelgesi.doc','ÖRGM AYLIK GÖRÜŞME KAYIT ÇİZELGESİ','<p><strong>Ay / Yıl:</strong> ……………… 2027 | <strong>Psikolojik Danışman:</strong> …………………………</p><table><tr><th>No</th><th>Tarih</th><th>Öğrenci Kodu / Sınıf</th><th>Görüşülen (Öğr/Veli/Öğrt)</th><th>Konu / SSDP Kodu</th><th>Takip / Sevk</th></tr>'+r+'</table>');
-  };
-})();
-</script>
+
 
 
   <main class="wrap">
