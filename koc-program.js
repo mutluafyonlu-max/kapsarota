@@ -109,6 +109,86 @@ function classSnapshot(a,s,date){
  if(recommend)flags.add('talk');
  return {s,track,group,evidence,flags,missed,meet,count:tasks.length};
 }
+function monthlyRows(a,stats,month,mode,now){
+ const start=month+'-01',byClass=new Map();
+ for(const {s,group,track} of stats){
+  if(!modes(track).includes(mode))continue;
+  if(!byClass.has(group))byClass.set(group,{group,n:0,seen:0,pairs:0,delta:0,first:0,last:0,up:0,down:0,done:0,total:0,meet:0,planned:0});
+  const r=byClass.get(group);r.n++;
+  const inside=d=>typeof d==='string'&&d>=start&&d.startsWith(month+'-')&&d<=now;
+  const exams=(s.studio?.[track]?.exams||[]).filter(x=>x.mode===mode&&inside(x.date)&&!x.partial&&Number.isFinite(x.net)).sort((x,y)=>x.date.localeCompare(y.date));
+  const days=Array.from(new Map(exams.map(x=>[x.date,x.net])).values());
+  if(days.length)r.seen++;
+  if(days.length>=2){
+   const first=days[0],last=days.at(-1),diff=fmt(last-first);
+   r.pairs++;r.first+=first;r.last+=last;r.delta+=diff;if(diff>0)r.up++;if(diff<0)r.down++;
+  }
+  const tasks=(s.tasks||[]).filter(t=>a.same(t,s)&&inside(t.date)&&t.date<now);
+  if(tasks.length)r.planned++;
+  r.total+=tasks.length;r.done+=tasks.filter(t=>t.done).length;
+  r.meet+=(s.meetings||[]).filter(m=>inside(m.date)).length;
+ }
+ return Array.from(byClass.values()).sort((x,y)=>x.group.localeCompare(y.group,'tr',{numeric:true}));
+}
+function monthlyPanel(a,stats,root,group){
+ const details=document.createElement('details');details.className='krMonthly';
+ const el=(tag,str)=>{const n=document.createElement(tag);if(str!=null)n.textContent=str;return n};
+ const controls=el('div');controls.className='krFilters';
+ const month=el('input'),mode=el('select'),label=el('label','Rapor ayı'),kind=el('label','Deneme oturumu');
+ month.type='month';month.max=a.today().slice(0,7);month.value=classView.month||month.max;
+ const options=[...new Set(stats.flatMap(t=>modes(t.track)))];
+ for(const v of options)mode.add(new Option(name(v),v));
+ if(options.includes(classView.mode))mode.value=classView.mode;
+ label.append(month);kind.append(mode);controls.append(label,kind);
+ const body=el('section');body.className='krMonthlyBody';
+ details.append(el('summary','Aylık gelişim raporu ve şube karşılaştırması'),controls,el('p','Sınıf seçimini üstten yapın. Şubeleri karşılaştırmak için Tüm sınıflar seçili olsun. Kod araması ve takip filtresi bu raporu etkilemez.'),body);
+ const style=el('style',`
+ .krMonthly{padding:12px 0}.krMonthlyBody{font:15px/1.5 system-ui;color:#19324a;overflow-wrap:anywhere}
+ .krMonthlyBody article{padding:12px;margin:12px 0;border:1px solid #cbdcde;border-left:5px solid #107970;border-radius:12px;break-inside:avoid}
+ .krMonthlyBody .bar{background:#e6edf3;border-radius:6px;overflow:hidden;height:12px;margin:4px 0 9px}
+ .krMonthlyBody .bar div{height:100%;background:#146d70;print-color-adjust:exact}
+ .krMonthlyBody p{margin:6px 0}
+ @media print{body.krMonthPrint>*:not(.krMonthlyBody){display:none!important}.krMonthlyBody{display:block!important;font-size:11pt}}
+ `);
+ const print=btn('Aylık raporu yazdır / PDF',()=>{
+  const copy=body.cloneNode(true);copy.prepend(style.cloneNode(true));document.body.append(copy);document.body.classList.add('krMonthPrint');
+  try{window.print()}finally{copy.remove();document.body.classList.remove('krMonthPrint')}
+ });
+ details.append(style,print);root.append(details);
+ const val=n=>fmt(n).toLocaleString('tr-TR');
+ function refresh(){
+  body.replaceChildren();print.disabled=true;
+  if(!month.value||month.value>month.max||!mode.value){body.append(el('p','Kayıtlı öğrenciler için geçerli bir ay ve oturum seçin.'));return}
+  classView.month=month.value;classView.mode=mode.value;
+  const rows=monthlyRows(a,stats,month.value,mode.value,a.today()).filter(r=>!group.value||r.group===group.value);
+  body.append(el('h3',(a.demo?'ÖRNEK · ':'')+'Rehberlik servisi · '+month.value+' · '+name(mode.value)));
+  if(!rows.length){body.append(el('p','Bu oturumda seçili sınıf için öğrenci bulunamadı.'));return}
+  print.disabled=false;
+  const total=k=>rows.reduce((n,r)=>n+r[k],0);
+  body.append(el('p',rows.length+' grup · '+total('n')+' öğrenci · '+total('pairs')+' karşılaştırılabilir öğrenci · '+total('meet')+' görüşme kaydı'));
+  const bar=(card,title,n,max,color)=>{
+   card.append(el('div',title));const outer=el('div'),inner=el('div');outer.className='bar';
+   inner.style.width=Math.max(0,Math.min(100,100*n/max))+'%';inner.style.background=color;outer.append(inner);card.append(outer);
+  };
+  const max=(caps[mode.value]||[100]).reduce((n,v)=>n+v,0);
+  for(const r of rows){
+   const card=el('article');card.append(el('strong',r.group+' · '+r.n+' öğrenci'),el('p',r.seen+' öğrencide tam deneme · '+r.pairs+' öğrencide iki farklı tarih'));
+   if(r.pairs){
+    bar(card,'İlk ortalama · '+val(r.first/r.pairs)+' net',r.first/r.pairs,max,'#546ea2');
+    bar(card,'Son ortalama · '+val(r.last/r.pairs)+' net',r.last/r.pairs,max,'#08796c');
+    card.append(el('p','Ortalama değişim '+(r.delta>0?'+':'')+val(r.delta/r.pairs)+' net · '+r.up+' artış · '+r.down+' düşüş · '+(r.pairs-r.up-r.down)+' aynı'));
+   }else card.append(el('p','Net karşılaştırması için yeterli ölçüm yok.'));
+   if(r.total)bar(card,'Görevler · '+r.done+'/'+r.total+' (%'+Math.round(100*r.done/r.total)+') · '+r.planned+' öğrencinin planı',r.done,r.total,'#a36519');
+   else card.append(el('p','Süresi geçmiş görev yok.'));
+   card.append(el('p','Görüşme kaydı · '+r.meet),el('p',!r.pairs?'İzleme önerisi · Aynı oturumda iki farklı gün ölçüm planlayın.':r.down?'İzleme önerisi · Neti düşen öğrencilerle bir yanlış ve bir boş soruyu birlikte inceleyin.':'İzleme önerisi · İşe yarayan bir çalışma yöntemini sınıfla paylaşın.'));
+   body.append(card);
+  }
+  body.append(el('p','Netler aynı öğrencilerin ay içindeki ilk ve son tam denemeleridir. Aynı günün son kaydı kullanılır. Çubuklar soru sayısına göre ölçeklenir. Negatif netler sayıyla gösterilir. Görevler seçili sınav grubuna, görüşme sayıları öğrenci dosyasına aittir. Bugün ve sonraki görevler hariçtir. Sınıf ve grup bilgileri güncel kayıtlara dayanır. Farklı sınavların zorlukları değişebilir.'));
+ }
+ month.onchange=mode.onchange=refresh;group.addEventListener('change',refresh);
+ details.open=!!classView.monthOpen;details.ontoggle=()=>{if(details.isConnected)classView.monthOpen=details.open};
+ refresh();
+}
 function classPanel(a,stats){
  if(classView.demo!==a.demo)classView={group:'',filter:'',query:'',open:false,demo:a.demo};
  const root=document.createElement('details');
@@ -164,7 +244,7 @@ function classPanel(a,stats){
  group.onchange=()=>{classView.group=group.value;drawList()};
  query.oninput=()=>{classView.query=query.value;drawList()};
  filter.onchange=()=>{classView.filter=filter.value;drawList()};
- drawList();$('dash').append(root);
+ drawList();monthlyPanel(a,stats,root,group);$('dash').append(root);
 }
 function dashboard(a){
  $('today').textContent=new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
