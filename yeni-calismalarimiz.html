@@ -140,7 +140,7 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
   header nav.kr-nav-open>a:not(.brand){display:block!important}
 }
 </style>
-</head>
+<style>@media(max-width:640px){.vaka-card,.vaka-body,.vaka-check{min-width:0;overflow-wrap:anywhere}.vaka-body table{display:block;overflow-x:auto;max-width:100%}.vaka-sum{gap:10px}}</style></head>
 <body>
 <header>
   <nav aria-label="Ana menü">
@@ -324,7 +324,7 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
 
   <!-- 05: KRIZ & CERSH SEVK (TEK KAYNAK) -->
   <section id="uzman-sevk-protokolu" style="background:#fff4f4;border:1.5px solid #fca5a5;border-radius:14px;padding:16px 18px;margin:16px 0;">
-    <h2 style="margin:0 0 8px;color:#7f1d1d;font-size:17px;">🩺 Uzman Kontrolü: Vaka Bankası Risk &amp; Sevk Sınırları</h2>
+    <h2 style="margin:0 0 8px;color:#7f1d1d;font-size:17px;">🩺 Vaka Bankası Risk &amp; Sevk Sınırları</h2>
     <ul style="margin:0;padding-left:18px;color:#450a0a;font-size:13.5px;line-height:1.6;">
       <li><strong>Sınır İlkesi:</strong> Okul PDR servisi <em>tıbbi tanı koymaz</em> ve <em>adli sorgulama/çapraz soru</em> yapmaz.</li>
       <li><strong>Adli Risk (İstismar / Ağır İhmal — TCK Md. 279):</strong> Bildirim yükümlülüğü doğrudan <strong>Cumhuriyet Başsavcılığı</strong> veya <strong>Adli Kolluğa (112 Emniyet/Jandarma)</strong> yöneliktir; okul idaresine kapalı zarf bilgi verilmesi kurumsal süreç içindir ancak tek başına adli bildirim yerine geçmez. Sosyal koruma için <strong>ASHİM / SHM / ALO 183 ve ÇİM</strong> koordinasyonu başlatılır.</li>
@@ -413,7 +413,7 @@ function downloadDoc(filename, title, bodyHtml){
     notify('Word (.docx) dosyası indirildi.');
     return;
   }
-  const docHtml='<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#111}table{width:100%;border-collapse:collapse}th,td{border:1pt solid #888;padding:5pt}</style></head><body>'+fullBody+'<\/body><\/html>';
+  const docHtml='<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;color:#111}table{width:100%;border-collapse:collapse}th,td{border:1pt solid #888;padding:5pt}</style><style>@media(max-width:640px){.vaka-card,.vaka-body,.vaka-check{min-width:0;overflow-wrap:anywhere}.vaka-body table{display:block;overflow-x:auto;max-width:100%}.vaka-sum{gap:10px}}</style></head><body>'+fullBody+'<\/body><\/html>';
   const blob=new Blob(['\ufeff',docHtml],{type:'application/msword;charset=utf-8'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
@@ -465,7 +465,7 @@ function bindCaseCards(){
 (async function loadCases(){
   if(!vakaListEl) return;
   try{
-    const res=await fetch('vaka-bankasi-data.json?v=3');
+    const res=await fetch('vaka-bankasi-data.json?v=4');
     if(!res.ok) throw new Error('HTTP '+res.status);
     const arr=await res.json();
     vakaListEl.innerHTML=arr.map(x=>x.html).join('\n');
