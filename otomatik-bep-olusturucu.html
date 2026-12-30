@@ -82,7 +82,17 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 <script src="kr-student-code.js"></script>
 <script defer src="kr-donem.js"></script>
 <link rel="stylesheet" href="kr-kesfet.css">
-</head>
+<style>
+#krBepProEklerHub, #krBepProEklerHub * { box-sizing:border-box }
+#krBepProEklerHub .kbp-body, #krBepProEklerHub .kbp-pane { min-width:0 }
+@media(max-width:640px){
+ #krBepProEklerHub { margin:12px 0; max-width:100% }
+ #krBepProEklerHub .kbp-tabs { flex-wrap:wrap }
+ #krBepProEklerHub .kbp-item { overflow-wrap:anywhere }
+ #krBepProEklerHub button { max-width:100%; white-space:normal }
+ .score-btns { flex-wrap:wrap }
+}
+</style></head>
 <body>
 <header>
   <nav aria-label="Ana menü">
@@ -808,9 +818,9 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 <footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a> · <a href="rehber-hakkimizda.html">Hakkımızda</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
-<script src="kr-tymm-codes.js?v=20261228-ortaokul"></script>
+<script src="kr-tymm-codes.js?v=20261230-local"></script>
 <script src="bep-dosya-ekleri.js?v=3"></script>
-<script src="bep-olusturucu-core.js"></script>
+<script src="bep-olusturucu-core.js?v=20261230-local"></script>
 <script id="kr-assistant-loader">
 (()=>{
  const start=()=>{
@@ -828,9 +838,9 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 <script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 <script src="kr-docx.js" defer></script>
 <script src="kr-xlsx.js" defer></script>
-<script defer src="kr-pwa.js"></script><script defer src="kr-bep-pro-ekler.js?v=code32a"></script>
+<script defer src="kr-pwa.js"></script><script defer src="kr-bep-pro-ekler.js?v=20261230-privacy"></script>
 <script defer src="kr-bep-tek-dosya.js"></script>
-  <script defer src="kr-bep-kalite-ve-karne.js?v=20261228-pro"></script>
+  <script defer src="kr-bep-kalite-ve-karne.js?v=20261230-quality"></script>
   <script defer src="kr-cro-kopru.js?v=20261228c"></script>
 </body>
 </html>
