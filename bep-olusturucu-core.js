@@ -8858,6 +8858,115 @@ function krFollow(ctx){
  select.onchange=read;root.append(select,desc,form,actions,msg,status,history);read();
 }
 
+function krLessonSeed(t){
+ const name=t.name,low=name.toLocaleLowerCase('tr-TR');
+ const steps=t.steps.filter(s=>s.startsWith('KDA ')).map(s=>s.replace(/^KDA \d+ · /,''));
+ const result=(type,context,tasks,cards,answer)=>({type,context,tasks:tasks.join('\n'),cards:cards.join('\n'),answer});
+ if(/para üst|para üzer|para değişimi/.test(low))return result('Sınıf dükkânı','Bir silgi 6 TL, bir defter 12 TL, bir kalem 8 TL. Ödemeleri örnek para kartlarıyla yap.',
+ ['Bir silgi alıp 10 TL verdin. Kaç TL geri alırsın?','Bir defter için 20 TL verdin. Para üstünü kartlarla göster.','Bir kalem ve bir silgi için 20 TL verdin. Kalan parayı bul.'],
+ ['Silgi • 6 TL','Defter • 12 TL','Kalem • 8 TL','20 TL','10 TL','5 TL','2 TL','2 TL','1 TL','1 TL'],'Sırayla 4 TL, 8 TL ve 6 TL. Para üstü ile ürün bedelinin toplamını kontrol ettirin. Kartları her görevde yeniden kullanın.');
+ if(/(eldeli|eldesiz|doğal sayılarla|iki basamaklı).*toplama/.test(low)&&!/(kesir|ondalık|çıkarma)/.test(low)){
+   const carry=!low.includes('eldesiz')&&low.includes('eldeli'),pairs=carry?[[18,15],[26,17],[38,24]]:[[12,15],[21,36],[42,17]];
+   return result('Onluk ve birlik atölyesi','Her sayıyı onluk ve birliklerine ayır. Önce birlikleri, sonra onlukları topla.',pairs.map(([a,b])=>a+' + '+b+' işlemini yap. Birlikleri nasıl grupladığını göster.'),['Onluk','Birlik',...pairs.flat().map(String)],pairs.map(([a,b])=>a+' + '+b+' = '+(a+b)).join(' • '));
+ }
+ if(/(tam saat|yarım saat|tam ve yarım saat)/.test(low)&&!/(süre|dakika hesabı)/.test(low)){
+   const half=low.includes('yarım'),times=half?['08.30','12.30','16.30']:['08.00','12.00','16.00'];
+   return result('Günüm ve saat','Hareketli bir saat modeli kullan. Karttaki saati kur ve uygun etkinliği seç.',times.map((s,i)=>['Okula giriş','Öğle yemeği','Oyun zamanı'][i]+' • '+s+' saatini modelde göster.'),[...times,'Okula giriş','Öğle yemeği','Oyun zamanı'],half?'Yelkovan 6 üzerinde, akrep sırasıyla 8 ile 9, 12 ile 1 ve 4 ile 5 arasında olmalı.':'Yelkovan 12 üzerinde, akrep sırasıyla 8, 12 ve 4 üzerinde olmalı.');
+ }
+ if(/(5n1k|okuduğunu anla|metinle ilgili sorular|metindeki olay|hikâye unsurları|öykü unsurları)/.test(low))return result('Öykü dedektifi','Salı sabahı Ekin okul bahçesinde bir kitap buldu. Kitabın sahibi onu arıyor olabilir diye düşündü. Kitabı iki eliyle taşıyarak kütüphaneye götürdü. Öğretmeni kitabı kayıp eşya rafına koydu.',
+ ['Kitabı kim buldu? Ne buldu?','Kitap nerede ve ne zaman bulundu?','Ekin kitabı neden kütüphaneye götürdü? Nasıl taşıdı? Metinden ipucu göster.'],
+ ['Kim?','Ne?','Nerede?','Ne zaman?','Neden?','Nasıl?'],'Ekin, bir kitap, okul bahçesi, salı sabahı, sahibinin arayabileceğini düşündüğü için, iki eliyle. Her soruyu ayrı değerlendirin.');
+ if(/(hece sayısı|hecelerine ayır|heceleme|hece için bir işaret)/.test(low)){
+   const word=name.split(' — ')[0],parts={'masa':'ma-sa','kedi':'ke-di','balık':'ba-lık','kalem':'ka-lem','kapı':'ka-pı','araba':'a-ra-ba','çorap':'ço-rap','elma':'el-ma','bardak':'bar-dak','bebek':'be-bek','salıncak':'sa-lın-cak','tavşan':'tav-şan','çiçek':'çi-çek','kitap':'ki-tap','sandalye':'san-dal-ye'};
+   const words=[...new Set([Object.hasOwn(parts,word)?word:'kalem','araba','kitap','sandalye'])].slice(0,3);
+   return result('Hece ritmi','Her hece için bir pul yerleştir veya bir kez ritim tut.',words.map(w=>w+' sözcüğünü hecelerine ayır. Kaç hece var?'),[...words,'●','●','●'],words.map(w=>parts[w]).join(' • '));
+ }
+ if(/(yardım iste|yardım sorusu|açıklama iste)/.test(low))return result('Takıldığım adımı anlatıyorum','Bir etkinlik yönergesinin son adımı eksik. Sözle, işaretle veya iletişim kartıyla yardım iste.',
+ ['Bildiğin son adımı göster.','Hangi bölüm için yardıma ihtiyacın olduğunu belirt.','Açıklamayı aldıktan sonra bir sonraki adımı dene.'],
+ ['Buraya kadar yaptım.','Yardım istiyorum.','Tekrar gösterir misin?','Biraz bekleyelim.','Şimdi deneyebilirim.','Tamamladım.'],'Öğrencinin kendine uygun iletişim biçimini kabul edin. Yardım talebini ve açıklamadan sonraki denemeyi ayrı kaydedin.');
+ if(/(önce.*sonra|olay sırası|olayları.*sıra|sahneyi|sahne eksildi|sahneye bakarak|sahneyi seçeneklerden)/.test(low)&&!name.includes(' — '))return result('Önce, sonra, en son','Olay kartlarını karıştır. Anlatılan işi baştan sona sırala.', ['Başlangıç kartını seç.','İki kart arasına eksik adımı koy.','Kartları kullanarak işi anlat veya canlandır.'],['Filizi gözlemledim.','Toprağa tohum ektim.','Toprağı suladım.','Önce','Sonra','En son'],'Ekim, sulama, filizin gözlenmesi. Okuma desteği gerekiyorsa kartları seslendirin veya resimleyin.');
+ const action=name.includes(' — ')?name.split(' — ').slice(1).join(' — '):name;
+ const topic=name.includes(' — ')?name.split(' — ')[0]:t.tag;
+ return result('Hedef basamaklarından taslak','Çalışma konusu • '+topic+'\nBugünkü beceri • '+action,
+   steps.length?steps:['Örnekte yapacağın adımı göster veya seç.','Şu adımı kendi yolunla dene: '+action,'Aynı beceriyi farklı bir örnekle göster.'],
+   steps.length?steps.map((s,i)=>(i+1)+'. adım • '+s):['Örneği incele','Sıra bende','Yardım istiyorum','Yeniden deniyorum','Kontrol ediyorum','Tamamladım'],
+   'Hedefteki davranışın hangi ürün veya tepkiyle gösterileceğini belirleyin. Öğrenciye vermeden önce örnekleri, erişim araçlarını ve başarı ölçütünü uyarlayın.');
+}
+function krLessonParts(t,d){
+ const lines=v=>v.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+ const tasks=lines(d.tasks),cards=lines(d.cards);
+ const p=v=>'<p>'+escR(v)+'</p>',head=v=>'<h2>'+escR(v)+'</h2>';
+ const table=(headers,rows)=>'<table style="border-collapse:collapse;width:100%"><tbody>'+[headers,...rows].map((r,i)=>'<tr>'+r.map(v=>'<'+(i?'td':'th')+' style="border:1px solid #61787a;padding:10px;vertical-align:top">'+escR(v)+'</'+(i?'td':'th')+'>').join('')+'</tr>').join('')+'</tbody></table>';
+ const title=p('Hedef • '+t.name);
+ const body=lines(d.context).map(p).join('');
+ const materials=Array.from({length:Math.ceil(cards.length/2)},(_,i)=>[cards[i*2],cards[i*2+1]||'']);
+ const docs=[
+ ['Etkinlik planı','Etkinlik',title+p('Başlangıç • '+t.score+'/5')+p(d.criterion)+head('Hazırlık')+p(d.material)+p(d.method)+head('Uygulama')+body+p(krSupportLine(t.score))+tasks.map((s,i)=>p((i+1)+'. '+s)).join('')+head('Öğretmene özel • Kontrol notu')+p(d.answer)+p('Kapanış • Öğrencinin kendi başına yaptığı adımı belirtin. Bir sonraki deneme için tek bir değişiklik seçin.')],
+ ['Öğrenci çalışma kâğıdı','Calisma',body+p('Yanıtını yazabilir, çizebilir, işaret edebilir veya gösterebilirsin.')+tasks.map((s,i)=>head((i+1)+'. '+s)+p('__________________________________________')+p('__________________________________________')).join('')+head('Bugün nasıl çalıştım?')+p('□ Kendim denedim     □ Yardım aldım     □ Bir daha denemek istiyorum')],
+ ['Kesme ve eşleme kartları','Kartlar',p('Kartları çizgilerden ayırın. Gerektiğinde gerçek nesne veya görselle birlikte kullanın.')+table(['Kart','Kart'],materials)],
+ ['Hedef değerlendirme formu','Degerlendirme',title+p('Tarih _____________    Ortam _____________    Uygulayan _____________')+p(d.criterion)+head('Gözlem kaydı')+p('Her fırsatta bir sonuç işaretleyin. Uygulanmayan satırları boş bırakın. Gerektiğinde yeni sayfa kullanın.')+table(['Fırsat','Bağımsız doğru','İpucuyla doğru','Diğer tepki','İpucu / not'],Array.from({length:5},(_,i)=>[String(i+1),'□','□','□','________']))+p('Toplam fırsat ____   Bağımsız doğru ____   İpucuyla doğru ____')+p('Ürün, süre veya sıklık ölçümü için gözlem ve birim ________________________')+p('Sonraki adım ______________________   İzleme tarihi ______________')]];
+ return docs.map(([title,file,content])=>({title,file,html:'<h1>'+title+'</h1>'+content}));
+}
+function krLessonPanel(ctx){
+ const panel=document.getElementById('krLesson');
+ if(!panel)return;
+ panel.replaceChildren();panel.hidden=ctx.pType!=='BEP'||!ctx.targets.length;
+ if(panel.hidden)return;
+ const make=(tag,value='')=>{const e=document.createElement(tag);e.textContent=value;return e};
+ const button=(label,fn)=>{const b=make('button',label);b.type='button';b.className='btn';b.onclick=fn;return b};
+ const select=make('select'),kind=make('select'),edit=make('details'),preview=make('div'),status=make('p'),info=make('p'),actions=make('div');
+ status.setAttribute('role','status');actions.className='actions';
+ select.style.width=kind.style.width='100%';select.setAttribute('aria-label','Uygulama hedefi');kind.setAttribute('aria-label','Belge türü');
+ ctx.targets.forEach((t,i)=>select.add(new Option((i+1)+'. '+t.name,i)));
+ const drafts=new Map(),current=()=>ctx.targets[+select.value];
+ function draft(){
+   const t=current();if(!drafts.has(t))drafts.set(t,{...krLessonSeed(t),method:t.method||'',material:t.mat||'',criterion:t.desc||''});
+   return drafts.get(t);
+ }
+ const parts=()=>krLessonParts(current(),draft());
+ parts().forEach((d,i)=>kind.add(new Option(d.title,i)));
+ const fields={};
+ edit.append(make('summary','İçeriği öğrenciye göre düzenle'));
+ for(const [key,label] of Object.entries({context:'Öğrenci yönergesi ve örnek',tasks:'Görevler • Her satıra bir görev',cards:'Kartlar • Her satıra bir kart',method:'Öğretim yöntemi',material:'Malzeme ve erişim araçları',criterion:'Hedef ve ölçüt',answer:'Öğretmen kontrol notu veya cevaplar'})){
+   const wrap=make('label',label),field=make('textarea');field.rows=key==='cards'?5:3;field.maxLength=2500;field.style.cssText='width:100%;box-sizing:border-box;display:block;font:inherit;margin:4px 0 10px';
+   field.oninput=()=>{draft()[key]=field.value;draw()};wrap.append(field);edit.append(wrap);fields[key]=field;
+ }
+ const chosen=()=>parts()[+kind.value];
+ function draw(){preview.innerHTML=chosen().html;status.textContent=''}
+ function load(){
+   const d=draft();info.textContent=d.type+' • Paylaşmadan önce örnekleri ve cevapları kontrol edin. Düzenlemeler yalnızca bu taslak açıkken korunur.';
+   for(const key of Object.keys(fields))fields[key].value=d[key];draw();
+ }
+ function output(mode){
+   if(lastCtx!==ctx||!panel.isConnected)return;
+   try{
+    const d=chosen(),D=window.KR_DOCX;
+    if(!D)throw Error('Belge aracı yüklenmedi.');
+    const group=mode==='zip'?ctx.targets:[current()];
+    for(const t of group){
+      const v=drafts.get(t)||krLessonSeed(t);
+      if(!v.context.trim()||!v.tasks.trim()||!v.cards.trim()||(drafts.has(t)&&!v.criterion.trim()))throw Error((ctx.targets.indexOf(t)+1)+'. hedefin yönerge, görev, kart ve ölçüt alanlarını kontrol edin.');
+    }
+    if(mode==='print')D.exportPdf(d.title,d.html);
+    else if(mode==='word')D.downloadHtmlAsDocx('Hedef-'+(1+Number(select.value))+'-'+d.file+'.docx',d.title,d.html);
+    else{
+      const files=[];
+      ctx.targets.forEach((t,i)=>{
+        const values=drafts.get(t)||{...krLessonSeed(t),method:t.method||'',material:t.mat||'',criterion:t.desc||''};
+        for(const part of krLessonParts(t,values))files.push({name:'Hedef-'+String(i+1).padStart(2,'0')+'/'+part.file+'.docx',data:D.buildDocxUint8Array(part.title,part.html)});
+      });
+      const url=URL.createObjectURL(new Blob([D.makeZip(files)],{type:'application/zip'})),a=make('a');
+      a.href=url;a.download='BEP-Uygulama.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+      status.textContent=files.length+' belge hazırlandı. Öğrenciye yalnızca uygun çalışma kâğıdını ve kartları verin.';
+    }
+   }catch(e){status.textContent='Belge hazırlanamadı. '+e.message}
+ }
+ select.onchange=load;kind.onchange=draw;
+ actions.append(button('Word indir',()=>output('word')),button('Yazdır / PDF',()=>output('print')),button('Tüm hedefleri ZIP indir',()=>output('zip')));
+ preview.style.cssText='background:white;color:#203447;padding:12px;border-radius:10px;overflow:auto;max-height:400px;margin-top:10px';
+ panel.append(make('summary','Sınıf içi uygulama • Hedef başına 4 belge'),select,info,edit,kind,actions,status,preview);
+ load();
+}
 function krSupportLine(score){
   return ['',
     'İlk çalışma · Beceriyi tek adıma indirin. Modelden sonra öğrencinin katıldığı adımı ve kullandığı desteği kaydedin.',
@@ -9262,6 +9371,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     qualityLink.onclick=()=>document.getElementById('krQuality').scrollIntoView({block:'center'});
   }
   krFollow(lastCtx);
+  krLessonPanel(lastCtx);
   sec.hidden=false;
   sec.scrollIntoView({behavior:'smooth',block:'start'});
   notify('Otomatik '+pType+' taslağı hazırlandı ('+gradeText+' · '+targets.length+' hedef).');
