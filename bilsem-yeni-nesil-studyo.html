@@ -162,10 +162,10 @@
               <option value="Simetri">Simetri &amp; Ayna</option>
               <option value="Küp">3B Küp Açınımı</option>
               <option value="Hafıza">Görsel Hafıza</option>
-              <option value="Şifreleme">Şifreleme &amp; Örüntü</option>
+              <option value="Şifreleme">Şifreleme, Yön ve Örüntü</option>
               <option value="Gölge">Gölge &amp; Silüet</option>
               <option value="İşitsel">İşitsel &amp; Ritim</option>
-              <option value="Parça-Bütün">Parça–Bütün (Tangram)</option>
+              <option value="Parça-Bütün">Parça–Bütün</option>
             </select>
             <button type="button" id="btnWeakPractice" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 transition">
               🎯 Zayıf Alan Tekrarı (<span id="weakCount">0</span>)
@@ -183,7 +183,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <span id="qBadgeCat" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">Matris</span>
               <span id="qBadgeGrade" class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">1–2. Sınıf</span>
-              <span id="qProgress" class="text-xs font-semibold text-slate-500">Soru 1 / 12</span>
+              <span id="qProgress" class="text-xs font-semibold text-slate-500">Soru 1 / 120</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" id="btnSpeak" class="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
@@ -261,7 +261,7 @@
             <div class="mt-3">
               <div class="flex justify-between text-xs font-semibold text-slate-700">
                 <span>Çözülen Soru</span>
-                <span id="dailySolvedText">0 / 12</span>
+                <span id="dailySolvedText">0 / 120</span>
               </div>
               <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                 <div id="dailyProgressBar" class="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-300" style="width: 0%"></div>
@@ -973,6 +973,57 @@
       ];
 
       // ==================== APP STATE ====================
+      // Özgün görsel alıştırmalar. Kimlik ve seçenek sırası oturumlar arasında sabittir.
+      function extendVisualBank(bank){
+        const icons=['●','▲','■','◆'],dirs=['↑','→','↓','←'];
+        const grid=(a,n,size=36,accent=-1)=>'<div style="display:grid;grid-template-columns:repeat('+n+','+size+'px);gap:3px;margin:auto;width:max-content">'+a.map((v,i)=>'<span style="display:grid;place-items:center;height:'+size+'px;border-radius:6px;background:'+(i===accent?'#fde68a':v==='■'?'#155e75':'#e2e8f0')+';color:'+(v==='■'&&i!==accent?'white':'#172554')+';font:bold '+Math.floor(size*.64)+'px sans-serif">'+v+'</span>').join('')+'</div>';
+        const symbol=v=>'<span style="font:bold 32px sans-serif;color:#164e63">'+v+'</span>';
+        const cell=(n,p)=>grid(Array.from({length:n*n},(_,k)=>k===p?'●':''),n,20);
+        const pos=(n,p)=>(1+Math.floor(p/n))+'. satır, '+(1+p%n)+'. sütun';
+        const choose=(answer,pool,seed)=>[answer,...pool.filter(v=>v!==answer).sort((a,b)=>((a*7+seed)%23)-((b*7+seed)%23)).slice(0,3)];
+        for(let i=0;i<18;i++){
+          const g=1+i%3,t=Math.floor(i/3),grade=String(g);
+          function add(kind,category,title,visual,values,draw,describe,hint,solution,coach,extra={}){
+            const correct=(i*3+kind+Math.floor(i/4))%4;
+            const options=values.map((_,k)=>{
+              const v=values[(k-correct+4)%4];
+              return {label:'ABCD'[k],html:draw(v),text:describe(v)};
+            });
+            bank.push({id:'rota-'+kind+'-'+i,category,grades:[grade],gradeLabel:g+'. Sınıf',title,visual,options,correct,hint,solution,coach,...extra});
+          }
+          const n=g+2,range=Array.from({length:n*n},(_,k)=>k);
+          const horizontal=t%2===1,side=t>>1;
+          const col=horizontal?(side+1)%n:side%(n>>1),row=horizontal?side%(n>>1):(side+1)%n;
+          const source=row*n+col,mirror=horizontal?(n-1-row)*n+col:row*n+n-1-col;
+          const board='<div style="display:flex;align-items:center;gap:6px;flex-direction:'+(horizontal?'column':'row')+'">'+grid(range.map(k=>k===source?'●':''),n,25)+'<span style="background:#e11d48;display:block;width:'+(horizontal?n*28:3)+'px;height:'+(horizontal?3:n*28)+'px"></span>'+grid(range.map(()=>''),n,25)+'</div>';
+          add(0,'Simetri','Kırmızı çizgi bir ayna. Boş tablodaki yansıma nasıl görünür?',board,choose(mirror,range,i),p=>cell(n,p),p=>pos(n,p),'Noktanın aynaya kaç kutu uzakta olduğunu bul.',(horizontal?'Sütun aynı kalır, satırlar ters döner.':'Satır aynı kalır, sütunlar ters döner.')+' Nokta '+pos(n,mirror)+' konumuna geçer.','Aynayı diğer kenara taşısaydın hangi konum değişirdi?');
+          const turn=t%2?3:1,first=(t+g)%4,jump=g===1?0:g===2?1:3,missing=[8,5,7,4,2,6][t];
+          const arrows=Array.from({length:9},(_,p)=>(first+p%3*turn+Math.floor(p/3)*jump)%4);
+          const ans=arrows[missing],neighbour=missing%3?missing-1:missing+1;
+          add(1,'Matris','Her satırda oklar aynı kuralla dönüyor. Eksik oku bul.',grid(arrows.map((v,k)=>k===missing?'?':dirs[v]),3,48),choose(ans,[0,1,2,3],t),v=>symbol(dirs[v]),v=>['Yukarı','Sağa','Aşağı','Sola'][v],'Tam olan bir satırı soldan sağa incele.', 'Her adımda '+(turn===1?'sağa':'sola')+' çeyrek tur dönülür. '+(missing%3?dirs[arrows[neighbour]]+' işaretinden sonra ':dirs[arrows[neighbour]]+' işaretinden önce ')+dirs[ans]+' gelir.','Bir sonraki oku kolunla gösterebilir misin?');
+          const a=1+t%3+g,b=a+1+Math.floor(t/3),c=b+g,nums=[a,b,c],seq=g===1?[0,1]:g===2?[0,1,0]:[2,0,1,1];
+          const total=seq.reduce((sum,k)=>sum+nums[k],0);
+          add(2,'Şifreleme','Şekillerin puanlarını topla. Alttaki dizinin toplamı kaç?', '<div style="text-align:center;font:bold 22px sans-serif">'+nums.map((v,k)=>icons[k]+' = '+v).join('　')+'<hr style="margin:12px">'+seq.map(k=>icons[k]).join(' + ')+' = ?</div>',[total,total+1,total-1,total+2],symbol,String,'Tekrar eden şekli her gördüğünde yeniden say.',seq.map(k=>nums[k]).join(' + ')+' = '+total+'.','Hangi iki sayıyı önce toplamak daha kolay geldi?');
+          const len=g+2,target=(2*t+g)%len,items=Array.from({length:len},(_,k)=>(k*(t%2?3:1)+t+g+(k===len-1?Math.floor(t/2):0))%4);
+          const highlight=grid(items.map((_,k)=>k===target?'?':'·'),len,37,target);
+          add(3,'Hafıza','Diziyi aklında tut. Kart kapanınca soldan '+(target+1)+'. sıradaki şekli bul.',grid(items.map(k=>icons[k]),len,37),choose(items[target],[0,1,2,3],i),v=>symbol(icons[v]),v=>['Daire','Üçgen','Kare','Eşkenar dörtgen'][v],'Şekilleri soldan sağa adlandır.','Dizi '+items.map(k=>icons[k]).join(' ')+' şeklindeydi. Soldan '+(target+1)+'. şekil '+icons[items[target]]+'.','Şekilleri ikişerli gruplamak hatırlamanı kolaylaştırdı mı?',{memorySeconds:4+g,hiddenVisual:highlight});
+          const width=g===1?2:3,height=g===3?3:2,full=(1<<(width*height))-1;
+          const mask=[[1,6,3,8,9,14],[13,35,17,46,27,50],[109,285,73,395,166,450]][g-1][t];
+          const bits=Array.from({length:width*height},(_,k)=>1<<k);
+          const tile=v=>grid(bits.map(b=>v&b?'■':''),width,22);
+          const want=full^mask;
+          const squares=v=>bits.flatMap((b,k)=>v&b?[pos(width,k)]:[]);
+          add(4,'Parça-Bütün','İki kart üst üste gelecek. Hangi kart boş kutuları tam doldurur? Aynı kutu iki kez boyanamaz.', '<div style="display:flex;align-items:center;gap:12px">'+tile(mask)+' + ? = '+tile(full)+'</div>',[want,want^1,want^2,mask],tile,v=>squares(v).length+' dolu kutu','Kartı çevirmeden, her boşluğa bir dolu kutu getir.','Tamamlanacak yerler '+squares(want).join(' / ')+'. Diğer kareler boş kalmalı.','Bir seçeneği neden elediğini gösterir misin?');
+          const size=g+2,begin=(t*3+g)% (size*size),path=[],visited=[begin];let end=begin;
+          for(let k=0;k<g+2;k++){
+            const possible=[-size,1,size,-1].map((v,j)=>({p:end+v,j})).filter(o=>o.p>=0&&o.p<size*size&&Math.abs(o.p%size-end%size)<=1&&!visited.includes(o.p));
+            if(!possible.length)break;
+            const move=possible[(t+k+g)%possible.length];end=move.p;path.push(dirs[move.j]);visited.push(end);
+          }
+          add(5,'Şifreleme','Noktadan başla. Her ok bir kare ilerletir. Nerede durursun?', '<div>'+grid(range.map(k=>k===begin?'●':''),size,29)+'<div style="font:bold 24px sans-serif;text-align:center">'+path.join(' ')+'</div></div>',choose(end,range,t),v=>cell(size,v),v=>pos(size,v),'Her adımda parmağını yalnızca bir kutu kaydır.',path.map((dir,k)=>dir+' '+pos(size,visited[k+1])).join(' → ')+'.','Son kareden başlayıp yolu tersten izleyebilir misin?');
+        }
+      }
+      extendVisualBank(QUESTIONS);
       const ALL_CATS = ['Matris', 'Simetri', 'Küp', 'Hafıza', 'Şifreleme', 'Gölge', 'İşitsel', 'Parça-Bütün'];
       const state = {
         stars: 40,
