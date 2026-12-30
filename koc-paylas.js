@@ -44,6 +44,74 @@ window.KRShare=(()=>{
     tasks:role==='ogrenci'?tasks.map(({id,topic,time,date,minutes,done,studyGuide})=>({id,topic,time,date,minutes,done,...(Array.isArray(studyGuide)?{studyGuide}:{} )})):[],
     focus:role==='ogrenci'?db.habits[a.weekStart]?.goal||'':'',id:a.uid()};
  }
+ function familyPath(hash){
+  if(!hash.startsWith('#notlar.'))return '';
+  const code=hash.slice(8);
+  if(/^[A-Za-z0-9_-]{22}$/.test(code))return 'v.html#'+code;
+  if(/^sinif\.[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}\.[a-zA-Z0-9_-]{87}$/i.test(code))return 'veli-giris.html#'+code;
+  return '';
+ }
+ function familyEntry(area){
+  const block=document.createElement('section');block.className='block';
+  function refreshEntry(){
+   const path=familyPath(location.hash);
+   block.innerHTML='<h3>8. sınıf · Deneme ve yazılı sonuçları</h3>';
+   if(!path){
+    block.append('Üyeliksiz veli girişi için öğretmeninizin gönderdiği ortak sınıf bağlantısını açın. Öğrenci olarak aşağıdan planınızı açıp sonuç dosyanızı hazırlayabilirsiniz.');return;
+   }
+   const link=document.createElement('a');link.href=path;link.className='kcw-primary';link.textContent='Velimle deneme ve yazılı gir';
+   block.append(link,document.createElement('br'),'Veli onayıyla üyelik gerekmeden gönderilir. Yalnızca kendi öğretmeninizin bağlantısını kullanın. Görevler için aşağıdan öğrenci hesabınızı açın.');
+  }
+  refreshEntry();area.prepend(block);window.addEventListener('hashchange',refreshEntry);
+ }
+ function subjectsFor(track,rows){
+  const subjects={LGS:['Türkçe','Matematik','Fen Bilimleri','İnkılap Tarihi','Din Kültürü','İngilizce'],TYT:['Türkçe','Matematik','Sosyal Bilimler','Fen Bilimleri'],AYT_SAY:['AYT Matematik','Fizik','Kimya','Biyoloji'],AYT_EA:['AYT Matematik','Edebiyat','Tarih 1','Coğrafya 1'],AYT_SOZ:['Edebiyat','Tarih 1','Coğrafya 1','Tarih 2','Coğrafya 2','Felsefe','Din Kültürü'],KPSS:['Türkçe','Matematik','Tarih','Coğrafya','Vatandaşlık','Güncel Bilgiler'],ARA:['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler','İngilizce']};
+  const base=track.startsWith('YKS_')?[...subjects.TYT,...(subjects[track.replace('YKS','AYT')]||[])]:subjects[track]||[];
+  return [...new Set([...base,...rows.map(r=>r.subject)])];
+ }
+ function validateResults(list,track,existing){
+  if(!Array.isArray(list)||list.length>60)throw Error();
+  const allowed=subjectsFor(track,existing),seen=new Set();
+  return list.map(({subject,total,net,grade})=>{
+   if(!allowed.includes(subject)||seen.has(subject))throw Error();
+   seen.add(subject);
+   if(grade!=null&&(!Number.isFinite(grade)||grade<0||grade>100))throw Error();
+   if(net!=null||total!=null){
+    const cap=track==='LGS'?[20,20,20,10,10,10][allowed.indexOf(subject)]:null;
+    if(!Number.isInteger(total)||total<1||total>(cap||180)||!Number.isFinite(net)||net>total||net<Math.round(-total*100/(track==='LGS'?3:4))/100)throw Error();
+   }else if(grade==null)throw Error();
+   return {subject,total,net,grade};
+  });
+ }
+ function resultFields(view,x,row){
+  const panel=document.createElement('details');panel.className='block';
+  panel.innerHTML='<summary>Deneme neti ve yazılı notu ekle</summary><p>Her ders için net ve soru sayısını birlikte, yazılı notunu ayrı girebilirsin. Boş alanlar mevcut notları değiştirmez. Sonuçlar dosya olarak indirilir. Dosyayı yalnızca koçuna özelden ilet. Görevlerin çevrim içi iletimi notları içermez.</p>';
+  const entries=subjectsFor(x.track,x.results).map(subject=>{
+   const field=document.createElement('fieldset'),legend=document.createElement('legend');legend.textContent=subject;field.append(legend);
+   const inputs=['Soru sayısı','Net','Yazılı / 100'].map((title,i)=>{
+    const label=document.createElement('label'),input=document.createElement('input');label.textContent=title;input.type='number';input.step=i?'any':'1';
+    if(i!==1)input.min=i?'0':'1';input.max=i===2?'100':'180';
+    label.append(input);field.append(label);return input;
+   });
+   panel.append(field);return {subject,inputs};
+  });
+  const save=document.createElement('button');save.type='button';save.textContent='Sonuç ve ilerleme dosyamı indir';
+  const note=document.createElement('p');note.setAttribute('role','status');panel.append(save,note);
+  save.onclick=()=>{
+   const list=[];
+   for(const {subject,inputs} of entries){
+    if(inputs.some(i=>!i.reportValidity()))return;
+    const [total,net,grade]=inputs.map(i=>i.value===''?null:i.valueAsNumber);
+    if(total==null&&net==null&&grade==null)continue;
+    try{list.push(...validateResults([{subject,total,net,grade}],x.track,x.results))}catch{note.textContent=subject+' için neti, soru sayısını ve yazılıyı kontrol et.';return}
+   }
+   if(!list.length){note.textContent='En az bir ders sonucu gir.';return}
+   const completed=x.tasks.filter((t,i)=>view.querySelectorAll('.checktask input')[i].checked).map(t=>t.id);
+   download({type:'kr-progress-v1',code:x.code,week:x.week,track:x.track,completed,submittedScores:list},'deneme-yazili-ilerleme');
+   note.textContent='Dosyayı koçuna özelden ilet. Otomatik gönderim yapılmadı.';
+  };
+  $('return').after(panel);
+ }
  function renderPortal(x,row){
   if(x?.type!=='kr-plan-v1'||x.role!==role||!Array.isArray(x.tasks)||!Array.isArray(x.results))throw Error();
   const view=$('view');
@@ -64,18 +132,12 @@ window.KRShare=(()=>{
     }
    }
    view.insertAdjacentHTML('beforeend','<p>Tamamlanan görevler koça iletilir. Koç kaydındaki işaretler geri alınmaz.</p><button id="return" class="kcw-primary">İlerlemeyi '+(row?'ilet':'indir')+'</button>');
-   if(!row&&x.results.length)$('return').insertAdjacentHTML('beforebegin',`<fieldset><legend>Yeni deneme netim · isteğe bağlı</legend><label>Ders<select id="branch">${x.results.map((r,i)=>`<option value="${i}">${esc(r.subject)}</option>`).join('')}</select></label><label>Soru sayısı<input type="number" id="questions" min="1" max="180"></label><label>Net<input type="number" step="any" id="newnet"></label><p>Neti dosyaya eklerseniz koçunuz onayladıktan sonra dersin güncel neti değişir.</p></fieldset>`);
+   resultFields(view,x,row);
    $('return').onclick=async()=>{
-    let result;
-    if($('newnet')&&($('newnet').value||$('questions').value)){
-     const total=$('questions').valueAsNumber,net=$('newnet').valueAsNumber;
-     if(!Number.isInteger(total)||total<1||total>180||!Number.isFinite(net)||net>total||net< -total/(x.track.toLowerCase()==='lgs'?3:4))return alert('Soru sayısını ve neti kontrol edin.');
-     result={subject:x.results[+$('branch').value].subject,total,net};
-    }
     const completed=x.tasks.filter((t,i)=>view.querySelectorAll('.checktask input')[i].checked).map(t=>t.id);
     if(row){
      try{const {error}=await client.from(table).update({completed}).eq('id',row.id).select().single();if(error)throw error;$('connection').textContent='İlerleme paylaşıldı.';}catch(e){fail(e);}
-    }else download({type:'kr-progress-v1',code:x.code,week:x.week,track:x.track,completed,result},'haftalik-ilerleme');
+    }else download({type:'kr-progress-v1',code:x.code,week:x.week,track:x.track,completed},'haftalik-ilerleme');
    };
   }else view.insertAdjacentHTML('beforeend','<p>Hafta sonunda öğrenciyle birlikte bir ilerleme örneği ve gelecek hafta için bir destek adımı seçin.</p>');
   function refresh(){
@@ -103,6 +165,7 @@ window.KRShare=(()=>{
   }
   const area=$('portal');area.hidden=false;
   area.innerHTML=`<h2>${role==='ogrenci'?'Öğrenci':'Veli'} paneli</h2><section class="block"><p>Üye girişi yaptıktan sonra hesabınızı kontrol edin. İlk paylaşım için hesap kodunuzu yalnızca koçunuza iletin. Alternatif olarak koçunuzun ilettiği haftalık JSON dosyasını açabilirsiniz.</p><label>Akademik dosya<input id="open" type="file" accept=".json"></label><button id="connect">Üye hesabımdan kontrol et</button><div id="connection" role="status"></div><section id="view"></section></section>`;
+  if(role==='ogrenci')familyEntry(area);
   $('open').onchange=async e=>{try{renderPortal(await importFile(e.target.files[0]));}catch{$('view').textContent='Bu panel için geçerli bir paylaşım dosyası seçin.';}};
   $('connect').onclick=async()=>{
    try{const id=await auth();$('connection').textContent='Koçunuza ileteceğiniz hesap kodu '+id;
@@ -124,7 +187,7 @@ window.KRShare=(()=>{
   const link='https://www.kapsarota.com/profesyonel-egitim-koclugu.html?panel=ogrenci';
   const message='Sevgili öğrencilerim, haftalık çalışma planınıza aşağıdaki bağlantıdan ulaşabilirsiniz. İlk girişte Üye girişi yaptıktan sonra öğrenci paneline dönün ve “Üye hesabımdan kontrol et” düğmesine basın. Hesap kodunuzu sadece bana özel mesajla gönderin. Şifrenizi paylaşmayın. Planınızı paylaştıktan sonra aynı düğmeyle haftanızı açıp görevlerinizi işaretleyin ve “İlerlemeyi ilet” düğmesine basın.\n'+link;
   const block=document.createElement('section');block.className='block';
-  block.innerHTML='<h3>Öğrenci giriş bağlantısı</h3><p>Ortak bağlantıyı sınıf grubuna gönderebilirsiniz. Kişisel görevler için öğrenciyle ayrıca hesap eşleştirin. Bu bağlantı not toplama formu değildir.</p>';
+  block.innerHTML='<h3>Öğrenci giriş bağlantısı</h3><p>Ortak bağlantıyı sınıf grubuna gönderebilirsiniz. Kişisel görevler için öğrenciyle ayrıca hesap eşleştirin. 8. sınıf veli formunu da eklemek için aşağıdaki adımı kullanın.</p><a href="#veli-kayitlari">Veli kayıtları → Grup bağlantısı oluştur → Ortak bağlantıyı kopyala</a>';
   const field=document.createElement('textarea');field.readOnly=true;field.rows=2;field.style.width='100%';field.setAttribute('aria-label','Öğrenci bağlantısı veya hazır mesaj');field.value=link;
   const status=document.createElement('p');status.setAttribute('role','status');block.append(field);
   for(const [title,value] of [['Öğrenci bağlantısını kopyala',link],['WhatsApp mesajını kopyala',message]]){
@@ -139,7 +202,7 @@ window.KRShare=(()=>{
   const panel=document.createElement('section');panel.className='block';p.append(panel);
   panel.innerHTML=`<h3>Öğrenci ve veli panelleri</h3><p>Öğrenci görevleri işaretleyip ilerleme dosyasını geri verebilir. Veli yalnızca akademik özeti alır. Alıcı kendi cihazında bu sayfadaki ilgili paneli açmalıdır.</p>
   <label>Alıcı<select id="recipient"><option value="ogrenci">Öğrenci</option><option value="veli">Veli</option></select></label><pre id="summary"></pre><button id="package">Kontrol ettim · JSON indir</button>
-  <label>Öğrencinin ilerlemesini al<input type="file" accept=".json" id="receive"></label>
+  <label>Öğrencinin deneme, yazılı ve ilerleme dosyasını al<input type="file" accept=".json" id="receive"></label>
   <details><summary>Hesaplar arası paylaşım</summary><p>Üye girişi yapın. Alıcı kendi cihazında öğrenci veya veli panelinden “Üye hesabımdan kontrol et” düğmesine basarak hesap kodunu alabilir. Kodu ve alıcıyı paylaşmadan önce doğrulayın. Paylaşımlar anlık kopyadır. Yerel kayıt silinmeden önce paylaşımı kaldırın.</p><input placeholder="Alıcının hesap kodu" id="account"><button id="send">Kopyayı paylaş</button><button id="sync">Paylaşımları ve ilerlemeyi kontrol et</button></details><div id="connection" role="status"></div>`;
   let x;
   function preview(){
@@ -157,17 +220,27 @@ window.KRShare=(()=>{
   function accept(data){
    if(data.type!=='kr-progress-v1'||data.week!==a.weekStart||data.code!==a.s.code||data.track!==a.trackOf(a.s)||!Array.isArray(data.completed))throw Error();
    const done=a.weekly(a.s).filter(t=>!t.done&&data.completed.includes(t.id));
-   const proposal=data.result;
+   const proposal=validateResults(data.submittedScores??(data.result?[data.result]:[]),data.track,a.s.assessments||[]);
    let changed=false;
-   if(proposal){
-    const {subject,total,net}=proposal;
-    const prior=a.s.assessments?.find(r=>r.subject===subject);
-    if(!prior||!Number.isInteger(total)||total<1||total>180||!Number.isFinite(net)||net>total||net< -total/(data.track.toLowerCase()==='lgs'?3:4)||prior.goal>total)throw Error();
-    if(confirm(subject+' için güncel net '+(prior.net??'—')+' yerine '+net+' / '+total+' kaydedilsin mi? Tam deneme grafiği değişmez.')){
-     prior.net=net;prior.total=total;changed=true;
+   if(proposal.length){
+    const rows=(a.s.assessments||[]).map(r=>({...r}));
+    const lines=[];
+    for(const item of proposal){
+     const {subject,net,total,grade}=item;
+     let prior=rows.find(r=>a.scores.key(r.subject)===a.scores.key(subject));
+     if(!prior){prior={subject,grade:null,net:null,total:null,goal:null};rows.push(prior)}
+     if(net!=null&&prior.goal>total){alert(subject+' için kayıtlı net hedefi soru sayısından büyük. Önce hedefi kontrol edin.');return}
+     const changes=[];
+     if(net!=null){changes.push('Net '+(prior.net??'—')+' → '+net+'/'+total);prior.net=net;prior.total=total}
+     if(grade!=null){changes.push('Yazılı '+(prior.grade??'—')+' → '+grade);prior.grade=grade}
+     lines.push(subject+' · '+changes.join(' · '));
+    }
+    if(rows.length>40){alert('En fazla 40 ders kaydedilebilir. Ders listesini kontrol edin.');return}
+    if(confirm(a.s.code+' için değişiklikleri kontrol edin. Tam deneme grafiği değişmez.\n'+lines.join('\n')+'\nDers sonuçları kaydedilsin mi?')){
+     a.s.assessments=a.scores.normalize(rows);changed=true;
     }
    }
-   if(!done.length&&!proposal){alert('Yeni tamamlanan eşleşmiş görev yok.');return;}
+   if(!done.length&&!proposal.length){alert('Yeni tamamlanan eşleşmiş görev yok.');return;}
    if(done.length&&confirm(done.length+' görev tamamlandı olarak işaretlensin mi?')){done.forEach(t=>t.done=true);changed=true;}
    if(changed)a.update('İlerleme işlendi.');
   }
@@ -185,7 +258,7 @@ window.KRShare=(()=>{
      const b=document.createElement('button');b.textContent=r.payload.code+' · '+r.payload.week+' · '+r.role+' · Kaldır';
      b.onclick=async()=>{if(confirm('Bu paylaşım kaldırılsın mı?')){const {error}=await client.from(table).delete().eq('id',r.id);if(error)fail(error);else b.remove();}};$('connection').append(b);
      if(r.role==='ogrenci'&&r.payload.code===a.s.code&&r.payload.week===a.weekStart&&r.payload.track===a.trackOf(a.s)){
-      const get=document.createElement('button');get.textContent='İlerlemeyi al';get.onclick=()=>accept({...r.payload,type:'kr-progress-v1',completed:r.completed});$('connection').append(get);
+      const get=document.createElement('button');get.textContent='İlerlemeyi al';get.onclick=()=>accept({code:r.payload.code,track:r.payload.track,week:r.payload.week,type:'kr-progress-v1',completed:r.completed});$('connection').append(get);
      }
     }
    }catch(e){fail(e);}
