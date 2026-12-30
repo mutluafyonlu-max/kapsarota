@@ -7,7 +7,7 @@
   const scores = window.KR_CALISMA_UYARILARI;
   const KEY = 'kr_academic_coaching_v1';
   const categories = ['Konu eksiği', 'İşlem hatası', 'Soru okuma', 'Süre yönetimi'];
-  const labels = ['Bu hafta', 'Analiz', 'Görüşme', 'Rapor', 'Program', 'Denemeler', 'Rehberlik', 'Konu ve sömestr'];
+  const labels = ['Bu hafta', 'Analiz', 'Görüşme', 'Rapor ve karne', 'Program', 'Denemeler', 'Rehberlik', 'Konu ve sömestr'];
   const dateFmt = d => d ? d.split('-').reverse().join('.') : 'Belirlenmedi';
   const uid = () => crypto.randomUUID?.() || Math.random().toString(36).slice(2);
   const today = () => {
@@ -291,7 +291,7 @@
     };
     details.append(form);card.append(details);
     const actions=html('div','','kcw-row');
-    actions.append(button('Net hedefi ve denemeler',()=>go(5)),button('Hata defterine git',()=>go(1)),button('Haftalık veli raporu',()=>go(3)));
+    actions.append(button('Net hedefi ve denemeler',()=>go(5)),button('Hata defterine git',()=>go(1)),button('Gelişim karnesi ve veli raporu',()=>go(3)));
     card.append(actions);p.append(card);
   }
   function familyWeek(s){
@@ -456,6 +456,146 @@
       ...ordered(weekly(s)).map(t=>`${dateFmt(t.date)} ${t.time||''} · ${t.topic} · ${t.minutes} dk${t.done?' · Tamamlandı':''}`),
       `Sonraki görüşme: ${dateFmt(s.meetings[0]?.nextDate)}`].join('\n');
   }
+  const lgsSubjects=['Türkçe','Matematik','Fen Bilimleri','İnkılap Tarihi','Din Kültürü','İngilizce'];
+  const lgsCaps=[20,20,20,10,10,10];
+  const reportNumber=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2});
+  function netSteps(values,goal){
+    // Allocate integer hundredths to avoid rounding above the chosen target.
+    const units=values.map(n=>Math.round(n*100)),sum=units.reduce((a,b)=>a+b,0);
+    const gap=Math.max(0,Math.round(goal*100)-sum);
+    const room=9000-sum;
+    const rows=units.map((n,i)=>{
+      const exact=room?gap*(100*lgsCaps[i]-n)/room:0;
+      return {i,current:n/100,add:Math.floor(exact),fraction:exact%1};
+    });
+    const left=gap-rows.reduce((v,r)=>v+r.add,0);
+    rows.slice().sort((a,b)=>b.fraction-a.fraction).slice(0,left).forEach(r=>r.add++);
+    return {sum:sum/100,gap:gap/100,rows:rows.map(r=>({...r,add:r.add/100,target:(units[r.i]+r.add)/100}))};
+  }
+  function obpCase(y6,y7,y8,goal){
+    const needed=Math.ceil((goal*3-y6-y7)*100-1e-7)/100;
+    return {needed,maximum:(y6+y7+100)/3,average:y8==null?null:(y6+y7+y8)/3};
+  }
+  function progressSheet(p,s){
+    const track=trackOf(s),pulse=coachingPulse(s),net=reportNumber;
+    const css=html('style',`
+      .krProgress{font:15px/1.5 system-ui;color:#17304b;overflow-wrap:anywhere;white-space:normal}
+      .krProgress .heading{background:#153659;color:white;padding:17px;border-radius:14px;margin:10px 0}
+      .krProgress .heading strong{font-size:20px;color:white}
+      .krProgress .units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px}
+      .krProgress .unit{background:#eef7f6;border-left:4px solid #087c72;padding:11px;border-radius:9px;break-inside:avoid}
+      .krProgress .unit strong{display:block;color:#095c56}
+      .krProgress .unit p,.krProgress p{margin:5px 0}
+      .krProgress progress{width:100%;accent-color:#087c72}
+      .krProgress label{display:grid;gap:5px;min-width:0}
+      .krProgress input{width:100%;min-width:0;box-sizing:border-box;padding:9px}
+      .krProgress button{margin:7px 6px 5px 0}
+      .krProgress .advice{padding:10px;background:#fff3d7;color:#664309;border-radius:8px}
+      @media print{body.krSolo>*:not(.krPaper){display:none!important}.krPaper{display:block!important;font-size:11pt;print-color-adjust:exact}.krPaper .units{grid-template-columns:repeat(3,1fr)}.krPaper .controls,.krPaper button{display:none!important}.krPaper h3{break-after:avoid}}
+    `);
+    const sheet=html('section','','krProgress'),head=html('div','','heading');
+    head.append(html('strong',(current==='demo'?'ÖRNEK · ':'')+'Haftalık gelişim karnem'),html('div',s.code+' · '+track.replace('_',' ')+' · '+dateFmt(weekStart)+' – '+dateFmt(shifted(weekStart,6))));
+    if(pulse.target.school)head.append(html('div','Hedefim · '+pulse.target.school));
+    sheet.append(css,head);
+    const cards=html('div','','units');
+    const unit=(parent,title,body,value,max)=>{
+      const card=html('div','','unit');card.append(html('strong',title),html('p',body));
+      if(max>0){const bar=html('progress');bar.max=max;bar.value=Math.max(0,Math.min(value,max));bar.setAttribute('aria-label',title);card.append(bar)}
+      parent.append(card);return card;
+    };
+    const tasks=weekly(s),finished=tasks.filter(t=>t.done).length;
+    unit(cards,'Görevler',tasks.length?finished+' / '+tasks.length+' tamamlandı':'Plan girilmedi',finished,tasks.length);
+    unit(cards,'Çalışma süresi',done(s)+' / '+planned(s)+' dk',done(s),planned(s));
+    unit(cards,'Çalışılan gün',pulse.days+' gün · Hedef '+pulse.aim,pulse.days,pulse.aim);
+    sheet.append(cards,html('p',pulse.encouragement,'advice'));
+    sheet.append(html('h3','Deneme gelişimi'));
+    for(const result of pulse.results){
+      sheet.append(html('p',result.text));
+      if(result.fresh&&result.tip)sheet.append(html('p',result.tip,'advice'));
+    }
+    const items=s.topicCycles?.[track]?.items||[];
+    if(items.length){
+      sheet.append(html('h3','Güncel konu takibi'));
+      const list=html('div','','units');
+      for(const r of items.filter(t=>t.total>0).sort((a,b)=>a.ok/a.total-b.ok/b.total).slice(0,3))
+        unit(list,r.name,r.ok+'/'+r.total+' doğru · '+r.status+(r.due?' · Tekrar '+dateFmt(r.due):''),r.ok,r.total);
+      sheet.append(html('p',items.filter(r=>r.status==='Pekişti').length+' / '+items.length+' konu pekişti. Ölçülen konulardan doğru oranı en düşük üçü gösterilir.'),list);
+    }
+    const print=button('Renkli karneyi yazdır / PDF',()=>{
+      const copy=sheet.cloneNode(true);copy.classList.add('krPaper');
+      document.body.append(copy);document.body.classList.add('krSolo');
+      try{window.print()}finally{copy.remove();document.body.classList.remove('krSolo')}
+    },'kcw-primary');
+    p.append(sheet,print);
+    if(track!=='LGS')return;
+    const db=s.studio?.LGS||{}, last=(db.exams||[]).filter(e=>!e.partial&&e.date<=today()&&e.date<=shifted(weekStart,6)&&e.parts?.length===6).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+    const old=s.lgsRoad||{};
+    const input=(parent,title,value,max=100,min=0)=>{
+      const l=html('label',title),i=html('input');i.type='number';i.min=min;i.max=max;i.step='0.01';i.value=value??'';l.append(i);parent.append(l);return i;
+    };
+    const read=i=>i.value!==''&&i.checkValidity()?Number(i.value):null;
+    const controls=html('div','','controls'),grid=html('div','','units');
+    const values=lgsSubjects.map((name,i)=>input(grid,name+' / '+lgsCaps[i],last?.parts.find(r=>r.subject===name)?.net??(last?null:old.nets?.[i]),lgsCaps[i],-Math.round(lgsCaps[i]*100/3)/100));
+    const goal=input(grid,'Çalışma hedefi / 90',old.goal??db.goals?.LGS,90);
+    const explain=html('p',last?'Son tam deneme · '+dateFmt(last.date):'Altı dersin netini aynı denemeden gir. Boş bırakılan alan sıfır sayılmaz.');
+    controls.append(explain,grid);
+    const reload=button('Kayıtlı senaryo netlerini getir',()=>{
+      values.forEach((v,i)=>v.value=old.nets[i]??'');
+      explain.textContent='Kayıtlı çalışma senaryosu · Deneme kaydı değiştirilmez.';refresh();
+    });
+    if(old.nets)controls.append(reload);
+    const results=html('div'),actions=html('div','','controls');
+    sheet.append(html('h3','Lise hedefim · Derslere göre çalışma planı'),html('p',pulse.target.school||'Hedef lise adını Bu hafta bölümünde Hedefimi düzenle ile kaydedebilirsin.'),html('p','Kalan neti her derste artırılabilecek netle orantılı dağıtıyoruz. Bu bir çalışma senaryosudur. Okulun kesin kabul netini veya puanı göstermez.'),controls,results,actions);
+    const obpFields=html('div','','units controls');
+    const grades=['6. sınıf YBP','7. sınıf YBP','8. sınıf YBP tahmini','Hedef OBP'].map((label,i)=>input(obpFields,label,old.grades?.[i]));
+    const output=html('div');
+    sheet.append(html('h3','Okul başarı puanı · Ortaokul'),html('p','6, 7 ve 8. sınıf yıl sonu başarı puanlarının ortalaması. Bu hesap yerleşme garantisi vermez.'),obpFields,output);
+    const note=html('p');note.setAttribute('role','status');
+    const instructions=['Bir paragrafta cevabını destekleyen cümleyi işaretle.','Yanlış yaptığın soruda ilk hatalı işlemi bul ve ters işlemle kontrol et.','Bir deneyde değişkenleri ayır ve sonucu gerekçelendir.','Bir olayın neden ve sonucunu kronolojik sırayla anlat.','İki yakın kavramı örneklerle ayır.','Bir diyalogda konuşanın amacını belirle, kanıt ifadeyi bul.'];
+    function refresh(){
+      note.textContent='';results.replaceChildren();actions.replaceChildren();output.replaceChildren();
+      const [y6,y7,y8,target]=grades.map(read);
+      if(y6!=null&&y7!=null){
+        const x=obpCase(y6,y7,y8,target??0);
+        const scenario=html('div','','units');
+        unit(scenario,'6 ve 7. sınıf',net(y6)+' · '+net(y7));
+        if(x.average!=null)unit(scenario,'Tahmini OBP',net(x.average)+' · 8. sınıf '+net(y8),x.average,100);
+        unit(scenario,'8. sınıf 100 olursa',net(x.maximum),x.maximum,100);
+        output.append(scenario);
+        if(target!=null)output.append(html('p','Hedef '+net(target)+' · '+(x.needed>100?'Bu hedef önceki yılların puanlarıyla mümkün görünmüyor. Erişilebilir bir ara hedef belirle.':x.needed<=0?'Önceki iki yılın toplamı bu ortalama için yeterli.':'Gereken 8. sınıf yıl sonu puanı en az '+net(x.needed)+(y8==null?'':y8>=x.needed?' · Tahmin hedefi karşılıyor.':' · Tahmine göre '+net(x.needed-y8)+' puan artış gerekli.')),'advice'));
+        const low=scores.normalize(s.assessments||[]).filter(r=>Number.isFinite(r.grade)).sort((a,b)=>a.grade-b.grade)[0];
+        if(low)output.append(html('p','Yazılı çalışması · '+low.subject+' ('+net(low.grade)+'/100). Son yazılıdan iki soruyu gerekçeli çöz. Öğretmenine hangi adımın eksik olduğunu sor.'));
+      }else output.append(html('p','Senaryo için 6 ve 7. sınıf yıl sonu puanlarını gir.'));
+      const nets=values.map(read),g=read(goal);
+      if(nets.includes(null)||g==null){results.append(html('p','Ders dağılımı için altı neti ve hedefi tamamla.'));return}
+      const plan=netSteps(nets,g),grid=html('div','','units');
+      results.append(html('p','Toplam '+net(plan.sum)+' net · Hedef '+net(g)+' · '+(plan.gap?net(plan.gap)+' net kaldı':'Hedef karşılandı'),'advice'),grid);
+      for(const r of plan.rows)unit(grid,lgsSubjects[r.i],net(r.current)+' → '+net(r.target)+' net · +'+net(r.add),r.current,lgsCaps[r.i]);
+      const focus=plan.rows.filter(r=>r.add>0).sort((a,b)=>b.add-a.add).slice(0,3);
+      if(!focus.length){results.append(html('p','Kısa bir karma testle doğruluğunu koru. Son iki yanlışını tekrar çöz.'));return}
+      const start=weekStart>today()?weekStart:today();
+      const jobs=focus.map((r,i)=>({date:shifted(start,2*i),minutes:25,track:'LGS',subject:lgsSubjects[r.i],topic:lgsSubjects[r.i]+' · Hedefe doğru '+net(r.target)+' net',check:instructions[r.i],studyGuide:['5 dk · Son denemeden bir yanlış veya boş seç.','15 dk · '+instructions[r.i],'5 dk · İki benzer soruda aynı hatayı kontrol et.'],done:false}));
+      results.append(html('h4','Öncelikli çalışmalar · Ders başına 25 dakika'));
+      for(const t of jobs)results.append(html('p',dateFmt(t.date)+' · '+t.subject+' · '+t.check));
+      actions.append(button('Bu çalışmaları haftalık plana ekle',()=>{
+        const pending=jobs.filter(j=>!s.tasks.some(t=>same(t,s)&&t.roadDay===j.date&&t.subject===j.subject));
+        if(!pending.length){note.textContent='Bu görevler zaten eklenmiş.';return}
+        if(reviewBlock(s,pending)){note.textContent=reviewBlock(s,pending);return}
+        s.tasks.push(...pending.map(t=>({...t,roadDay:t.date,id:uid()})));
+        if(!save()){s.tasks.splice(-pending.length);return}
+        weekStart=monday(start);go(0);say(pending.length+' görev eklendi. Tarihler sonraki haftaya uzanabilir.');
+      }));
+    }
+    const fields=[...values,goal,...grades];
+    fields.forEach(i=>i.oninput=()=>{if(values.includes(i))explain.textContent='Elle düzenlenmiş netler · Deneme kaydı değiştirilmez.';refresh()});
+    sheet.append(button('Senaryoyu öğrenci dosyasına kaydet',()=>{
+      if(fields.some(i=>!i.reportValidity()))return;
+      s.lgsRoad={goal:read(goal),nets:values.map(read),grades:grades.map(read)};
+      Object.assign(old,s.lgsRoad);if(!reload.isConnected)controls.append(reload);
+      if(save())note.textContent=current==='demo'?'Örnek öğrenci değişiklikleri geçicidir.':'Senaryo kaydedildi. Yeni açılışta son tam deneme netleri önceliklidir.';
+    }),note);
+    refresh();
+  }
   function reports(p,s) {
     p.append(html('h3','Raporlar'),html('p','Paylaşmadan önce doğru öğrenciyi ve rapor içeriğini kontrol edin.'));
     const choices=html('div','','kcw-row');
@@ -487,6 +627,7 @@
       }));
     }
     p.append(choices,view);
+    progressSheet(p,s);
   }
   $('add').addEventListener('click',()=>{$('student-form').hidden=false;$('student-form').elements.code.focus();});
   $('cancel-student').addEventListener('click',()=>{$('student-form').hidden=true;});
