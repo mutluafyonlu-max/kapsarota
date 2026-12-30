@@ -133,6 +133,7 @@ window.KRShare=(()=>{
    }
    view.insertAdjacentHTML('beforeend','<p>Tamamlanan görevler koça iletilir. Koç kaydındaki işaretler geri alınmaz.</p><button id="return" class="kcw-primary">İlerlemeyi '+(row?'ilet':'indir')+'</button>');
    resultFields(view,x,row);
+   document.getElementById('calisma-anketi')?.remove();studyForm(view,x,null);
    $('return').onclick=async()=>{
     const completed=x.tasks.filter((t,i)=>view.querySelectorAll('.checktask input')[i].checked).map(t=>t.id);
     if(row){
@@ -165,7 +166,7 @@ window.KRShare=(()=>{
   }
   const area=$('portal');area.hidden=false;
   area.innerHTML=`<h2>${role==='ogrenci'?'Öğrenci':'Veli'} paneli</h2><section class="block"><p>Üye girişi yaptıktan sonra hesabınızı kontrol edin. İlk paylaşım için hesap kodunuzu yalnızca koçunuza iletin. Alternatif olarak koçunuzun ilettiği haftalık JSON dosyasını açabilirsiniz.</p><label>Akademik dosya<input id="open" type="file" accept=".json"></label><button id="connect">Üye hesabımdan kontrol et</button><div id="connection" role="status"></div><section id="view"></section></section>`;
-  if(role==='ogrenci')familyEntry(area);
+  if(role==='ogrenci'){familyEntry(area);const survey=studyForm(area,null,null);area.prepend(survey);}
   $('open').onchange=async e=>{try{renderPortal(await importFile(e.target.files[0]));}catch{$('view').textContent='Bu panel için geçerli bir paylaşım dosyası seçin.';}};
   $('connect').onclick=async()=>{
    try{const id=await auth();$('connection').textContent='Koçunuza ileteceğiniz hesap kodu '+id;
@@ -197,7 +198,139 @@ window.KRShare=(()=>{
   }
   block.append(status);parent.append(block);
  }
+ const studyQuestions=[
+  ['Derse başlama','Ödevlerimden hangisine önce başlayacağımı seçmekte zorlandım.','Okul ödevleriyle LGS çalışmalarını sıraya koymakta zorlandım.','Bir küçük görev seç. Başlamadan önce neyi bitireceğini söyle.','Haftanın üç gününde ilk görevi kendin seçip işaretle.','Hangi derse başlamak daha kolay geliyor?'],
+  ['Konuyu anlama','Örneği sınıfta anladım ama evde benzerini çözerken takıldım.','Konuyu tekrar ettiğim hâlde farklı biçimde sorulduğunda takıldım.','Bir örneği incele. Çözümü kapatıp ilk adımı kendi cümlenle açıkla.','Üç benzer soruda hangi adımı yardımsız yapabildiğini kaydet.','En son hangi adımda yardım istedin?'],
+  ['Yönergeyi okuma','Sorunun benden ne istediğini anlamadan cevap verdim.','Soru kökündeki bir koşulu kaçırdığım için yanlış yaptım.','Cevaplamadan önce isteneni tek cümleyle söyle.','Beş soruda isteneni yazıp cevabınla karşılaştır.','Bir soruyu birlikte okursak hangi kelimeye dikkat edersin?'],
+  ['Dikkati sürdürme','Çalışırken başka şeylere yönelip ödevimi yarım bıraktım.','Bildirimler veya çevremdeki şeyler yüzünden çalışmam sık sık bölündü.','Masanda sadece bir dersin malzemesini bırak. Bir kısa çalışmadan sonra mola ver.','Üç gün boyunca kaç kısa çalışmayı bitirdiğini işaretle.','Daha rahat çalıştığın bir yer veya saat var mı?'],
+  ['Zamanı kullanma','Bir soruda çok oyalanınca diğerlerine zamanım kalmadı.','Denemede zor sorularda uzun kaldığım için çözebileceğim soruları boş bıraktım.','Takıldığın soruya bir işaret koy. Diğerlerini bitirdiğinde geri dön.','İki kısa uygulamada dönüp tamamladığın soru sayısını karşılaştır.','Hangi soruyu geçip sonra dönmek isterdin?'],
+  ['Yanlıştan öğrenme','Yanlış cevabın nedenini bulmadan yeni soruya geçtim.','Denemeden sonra netime baktım ama yanlış ve boşlarımı yeniden çözmedim.','Bir yanlış seç. İlk takıldığın yeri bul ve çözümü kapatıp tekrar dene.','İki gün sonra benzer iki soruyu yardımsız dene.','Bir yanlışı birlikte incelesek hangisini seçersin?'],
+  ['Yardım ve uyum','Yeni derslere veya farklı öğretmenlerin ödev düzenine alışırken yardım istemekte zorlandım.','Deneme sonucum düştüğünde öğretmenimle hangi konuda destek istediğimi konuşmakta zorlandım.','Bir soru hazırla. “Buraya kadar yaptım, sonraki adımı gösterebilir misiniz?” diye sor.','Hafta içinde bir öğretmeninle konuş ve öğrendiğin bir adımı dene.','Kimden nasıl bir destek almak isterdin?'],
+  ['Çalışma yükü','Birden fazla dersin ödevi olunca dinlenmeye zaman ayıramadım.','Soru hedefimi yetiştirmeye çalışırken dinlenmeye zaman ayıramadım.','Bugün için yapılabilir bir görev seç. Dinlenme zamanını da planına yaz.','Üç günün sonunda hem çalışmaya hem molaya zaman ayırabildiğin günleri say.','Programdan bir şeyi azaltabilsen neyi seçerdin?']
+ ];
+ const answerText=['Hiç','Bazen','Sık sık'];
+ const studyTag='kr-study-check-1';
+ function studySummary(data){
+  const values=data.answers;
+  if(![5,8].includes(data.grade)||!Array.isArray(values)||values.length!==studyQuestions.length||!values.every(v=>[null,0,1,2].includes(v)))throw Error();
+  const answered=values.filter(v=>v!==null).length;
+  const areas=values.map((v,i)=>({v,i})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v);
+  if(!answered||data.pick!==null&&!areas.some(o=>o.i===data.pick))throw Error();
+  if(data.pick!==null)areas.sort((a,b)=>Number(b.i===data.pick)-Number(a.i===data.pick));
+  return {answered,areas,first:areas[0]?.i};
+ }
+ function studyForm(parent,plan,submit){
+  const box=document.createElement('details');box.className='block';box.id='calisma-anketi';
+  box.innerHTML='<summary style="cursor:pointer;font-weight:750;padding:12px 0">5 ve 8. sınıf · Ders çalışırken neler oluyor?</summary><p>Son iki haftayı düşün. Doğru ya da yanlış cevap yok. İstersen soruyu boş bırak. Bu çalışma notunu etkilemez.</p><label>Sınıfım<select><option value="5">5. sınıf</option><option value="8">8. sınıf</option></select></label>';
+  const grade=box.querySelector('select');grade.value=plan?.track==='LGS'?'8':'5';
+  const list=document.createElement('div'),out=document.createElement('div');
+  out.setAttribute('aria-live','polite');
+  const action=(title,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;return b};
+  const text=(p,t)=>{const n=document.createElement('p');n.textContent=t;p.append(n)};
+  function questions(){
+   list.replaceChildren();out.replaceChildren();
+   const fields=studyQuestions.map((q,i)=>{
+    const label=document.createElement('label'),answer=document.createElement('select');
+    label.style.cssText='display:grid;gap:6px;margin:14px 0;white-space:normal';
+    label.textContent=(i+1)+'. '+q[grade.value==='5'?1:2];answer.add(new Option('Yanıtlamadan geç',''));
+    answerText.forEach((v,j)=>answer.add(new Option(v,j)));
+    answer.onchange=()=>out.replaceChildren();label.append(answer);list.append(label);return answer;
+   });
+   list.append(action('Önerilerimi gör',()=>{
+    out.replaceChildren();
+    const data={grade:+grade.value,answers:fields.map(n=>n.value===''?null:+n.value),pick:null};
+    if(data.answers.every(x=>x===null)){text(out,'Öneri için en az bir soruyu yanıtla. İstersen burada durabilirsin.');return}
+    const result=studySummary(data),focus=document.createElement('div');
+    text(out,result.answered+' soruyu yanıtladın. Boş bıraktıkların değerlendirilmedi.');
+    function advice(){
+     focus.replaceChildren();
+     const {first}=studySummary(data);
+     if(first==null)text(focus,'Yanıtlarında bir güçlük belirtmedin. İşine yarayan bir yöntemi seçip bu hafta da dene.');
+     else{
+      const q=studyQuestions[first];
+      text(focus,'Bugün · '+q[3]);text(focus,'Bu hafta · '+q[4]);text(focus,'Öğretmenimle konuşabilirim · '+q[5]);
+     }
+    }
+    if(result.areas.length){
+     const label=document.createElement('label'),pick=document.createElement('select');
+     label.textContent='Önce hangisini çalışmak istersin?';
+     pick.add(new Option('İlk öneriyi kullan',''));
+     result.areas.forEach(({i})=>pick.add(new Option(studyQuestions[i][0],i)));
+     pick.onchange=()=>{data.pick=pick.value===''?null:+pick.value;advice()};label.append(pick);out.append(label);
+    }
+    out.append(focus);advice();
+    if(plan){
+     text(out,'Yanıtlar otomatik gönderilmez. İstersen yalnızca koçuna özelden iletmek için kodunu, sınıfını, hafta bilgisini ve tüm yanıtlarını içeren dosyayı indir.');
+     out.append(action('Yanıt dosyamı indir',()=>download({type:studyTag,code:plan.code,track:plan.track,week:plan.week,...data},'calisma-anketi')));
+    }else if(submit)out.append(action('Öğrenciyle gözden geçirdim · Kaydet',()=>submit(data)));
+    else text(out,'Burası kişisel deneme alanı. Yanıtların kaydedilmez. Koçuna iletmek için önce öğrenci panelinden haftalık planını aç, ardından planın içindeki anketi doldur.');
+   }),action('Yanıtları temizle',questions));
+  }
+  grade.onchange=questions;box.append(list,out);questions();parent.append(box);
+  if(location.hash==='#calisma-anketi')box.open=true;
+  return box;
+ }
+ function studyReport(a,p){
+  const s=a.s,track=a.trackOf(s),box=document.createElement('section');box.className='kcw-card';
+  const tag=(name,value)=>{const e=document.createElement(name);e.textContent=value;return e};
+  const btn=(label,fn)=>{const b=tag('button',label);b.type='button';b.onclick=fn;return b};
+  const entries=(s.studyChecks||[]).filter(e=>e.track===track).sort((a,b)=>b.week.localeCompare(a.week));
+  box.append(tag('h3','Rehber öğretmen · Çalışma alışkanlıkları'),tag('p','Öğrenci beyanı görüşmeye başlangıç sağlar. Başarı düşüşünün nedenini tek başına belirlemez. Yanıtlar veli özetine veya paylaşılan plana aktarılmaz.'));
+  const status=tag('p','');status.setAttribute('role','status');
+  function accept(data){
+   const {answered}=studySummary(data);
+   const entry={track,week:a.weekStart,grade:data.grade,answers:data.answers.slice(),pick:data.pick};
+   const previous=entries.find(e=>e.week===entry.week);
+   if(previous&&JSON.stringify(previous.answers)===JSON.stringify(entry.answers)&&previous.grade===entry.grade&&previous.pick===entry.pick){status.textContent='Aynı yanıtlar zaten kayıtlı.';return}
+   if(!confirm(s.code+' · '+entry.grade+'. sınıf · '+a.dateFmt(entry.week)+' haftası · '+answered+' yanıt. '+(previous?'Bu haftaki yanıtlar değiştirilsin mi?':'Bu cihazdaki koçluk dosyasına kaydedilsin mi?')))return;
+   const old=s.studyChecks;
+   s.studyChecks=[entry,...(old||[]).filter(e=>e!==previous)];
+   if(!a.save()){s.studyChecks=old;return}
+   a.render();const again=document.getElementById("kr-study-report");if(again)again.open=true;a.say('Görüşme özeti Rapor ve karne bölümünde kaydedildi.');
+  }
+  const upload=tag('label','Öğrencinin anket dosyasını aç'),input=document.createElement('input');input.type='file';input.accept='.json';
+  input.onchange=async()=>{
+   if(!input.files[0])return;
+   try{
+    const data=await importFile(input.files[0]);
+    if(!box.isConnected||data.type!==studyTag||data.code!==s.code||data.track!==track||data.week!==a.weekStart)throw Error();
+    accept(data);
+   }catch{status.textContent='Dosya uygun değil. Öğrenci kodu, sınav grubu, hafta ve dosya türünü kontrol edin.'}
+   input.value='';
+  };
+  upload.append(input);box.append(upload,status);studyForm(box,null,accept);
+  if(entries.length){
+   const choice=tag('label','Görüşme haftası'),weeks=document.createElement('select'),view=document.createElement('div');
+   entries.forEach((e,i)=>weeks.add(new Option(a.dateFmt(e.week)+' · '+e.grade+'. sınıf',i)));
+   choice.append(weeks);box.append(choice,view);
+   function show(){
+    const e=entries[+weeks.value],{answered,areas,first}=studySummary(e);
+    const prior=entries.find(x=>x.grade===e.grade&&x.week<e.week);
+    const lines=['Çalışma alışkanlıkları · '+s.code+' · '+e.grade+'. sınıf · '+a.dateFmt(e.week),answered+' / 8 yanıt · Öğrencinin son iki haftaya ilişkin beyanı'];
+    if(first!=null){
+     const q=studyQuestions[first];
+     lines.push((e.pick===null?'Önerilen odak':'Öğrencinin seçimi')+' · '+q[0], 'Görüşme sorusu · '+q[5],'İlk adım · '+q[3],'Bir haftalık izleme · '+q[4]);
+    }else lines.push('Yanıtlanan maddelerde güçlük bildirilmedi. İşe yarayan bir alışkanlığı sorun.');
+    lines.push('Bir sonraki görüşmede öğrencinin örneğini ve görev kayıtlarını birlikte değerlendirin.');
+    for(const [i,q] of studyQuestions.entries()){
+     const v=e.answers[i],old=prior?.answers[i];
+     lines.push(q[0]+' · '+(v==null?'Yanıtsız':answerText[v])+(v!=null&&old!=null&&v!==old?' (önceki '+a.dateFmt(prior.week)+' · '+answerText[old]+')':''));
+    }
+    view.replaceChildren(tag('p',lines[0]));
+    const content=tag('div',lines.slice(1).join('\n'));content.style.whiteSpace='pre-line';view.append(content);
+    view.append(btn('Görüşme raporunu yazdır / PDF',()=>{
+     const sheet=tag('div',lines.join('\n\n'));sheet.className='kcw-print';sheet.style.whiteSpace='pre-line';document.body.append(sheet);document.body.classList.add('kcw-printing');
+     try{window.print()}finally{sheet.remove();document.body.classList.remove('kcw-printing')}
+    }));
+   }
+   weeks.value=String(Math.max(0,entries.findIndex(e=>e.week===a.weekStart)));weeks.onchange=show;show();
+  }
+  const holder=document.createElement('details'),title=tag('summary','5 ve 8. sınıf · Öğrenci anketi ve görüşme raporu');
+  holder.id='kr-study-report';title.style.cssText='cursor:pointer;font-weight:700;padding:12px 0';holder.append(title,box);p.prepend(holder);
+ }
+
  function controls(a,p){
+  if(!a.demo)studyReport(a,p);
   if(a.demo){p.insertAdjacentHTML('beforeend','<p>Örnek dosya paylaşılamaz. Paylaşım için bir öğrenci kodu oluşturun.</p>');return;}
   const panel=document.createElement('section');panel.className='block';p.append(panel);
   panel.innerHTML=`<h3>Öğrenci ve veli panelleri</h3><p>Öğrenci görevleri işaretleyip ilerleme dosyasını geri verebilir. Veli yalnızca akademik özeti alır. Alıcı kendi cihazında bu sayfadaki ilgili paneli açmalıdır.</p>
