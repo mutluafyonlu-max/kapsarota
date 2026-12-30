@@ -877,7 +877,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
     <p class="note">Yalnızca kurgusal, hiçbir kişiyle eşleşmeyen kod ve ölçümler kullanın. Kimlik ve RAM karar bilgilerini kurumun yetkili ortamında ekleyin. Yerel klasör bu tarayıcı profilini kullananlara açıktır.</p>
     <label class="field">Öğrencinin görüşü ve katılımı<input id="bepVoice" maxlength="220" placeholder="Hangi çalışma yolunu seçiyor? Ne tür destek istiyor?"></label>
     <h3 style="margin-top:20px" id="step2Title">2. Adım · Beceri Örneklerini 1–5 Arası Puanlayın</h3>
-    <details class="note" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">7.374 kısa dönemli amaç · Nasıl seçerim?</summary><p>Sınıfı seçin. Ders listesinin sonundaki “Kısa amaç” bölümünden dersi açın. Ölçtüğünüz basamağı puanlayın ve hedef olarak seçin. Ölçütü öğrencinin başlangıç performansına göre düzenleyin.</p><p>Toplam, tüm kademelerdeki farklı kısa amaç metinlerini kapsar. Yerel öğretim önerileridir. Aynı metin birden fazla sınıfta kullanılabilir.</p></details>
+    <details class="note" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">10.074 kısa dönemli amaç · Nasıl seçerim?</summary><p>Sınıfı seçin. Ders listesinin sonundaki “Kısa amaç” bölümünden dersi açın. Ölçtüğünüz basamağı puanlayın ve hedef olarak seçin. Ölçütü öğrencinin başlangıç performansına göre düzenleyin.</p><p>Toplam, tüm kademelerdeki farklı kısa amaç metinlerini kapsar. Yeni uygulama havuzunda 18 beceri alanı için 270 konu ve konu başına 10 gözlenebilir davranış bulunur. Aramada “iş emri”, “grafik” veya “öykü” deneyin. Yerel öğretim önerileridir. Aynı metin birden fazla sınıfta kullanılabilir.</p></details>
     <div class="note" style="margin:10px 0"><label for="krTerm"><strong>Amacı dersler arasında ara</strong></label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="krTerm" type="search" placeholder="Örn. para üstü, yardım isteme" style="min-width:0;flex:1 1 190px"><button type="button" id="krFind">Amaç bul</button></div><label><input id="krEveryGrade" type="checkbox" style="width:auto"> Tüm kademelerde ara</label><p role="status" id="krSearchStatus"></p><div style="max-height:310px;overflow:auto" id="krMatches"></div></div>
     <div class="note" style="margin:8px 0 12px"><strong>BEP hazırlama ve hedef seçimi</strong><p>Yalnız ölçtüğünüz becerileri puanlayın. 1 yoğun destek, 3 ipucuyla, 5 bağımsız performansı gösterir. 1–3 puanda hedef kutusu öneri olarak işaretlenir. Her satırda kararı değiştirin. Boşlar ölçüm sayılmaz. Son kararı BEP geliştirme birimi verir.</p><p>KR ile başlayan kodlar yerel beceri kimliğidir. MEB bağlantılı maddeler ilgili öğrenme çıktısıyla ilişkilendirilmiş örnek uyarlamalardır. Örneğin 5. sınıf Matematik dersinde çok basamaklı sayıları okuma becerisini seçin. Diğer eşleştirmeler için <a href="https://tymm.meb.gov.tr/">MEB öğretim programını</a> kontrol edin.</p><strong id="bepProgress" role="status"></strong></div>
     <div id="krBepObsEvidence" style="background:#fff8fc;border:1px solid #e4c7d8;border-radius:12px;padding:12px 14px;margin:0 0 12px;">
@@ -966,7 +966,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 
 <script src="kr-tymm-codes.js?v=20261230-local"></script>
 <script src="bep-dosya-ekleri.js?v=3"></script>
-<script src="bep-olusturucu-core.js?v=kda7374"></script>
+<script src="bep-olusturucu-core.js?v=uygulama10074"></script>
 <script id="kr-assistant-loader">
 (()=>{
  const start=()=>{
