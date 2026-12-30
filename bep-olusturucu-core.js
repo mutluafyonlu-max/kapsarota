@@ -8473,6 +8473,97 @@ function krNextStep(history){
   if(last.help&&100*(last.solo+last.help)>=last.limit*last.trials)return 'İpucunu kademeli azaltın · Destekle ölçüte ulaşılıyor. Yanıt için bekleyin ve bağımsız denemeleri ayrı izleyin.';
   return 'Sürdürün · Henüz iki ardışık başarı yok. Hata yapılan basamağı modelleyip aynı koşullarda yeniden ölçün.';
 }
+function krMonitorKey(ctx,code,t){
+ return 'kr-bep-monitor-v1:'+JSON.stringify([code,ctx.year,ctx.gradeVal,ctx.areaLabel,t.name,t.tag]);
+}
+function krPeriodData(ctx,code,from,to,store){
+ if(!from||!to||from>to)throw Error('Tarih aralığını kontrol edin.');
+ return ctx.targets.map(t=>{
+   const raw=store.getItem(krMonitorKey(ctx,code,t));
+   const rows=raw===null?[]:JSON.parse(raw);
+   if(!Array.isArray(rows)||!rows.every(krObservationOK)||new Set(rows.map(r=>r.date)).size!==rows.length)throw Error('Ölçüm kayıtlarını kontrol edin.');
+   return {name:t.name,score:t.score,rows:rows.filter(r=>r.date>=from&&r.date<=to).sort((a,b)=>a.date.localeCompare(b.date))};
+ });
+}
+function krPeriodText(ctx,code,data,from,to,mode){
+ const family=mode==='family',meeting=mode==='meeting';
+ const pretty=d=>d.split('-').reverse().join('.');
+ const fmt=r=>pretty(r.date)+' · '+r.trials+' fırsatta '+r.solo+' bağımsız doğru, '+r.help+' ipucuyla doğru';
+ const tracked=data.filter(d=>d.rows.length);
+ const lines=['Öğrenci kodu · '+code+'   |   '+ctx.year+'   |   '+ctx.areaLabel,'İzleme dönemi · '+pretty(from)+' – '+pretty(to)];
+ if(family)lines.push('Sayın Velimiz,','Bu dönem üzerinde çalıştığımız becerileri ve son gözlemlerimizi aşağıda bulabilirsiniz. Her beceride çocuğunuzun kendi ilerlemesini izliyoruz.');
+ else lines.push('Ölçüm bulunan hedef · '+tracked.length+' / '+data.length+'   |   Toplam gözlem · '+tracked.reduce((n,d)=>n+d.rows.length,0));
+ if(meeting)lines.push('Toplantı tarihi ve yeri · __________________________','Katılımcılar · __________________________________','Gündem · Hedeflerdeki ilerleme, öğretim desteği ve izleme tarihleri','Aşağıdaki öneriler görüşmeye hazırlık içindir. Karar alanları toplantıda doldurulur.');
+ for(const [i,d] of data.entries()){
+   lines.push('',(i+1)+'. '+d.name);
+   const a=d.rows[0],b=d.rows.at(-1);
+   if(!a)lines.push(family?'Bu dönemde kayıtlı gözlem yok. İlerleme hakkında henüz yorum yapamıyoruz.':'Tarihli ölçüm yok. Değerlendirmeden önce başlangıç gözlemi planlayın.');
+   else{
+     if(!family)lines.push('Taslak performans puanı · '+d.score+'/5   |   Gözlem sayısı · '+d.rows.length);
+     if(a!==b&&!meeting)lines.push('İlk gözlem · '+fmt(a));
+     lines.push('Son gözlem · '+fmt(b));
+     if(!family)lines.push('Son ölçüt · %'+b.limit+' bağımsız başarı   |   En yoğun ipucu · '+b.prompt);
+     if(a===b)lines.push('Tek gözlemle değişim değerlendirilemez.');
+     else if(d.rows.some(r=>r.limit!==a.limit||r.trials!==a.trials))lines.push('Fırsat sayısı veya ölçüt değişti. Dönem başı ve sonu doğrudan karşılaştırılmadı.');
+     else{
+       const diff=b.solo-a.solo;
+       lines.push(diff?'İlk gözleme göre bağımsız doğru sayısı '+Math.abs(diff)+(diff>0?' arttı.':' azaldı.'):'İlk ve son gözlemde bağımsız doğru sayısı aynı.');
+     }
+     if(family)lines.push(b.solo*100>=b.limit*b.trials?'Evde · Benzer bir durumda kendi başına denemesine fırsat verin. Hangi adımı nasıl yaptığını sorun.':b.help?'Evde · Önce yanıt vermesini bekleyin. Gerekirse küçük bir ipucu verin ve sonraki denemede yardımı azaltın.':'Evde · Becerinin ilk adımını birlikte deneyin. Kendi başına yaptığı kısmı fark edip söyleyin.');
+     else lines.push('Öğretim önerisi · '+krNextStep(d.rows));
+   }
+   if(meeting)lines.push('Birim kararı ve gerekçesi · ________________________','Sorumlu ve sonraki izleme tarihi · __________________');
+ }
+ if(family)lines.push('','Bir sonraki görüşmemiz için evde fark ettiğiniz bir örneği paylaşabilirsiniz.','Öğretmene iletmek istediğim gözlem · __________________');
+ else if(meeting)lines.push('','Veli ve öğrenci görüşleri · _________________________','Sonraki toplantı · _________________________________','Katılımcı adı, görevi ve imzası','____________________    ____________________    ____________________');
+ else lines.push('','Dönem değerlendirmesi','Gözlem kaydı bekleyen hedef sayısı · '+(data.length-tracked.length),'Öğrencinin güçlü yönleri ve örnek çalışmaları · __________________','Sonraki dönem öncelikleri · __________________','Değerlendiren öğretmen ve tarih · __________________');
+ return lines.join('\n');
+}
+function krPeriodPanel(root,ctx,code,el,btn){
+ const escHtml=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const panel=el('details'),out=el('div'),note=el('p'),options=el('div');
+ panel.style.cssText='padding:12px;background:white;border-radius:12px;margin:12px 0';
+ const heading=el('summary','Dönem raporu, veli karnesi ve toplantı tutanağı');heading.style.cssText='cursor:pointer;font-weight:bold';
+ panel.append(heading,el('p','Bu taslaktaki tüm hedefler için bu tarayıcıda kayıtlı ölçümler kullanılır. Tarih aralığını kontrol edin. Metin düzenlemeleri yalnızca çıktıya yansır. Sayfadan ayrılmadan indirin.'));
+ options.style.cssText='display:flex;flex-wrap:wrap;gap:10px;align-items:center';
+ const field=(title,value)=>{
+   const label=el('label',title),node=el('input');node.type='date';node.value=value;node.style.maxWidth='100%';label.append(node);options.append(label);return node;
+ };
+ const from=field('Başlangıç',ctx.startRaw),to=field('Bitiş',ctx.endRaw);
+ const doc=el('select');doc.style.maxWidth='100%';doc.setAttribute('aria-label','Belge türü');
+ const titles={report:'BEP dönem sonu değerlendirme raporu',family:'Veli gelişim karnesi',meeting:'BEP geliştirme birimi toplantı tutanağı taslağı'};
+ for(const [key,title] of Object.entries(titles))doc.add(new Option(title,key));
+ const edit=el('textarea');edit.rows=13;edit.style.cssText='width:100%;box-sizing:border-box;font:inherit;line-height:1.5';edit.setAttribute('aria-label','Belge metnini düzenleyin');
+ let snapshot='',dirty=false;
+ const get=()=>krPeriodData(ctx,code,from.value,to.value,localStorage);
+ const stamp=data=>JSON.stringify([doc.value,from.value,to.value,data]);
+ edit.oninput=()=>{dirty=true};
+ function preview(){
+   if(!from.value||!to.value||from.value>to.value){note.textContent='Geçerli başlangıç ve bitiş tarihi seçin.';return}
+   if(dirty&&!confirm('Yeni önizleme, metinde yaptığınız düzenlemeleri değiştirecek. Devam edilsin mi?'))return;
+   try{
+     const data=get(),mode=doc.value;
+     edit.value=krPeriodText(ctx,code,data,from.value,to.value,mode);snapshot=stamp(data);dirty=false;
+     note.textContent=(data.every(d=>!d.rows.length)?'Bu aralıkta kayıt bulunamadı. ':'')+'Metni indirmeden önce kontrol edin.';
+     out.replaceChildren(el('h3',titles[mode]),edit,btn('Word indir',()=>save(false)),btn('Yazdır / PDF',()=>save(true)));
+   }catch{note.textContent='Ölçümler okunamadı. Tarayıcı depolamasını ve kayıtları kontrol edin.'}
+ }
+ function save(print){
+   try{
+     if(lastCtx!==ctx||!root.isConnected||stamp(get())!==snapshot){note.textContent='Ölçüm, dönem veya belge türü değişti. Önizlemeyi yenileyin.';return}
+     if(!edit.value.trim()){note.textContent='Boş belge indirilemez.';return}
+     const title=titles[doc.value];
+     const html='<h1>'+title+'</h1>'+edit.value.split(/\r?\n/).map(line=>{
+       const tag=/^\d+\.\s/.test(line)?'h2':'p';
+       return '<'+tag+'>'+escHtml(line)+'</'+tag+'>';
+     }).join('');
+     if(print)window.KR_DOCX.exportPdf(title,html);
+     else window.KR_DOCX.downloadHtmlAsDocx('BEP-'+({family:'Veli',report:'Donem',meeting:'Toplanti'})[doc.value]+'-'+to.value+'.docx',title,html);
+   }catch{note.textContent='Belge hazırlanamadı. Kayıtları ve belge aracının yüklendiğini kontrol edin.'}
+ }
+ note.setAttribute('role','status');
+ options.append(doc,btn('Önizlemeyi hazırla',preview));panel.append(options,note,out);root.append(panel);
+}
 function krFollow(ctx){
  const root=document.getElementById('krFollow');
  if(!root)return;
@@ -8480,7 +8571,7 @@ function krFollow(ctx){
  if(root.hidden)return;
  const el=(tag,txt='')=>{const e=document.createElement(tag);e.textContent=txt;return e};
  const btn=(txt,fn)=>{const b=el('button',txt);b.type='button';b.className='btn';b.onclick=fn;return b};
- root.append(el('summary','Hedef izleme · Ölçüm, grafik ve sonraki adım'));
+ root.append(el('summary','Hedef izleme · Ölçüm, grafik ve dönem belgeleri'));
  const code=document.getElementById('bepCode').value.trim().toLocaleUpperCase('tr');
  if(!code){root.append(el('p','İzleme için öğrenciye özgü bir kod girip taslağı yeniden oluşturun.'));return}
  root.append(el('p',code+' · '+ctx.year+' · '+ctx.areaLabel),el('p','Yalnızca deneme sayısıyla ölçülebilen hedeflerde kullanın. Kayıtlar bu tarayıcıda kalır. Taslağı temizlemek ölçümleri silmez. Öğrenciler için ayrı kod kullanın.'));
@@ -8498,7 +8589,7 @@ function krFollow(ctx){
  const date=field('Gözlem tarihi','date','2000-01-01',today()),trials=field('Toplam fırsat','number',1,1000),solo=field('Bağımsız doğru','number',0,1000),help=field('İpucuyla doğru','number',0,1000),prompt=field('En yoğun ipucu','select'),limit=field('Bağımsız başarı ölçütü (%)','number',1,100);
  for(const v of ['Yok','Sözel','Görsel','Model','Diğer'])prompt.add(new Option(v,v));
  const target=()=>ctx.targets[+select.value];
- const key=()=> 'kr-bep-monitor-v1:'+JSON.stringify([code,ctx.year,ctx.gradeVal,ctx.areaLabel,target().name,target().tag]);
+ const key=()=>krMonitorKey(ctx,code,target());
  let rows=[],raw=null;
  const percent=r=>Math.round(1000*r.solo/r.trials)/10;
  const status=el('p');status.setAttribute('role','status');
@@ -8543,6 +8634,7 @@ function krFollow(ctx){
  }),btn('Bu hedefin ölçümlerini sil',()=>{
    if(rows.length&&confirm(code+' · '+target().name+' için '+rows.length+' ölçüm silinsin mi?')&&write([]))read();
  }));
+ krPeriodPanel(root,ctx,code,el,btn);
  select.onchange=read;root.append(select,desc,form,actions,msg,status,history);read();
 }
 
