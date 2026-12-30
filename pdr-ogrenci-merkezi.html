@@ -351,6 +351,19 @@
       .drawer-tabs .tab-btn { white-space: nowrap; flex-shrink: 0; }
       .btn { min-height: 40px; }
     }
+    #krQuick summary{cursor:pointer;overflow-wrap:anywhere}
+    #krQuick textarea{font:inherit;line-height:1.55;padding:10px;border:1px solid #c8b8c2;border-radius:10px;box-sizing:border-box;width:100%;resize:vertical}
+    #krPreview details{background:var(--paper);padding:10px;margin-top:10px;border-radius:10px}
+    #krPreview button{margin:6px 6px 6px 0}
+    #krQuick button[aria-pressed=true]{background:var(--plum);color:white}
+    @media (max-width: 540px){
+      #profileModal .drawer{box-sizing:border-box;max-height:94dvh}
+      #krQuick>div:first-of-type{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+      #krQuick :is(button,input,textarea),#krExtras select{min-width:0;max-width:100%;min-height:44px;white-space:normal}
+      #krQuick :is(input,textarea),#krExtras select{font-size:16px}
+      #kr-form{grid-column:1/-1}
+      #krExtras label{display:grid;margin-bottom:8px}
+    }
     @media (max-width: 480px) {
       body { font-size: 14px; }
       .drawer-head { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -965,18 +978,20 @@
         ...(rows.length&&rank(rows[0])>=40?['Bu hafta hızdan önce çözüm adımlarına odaklan. Gerekirse bir örneği öğretmeninle birlikte çöz.']:rows.length?['Önce çözümünü anlat, sonra farklı bir soru türünde aynı yöntemi dene.']:[]),
         'Bitirdiğin çalışmayı işaretle. Süre dolunca ara ver. Eksik kalanları ertesi günün üzerine ekleme.'];
       const focus=rows.slice(0,3);
+      const rotation=focus.length===2?[0,1,0,1,0]:[0,1,0,2,0];
       const attempts=new Map();
       for(let i=0;i<(holiday?12:7);i++){
         const d=new Date(start+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);
         const label=prettyDay(d.toISOString().slice(0,10))+' · ';
         if(i%7===5||i%7===6){lines.push(label+'Dinlenme · Açık havada vakit geçir veya sevdiğin bir etkinliği seç.');continue}
-        const r=focus[[0,1,0,2,0][i%7]%Math.max(1,focus.length)]||{};
-        const written=r.grade!=null&&(r.net==null||r.grade<60||(r.total>0&&r.grade<100*r.net/r.total));
+        const r=focus[rotation[i%7]]||focus[0]||{};
+        const slot=attempts.get(r.subject)||0;
+        const preferWritten=r.total>0?r.grade<=100*r.net/r.total:r.grade<60;
+        const written=r.grade!=null&&(r.net==null||(slot%2===0?preferWritten:!preferWritten));
         const target=short?3:5;
         const work=written?['Yazılıda takıldığın soruyu bul. İlk adımı kendi sözlerinle anlat.','Aynı konudan iki açık uçlu soruyu adım adım çöz.','Çözümünü örnek cevapla karşılaştır. Eksik adımı tamamla.']:
-          r.net!=null?['Denemeden bir yanlış ve bir boş soru seç. İstenenleri işaretle.','Çözümü kapatıp yeniden dene. Nerede takıldığını yaz.','Üç benzer soru çöz. Zorlandığını sona bırakıp geri dön.']:
+          r.net!=null?['Denemeden zorlandığın bir soru seç. İstenenleri işaretle.','Denemeden bir soruyu çözümü kapatarak yeniden dene. Nerede takıldığını yaz.','Üç benzer soru çöz. Zorlandığını sona bırakıp geri dön.']:
           ['Bir konuyu seçip bildiklerini deftere yaz.','Örnek bir soruyu kendi sözlerinle anlat.','İki benzer soru çöz. Öğretmenine soracağın bir noktayı yaz.'];
-        const slot=attempts.get(r.subject)||0;
         const activity=i%7===4?target+' yeni soruyu yardımsız çöz. Doğru sayını ve tekrar edeceğin adımı yaz.' :
           i===7?'İlk haftanın sorularından birini tekrar çöz. İlk denemenle karşılaştır.':work[slot%3];
         lines.push('□ '+label+(r.subject||'Seçtiğin ders')+' · '+minutes+' dk · '+activity);
@@ -1028,7 +1043,18 @@
       lines.splice(1,0,count+' bireysel görüşme · '+compared+' öğrencide karşılaştırılabilir ölçüm · '+watch+' öğrencide en az bir düşüş');
       downloadDocx('Sinif-'+month+'.docx','AYLIK SINIF GELİŞİM RAPORU',lines);
     }
+    const openDrafts=new Map();
+    function bindDraft(area,st,mode,source,part=''){
+      const key=JSON.stringify([st.id,mode,part,source]);
+      area.value=openDrafts.get(key)??source;
+      area.oninput=()=>{if(activeStudentId===st.id)openDrafts.set(key,area.value)};
+    }
+    function clearPreview(){
+      $('krPreview').replaceChildren();
+      for(const key of ['form','week','holiday','month'])$('kr-'+key).setAttribute('aria-pressed','false');
+    }
     function quickView(st,mode,meeting){
+      if(!st||st.id!==activeStudentId)return;
       const host=$('krQuick'),viewer=$('krPreview');
       host.open=true;
       const month=$('krMonth').value;
@@ -1038,8 +1064,9 @@
       if(mode==='form'&&!m){toast('Önce bireysel öğrenci görüşmesi kaydedin.');return}
       const draft=mode==='form'?formDraft(st,m):mode==='month'?monthText(st,month):makeSchedule(st,mode==='holiday');
       const area=document.createElement('textarea'),info=document.createElement('p');
-      area.rows=9;area.style.cssText='width:100%;box-sizing:border-box;line-height:1.5';area.setAttribute('aria-label',titles[mode]);area.value=draft;
-      info.textContent=titles[mode]+' · '+(mode==='form'?'ORGM başlıklarına göre düzenlenebilir taslak. Son üç bireysel kaydı kontrol edin.':mode==='month'?'Görüşme notları içerir. Kurum içi kullanım.':'Ders kayıtlarına göre öneri. Süreleri öğrenciyle düzenleyin.')+' Düzenlemeler yalnızca indirilen belgeye yansır.';
+      area.rows=9;area.style.cssText='width:100%;box-sizing:border-box;line-height:1.5';area.setAttribute('aria-label',titles[mode]);bindDraft(area,st,mode,draft,mode==='form'?m.id:mode==='month'?month:'');
+      clearPreview();$('kr-'+mode).setAttribute('aria-pressed','true');
+      info.textContent=titles[mode]+' · '+(mode==='form'?'ORGM başlıklarına göre düzenlenebilir taslak. Son üç bireysel kaydı kontrol edin.':mode==='month'?'Görüşme notları içerir. Kurum içi kullanım.':'Ders kayıtlarına göre öneri. Süreleri öğrenciyle düzenleyin.')+' Düzenlemeler dosya açıkken korunur. Kapatmadan önce Word olarak indirin.';
       viewer.replaceChildren(info,area,quickBtn('Word indir',()=>downloadDocx('PDR-'+mode+'.docx',titles[mode],area.value.split(/\r?\n/))));
       if(mode==='form'){
         const link=document.createElement('a');link.href='https://orgm.meb.gov.tr/meb_iys_dosyalar/2025_05/08131057_ogrencigorusmeformu.pdf';link.target='_blank';link.rel='noopener';link.textContent=' ORGM örnek formu';viewer.append(link);
@@ -1048,7 +1075,7 @@
     }
     $('classPeriod').value=dayTR().slice(0,7);
     $('classDownload').onclick=exportClass;
-    $('krMonth').onchange=()=>{$('krPreview').replaceChildren()};
+    $('krMonth').onchange=()=>{if($('kr-month').getAttribute('aria-pressed')==='true')$('kr-month').click()};
     $('mtType').onchange=()=>{$('krExtras').hidden=$('mtType').value!==individual};
     for(const mode of ['week','holiday','month','form']){
       $('kr-'+mode).onclick=()=>{const st=appState.students.find(v=>v.id===activeStudentId);if(st)quickView(st,mode)};
@@ -1056,8 +1083,8 @@
     function openProfile(studentId) {
       const st = appState.students.find(s => s.id === studentId);
       if (!st) return;
-      if(activeStudentId!==st.id){$('meetingForm').reset();$('mtType').onchange()}
-      $('krPreview').replaceChildren();$('krQuick').open=false;$('krMonth').value=dayTR().slice(0,7);
+      if(activeStudentId!==st.id){openDrafts.clear();$('meetingForm').reset();$('mtType').onchange()}
+      clearPreview();$('krQuick').open=false;$('krMonth').value=dayTR().slice(0,7);
       activeStudentId = st.id;
       $('pTitle').textContent = st.name;
       $('pSub').textContent = st.className + (st.schoolNo ? ' · Örnek No: ' + st.schoolNo : '') + ' · ' + st.grade + '. Sınıf';
@@ -1092,7 +1119,7 @@
         const i=appState.students.findIndex(x=>x.id===st.id);
         if(i!==-1)appState.students[i]=saved;
         if(activeStudentId===st.id){
-          $('krPreview').replaceChildren();
+          clearPreview();
           scores.warnings($('pAcademicWarnings'), scores.analyze(next));
           $('pPlanText').value='';if(st.studyPlan) $('pAcademicWarnings').append(document.createTextNode('Kaydedilmiş planı bu sonuçlarla yeniden oluşturabilirsiniz.'));
         }
@@ -1219,7 +1246,7 @@
         const updated = await Store.deleteMeeting(st.id, b.getAttribute('data-mtdel'));
         appState = await Store.load();
         if(activeStudentId!==st.id)return;
-        $('krPreview').replaceChildren();renderMeetingTimeline(updated);
+        openDrafts.clear();clearPreview();renderMeetingTimeline(updated);
         renderAll();
         toast('Görüşme kaydı silindi.');
       }));
@@ -1261,7 +1288,10 @@
 
     $('btnOpenManual').addEventListener('click', () => $('manualModal').classList.add('open'));
     $('btnCloseManual').addEventListener('click', () => $('manualModal').classList.remove('open'));
-    $('btnCloseProfile').addEventListener('click', () => $('profileModal').classList.remove('open'));
+    $('btnCloseProfile').addEventListener('click',()=>{
+      openDrafts.clear();clearPreview();$('profileModal').classList.remove('open');
+      activeStudentId=null;
+    });
     $('btnClosePreview').addEventListener('click', () => { $('importPreviewBox').style.display = 'none'; });
 
     document.querySelectorAll('[data-dtab]').forEach(btn => {
@@ -1814,7 +1844,7 @@
         quickView(st,'form',rec);
         const plan=document.createElement('details'),title=document.createElement('summary'),field=document.createElement('textarea');
         title.textContent='Hazır yarıyıl planı · Düzenle ve indir';title.style.cursor='pointer';
-        field.value=makeSchedule(st,true);field.rows=9;field.style.width='100%';field.setAttribute('aria-label','Yarıyıl planı');
+        bindDraft(field,st,'holiday',makeSchedule(st,true));field.rows=9;field.style.width='100%';field.setAttribute('aria-label','Yarıyıl planı');
         plan.append(title,field,quickBtn('Yarıyıl planını indir',()=>downloadDocx('Yariyil.docx','Yarıyıl çalışma planı',field.value.split(/\r?\n/))));
         $('krPreview').prepend(plan);
       }
