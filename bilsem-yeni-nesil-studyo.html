@@ -183,7 +183,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <span id="qBadgeCat" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">Matris</span>
               <span id="qBadgeGrade" class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">1–2. Sınıf</span>
-              <span id="qProgress" class="text-xs font-semibold text-slate-500">Soru 1 / 120</span>
+              <span id="qProgress" class="text-xs font-semibold text-slate-500">Soru 1 / 500</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" id="btnSpeak" class="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
@@ -209,6 +209,7 @@
           </div>
 
           <!-- Prompt Text -->
+          <div class="mb-3 flex flex-wrap gap-2"><button type="button" id="krFresh" class="rounded-lg bg-teal-100 px-3 py-2 text-xs font-bold text-teal-900">Yeni 380 sorudan başla</button><button type="button" id="krUnseen" class="rounded-lg bg-indigo-100 px-3 py-2 text-xs font-bold text-indigo-900">Çözmediğim soruya geç</button></div>
           <h2 id="qTitle" class="mb-3 text-base sm:text-lg font-bold text-slate-900 leading-snug"></h2>
 
           <!-- Memory / Audio Special Controls -->
@@ -261,7 +262,7 @@
             <div class="mt-3">
               <div class="flex justify-between text-xs font-semibold text-slate-700">
                 <span>Çözülen Soru</span>
-                <span id="dailySolvedText">0 / 120</span>
+                <span id="dailySolvedText">0 / 500</span>
               </div>
               <div class="mt-1.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
                 <div id="dailyProgressBar" class="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-300" style="width: 0%"></div>
@@ -1024,6 +1025,119 @@
         }
       }
       extendVisualBank(QUESTIONS);
+      function practice500(bank){
+        const glyph=['●','▲','■','◆','★','⬟'],names=['daire','üçgen','kare','eşkenar dörtgen','yıldız','beşgen'];
+        const grid=(arr,w,size=32)=>'<div style="display:grid;gap:2px;grid-template-columns:repeat('+w+','+size+'px);width:max-content;margin:auto">'+arr.map(v=>'<span style="background:'+(v==='■'?'#115e59':v==='?'?'#fde68a':'#e0e7ff')+';color:'+(v==='■'?'white':'#1e293b')+';border-radius:5px;display:grid;place-items:center;height:'+size+'px;font-size:'+Math.floor(size*.65)+'px">'+v+'</span>').join('')+'</div>';
+        const display=v=>'<div style="font:bold clamp(16px,4vw,23px) sans-serif;text-align:center;line-height:1.75;color:#164e63">'+v+'</div>';
+        const range=n=>Array.from({length:n},(_,k)=>k);
+        const pos=k=>(1+Math.floor(k/3))+'. satır '+(k%3+1)+'. sütun';
+        const mask=(m,size)=>grid(range(9).map(k=>m&(1<<k)?'■':''),3,size);
+        const pack=(a,b)=>'<div style="display:flex;align-items:center;gap:10px">'+a+b+'</div>';
+        const seen=new Set();
+        for(let i=0;i<38;i++){
+          for(let family=0;family<10;family++){
+            let seed=(1009+i*1777+family*7919)>>>0;
+            const rnd=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed*n/4294967296)};
+            const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=rnd(k+1);[a[k],a[j]]=[a[j],a[k]]}return a};
+            const g=1+(i+family)%3;
+            for(let attempt=0;attempt<100;attempt++){
+              let cat='Matris',title,visual,key,pool,hint,solution,coach,draw=display,label=String,extra={};
+              const a=shuffle(range(5)),sym=x=>glyph[x],tiles=m=>mask(m,22),tileName=m=>range(9).filter(k=>m&(1<<k)).length+' kare';
+              if(family===0){
+                const n=2+g,unit=range(n).map(()=>rnd(5));if(new Set(unit).size<2)continue;
+                const target=rnd(n)+n,seq=range(2*n+1).map(k=>unit[k%n]);
+                title='İlk '+n+' şekil aynı sırayla tekrarlanıyor. Hangi şekil eksik?';
+                visual=grid(seq.map((v,k)=>k===target?'?':sym(v)),seq.length,23);key=seq[target];pool=range(5);draw=v=>display(sym(v));label=v=>names[v];
+                hint='İlk grubu parmağınla kapatıp ikinci grupla karşılaştır.';
+                solution=unit.map(sym).join(' ')+' grubu tekrarlanır. Boşluğun gruptaki sırası '+(target%n+1)+'. Bu yüzden '+names[key]+' gelir.';
+                coach='Diziyi iki adım daha uzatabilir misin?';
+              }else if(family===1){
+                const p=1+rnd(510),axis=i%2,flip=k=>axis?8-k:Math.floor(k/3)*3+2-k%3;
+                const transform=fn=>range(9).reduce((s,k)=>s|(((p>>k)&1)<<fn(k)),0);
+                key=transform(flip);pool=[p,key,transform(k=>6-3*(k%3)+Math.floor(k/3)),transform(k=>6-3*Math.floor(k/3)+k%3)];
+                if(new Set(pool).size<4)continue;
+                cat='Simetri';title=axis?'Kartı yarım tur döndürürsen hangi görüntü oluşur?':'Kartın sağ kenarına ayna koyarsan yansıma nasıl olur?';
+                visual=mask(p,40);draw=tiles;label=tileName;
+                hint=axis?'Üst ve alt, sağ ve sol yer değiştirir.':'Satırlar sabit kalır. Her satırı tersten oku.';
+                solution=(axis?'Yarım turda karşı köşeler yer değiştirir.':'Aynada birinci ve üçüncü sütun yer değiştirir.')+' Boyalı yerler '+range(9).filter(k=>key&(1<<k)).map(pos).join(', ')+'.';
+                coach='Hangi kutu hep aynı yerde kalır?';
+              }else if(family===2){
+                const p=rnd(510)+1,b=rnd(510)+1,common=p&b,union=p|b,diff=p^b;
+                key=[union,common,diff][g-1];pool=[p,b,common,union,diff];if(new Set(pool).size!==5||!common)continue;
+                cat='Parça-Bütün';title=['İki karttan en az birinde boyalı olan bütün kutuları bul.','Yalnız iki kartta da boyalı olan kutular kalsın.','Yalnız tek kartta boyalı olan kutular kalsın. Ortak olanları sil.'][g-1];
+                visual=pack(mask(p,30),mask(b,30));draw=tiles;label=tileName;
+                hint='İki kartın aynı konumdaki kutularını karşılaştır.';
+                solution='Kuralı her kutuya ayrı uygula. Kalacak kutular '+range(9).filter(k=>key&(1<<k)).map(pos).join(', ')+'.';
+                coach='Bir kutuyu seçip neden kaldığını ya da silindiğini söyle.';
+              }else if(family===3){
+                cat='Hafıza';const loc=shuffle(range(9)).slice(0,g+2);key=loc[0];pool=range(9);
+                title='Kartı incele. Kapanınca '+names[a[0]]+' şeklinin yerini göster.';
+                visual=grid(range(9).map(k=>loc.includes(k)?sym(a[loc.indexOf(k)]):''),3,42);
+                extra={memorySeconds:4+g,hiddenVisual:grid(range(9).map(()=>''),3,42)};
+                draw=k=>grid(range(9).map(j=>k===j?'●':''),3,21);label=pos;
+                hint='Önce satırı, sonra sütunu hatırla.';solution=names[a[0]]+' için yer '+pos(key)+'. Satırlar yukarıdan, sütunlar soldan sayılır.';coach='Konumu hatırlamak için hangi şekli komşu olarak seçtin?';
+              }else if(family===4){
+                cat='Şifreleme';const order=shuffle(range(5)),code=a.slice(0,g+1),encode=seq=>seq.map(x=>order[x]+1).join('');
+                title='Anahtara göre alt sıranın sayı karşılığı hangisidir?';
+                visual=display(range(5).map(k=>sym(k)+'='+ (order[k]+1)).join('　')+'<br>'+code.map(sym).join('　'));
+                key=encode(code);pool=[key,encode(code.slice().reverse()),encode(code.map(x=>(x+1)%5)),encode(code.map(x=>(x+4)%5)),encode(code.map(x=>(x+2)%5))];
+                hint='Her şeklin sayısını soldan sağa yaz.';solution=code.map(k=>names[k]+' → '+(order[k]+1)).join(', ')+'. Sıra '+key+'.';coach='Şifreyi tersten okursan ilk şekil hangisi olur?';
+              }else if(family===5){
+                const total=5+rnd(4+g*4),x=1+rnd(total-2),y=1+rnd(total-2);
+                cat='Şifreleme';title='Her satırın toplamı aynı. Soru işareti hangi sayı?';
+                const z=1+rnd(total-1);key=total-z;
+                visual=grid([x,'+',total-x,y,'+',total-y,z,'+','?'],3,40);
+                hint='Önce tamamlanmış bir satırı topla.';solution=x+' + '+(total-x)+' = '+total+'. Son satırda '+total+' − '+z+' = '+key+'.';coach='Aynı toplamı başka hangi iki sayıyla elde edebilirsin?';
+              }else if(family===6){
+                cat='Gölge';const heights=range(3).map(()=>range(3).map(()=>rnd(g+2)));if(heights.flat().every(v=>!v))continue;
+                const maxima=range(3).map(j=>Math.max(...heights.map(r=>r[j])));if(!maxima.every(Boolean))continue;
+                title='Üstten görünüşte sayılar küp yüksekliklerini gösteriyor. Okların yönünden bakınca hangi görünüş oluşur?';
+                visual='<div>'+grid(heights.flat(),3,34)+display('↑　↑　↑')+'</div>';
+                key=maxima.join('');pool=[key,...maxima.map((v,k)=>maxima.map((u,j)=>j===k?u-1:u).join(''))];
+                draw=v=>grid(range(12).map(j=>4-Math.floor(j/3)<=Number(v[j%3])?'■':''),3,17);label=v=>v.split('').join(' · ');
+                hint='Her sütunda en büyük sayıyı işaretle.';solution='Soldan sağa sütunların en büyük değerleri '+maxima.join(', ')+'. Arkadaki kısa yığınlar görünüşü değiştirmez.';coach='Hangi yığına bir küp eklemek görünüşü değiştirir?';
+              }else if(family===7){
+                const set=range(16).map(()=>rnd(g+2)),target=rnd(g+2);
+                key=set.filter(x=>x===target).length;if(key<2)continue;
+                title='Tabloda kaç tane '+names[target]+' var?';
+                visual=grid(set.map(sym),4,33);
+                hint='Satır satır ilerle. Saydığın satıra geri dönme.';
+                solution='Satırlardaki sayılar '+range(4).map(j=>set.slice(j*4,j*4+4).filter(k=>k===target).length).join(' + ')+' = '+key+'.';coach='Aynı sayıyı sütunlardan giderek bulabilir misin?';
+              }else if(family===8){
+                const s=a.slice(0,3),p=rnd(9),step=rnd(2)+1;
+                const values=range(9).map(k=>s[(k%3+step*Math.floor(k/3))%3]);
+                title='Her satır ve sütunda aynı üç şekil birer kez yer alıyor. Eksik olanı bul.';
+                visual=grid(values.map((v,k)=>k===p?'?':sym(v)),3,40);key=values[p];pool=range(5);
+                draw=v=>display(sym(v));label=v=>names[v];hint='Tam satırdaki üç şekli say. Eksik satırda hangisi yok?';
+                solution='Kullanılan şekiller '+s.map(v=>names[v]).join(', ')+'. Hem eksik satır hem eksik sütun için gereken şekil '+names[key]+'.';coach='Başka bir hücreyi kapatıp aynı kuralı dene.';
+              }else{
+                const p=1+rnd(510);cat='Parça-Bütün';
+                if(g===1){title='Kaç kutu boş?';key=range(9).filter(k=>!(p&(1<<k))).length;hint='Dokuz kutudan boyalı olanları çıkar.';solution='9 − '+(9-key)+' = '+key+' boş kutu.'}
+                else{
+                  title='Boyalı karelerin açıkta kalan birim kenarları toplam kaç tane? Ortak kenarları sayma.';
+                  const live=range(9).filter(k=>p&(1<<k)),touch=live.filter(k=>k%3!==2&&live.includes(k+1)).length+live.filter(k=>live.includes(k+3)).length;
+                  key=4*live.length-2*touch;hint='Her karede dört kenar var. Her ortak kenar iki kez sayıldı.';solution=live.length+' kare ve '+touch+' ortak kenar var. '+live.length+' × 4 − '+touch+' × 2 = '+key+'.';
+                }
+                visual=mask(p,40);coach='Bir kareyi başka yere taşırsan sonuç değişir mi?';
+              }
+              const signature=title+'|'+visual;
+              if(seen.has(signature))continue;
+              if(!pool)pool=[key,key+1,key+2,key>0?key-1:key+3,key+3];
+              const distractors=shuffle([...new Set(pool)].filter(v=>v!==key)).slice(0,3);
+              if(distractors.length!==3)continue;
+              const correct=(i+family*3+Math.floor(i/5))%4;
+              distractors.splice(correct,0,key);
+              const options=distractors.map((v,j)=>({label:'ABCD'[j],html:draw(v),text:label(v)}));
+              if(new Set(options.map(o=>o.html)).size!==4)continue;
+              seen.add(signature);
+              bank.push({id:'atlas-'+family+'-'+i,category:cat,grades:[String(g)],gradeLabel:g+'. Sınıf',title,visual,options,correct,hint,solution,coach,...extra});
+              break;
+            }
+          }
+        }
+      }
+      practice500(QUESTIONS);
+
       const ALL_CATS = ['Matris', 'Simetri', 'Küp', 'Hafıza', 'Şifreleme', 'Gölge', 'İşitsel', 'Parça-Bütün'];
       const state = {
         stars: 40,
@@ -1171,6 +1285,7 @@
       // ==================== RENDER QUESTION ====================
       function renderQuestion() {
         clearInterval(state.memoryTimer);
+        document.getElementById('qOptions').style.display='';
         const list = getFilteredQuestions();
         if (list.length === 0) {
           document.getElementById('qTitle').textContent = 'Bu filtreye uygun soru bulunamadı. Filtreyi "Tümü" yapabilirsiniz.';
@@ -1205,6 +1320,7 @@
             <button type="button" id="btnReplayMem" class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 hover:bg-blue-100">🔄 Tekrar Göster</button>
           `;
           const runMem = () => {
+            document.getElementById('qOptions').style.display='none';
             clearInterval(state.memoryTimer);
             left = q.memorySeconds;
             visualEl.innerHTML = q.visual;
@@ -1218,6 +1334,7 @@
               } else {
                 clearInterval(state.memoryTimer);
                 visualEl.innerHTML = q.hiddenVisual;
+                document.getElementById('qOptions').style.display='';
                 if (el) el.textContent = '🙈 Kart kapandı! Şimdi doğru şıkkı seç.';
               }
             }, 1000);
@@ -1534,6 +1651,16 @@
         renderQuestion();
       });
 
+      function krJump(fresh){
+        const list=getFilteredQuestions();
+        const match=q=>!fresh||q.id.startsWith('atlas-');
+        let i=list.findIndex(q=>match(q)&&!state.answers[q.id]);
+        if(i<0&&fresh)i=list.findIndex(match);
+        if(i<0){showToast(fresh?'Bu filtrede yeni seri yok. Tüm alanları seçebilirsin.':'Bu seçimde çözülmemiş soru kalmadı.');return}
+        state.currentIndex=i;renderQuestion();
+      }
+      document.getElementById('krFresh').onclick=()=>krJump(true);
+      document.getElementById('krUnseen').onclick=()=>krJump(false);
       document.getElementById('btnNextQ').addEventListener('click', () => {
         state.currentIndex++;
         renderQuestion();
