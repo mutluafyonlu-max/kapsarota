@@ -33,7 +33,7 @@
   }
   </script>
   <script src="kr-student-code.js"></script>
-<script src="kr-pdr-store.js?v=code32a"></script>
+<script src="kr-pdr-store.js?v=aylik360"></script>
   <script src="kr-pdr-cloud.js?v=code32a"></script>
   <script src="kr-calisma-uyarilari.js?v=1"></script>
   <style>
@@ -473,6 +473,7 @@
         <p>Acil işaretli, orta veya yüksek düzeydeki kayıtlar ve değerlendirme bekleyen gözlemler. Tarihsiz eski sınıflamaları ayrıca inceleyin.</p>
       </section>
       <div class="tabs" id="classTabs"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><label>Rapor ayı <input type="month" id="classPeriod"></label><button class="btn sm sec" type="button" id="classDownload">Seçili sınıfın gelişim raporu · Word</button></div>
 
       <div class="filters">
         <input type="search" id="searchInput" class="input grow" placeholder="Kod, örnek no, şube veya etiket ara..."  aria-label="Kod, örnek no, şube veya etiket ara..." />
@@ -557,6 +558,15 @@
         <button type="button" class="btn sm ghost" id="btnCloseProfile">Kapat</button>
       </div>
 
+      <details id="krQuick" style="padding:12px;background:#f7f4fc;border-radius:12px;margin-bottom:12px">
+        <summary style="cursor:pointer;font-weight:750;color:var(--plum)">Hızlı hazırlık · Görüşme, rapor ve ders planı</summary>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px">
+        <button type="button" class="btn sm sec" id="kr-week">Haftalık plan</button>
+        <button type="button" class="btn sm sec" id="kr-holiday">Yarıyıl planı</button>
+        <button type="button" class="btn sm sec" id="kr-form">Görüşme formu</button>
+        <input type="month" aria-label="Gelişim raporu ayı" id="krMonth">
+        <button type="button" class="btn sm sec" id="kr-month">Aylık gelişim</button></div>
+        <div id="krPreview"></div></details>
       <div class="drawer-tabs">
         <button type="button" class="tab-btn active" data-dtab="risk">1. Risk &amp; Genel Profil</button>
         <button type="button" class="tab-btn" data-dtab="kazanim">2. Kazanım &amp; Çalışma Programı</button>
@@ -658,6 +668,8 @@
             <input type="text" id="mtParticipant" class="input" placeholder="Katılımcı / Veli Adı (ör. Anne - Ayşe Hanım)"  aria-label="Katılımcı / Veli Adı (ör. Anne - Ayşe Hanım)" />
             <input type="date" id="mtNextDate" class="input" title="Sonraki Takip Tarihi" />
           </div>
+          <div id="krExtras" hidden><label>Başvuru <select id="krRequest"><option value="">Seçiniz</option><option>Öğrenci</option><option>Veli</option><option>Öğretmen</option><option>Okul yönetimi</option><option>Arkadaş</option><option>Diğer</option></select></label>
+          <label>Çalışma <select id="krService"><option value="">Seçiniz</option><option>Eğitsel rehberlik</option><option>Kişisel rehberlik</option><option>Mesleki rehberlik</option><option>Bireysel psikolojik danışma</option></select></label></div>
           <input type="text" id="mtTopic" class="input" style="width:100%;margin-bottom:8px;" placeholder="Görüşme Konusu" required  aria-label="Görüşme Konusu" />
           <textarea id="mtDecisions" rows="2" style="width:100%;margin-bottom:8px;" placeholder="Alınan Kararlar ve Eylem Adımları" aria-label="Alınan Kararlar ve Eylem Adımları"></textarea>
           <button type="submit" class="btn sm">Görüşmeyi Kaydet</button>
@@ -921,9 +933,131 @@
       });
     }
 
+    const individual='Bireysel Öğrenci Görüşmesi';
+    const dayTR=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+    const prettyDay=d=>d?d.split('-').reverse().join('.'):'—';
+    const quickBtn=(text,run)=>{
+      const b=document.createElement('button');b.type='button';b.className='btn sm sec';b.textContent=text;b.onclick=run;return b;
+    };
+    function individualList(st){
+      return (st.meetings||[]).filter(m=>m.type===individual).reverse().sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||'').localeCompare(b.createdAt||''));
+    }
+    function formDraft(st,m){
+      const list=individualList(st),n=list.findIndex(v=>v.id===m.id)+1;
+      const recent=list.slice(Math.max(0,n-3),n);
+      return ['Öğrenci kodu · '+st.name,'Adı soyadı · …………………………    Cinsiyeti · ………    Doğum tarihi · ……………',
+        'Okul numarası · '+(st.schoolNo||'…………')+'    Okulu · …………………………',
+        'Sınıfı · '+st.className+'    Sınıf rehber öğretmeni · …………………………','Görüşme sayısı · '+n,
+        'Başvurma şekli · '+(m.requestBy||'…………'),'Görüşme konusu · '+m.topic,'Yapılan çalışma · '+(m.service||'…………'),
+        'ÇALIŞMANIN ÖZETİ',...Array.from({length:3},(_,i)=>{
+          const r=recent[i];return r? (n-recent.length+i+1)+'. görüşme · '+prettyDay(r.date)+' · '+r.topic+'\n'+(r.decisions||'…………'):'İzleme tarihi ve özeti · …………………………';
+        }),'SONUÇ VE ÖNERİ · '+(m.decisions||'…………'),'Kullanılan ölçme araçları ve ek bilgiler · …………………………',
+        'Sonraki takip · '+prettyDay(m.nextDate),'Varsa yönlendirildiği kurum · …………………………','Ad soyad, unvan ve imza · …………………………'].join('\n');
+    }
+    function makeSchedule(st,holiday){
+      const rows=Store.normalizeAcademicScores(st.academicScores).filter(r=>r.grade!=null||r.net!=null);
+      const rank=r=>Math.max(r.grade==null?0:100-r.grade,r.total>0&&r.net!=null?100*(1-r.net/r.total):0,r.goal!=null&&r.net!=null&&r.net<r.goal?25:0);
+      rows.sort((a,b)=>rank(b)-rank(a));
+      const short=st.grade<=5, minutes=short?15:st.grade<=7?20:25;
+      const start=holiday?'2027-01-25':dayTR();
+      const lines=[st.name+' · '+st.className+' · '+(holiday?'Yarıyıl tatili · 25 Ocak – 5 Şubat 2027':'Haftalık çalışma programı'),
+        rows.length?'Öncelikli dersler · '+rows.slice(0,3).map(r=>r.subject).join(', '):'Ders sonucu girilmedi. Bu örnek planda çalışacağın dersi kendin seç.',
+        ...(rows.length&&rank(rows[0])>=40?['Bu hafta hızdan önce çözüm adımlarına odaklan. Gerekirse bir örneği öğretmeninle birlikte çöz.']:rows.length?['Önce çözümünü anlat, sonra farklı bir soru türünde aynı yöntemi dene.']:[]),
+        'Bitirdiğin çalışmayı işaretle. Süre dolunca ara ver. Eksik kalanları ertesi günün üzerine ekleme.'];
+      const focus=rows.slice(0,3);
+      const attempts=new Map();
+      for(let i=0;i<(holiday?12:7);i++){
+        const d=new Date(start+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+i);
+        const label=prettyDay(d.toISOString().slice(0,10))+' · ';
+        if(i%7===5||i%7===6){lines.push(label+'Dinlenme · Açık havada vakit geçir veya sevdiğin bir etkinliği seç.');continue}
+        const r=focus[[0,1,0,2,0][i%7]%Math.max(1,focus.length)]||{};
+        const written=r.grade!=null&&(r.net==null||r.grade<60||(r.total>0&&r.grade<100*r.net/r.total));
+        const target=short?3:5;
+        const work=written?['Yazılıda takıldığın soruyu bul. İlk adımı kendi sözlerinle anlat.','Aynı konudan iki açık uçlu soruyu adım adım çöz.','Çözümünü örnek cevapla karşılaştır. Eksik adımı tamamla.']:
+          r.net!=null?['Denemeden bir yanlış ve bir boş soru seç. İstenenleri işaretle.','Çözümü kapatıp yeniden dene. Nerede takıldığını yaz.','Üç benzer soru çöz. Zorlandığını sona bırakıp geri dön.']:
+          ['Bir konuyu seçip bildiklerini deftere yaz.','Örnek bir soruyu kendi sözlerinle anlat.','İki benzer soru çöz. Öğretmenine soracağın bir noktayı yaz.'];
+        const slot=attempts.get(r.subject)||0;
+        const activity=i%7===4?target+' yeni soruyu yardımsız çöz. Doğru sayını ve tekrar edeceğin adımı yaz.' :
+          i===7?'İlk haftanın sorularından birini tekrar çöz. İlk denemenle karşılaştır.':work[slot%3];
+        lines.push('□ '+label+(r.subject||'Seçtiğin ders')+' · '+minutes+' dk · '+activity);
+        attempts.set(r.subject,slot+1);
+      }
+      lines.push('Dönüşte paylaşacağım bir başarı · ………………','Birlikte incelemek istediğim soru · ………………');
+      return lines.join('\n');
+    }
+    function monthlyData(st,month){
+      const meetings=individualList(st).filter(m=>m.date.slice(0,7)===month);
+      const entries=(st.scoreDays||[]).filter(e=>e.date.startsWith(month+'-')).sort((a,b)=>a.date.localeCompare(b.date));
+      const changes=[];
+      const subjects=new Set(entries.flatMap(e=>e.rows.map(v=>v.subject)));
+      for(const subject of subjects){
+        const points=entries.flatMap(e=>e.rows.filter(v=>v.subject===subject).map(v=>({...v,date:e.date})));
+        for(const k of ['grade','net']){
+          const arr=points.filter(r=>Number.isFinite(r[k]));
+          const first=arr[0],last=arr.at(-1);
+          if(!last)continue;
+          const compare=arr.length>1&&(k==='grade'||(last.total>0&&last.total===first.total));
+          changes.push({delta:compare?last[k]-first[k]:null,line:subject+' · '+(k==='grade'?'Yazılı':'Net')+' · '+(compare?prettyDay(first.date)+' '+first[k]+' → ':'')+prettyDay(last.date)+' '+last[k]+(compare?'':' · Karşılaştırma yok')});
+        }
+      }
+      return {meetings,changes};
+    }
+    function monthText(st,month){
+      const {meetings,changes}=monthlyData(st,month);
+      const down=changes.filter(c=>c.delta<0),up=changes.filter(c=>c.delta>0);
+      return [st.name+' · '+st.className+' · '+month,'Bireysel görüşme sayısı · '+meetings.length,
+        ...meetings.map(m=>prettyDay(m.date)+' · '+m.topic+' · '+(m.decisions||'Karar girilmedi')),
+        'Akademik gelişim · Kayıt tarihine göre',...changes.map(c=>c.line),
+        ...(!changes.length?['Bu ay için tarihli ders ölçümü yok.']:[]),
+        'Değerlendirme · '+up.length+' göstergede artış, '+down.length+' göstergede düşüş.',
+        down.length?'Sonraki görüşmede bir soruyu birlikte inceleyin · '+down[0].line:up.length?'İşe yarayan yöntemi öğrenciyle belirleyin ve başka bir konuya uygulayın.':'İki farklı günde benzer sorularla kısa bir kontrol yapın.',
+        'İzleme tarihi · '+prettyDay(meetings.at(-1)?.nextDate)].join('\n');
+    }
+    function exportClass(){
+      const month=$('classPeriod').value;
+      const list=appState.students.filter(s=>selectedClass==='ALL'||s.className===selectedClass);
+      if(!month||!list.length)return toast('Ay ve kayıtlı bir sınıf seçin.');
+      const lines=[(selectedClass==='ALL'?'Tüm sınıflar':selectedClass)+' · '+month+' · '+list.length+' öğrenci','Tarihler ölçümün dosyaya kaydedildiği güne aittir.'];
+      let count=0,compared=0,watch=0;
+      for(const st of list){
+        const {meetings,changes}=monthlyData(st,month);
+        const lower=changes.filter(c=>c.delta<0),higher=changes.filter(c=>c.delta>0);
+        count+=meetings.length;if(changes.some(c=>c.delta!=null))compared++;if(lower.length)watch++;
+        lines.push(st.className+' · '+st.name+' · '+meetings.length+' görüşme · '+(changes.some(c=>c.delta!=null)?higher.length+' artış, '+lower.length+' düşüş':'Karşılaştırma yok'),...lower.map(v=>v.line));
+      }
+      lines.splice(1,0,count+' bireysel görüşme · '+compared+' öğrencide karşılaştırılabilir ölçüm · '+watch+' öğrencide en az bir düşüş');
+      downloadDocx('Sinif-'+month+'.docx','AYLIK SINIF GELİŞİM RAPORU',lines);
+    }
+    function quickView(st,mode,meeting){
+      const host=$('krQuick'),viewer=$('krPreview');
+      host.open=true;
+      const month=$('krMonth').value;
+      if(mode==='month'&&!month)return toast('Bir ay seçin.');
+      const m=meeting||individualList(st).at(-1);
+      const titles={form:'Öğrenci görüşme formu',month:'Aylık bireysel gelişim raporu',week:'Haftalık ders planı',holiday:'Yarıyıl çalışma planı'};
+      if(mode==='form'&&!m){toast('Önce bireysel öğrenci görüşmesi kaydedin.');return}
+      const draft=mode==='form'?formDraft(st,m):mode==='month'?monthText(st,month):makeSchedule(st,mode==='holiday');
+      const area=document.createElement('textarea'),info=document.createElement('p');
+      area.rows=9;area.style.cssText='width:100%;box-sizing:border-box;line-height:1.5';area.setAttribute('aria-label',titles[mode]);area.value=draft;
+      info.textContent=titles[mode]+' · '+(mode==='form'?'ORGM başlıklarına göre düzenlenebilir taslak. Son üç bireysel kaydı kontrol edin.':mode==='month'?'Görüşme notları içerir. Kurum içi kullanım.':'Ders kayıtlarına göre öneri. Süreleri öğrenciyle düzenleyin.')+' Düzenlemeler yalnızca indirilen belgeye yansır.';
+      viewer.replaceChildren(info,area,quickBtn('Word indir',()=>downloadDocx('PDR-'+mode+'.docx',titles[mode],area.value.split(/\r?\n/))));
+      if(mode==='form'){
+        const link=document.createElement('a');link.href='https://orgm.meb.gov.tr/meb_iys_dosyalar/2025_05/08131057_ogrencigorusmeformu.pdf';link.target='_blank';link.rel='noopener';link.textContent=' ORGM örnek formu';viewer.append(link);
+      }
+      host.scrollIntoView({block:'nearest'});
+    }
+    $('classPeriod').value=dayTR().slice(0,7);
+    $('classDownload').onclick=exportClass;
+    $('krMonth').onchange=()=>{$('krPreview').replaceChildren()};
+    $('mtType').onchange=()=>{$('krExtras').hidden=$('mtType').value!==individual};
+    for(const mode of ['week','holiday','month','form']){
+      $('kr-'+mode).onclick=()=>{const st=appState.students.find(v=>v.id===activeStudentId);if(st)quickView(st,mode)};
+    }
     function openProfile(studentId) {
       const st = appState.students.find(s => s.id === studentId);
       if (!st) return;
+      if(activeStudentId!==st.id){$('meetingForm').reset();$('mtType').onchange()}
+      $('krPreview').replaceChildren();$('krQuick').open=false;$('krMonth').value=dayTR().slice(0,7);
       activeStudentId = st.id;
       $('pTitle').textContent = st.name;
       $('pSub').textContent = st.className + (st.schoolNo ? ' · Örnek No: ' + st.schoolNo : '') + ' · ' + st.grade + '. Sınıf';
@@ -958,12 +1092,13 @@
         const i=appState.students.findIndex(x=>x.id===st.id);
         if(i!==-1)appState.students[i]=saved;
         if(activeStudentId===st.id){
+          $('krPreview').replaceChildren();
           scores.warnings($('pAcademicWarnings'), scores.analyze(next));
           $('pPlanText').value='';if(st.studyPlan) $('pAcademicWarnings').append(document.createTextNode('Kaydedilmiş planı bu sonuçlarla yeniden oluşturabilirsiniz.'));
         }
         return true;
       });
-      $('mtDate').value = new Date().toISOString().slice(0, 10);
+      $('mtDate').value = dayTR();
 
       renderProfileRiskTags(st);
       initGradeSelectors(st);
@@ -1051,7 +1186,7 @@
           '<div style="font-weight:700;margin-bottom:4px;">' + esc(m.topic) + '</div>' +
           '<div style="font-size:13px;color:var(--muted);margin-bottom:8px;">' + esc(m.decisions || '') + '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-            '<button type="button" class="btn sm sec" data-mtdocx="' + esc(m.id) + '">Veli Görüşme Tutanağı (.docx)</button>' +
+            '<button type="button" class="btn sm sec" data-mtdocx="' + esc(m.id) + '">' + (m.type===individual?'Öğrenci görüşme formu':'Görüşme tutanağı (.docx)') + '</button>' +
             '<button type="button" class="btn sm ghost" data-mtwa="' + esc(m.id) + '">Görüşme daveti Kopyala</button>' +
             '<button type="button" class="btn sm danger" data-mtdel="' + esc(m.id) + '">Sil</button>' +
           '</div>' +
@@ -1061,6 +1196,7 @@
       box.querySelectorAll('[data-mtdocx]').forEach(b => b.addEventListener('click', () => {
         const m = (st.meetings || []).find(x => x.id === b.getAttribute('data-mtdocx'));
         if (!m) return;
+        if(m.type===individual){quickView(st,'form',m);return}
         downloadDocx('Veli_Gorusme_Tutanagi_' + st.name.replace(/\s+/g, '_') + '.docx', 'VELİ / PDR GÖRÜŞME TUTANAĞI', [
           'Öğrenci kodu: ' + st.name + '   |   Şube: ' + st.className + (st.schoolNo ? '   |   Örnek No: ' + st.schoolNo : ''),
           'Görüşme Türü: ' + m.type + '   |   Tarih: ' + m.date,
@@ -1082,7 +1218,8 @@
       box.querySelectorAll('[data-mtdel]').forEach(b => b.addEventListener('click', async () => {
         const updated = await Store.deleteMeeting(st.id, b.getAttribute('data-mtdel'));
         appState = await Store.load();
-        renderMeetingTimeline(updated);
+        if(activeStudentId!==st.id)return;
+        $('krPreview').replaceChildren();renderMeetingTimeline(updated);
         renderAll();
         toast('Görüşme kaydı silindi.');
       }));
@@ -1655,7 +1792,10 @@
     $('meetingForm').addEventListener('submit', async e => {
       e.preventDefault();
       if (!activeStudentId) return;
-      await Store.addMeeting(activeStudentId, {
+      const targetId=activeStudentId;
+      const rec=await Store.addMeeting(targetId, {
+        requestBy:$('mtType').value===individual?$('krRequest').value:'',
+        service:$('mtType').value===individual?$('krService').value:'',
         type: $('mtType').value,
         date: $('mtDate').value,
         participant: $('mtParticipant').value,
@@ -1665,10 +1805,19 @@
       });
       appState = await Store.load();
       const st = appState.students.find(s => s.id === activeStudentId);
-      e.target.reset();
-      $('mtDate').value = new Date().toISOString().slice(0, 10);
+      if(!rec||targetId!==activeStudentId||!st)return;
+      e.target.reset();$('mtType').onchange();
+      $('mtDate').value = dayTR();
       renderMeetingTimeline(st);
       renderAll();
+      if(rec.type===individual){
+        quickView(st,'form',rec);
+        const plan=document.createElement('details'),title=document.createElement('summary'),field=document.createElement('textarea');
+        title.textContent='Hazır yarıyıl planı · Düzenle ve indir';title.style.cursor='pointer';
+        field.value=makeSchedule(st,true);field.rows=9;field.style.width='100%';field.setAttribute('aria-label','Yarıyıl planı');
+        plan.append(title,field,quickBtn('Yarıyıl planını indir',()=>downloadDocx('Yariyil.docx','Yarıyıl çalışma planı',field.value.split(/\r?\n/))));
+        $('krPreview').prepend(plan);
+      }
       toast('Görüşme kaydı zaman çizelgesine eklendi.');
     });
 
