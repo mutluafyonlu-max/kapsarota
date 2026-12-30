@@ -77,17 +77,105 @@ function chart(db,mode){
  return `<div class="graph"><strong>${E(name(mode))} · Son ${points.length} deneme</strong><span>${goal?'Hedef '+goal+' · Kalan '+fmt(Math.max(0,goal-last))+' net':'Sonuç '+last+' net'}</span>
  <svg viewBox="0 0 300 117" role="img" aria-label="Netler ${vals.join(', ')}"><path stroke="#e4e7ee" d="M15 32H285 M15 62H285 M15 92H285"/><polyline fill="none" stroke="#08766a" stroke-width="3" points="${xy.join(' ')}"/>${xy.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="4" fill="#08766a"/><text x="${x}" y="${y-9}">${vals[i]}</text><text x="${x}" y="110">${E(points[i].date.slice(5).split('-').reverse().join('.'))}</text>`).join('')}</svg></div>`;
 }
+let classView={group:'',filter:'',query:'',open:false};
+function classSnapshot(a,s,date){
+ const track=a.trackOf(s),db=s.studio?.[track],group=(s.className||'').trim()||'Genel';
+ const evidence=[],flags=new Set();
+ const add=(k,v)=>{flags.add(k);evidence.push(v)};
+ let comparisons=0;
+ for(const m of modes(track)){
+  const recent=(db?.exams||[]).filter(t=>t.mode===m&&!t.partial&&Number.isFinite(t.net)&&t.date&&t.date<=date).sort((x,y)=>x.date.localeCompare(y.date));
+  const [x,y,z]=Array.from(new Map(recent.map(t=>[t.date,t])).values()).reverse();
+  if(!x)continue;
+  const goal=m==='LGS'?(s.lgsRoad?.goal??db.goals?.[m]):db.goals?.[m];
+  const desc=name(m)+' · '+a.dateFmt(x.date)+' · '+fmt(x.net)+' net';
+  if(!y){evidence.push(desc+' · İlk tam ölçüm');continue}
+  comparisons++;
+  const diff=fmt(x.net-y.net);
+  const sequence=desc+' · Önceki '+fmt(y.net)+' net';
+  if(diff<0){
+   add('drop',sequence+' · '+diff+' net');
+   if(z&&y.net<z.net)add('twice',name(m)+' · Art arda iki düşüş ('+[z.net,y.net,x.net].map(fmt).join(' → ')+')');
+   if(Number.isFinite(goal)&&x.net<goal)add('gap',name(m)+' · Güncel hedef '+goal+' · Fark '+fmt(Math.max(0,goal-y.net))+' → '+fmt(goal-x.net)+' net');
+  }else evidence.push(sequence+(diff>0?' · +'+diff+' net':' · Değişmedi'));
+ }
+ if(!comparisons)add('data','Karşılaştırma için aynı oturumda farklı günlere ait iki tam deneme gerekli.');
+ const tasks=(s.tasks||[]).filter(t=>a.same(t,s)&&t.date>=a.shifted(date,-7)&&t.date<date);
+ const missed=tasks.filter(t=>!t.done).length;
+ if(missed)add('late',missed+' görevde tamamlanma işareti yok.');
+ const meet=s.meetings?.[0]?.nextDate;
+ if(meet&&meet<=date)add('due','Görüşme tarihi · '+a.dateFmt(meet));
+ const recommend=flags.has('due')||flags.has('twice')||(flags.has('drop')&&missed>=2);
+ if(recommend)flags.add('talk');
+ return {s,track,group,evidence,flags,missed,meet,count:tasks.length};
+}
+function classPanel(a,stats){
+ if(classView.demo!==a.demo)classView={group:'',filter:'',query:'',open:false,demo:a.demo};
+ const root=document.createElement('details');
+ root.className='kcw-card krClasses';root.open=classView.open;
+ root.ontoggle=()=>{if(root.isConnected)classView.open=root.open};
+ root.innerHTML=`<style>
+ .krClasses{margin:14px 0;color:#163550;background:white;border-radius:16px;padding:14px;overflow-wrap:anywhere}
+ .krClasses summary{cursor:pointer;font-size:18px;font-weight:800;padding:6px}
+ .krClasses .krFilters,.krClasses .krRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:10px}
+ .krClasses label{display:grid;gap:4px;min-width:0}
+ .krClasses :is(select,input){box-sizing:border-box;width:100%;min-width:0;padding:9px;background:#fff;color:#163550}
+ .krClasses article{border:1px solid #cfdfeb;border-top:4px solid #09776c;border-radius:12px;padding:12px}
+ .krClasses article p{margin:6px 0;font-size:14px}
+ .krClasses .krMeet{border-top-color:#b66312;background:#fffbf2}
+ .krClasses button{margin:5px 5px 0 0;min-height:42px}
+ .krClasses [role=status]{background:#eaf4f7;padding:10px;margin:12px 0;border-radius:10px}
+ @media print{.krClasses{display:none!important}}
+ </style><summary>Sınıf ve şube takibi</summary>
+ <p>Netler aynı oturumun farklı tarihlerdeki son tam denemelerine aittir. Hedef farkı iki sonuç için de bugünkü hedefle hesaplanır. Görevler son 7 tamamlanmış günü kapsar.</p>
+ <div class="krFilters"><label>Sınıf ve şube<select></select></label><label>Takip konusu<select></select></label><label>Öğrenci kodu ara<input type="search" autocomplete="off" maxlength="32"></label></div>
+ <div role="status"></div><div class="krRows"></div>
+ <p>Görüşme önerisi, görüşme günü geldiğinde, iki ardışık net düşüşünde veya bir düşüşle birlikte en az iki görev işaretsiz kaldığında görünür. Önce kayıtları öğrenciyle doğrulayın. Denemelerin zorlukları farklı olabilir.</p>`;
+ const [group,filter]=root.querySelectorAll('select'),query=root.querySelector('input'),status=root.querySelector('[role=status]'),rows=root.querySelector('.krRows');
+ const groups=[...new Set(stats.map(t=>t.group))].sort((x,y)=>x.localeCompare(y,'tr',{numeric:true}));
+ group.add(new Option('Tüm sınıflar',''));groups.forEach(g=>group.add(new Option(g,g)));
+ if(!groups.includes(classView.group))classView.group='';
+ group.value=classView.group;
+ const choices=[['','Tüm öğrenciler'],['drop','Son neti düşen'],['twice','Art arda iki düşüş'],['gap','Hedef farkı büyüyen'],['late','Eksik görev kaydı'],['talk','Görüşme önerisi'],['due','Görüşme tarihi gelen'],['data','Ölçüm eksik']];
+ query.value=classView.query;
+ const text=(tag,v)=>{const el=document.createElement(tag);el.textContent=v;return el};
+ function drawList(){
+  const pool=stats.filter(t=>(!group.value||t.group===group.value)&&t.s.code.toUpperCase().includes(query.value.trim().toUpperCase()));
+  const count=k=>pool.filter(t=>!k||t.flags.has(k)).length;
+  filter.replaceChildren();
+  choices.forEach(([k,v])=>filter.add(new Option(v+' ('+count(k)+')',k)));
+  filter.value=classView.filter;
+  const visible=pool.filter(t=>!filter.value||t.flags.has(filter.value)).sort((x,y)=>x.s.code.localeCompare(y.s.code,'tr',{numeric:true}));
+  status.textContent=visible.length+' / '+pool.length+' öğrenci gösteriliyor · Seçili grupta '+count('talk')+' görüşme önerisi · '+count('late')+' öğrencide eksik görev kaydı';
+  rows.replaceChildren();
+  if(!visible.length)rows.append(text('p','Bu seçimde kayıt yok. Sınıf veya takip filtresini değiştirin.'));
+  for(const t of visible){
+    const card=document.createElement('article');
+    if(t.flags.has('talk'))card.className='krMeet';
+    card.append(text('strong',t.s.code+' · '+t.group+' · '+name(t.track)));
+    card.append(text('p',t.count?'Görevler · '+(t.count-t.missed)+'/'+t.count+' tamamlandı':'Geçmiş 7 gün için görev yok.'));
+    t.evidence.forEach(v=>card.append(text('p',v)));
+    if(t.flags.has('talk'))card.append(text('strong','Görüşme önerisi'));
+    card.append(text('p',t.missed?'“Yapıp da işaretlemediğin görev var mı? Hangisini daha küçük bir adıma bölelim?”':t.flags.has('drop')?'“En çok süreyi hangi soruda harcadın? Birlikte bir örneğe bakalım mı?”':'“Bu hafta hangi çalışma biçimini sürdürmek istersin?”'));
+    for(const [title,tab] of [['Görüşme',2],['Plan',0],['Karne',3],['Deneme',5]])card.append(btn(title,()=>{a.select(t.s.id);a.go(tab)}));
+    rows.append(card);
+  }
+ }
+ group.onchange=()=>{classView.group=group.value;drawList()};
+ query.oninput=()=>{classView.query=query.value;drawList()};
+ filter.onchange=()=>{classView.filter=filter.value;drawList()};
+ drawList();$('dash').append(root);
+}
 function dashboard(a){
  $('today').textContent=new Date().toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const pool=a.demo?[a.s]:a.records, date=a.today(), next=a.shifted(date,7);
  const stats=pool.map(s=>{
-  const db=s.studio?.[a.trackOf(s)];
-  const drop=modes(a.trackOf(s)).some(m=>{const arr=db?.exams.filter(t=>t.mode===m&&!t.partial)||[];return arr.length>=2&&arr.at(-1).net<arr.at(-2).net;});
-  return {s,drop,missing:s.tasks.filter(t=>!t.done&&t.date<=date&&a.same(t,s)).length,meet:s.meetings[0]?.nextDate,exam:db?.examDate};
+  const info=classSnapshot(a,s,date);
+  return {...info,drop:info.flags.has('drop'),missing:info.missed,exam:s.studio?.[a.trackOf(s)]?.examDate};
  });
  let tasks=pool.flatMap(s=>s.tasks.filter(t=>a.same(t,s)&&t.date>=a.monday(date)&&t.date<a.shifted(a.monday(date),7)));
  let total=tasks.reduce((n,t)=>n+t.minutes,0), complete=tasks.reduce((n,t)=>n+(t.done?t.minutes:0),0);
- let nums=[['Öğrenci',pool.length],['Bugün görüşme',stats.filter(t=>t.meet===date).length],['Bekleyen görev',stats.reduce((n,t)=>n+t.missing,0)],['Haftalık ilerleme',total?'%'+Math.round(100*complete/total):'—'],['Neti düşen',stats.filter(t=>t.drop).length],['7 gün içinde sınav',stats.filter(t=>t.exam>=date&&t.exam<next).length]];
+ let nums=[['Öğrenci',pool.length],['Bugün görüşme',stats.filter(t=>t.meet===date).length],['Eksik görev · 7 gün',stats.reduce((n,t)=>n+t.missing,0)],['Haftalık ilerleme',total?'%'+Math.round(100*complete/total):'—'],['Neti düşen',stats.filter(t=>t.drop).length],['7 gün içinde sınav',stats.filter(t=>t.exam>=date&&t.exam<next).length]];
  $('dash').innerHTML=`<div class="metrics">${nums.map(([t,n],i)=>`<button data-metric="${i}"><span>${t}</span><b>${n}</b></button>`).join('')}</div><div id="desk" hidden></div><div id="krAgendaBox"></div>`;
  $('dash').querySelectorAll('[data-metric]').forEach((b,i)=>b.onclick=()=>{
   const list=$('desk');if(!list.hidden&&list.dataset.col==i){list.hidden=true;return;}list.dataset.col=i;list.hidden=false;
@@ -99,6 +187,7 @@ function dashboard(a){
  const errors={};
  for(const s of pool)for(const f of s.findings.filter(f=>a.same(f,s)&&!f.closed&&(f.examDate||date)>=a.monday(date)&&(f.examDate||date)<a.shifted(a.monday(date),7))){let k=f.subject+' · '+f.topic;errors[k]=(errors[k]||0)+1;}
  if(Object.keys(errors).length)$('krAgendaBox').textContent='Bu haftanın hata defteri  ·  '+Object.entries(errors).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([x,n])=>x+' ('+n+')').join('   /   ');
+ classPanel(a,stats);
 }
 function planner(a,p){
  const db=get(a),cfg=config(a),s=a.s;
