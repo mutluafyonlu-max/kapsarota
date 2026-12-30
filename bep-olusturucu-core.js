@@ -510,6 +510,40 @@ function krBatchZip(prepared,kinds,from,to,D){
  if(!files.length)throw Error('Seçili belgeler için yeterli kayıt yok.');
  return {bytes:D.makeZip(files),count:files.length};
 }
+function krBatchSummary(list,kinds,scope,year,from,to){
+ const count=arr=>new Set(arr.map(p=>p.code).filter(Boolean)).size;
+ const chosen=list.filter(p=>!p.error&&p.box.checked);
+ const selected=count(chosen);
+ const checks=[['Kod','Ders','Durum','Hedef','Ölçülen','Ölçümsüz','ZIP belge sayısı']];
+ const missing=[['Kod','Ders','Kontrol veya eksik','Yapılacak işlem']];
+ const byStudent=new Map();
+ let files=0,measured=0,targets=0,issues=0;
+ const items=list.map(p=>{
+   const name=p.rec?.area||'—',code=p.code||'Kod yok';
+   if(p.error){
+     checks.push([code,name,'Kullanılamıyor',null,null,null,0]);
+     missing.push([code,name,p.error,'Listeyi veya BEP klasörünü düzeltip kontrolü tekrarlayın.']);
+     issues++;return true;
+   }
+   const n=p.data.length,m=p.data.filter(d=>d.rows.length).length;
+   const k=p.box.checked?kinds.filter(v=>v==='plan'||m>0).length:0;
+   const legacy=!p.rec.batchYear||!p.rec.targetNames;
+   checks.push([code,name,p.box.checked?'Seçildi':'Seçilmedi',n,m,n-m,k]);
+   if(legacy)missing.push([code,name,'Eski kayıt','Eğitim yılını ve hedefleri teyit edip yeniden kaydedin.']);
+   if(m<n)missing.push([code,name,(n-m)+' hedefte ölçüm yok',m?'Eksik hedeflerin gözlemlerini tamamlayın.':'Önce tarihli ölçüm girin. Yalnız BEP taslağı mevcut.']);
+   if(p.box.checked){
+     files+=k;measured+=m;targets+=n;
+     const s=byStudent.get(code)||[code,0,0,0,0,0];
+     s[1]++;s[2]+=n;s[3]+=m;s[4]+=n-m;s[5]+=k;byStudent.set(code,s);
+   }
+   return legacy||m<n;
+ });
+ const summary=[['Kapsam','Değer'],['Kaynak',scope],['Eğitim yılı',year],['Başlangıç',from],['Bitiş',to],
+ ['Farklı geçerli kod',count(list)],['Kullanılamayan satır',issues],['Seçili öğrenci kodu',selected],['Seçili ders kaydı',chosen.length],['Seçili hedef',targets],['Ölçüm bulunan hedef',measured],['Ölçümsüz hedef',targets-measured],['Beklenen Word belgesi',files],
+ ['Not','Ölçüm bulunması başarı anlamına gelmez. Kontrol sayfaları seçilmeyen kayıtları da kapsar.']];
+ return {items,files,selected,issues,total:count(list),measured,targets,lessons:chosen.length,
+ sheets:[{name:'Sınıf özeti',rows:summary},{name:'Seçili öğrenciler',rows:[['Kod','Ders sayısı','Hedef','Ölçülen','Ölçümsüz','Belge'],...byStudent.values()]},{name:'Tüm kayıtlar',rows:checks},{name:'Kontrol listesi',rows:missing}]};
+}
 function krInitBatch(){
  const panel=document.getElementById('krBatch');
  if(!panel)return;
@@ -517,8 +551,33 @@ function krInitBatch(){
  const cls=get('krClass'),from=get('krFrom'),to=get('krTo'),year=get('krYear'),view=get('krMatchesBatch'),status=get('krBatchState'),save=get('krPack'),check=get('krCheck');
  const readList=()=>{const a=JSON.parse(localStorage.getItem('kr_kocluk_ogrenciler_v1')||'[]');if(!Array.isArray(a))throw Error();return a};
  let seq=0,prepared=[],snapshot='';
+ const stats=get('krBatchStats'),excel=get('krBatchExcel'),filter=get('krBatchOnly');
+ let checkedList=[],lines=[];
+ const kindsNow=()=>['plan','report','family'].filter(k=>get('krDoc-'+k).checked);
+ const report=()=>krBatchSummary(checkedList,kindsNow(),cls.value||'BEP klasörü',year.value.trim(),from.value,to.value);
+ function display(){
+   if(!checkedList.length)return;
+   const s=report(),flagged=s.items.filter(Boolean).length;
+   stats.textContent=s.total+' farklı kod · '+s.issues+' kullanılamayan satır · '+flagged+' kontrol gerektiren satır. Seçim → '+s.selected+' öğrenci, '+s.lessons+' ders kaydı, '+s.measured+'/'+s.targets+' hedefte ölçüm, '+s.files+' Word belgesi.';
+   lines.forEach((nodes,i)=>nodes.forEach(node=>node.hidden=filter.checked&&!s.items[i]));
+   save.disabled=!s.files;excel.disabled=false;
+   if(filter.checked&&!flagged)status.textContent='Kontrol bekleyen kayıt yok.';
+   else status.textContent=s.files?'Filtre yalnızca görünümü değiştirir. ZIP tüm işaretli kayıtları kapsar.':'Belge üretilebilmesi için uygun bir kayıt ve belge türü seçin.';
+ }
+ function stale(){
+   return snapshot!==stamp()||prepared.some(p=>JSON.stringify(p.data)!==JSON.stringify(krPeriodData(p.ctx,p.code,from.value,to.value,localStorage)));
+ }
+ excel.onclick=()=>{
+   try{
+     if(!checkedList.length||stale()){reset();status.textContent='Kayıtlar değişti. Listeyi yeniden kontrol edin.';return}
+     window.KR_XLSX.downloadWorkbook('BEP-Sinif-Kontrol-'+to.value+'.xlsx',report().sheets);
+   }catch{status.textContent='Kontrol tablosu oluşturulamadı. Kayıtları ve Excel aracını kontrol edin.'}
+ };
+ filter.onchange=display;
+ for(const k of ['plan','report','family'])get('krDoc-'+k).addEventListener('change',display);
+
  const stamp=()=>JSON.stringify([getRoster(),readList().map(s=>[s.name,s.className]),year.value,from.value,to.value,cls.value]);
- function reset(){seq++;prepared=[];save.disabled=true;view.replaceChildren();status.textContent=''}
+ function reset(){seq++;prepared=[];checkedList=[];lines=[];stats.textContent='';filter.checked=false;excel.disabled=true;save.disabled=true;view.replaceChildren();status.textContent=''}
  function setup(){
    reset();
    try{
@@ -560,23 +619,23 @@ function krInitBatch(){
         detail=targets.length+' hedef · '+measured+' hedefte ölçüm'+(measured?'':' · Yalnız BEP taslağı')+(legacy?' · Eski kayıt, yıl ve hedefleri kontrol edip işaretleyin':'');
         box.checked=!legacy;p.box=box;prepared.push(p);
       }catch(e){p.error=e instanceof SyntaxError?'Ölçüm kaydı okunamadı':e.message}
-      box.disabled=!!p.error;
+      box.disabled=!!p.error;box.onchange=display;
+      const lineNodes=[label];lines.push(lineNodes);
       label.append(box,document.createTextNode(' '+(code||'Kod yok')+' · '+(r?.area||p.label)+' · '+(p.error||detail)));
       if(!p.error){
         const info=document.createElement('details'),title=document.createElement('summary');title.textContent='Puanları ve hedefleri incele';info.append(title);
-        for(const t of p.ctx.targets){const line=document.createElement('div');line.textContent=t.score+'/5 · '+t.name;info.append(line)}
-        view.append(label,info);
+        for(const t of p.ctx.targets){const line=document.createElement('div');line.textContent=t.score+'/5 · '+t.name+(p.data[p.ctx.targets.indexOf(t)].rows.length?' · Ölçüm var':' · Ölçüm eksik');info.append(line)}
+        lineNodes.push(info);view.append(label,info);
       }else view.append(label);
     }
-    status.textContent=prepared.length+' uygun ders kaydı · '+(list.length-prepared.length)+' eksik veya uyumsuz kayıt. Yalnız işaretliler indirilecek.';
-    save.disabled=!prepared.length;
+    checkedList=list;display();
    }catch{reset();status.textContent='Liste veya kayıtlar okunamadı. Önce sınıf klasörünü kontrol edin.'}
  };
  save.onclick=()=>{
    const chosen=prepared.filter(p=>p.box.checked), kinds=['plan','report','family'].filter(k=>get('krDoc-'+k).checked);
    if(!chosen.length||!kinds.length){status.textContent='En az bir kayıt ve belge türü seçin.';return}
    try{
-     if(snapshot!==stamp()||chosen.some(p=>JSON.stringify(p.data)!==JSON.stringify(krPeriodData(p.ctx,p.code,from.value,to.value,localStorage)))){
+     if(stale()){
        reset();status.textContent='Kayıt veya ölçüm değişti. Önizlemeyi yenileyin.';return;
      }
      const file=krBatchZip(chosen,kinds,from.value,to.value,window.KR_DOCX);
