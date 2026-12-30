@@ -576,7 +576,7 @@
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px">
         <button type="button" class="btn sm sec" id="kr-week">Haftalık plan</button>
         <button type="button" class="btn sm sec" id="kr-holiday">Yarıyıl planı</button>
-        <button type="button" class="btn sm sec" id="kr-form">Görüşme formu</button>
+        <button type="button" class="btn sm sec" id="kr-form">Görüşme formu ve karne</button>
         <input type="month" aria-label="Gelişim raporu ayı" id="krMonth">
         <button type="button" class="btn sm sec" id="kr-month">Aylık gelişim</button></div>
         <div id="krPreview"></div></details>
@@ -779,14 +779,14 @@
       edv.setUint32(16, offset, true);
       return new Blob([...parts, ...central, eocd], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
     }
-    function downloadDocx(filename, title, lines) {
+    function downloadDocx(filename, title, lines,card=false) {
       const xmlEsc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const paras = [
         '<w:p><w:r><w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="481332"/></w:rPr><w:t>' + xmlEsc(title) + '</w:t></w:r></w:p>',
-        ...lines.map(l => '<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(l) + '</w:t></w:r></w:p>')
+        ...lines.map(l => card?'<w:p><w:pPr><w:spacing w:before="100" w:after="70" w:line="290" w:lineRule="auto"/></w:pPr><w:r><w:rPr>'+(/^0[123]   /.test(l)?'<w:b/><w:color w:val="096C67"/><w:sz w:val="25"/>':'<w:sz w:val="22"/>')+'</w:rPr><w:t xml:space="preserve">'+xmlEsc(l)+'</w:t></w:r></w:p>':'<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(l) + '</w:t></w:r></w:p>')
       ].join('');
       const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + paras + '</w:body></w:document>';
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + paras + (card?'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1050" w:bottom="1050" w:left="1100" w:right="1100"/></w:sectPr>':'') + '</w:body></w:document>';
       const ctXml = '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
         '<Default Extension="xml" ContentType="application/xml"/>' +
@@ -967,15 +967,20 @@
         }),'SONUÇ VE ÖNERİ · '+(m.decisions||'…………'),'Kullanılan ölçme araçları ve ek bilgiler · …………………………',
         'Sonraki takip · '+prettyDay(m.nextDate),'Varsa yönlendirildiği kurum · …………………………','Ad soyad, unvan ve imza · …………………………'].join('\n');
     }
-    function makeSchedule(st,holiday){
+    const planRank=r=>Math.max(r.grade==null?0:100-r.grade,r.total>0&&r.net!=null?100*(1-r.net/r.total):0,r.goal!=null&&r.net!=null&&r.net<r.goal?25:0);
+    function priorityRows(st){
       const rows=Store.normalizeAcademicScores(st.academicScores).filter(r=>r.grade!=null||r.net!=null);
-      const rank=r=>Math.max(r.grade==null?0:100-r.grade,r.total>0&&r.net!=null?100*(1-r.net/r.total):0,r.goal!=null&&r.net!=null&&r.net<r.goal?25:0);
-      rows.sort((a,b)=>rank(b)-rank(a));
+
+      return rows.sort((a,b)=>planRank(b)-planRank(a));
+    }
+    function makeSchedule(st,holiday){
+      const rows=priorityRows(st);
+
       const short=st.grade<=5, minutes=short?15:st.grade<=7?20:25;
       const start=holiday?'2027-01-25':dayTR();
       const lines=[st.name+' · '+st.className+' · '+(holiday?'Yarıyıl tatili · 25 Ocak – 5 Şubat 2027':'Haftalık çalışma programı'),
         rows.length?'Öncelikli dersler · '+rows.slice(0,3).map(r=>r.subject).join(', '):'Ders sonucu girilmedi. Bu örnek planda çalışacağın dersi kendin seç.',
-        ...(rows.length&&rank(rows[0])>=40?['Bu hafta hızdan önce çözüm adımlarına odaklan. Gerekirse bir örneği öğretmeninle birlikte çöz.']:rows.length?['Önce çözümünü anlat, sonra farklı bir soru türünde aynı yöntemi dene.']:[]),
+        ...(rows.length&&planRank(rows[0])>=40?['Bu hafta hızdan önce çözüm adımlarına odaklan. Gerekirse bir örneği öğretmeninle birlikte çöz.']:rows.length?['Önce çözümünü anlat, sonra farklı bir soru türünde aynı yöntemi dene.']:[]),
         'Bitirdiğin çalışmayı işaretle. Süre dolunca ara ver. Eksik kalanları ertesi günün üzerine ekleme.'];
       const focus=rows.slice(0,3);
       const rotation=focus.length===2?[0,1,0,1,0]:[0,1,0,2,0];
@@ -1053,6 +1058,65 @@
       $('krPreview').replaceChildren();
       for(const key of ['form','week','holiday','month'])$('kr-'+key).setAttribute('aria-pressed','false');
     }
+    function afterMeeting(st,m){
+      const rows=priorityRows(st),r=rows[0];
+      const subject=r?.subject||'Birlikte seçtiğimiz ders';
+      const short=st.grade<=5,n=short?3:5,minutes=short?15:st.grade<=7?20:25;
+      const route=!r?'choose':r.grade!=null&&(r.net==null||(r.total>0?r.grade<=100*r.net/r.total:r.grade<60))?'written':'exam';
+      const first={
+        choose:'Çalışmak istediğin bir konuyu seç. Bildiğin iki şeyi yaz ve bir soru hazırla.',
+        written:'Son yazılıdan bir soru seç. Cevabını kapat ve ilk adımı kendi sözlerinle açıkla.',
+        exam:'Denemeden zorlandığın bir soru seç. İstenen bilgiyi işaretle ve çözümünü yeniden dene.'
+      }[route];
+      const prompt={choose:'Bugün hangi konuyu bana öğretmek istersin?',written:'İlk adımı nasıl seçtiğini bana anlatır mısın?',exam:'Soruda senden ne istendiğini nasıl fark ettin?'}[route];
+      const date=new Date(m.date+'T12:00:00Z');
+      date.setUTCDate(date.getUTCDate()+7);
+      const review=m.nextDate||date.toISOString().slice(0,10);
+      const changes=monthlyData(st,dayTR().slice(0,7)).changes;
+      const gain=changes.find(v=>v.delta>0);
+      const card=[st.name+'   ·   '+st.className+'   ·   Görüşme '+prettyDay(m.date),
+        '01   Bu haftaki hedefim',subject+' · Üç kısa çalışma yapacağım. Her çalışmaya '+minutes+' dakika ayıracağım.',
+        gain?'Bu ay ilerlediğim alan · '+gain.line:'Bu hafta iyi yaptığım bir şey  __________________________________',
+        '02   Çalıştıkça işaretliyorum','□  İlk gün   '+first,
+        '□  Üçüncü gün   İki benzer soru çöz. Bir çözümünü sesli anlat. Takıldığın yeri işaretle.',
+        '□  Yedinci gün   '+n+' yeni soruyu yardımsız dene. Sonra cevaplarını kontrol et.',
+        '03   Kendi değerlendirmem','Yardımsız doğru sayım  ____ / '+n+'     Tekrar deneyeceğim soru  __________',
+        'Bana en çok yardımcı olan yöntem  ______________________________',
+        'Öğretmenime sormak istediğim  __________________________________',
+        'Bir sonraki görüşmeye bir çözümünü ve merak ettiğin bir soruyu getir.'].join('\n');
+      const family=['Sayın Velimiz,', 'Bu hafta '+(r?subject+' dersi için':'çocuğunuzun seçeceği bir ders için')+' üç farklı günde '+minutes+' dakikalık birer çalışma öneriyorum.',
+        'İlk çalışmanın ardından “'+prompt+'” diye sorabilirsiniz. Cevabı hemen söylemeden düşünmesi için zaman verin.',
+        'Hafta sonunda kendi başına yapabildiği bir adımı birlikte fark edin. Zorlandığı bir soruyu sonraki görüşmemiz için ayırması yeterli. Desteğiniz için teşekkür ederim.'].join('\n\n');
+      const follow=[(m.nextDate?'Kayıtlı takip tarihi':'Önerilen tarih · Takvime eklenmedi')+' · '+prettyDay(review)+(review<dayTR()?' · Tarih geçti, gerçekleşen görüşmeleri kontrol edin.':''),
+        'Güncel ders kayıtları · '+subject+(r?.grade!=null?' · Yazılı '+r.grade+'/100':'')+(r?.net!=null?' · '+r.net+' net'+(r.total?' / '+r.total:''):''),
+        '1. “'+prompt+'” Öğrenciden bir örnek göstermesini isteyin.',
+        '2. Üç çalışmadan kaçını tamamladığını ve '+n+' soruda kaçını yardımsız çözdüğünü birlikte kaydedin.',
+        '3. Çözümü açıklayabiliyorsa yeni bir soru türü deneyin. Takıldıysa ilk zorlandığı adımı birlikte modelleyin. Çalışma yapılamadıysa uygun bir saat ve tek görev belirleyin.'].join('\n');
+      return {card,family,follow};
+    }
+    function showAfterMeeting(st,m,viewer){
+      const drafts=afterMeeting(st,m);
+      const group=document.createElement('div');
+      for(const [key,title] of [['card','Öğrenci gelişim karnesi'],['family','Veli mesajı'],['follow','Sonraki görüşme · Öğretmene özel']]){
+        const panel=document.createElement('details'),head=document.createElement('summary'),field=document.createElement('textarea');
+        head.textContent=title;field.rows=key==='card'?10:7;field.setAttribute('aria-label',title);
+        bindDraft(field,st,key,drafts[key],m.id);panel.append(head,field);
+        if(key==='card')panel.append(quickBtn('Karneyi Word olarak indir',()=>{
+          if(st.id===activeStudentId)downloadDocx('Gelisim-Karnesi.docx','Kişisel gelişim karnem',field.value.split(/\r?\n/),true);
+        }));
+        if(key==='family'){
+          const note=document.createElement('p');note.setAttribute('role','status');
+          note.textContent='Metni ve alıcıyı kontrol edin. Otomatik gönderim yapılmaz.';
+          panel.append(quickBtn('Veli mesajını kopyala',async()=>{
+            if(st.id!==activeStudentId||!field.value.trim())return;
+            try{await navigator.clipboard.writeText(field.value);note.textContent='Mesaj kopyalandı. Gönderilmedi.'}
+            catch{field.focus();field.select();note.textContent='Seçili metni elle kopyalayın.'}
+          }),note);
+        }
+        group.append(panel);
+      }
+      viewer.prepend(group);
+    }
     function quickView(st,mode,meeting){
       if(!st||st.id!==activeStudentId)return;
       const host=$('krQuick'),viewer=$('krPreview');
@@ -1069,6 +1133,7 @@
       info.textContent=titles[mode]+' · '+(mode==='form'?'ORGM başlıklarına göre düzenlenebilir taslak. Son üç bireysel kaydı kontrol edin.':mode==='month'?'Görüşme notları içerir. Kurum içi kullanım.':'Ders kayıtlarına göre öneri. Süreleri öğrenciyle düzenleyin.')+' Düzenlemeler dosya açıkken korunur. Kapatmadan önce Word olarak indirin.';
       viewer.replaceChildren(info,area,quickBtn('Word indir',()=>downloadDocx('PDR-'+mode+'.docx',titles[mode],area.value.split(/\r?\n/))));
       if(mode==='form'){
+        showAfterMeeting(st,m,viewer);
         const link=document.createElement('a');link.href='https://orgm.meb.gov.tr/meb_iys_dosyalar/2025_05/08131057_ogrencigorusmeformu.pdf';link.target='_blank';link.rel='noopener';link.textContent=' ORGM örnek formu';viewer.append(link);
       }
       host.scrollIntoView({block:'nearest'});
@@ -1846,7 +1911,7 @@
         title.textContent='Hazır yarıyıl planı · Düzenle ve indir';title.style.cursor='pointer';
         bindDraft(field,st,'holiday',makeSchedule(st,true));field.rows=9;field.style.width='100%';field.setAttribute('aria-label','Yarıyıl planı');
         plan.append(title,field,quickBtn('Yarıyıl planını indir',()=>downloadDocx('Yariyil.docx','Yarıyıl çalışma planı',field.value.split(/\r?\n/))));
-        $('krPreview').prepend(plan);
+        $('krPreview').append(plan);
       }
       toast('Görüşme kaydı zaman çizelgesine eklendi.');
     });
