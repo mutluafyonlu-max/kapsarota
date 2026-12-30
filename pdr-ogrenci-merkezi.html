@@ -402,7 +402,88 @@
 <script>
 (function(){
   function dlW(fn, title, body){
-    const d='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}h1{font-size:13.5pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:6pt;text-align:left}th{background:#f3e8ef}</style></head><body><h1>'+title+'</h1>'+body+'</body></html>';
+    const d='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}h1{font-size:13.5pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:6pt;text-align:left}th{background:#f3e8ef}</style></head><body><h1>'+title+'</h1>'+body+'
+<script>
+(function(){
+  const PRESETS = {
+    sinav: {
+      konu: 'Sınav Kaygısı ve Zaman Yönetimi',
+      ozet: 'Öğrenci sınav ve denemelerde süre yetiştirememe ile yoğun heyecan yaşadığını ifade etti. Bedensel belirtiler ve olumsuz otomatik düşünceler birlikte incelendi.',
+      karar: '4-4-6 nefes egzersizi ve turlama tekniği prova edildi; 2 hafta sonra kontrol görüşmesi planlandı ve veliye sınav kaygısı A4 broşürü paylaşıldı.'
+    },
+    akademik: {
+      konu: 'Akademik Düşüş ve Verimli Ders Çalışma Planı',
+      ozet: 'Son yazılı ve deneme sonuçlarındaki düşüşün nedenleri (planlama eksikliği, tekrar sıklığı, uyku/ekran dengesi) değerlendirildi.',
+      karar: '25+5 Pomodoro bloklu haftalık ders çalışma programı oluşturuldu; öncelikli 2 ders için hata defteri tutma kararı alındı.'
+    },
+    devamsizlik: {
+      konu: 'Devamsızlık ve Okula Aidiyet Desteği',
+      ozet: 'Son haftalardaki devamsızlık nedenleri ve okula gelmeyi zorlaştıran etkenler öğrenci/veli ile yargılayıcı olmayan dille ele alındı.',
+      karar: 'Adım adım okula devam planı hazırlandı; sınıf rehber öğretmeniyle günlük karşılama ve 1 hafta sonra izleme görüşmesi planlandı.'
+    },
+    zorbalik: {
+      konu: 'Akran Çatışması ve Güvenli Sınırlar',
+      ozet: 'Yaşanan akran çatışması/zorbalık olayı tarafsız biçimde dinlendi; güç dengesizliği ve güvenlik ihtiyacı değerlendirildi.',
+      karar: 'Okul içi koruma planı ve güvenli yetişkin ağı belirlendi; sınır koyma becerileri çalışıldı ve veli bilgilendirmesi planlandı.'
+    },
+    ofke: {
+      konu: 'Öfke ve Duygu Yönetimi',
+      ozet: 'Tetikleyici durumlar, öfke öncesi bedensel ipuçları ve dürtüsel tepkilerin sonuçları üzerinde çalışıldı.',
+      karar: 'Duygu termometresi ve "Dur–Düşün–Seç" alternatif tepki kartı verildi; 2 haftalık duygu takip çizelgesi başlatıldı.'
+    },
+    aile: {
+      konu: 'Aile İçi İletişim ve Duygusal Uyum',
+      ozet: 'Aile içi değişim/iletişim sürecinin öğrencinin okul rutini ve duygusal durumu üzerindeki etkileri değerlendirildi.',
+      karar: 'Öğrenci için okul içi güvenli rutinler güçlendirildi; veliye çocukla sağlıklı iletişim önerileri sunuldu ve takip randevusu verildi.'
+    },
+    bep: {
+      konu: 'Özel Eğitim, BEP ve RAM Eğitsel Değerlendirme',
+      ozet: 'Öğrencinin güçlü yönleri ve bireysel öğrenme ihtiyaçları incelenerek BEP / destek eğitim odası / RAM süreci hakkında bilgilendirme yapıldı.',
+      karar: 'Sınıf içi uyarlamalar belirlendi; BEP geliştirme birimi ve veli iş birliğiyle kaba değerlendirme süreci başlatıldı.'
+    },
+    ekran: {
+      konu: 'Teknoloji, Oyun ve Ekran Dengesi',
+      ozet: 'Günlük ekran/oyun süresi, gece uykusu ve ders odaklanması üzerindeki etkiler öğrenciyle birlikte değerlendirildi.',
+      karar: 'Aile ile ortak ekran sözleşmesi ve yatmadan 1 saat önce ekransız rutin önerildi; 2 hafta sonra değerlendirme planlandı.'
+    }
+  };
+  const sel = document.getElementById('mGorKonu');
+  const oz = document.getElementById('mGorOzet');
+  const kr = document.getElementById('mGorKarar');
+  if (sel) sel.onchange = () => {
+    const p = PRESETS[sel.value];
+    if (p) { oz.value = p.ozet; kr.value = p.karar; }
+  };
+  const btn = document.getElementById('btnModalOrgmDoc');
+  if (btn) btn.onclick = () => {
+    const form = btn.closest('form');
+    const getVal = selStr => { const el = form ? form.querySelector(selStr) : null; return (el && el.value) ? el.value.trim() : '—'; };
+    const escH = s => String(s||'—').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const tur = (document.getElementById('mGorTur')||{}).value || 'Bireysel Öğrenci Görüşmesi';
+    const p = PRESETS[(sel||{}).value];
+    const konu = p ? p.konu : 'Bireysel Rehberlik Görüşmesi';
+    const ozet = (oz && oz.value.trim()) || '—';
+    const karar = (kr && kr.value.trim()) || '—';
+    const inputs = form ? [...form.querySelectorAll('input[type="text"], input:not([type])')] : [];
+    const sube = inputs[0] ? (inputs[0].value.trim() || '—') : '—';
+    const no = inputs[1] ? (inputs[1].value.trim() || '—') : '—';
+    const ad = inputs[2] ? (inputs[2].value.trim() || 'ÖĞR-01') : 'ÖĞR-01';
+    const veli = inputs[3] ? (inputs[3].value.trim() || '—') : '—';
+    const tarih = new Date().toLocaleDateString('tr-TR');
+    const title = 'ÖRGM ' + tur.toUpperCase() + ' FORMU';
+    const body = '<p><strong>Tarih:</strong> '+tarih+' | <strong>Öğrenci Adı/Kodu:</strong> '+escH(ad)+' | <strong>Şube:</strong> '+escH(sube)+' | <strong>Okul No:</strong> '+escH(no)+'</p>'
+      +'<table><tr><th style="width:30%">Görüşme Türü</th><td>'+escH(tur)+'</td></tr>'
+      +'<tr><th>Veli Adı &amp; İletişim</th><td>'+escH(veli)+'</td></tr>'
+      +'<tr><th>Görüşme Konusu</th><td>'+escH(konu)+'</td></tr>'
+      +'<tr><th>Görüşme Özeti</th><td style="height:60pt">'+escH(ozet)+'</td></tr>'
+      +'<tr><th>Alınan Kararlar ve Eylem Adımları</th><td style="height:55pt">'+escH(karar)+'</td></tr></table>'
+      +'<table><tr><th>Görüşülen (İmza)</th><th>Psikolojik Danışman (İmza)</th></tr><tr><td style="height:40pt"></td><td></td></tr></table>';
+    const d='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}h1{font-size:13.5pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:6pt;text-align:left;vertical-align:top}th{background:#f3e8ef}</style></head><body><h1>'+title+'</h1>'+body+'</body></html>';
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',d],{type:'application/msword;charset=utf-8'})); a.download='ORGM-'+ad.replace(/[^a-zA-Z0-9_-]/g,'')+'-Formu.doc'; a.click();
+  };
+})();
+</script>
+</body></html>';
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',d],{type:'application/msword;charset=utf-8'})); a.download=fn; a.click();
   }
   const t=new Date().toLocaleDateString('tr-TR');
@@ -579,8 +660,32 @@
         </div>
         <input type="text" id="mRiskText" class="input" style="width:100%;margin-bottom:10px;" placeholder="Risk maddeleri (virgülle ayırın, isteğe bağlı)"  aria-label="Risk maddeleri (virgülle ayırın, isteğe bağlı)" />
         <div id="mPlacementPreview" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fff7fb;border:1px solid #d9b8cb;font-size:12.5px;color:#3d1b30;line-height:1.5;"></div>
+        <div id="krModalGorusmeBox" style="margin:10px 0 12px;padding:12px 14px;border-radius:12px;background:#f8f4fb;border:1.5px solid #dec6e8">
+          <div style="font-weight:800;font-size:13px;color:#5a173b;margin-bottom:8px">📋 Hızlı Görüşme Konusu &amp; Otomatik ORGM Formu (İsteğe Bağlı)</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:8px">
+            <select id="mGorTur" class="input" aria-label="Görüşme Türü">
+              <option value="Bireysel Öğrenci Görüşmesi">Bireysel Öğrenci Görüşmesi</option>
+              <option value="Veli Görüşmesi">Veli Görüşmesi</option>
+              <option value="Öğretmen Görüşmesi (Müşavirlik)">Öğretmen Görüşmesi (Müşavirlik)</option>
+            </select>
+            <select id="mGorKonu" class="input" aria-label="Görüşme Konusu">
+              <option value="">— Görüşme Konusu Seçin (Otomatik Dolar) —</option>
+              <option value="sinav">Sınav Kaygısı ve Zaman Yönetimi</option>
+              <option value="akademik">Akademik Düşüş / Ders Çalışma Planı</option>
+              <option value="devamsizlik">Devamsızlık ve Okula Aidiyet</option>
+              <option value="zorbalik">Akran Çatışması / Zorbalık</option>
+              <option value="ofke">Öfke ve Duygu Yönetimi</option>
+              <option value="aile">Aile İçi İletişim / Boşanma Süreci</option>
+              <option value="bep">Özel Eğitim / BEP / RAM Yönlendirme</option>
+              <option value="ekran">Teknoloji ve Ekran Dengesi</option>
+            </select>
+          </div>
+          <textarea id="mGorOzet" rows="2" class="input" style="width:100%;margin-bottom:6px;font-size:12.5px" placeholder="Görüşme özeti (konu seçince otomatik dolar, düzenleyebilirsiniz)"></textarea>
+          <textarea id="mGorKarar" rows="2" class="input" style="width:100%;font-size:12.5px" placeholder="Alınan kararlar ve eylem adımları (konu seçince otomatik dolar)"></textarea>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <button type="submit" class="btn sm">360° PDR'ye Kaydet</button>
+          <button type="button" id="btnModalOrgmDoc" class="btn sm" style="background:#059669;border-color:#059669;color:#fff">📥 Dolu ORGM Formunu İndir (.doc)</button>
           <span style="font-size:12px;color:var(--muted);">Bilgiler 360° PDR dosyasına ve Son İşlemler listesine eklenir.</span>
         </div>
       </form>
