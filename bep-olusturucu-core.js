@@ -120,12 +120,65 @@ const FALLBACK_ITEMS=[
 ];
 
 const dbCache={};
+function krLifeGoals(g){
+  const early=['0','1','2','oe1'].includes(g);
+  const middle=['3','4','5','6','7','8','oe2'].includes(g);
+  const group=early?[
+    ['İletişim','Bir etkinliği sürdürmek veya durdurmak istediğini bildirme','Devam ve dur işaretlerini iki örnekle eşler','Oyun sırasında seçtiği işareti kullanır','Farklı bir etkinlikte kendi seçimini yeniden bildirir','İki seçenek kartı ve öğrencinin kullandığı iletişim aracı'],
+    ['Sıra alma','Ortak oyunda oyun sırasını paylaşma','Sıra kartının kimde olduğunu gösterir','Kart kendisine gelince bir oyun hamlesi yapar','Hamle sonunda kartı oyun arkadaşına iletir','Sıra kartı ve eşleme oyunu'],
+    ['Erken okuryazarlık','Resimli bir öykünün olaylarını düzenleme','İki resim arasından başlangıç sahnesini bulur','Üç sahneyi olay sırasına dizer','Bir sahne eksildiğinde uygun resmi seçerek diziyi tamamlar','Üç sahne kartı ve bir çeldirici'],
+    ['Günlük matematik','Sofra hazırlarken bire bir eşleme yapma','Her tabak için bir kaşık ayırır','Kaşığı olmayan tabağı işaretler','Kişi sayısı değişince eksik veya fazla kaşığı düzenler','Oyuncak sofra takımı'],
+    ['Bağımsızlık','Görsel listeden okul çantası hazırlama','Resimli listede ilk aracı bulur','Çantasına koyduğu araçların resmini kapatır','Listenin açık kalan resminden eksik aracı belirler','Resimli kontrol şeridi ve üç sınıf aracı']
+  ]:middle?[
+    ['Okuduğunu anlama','Metindeki bir düşünceyi kanıtla ilişkilendirme','Sorudaki anahtar ifadeyi işaretler','Yanıtını destekleyen cümleyi iki seçenek arasından seçer','Seçtiği cümle ile yanıt arasındaki bağı kendi anlatımıyla açıklar','Kısa metin ve kanıt kartları'],
+    ['Matematik','Alışverişte bütçeye uygun iki ürün belirleme','Etiketlerden iki ürünün fiyatını bulur','Seçilen ürünlerin toplamını bütçe kartıyla karşılaştırır','Bütçe aşıldığında bir ürünü değiştirip yeni toplamı doğrular','Fiyat listesi ve temsili bütçe kartı'],
+    ['Öz izleme','Deneme yanlışını düzeltip benzer soruya aktarabilme','Yanlış çözülen soruda isteneni yeniden ifade eder','Örnek çözümle kendi çözümünün ayrıldığı ilk satırı gösterir','Aynı beceriyi gerektiren farklı soruda düzelttiği adımı uygular','İki eş düzeyli soru ve örnek çözüm'],
+    ['Yardım isteme','Ödevde anlaşılmayan adım için açıklama isteme','Yönergede uygulayabildiği son adımı gösterir','Bir sonraki adım için açık bir yardım sorusu kurar','Verilen açıklamadan sonra ilgili adımı kendi başına dener','Üç aşamalı ödev kartı'],
+    ['Zaman yönetimi','Bir çalışma süresini tahmin edip izleme','İki kısa görevden önce başlayacağını seçer','Tahmini ve gerçekleşen süreyi aynı çizelgeye kaydeder','Aradaki farka göre sonraki görev için süreyi yeniden belirler','Görsel zamanlayıcı ve süre çizelgesi']
+  ]:[
+    ['Mesleki hazırlık','Örnek iş emrini teslim koşullarına göre tamamlama','İş emrindeki teslim tarihini ve istenen ürünü belirler','Uygulama adımlarını kontrol listesine dönüştürür','Teslim öncesinde eksik koşulu bulup giderir','Kurgusal iş emri ve ürün kontrol formu'],
+    ['Bağımsız yaşam','Toplu taşımada varış saatine uygun sefer seçme','Örnek tarifede uygun yön sütununu bulur','İki seferin tahmini varış saatini karşılaştırır','Sefer iptalinde zaman sınırına uyan yeni bir rota önerir','Kurgusal durak haritası ve saat tablosu'],
+    ['Dijital yaşam','Okul dosyasını doğru alıcıya iletmeye hazırlanma','Örnek görevde istenen belge sürümünü seçer','Deneme ekranındaki alıcıyı görev kartıyla karşılaştırır','Hatalı eki gönderimden önce doğru sürümle değiştirir','Çevrimdışı taslak ekran ve örnek dosyalar'],
+    ['İletişim','Bir görev için açıklayıcı geri bildirim isteme','Teslim ölçütlerinden emin olmadığı maddeyi seçer','Ürününden bir örnek göstererek ölçüte ilişkin soru sorar','Geri bildirimden sonra değiştirdiği bölümü önceki sürümle karşılaştırır','Örnek ürün ve değerlendirme anahtarı'],
+    ['Günlük matematik','İki abonelik teklifini kullanım ihtiyacına göre karşılaştırma','Örnek tekliflerde sabit ve kullanıma bağlı bedeli ayırır','Aynı kullanım için iki toplam bedeli hesaplar','Kullanım artınca uygun seçeneğin değişip değişmediğini açıklar','Kurgusal tarifeler ve hesap makinesi']
+  ];
+  return group.map(([tag,goal,a,b,c,material])=>[tag,goal,'İki farklı uygulamada üç adımı da öğrencinin kullandığı erişim araçlarıyla ek ipucu olmadan tamamlar.','Önce model olun. Ardından her adımı bağımsız, ipucuyla veya henüz yapamadı olarak işaretleyin.',material,[a,b,c]]);
+}
+function krIndependentAreas(subjects,g){
+  const result={};
+  const normalize=t=>t.normalize('NFC').toLocaleLowerCase('tr').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  for(const [subject,rows] of Object.entries(subjects)){
+    if(!Array.isArray(rows))continue;
+    const items=[],seen=new Set();
+    for(const row of rows){
+      const steps=row[5]||krLocalSteps[g+'|'+row[1]]||krLocalSteps['*|'+row[1]]||krSharedSteps[row[1]]||[];
+      for(const [i,step] of steps.entries()){
+        const key=normalize(step);
+        if(!key||seen.has(key))continue;
+        seen.add(key);
+        const product=/tasarla|hazırla|oluştur|yaz(ar|ılı)|üretir|çizer|raporla|sunar|planlar/i.test(step);
+        const criterion=product?'İki farklı çalışmada ürünü doğruluk, eksiksizlik ve bağımsızlık açısından ayrı ayrı kontrol edin. Üç koşulun da karşılandığı ürünleri saklayın.':'İki ayrı oturumun her birinde 5 fırsattan en az 4’ünde bağımsız doğru tepkiyi hedefleyin. İpucuyla yapılanları ayrı kaydedin.';
+        items.push(['Basamak '+(i+1)+' · '+row[0],step,'Üst hedef · '+row[1]+'. Örnek ölçüt · '+criterion,row[3],row[4]]);
+      }
+    }
+    if(items.length)result['Kısa amaç · '+subject]=items;
+  }
+  return result;
+}
+function krExtendBand(data){
+  for(const [g,subjects] of Object.entries(data)){
+    subjects['Yaşam ve öğrenme becerileri · Uygulama']=krLifeGoals(g);
+    Object.assign(subjects,krIndependentAreas(subjects,g));
+  }
+  return data;
+}
 async function loadBand(band){
   if(dbCache[band]) return dbCache[band];
   try{
     const res=await fetch('bep-data-'+band+'.json?v=7');
     if(!res.ok) throw new Error('HTTP '+res.status);
     const data=await res.json();
+    krExtendBand(data);
     dbCache[band]=data;
     return data;
   }catch(e){
@@ -220,7 +273,8 @@ async function syncGradeSubjects(preferZep, preferredArea, savedScores){
   const profModules=getProfileModulesForDiag(profData, diagEl.value);
   areaEl.innerHTML='';
   if(bandData && bandData[g]){
-    const subjects=Object.keys(bandData[g]);
+    const allSubjects=Object.keys(bandData[g]);
+    const subjects=allSubjects.filter(s=>!s.startsWith('Kısa amaç · '));
     const allValues=[];
     if(profModules.length){
       const ogProf=document.createElement('optgroup');
@@ -250,6 +304,12 @@ async function syncGradeSubjects(preferZep, preferredArea, savedScores){
         allValues.push(s);
       });
     }
+    const shortGroup=document.createElement('optgroup');
+    shortGroup.label='Kısa dönemli amaçlar · Tek tek seç ve izle';
+    for(const name of allSubjects.filter(s=>s.startsWith('Kısa amaç · '))){
+      shortGroup.appendChild(new Option(name,name));allValues.push(name);
+    }
+    if(shortGroup.children.length)areaEl.appendChild(shortGroup);
     if(preferredArea && allValues.includes(preferredArea)){
       areaEl.value=preferredArea;
     }else if(preferZep){
@@ -290,6 +350,7 @@ function loadSubjectItems(items, savedScores){
 }
 
 function makeTymmCode(g, areaName, idx, itemTag, itemTopic){
+  if(areaName?.startsWith('Kısa amaç · ')||areaName==='Yaşam ve öğrenme becerileri · Uygulama')return 'KR-Yerel-'+g+'-'+(idx+1);
   if(window.KR_TYMM && typeof window.KR_TYMM.code==='function'){
     return window.KR_TYMM.code(g, areaName, idx, itemTag, itemTopic, currentItems);
   }
@@ -8306,7 +8367,7 @@ const krSharedSteps={
  ]
 };
 function krPlanSteps(grade,item,score,kind){
-  const specific=krLocalSteps[grade+'|'+item[1]]||krLocalSteps['*|'+item[1]]||krSharedSteps[item[1]];
+  const specific=item[5]||krLocalSteps[grade+'|'+item[1]]||krLocalSteps['*|'+item[1]]||krSharedSteps[item[1]];
   const z=kind==='ZEP';
   const guidance=z?
     ['','Bir örneği birlikte inceleyin.','İki örneği rehberli sorularla karşılaştırın.','İlk taslağa geri bildirim verip gerekçeli düzeltme isteyin.','Ürünü yeni bir koşula uyarlamasını isteyin.','Bağımsız ürüne alternatif bir yaklaşım geliştirmesini isteyin.']:
@@ -8405,6 +8466,63 @@ typeEl.addEventListener('change',async()=>{
   onDraftChange(true);
 });
 if(searchEl) searchEl.addEventListener('input',renderSkills);
+function krFindShort(index,term){
+  const fold=v=>v.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+  const words=fold(term).trim().split(/\s+/);
+  const list=[];
+  for(const [g,subjects] of Object.entries(index))for(const [area,rows] of Object.entries(subjects)){
+    if(!area.startsWith('Kısa amaç · '))continue;
+    rows.forEach(row=>{
+      const main=fold(row[1]),context=fold(area+' '+row[0]+' '+row[2].split('Örnek ölçüt')[0]);
+      if(words.every(w=>main.includes(w)||context.includes(w)))list.push({g,area,row,rank:words.filter(w=>main.includes(w)).length});
+    });
+  }
+  return list.sort((a,b)=>b.rank-a.rank);
+}
+function krSearchSetup(){
+ const input=document.getElementById('krTerm'),results=document.getElementById('krMatches'),all=document.getElementById('krEveryGrade'),status=document.getElementById('krSearchStatus');
+ if(!input)return;
+ let seq=0;
+ async function run(){
+  const ticket=++seq,term=input.value.trim(),grade=gradeEl.value;
+  results.replaceChildren();
+  if(term.length<2){status.textContent='En az iki harf yazın.';return}
+  status.textContent='Amaçlar aranıyor…';
+  const data=await Promise.all((all.checked?['okuloncesi','ilkokul','ortaokul','lise','ozelegitim','mtal']:[getBand(grade)]).map(loadBand));
+  if(ticket!==seq)return;
+  const index=Object.assign({},...data.filter(Boolean));
+  const matches=krFindShort(all.checked?index:index[grade]?{[grade]:index[grade]}:{},term);
+  status.textContent=(data.includes(null)?'Bazı kademeler yüklenemedi. ':'')+matches.length+' eşleşme · '+(all.checked?'Tüm kademeler':getLevelLabel(grade));
+  let offset=0;
+  const more=document.createElement('button');more.type='button';more.textContent='Daha fazla göster';
+  function page(){
+   more.remove();
+   for(const {g,area,row} of matches.slice(offset,offset+12)){
+    const b=document.createElement('button');b.type='button';
+    b.style.cssText='display:block;width:100%;text-align:left;white-space:normal;background:white;color:#2c2450;border:1px solid #dcd5ec;border-radius:10px;margin:5px 0;padding:10px;cursor:pointer';
+    b.textContent=(Number(g)>0?g+'. sınıf':getLevelLabel(g))+' · '+area.replace('Kısa amaç · ','')+' — '+row[1];
+    b.onclick=async()=>{
+      if(g!==gradeEl.value||area!==areaEl.value){
+        if((scores.some(Boolean)||reviewWeeks.length||selectedTargets.some(Boolean))&&!confirm('Ders değiştiğinde ekrandaki puanlar ve izleme verileri sıfırlanır. Kaydettiyseniz devam edin.'))return;
+        gradeEl.value=g;
+        await syncGradeSubjects(false,area);
+        if(gradeEl.value!==g||areaEl.value!==area)return;
+        onDraftChange(true);
+      }
+      searchEl.value=row[1];renderSkills();skillList.scrollIntoView({block:'nearest'});
+    };
+    results.appendChild(b);
+   }
+   offset+=12;if(offset<matches.length)results.appendChild(more);
+  }
+  more.onclick=page;page();
+ }
+ document.getElementById('krFind').onclick=run;
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}});
+ for(const el of [input,all,gradeEl])el.addEventListener(el===input?'input':'change',()=>{seq++;results.replaceChildren();status.textContent=''});
+}
+krSearchSetup();
+
 document.getElementById('allTwo').addEventListener('click',()=>{scores=currentItems.map(()=>2);selectedTargets=scores.map(n=>n>0&&n<=3);renderSkills();onDraftChange(true);});
 document.getElementById('allThree').addEventListener('click',()=>{scores=currentItems.map(()=>3);selectedTargets=scores.map(n=>n>0&&n<=3);renderSkills();onDraftChange(true);});
 document.getElementById('allReset').addEventListener('click',()=>{scores=currentItems.map(()=>0);selectedTargets=scores.map(n=>n>0&&n<=3);renderSkills();onDraftChange(true);});
