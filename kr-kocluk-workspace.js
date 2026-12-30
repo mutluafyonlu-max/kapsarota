@@ -677,6 +677,145 @@
     }),note);
     refresh();
   }
+  function supportOptions(s){
+    const track=trackOf(s), byKey=new Map(),key=scores.key;
+    const get=subject=>{
+      const k=key(subject);
+      if(!byKey.has(k))byKey.set(k,{subject,lines:[],priority:0,kind:-1});
+      return byKey.get(k);
+    };
+    for(const row of scores.normalize(s.assessments)){
+      const o=get(row.subject);
+      if(row.grade!=null){
+        o.grade=row.grade;o.lines.push('Kayıtlı yazılı '+reportNumber(row.grade)+'/100');
+        if(row.grade<60)o.priority+=2;
+      }
+      if(row.net!=null){
+        o.lines.push('Kayıtlı net '+reportNumber(row.net)+(row.total?' / '+row.total:''));
+        if(row.goal!=null&&row.net<row.goal){o.priority+=2;o.lines.push('Hedefe '+reportNumber(row.goal-row.net)+' net kaldı')}
+      }
+    }
+    if(track==='LGS')for(const row of s.parentGrades||[]){
+      const values=row.values.filter(Number.isFinite);
+      if(values.length<2)continue;
+      const o=get(row.subject);
+      o.lines.push('Veliden son iki yazılı '+values.slice(-2).map(reportNumber).join(' → '));
+      if(values.at(-1)<values.at(-2))o.priority+=2;
+    }
+    const modes=track.startsWith('YKS_')?['TYT',track.replace('YKS','AYT')]:[track];
+    for(const m of modes){
+      const exams=(s.studio?.[track]?.exams||[]).filter(e=>!e.partial&&e.mode===m&&e.date&&e.date<=today()).sort((a,b)=>a.date.localeCompare(b.date));
+      const [last,previous]=Array.from(new Map(exams.map(e=>[e.date,e])).values()).reverse();
+      for(const part of last?.parts||[]){
+        if(!Number.isFinite(part.net)||!(part.total>0))continue;
+        const o=get(part.subject);
+        const past=previous?.parts?.find(p=>key(p.subject)===key(part.subject)&&p.total===part.total&&Number.isFinite(p.net));
+        o.lines.push(m.replace('_',' ')+' · '+(past?dateFmt(previous.date)+' '+reportNumber(past.net)+' → ':'')+dateFmt(last.date)+' '+reportNumber(part.net)+' net / '+part.total);
+        if(past&&past.net>part.net)o.priority+=3;
+      }
+    }
+    for(const f of s.findings||[]){
+      if(!same(f,s)||f.closed)continue;
+      const o=get(f.subject);
+      if(!o.topic){o.topic=f.topic;o.kind=categories.indexOf(f.kind);o.priority++;o.lines.push('Açık hata kaydı · '+f.topic+' · '+f.kind)}
+    }
+    return [...byKey.values()].sort((a,b)=>b.priority-a.priority);
+  }
+  function supportPlan(s,o,start,kind){
+    const focus=o.subject+(o.topic?' · '+o.topic:'');
+    const steps=kind>=0?reviewSteps[kind]:
+      o.grade!=null&&o.grade<60?[
+        'Son yazılıdan bir soruyu seç. Çözümde puan kaybettiğin adımı bul.',
+        'İki açık uçlu soru çöz. Her adımı gerekçelendir ve örnek cevapla karşılaştır.',
+        'Aynı konudan beş kısa soru çöz. Açıklamalarını kontrol et.']:
+      ['Son denemeden bir soruyu tekrar çöz. Sorunun senden ne istediğini yaz.',
+       'Üç benzer soru çöz. Takıldığın adımı işaretle ve farklı bir yol dene.',
+       'Aynı konudan beş yeni soru çöz. İlk denemeden farklı yaptığın bir şeyi yaz.'];
+    const jobs=reviewPlan(s,focus,Math.max(0,kind),start),supportId=uid();
+    return jobs.map((t,i)=>({...t,supportId,subject:o.subject,supportKey:scores.key(o.subject),
+      topic:str(focus,82)+' · Destek · '+['Başlangıç','Uygulama','Kontrol'][i],
+      check:steps[i],studyGuide:[steps[i],i===2?'Beş yeni soruda doğru sayını ve yardım aldığın adımı koçunla paylaş.':'Bir sonraki görüşme için bir soru hazırla.']}));
+  }
+  function supportCard(p,s){
+    const options=supportOptions(s),card=html('section','','kcw-card');
+    card.append(html('h3','Bireysel destek · 7 gün'),html('p','Güncel öğrenci dosyası kullanılır. Önce düşüş, hedef farkı, 60 altı yazılı ve açık hata kayıtları olan dersleri inceleyin. Eksik ölçümler puanlanmaz.'));
+    p.append(card);
+    const past=s.tasks.filter(t=>same(t,s)&&t.supportId&&t.topic.endsWith(' · Kontrol')).sort((a,b)=>b.date.localeCompare(a.date));
+    if(past.length){
+      const history=html('details');
+      history.append(html('summary','Destek planlarım · İzleme ve değerlendirme ('+past.length+')'));
+      for(const t of past){
+        const row=html('article','','kcw-card'),group=s.tasks.filter(x=>x.supportId===t.supportId&&same(x,s));
+        row.append(html('strong',t.subject+' · '+dateFmt(t.date)+' · '+group.filter(x=>x.done).length+'/'+group.length+' görev tamamlandı'));
+        const label=html('label','Beş soruda bağımsız doğru sayısı'),field=html('select'),feedback=html('p');
+        field.add(new Option('Ölçüm yapılmadı',''));
+        for(let i=0;i<=5;i++)field.add(new Option(i+' / 5',i));
+        field.value=t.supportScore==null?'':String(t.supportScore);label.append(field);
+        const show=()=>{feedback.textContent=field.value===''?'Sonuç bekleniyor.':+field.value>=4?'Bir hafta sonra farklı sorularla kalıcılığı kontrol edin.':+field.value>=2?'Bir örneği birlikte çözün. Ardından benzerini yardımsız denemesini isteyin.':'Konuyu daha küçük bir adıma bölün. İlk adımı modelleyin.'};
+        show();field.onchange=show;
+        row.append(label,feedback,button('Değerlendirmeyi kaydet',()=>{
+          if(active()!==s)return;
+          const old=t.supportScore;
+          t.supportScore=field.value===''?null:+field.value;
+          if(!save()){t.supportScore=old;return}
+          say(current==='demo'?'Örnek değerlendirme geçici olarak işlendi.':'Kontrol sonucu kaydedildi.');
+        }));
+        history.append(row);
+      }
+      card.append(history);
+    }
+    if(!options.length){card.append(html('p','Henüz bir ölçüm veya açık hata kaydı yok.'),button('Analize git',()=>go(1)));return}
+    const controls=html('div','','kcw-field-grid');
+    const field=(title,tag)=>{
+      const label=html('label',title),el=html(tag);label.append(el);controls.append(label);return el;
+    };
+    const subject=field('Ders','select'),kind=field('Çalışma yöntemi','select'),start=field('Başlangıç','input');
+    options.forEach((o,i)=>subject.add(new Option(o.subject,i)));
+    kind.add(new Option('Ölçüme göre çalışma',-1));
+    categories.forEach((v,i)=>kind.add(new Option(v,i)));
+    start.type='date';start.min=today();start.max=shifted(today(),365);start.value=weekStart>today()?weekStart:today();
+    const view=html('div');card.append(controls,view);
+    function draw(){
+      view.replaceChildren();
+      const o=options[subject.selectedIndex];
+      if(!start.value||!start.checkValidity()){view.append(html('p','Bugünden itibaren bir yıl içinde bir tarih seçin.'));return}
+      const jobs=supportPlan(s,o,start.value,Number(kind.value)),end=jobs[2].date;
+      const check='Kontrol günü aynı konudan beş yeni soru çöz. En az dört doğruya bağımsız ulaştıysan bir hafta sonra tekrar et. Aksi durumda zorlandığın adımı öğretmeninle yeniden çalış.';
+      const evidence=o.lines.join(' · ');
+      view.append(html('strong','Çalışmanın dayanağı'),html('p',evidence),html('p','Öğrenciye sor · Bu derste ilk hangi adımda zorlanıyorsun? Bir örnek gösterebilir misin?'));
+      const lines=jobs.map(t=>dateFmt(t.date)+' · '+t.minutes+' dk · '+t.check);
+      jobs.forEach((t,i)=>{
+        const load=s.tasks.filter(x=>same(x,s)&&x.date===t.date).reduce((n,x)=>n+x.minutes,0);
+        view.append(html('p',lines[i]+' (Mevcut plan '+load+' dk)'));
+      });
+      view.append(html('p',check,'kcw-note'));
+      const duplicate=s.tasks.some(t=>same(t,s)&&t.supportKey===scores.key(o.subject)&&t.date>=start.value&&t.date<=end);
+      const problem=duplicate?'Bu derste seçilen tarih aralığında destek görevi var. Haftalık planı kontrol edin.':reviewBlock(s,jobs);
+      if(problem)view.append(html('p',problem));
+      else view.append(button('3 görevi plana ekle · 35 dk',()=>{
+        if(active()!==s||reviewBlock(s,jobs))return;
+        s.tasks.push(...jobs.map(t=>({...t,id:uid()})));
+        if(!save()){s.tasks.splice(-jobs.length);return}
+        weekStart=monday(start.value);go(0);say('Destek görevleri eklendi. Kontrol günü '+dateFmt(end)+'.');
+      },'kcw-primary'));
+      const strategy=Number(kind.value)>=0?['bir örneği kendi sözleriyle anlatmasını','işlem sonucunu farklı bir yoldan kontrol etmesini','soruda ne istendiğini anlatmasını','soruları hangi sırayla çözdüğünü anlatmasını'][Number(kind.value)]:'bir sorunun çözümünü kendi sözleriyle anlatmasını';
+      const draft=html('textarea');draft.rows=6;draft.style.width='100%';
+      draft.value=(current==='demo'?'ÖRNEK · ':'')+'Sayın Velimiz, '+dateFmt(start.value)+' – '+dateFmt(end)+' arasında '+o.subject+' dersi için üç kısa çalışma öneriyorum. İlk gün 10, üçüncü gün 15 ve son gün 10 dakika ayırmak yeterli. Çocuğunuzdan '+strategy+' isteyebilirsiniz. Zorlandığında “Hangi adımı birlikte inceleyelim?” diye sorun. Son gün beş yeni soruda hangi yöntemin işe yaradığını birlikte değerlendirelim.';
+      const label=html('label','Veli mesajı · Düzenlenebilir taslak');label.append(draft);
+      const approval=html('label','Mesajı ve alıcıyı kontrol ettim'),box=html('input');box.type='checkbox';box.style.width='auto';approval.prepend(box);
+      const status=html('p');status.setAttribute('role','status');
+      const copy=button('Veli mesajını kopyala',async()=>{
+        if(!box.checked||!draft.value.trim())return;
+        try{await navigator.clipboard.writeText(draft.value);status.textContent='Kopyalandı. Mesaj gönderilmedi.'}
+        catch{draft.focus();draft.select();status.textContent='Seçili mesajı elle kopyalayabilirsiniz.'}
+      });
+      copy.disabled=true;box.onchange=()=>{copy.disabled=!box.checked||!draft.value.trim()};
+      draft.oninput=()=>{box.checked=false;copy.disabled=true;status.textContent=''};
+      view.append(label,approval,copy,status);
+    }
+    subject.onchange=()=>{kind.value=String(options[subject.selectedIndex].kind);draw()};
+    kind.onchange=start.onchange=draw;subject.onchange();
+  }
   function reports(p,s) {
     p.append(html('h3','Raporlar'),html('p','Paylaşmadan önce doğru öğrenciyi ve rapor içeriğini kontrol edin.'));
     const choices=html('div','','kcw-row');
@@ -708,6 +847,7 @@
       }));
     }
     p.append(choices,view);
+    supportCard(p,s);
     progressSheet(p,s);
   }
   $('add').addEventListener('click',()=>{$('student-form').hidden=false;$('student-form').elements.code.focus();});
