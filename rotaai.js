@@ -216,7 +216,7 @@ select{width:100%;min-width:0;color:#2b2030;background:#fff;border:1px solid #d9
 .full .fab-wrap,.full .close{display:none!important}
 .full .body{padding:20px}
 .full .output{min-height:320px;font-size:14.5px}
-@media(max-width:440px){.fab-wrap{right:10px;bottom:12px}.greet{max-width:230px;font-size:12.5px}.panel{right:8px;width:calc(100vw - 16px);bottom:74px}.fields{grid-template-columns:1fr}}
+@media(max-width:768px){.fab-wrap{right:10px;bottom:10px}.launcher{width:42px;height:42px;opacity:.92;box-shadow:0 4px 14px #4813323d}.robot{width:30px;height:30px;border-radius:10px}.robot svg{width:24px;height:24px}.greet{max-width:210px;font-size:12px;padding:9px 26px 9px 11px}.panel{right:8px;width:calc(100vw - 16px);bottom:62px}.fields{grid-template-columns:1fr}}
 
 .kvkk-box{border:1px solid #e5cddd;background:#fff6fa;border-radius:10px;padding:7px 10px;font-size:12.5px;margin-bottom:8px}
 .kvkk-box summary{cursor:pointer;font-weight:700;color:#781c50;list-style:none;display:flex;justify-content:space-between;align-items:center}
@@ -271,11 +271,13 @@ function mount() {
   const full = !!document.querySelector('[data-rotaai-full]');
   const host = document.createElement('div');
   host.id = 'kr-rotaai-host';
+  host.setAttribute('data-nosnippet', '');
   const shadow = host.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
   style.textContent = css;
   shadow.append(style);
   const wrap = document.createElement('div');
+  wrap.setAttribute('data-nosnippet', '');
   if (full) wrap.className = 'full';
   shadow.append(wrap);
 
