@@ -8941,7 +8941,34 @@ const krLessonSupports=[
  ['reading','Satır satır okuma','Bir satır takip kartı kullanın. Hedef bağımsız okuma değilse isteğe göre yönergeyi seslendirin. Okuma desteğini kayda geçirin.','Kartı okuduğun satırın altına koy. İstersen tekrar oku.',['Tekrar okuyacağım','Bu satırdayım']],
  ['objects','Somut nesneyle çalışma','Hedefe uygun gerçek nesneleri hazırlayın. Farklı bir örnekle model olun. Öğrencinin kendi denemesinde modeli kaldırın.','Malzemeyi seç. Önce nesneyle göster, sonra kontrol et.',['Malzemem','Denemem']]
 ];
+const krPracticeLevels=['Kolay','Orta','İleri'];
+function krPracticeIndex(t){return [1,2].includes(+t.score)?0:[4,5].includes(+t.score)?2:1}
+function krPracticeDraft(t){
+ const seed=krLessonSeed(t);
+ const examples={
+ 'Lavaboda adım adım':['Öğretmeninle ilk kartı seç. Islatma hareketini birlikte yap.','Kartlara bakarak sırayı tamamla. Hangi karttan sonra durulandığını göster.','Başka bir lavaboda malzemeleri bul. Aynı sırayı uygula ve eksik malzeme varsa bildir.'],
+ 'Sınıf dükkânı':['Bir silgi al. 6 TL’yi 10 TL’ye tamamlamak için önce 2 TL ekle. Geriye kaç TL eklemek kaldı?','Silgi için verdiğin para ile geri aldığını iki ayrı grupta göster. Fiyatı da ekleyip kontrol et.','20 TL ile iki kalem al. Kalan parayla bir silgi daha alabilir misin? Kartlarla göster.'],
+ 'Öykü dedektifi':['Kitabı bulan kişiyi seç. Ekin mi, öğretmeni mi? İlk cümleyi işaretle.','Kitabın bulunduğu yer ile götürüldüğü yeri sırayla göster.','Ekin kitabı bahçede bıraksaydı ne olabilirdi? Tahminini öyküdeki bir bilgiyle destekle.'],
+ 'Yardım mı, mola mı?':['Öğretmenin mola kartını kullansın. İstersen kendi mola işaretini göster.','Yardım ve mola kartlarını incele. Bir yönergeyi yeniden duymak için nasıl istekte bulunursun?','Başka bir etkinlikte mola istemeyi farklı bir kişiyle prova et. Sana uygun iletişim yolunu seç.'],
+ 'Bir kişilik sofra':['Önce tabağı bul. Öğretmeninle birlikte önüne yerleştir.','Eksik bir parçayı bulup sofrayı tamamla.','Karşı sandalyeye geç. Sağını ve solunu yeniden bulup orada bir kişilik sofra kur.'],
+ 'Markete gitmeden':['Evdeki ürünü göster. Domates kartını birlikte ayır.','Listedeki her ürünün kartını bul. Listeye girmeyen bir kartı göster.','Evde yalnızca peynir olsaydı hangi üç ürünü alırdın? Yeni bir liste hazırla.'],
+ 'Sayıyı kur':['Bir onluk demet hazırla. Yanına dört tek çubuk koy. Çubukları birlikte say.','23 sayısının onluklarını ve birliklerini ayrı ayrı göster.','23 sayısına bir demet daha ekle. Hangi basamak değişti? Yeni sayıyı göster.'],
+ 'Eşini bul':['Bir çizgili çorap al. Çizgili ve düz çorap arasından eşini seç.','Karışık çoraplardan bir çift oluştur. Benzerliğini göster.','Bir çorabı ayır. Kalanları eşleştir ve eşi eksik olanı göster.'],
+ 'Cümle tamircisi':['İlk cümlede kuş sözcüğü için K veya k harfini seç. Cümlenin sonunu göster.','Bir cümleyi düzelt. Baş harfini ve son işaretini daire içine al.','Bugün yaptığın bir işi anlatan yeni bir cümle yaz. Baş harfini ve son işaretini denetle.']
+ };
+ const keys={
+ 'Sınıf dükkânı':['İlk 2 TL’den sonra 2 TL daha gerekir.','6 TL ve 4 TL birlikte 10 TL eder.','İki kalem 16 TL tutar. Kalan 4 TL silgiye yetmez.'],
+ 'Öykü dedektifi':['Ekin.','Okul bahçesi ve kütüphane.','Metne dayanan farklı tahminleri kabul edin.'],
+ 'Sayıyı kur':['14 çubuk.','2 onluk, 3 birlik.','33 olur. Onluk sayısı bir artar.'],
+ 'Markete gitmeden':['Domates.','Ekmek, peynir, süt.','Ekmek, domates, süt.']
+ };
+ const practice=examples[seed.type]||['İlk görevi birlikte incele. Öğretmenin bir örnek göstersin. İlk adımı sen dene.','Bir görevi seç ve dene. Bitirince yaptığını yönergeyle karşılaştır.','Öğretmeninle farklı bir örnek veya ortam seç. Aynı beceriyi orada uygula. Neyi değiştirdiğini göster.'];
+ return {...seed,method:t.method||'',material:t.mat||'',criterion:t.desc||'',level:krPracticeIndex(t),practice:[...practice],notes:[...(keys[seed.type]||['Modelden sonra öğrencinin katıldığı ilk adımı kaydedin.','İlk denemede ne kadar destek gerektiğini kaydedin.','Değişen koşulu ve bağımsız yapılan adımı kaydedin.'])]};
+}
 function krLessonParts(t,d){
+ const v=d.practice?d:krPracticeDraft(t),level=v.level,caption='Uygulama düzeyi • '+krPracticeLevels[level];
+ const stage=['Birlikte deneyelim','Sıra sende','Yeni bir durumda dene'][level];
+ const instruction=['Önce model olun. Bir seferde tek görev sunun. Kalan görevleri sonraki oturumlara ayırabilirsiniz.','Öğrenciye ilk deneme için zaman tanıyın. Gerekiyorsa en az ipucuyla destekleyin.','Önce tanıdık görevleri, ardından yeni uygulamayı sunun. Erişim araçlarını koruyun.'][level];
  const aids=krLessonSupports.filter(([key])=>d.supports?.[key]);
  const enabled=k=>!!d.supports?.[k];
  const lines=v=>v.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
@@ -8955,15 +8982,16 @@ function krLessonParts(t,d){
  const student=aids.map(a=>p(a[3])).join('')+lines(d.context).flatMap(splitSteps).map(p).join('');
  const strip=enabled('sequence')?head('Çalışma sıram')+p(['Başla',...tasks.map((_,i)=>'□ '+(i+1)),'Bitti'].join(' → ')):'';
  const observe=aids.length?head('Destek takibi')+aids.map(a=>p(a[1]+'   □ Kullanıldı   □ Kullanılmadı')).join('')+p('Erişim aracını ve yanıt için verilen ipucunu ayrı yazın. Hangi adımda ne değişti? ____________________'):'';
- const extra=aids.flatMap(a=>a[4]);
+ const extra=[...aids.flatMap(a=>a[4]),...[['Örneğe bak','Birlikte dene'],['Kendim deniyorum','Kontrol ediyorum'],['Yeni örnek','Ne değişti?']][level]];
+ const activity=head(stage)+splitSteps(v.practice[level]).map(p).join('');
  if(enabled('sequence'))tasks.forEach((_,i)=>extra.push('Görev '+(i+1)));
  const supportCards=extra.length?head('Destek kartları')+table(['Kart','Kart'],Array.from({length:Math.ceil(extra.length/2)},(_,i)=>[extra[i*2],extra[i*2+1]||''])):'';
  const materials=Array.from({length:Math.ceil(cards.length/2)},(_,i)=>[cards[i*2],cards[i*2+1]||'']);
  const docs=[
- ['Etkinlik planı','Etkinlik',title+p('Başlangıç • '+t.score+'/5')+p(d.criterion)+head('Hazırlık')+p(d.material)+p(d.method)+guidance+head('Uygulama')+body+p(krSupportLine(t.score))+tasks.map((s,i)=>p((i+1)+'. '+s)).join('')+head('Öğretmene özel • Kontrol notu')+p(d.answer)+p('Kapanış • Öğrencinin kendi başına yaptığı adımı belirtin. Bir sonraki deneme için tek bir değişiklik seçin.')],
- ['Öğrenci çalışma kâğıdı','Calisma',strip+student+p('Yanıtını yazabilir, çizebilir, işaret edebilir veya gösterebilirsin.')+tasks.map((s,i)=>(enabled('focus')||enabled('reading')?head('Görev '+(i+1))+splitSteps(s).map(v=>p((enabled('focus')?'□ ':'')+v)).join(''):head((i+1)+'. '+s))+p('__________________________________________')+p('__________________________________________')).join('')+head('Bugün nasıl çalıştım?')+p('□ Kendim denedim     □ Yardım aldım     □ Bir daha denemek istiyorum')],
+ ['Etkinlik planı','Etkinlik',title+p('Başlangıç • '+t.score+'/5')+p(d.criterion)+head('Hazırlık')+p(d.material)+p(d.method)+guidance+head('Uygulama')+body+p(caption)+p(instruction)+(level<2?activity:'')+tasks.map((s,i)=>p((i+1)+'. '+s)).join('')+(level===2?activity:'')+head('Öğretmene özel • Kontrol notu')+p(d.answer)+p('Ek çalışma • '+v.notes[level])+p('Kapanış • Öğrencinin kendi başına yaptığı adımı belirtin. Bir sonraki deneme için tek bir değişiklik seçin.')],
+ ['Öğrenci çalışma kâğıdı','Calisma',strip+student+(level<2?activity:'')+p('Yanıtını yazabilir, çizebilir, işaret edebilir veya gösterebilirsin.')+tasks.map((s,i)=>(enabled('focus')||enabled('reading')?head('Görev '+(i+1))+splitSteps(s).map(v=>p((enabled('focus')?'□ ':'')+v)).join(''):head((i+1)+'. '+s))+p('__________________________________________')+p('__________________________________________')).join('')+(level===2?activity+p('__________________________________________'):'')+head('Bugün nasıl çalıştım?')+p('□ Kendim denedim     □ Yardım aldım     □ Bir daha denemek istiyorum')],
  ['Kesme ve eşleme kartları','Kartlar',p('Kartları çizgilerden ayırın. Gerektiğinde gerçek nesne veya görselle birlikte kullanın.')+table(['Kart','Kart'],materials)+supportCards],
- ['Hedef değerlendirme formu','Degerlendirme',title+p('Tarih _____________    Ortam _____________    Uygulayan _____________')+p(d.criterion)+observe+head('Gözlem kaydı')+p('Her fırsatta bir sonuç işaretleyin. Uygulanmayan satırları boş bırakın. Gerektiğinde yeni sayfa kullanın.')+table(['Fırsat','Bağımsız doğru','İpucuyla doğru','Diğer tepki','İpucu / not'],Array.from({length:5},(_,i)=>[String(i+1),'□','□','□','________']))+p('Toplam fırsat ____   Bağımsız doğru ____   İpucuyla doğru ____')+p('Ürün, süre veya sıklık ölçümü için gözlem ve birim ________________________')+p('Sonraki adım ______________________   İzleme tarihi ______________')]];
+ ['Hedef değerlendirme formu','Degerlendirme',title+p(caption)+p('Ek çalışma • '+v.practice[level])+p('Model gösterilen denemeyi bağımsız başarıya katmayın.')+p('Tarih _____________    Ortam _____________    Uygulayan _____________')+p(d.criterion)+observe+head('Gözlem kaydı')+p('Her fırsatta bir sonuç işaretleyin. Uygulanmayan satırları boş bırakın. Gerektiğinde yeni sayfa kullanın.')+table(['Fırsat','Bağımsız doğru','İpucuyla doğru','Diğer tepki','İpucu / not'],Array.from({length:5},(_,i)=>[String(i+1),'□','□','□','________']))+p('Toplam fırsat ____   Bağımsız doğru ____   İpucuyla doğru ____')+p('Ürün, süre veya sıklık ölçümü için gözlem ve birim ________________________')+p('Sonraki adım ______________________   İzleme tarihi ______________')]];
  return docs.map(([title,file,content])=>({title,file,html:'<h1>'+title+'</h1>'+content}));
 }
 function krLessonPanel(ctx){
@@ -8979,7 +9007,7 @@ function krLessonPanel(ctx){
  ctx.targets.forEach((t,i)=>select.add(new Option((i+1)+'. '+t.name,i)));
  const drafts=new Map(),current=()=>ctx.targets[+select.value];
  function draft(){
-   const t=current();if(!drafts.has(t))drafts.set(t,{...krLessonSeed(t),method:t.method||'',material:t.mat||'',criterion:t.desc||''});
+   const t=current();if(!drafts.has(t))drafts.set(t,krPracticeDraft(t));
    return drafts.get(t);
  }
  const parts=()=>krLessonParts(current(),draft());
@@ -8999,12 +9027,24 @@ function krLessonPanel(ctx){
    box.onchange=()=>{const d=draft();d.supports={...d.supports,[key]:box.checked};draw()};
    wrap.append(box,make('span',label));supports.append(wrap);checks[key]=box;
  }
+ const levelBox=make('label','Uygulama düzeyi'),levelSelect=make('select');
+ levelSelect.style.cssText='display:block;width:100%;margin:5px 0 10px';
+ krPracticeLevels.forEach((v,i)=>levelSelect.add(new Option(v,i)));
+ levelBox.append(levelSelect);
+ levelSelect.onchange=()=>{draft().level=Number(levelSelect.value);load()};
+ const prompts={};
+ for(const [key,label] of [['practice','Seçilen düzey için ek çalışma'],['notes','Ek çalışma için öğretmen notu veya cevap']]){
+  const wrap=make('label',label),field=make('textarea');field.rows=3;field.maxLength=1500;field.style.cssText='width:100%;display:block;font:inherit;box-sizing:border-box';
+  field.oninput=()=>{const d=draft();d[key][d.level]=field.value;draw()};wrap.append(field);edit.append(wrap);prompts[key]=field;
+ }
  const chosen=()=>parts()[+kind.value];
  function draw(){preview.innerHTML=chosen().html;status.textContent=''}
  function load(){
    const d=draft();
    for(const key of Object.keys(checks))checks[key].checked=!!d.supports?.[key];
-   info.textContent=d.type+' • Paylaşmadan önce örnekleri ve cevapları kontrol edin. Düzenlemeler yalnızca bu taslak açıkken korunur.';
+   levelSelect.value=String(d.level);
+   for(const key of Object.keys(prompts))prompts[key].value=d[key][d.level];
+   info.textContent=d.type+' • Başlangıç '+current().score+'/5 • Öneri: '+krPracticeLevels[krPracticeIndex(current())]+'. Düzey seçimi puanı değiştirmez. Paylaşmadan önce örnekleri ve cevapları kontrol edin. Düzenlemeler yalnızca bu taslak açıkken korunur.';
    for(const key of Object.keys(fields))fields[key].value=d[key];draw();
  }
  function output(mode){
@@ -9014,7 +9054,8 @@ function krLessonPanel(ctx){
     if(!D)throw Error('Belge aracı yüklenmedi.');
     const group=mode==='zip'?ctx.targets:[current()];
     for(const t of group){
-      const v=drafts.get(t)||krLessonSeed(t);
+      const v=drafts.get(t)||krPracticeDraft(t);
+      if(!v.practice[v.level].trim())throw Error((ctx.targets.indexOf(t)+1)+'. hedefin ek çalışmasını doldurun.');
       if(!v.context.trim()||!v.tasks.trim()||!v.cards.trim()||(drafts.has(t)&&!v.criterion.trim()))throw Error((ctx.targets.indexOf(t)+1)+'. hedefin yönerge, görev, kart ve ölçüt alanlarını kontrol edin.');
     }
     if(mode==='print')D.exportPdf(d.title,d.html);
@@ -9022,7 +9063,7 @@ function krLessonPanel(ctx){
     else{
       const files=[];
       ctx.targets.forEach((t,i)=>{
-        const values=drafts.get(t)||{...krLessonSeed(t),method:t.method||'',material:t.mat||'',criterion:t.desc||''};
+        const values=drafts.get(t)||krPracticeDraft(t);
         for(const part of krLessonParts(t,values))files.push({name:'Hedef-'+String(i+1).padStart(2,'0')+'/'+part.file+'.docx',data:D.buildDocxUint8Array(part.title,part.html)});
       });
       const url=URL.createObjectURL(new Blob([D.makeZip(files)],{type:'application/zip'})),a=make('a');
@@ -9034,7 +9075,7 @@ function krLessonPanel(ctx){
  select.onchange=load;kind.onchange=draw;
  actions.append(button('Word indir',()=>output('word')),button('Yazdır / PDF',()=>output('print')),button('Tüm hedefleri ZIP indir',()=>output('zip')));
  preview.style.cssText='background:white;color:#203447;padding:12px;border-radius:10px;overflow:auto;max-height:400px;margin-top:10px';
- panel.append(make('summary','Sınıf içi uygulama • Hedef başına 4 belge'),select,info,supports,edit,kind,actions,status,preview);
+ panel.append(make('summary','Sınıf içi uygulama • Hedef başına 4 belge'),select,info,levelBox,supports,edit,kind,actions,status,preview);
  load();
 }
 function krSupportLine(score){
