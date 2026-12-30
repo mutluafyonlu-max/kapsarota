@@ -914,6 +914,16 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
     </div>
     <div style="margin:8px 0 10px"><input type="search" id="skillSearch" placeholder="Bu derste öğrenme çıktısı ara (örn: kesir, paragraf, denklem, hücre, İSG, PLC)..." style="width:100%;padding:9px 12px;border:1px solid #d8c5d2;border-radius:9px;font:14px inherit;color:#2b2030;background:#fff"></div>
     <div class="skill-list" id="skillList"></div>
+    <section id="krAdvice" hidden style="background:#f0f8f7;border:1px solid #bddbd5;border-radius:14px;padding:14px;margin:14px 0;color:#153c40;font-size:14px;line-height:1.5">
+      <strong style="font-size:16px">Performansa göre hedef önerileri</strong>
+      <label style="display:block;margin:10px 0">Önceliğim
+        <select id="krFocus" style="max-width:100%;padding:8px">
+          <option value="foundation">Temel beceriler · Önce 1 puan</option>
+          <option value="independent">Bağımsızlık · Önce 3 puan</option>
+        </select>
+      </label>
+      <div id="krSuggestions"></div>
+    </section>
     <div class="actions">
       <button type="button" class="btn primary" id="buildBepBtn">Otomatik BEP / ZEP Taslağını Oluştur →</button>
       <button type="button" class="btn" id="clearBepDraft">Taslağı Temizle</button>
@@ -966,7 +976,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 
 <script src="kr-tymm-codes.js?v=20261230-local"></script>
 <script src="bep-dosya-ekleri.js?v=3"></script>
-<script src="bep-olusturucu-core.js?v=uygulama10074"></script>
+<script src="bep-olusturucu-core.js?v=oneriler10074"></script>
 <script id="kr-assistant-loader">
 (()=>{
  const start=()=>{
