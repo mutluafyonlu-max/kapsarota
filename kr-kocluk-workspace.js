@@ -7,7 +7,7 @@
   const scores = window.KR_CALISMA_UYARILARI;
   const KEY = 'kr_academic_coaching_v1';
   const categories = ['Konu eksiği', 'İşlem hatası', 'Soru okuma', 'Süre yönetimi'];
-  const labels = ['Bu hafta', 'Analiz', 'Görüşme', 'Rapor', 'Program', 'Denemeler', 'Rehberlik'];
+  const labels = ['Bu hafta', 'Analiz', 'Görüşme', 'Rapor', 'Program', 'Denemeler', 'Rehberlik', 'Konu ve sömestr'];
   const dateFmt = d => d ? d.split('-').reverse().join('.') : 'Belirlenmedi';
   const uid = () => crypto.randomUUID?.() || Math.random().toString(36).slice(2);
   const today = () => {
@@ -42,7 +42,7 @@
         <div id="nextbox">Sonraki görüşme <b id="kcw-next"></b></div><details><summary>Dosya işlemleri</summary><label>Kodla hızlı geçiş<input id="stName" maxlength="32"></label><small>Yeni kod yeni bir dosya açar.</small><button type="button" id="kcw-delete">Yerel dosyayı sil</button></details>
       </aside>
       <div>
-        <nav aria-label="Öğrenci dosyası bölümleri">${[0,4,1,5,2,6,3].map(i=>`<button type="button" data-kcw-tab="${i}" aria-pressed="false">${labels[i]}</button>`).join('')}</nav>
+        <nav aria-label="Öğrenci dosyası bölümleri">${[0,7,4,1,5,2,6,3].map(i=>`<button type="button" data-kcw-tab="${i}" aria-pressed="false">${labels[i]}</button>`).join('')}</nav>
         <div class="kcw-pane" id="kcw-pane"></div>
       </div>
 
@@ -119,7 +119,9 @@
     host.querySelectorAll('[data-kcw-tab]').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.kcwTab===tab)));
     const pane=$('pane'); pane.replaceChildren();
     if(tab<4)[week,analysis,meeting,reports][tab](pane,s);
-    window.KRPro.draw(api(),pane,tab);
+    if(tab===7&&trackOf(s)==='KPSS')pane.append(html('p','Konu takibi için LGS, YKS veya ara sınıf seçin.'));
+    else if(tab===7)window.KRStudyCycle.mount(pane,api());
+    else window.KRPro.draw(api(),pane,tab);
   }
   function update(msg){ if(save()) say(msg); render(); }
   const date = () => today();
