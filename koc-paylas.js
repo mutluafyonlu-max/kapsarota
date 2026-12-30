@@ -397,7 +397,17 @@ window.KRShare=(()=>{
    }catch(e){fail(e);}
   };
  }
- return {start,controls};
+ function studyFocus(s,track,week){
+  const entry=s.studyChecks?.find(e=>e.track===track&&e.week===week);
+  if(!entry)return null;
+  try{
+   const {first}=studySummary(entry);
+   if(first==null)return null;
+   const [name,,,action,goal,question]=studyQuestions[first];
+   return {name,action,goal,question};
+  }catch{return null}
+ }
+ return {start,controls,studyFocus};
 })();
 
 
