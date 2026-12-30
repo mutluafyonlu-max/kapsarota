@@ -770,6 +770,36 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
             'Zekâ oyunları, örüntü/matris kurma ve akran mentorluğu görevi',
             'Üst düzey analiz-sentez (Bloom) soruları ve bağımsız deney günlüğü'
           ],
+          dil: [
+            'Ayna karşısında nefes-üfleme (pipetle pamuk yürütme) ve artikülasyon oyunu',
+            'Sıralı olay kartlarıyla 3 cümlelik hikâye anlatma ve kelime genişletme',
+            'Resimli iletişim kartları (PECS/AAC) ile istek ve duygu ifade etme',
+            'Tekerleme, kafiye eşleştirme ve ritimli hece tekrar çalışması'
+          ],
+          bedensel: [
+            'Kaymaz mat, eğimli yazı tahtası ve kalın gövdeli kavrama materyali',
+            'Sözlü yanıt, işaretleme veya tablet destekli alternatif değerlendirme',
+            'Oturma düzeninde engelsiz erişim ve sık kısa dinlenme araları',
+            'Büyük parçalı eşleştirme kartları ve dijital sürükle-bırak etkinliği'
+          ],
+          evde: [
+            '20 dakikalık yorgunluk dostu mikro ders blokları ve sesli özet kartları',
+            'Aile katılımlı günlük yaşam temelli okuma-problem çözme etkinliği',
+            'Çevrim içi/hibrit görsel çalışma yaprağı ve esnek teslim takvimi',
+            'Sınıf arkadaşlarıyla mektup/video köprüsü kurarak okul aidiyeti çalışması'
+          ],
+          coklu: [
+            'Çoklu duyusal (dokunsal, işitsel, görsel) nesne tanıma ve neden-sonuç kutusu',
+            'Birebir fiziksel/sözel ipucu silikleştirmeli temel öz-bakım ve iletişim rutini',
+            'Büyük kontrastlı seçim kartlarıyla (evet/hayır, isterim/istemem) karar verme',
+            'Kısa süreli, müzik ve ritim eşliğinde dikkat yöneltme ve taklit oyunu'
+          ],
+          duygusal: [
+            'Duygu termometresi ve sakinleşme köşesi (4-4-4 nefes + stres topu) kartı',
+            'Olumlu davranış puan tablosu (hedef davranışa anında sözel/sembolik pekiştireç)',
+            'Rol canlandırma ile öfke anında "Dur-Düşün-Seç" alternatif tepki çalışması',
+            'Güvenli yetişkin seçimi ve sınıf içi yapılandırılmış sorumluluk görevi'
+          ],
           genel: [
             'Görsel destekli adım adım görev kartları ve somut materyal kullanımı',
             'Kısa süreli, tek yönergeli ve anında olumlu dönütlü mini etkinlikler',
@@ -787,6 +817,11 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
           if(s.includes('zihinsel')) return 'zihinsel';
           if(s.includes('görme')||s.includes('braille')) return 'gorme';
           if(s.includes('işitme')) return 'isitme';
+          if(s.includes('dil')||s.includes('konuşma')) return 'dil';
+          if(s.includes('bedensel')||s.includes('ortopedik')) return 'bedensel';
+          if(s.includes('süreğen')||s.includes('evde')) return 'evde';
+          if(s.includes('çoklu')) return 'coklu';
+          if(s.includes('duygusal')||s.includes('davranış')) return 'duygusal';
           if(s.includes('özel yetenek')||s.includes('zep')||s.includes('bilsem')) return 'zep';
           return 'genel';
         }
