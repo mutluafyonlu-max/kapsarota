@@ -415,6 +415,17 @@
 #foxTrip button{background:#ffda70;color:#172552;min-height:46px;white-space:normal}
 #foxTrip details{margin-top:12px;background:transparent;color:white;border:0;padding:0}
 #foxTrip summary{cursor:pointer;color:#a6ffeb;background:transparent}
+</style><style>
+.kr-deduce{width:100%;min-width:0;text-align:left;color:#362342;line-height:1.5}
+.kr-deduce ol{padding:0;list-style:none;counter-reset:clue;margin:10px 0 0}
+.kr-deduce li{counter-increment:clue;display:flex;gap:8px;align-items:baseline;margin-top:6px;padding:8px 10px;background:white;border:1px solid #ebdfee;border-radius:12px}
+.kr-deduce li:before{content:counter(clue);background:#ede5fc;color:#5b2786;font-weight:bold;padding:0 7px;border-radius:8px}
+.kr-slots{display:flex;gap:4px;width:100%;margin:10px auto;max-width:430px}
+.kr-slot{flex:1;min-width:0;display:grid;text-align:center;border:1px solid #cbbad6;color:#49305e;background:white;border-radius:10px;padding:5px 1px;overflow-wrap:anywhere;font-size:clamp(12px,3.6vw,16px)}
+.kr-slot.wanted{background:#fff2c6;border:2px solid #ad6509;color:#7a3906}
+.kr-slots.tower{display:grid;max-width:230px;gap:3px}
+.kr-slots.tower .kr-slot{grid-template-columns:1fr 1fr;align-items:center;padding:3px}
+.kr-solution-frame:has(.kr-slots){width:100%}
 </style></head>
 <body>
   <header class="topbar">
@@ -947,7 +958,7 @@
       shadow:   { name: '13. Gölge & Siluet', short: 'Gölge & Siluet', desc: 'Bileşik şeklin doğru gölgesini bul' },
       rotation: { name: '15. Zihinde Döndürme', short: 'Zihinde Döndürme', desc: 'Nesneyi zihninde çevir, yönü bul' },
       number:   { name: '16. Sayısal Örüntü', short: 'Sayısal Örüntü', desc: 'Sayılar arasındaki değişim' },
-      logic:    { name: '14. Sözel Mantık', short: 'Sözel Mantık', desc: 'İpuçlarından sıra ve ilişki çıkar' },
+      logic:    { name: '14. Sözel Mantık', short: 'Sözel Mantık', desc: 'Sıra, raf ve kat ipuçlarını birleştir' },
       digit:    { name: '17. Sıralı Sayı Hafızası', short: 'Sıralı Sayı Hafızası', desc: 'Sayıları doğru sırada hatırla' },
       maze:     { name: '18. Labirent & Yön Bulma', short: 'Labirent & Yön Bulma', desc: 'Duvarları aşmadan hedefe giden yolu keşfet' },
       net:      { name: '19. Küp Açınımı', short: 'Küp Açınımı', desc: 'Altı kareyi katlayarak küp oluştur' },
@@ -1709,16 +1720,33 @@
         explanation:`Artışlar ${alternating ? '+'+step+' ve +'+step2+' olarak sırayla' : 'her seferinde +'+step} ilerler. Son sayı ${seq.at(-1)} + ${inc(4)} = ${answer} olur.`};
     }
     function genLogic(lvl) {
-      const names=shuffle(['Ada','Ece','Can','Efe','Mert','Ela','Deniz','Arda']).slice(0,lvl===3?5:4);
-      const order=names.slice(0,lvl===1?4:lvl===2?4:5);
-      const clues=order.slice(0,-1).map((n,i)=>n+', '+order[i+1]+' adlı çocuğun hemen önünde.');
-      const ask=lvl===1?0:rand(order.length);
-      const answer=order[ask];
-      const opts=[answer,...shuffle(order.filter(n=>n!==answer)).slice(0,3)];
-      return {topic:'logic',prompt:`Çocuklar bir sırada. İpuçlarına göre ${ask+1}. sırada kim var?`,
-        stimulus:`<div style="text-align:left;max-width:100%;"><p style="font-weight:700;margin:0 0 5px;">İpuçları · Sırada ${order.length} çocuk var.</p><ul style="padding-left:20px;margin:0;">${shuffle(clues).map(c=>'<li>'+c+'</li>').join('')}</ul></div>`,
-        readText:clues.join(' '),options:shuffle(opts.map(n=>({svg:textOption(n),ok:n===answer,label:n}))),
-        explanation:`İpuçlarını birleştirdiğimizde sıra: ${order.join(' → ')}. ${ask+1}. sırada ${answer} var.`};
+      const level=Number(lvl),shelf=level===2,tower=level===3,n=tower?5:4;
+      const order=shuffle(shelf?['Mavi','Sarı','Mor','Yeşil','Kırmızı','Pembe']:['Ada','Ece','Can','Efe','Mert','Ela','Deniz','Arda']).slice(0,n);
+      const ask=rand(n),answer=order[ask],first=order[0];
+      const heading=tower?'Apartman • Aşağıdan yukarı':shelf?'Kitaplık • Soldan sağa':'Okul sırası • Önden arkaya';
+      const prompt=tower?'Beş çocuk 1’den 5’e kadar farklı katlarda oturuyor. '+(ask+1)+'. katta kim oturuyor?':shelf?'Rafta yan yana dört kutu var. Soldan '+(ask+1)+'. kutu hangi renk?':'Dört çocuk tek sıra oldu. Baştan '+(ask+1)+'. sırada kim var?';
+      const pairs=tower?[[0,1],[1,2],[1,3],[3,4]]:[[0,1],[1,2],[2,3]];
+      const clues=pairs.map(([a,b],i)=>{
+        const x=order[a],y=order[b];
+        if(tower)return b-a===2?y+', '+x+' adlı çocuktan iki kat yukarıda.':i%2?x+', '+y+' adlı çocuktan bir kat aşağıda.':y+', '+x+' adlı çocuktan bir kat yukarıda.';
+        if(shelf)return i%2?x+' kutu, '+y.toLocaleLowerCase('tr-TR')+' kutunun hemen solunda.':y+' kutu, '+x.toLocaleLowerCase('tr-TR')+' kutunun hemen sağında.';
+        return x+', '+y+' adlı çocuğun hemen önünde.';
+      });
+      const mixed=shuffle(clues);
+      function board(count){
+        const slots=order.map((x,i)=>'<div class="kr-slot'+(ask===i?' wanted':'')+'"><small>'+(i+1)+(tower?'. kat':'.')+'</small><b>'+(i<count?x:i===ask?'?':'…')+'</b></div>');
+        return '<div class="kr-slots'+(tower?' tower':'')+'">'+(tower?slots.reverse():slots).join('')+'</div>';
+      }
+      const hints=[
+       tower?'1. kat en altta. Bir kat yukarı çıkınca kat numarası bir artar.':shelf?'Önce sol ve sağ yönlerini belirle. Hemen sağında deniyorsa arada kutu yoktur.':'Önde duran çocuğu solda düşün. Hemen önünde deniyorsa araya kimse giremez.',
+       tower?'İki kat yukarı çıkarken arada bir kat bırak.':shelf?'İlk ikiliyi soldan sağa dizmeyi dene. '+clues[0]:'Bir ipucundaki ikinci adı başka bir ipucunun başında ara.',
+       'Bu ikiliyi birlikte düşün: '+order[0]+' → '+order[1]+(tower?' (aşağıdan yukarı).':' (soldan sağa).')+' Kalan ipuçlarını ekle.'
+      ];
+      const solutionFrames=pairs.map(([a,b],i)=>({html:board(b+1),text:clues[i]+' '+(i===0?'Tüm ipuçlarını birleştirince başlangıç ikilisi böyle yerleşir.':b-a===2?'Aradaki katta '+order[a+1]+' var.':'Bu bağlantıyı da ekleyelim.')}));
+      const explanation=(tower?'1. kattan 5. kata':shelf?'Soldan sağa':'Önden arkaya')+' doğru diziliş: '+order.join(' → ')+'. '+(ask+1)+'. konumda '+answer+(shelf?' kutu':'')+' var.';
+      solutionFrames.push({html:board(n),text:explanation});
+      const opts=shuffle([answer,...shuffle(order.filter(x=>x!==answer)).slice(0,3)]);
+      return {topic:'logic',prompt,stimulus:'<div class="kr-deduce"><strong>'+heading+'</strong>'+board(0)+'<ol>'+mixed.map(c=>'<li>'+c+'</li>').join('')+'</ol></div>',readText:mixed.join(' '),options:opts.map(x=>({svg:textOption(x),ok:x===answer,label:x})),hints,solutionFrames,explanation};
     }
     function genDigit(lvl) {
       const len=lvl+2;
@@ -2564,7 +2592,7 @@
     $('prHint').onclick=()=>{
       if(answeredPractice || !currentQ) return;
       hintCount=Math.min(3,hintCount+1);
-      const steps=(STRATEGIES[currentTopic]||'Bir kez daha dikkatle incele.').split(/(?=\d\) )/).filter(Boolean);
+      const steps=currentQ.hints || (STRATEGIES[currentTopic]||'Bir kez daha dikkatle incele.').split(/(?=\d\) )/).filter(Boolean);
       $('prHintText').hidden=false;
       $('prHintText').textContent=steps.slice(0,hintCount).join(' ');
       $('prHint').textContent=`💡 Adım adım ipucu (${hintCount}/3)`;
