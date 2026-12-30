@@ -33,7 +33,7 @@
   }
   </script>
   <script src="kr-student-code.js"></script>
-<script src="kr-pdr-store.js?v=aylik360"></script>
+<script src="kr-pdr-store.js?v=orgm360"></script>
   <script src="kr-pdr-cloud.js?v=code32a"></script>
   <script src="kr-calisma-uyarilari.js?v=1"></script>
   <style>
@@ -579,6 +579,7 @@
         <button type="button" class="btn sm sec" id="kr-form">Görüşme formu ve karne</button>
         <input type="month" aria-label="Gelişim raporu ayı" id="krMonth">
         <button type="button" class="btn sm sec" id="kr-month">Aylık gelişim</button></div>
+        <details id="krProgress" style="margin:10px 0;background:white;padding:12px;border-radius:10px;overflow-wrap:anywhere"><summary style="font-weight:bold">Gelişim grafiği ve zaman çizelgesi</summary><div id="krHistory"></div></details>
         <div id="krPreview"></div></details>
       <div class="drawer-tabs">
         <button type="button" class="tab-btn active" data-dtab="risk">1. Risk &amp; Genel Profil</button>
@@ -682,7 +683,13 @@
             <input type="date" id="mtNextDate" class="input" title="Sonraki Takip Tarihi" />
           </div>
           <div id="krExtras" hidden><label>Başvuru <select id="krRequest"><option value="">Seçiniz</option><option>Öğrenci</option><option>Veli</option><option>Öğretmen</option><option>Okul yönetimi</option><option>Arkadaş</option><option>Diğer</option></select></label>
-          <label>Çalışma <select id="krService"><option value="">Seçiniz</option><option>Eğitsel rehberlik</option><option>Kişisel rehberlik</option><option>Mesleki rehberlik</option><option>Bireysel psikolojik danışma</option></select></label></div>
+          <label>Çalışma <select id="krService"><option value="">Seçiniz</option><option>Eğitsel rehberlik</option><option>Kişisel rehberlik</option><option>Mesleki rehberlik</option><option>Bireysel psikolojik danışma</option></select></label>
+          <label>Konu alanı <select id="krCategory"><option value="">Seçiniz</option><option>Sağlık</option><option>Akademik</option><option>Okula ve çevreye uyum</option><option>Sosyoekonomik durum</option><option>Sosyal uyum</option><option>Aile</option><option>Yöneltme ve yerleştirme</option><option>Davranış</option><option>Psikolojik uyum</option><option>Diğer</option></select></label>
+          <p>Aynı süreci izlemek için konu başlığını, konu alanını ve çalışma türünü aynı tutun. Çalışma türü boşsa ayrı form açılır.</p>
+          <label>Görüşme özeti<textarea id="krSummary" rows="2" style="width:100%"></textarea></label>
+          <details style="margin:8px 0"><summary>Ölçme aracı ve yönlendirme (varsa)</summary>
+          <label>Kullanılan araçlar ve ek bilgiler<input class="input" id="krTools" type="text"></label>
+          <label>Kurum <select id="krReferral"><option value="">Seçiniz</option><option>RAM</option><option>Hastane</option><option>ASPİM</option><option>STK</option><option>ÇİM</option><option>Diğer</option></select></label></details></div>
           <input type="text" id="mtTopic" class="input" style="width:100%;margin-bottom:8px;" placeholder="Görüşme Konusu" required  aria-label="Görüşme Konusu" />
           <textarea id="mtDecisions" rows="2" style="width:100%;margin-bottom:8px;" placeholder="Alınan Kararlar ve Eylem Adımları" aria-label="Alınan Kararlar ve Eylem Adımları"></textarea>
           <button type="submit" class="btn sm">Görüşmeyi Kaydet</button>
@@ -785,8 +792,14 @@
         '<w:p><w:r><w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="481332"/></w:rPr><w:t>' + xmlEsc(title) + '</w:t></w:r></w:p>',
         ...lines.map(l => card?'<w:p><w:pPr><w:spacing w:before="100" w:after="70" w:line="290" w:lineRule="auto"/></w:pPr><w:r><w:rPr>'+(/^0[123]   /.test(l)?'<w:b/><w:color w:val="096C67"/><w:sz w:val="25"/>':'<w:sz w:val="22"/>')+'</w:rPr><w:t xml:space="preserve">'+xmlEsc(l)+'</w:t></w:r></w:p>':'<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(l) + '</w:t></w:r></w:p>')
       ].join('');
+      const formTable=filename==='PDR-form.docx'?'<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(edge=>'<w:'+edge+' w:val="single" w:sz="5" w:color="4A8686"/>').join('')+'</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="2850"/><w:gridCol w:w="6550"/></w:tblGrid>'+lines.map(line=>{
+        const split=line.indexOf(' · ');
+        const cells=split<0?[line]:[line.slice(0,split),line.slice(split+3)];
+        return '<w:tr>'+cells.map((v,i)=>'<w:tc><w:tcPr>'+(cells.length===1?'<w:gridSpan w:val="2"/>':'')+(i?'':'<w:shd w:fill="DBEFEF"/>')+'</w:tcPr><w:p><w:pPr><w:spacing w:before="75" w:after="75"/></w:pPr><w:r><w:rPr>'+(i?'':'<w:b/>')+'<w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">'+xmlEsc(v)+'</w:t></w:r></w:p></w:tc>').join('')+'</w:tr>';
+      }).join('')+'</w:tbl>':'';
+      const body=formTable?paras.slice(0,paras.indexOf('</w:p>')+6)+formTable:paras;
       const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + paras + (card?'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1050" w:bottom="1050" w:left="1100" w:right="1100"/></w:sectPr>':'') + '</w:body></w:document>';
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + (card||formTable?'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1050" w:bottom="1050" w:left="1100" w:right="1100"/></w:sectPr>':'') + '</w:body></w:document>';
       const ctXml = '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
         '<Default Extension="xml" ContentType="application/xml"/>' +
@@ -956,16 +969,83 @@
       return (st.meetings||[]).filter(m=>m.type===individual).reverse().sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||'').localeCompare(b.createdAt||''));
     }
     function formDraft(st,m){
-      const list=individualList(st),n=list.findIndex(v=>v.id===m.id)+1;
-      const recent=list.slice(Math.max(0,n-3),n);
+      const list=individualList(st),end=list.findIndex(r=>r.id===m.id);
+      if(end<0)return '';
+      const clean=v=>String(v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR');
+      const same=r=>clean(m.topic)&&clean(m.service)&&clean(r.topic)===clean(m.topic)&&clean(r.service)===clean(m.service)&&clean(r.category)===clean(m.category);
+      let start=end;
+      while(start>0&&same(list[start-1]))start--;
+      const n=end-start+1,offset=3*Math.floor((n-1)/3);
+      const block=list.slice(start+offset,end+1);
       return ['Öğrenci kodu · '+st.name,'Adı soyadı · …………………………    Cinsiyeti · ………    Doğum tarihi · ……………',
         'Okul numarası · '+(st.schoolNo||'…………')+'    Okulu · …………………………',
         'Sınıfı · '+st.className+'    Sınıf rehber öğretmeni · …………………………','Görüşme sayısı · '+n,
-        'Başvurma şekli · '+(m.requestBy||'…………'),'Görüşme konusu · '+m.topic,'Yapılan çalışma · '+(m.service||'…………'),
+        'Başvurma şekli · '+(list[start].requestBy||m.requestBy||'…………'),'Görüşme konusu · '+[m.category,m.topic].filter(Boolean).join(' / '),'Yapılan çalışma · '+(m.service||'…………'),
         'ÇALIŞMANIN ÖZETİ',...Array.from({length:3},(_,i)=>{
-          const r=recent[i];return r? (n-recent.length+i+1)+'. görüşme · '+prettyDay(r.date)+' · '+r.topic+'\n'+(r.decisions||'…………'):'İzleme tarihi ve özeti · …………………………';
-        }),'SONUÇ VE ÖNERİ · '+(m.decisions||'…………'),'Kullanılan ölçme araçları ve ek bilgiler · …………………………',
-        'Sonraki takip · '+prettyDay(m.nextDate),'Varsa yönlendirildiği kurum · …………………………','Ad soyad, unvan ve imza · …………………………'].join('\n');
+          const r=block[i];return (offset+i+1)+'. görüşme / izleme · '+(r?prettyDay(r.date)+' · '+(r.summary||r.decisions||'…………'):'Tarih ve özet …………………………');
+        }),'SONUÇ VE ÖNERİ · '+(m.decisions||'…………'),'Kullanılan ölçme araçları ve ek bilgiler · '+(m.toolsUsed||'…………………………'),
+        'Sonraki takip · '+prettyDay(m.nextDate),'Varsa yönlendirildiği kurum · '+(m.referral||'…………………………'),'Ad soyad, unvan ve imza · …………………………'].join('\n');
+    }
+    function progressData(st){
+      const series=new Map(),events=[];
+      const days=[...(st.scoreDays||[])].sort((a,b)=>a.date.localeCompare(b.date));
+      for(const day of days){
+        const notes=[];
+        for(const row of Store.normalizeAcademicScores(day.rows)){
+          for(const metric of ['grade','net']){
+            const value=row[metric];if(!Number.isFinite(value))continue;
+            const label=row.subject+' · '+(metric==='grade'?'Yazılı / 100':'Net / '+(row.total>0?row.total:'soru sayısı yok'));
+            notes.push(label+' → '+value);
+            if(metric==='net'&&!(row.total>0))continue;
+            if(!series.has(label))series.set(label,{points:[],max:metric==='grade'?100:row.total});
+            series.get(label).points.push({date:day.date,value});
+          }
+        }
+        if(notes.length)events.push({date:day.date,text:notes.join('  •  ')});
+      }
+      for(const m of st.meetings||[])if(m.date)events.push({date:m.date,text:m.type+(m.nextDate?' · Planlanan takip '+prettyDay(m.nextDate):'')});
+      return {series,events:events.sort((a,b)=>b.date.localeCompare(a.date))};
+    }
+    function drawProgress(st){
+      const root=$('krHistory'),{series,events}=progressData(st);
+      const el=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n};
+      root.replaceChildren();
+      if(series.size){
+        const pick=el('select',''),chart=el('div','');
+        pick.setAttribute('aria-label','Ders ve ölçüm');pick.style.cssText='width:100%;padding:10px;min-height:44px';
+        for(const label of series.keys())pick.add(new Option(label,label));
+        chart.setAttribute('aria-live','polite');
+        pick.onchange=()=>{
+          const {points,max}=series.get(pick.value),recent=points.slice(-8),diff=+(recent.at(-1).value-recent[0].value).toFixed(2);
+          chart.replaceChildren(el('p',recent.length===1?'İlk kayıt · Değişim için ikinci ölçüm gerekiyor.':'Son '+recent.length+' kayıt · İlk ve son ölçüm farkı '+(diff>0?'+':'')+diff));
+          const low=Math.min(0,...recent.map(r=>r.value)),span=Math.max(max,...recent.map(r=>r.value))-low;
+          for(const point of recent){
+            const line=el('div',''),bar=el('div',''),fill=el('div','');
+            line.style.cssText='display:grid;grid-template-columns:6em 1fr 4em;gap:6px;align-items:center;margin:9px 0;font-size:14px';
+            bar.style.cssText='background:#e3e9eb;height:12px;border-radius:6px;overflow:hidden';
+            fill.style.cssText='height:100%;border-radius:6px;background:'+(point.value<0?'#a34332':'#09776c')+';margin-left:'+100*(Math.min(0,point.value)-low)/span+'%;width:'+100*Math.abs(point.value)/span+'%';
+            bar.append(fill);line.append(el('span',prettyDay(point.date)),bar,el('strong',String(point.value)));chart.append(line);
+          }
+        };
+        root.append(pick,chart);pick.onchange();
+      }else root.append(el('p','Grafik için tarihli yazılı notu veya toplam soru sayısı bilinen deneme neti gerekli.'));
+      root.append(el('strong','Kayıt geçmişi · En yeni önce'),el('p','Ders sonuçları kayıt gününe göre gösterilir. Soru sayısı bilinmeyen netler yalnızca geçmişte görünür.'));
+      let limit=0;const list=el('ol',''),more=quickBtn('Daha fazla göster',next);
+      function next(){
+        for(const event of events.slice(limit,limit+12)){
+          const item=el('li',prettyDay(event.date)+' · '+event.text);item.style.marginBottom='8px';list.append(item);
+        }
+        limit+=12;more.hidden=limit>=events.length;
+      }
+      if(events.length){root.append(list,more);next()}else root.append(el('p','Henüz tarihli kayıt yok.'));
+    }
+    $('krProgress').ontoggle=()=>{
+      const st=appState.students.find(s=>s.id===activeStudentId);
+      if(st&&$('krProgress').open)drawProgress(st);
+    };
+    function refreshProgress(){
+      const st=appState.students.find(s=>s.id===activeStudentId);
+      if(st&&$('krProgress').open)drawProgress(st);
     }
     const planRank=r=>Math.max(r.grade==null?0:100-r.grade,r.total>0&&r.net!=null?100*(1-r.net/r.total):0,r.goal!=null&&r.net!=null&&r.net<r.goal?25:0);
     function priorityRows(st){
@@ -1130,7 +1210,7 @@
       const area=document.createElement('textarea'),info=document.createElement('p');
       area.rows=9;area.style.cssText='width:100%;box-sizing:border-box;line-height:1.5';area.setAttribute('aria-label',titles[mode]);bindDraft(area,st,mode,draft,mode==='form'?m.id:mode==='month'?month:'');
       clearPreview();$('kr-'+mode).setAttribute('aria-pressed','true');
-      info.textContent=titles[mode]+' · '+(mode==='form'?'ORGM başlıklarına göre düzenlenebilir taslak. Son üç bireysel kaydı kontrol edin.':mode==='month'?'Görüşme notları içerir. Kurum içi kullanım.':'Ders kayıtlarına göre öneri. Süreleri öğrenciyle düzenleyin.')+' Düzenlemeler dosya açıkken korunur. Kapatmadan önce Word olarak indirin.';
+      info.textContent=titles[mode]+' · '+(mode==='form'?'ORGM başlıklarına göre düzenlenebilir taslak. Aynı konu ve çalışma türündeki ardışık görüşmeler üçerli gruplanır. Eksik alanları kontrol edin.':mode==='month'?'Görüşme notları içerir. Kurum içi kullanım.':'Ders kayıtlarına göre öneri. Süreleri öğrenciyle düzenleyin.')+' Düzenlemeler dosya açıkken korunur. Kapatmadan önce Word olarak indirin.';
       viewer.replaceChildren(info,area,quickBtn('Word indir',()=>downloadDocx('PDR-'+mode+'.docx',titles[mode],area.value.split(/\r?\n/))));
       if(mode==='form'){
         showAfterMeeting(st,m,viewer);
@@ -1150,6 +1230,7 @@
       if (!st) return;
       if(activeStudentId!==st.id){openDrafts.clear();$('meetingForm').reset();$('mtType').onchange()}
       clearPreview();$('krQuick').open=false;$('krMonth').value=dayTR().slice(0,7);
+      $('krProgress').open=false;$('krHistory').replaceChildren();
       activeStudentId = st.id;
       $('pTitle').textContent = st.name;
       $('pSub').textContent = st.className + (st.schoolNo ? ' · Örnek No: ' + st.schoolNo : '') + ' · ' + st.grade + '. Sınıf';
@@ -1184,7 +1265,7 @@
         const i=appState.students.findIndex(x=>x.id===st.id);
         if(i!==-1)appState.students[i]=saved;
         if(activeStudentId===st.id){
-          clearPreview();
+          clearPreview();refreshProgress();
           scores.warnings($('pAcademicWarnings'), scores.analyze(next));
           $('pPlanText').value='';if(st.studyPlan) $('pAcademicWarnings').append(document.createTextNode('Kaydedilmiş planı bu sonuçlarla yeniden oluşturabilirsiniz.'));
         }
@@ -1311,7 +1392,7 @@
         const updated = await Store.deleteMeeting(st.id, b.getAttribute('data-mtdel'));
         appState = await Store.load();
         if(activeStudentId!==st.id)return;
-        openDrafts.clear();clearPreview();renderMeetingTimeline(updated);
+        openDrafts.clear();clearPreview();refreshProgress();renderMeetingTimeline(updated);
         renderAll();
         toast('Görüşme kaydı silindi.');
       }));
@@ -1354,6 +1435,7 @@
     $('btnOpenManual').addEventListener('click', () => $('manualModal').classList.add('open'));
     $('btnCloseManual').addEventListener('click', () => $('manualModal').classList.remove('open'));
     $('btnCloseProfile').addEventListener('click',()=>{
+      $('krProgress').open=false;$('krHistory').replaceChildren();
       openDrafts.clear();clearPreview();$('profileModal').classList.remove('open');
       activeStudentId=null;
     });
@@ -1889,6 +1971,7 @@
       if (!activeStudentId) return;
       const targetId=activeStudentId;
       const rec=await Store.addMeeting(targetId, {
+        ...($('mtType').value===individual?{category:$('krCategory').value,summary:$('krSummary').value,toolsUsed:$('krTools').value,referral:$('krReferral').value}:{}),
         requestBy:$('mtType').value===individual?$('krRequest').value:'',
         service:$('mtType').value===individual?$('krService').value:'',
         type: $('mtType').value,
@@ -1903,7 +1986,7 @@
       if(!rec||targetId!==activeStudentId||!st)return;
       e.target.reset();$('mtType').onchange();
       $('mtDate').value = dayTR();
-      renderMeetingTimeline(st);
+      renderMeetingTimeline(st);refreshProgress();
       renderAll();
       if(rec.type===individual){
         quickView(st,'form',rec);
