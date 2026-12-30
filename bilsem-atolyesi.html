@@ -402,7 +402,20 @@
   </style>
 <link rel="stylesheet" href="kr-kesfet.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"BİLSEM hazırlık soruları ve tablet alıştırmaları","description":"1, 2 ve 3. sınıflar için 22 beceri alanında ücretsiz BİLSEM hazırlık alıştırmaları yapın. Görsel ve işitsel soruları deneyin, ilerlemeyi veli karnesinde izleyin.","url":"https://www.kapsarota.com/bilsem-atolyesi.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"KapsaRota","item":"https://www.kapsarota.com/"},{"@type":"ListItem","position":2,"name":"BEP ve özel eğitim","item":"https://www.kapsarota.com/bep-ve-ozel-egitim.html"},{"@type":"ListItem","position":3,"name":"BİLSEM hazırlık","item":"https://www.kapsarota.com/bilsem-atolyesi.html"}]}]}</script>
-</head>
+<style>
+#foxTrip{background:linear-gradient(120deg,#172552,#303077);color:white;padding:clamp(14px,3vw,26px);border-radius:22px;margin-bottom:16px}
+#foxTrip h2{color:#ffdf85;margin:0;font-size:clamp(19px,4vw,26px)}
+#foxTrip p{margin:6px 0;color:white;line-height:1.5}
+#foxTrail{display:flex;position:relative;isolation:isolate;margin:16px 0}
+#foxTrail:before{content:"";position:absolute;left:10%;right:10%;top:21px;border-top:2px dashed #abbced;z-index:-1}
+#foxTrail span{width:20%;text-align:center;font-size:clamp(11px,2.8vw,15px)}
+#foxTrail b{display:grid;place-items:center;width:42px;height:42px;margin:0 auto 5px;background:#394c86;border-radius:50%;font-size:21px}
+#foxTrail .visited b{background:#73efd7;color:#122344}
+#foxTrail [aria-current] b{outline:3px solid #ffcb57}
+#foxTrip button{background:#ffda70;color:#172552;min-height:46px;white-space:normal}
+#foxTrip details{margin-top:12px;background:transparent;color:white;border:0;padding:0}
+#foxTrip summary{cursor:pointer;color:#a6ffeb;background:transparent}
+</style></head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">KapsaRota · BİLSEM Zekâ Atölyesi</a>
@@ -514,7 +527,15 @@
 
     <!-- 1. 22 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
-      <div class="card" id="coachCard">
+      <section id="foxTrip" class="no-print" aria-labelledby="foxTitle">
+<div style="display:flex;gap:12px;align-items:center"><svg aria-hidden="true" style="width:65px;flex:none" viewBox="0 0 80 80"><path fill="#ff963c" d="M4 5L29 18H51L76 5 71 49 40 75 9 49Z"/><path fill="#fff3d9" d="M9 49Q25 33 40 63Q55 33 71 49L40 75Z"/><path stroke="#172552" stroke-width="4" stroke-linecap="round" fill="none" d="M19 38q5-8 10 0M51 38q5-8 10 0"/><path fill="#172552" d="M33 59H47L40 68Z"/></svg>
+<div><h2 id="foxTitle">Kapsa Tilki ile Zekâ Adaları</h2><p id="foxNote" role="status"></p></div></div>
+<div id="foxTrail"></div>
+<button class="btn" type="button" id="foxGo"></button>
+<p id="foxBadge"></p>
+<details><summary>Ailemle oynuyorum · Ekransız görev</summary><p id="foxHome"></p></details>
+</section>
+<div class="card" id="coachCard">
         <div class="stage-header">
           <div><h2 style="margin:0;color:var(--plum-dark);font-size:20px;">Bugünkü keşif planım</h2>
           <p id="coachSummary" style="margin:5px 0;color:var(--muted);font-size:14px;"></p></div>
@@ -1999,7 +2020,36 @@
         return weight(b,db)-weight(a,da) || da.s-db.s;
       });
     }
+    function drawFox(){
+      const n=Math.min(5,state.daily?.[dayKey()]||0);
+      const days=Object.values(state.daily||{}).filter(v=>v>=5).length;
+      $('foxNote').textContent=n===5?'Beş adayı da gezdin! Bugün en çok hangi soru seni düşündürdü?':
+        'Her denemende bir adaya varırsın. İpucu da alabilirsin. Bugün '+n+'/5';
+      $('foxTrail').innerHTML=['Kıyı','Orman','Göl','Mağara','Zirve'].map((name,i)=>
+        '<span '+(i<n?'class="visited"':i===n?'aria-current="step"':'')+'><b>'+(i<n?'✓':['🐚','🌲','🐟','💎','🏔️'][i])+'</b>'+name+'</span>').join('');
+      $('foxBadge').textContent=days?'🏅 '+(days>=7?'Rota Ustası':days>=3?'Ada Gezgini':'İlk Keşif')+' · Kayıtlı 5 soruluk gün sayın '+days:'İlk rozetini kazanmak için bugün 5 kişisel pratik sorusu dene.';
+      $('foxHome').textContent=[
+        'Masaya dört eşya koyun. Gözlerini kapatınca biri bir eşyayı saklasın. Hangisi eksik? Sonra rolleri değiştirin.',
+        'İki alkış, bir diz vuruşu yapın. Sırayı üç kez tekrarlayın. Şimdi yeni bir ritim kur ve ailene öğret.',
+        'Odada birbirine benzeyen üç eşya bul. İkisini bir gruba al. Hangi özelliklerini kullandın?',
+        'Bir kâğıdı ikiye katla. Kat yerine yarım kalp çiz. Açınca şekli nasıl tamamlarsın?',
+        'Bir eşya seç ve adını söylemeden üç ipucu ver. Ailen bulunca sıra onlarda olsun.',
+        'Üç farklı nesneyi sıraya dizin. Biri bakmazken ikisinin yerini değiştirin. Neler değişti?',
+        'Birlikte bir hikâye kurun. Herkes bir cümle eklesin. Sonunda olayları ters sırayla anlatmayı deneyin.'
+      ][new Date().getDay()];
+      const go=$('foxGo');
+      go.disabled=simActive;
+      go.textContent=coach?'Pratiğime dön':n===5?'Aile görevini aç':n?'Kalan '+(5-n)+' soruya devam et':'Günün 5 sorusuna başla';
+      go.onclick=()=>{
+        if(simActive)return;
+        if(coach){$('prPrompt').scrollIntoView({block:'center'});return;}
+        const done=Math.min(5,state.daily?.[dayKey()]||0);
+        if(done===5){$('foxHome').parentElement.open=true;$('foxHome').scrollIntoView({block:'center'});return;}
+        startCoach(false,5-done);
+      };
+    }
     function renderCoach() {
+      drawFox();
       const due=dueTopics(), focus=priorityTopics().slice(0,3);
       const today=state.daily?.[dayKey()]||0;
       $('coachSummary').textContent = `${state.grade}. sınıf · Bugün kişisel pratikte ${today} soru çözdün. Her beceri kendi hızında ilerler.`;
@@ -2019,11 +2069,11 @@
       if(grid) grid.querySelectorAll('[data-skill-practice]').forEach(b=>b.onclick=()=>{stopCoach();switchTab('practice');loadPractice(b.dataset.skillPractice);});
     }
     function stopCoach() { coach=null; renderCoach(); }
-    function startCoach(reviewOnly=false) {
+    function startCoach(reviewOnly=false,limit=0) {
       if(simActive) return;
       const topics=reviewOnly?dueTopics():priorityTopics();
       if(!topics.length) return;
-      const count=Number($('coachLength').value)||10;
+      const count=limit||Number($('coachLength').value)||10;
       // Focus first on due/struggling areas, then explore others, with no back-to-back identical areas.
       const pool=reviewOnly?topics:topics.slice(0,Math.max(5,Math.ceil(count*.7)));
       const queue=Array.from({length:reviewOnly?Math.min(count,Math.max(topics.length,5)):count},(_,i)=>pool[i%pool.length]);
@@ -2199,9 +2249,10 @@
             recordAnswer(currentQ, opt.ok, usedHint);
             renderCoach();
             const fb = $('prFeedback');
+            const earned=coach && state.daily[dayKey()]===5;
             fb.className = 'feedback-box ' + (opt.ok ? 'ok' : 'err');
             fb.innerHTML = (opt.ok ? '<strong>✅ Harika, doğru cevap!</strong> ' : '<strong>❌ Bu kez olmadı, doğrusu yeşil ile işaretlendi.</strong> ') +
-              currentQ.explanation +
+              currentQ.explanation + (earned?' <strong>🦊 Beş adayı da gezdin! Aile görevin seni bekliyor.</strong>':'') +
               ' <button type="button" class="btn" style="margin-left:10px;padding:5px 12px;font-size:12.5px;" id="prInlineNext">Sonraki Soru →</button>';
             const nxt = $('prInlineNext');
             if (nxt) { nxt.textContent=coach && coach.done>=coach.queue.length?'Pratiği tamamla':'Sonraki Soru →'; nxt.onclick=continuePractice; }
