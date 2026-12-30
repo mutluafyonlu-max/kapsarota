@@ -179,6 +179,19 @@ function groupPanel(){
  const panel=document.createElement('section');
  panel.innerHTML='<h3>Sınıf için tek bağlantı</h3><p>Aynı bağlantıyı tüm velilere gönderin. Veli giriş yapmadan formu doldurur. Bağlantı iletilirse başka kişiler de kayıt gönderebilir. Planınıza aktarmadan önce öğrenciyi doğrulayın.</p><button id="v-group">Grup bağlantısı oluştur</button><input hidden readonly id="v-groupurl" aria-label="Grup bağlantısı"><button hidden id="v-copy">Grup bağlantısını kopyala</button><button hidden id="v-backup">Öğretmen anahtarını yedekle</button><details><summary>Başka cihazda kayıtları aç</summary><p>Özel anahtarınızı sadece kendi cihazınıza yükleyin. Yedek dosyasını velilere göndermeyin.</p><input type="file" id="v-restore" accept=".json"></details><p>Özel anahtar bu tarayıcıda saklanır. Tarayıcı verilerini silmeden önce yedekleyin. Anahtar olmadan sonuçları okuyamazsınız.</p>';
  $('body').prepend(panel);
+ const joint=document.createElement('section');
+ joint.id='v-joint';joint.hidden=true;
+ joint.innerHTML='<h3>8. sınıf · Görevler ve veli not girişi</h3><p>Bu bağlantıyı sadece ilgili sınıfın velileri ve öğrencileriyle paylaşın. Not girişi veli onayıyla yapılır. Öğrenci planları ayrıca hesapla eşleştirilir.</p><textarea readonly rows="3" aria-label="Öğrenci ve veli ortak bağlantısı" id="v-combined" style="width:100%"></textarea>';
+ const copyJoint=act('Ortak bağlantıyı kopyala',async()=>{
+  const field=$('combined');if(joint.hidden||!field.value)return;
+  try{await navigator.clipboard.writeText(field.value);info('Öğrenci ve veli bağlantısı kopyalandı.')}catch{field.focus();field.select();info('Seçili bağlantıyı kopyalayın.')}
+ });
+ const copyMsg=act('Sınıf mesajını kopyala',async()=>{
+  const field=$('combined');if(joint.hidden||!field.value)return;
+  const msg='Değerli velilerimiz ve öğrencilerimiz, aşağıdaki bağlantıdan iki işlem yapabilirsiniz. Veli olarak “Velimle deneme ve yazılı gir” seçeneğiyle üyelik olmadan sonuçları gönderebilirsiniz. Öğrencilerimiz haftalık görevleri için üye girişi yapıp “Üye hesabımdan kontrol et” seçeneğini kullanabilir. Lütfen hesap kodunuzu yalnızca öğretmeninize özelden iletin. Notları ve şifreleri gruba yazmayın.\n'+field.value;
+  try{await navigator.clipboard.writeText(msg);info('Sınıf mesajı kopyalandı. Mesaj gönderilmedi.')}catch{field.focus();field.select();info('Ortak bağlantıyı seçip kopyalayın.')}
+ });
+ joint.append(copyJoint,copyMsg);panel.append(joint);
  function display(pair){
   $('group').hidden=true;
   $('groupurl').value=new URL('veli-giris.html#sinif.'+sessionId+'.'+pair.pub,location.href).href;
@@ -315,6 +328,8 @@ async function receiveGuests(pair){
  const localKey='kr-imported:'+user.id+':'+pair.pub;
  const rows=new Map(JSON.parse(localStorage.getItem(localKey)||'[]'));
  const status=$('gateway');
+ const joint=$('joint');
+ if(joint){joint.hidden=true;$('combined').value='';}
  try{
   const mode=await request(client.rpc('kr_v8_link',{t:pair.pub}));
   status.textContent=mode?'Üyeliksiz kayıt açık.':'Yeni kayıtlar kapalı.';
@@ -324,6 +339,14 @@ async function receiveGuests(pair){
     if(/^[a-zA-Z0-9_-]{22}$/.test(code))$('groupurl').value='https://www.kapsarota.com/v.html#'+code;
    }catch{status.textContent+=' Kısa adres alınamadı. Uzun bağlantıyı kullanabilirsiniz.'}
   }
+  if(mode&&joint){
+   const formUrl=new URL($('groupurl').value);
+   const fragment=formUrl.hash.slice(1);
+   if(/^[A-Za-z0-9_-]{22}$/.test(fragment)||fragment==='sinif.'+sessionId+'.'+pair.pub){
+    $('combined').value='https://www.kapsarota.com/profesyonel-egitim-koclugu.html?panel=ogrenci#notlar.'+fragment;
+    joint.hidden=false;
+   }
+  }
   status.append(act(mode?'Gönderimi kapat':'Gönderimi aç',async()=>{
    await auth();await request(client.rpc('kr_v8_link',{t:pair.pub,active:!mode}));await refresh()
   }));
@@ -332,7 +355,7 @@ async function receiveGuests(pair){
    for(const row of batch)rows.set(row.student,{...row,cloud:true});
    if(batch.length<100)break;
   }
- }catch{status.textContent='Üyeliksiz bulut bağlantısı doğrulanamadı. Şifreli dosyaları aşağıdan içe aktarabilirsiniz.'}
+ }catch{if(joint)joint.hidden=true;status.textContent='Üyeliksiz bulut bağlantısı doğrulanamadı. Şifreli dosyaları aşağıdan içe aktarabilirsiniz.'}
  $('import').onchange=safe(async()=>{
   const data=new Map(JSON.parse(localStorage.getItem(localKey)||'[]'));
   for(const file of $('import').files){
