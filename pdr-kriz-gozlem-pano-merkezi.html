@@ -110,9 +110,30 @@ footer{max-width:1060px;margin:0 auto 32px;padding:16px;text-align:center;font-s
           <li><input type="checkbox"><span><strong>Adım 4 (Süreç Ayrımı):</strong> İdari süreç (ÖDDK) ile PDR destek sürecini ayrı yürüt; 5395 tedbiri yalnızca mahkeme kararıyla uygulanır.</span></li>
         </ul>
       </div>
+
+      <div class="crisis-box" style="border-top-color:#7c3aed;background:#f5f3ff">
+        <h3 style="color:#5b21b6">4) Siber Zorbalık &amp; Dijital Şantaj</h3>
+        <ul class="step-list">
+          <li><input type="checkbox"><span><strong>Adım 1 (Delil Koruma):</strong> Mesaj/hesapları silmeden tarih-saat görünür biçimde ekran görüntüsü alın; kullanıcı adını/URL'yi not edin.</span></li>
+          <li><input type="checkbox"><span><strong>Adım 2 (Güvenlik):</strong> İlgili hesabı engelleyin, şifreleri yenileyin; şantaj/tehdit varsa kesinlikle karşılık veya ödeme yapmayın.</span></li>
+          <li><input type="checkbox"><span><strong>Adım 3 (Veli &amp; Hukuki Kanal):</strong> Veliyi sakin biçimde bilgilendirin; tehdit, cinsel istismar veya mahrem görüntü paylaşımı varsa <strong>TCK Md. 279 / Siber Suçlar / İhbarWeb</strong> sürecini başlatın.</span></li>
+          <li><input type="checkbox"><span><strong>Adım 4 (Okul Desteği):</strong> Öğrencinin utanç/suçluluk duygusunu azaltacak destek görüşmesi ve sınıf düzeyinde dijital güvenlik çalışması planlayın.</span></li>
+        </ul>
+      </div>
+      <div class="crisis-box" style="border-top-color:#0f766e;background:#f0fdfa">
+        <h3 style="color:#115e59">5) Ani Kayıp / Yas &amp; Afet Sonrası Psikososyal Destek</h3>
+        <ul class="step-list">
+          <li><input type="checkbox"><span><strong>Adım 1 (Psikolojik İlk Yardım):</strong> <em>İzle – Dinle – Bağ Kur</em> ilkesiyle temel güvenliği sağla; öğrencileri konuşmaya zorlama.</span></li>
+          <li><input type="checkbox"><span><strong>Adım 2 (Sınıf Bilgilendirmesi):</strong> Doğrulanmamış söylentileri önlemek için yaşa uygun, net ve sakin ortak bilgilendirme metni kullan.</span></li>
+          <li><input type="checkbox"><span><strong>Adım 3 (Risk Taraması):</strong> Yakınını kaybeden, donma/aşırı kaygı veya uyku-yeme bozulması gösteren öğrencileri öncelikli takip listesine al.</span></li>
+          <li><input type="checkbox"><span><strong>Adım 4 (Rutin &amp; Sevk):</strong> Okul rutinini kademeli koru; 4 haftayı aşan yoğun işlev kaybında ÇERSH/uzman sevki planla.</span></li>
+        </ul>
+      </div>
     </div>
     <div class="actions no-print">
-      <button type="button" class="btn btn-primary" id="btnKrizDoc">📄 Kriz Müdahale &amp; Bildirim Tutanağı Taslağı İndir (.doc)</button>
+      <button type="button" class="btn btn-primary" id="btnKrizDoc">📄 Kriz Müdahale &amp; Bildirim Tutanağı (.doc)</button>
+      <button type="button" class="btn btn-sec" id="btnVeliTeslimDoc">📄 Veli Güvenli Teslim Tutanağı (.doc)</button>
+      <button type="button" class="btn btn-sec" id="btnZorbalikPlanDoc">📄 Zorbalık Koruma Planı (.doc)</button>
       <button type="button" class="btn btn-sec" onclick="window.print()">🖨️ Akış Şemasını A4 Yazdır</button>
     </div>
   </section>
@@ -214,6 +235,30 @@ document.getElementById('btnGozlemDoc').onclick = () => {
       <tr><th>Önceden Yapılan Uyarlamalar</th><td colspan="3" style="height:55pt">${g('gUyarlama')}</td></tr>
     </table>
     <table><tr><th>Yönlendiren Öğretmen (İmza)</th><th>Teslim Alan PDR Uzmanı (Tarih / İmza)</th></tr><tr><td style="height:45pt"></td><td></td></tr></table>
+  `);
+};
+
+
+document.getElementById('btnVeliTeslimDoc').onclick = () => {
+  const today = new Date().toLocaleDateString('tr-TR');
+  dlWord('KapsaRota-Veli-Guvenli-Teslim-Tutanagi.doc', 'VELİ BİLGİLENDİRME VE GÜVENLİ TESLİM TUTANAĞI (GİZLİ)', `
+    <p><strong>Tarih / Saat:</strong> ${today} — …:…</p>
+    <p>Öğrenci (Kod: ÖĞR-…) ile yapılan rehberlik görüşmesi sonucunda tespit edilen risk/destek ihtiyacı konusunda veliye yüz yüze bilgilendirme yapılmış; acil başvuru kanalları (<strong>112 Acil / ÇERSH / ALO 183</strong>) ve ev içi güvenlik önlemleri yazılı olarak paylaşılmıştır.</p>
+    <table><tr><th>Öğrenci Kodu / Sınıf</th><td>ÖĞR-… / …</td></tr><tr><th>Yönlendirilen Kurum</th><td>[ ] ÇERSH / Hastane &nbsp; [ ] RAM &nbsp; [ ] Sosyal Hizmet Merkezi</td></tr><tr><th>Kontrol Görüşmesi Tarihi</th><td>…/…/2027</td></tr></table>
+    <table><tr><th>Velinin Adı Soyadı / İmza</th><th>PDR Uzmanı (İmza)</th><th>Okul İdaresi (İmza)</th></tr><tr><td style="height:45pt"></td><td></td><td></td></tr></table>
+  `);
+};
+document.getElementById('btnZorbalikPlanDoc').onclick = () => {
+  const today = new Date().toLocaleDateString('tr-TR');
+  dlWord('KapsaRota-Akran-Zorbaligi-Koruma-Plani.doc', 'AKRAN ZORBALIĞI OKUL İÇİ KORUMA VE İZLEME PLANI', `
+    <p><strong>Tarih:</strong> ${today} | <strong>Öğrenci Kodu:</strong> ÖĞR-… (Anonim)</p>
+    <table>
+      <tr><th style="width:32%">Güvenli Alan &amp; Nöbet Düzeni</th><td style="height:40pt">Teneffüs ve giriş-çıkışlarda nöbetçi öğretmen gözlemi ve güvenli yetişkin noktası belirlendi.</td></tr>
+      <tr><th>Güvenli Yetişkin (Okul İçi)</th><td>PDR Uzmanı / Sınıf Rehber Öğretmeni / Müdür Yardımcısı</td></tr>
+      <tr><th>Destek Oturumları (4 Hafta)</th><td>Haftalık bireysel güçlendirme ve sınır koyma görüşmesi planlandı.</td></tr>
+      <tr><th>Veli İş Birliği &amp; İzleme</th><td>2 hafta sonunda veli ve sınıf öğretmeniyle durum değerlendirmesi yapılacaktır.</td></tr>
+    </table>
+    <table><tr><th>PDR Uzmanı (İmza)</th><th>Sınıf Öğretmeni (İmza)</th><th>Okul Müdürü (İmza)</th></tr><tr><td style="height:45pt"></td><td></td><td></td></tr></table>
   `);
 };
 
