@@ -731,6 +731,73 @@
           <textarea id="mtDecisions" rows="2" style="width:100%;margin-bottom:8px;" placeholder="Alınan Kararlar ve Eylem Adımları" aria-label="Alınan Kararlar ve Eylem Adımları"></textarea>
           <button type="submit" class="btn sm">Görüşmeyi Kaydet</button>
         </form>
+        <div id="krAutoOrgmBar" style="display:none;margin:12px 0;padding:13px 15px;border-radius:12px;background:#ecfdf5;border:1.5px solid #34d399;color:#065f46">
+          <div style="font-weight:800;font-size:13.5px;margin-bottom:6px" id="krAutoOrgmMsg">✅ Görüşme kaydedildi — ORGM formu otomatik dolduruldu!</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" id="btnAutoOrgmDoc" style="padding:8px 13px;border-radius:9px;border:1px solid #059669;background:#059669;color:#fff;font-weight:700;font-size:12.8px;cursor:pointer">📥 Otomatik Dolu ORGM Formunu İndir (.doc)</button>
+            <button type="button" id="btnAutoAylikDoc" style="padding:8px 13px;border-radius:9px;border:1px solid #059669;background:#fff;color:#065f46;font-weight:700;font-size:12.8px;cursor:pointer">📅 Aylık Çizelge Olarak İndir (.doc)</button>
+          </div>
+        </div>
+        <script>
+        (function(){
+          let lastRec = null;
+          function dlW(fn, title, body){
+            const d='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}h1{font-size:13.5pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:6pt;text-align:left;vertical-align:top}th{background:#f3e8ef}</style></head><body><h1>'+title+'</h1>'+body+'</body></html>';
+            const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',d],{type:'application/msword;charset=utf-8'})); a.download=fn; a.click();
+          }
+          function escH(s){ return String(s||'—').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+          document.addEventListener('submit', function(ev){
+            const form = ev.target;
+            if (!form || !form.querySelector('#mtTopic')) return;
+            const selects = [...form.querySelectorAll('select')].map(s => {
+              const lbl = s.closest('label') ? s.closest('label').childNodes[0].textContent.trim() : (s.id || 'Seçim');
+              const val = s.options[s.selectedIndex] ? s.options[s.selectedIndex].text : s.value;
+              return { id: s.id, lbl, val };
+            });
+            const stuTitle = (document.querySelector('#drawerTitle, #pName, .drawer-head h3, h3') || {}).textContent || 'Öğrenci';
+            lastRec = {
+              tarih: new Date().toLocaleDateString('tr-TR'),
+              ogrenci: stuTitle.trim(),
+              selects,
+              konu: (document.getElementById('mtTopic')||{}).value || '',
+              ozet: (document.getElementById('krSummary')||{}).value || '',
+              karar: (document.getElementById('mtDecisions')||{}).value || '',
+              arac: (document.getElementById('krTools')||{}).value || '',
+              sevk: (document.getElementById('krReferral')||{}).value || ''
+            };
+            const bar = document.getElementById('krAutoOrgmBar');
+            const msg = document.getElementById('krAutoOrgmMsg');
+            const turText = selects.map(x=>x.val).filter(Boolean).slice(0,2).join(' · ');
+            if (msg) msg.textContent = '✅ Görüşme kaydedildi (' + (turText || 'Bireysel') + ') — Form otomatik dolduruldu, hemen indirebilirsiniz:';
+            if (bar) bar.style.display = 'block';
+          }, true);
+          const b1 = document.getElementById('btnAutoOrgmDoc');
+          const b2 = document.getElementById('btnAutoAylikDoc');
+          if (b1) b1.onclick = () => {
+            if (!lastRec) return;
+            const allSel = lastRec.selects.map(x=>x.val).join(' ').toLowerCase();
+            const isVeli = allSel.includes('veli');
+            const isOgrt = allSel.includes('öğretmen') || allSel.includes('müşavirlik');
+            const docTitle = isVeli ? 'ÖRGM VELİ GÖRÜŞME FORMU (OTOMATİK DOLU)' : (isOgrt ? 'ÖRGM ÖĞRETMEN GÖRÜŞME FORMU (OTOMATİK DOLU)' : 'ÖRGM BİREYSEL ÖĞRENCİ GÖRÜŞME FORMU (OTOMATİK DOLU)');
+            const selRows = lastRec.selects.filter(x=>x.val && x.val!=='Seçiniz').map(x=>'<tr><th style="width:32%">'+escH(x.lbl)+'</th><td>'+escH(x.val)+'</td></tr>').join('');
+            dlW('ORGM-Otomatik-Gorusme-Formu.doc', docTitle,
+              '<p><strong>Tarih:</strong> '+escH(lastRec.tarih)+' | <strong>Öğrenci:</strong> '+escH(lastRec.ogrenci)+'</p>'
+              +'<table>'+selRows
+              +'<tr><th>Görüşme Konusu</th><td>'+escH(lastRec.konu)+'</td></tr>'
+              +'<tr><th>Görüşme Özeti</th><td>'+escH(lastRec.ozet)+'</td></tr>'
+              +'<tr><th>Alınan Kararlar &amp; Eylem Adımları</th><td>'+escH(lastRec.karar)+'</td></tr>'
+              +'<tr><th>Kullanılan Ölçme Aracı / Kurum Yönlendirme</th><td>'+escH(lastRec.arac)+' / '+escH(lastRec.sevk)+'</td></tr></table>'
+              +'<table><tr><th>Görüşülen (İmza)</th><th>Psikolojik Danışman (İmza)</th></tr><tr><td style="height:40pt"></td><td></td></tr></table>');
+          };
+          if (b2) b2.onclick = () => {
+            if (!lastRec) return;
+            const tur = lastRec.selects.map(x=>x.val).filter(v=>v&&v!=='Seçiniz').slice(0,2).join(' / ');
+            dlW('ORGM-Aylik-Gorusme-Kayit-Cizelgesi.doc', 'ÖRGM AYLIK GÖRÜŞME KAYIT ÇİZELGESİ',
+              '<table><tr><th>Tarih</th><th>Öğrenci</th><th>Görüşme Türü / Nedeni</th><th>Konu</th><th>Karar / Sevk</th></tr>'
+              +'<tr><td>'+escH(lastRec.tarih)+'</td><td>'+escH(lastRec.ogrenci)+'</td><td>'+escH(tur)+'</td><td>'+escH(lastRec.konu)+'</td><td>'+escH(lastRec.karar)+' '+escH(lastRec.sevk)+'</td></tr></table>');
+          };
+        })();
+        </script>
         <div id="pMeetingTimeline"></div>
       </div>
 
