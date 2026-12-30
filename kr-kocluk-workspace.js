@@ -552,6 +552,22 @@
     p.append(sheet,print);
     if(track!=='LGS')return;
     const db=s.studio?.LGS||{}, last=(db.exams||[]).filter(e=>!e.partial&&e.date<=today()&&e.date<=shifted(weekStart,6)&&e.parts?.length===6).sort((a,b)=>a.date.localeCompare(b.date)).at(-1);
+    if(s.parentGrades?.length){
+      const history=html('details'),grid=html('div','','units');
+      history.append(html('summary','Veliden gelen yazılı geçmişi · '+s.parentGrades.length+' ders'));
+      history.append(html('p','Gönderilen notların basit ortalaması gösterilir. Boş sınavlar hesaba katılmaz. Dönem puanı değildir.'));
+      for(const row of s.parentGrades){
+        const notes=row.values.filter(Number.isFinite);
+        if(!notes.length)continue;
+        const avg=notes.reduce((a,b)=>a+b,0)/notes.length;
+        const card=unit(grid,row.subject+' · Ortalama '+net(avg),row.values.map((n,i)=>n==null?'':(i+1)+'. sınav '+net(n)).filter(Boolean).join(' · '),avg,100);
+        if(notes.length>1){
+          const d=notes.at(-1)-notes.at(-2);
+          card.append(html('p','Son iki yazılı · '+(d>0?'+':'')+net(d)+' puan'));
+        }
+      }
+      history.append(grid);sheet.append(history);
+    }
     const old=s.lgsRoad||{};
     const input=(parent,title,value,max=100,min=0)=>{
       const l=html('label',title),i=html('input');i.type='number';i.min=min;i.max=max;i.step='0.01';i.value=value??'';l.append(i);parent.append(l);return i;
@@ -570,9 +586,16 @@
     const results=html('div'),actions=html('div','','controls');
     sheet.append(html('h3','Lise hedefim · Derslere göre çalışma planı'),html('p',pulse.target.school||'Hedef lise adını Bu hafta bölümünde Hedefimi düzenle ile kaydedebilirsin.'),html('p','Kalan neti her derste artırılabilecek netle orantılı dağıtıyoruz. Bu bir çalışma senaryosudur. Okulun kesin kabul netini veya puanı göstermez.'),controls,results,actions);
     const obpFields=html('div','','units controls');
-    const grades=['6. sınıf YBP','7. sınıf YBP','8. sınıf YBP tahmini','Hedef OBP'].map((label,i)=>input(obpFields,label,old.grades?.[i]));
+    const grades=['6. sınıf YBP','7. sınıf YBP','8. sınıf YBP tahmini','Hedef OBP'].map((label,i)=>input(obpFields,label,old.grades?.[i]??s.parentYears?.[i]));
     const output=html('div');
     sheet.append(html('h3','Okul başarı puanı · Ortaokul'),html('p','6, 7 ve 8. sınıf yıl sonu başarı puanlarının ortalaması. Bu hesap yerleşme garantisi vermez.'),obpFields,output);
+    if(s.parentYears?.some(Number.isFinite)){
+      const years=html('p','Veliden gelen yıl sonu puanları · '+s.parentYears.map((v,i)=>(6+i)+'. sınıf '+(v==null?'—':net(v))).join(' · '));
+      sheet.insertBefore(years,obpFields);
+      obpFields.append(button('Veli puanlarını senaryoya getir',()=>{
+        s.parentYears.forEach((value,i)=>{if(Number.isFinite(value))grades[i].value=value});refresh();
+      }));
+    }
     const note=html('p');note.setAttribute('role','status');
     const instructions=['Bir paragrafta cevabını destekleyen cümleyi işaretle.','Yanlış yaptığın soruda ilk hatalı işlemi bul ve ters işlemle kontrol et.','Bir deneyde değişkenleri ayır ve sonucu gerekçelendir.','Bir olayın neden ve sonucunu kronolojik sırayla anlat.','İki yakın kavramı örneklerle ayır.','Bir diyalogda konuşanın amacını belirle, kanıt ifadeyi bul.'];
     function refresh(){
@@ -800,41 +823,92 @@
     $('pick').onclick=()=>{const panel=document.getElementById('kcw-import-panel');panel.open=true;panel.scrollIntoView({block:'start'});};
   }
   // Names, school numbers and the private link stay outside academic storage.
-  window.KRVeliImport=(code,v,invite)=>{
-    if(host.inert||!window.KRStudentCode.valid(code))return false;
-    const index=records.findIndex(x=>x.code===code);
-    const existing=records[index];
-    if(existing&&((existing.parentInvite&&existing.parentInvite!==invite)||(existing.track&&existing.track!=='LGS')||(existing.className&&existing.className!=='Genel'&&existing.className!==v.cls)))throw Error('Kod başka bir dosya veya sınıfla eşleşiyor.');
-    if(existing&&!existing.parentInvite&&!confirm(code+' kodlu mevcut dosyaya bağlansın mı? Güncel notlar ve netler değişebilir.'))return false;
+  function prepareVeli(code,v,invite){
+    const index=records.findIndex(x=>x.code===code),existing=records[index];
+    if(host.inert||!window.KRStudentCode.valid(code)||!invite)throw Error('Kod veya çalışma alanı geçersiz.');
+    if(existing&&((existing.parentInvite&&existing.parentInvite!==invite)||(existing.track&&existing.track!=='LGS')||(existing.className&&existing.className!=='Genel'&&existing.className!==v.cls)))throw Error('Öğrenci kodu, sınıf veya davet eşleşmiyor.');
+    if(records.some(x=>x.parentInvite===invite&&x.code!==code))throw Error('Davet başka bir dosyada.');
     const s=existing?structuredClone(existing):newStudent(code);
+    const changes=[],checks=[];
+    if(existing&&!existing.parentInvite)checks.push('Mevcut dosya ilk kez bu veli kaydıyla eşleşecek.');
     s.track='LGS';s.className=v.cls;s.parentInvite=invite;
     const db=((s.studio??={}).LGS??={exams:[],goals:{},habits:{}});
-    const own=db.exams.filter(e=>!e.fromParent);
-    const added=v.exams.map(e=>({id:uid(),date:e.date,net:e.net,parts:e.parts,partial:false,mode:'LGS',fromParent:true}));
-    db.exams=own.concat(added.filter(e=>!own.some(x=>x.mode==='LGS'&&x.date===e.date&&x.net===e.net))).sort((x,y)=>x.date.localeCompare(y.date));
-    const map=new Map(scores.normalize(s.assessments).map(r=>[scores.key(r.subject),r]));
-    for(const old of s.parentFields||[]){
-      const r=map.get(scores.key(old.subject));if(r&&r[old.field]===old.value)r[old.field]=old.before;
+    const signature=e=>JSON.stringify([e.date,e.net,e.parts?.map(p=>[p.subject,p.total,p.net,p.d,p.y])]);
+    const incoming=v.exams.map(e=>({id:uid(),date:e.date,net:e.net,parts:e.parts.map(({subject,total,d,y,b,net})=>({subject,total,d,y,b,net})),partial:false,mode:'LGS',fromParent:true}));
+    const lastExam=()=>db.exams.filter(e=>e.mode==='LGS'&&!e.partial).slice().sort((x,y)=>x.date.localeCompare(y.date)).at(-1);
+    const before=lastExam(),beforeSig=before?signature(before):null;
+    for(const date of new Set(incoming.map(e=>e.date))){
+      const old=db.exams.filter(e=>e.mode==='LGS'&&!e.partial&&e.date===date);
+      const fresh=incoming.filter(e=>e.date===date&&!old.some(x=>signature(x)===signature(e)));
+      if(!fresh.length)continue;
+      const previous=old.filter(e=>e.fromParent);
+      if(previous.length===1&&incoming.filter(e=>e.date===date).length===1){
+        checks.push(dateFmt(date)+' · Veli denemesi güncellenecek ('+previous[0].net+' → '+fresh[0].net+' net).');
+        Object.assign(previous[0],fresh[0],{id:previous[0].id});
+      }else{
+        if(old.length||fresh.length>1)checks.push(dateFmt(date)+' · Aynı tarihte farklı sonuçlar var. Ayrı deneme olarak eklenir.');
+        db.exams.push(...fresh);
+        changes.push(dateFmt(date)+' · '+fresh.length+' yeni deneme');
+      }
     }
-    s.parentFields=[];
+    db.exams.sort((x,y)=>x.date.localeCompare(y.date));
+    const map=new Map(scores.normalize(s.assessments).map(r=>[scores.key(r.subject),r]));
+    s.parentFields??=[];
     function apply(subject,field,value){
       const key=scores.key(subject),r=map.get(key)||{subject};
-      s.parentFields.push({subject,field,before:r[field]??null,value});r[field]=value;map.set(key,r);
+      const old=s.parentFields.find(o=>scores.key(o.subject)===key&&o.field===field);
+      if(r[field]===value||old?.value===value)return;
+      const label=subject+' · '+({grade:'Yazılı',net:'Net',total:'Soru'})[field]+' '+(r[field]??'—')+' → '+value;
+      if(r[field]!=null)checks.push(label);else changes.push(label);
+      if(old)old.value=value;else s.parentFields.push({subject,field,before:r[field]??null,value});
+      r[field]=value;map.set(key,r);
     }
+    s.parentYears??=[null,null,null];
+    (v.years||[]).forEach((value,i)=>{
+      const prev=s.parentYears[i];
+      if(!Number.isFinite(value)||prev===value)return;
+      (prev==null?changes:checks).push((6+i)+'. sınıf yıl sonu '+(prev??'—')+' → '+value);
+      s.parentYears[i]=value;
+    });
+    s.parentGrades??=[];
     for(const g of v.grades){
-      const grades=g.values.filter(n=>n!==null);
-      if(grades.length)apply(g.subject,'grade',grades.at(-1));
+      if(!g.values.some(Number.isFinite))continue;
+      const prior=s.parentGrades.find(x=>scores.key(x.subject)===scores.key(g.subject));
+      const values=g.values.map((n,i)=>n??prior?.values[i]??null);
+      if(prior&&JSON.stringify(prior.values)===JSON.stringify(values))continue;
+      if(prior){
+        values.forEach((n,i)=>{if(prior.values[i]!=null&&prior.values[i]!==n)checks.push(g.subject+' · '+(i+1)+'. not '+prior.values[i]+' → '+n)});
+        prior.values=values;
+      }else s.parentGrades.push({subject:g.subject,values});
+      changes.push(g.subject+' · '+values.filter(Number.isFinite).length+' yazılı kaydı');
+      apply(g.subject,'grade',values.filter(Number.isFinite).at(-1));
     }
-    for(const part of db.exams.filter(e=>e.mode==='LGS'&&!e.partial).at(-1)?.parts||[]){
-      apply(part.subject,'net',part.net);apply(part.subject,'total',part.total);
+    const last=lastExam();
+    if(last?.fromParent&&signature(last)!==beforeSig){
+      for(const part of last.parts){apply(part.subject,'net',part.net);apply(part.subject,'total',part.total)}
     }
-    s.assessments=scores.normalize([...map.values()]);capture(s);
+    if(map.size>40||s.parentGrades.length>40)throw Error('Ders sınırı aşıldı.');
+    s.assessments=scores.normalize([...map.values()]);
+    return {index,s,changes,checks};
+  }
+  window.KRVeliImport=(code,v,invite,bulk=false)=>{
+    const {index,s,changes,checks}=prepareVeli(code,v,invite);
+    if(index>=0&&!changes.length&&!checks.length){
+      if(bulk)return 'same';
+      select(s.id);say('Bu sonuçlar zaten kayıtlı. Mevcut dosya açıldı.');return true;
+    }
+    if(bulk&&checks.length)return 'review';
+    if(!bulk&&!confirm([code+' · '+s.className,'Önceki kayıtlardaki boş bırakılan notlar korunur.',...checks,...changes,'Bu değişiklikler kaydedilsin mi?'].join('\n')))return false;
+    capture(s);
     const next=records.slice();if(index<0)next.push(s);else next[index]=s;
-    localStorage.setItem(KEY,JSON.stringify(next));records=next;select(s.id);
-    say('Veli sonuçları aktarıldı. Analizde son yazılı, denemelerde sınav geçmişi yer alır.');
-    host.scrollIntoView({block:'start'});
+    const serialized=JSON.stringify(next);
+    localStorage.setItem(KEY,serialized);
+    if(localStorage.getItem(KEY)!==serialized)throw Error('Kayıt doğrulanamadı.');
+    records=next;
+    if(!bulk){select(s.id);say('Sonuçlar kaydedildi. Yazılı geçmişi Rapor ve karne bölümünde.');host.scrollIntoView({block:'start'})}
     return true;
   };
+  window.KRVeliRefresh=()=>{if(!active()&&records.length)select(records[0].id);else render()};
   if(records.length) select(records[0].id);
   else render();
 })();
