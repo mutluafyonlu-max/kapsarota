@@ -33,7 +33,7 @@
   }
   </script>
   <script src="kr-student-code.js"></script>
-<script src="kr-pdr-store.js?v=orgm360"></script>
+<script src="kr-pdr-store.js?v=aile360"></script>
   <script src="kr-pdr-cloud.js?v=code32a"></script>
   <script src="kr-calisma-uyarilari.js?v=1"></script>
   <style>
@@ -486,7 +486,7 @@
         <p>Acil işaretli, orta veya yüksek düzeydeki kayıtlar ve değerlendirme bekleyen gözlemler. Tarihsiz eski sınıflamaları ayrıca inceleyin.</p>
       </section>
       <div class="tabs" id="classTabs"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><label>Rapor ayı <input type="month" id="classPeriod"></label><button class="btn sm sec" type="button" id="classDownload">Seçili sınıfın gelişim raporu · Word</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><label>Rapor ayı <input type="month" id="classPeriod"></label><button class="btn sm sec" type="button" id="classDownload">Seçili sınıfın gelişim raporu · Word</button><button class="btn sm sec" type="button" id="krRegister">Aylık bireysel görüşme çizelgesi · Word</button></div>
 
       <div class="filters">
         <input type="search" id="searchInput" class="input grow" placeholder="Kod, örnek no, şube veya etiket ara..."  aria-label="Kod, örnek no, şube veya etiket ara..." />
@@ -674,6 +674,7 @@
             <select id="mtType">
               <option>Veli Görüşmesi</option>
               <option>Bireysel Öğrenci Görüşmesi</option>
+              <option>Öğretmen ile Bireysel Görüşme</option>
               <option>Öğretmen / Şube Görüşmesi</option>
               <option>Ev Ziyareti / Telefon Görüşmesi</option>
               <option>Yönlendirme / İzleme Notu</option>
@@ -682,12 +683,17 @@
             <input type="text" id="mtParticipant" class="input" placeholder="Katılımcı / Veli Adı (ör. Anne - Ayşe Hanım)"  aria-label="Katılımcı / Veli Adı (ör. Anne - Ayşe Hanım)" />
             <input type="date" id="mtNextDate" class="input" title="Sonraki Takip Tarihi" />
           </div>
-          <div id="krExtras" hidden><label>Başvuru <select id="krRequest"><option value="">Seçiniz</option><option>Öğrenci</option><option>Veli</option><option>Öğretmen</option><option>Okul yönetimi</option><option>Arkadaş</option><option>Diğer</option></select></label>
-          <label>Çalışma <select id="krService"><option value="">Seçiniz</option><option>Eğitsel rehberlik</option><option>Kişisel rehberlik</option><option>Mesleki rehberlik</option><option>Bireysel psikolojik danışma</option></select></label>
+          <div id="krExtras" hidden>
+          <label>Öğrencinin cinsiyeti <select id="krStudentSex"><option value="">Belirtilmedi</option><option>K</option><option>E</option></select></label>
+          <div id="krAdult" hidden><label><span id="krRoleLabel"></span><input id="krAdultRole" class="input" type="text"></label>
+          <label>İş birliği yapılacak kişi veya kurum<input id="krPartner" class="input" type="text"></label>
+          <p>İzleme görüşmelerinin eşleşmesi için aynı katılımcı kodunu, yakınlık veya branş bilgisini ve konu başlığını kullanın. Katılımcı boşsa her görüşme ayrı forma alınır.</p></div>
+          <div id="krOnlyStudent"><label>Başvuru <select id="krRequest"><option value="">Seçiniz</option><option>Öğrenci</option><option>Veli</option><option>Öğretmen</option><option>Okul yönetimi</option><option>Arkadaş</option><option>Diğer</option></select></label>
+          <label>Çalışma <select id="krService"><option value="">Seçiniz</option><option>Eğitsel rehberlik</option><option>Kişisel rehberlik</option><option>Mesleki rehberlik</option><option>Bireysel psikolojik danışma</option></select></label></div>
           <label>Konu alanı <select id="krCategory"><option value="">Seçiniz</option><option>Sağlık</option><option>Akademik</option><option>Okula ve çevreye uyum</option><option>Sosyoekonomik durum</option><option>Sosyal uyum</option><option>Aile</option><option>Yöneltme ve yerleştirme</option><option>Davranış</option><option>Psikolojik uyum</option><option>Diğer</option></select></label>
-          <p>Aynı süreci izlemek için konu başlığını, konu alanını ve çalışma türünü aynı tutun. Çalışma türü boşsa ayrı form açılır.</p>
+          <p id="krServiceHelp">Aynı süreci izlemek için konu başlığını, konu alanını ve çalışma türünü aynı tutun. Çalışma türü boşsa ayrı form açılır.</p>
           <label>Görüşme özeti<textarea id="krSummary" rows="2" style="width:100%"></textarea></label>
-          <details style="margin:8px 0"><summary>Ölçme aracı ve yönlendirme (varsa)</summary>
+          <details id="krMeasures" style="margin:8px 0"><summary>Ölçme aracı ve yönlendirme (varsa)</summary>
           <label>Kullanılan araçlar ve ek bilgiler<input class="input" id="krTools" type="text"></label>
           <label>Kurum <select id="krReferral"><option value="">Seçiniz</option><option>RAM</option><option>Hastane</option><option>ASPİM</option><option>STK</option><option>ÇİM</option><option>Diğer</option></select></label></details></div>
           <input type="text" id="mtTopic" class="input" style="width:100%;margin-bottom:8px;" placeholder="Görüşme Konusu" required  aria-label="Görüşme Konusu" />
@@ -792,7 +798,7 @@
         '<w:p><w:r><w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="481332"/></w:rPr><w:t>' + xmlEsc(title) + '</w:t></w:r></w:p>',
         ...lines.map(l => card?'<w:p><w:pPr><w:spacing w:before="100" w:after="70" w:line="290" w:lineRule="auto"/></w:pPr><w:r><w:rPr>'+(/^0[123]   /.test(l)?'<w:b/><w:color w:val="096C67"/><w:sz w:val="25"/>':'<w:sz w:val="22"/>')+'</w:rPr><w:t xml:space="preserve">'+xmlEsc(l)+'</w:t></w:r></w:p>':'<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(l) + '</w:t></w:r></w:p>')
       ].join('');
-      const formTable=filename==='PDR-form.docx'?'<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(edge=>'<w:'+edge+' w:val="single" w:sz="5" w:color="4A8686"/>').join('')+'</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="2850"/><w:gridCol w:w="6550"/></w:tblGrid>'+lines.map(line=>{
+      const formTable=(filename.endsWith('-form.docx')||filename.startsWith('Gorusmeler-'))?'<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(edge=>'<w:'+edge+' w:val="single" w:sz="5" w:color="4A8686"/>').join('')+'</w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="2850"/><w:gridCol w:w="6550"/></w:tblGrid>'+lines.map(line=>{
         const split=line.indexOf(' · ');
         const cells=split<0?[line]:[line.slice(0,split),line.slice(split+3)];
         return '<w:tr>'+cells.map((v,i)=>'<w:tc><w:tcPr>'+(cells.length===1?'<w:gridSpan w:val="2"/>':'')+(i?'':'<w:shd w:fill="DBEFEF"/>')+'</w:tcPr><w:p><w:pPr><w:spacing w:before="75" w:after="75"/></w:pPr><w:r><w:rPr>'+(i?'':'<w:b/>')+'<w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">'+xmlEsc(v)+'</w:t></w:r></w:p></w:tc>').join('')+'</w:tr>';
@@ -968,6 +974,61 @@
     function individualList(st){
       return (st.meetings||[]).filter(m=>m.type===individual).reverse().sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||'').localeCompare(b.createdAt||''));
     }
+    const parentType='Veli Görüşmesi',teacherType='Öğretmen ile Bireysel Görüşme';
+    const adultType=t=>t===parentType||t===teacherType;
+    function adultDraft(st,m){
+      const parent=m.type===parentType, norm=v=>String(v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR');
+      const entries=(st.meetings||[]).filter(r=>r.type===m.type).reverse().sort((a,b)=>a.date.localeCompare(b.date)||(a.createdAt||'').localeCompare(b.createdAt||''));
+      const end=entries.findIndex(r=>r.id===m.id);
+      if(end<0)return '';
+      let start=end;
+      while(start>0&&norm(m.participant)&&norm(m.topic)&&['participant','topic','category','adultRole'].every(k=>norm(entries[start-1][k])===norm(m[k])))start--;
+      const offset=2*Math.floor((end-start)/2),pair=entries.slice(start+offset,end+1);
+      const lines=['Öğrenci kodu · '+st.name,'Öğrencinin adı soyadı · …………………………','Öğrencinin cinsiyeti · '+(m.studentSex||'……'),'Sınıfı ve numarası · '+st.className+' / '+(st.schoolNo||'……'),
+        (parent?'Veli':'Öğretmen')+' adı soyadı · '+(m.participant||'…………………………'),(parent?'Öğrenciye yakınlığı':'Branşı')+' · '+(m.adultRole||'…………')];
+      if(parent)lines.push('Telefon ve e-posta · …………………………');
+      lines.push('Görüşme konusu · '+[m.category,m.topic].filter(Boolean).join(' / '));
+      for(let i=0;i<2;i++){
+        const r=pair[i];
+        lines.push((offset+i+1)+'. görüşme / izleme · '+(r?prettyDay(r.date):'…………'),'Özet · '+(r?.summary||'…………………………'),'İş birliği yapılacak kişi veya kurum · '+(r?.partner||'…………'),'Sonuç ve öneri · '+(r?.decisions||'…………………………'),'Ad soyad ve imza · …………………………');
+      }
+      return lines.join('\n');
+    }
+    function adultPreview(st,m){
+      if(st.id!==activeStudentId)return;
+      const isParent=m.type===parentType,title=isParent?'Veli görüşme formu':'Öğretmen ile görüşme formu';
+      clearPreview();$('krQuick').open=true;
+      const field=document.createElement('textarea'),help=document.createElement('p'),link=document.createElement('a');
+      field.rows=12;field.setAttribute('aria-label',title);bindDraft(field,st,'adult',adultDraft(st,m),m.id);
+      help.textContent=title+' · '+(isParent?'İlk tanışma sonrasındaki görüşmeler için. ':'')+'Aynı katılımcı ve konudaki ardışık kayıtlar ikişerli gösterilir. İsimleri ve eksik bilgileri indirmeden önce kontrol edin. Düzenlemeler yalnızca belgeye yansır.';
+      link.href='https://orgm.meb.gov.tr/meb_iys_dosyalar/2025_05/'+(isParent?'15172839_veligorusmeformu.pdf':'08131057_ogretmengorusmeformu.pdf');
+      link.target='_blank';link.rel='noopener';link.textContent='ORGM örneği';
+      $('krPreview').append(help,field,quickBtn('Word indir',()=>{if(activeStudentId===st.id)downloadDocx(isParent?'Veli-form.docx':'Ogretmen-form.docx',title,field.value.split(/\r?\n/))}),link);
+      $('krQuick').scrollIntoView({block:'nearest'});
+    }
+    function registerRows(students,group,month){
+      const rows=[];
+      for(const st of students){
+        if(group!=='ALL'&&st.className!==group)continue;
+        for(const m of st.meetings||[]){
+          if(!m.date?.startsWith(month+'-')||(!adultType(m.type)&&m.type!==individual))continue;
+          rows.push([m.date,st.name,st.className,m.studentSex||'—',m.type===individual?'Öğrenci':m.type===parentType?'Veli':'Öğretmen',m.category||'—',m.type===teacherType?'Müşavirlik':m.service||'—']);
+        }
+      }
+      return rows.sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1],'tr'));
+    }
+    function exportRegister(){
+      const month=$('classPeriod').value;
+      if(!month)return toast('Rapor ayını seçin.');
+      const rows=registerRows(appState.students,selectedClass,month);
+      if(!rows.length)return toast('Seçili ay ve sınıfta bireysel görüşme bulunamadı.');
+      const totals=['Öğrenci','Veli','Öğretmen'].map(t=>t+' '+rows.filter(r=>r[4]===t).length).join(' · ');
+      downloadDocx('Gorusmeler-'+month+'.docx','Aylık bireysel görüşme çizelgesi · '+month,[
+        'Kapsam · '+(selectedClass==='ALL'?'Tüm sınıflar':selectedClass)+' · '+rows.length+' görüşme',
+        'Dağılım · '+totals,'Sıra ve tarih · Öğrenci kodu / sınıf / öğrenci cinsiyeti / görüşülen / konu alanı / çalışma',
+        ...rows.map(([day,...fields],i)=>(i+1)+'. '+prettyDay(day)+' · '+fields.join(' / ')),
+        'Kayıt notu · Çizgi, belirtilmeyen alanı gösterir. Şube, ev ziyareti, telefon ve izleme notları bu toplama dahil değildir.','Düzenleyen ve imza · …………………………']);
+    }
     function formDraft(st,m){
       const list=individualList(st),end=list.findIndex(r=>r.id===m.id);
       if(end<0)return '';
@@ -977,7 +1038,7 @@
       while(start>0&&same(list[start-1]))start--;
       const n=end-start+1,offset=3*Math.floor((n-1)/3);
       const block=list.slice(start+offset,end+1);
-      return ['Öğrenci kodu · '+st.name,'Adı soyadı · …………………………    Cinsiyeti · ………    Doğum tarihi · ……………',
+      return ['Öğrenci kodu · '+st.name,'Adı soyadı · …………………………    Cinsiyeti · '+(m.studentSex||'………')+'    Doğum tarihi · ……………',
         'Okul numarası · '+(st.schoolNo||'…………')+'    Okulu · …………………………',
         'Sınıfı · '+st.className+'    Sınıf rehber öğretmeni · …………………………','Görüşme sayısı · '+n,
         'Başvurma şekli · '+(list[start].requestBy||m.requestBy||'…………'),'Görüşme konusu · '+[m.category,m.topic].filter(Boolean).join(' / '),'Yapılan çalışma · '+(m.service||'…………'),
@@ -1220,8 +1281,17 @@
     }
     $('classPeriod').value=dayTR().slice(0,7);
     $('classDownload').onclick=exportClass;
+    $('krRegister').onclick=exportRegister;
     $('krMonth').onchange=()=>{if($('kr-month').getAttribute('aria-pressed')==='true')$('kr-month').click()};
-    $('mtType').onchange=()=>{$('krExtras').hidden=$('mtType').value!==individual};
+    $('mtType').onchange=()=>{
+      const type=$('mtType').value,isAdult=adultType(type);
+      $('krExtras').hidden=!isAdult&&type!==individual;
+      $('krOnlyStudent').hidden=$('krServiceHelp').hidden=$('krMeasures').hidden=isAdult;
+      $('krAdult').hidden=!isAdult;
+      $('krRoleLabel').textContent=type===parentType?'Öğrenciye yakınlığı':'Öğretmenin branşı';
+      $('mtParticipant').placeholder=isAdult?'Katılımcı kodu (isteğe bağlı)':'Katılımcı (isteğe bağlı)';
+    };
+    $('mtType').onchange();
     for(const mode of ['week','holiday','month','form']){
       $('kr-'+mode).onclick=()=>{const st=appState.students.find(v=>v.id===activeStudentId);if(st)quickView(st,mode)};
     }
@@ -1359,7 +1429,7 @@
           '<div style="font-weight:700;margin-bottom:4px;">' + esc(m.topic) + '</div>' +
           '<div style="font-size:13px;color:var(--muted);margin-bottom:8px;">' + esc(m.decisions || '') + '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-            '<button type="button" class="btn sm sec" data-mtdocx="' + esc(m.id) + '">' + (m.type===individual?'Öğrenci görüşme formu':'Görüşme tutanağı (.docx)') + '</button>' +
+            '<button type="button" class="btn sm sec" data-mtdocx="' + esc(m.id) + '">' + (m.type===individual?'Öğrenci görüşme formu':adultType(m.type)?'Formu düzenle ve indir':'Görüşme tutanağı (.docx)') + '</button>' +
             '<button type="button" class="btn sm ghost" data-mtwa="' + esc(m.id) + '">Görüşme daveti Kopyala</button>' +
             '<button type="button" class="btn sm danger" data-mtdel="' + esc(m.id) + '">Sil</button>' +
           '</div>' +
@@ -1369,6 +1439,7 @@
       box.querySelectorAll('[data-mtdocx]').forEach(b => b.addEventListener('click', () => {
         const m = (st.meetings || []).find(x => x.id === b.getAttribute('data-mtdocx'));
         if (!m) return;
+        if(adultType(m.type)){adultPreview(st,m);return}
         if(m.type===individual){quickView(st,'form',m);return}
         downloadDocx('Veli_Gorusme_Tutanagi_' + st.name.replace(/\s+/g, '_') + '.docx', 'VELİ / PDR GÖRÜŞME TUTANAĞI', [
           'Öğrenci kodu: ' + st.name + '   |   Şube: ' + st.className + (st.schoolNo ? '   |   Örnek No: ' + st.schoolNo : ''),
@@ -1971,6 +2042,8 @@
       if (!activeStudentId) return;
       const targetId=activeStudentId;
       const rec=await Store.addMeeting(targetId, {
+        studentSex:$('krExtras').hidden?'':$('krStudentSex').value,
+        ...(adultType($('mtType').value)?{adultRole:$('krAdultRole').value,partner:$('krPartner').value,category:$('krCategory').value,summary:$('krSummary').value}:{}),
         ...($('mtType').value===individual?{category:$('krCategory').value,summary:$('krSummary').value,toolsUsed:$('krTools').value,referral:$('krReferral').value}:{}),
         requestBy:$('mtType').value===individual?$('krRequest').value:'',
         service:$('mtType').value===individual?$('krService').value:'',
@@ -1988,6 +2061,7 @@
       $('mtDate').value = dayTR();
       renderMeetingTimeline(st);refreshProgress();
       renderAll();
+      if(adultType(rec.type))adultPreview(st,rec);
       if(rec.type===individual){
         quickView(st,'form',rec);
         const plan=document.createElement('details'),title=document.createElement('summary'),field=document.createElement('textarea');
