@@ -41,7 +41,7 @@ window.KRShare=(()=>{
   const db=a.s.studio[a.trackOf(a.s)],tasks=a.ordered(a.weekly(a.s)),meet=a.s.meetings[0]?.nextDate;
   return {type:'kr-plan-v1',role,code:a.s.code,week:a.weekStart,track:a.trackOf(a.s),next:meet||'',
     growth:growth(a),progress:a.done(a.s),duration:a.planned(a.s),results:a.scores.normalize(a.s.assessments).map(({subject,grade,net,total,goal})=>({subject,grade,net,total,goal})),
-    tasks:role==='ogrenci'?tasks.map(({id,topic,time,date,minutes,done})=>({id,topic,time,date,minutes,done})):[],
+    tasks:role==='ogrenci'?tasks.map(({id,topic,time,date,minutes,done,studyGuide})=>({id,topic,time,date,minutes,done,...(Array.isArray(studyGuide)?{studyGuide}:{} )})):[],
     focus:role==='ogrenci'?db.habits[a.weekStart]?.goal||'':'',id:a.uid()};
  }
  function renderPortal(x,row){
@@ -52,10 +52,16 @@ window.KRShare=(()=>{
   const lines=growthLines(x);
   view.insertAdjacentHTML('beforeend','<h3>Gelişim ve değerlendirme</h3>'+(lines.length?lines.map(r=>'<p>'+esc(r)+'</p>').join(''):'<p>Farklı tarihlerde karşılaştırılabilir iki ölçüm henüz yok.</p>')+'<p>Net değişimi yalnızca aynı soru sayısındaki ölçümler için gösterilir. Bu, resmî başarı veya yüzdelik dilim değildir.</p>');
   if(role==='ogrenci'){
+   const todayCard=document.createElement('section');todayCard.id='krTodayStudy';todayCard.className='block';view.prepend(todayCard);
    for(const t of x.tasks){
     const lab=document.createElement('label');lab.className='checktask';
     const input=document.createElement('input');input.type='checkbox';input.checked=!!t.done||!!row?.completed?.includes(t.id);input.onchange=refresh;
     lab.append(input,document.createTextNode([t.date,t.time,t.topic,t.minutes+' dk'].filter(Boolean).join(' · ')));view.append(lab);
+    if(Array.isArray(t.studyGuide)){
+      const guide=document.createElement('ol');
+      for(const line of t.studyGuide.slice(0,3)){const li=document.createElement('li');li.textContent=line;guide.append(li)}
+      view.append(guide);
+    }
    }
    view.insertAdjacentHTML('beforeend','<p>Tamamlanan görevler koça iletilir. Koç kaydındaki işaretler geri alınmaz.</p><button id="return" class="kcw-primary">İlerlemeyi '+(row?'ilet':'indir')+'</button>');
    if(!row&&x.results.length)$('return').insertAdjacentHTML('beforebegin',`<fieldset><legend>Yeni deneme netim · isteğe bağlı</legend><label>Ders<select id="branch">${x.results.map((r,i)=>`<option value="${i}">${esc(r.subject)}</option>`).join('')}</select></label><label>Soru sayısı<input type="number" id="questions" min="1" max="180"></label><label>Net<input type="number" step="any" id="newnet"></label><p>Neti dosyaya eklerseniz koçunuz onayladıktan sonra dersin güncel neti değişir.</p></fieldset>`);
@@ -73,6 +79,13 @@ window.KRShare=(()=>{
    };
   }else view.insertAdjacentHTML('beforeend','<p>Hafta sonunda öğrenciyle birlikte bir ilerleme örneği ve gelecek hafta için bir destek adımı seçin.</p>');
   function refresh(){
+   if(role==='ogrenci'){
+    const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+    const inputs=view.querySelectorAll('.checktask input');
+    const due=x.tasks.filter((t,i)=>t.date===now&&!inputs[i].checked);
+    $('krTodayStudy').textContent=due.length?'Bugün kalan '+due.length+' görev · '+due.reduce((n,t)=>n+Number(t.minutes),0)+' dk. İlk adımın '+due[0].topic:
+     x.tasks.some(t=>t.date===now)?'Bugünün görevlerini tamamladın. İlerlemeni koçuna iletmeyi unutma.':'Bu planda bugün için görev yok. Aşağıdaki tarihleri kontrol et.';
+   }
    let n=role==='veli'?x.progress:Array.from(view.querySelectorAll('.checktask input')).reduce((n,el,i)=>n+(el.checked?Number(x.tasks[i].minutes):0),0);
    $('stat').textContent=n+' / '+x.duration+' dk tamamlandı';$('progress').value=x.duration?n/x.duration*100:0;
   }refresh();
@@ -113,7 +126,7 @@ window.KRShare=(()=>{
     'Sonraki görüşme '+(x.next||'belirlenmedi'),x.focus,
     ...x.results.map(r=>r.subject+' · Yazılı '+(r.grade??'—')+' · Net '+(r.net??'—')+' / '+(r.total??'—')+' · Hedef '+(r.goal??'—')),
     'Gelişim (ölçümler arası):',...(growthLines(x).length?growthLines(x):['Karşılaştırılabilir iki ölçüm yok.']),
-    ...x.tasks.map(t=>[t.done?'✓':'○',t.date,t.time,t.topic,t.minutes+' dk'].join(' '))
+    ...x.tasks.map(t=>[t.done?'✓':'○',t.date,t.time,t.topic,t.minutes+' dk',...(t.studyGuide||[])].join(' '))
    ].filter(Boolean).join('\n');
   }
   preview();$('recipient').onchange=preview;
