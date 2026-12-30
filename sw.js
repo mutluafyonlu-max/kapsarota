@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'kapsarota-offline-v13';
+const CACHE_NAME = 'kapsarota-offline-v14';
 const PRECACHE_URLS = [
   '/',
   '/index.html',
