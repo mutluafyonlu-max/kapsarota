@@ -533,7 +533,7 @@ async function refresh(automatic=false){
      identities.add(identity);
      item.append(act('Kodla Koçluk Pro’ya aktar ve aç',async()=>{
       await auth();
-      if(confirm('Bu cihazdaki Koçluk Pro dosyasına kod, sınıf ve akademik sonuçlar kaydedilecek. Ad, soyad ve okul numarası aktarılmaz. Veliye ait eski ölçümler yenilenir. Devam edilsin mi?'))window.KRVeliImport(code,v,inv.id);
+      if(!window.KRVeliImport(code,v,inv.id))info('Dosyada değişiklik yapılmadı.');
      }));
     }catch{sum.textContent=code+' · Yanıt açılamadı. Bağlantıyı doğrulayın.'}
    }
@@ -568,15 +568,42 @@ async function refresh(automatic=false){
  // Sort classes naturally (8/A, 8/B, 8/C...) and students alphabetically (tr)
  entries.sort((a,b)=>a.v.cls.localeCompare(b.v.cls,'tr',{numeric:true})||a.sortKey.localeCompare(b.sortKey,'tr'));
  if(entries.length&&typeof window.KRVeliImport==='function'){
-  const bulkBtn=act('⚡ Tüm Kayıtları Koçluğa Aktar ('+entries.length+' Öğrenci)',async()=>{
+  const identity=e=>e.v.cls+'/'+Number(e.v.no);
+  const counts=new Map(),codes=new Map();
+  for(const e of entries){
+   counts.set(identity(e),(counts.get(identity(e))||0)+1);
+   codes.set(e.code,(codes.get(e.code)||0)+1);
+  }
+  const duplicate=e=>counts.get(identity(e))>1||codes.get(e.code)>1;
+  const report=document.createElement('section');report.setAttribute('role','status');
+  const collisions=entries.filter(duplicate);
+  if(collisions.length)report.textContent=collisions.length+' kayıtta şube ve numara veya öğrenci kodu tekrarlanıyor. Bu kayıtlar tek tek incelenmeli.';
+  const bulkBtn=act('Koçluğa toplu aktar · '+entries.length+' kayıt',async()=>{
    await auth();
-   if(!confirm(entries.length+' öğrencinin tamamı Koçluk Pro sistemine toplu olarak aktarılsın mı?'))return;
-   let ok=0;
-   for(const e of entries){try{window.KRVeliImport(e.code,e.v,e.invId);ok++;}catch(_){}}
-   info('✓ '+ok+' öğrenci kaydı Koçluk Pro’ya toplu olarak aktarıldı!');
+   if(!confirm('Yeni sonuçlar bu cihazdaki koçluk dosyalarına aktarılacak. Çakışan kayıtlar ve mevcut notları değiştiren gönderiler tek tek incelemeye ayrılacak. Devam edilsin mi?'))return;
+   let ok=0,same=0;
+   const review=[],failed=[];
+   for(const e of entries){
+    if(duplicate(e)){review.push([e,'Şube ve numara veya kod tekrarı']);continue}
+    try{
+     const result=window.KRVeliImport(e.code,e.v,e.invId,true);
+     if(result===true)ok++;
+     else if(result==='same')same++;
+     else review.push([e,'Mevcut dosyayı ve değişiklikleri karşılaştırın']);
+    }catch{failed.push([e,'Eşleşmeyi ve cihaz kaydını kontrol edin'])}
+   }
+   if(ok)window.KRVeliRefresh?.();
+   const message=ok+' aktarıldı · '+same+' zaten kayıtlı · '+review.length+' inceleme bekliyor · '+failed.length+' aktarılamadı';
+   report.textContent=message;info(message);
+   for(const [e,reason] of [...review,...failed]){
+    const line=document.createElement('p');
+    line.append(act(e.v.cls+' · '+e.code+' · İncele',()=>{
+     const parent=e.item.parentElement?.closest('details');
+     if(parent)parent.open=true;e.item.open=true;e.item.scrollIntoView({block:'center'});
+    }),document.createTextNode(' '+reason));report.append(line);
+   }
   });
-  bulkBtn.style.marginBottom='10px';
-  $('list').append(bulkBtn);
+  $('list').append(bulkBtn,report);
  }
  const sortedClasses=[...byClass.keys()].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
  for(const clsName of sortedClasses){
