@@ -273,6 +273,8 @@
       id: makeId('mt'),
       type: meeting.type || 'Veli Görüşmesi',
       date: meeting.date || new Date().toISOString().slice(0, 10),
+      category:String(meeting.category||'').trim(),summary:String(meeting.summary||'').trim(),
+      toolsUsed:String(meeting.toolsUsed||'').trim(),referral:String(meeting.referral||'').trim(),
       requestBy:String(meeting.requestBy||'').slice(0,60),service:String(meeting.service||'').slice(0,60),
       participant: String(meeting.participant || '').trim(),
       topic: String(meeting.topic || '').trim(),
