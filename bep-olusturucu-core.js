@@ -165,10 +165,86 @@ function krIndependentAreas(subjects,g){
   }
   return result;
 }
+function krApplied(g){
+  const early=['0','1','2','oe1'].includes(g),middle=['3','4','5','6','7','8','oe2'].includes(g);
+  const groups=early?[
+    ['İşlevsel iletişim','kalem|boya kutusu|oyun hamuru|yapboz|resimli kitap|oyuncak tren|top|kukla|çıkartma|ritim çubuğu|büyüteç|renkli kâğıt|yapı bloğu|şekil kartı|oyun minderi',
+     'İki seçenekten istenen nesneyi bakış, işaret veya sözcükle seçer|Nesneye uygun resimli iletişim kartını bulur|Nesnenin bulunmadığını fark ettiğinde isteğini iletir|Yanlış nesne sunulunca kabul etmediğini bildirir|İsteği anlaşılmadığında farklı bir iletişim yolu dener|İki örnek arasından tercih ettiği özelliği belirtir|Ortak kullanımda kendi sırasını talep eder|Kullanım sırasında yardım gerektiren adımı gösterir|Etkinliği sürdürme ya da bırakma kararını iletir|Yeni bir iletişim ortağına isteğini bağımsız bildirir',
+     'İki nesne ve iletişim panosu','Tercih için bekleyin. Tüm erişilebilir iletişim biçimlerini eşdeğer kabul edin.'],
+    ['Görsel olay sırası','çantayı hazırlama|kitap ödünç alma|sınıf bitkisini sulama|oyuncakları toplama|masayı hazırlama|resim sergileme|ayakkabı giyme|bahçeye çıkma|oyuna katılma|okuma köşesini düzenleme|yapbozu tamamlama|sınıfa giriş|mektubu zarfa koyma|kâğıt katlama|kalem kutusunu düzenleme',
+     'Fotoğraflar arasından etkinliğin başladığı sahneyi seçer|Etkinlikte gerekli bir aracı resimde gösterir|İki resimden önce gerçekleşen adımı belirler|Üç aşamayı gerçekleşme sırasına dizer|Akışa ait olmayan resmi ayırır|Eksik orta sahneyi seçeneklerden bulur|Yer değiştirmiş iki adımı düzeltir|Son sahneye bakarak etkinliğin bittiğini gösteren ipucunu belirtir|Resim desteğiyle süreci bir arkadaşına anlatır veya canlandırır|Farklı kişilerle çekilmiş yeni fotoğraflarda aynı sırayı kurar',
+     'Üç aşamalı fotoğraf dizisi ve bir ilgisiz kart','Önce iki sahneyi modelleyin. Sıra ipuçlarını azaltın.'],
+    ['Nesne grupları','düğme resimleri|oyuncak hayvanlar|meyve kartları|renkli bloklar|geometrik şekiller|taşıt resimleri|çiçek kartları|desenli çoraplar|yaprak resimleri|şapka kartları|bardak resimleri|deniz canlısı kartları|spor araçları|kıyafet resimleri|okul eşyaları',
+     'Üç seçenek içinden örneğin aynısını seçer|Büyük ve küçük örnekleri iki gruba ayırır|Örneğin rengine uyanları toplar|İki grubun elemanlarını bire bir eşler|Eşlemeden sonra açıkta kalan parçayı gösterir|Bir gruptaki parçaları birer kez sayar|İki gruptan daha az elemanı olanı belirler|Bir ekleme ile iki grubun sayısını eşitler|Önce renk sonra boyut kuralına göre yeniden gruplar|Kendi gruplama kuralını bir örnek ekleyerek gösterir',
+     'Farklı renk ve boylarda resim kartları, iki kutu','Önce üç kart kullanın. Eşitleme görevinde gruplar arasında bir fark bırakın.'],
+    ['Ses ve sözcük farkındalığı','masa|kedi|balık|kalem|kapı|araba|çorap|elma|bardak|bebek|salıncak|tavşan|çiçek|kitap|sandalye',
+     'Söylenen sözcüğün görselini seçer|Yavaşça söylenen sözcüğün hecelerini ritimle gösterir|Her hece için bir işaret yerleştirir|Ayrı söylenen heceleri birleştirip doğru resmi bulur|İlk heceyi iki seçenek arasından ayırt eder|Son heceyi işaretle veya sesle belirtir|Aynı sesle başlayan başka bir resim seçer|Farklı sesle başlayan sözcüğü gruptan çıkarır|İki sözcüğün hece sayılarının aynı olup olmadığını gösterir|Kısa bir cümle içinde hedef sözcüğü duyduğunda kartını kaldırır',
+     'Sözcük görseli, ses örnekleri ve hece pulları','Öğrencinin işitsel erişimini kontrol edin. Sözel üretim zorunlu değildir.'],
+    ['Konum ve yön','oyuncak araba|bez bebek|sarı küp|oyun topu|tahta kaşık|oyuncak uçak|mavi halka|karton yıldız|oyuncak ayı|renkli mandal|oyun taşı|kumaş balık|keçe çiçek|oyuncak tekne|resim kartı',
+     'Modeldeki nesnenin konumunu iki resimden seçer|Nesneyi kutunun içine yerleştirir|Nesneyi kutunun dışına alır|Yönergeyle nesneyi kutunun üstüne koyar|Nesneyi iki kutunun arasına yerleştirir|Kutunun önündeki ve arkasındaki konumları ayırt eder|Birinci konumdan ikinci konuma iki aşamalı yönergeyle geçer|Modelden farklı yerleştirilmiş nesnenin yerini düzeltir|Nesnenin konumunu bir iletişim kartıyla bildirir|Bir arkadaşının nesneyi bulmasına yardımcı olacak konum ipucunu seçer',
+     'İki kutu, nesne veya büyütülmüş sembolü','Konumu öğrencinin bakış açısından gösterin. Gerektiğinde seçimle yanıt alın.'],
+    ['Sosyal katılım','ortak resim|blok kulesi|eş bulma oyunu|kukla gösterisi|ritim halkası|öykü tamamlama|sınıf posteri|oyuncak dükkânı|resimli tombala|ortak yapboz|hayvan taklidi|renk avı|sınıf maketi|kart sıralama|gölge oyunu',
+     'Katılma ya da izleme tercihini belirtir|İki rolden birini seçer|Başlangıç işaretini fark ettiğini gösterir|Ortak materyali kullanmadan önce izin ister|Sıra kendisine geçtiğinde seçtiği katkıyı sunar|Sıra bittiğinde işareti arkadaşına iletir|Arkadaşı katılmak istemediğinde farklı bir seçenek önerir|İhtiyaç duyduğunda mola talep eder|İş birliği sırasında ortaya çıkan anlaşmazlık için iki çözümden birini seçer|Etkinlik sonunda arkadaşının katkısını gösterir',
+     'Rol kartları, sıra ve mola sembolleri','Yapılandırılmış oyun sunun. Katılmama kararını hata saymayın.']
+  ]:middle?[
+    ['Bilgi metnini çözümleme','su döngüsü|geri dönüşüm|güneş sistemi|hayvan göçleri|ormanların işlevleri|mevsimler|yerel el sanatları|toprak oluşumu|depreme hazırlık|sağlıklı iletişim|ulaşım tarihi|enerji tasarrufu|kültürel miras|kütüphaneler|doğal yaşam alanları',
+     'Başlık ve görselden hareketle bir okuma sorusu oluşturur|İlk paragrafta doğrudan verilen bilgiyi bulur|Bilinmeyen sözcüğün anlamını bağlamdan seçer|Bir zamirin hangi varlığa gönderme yaptığını belirler|Neden bildiren ifadeyi sonuçla eşler|Ana düşünceyi iki ayrıntıdan ayırır|Bir iddiayı destekleyen cümlenin altını çizer|Metinde yanıtı bulunmayan soruyu ayırt eder|İki paragrafı ortak bir ara başlıkla ilişkilendirir|Metnin temel iletisini iki cümleyle özetler',
+     'İki paragraflık neden-sonuç içeren metin ve soru kartları','Ön öğretimde bir paragrafı birlikte işaretleyin. Yoklamada yeni metin kullanın.'],
+    ['Veri okuryazarlığı','aylık kitap sayısı|günlük adım sayısı|kütüphane ziyaretleri|yağış miktarı|sınıf kitaplığı dağılımı|ulaşım tercihleri|haftalık okuma süresi|geri dönüşüm miktarı|fidan sayısı|meyve tüketimi|kulüp tercihleri|müze ziyaretleri|spor etkinliğine katılım|su kullanımı|günlük soru sayısı',
+     'Grafik başlığından neyin ölçüldüğünü belirtir|Dikey eksende iki çizgi arasındaki değeri bulur|İstenen sütunu doğru kategoriyle eşler|Bir sütunun değerini birimiyle kaydeder|En yüksek ve en düşük değeri belirler|İki sütun arasındaki farkı hesaplar|İki grubun toplamını grafikten çıkarır|Tablodaki eksik hücreyi grafik yardımıyla tamamlar|Veriyle çelişen bir yorumu bulur|Grafikten elde ettiği bir sonucu iki sayıyla destekler',
+     'Dört sütunlu grafik ve boş tablo','Kurgusal veriler ve okunaklı eksenler kullanın. Önce birim sonra değer okuyun.'],
+    ['Problem çözme','kitap paylaşımı|kırtasiye alışverişi|sınıf gezisi bütçesi|otobüs koltukları|bahçe düzenleme|kumbara birikimi|takım oluşturma|koli paketleme|bilet satışı|meyve kasaları|haftalık harçlık|kitaplık rafları|spor malzemesi dağıtımı|su şişesi paketleri|sınıf panosu maliyeti',
+     'Soruda bulması gereken niceliği kendi ifadesiyle belirtir|İşlem için gerekli sayıları işaretler|Gereksiz bir sayısal bilgiyi ayıklar|Verilenleri bir şema üzerinde gösterir|Şemaya uygun işlemi seçeneklerden seçer|İşlemden önce yaklaşık sonuç aralığı belirler|İşlemi basamakları koruyarak tamamlar|Sonucu soruda istenen birimle ifade eder|Yanlış çözümde ilk hatalı işlemi gösterir|Bir veriyi değiştirip sonucun nasıl değiştiğini açıklar',
+     'Bir gereksiz bilgi içeren problem, şema ve hatalı örnek','Sayı aralığını öğrenciye göre belirleyin. İşlem ve anlamlandırmayı ayrı kaydedin.'],
+    ['Yazılı anlatım','okul gezisi|sınıfta iş birliği|sevdiğim bir kitap|unutamadığım bir gün|yeni bir beceri|mahallemdeki park|bir doğa gözlemi|okulda bir değişiklik|sevdiğim oyun|bilim şenliği|kültür günü|bir yardım deneyimi|tatil anısı|sınıf kitaplığı önerisi|bir spor karşılaşması',
+     'Konuyla ilgili üç anahtar sözcük seçer|Yazacağı metnin okuyucusunu belirler|Ana düşünceyi bir cümleyle yazar|Ana düşünceyi destekleyen bir örnek ekler|Üç cümleyi anlamlı sıraya koyar|İki cümleyi uygun bir bağlaçla birleştirir|Konudan uzaklaşan cümleyi çıkarır|Cümle sonlarındaki noktalama işaretlerini düzeltir|Yazısına içeriği yansıtan bir başlık verir|Geri bildirim doğrultusunda bir cümleyi daha açık biçimde yeniden yazar',
+     'Anahtar sözcük kartları ve yazı kontrol listesi','Klavye veya konuşmadan metne erişim sağlayın. İçeriği el yazısından ayrı puanlayın.'],
+    ['Çalışmayı yönetme','paragraf soruları|kesir problemleri|yabancı dil sözcükleri|harita okuma|geometrik şekiller|bilimsel kavramlar|yazım kuralları|tarih şeridi|oran problemleri|tablo yorumlama|sözcükte anlam|ölçme birimleri|doğal sayılar|fen deney raporu|sosyal bilgiler sunumu',
+     'Çalışma için somut bir bitirme ölçütü seçer|Başlamadan önce gereken iki kaynağı hazırlar|Görevi üç küçük adıma ayırır|İlk adım için süre tahminini kaydeder|Tamamladığı adımı listede işaretler|Takıldığı noktayı örnek üzerinden gösterir|Yardım istediği adımı soru haline getirir|Örnekle kendi çalışması arasındaki farkı bulur|Düzeltmeden sonra aynı beceriyi yeni bir örnekte uygular|Ertesi gün için tekrar gerektiren bir adımı seçer',
+     'Görev kartı, süre göstergesi ve izleme çizelgesi','Yapılacak işi öğrenciyle kararlaştırın. Süreyi başarı ölçütü olarak tek başına kullanmayın.'],
+    ['Okulda iletişim','grup ödevi|oyun kuralı|sıra bekleme|ödünç eşya|kulüp seçimi|sunum sırası|teneffüs etkinliği|oturma düzeni|proje görevi|ortak materyal|takım kaptanlığı|sınıf içi gürültü|çalışma alanı|ortak karar|grup mesajı',
+     'Örnek olayda tarafların farklı isteklerini ayırır|Olayda gözlenebilen davranışı yorumdan ayırır|Kendi ihtiyacını suçlamadan ifade eder|Karşısındakinin isteğini kendi sözcükleriyle özetler|Anlamadığı ifadeyi açıklığa kavuşturan bir soru sorar|Katılmadığı bir isteğe sınır belirten yanıt verir|İki tarafın da değerlendirebileceği bir alternatif sunar|Uzlaşma sağlanamadığında destek alacağı yetişkini seçer|Karar verilen çözümün ilk adımını canlandırır|Çözümün işe yarayıp yaramadığını gösterecek davranışı belirtir',
+     'Kurgusal olay kartları ve yanıt seçenekleri','Gerçek akran isimlerini kullanmadan kısa rol çalışması yapın.']
+  ]:[
+    ['Günlük bütçe','ulaşım kartı|telefon paketi|kurs ücreti|okul malzemesi|öğle yemeği|spor üyeliği|kitap siparişi|internet aboneliği|kişisel bakım ürünü|atölye malzemesi|baskı hizmeti|müze gezisi|bisiklet bakımı|kargo gönderimi|şehirler arası yolculuk',
+     'Örnek fiyat listesinde birim bedeli belirler|İki teklifin aynı süreyi veya miktarı kapsayıp kapsamadığını kontrol eder|İhtiyaç duyulan miktar için ara toplamı hesaplar|Ek ücretin genel toplama etkisini gösterir|İndirim tutarını verilen oranla hesaplar|Ödenecek tutarı belirlenen bütçeyle karşılaştırır|İki seçeneğin maliyet farkını birimiyle belirtir|Örnek ödeme belgesindeki hatalı kalemi bulur|Bütçe aşıldığında ihtiyaca uygun bir alternatif belirler|Seçimini fiyat ve kullanım miktarıyla gerekçelendirir',
+     'İki kurgusal teklif, ek ücret ve indirim kartı','Gerçek finansal veri istemeyin. Gerektiğinde hesap makinesi kullanın.'],
+    ['İş yaşamına hazırlık','dosya etiketleme|arşiv sıralama|ürün paketleme|malzeme sayımı|raf düzenleme|masa hazırlama|evrak dağıtımı|sipariş kontrolü|sergi hazırlama|ürün fotoğraflama|stok çizelgesi hazırlama|duyuru asma|kitap tasnifi|görev listesi hazırlama|etiket kontrolü',
+     'Örnek iş kartında beklenen çıktıyı işaretler|Gerekli araçları gereksiz olanlardan ayırır|Göreve başlamadan önce eksik malzemeyi bildirir|İşlem kartlarını uygulama sırasına dizer|İlk işlem basamağını modele uygun tamamlar|Tamamlanan ürünleri kontrol alanına ayırır|Örnek standartla uyuşmayan ürünü belirler|Bulduğu hataya uygun düzeltmeyi uygular|Tamamladığı iş miktarını forma kaydeder|Teslim sırasında işlem sonucunu ve eksik kalan adımı bildirir',
+     'Görsel iş kartı, örnek ürün ve kontrol listesi','Güvenli sınıf benzetimi yapın. Hız yerine işlemlerin doğruluğunu değerlendirin.'],
+    ['Dijital belge yönetimi','öz geçmiş|staj günlüğü|ders sunumu|proje raporu|okuma listesi|haftalık çizelge|etkinlik afişi|gezi planı|ürün kataloğu|başvuru taslağı|toplantı notu|laboratuvar raporu|görev tablosu|çalışma portfolyosu|kulüp bülteni',
+     'Verilen dosyalar arasında istenen belgeyi bulur|Belgenin en güncel sürümünü tarih bilgisinden seçer|Düzenleme için ayrı bir taslak kopyası oluşturur|İstenen başlığı belgede doğru bölüme yerleştirir|Örnek belgede eksik bir alanı tespit eder|Paylaşıma uygun olmayan örnek kişisel bilgiyi işaretler|Belge adını içerik ve sürüm belirtecek şekilde düzenler|İstenen dosya türünde ikinci bir kopya kaydeder|Ön izlemede taşan bir öğeyi düzeltir|Hazırlanan belgeyi hedef klasörde yeniden bulup açar',
+     'Çevrimdışı örnek klasör ve kurgu belgeler','Örnek verilerle çalışın. Dışarıya belge göndermeyin.'],
+    ['Kaynak değerlendirme','iklim değişikliği|enerji üretimi|ulaşım sistemleri|sosyal medya kullanımı|meslek tanıtımı|tarihî eserler|kentleşme|yapay zekâ|çevre kirliliği|kültürel etkinlikler|yenilenebilir kaynaklar|sıfır atık|doğal afetler|su kaynakları|eğitim teknolojileri',
+     'İncelenen yazıda ana iddiayı belirler|Kaynakta yazar veya kurum bilgisini bulur|İki metnin yayın tarihlerini karşılaştırır|Doğrulanabilir ifadeyi kişisel görüşten ayırır|İddiayı destekleyen verinin yerini gösterir|Başlık ile metin arasındaki uyumsuzluğu belirtir|İki kaynakta ortak verilen bilgiyi seçer|Farklı sonuçlar için olası bir veri farkı gösterir|Eksik kanıtı araştırmak için bir soru oluşturur|Kısa bir sonuç yazıp kullandığı kaynağı belirtir',
+     'Kaynak ve tarih bilgileri görünen iki kısa yazı','Farklı bakış açılarına sahip kısa metinler sunun. Yanıtın dayanağını ayrıca isteyin.'],
+    ['Bağımsız başvuru','kütüphane üyeliği|öğrenci ulaşım kartı|meslek kursu|staj yeri|spor kulübü|atölye kaydı|okul gezisi|sergi katılımı|gönüllülük etkinliği|bilim fuarı|dil kursu|öğrenci topluluğu|yarışma kaydı|kariyer günü|sanat kursu',
+     'Örnek duyuruda başvuru amacını belirtir|Katılım koşullarını örnek aday bilgileriyle karşılaştırır|Son başvuru tarihini takvimde gösterir|Gerekli belgeleri duyurudan listeye aktarır|Örnek dosyada eksik belgeyi belirler|Kurgusal başvuru formunda gerekli alanları seçer|Örnek aday bilgilerini ilgili alanlarla eşler|Kontrol sırasında tutarsız bir kaydı düzeltir|Bilgi almak için ilgili birime yönelteceği soruyu oluşturur|Başvuru sonrası sonucu izleme adımını takvime ekler',
+     'Kurgusal duyuru, aday kartı ve boş form','Gerçek başvuru yapmadan örnek kayıt üzerinden çalışın.'],
+    ['Zaman ve rota planlama','okula ulaşım|staj başlangıcı|kütüphane ziyareti|kurs oturumu|müze ziyareti|spor antrenmanı|sınav salonuna ulaşım|kulüp toplantısı|okul gezisi|tiyatro gösterimi|proje sunumu|atölye çalışması|mezuniyet provası|meslek tanıtım günü|sergi açılışı',
+     'Etkinliğin başlangıç saatini duyurudan bulur|Başlangıç ve varış noktalarını krokide gösterir|İki olası güzergâhı renk veya sembolle ayırır|Yolculuğun iki bölümüne ait süreleri toplar|Bekleme süresini toplam süreye ekler|Zamanında varmak için en geç çıkış saatini belirler|Uygun seferi örnek tarifeden seçer|Bir sefer iptalinde alternatif güzergâhı belirler|Gecikme halinde bilgi vereceği kişiye kısa bir mesaj taslağı hazırlar|Planlanan süre ile gerçekleşen süre arasındaki farkı hesaplar',
+     'Kurgusal kroki, saat çizelgesi ve değişiklik kartı','Gerçek konum veya adres kullanmadan masa başında çalışın.']
+  ];
+  const result={};
+  for(const [area,contexts,actions,material,method] of groups){
+    const topics=contexts.split('|'),steps=actions.split('|');
+    for(let start=0;start<topics.length;start+=5){
+      const set=topics.slice(start,start+5);
+      const title='Kısa amaç · '+area+' · '+(start/5+1);
+      result[title]=set.flatMap(context=>steps.map((action,i)=>{
+        const criterion=/yazar|hazırlar|oluşturur|gerekçelendirir|kaydeder|düzeltir|özetler|önerir|açıklar/.test(action)?
+        'İki farklı üründe hedef adımın doğruluğunu ve aldığı desteği ayrı kaydedin. Her iki üründe de ek ipucu olmadan doğru uygulamayı arayın.':
+        'İki ayrı oturumda üçer uygun fırsat sunun. Her oturumda en az iki bağımsız doğru yanıtı hedefleyin. Yanıt verilmediyse nedenini gözden geçirin.';
+        return [area+' · '+(i+1),context+' — '+action,'Üst hedef · '+area+' becerilerini günlük görevlerde kullanma. Örnek ölçüt · '+criterion,method,material];
+      }));
+    }
+  }
+  return result;
+}
 function krExtendBand(data){
   for(const [g,subjects] of Object.entries(data)){
     subjects['Yaşam ve öğrenme becerileri · Uygulama']=krLifeGoals(g);
-    Object.assign(subjects,krIndependentAreas(subjects,g));
+    Object.assign(subjects,krIndependentAreas(subjects,g),krApplied(g));
   }
   return data;
 }
