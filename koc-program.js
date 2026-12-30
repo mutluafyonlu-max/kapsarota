@@ -105,9 +105,36 @@ function classSnapshot(a,s,date){
  if(missed)add('late',missed+' görevde tamamlanma işareti yok.');
  const meet=s.meetings?.[0]?.nextDate;
  if(meet&&meet<=date)add('due','Görüşme tarihi · '+a.dateFmt(meet));
- const recommend=flags.has('due')||flags.has('twice')||(flags.has('drop')&&missed>=2);
+ const grades=new Map();
+ for(const row of s.scoreHistory||[]){
+  if(row.track!==track||!row.subject||!row.date||row.date>date)continue;
+  const key=a.scores.key(row.subject);
+  if(!grades.has(key))grades.set(key,new Map());
+  const days=grades.get(key);
+  if(!days.has(row.date))days.set(row.date,row);
+ }
+ for(const days of grades.values()){
+  const series=[...days.values()].sort((u,v)=>v.date.localeCompare(u.date));
+  const last=series[0];
+  if(!Number.isFinite(last.grade))continue;
+  const index=series.findIndex(r=>r.grade!==last.grade);
+  if(index<1||!Number.isFinite(series[index].grade))continue;
+  const changed=series[index-1],prev=series[index];
+  if(changed.date<a.shifted(date,-29))continue;
+  const detail=last.subject+' · Yazılı kaydı '+a.dateFmt(prev.date)+' '+prev.grade+' → '+a.dateFmt(changed.date)+' '+changed.grade;
+  if(changed.grade<prev.grade)add('written',detail);
+  else evidence.push(detail);
+ }
+ if(meet&&meet>date&&meet<=a.shifted(date,6))add('upcoming','Planlı görüşme · '+a.dateFmt(meet));
+ const combined=flags.has('written')&&flags.has('drop');
+ const recommend=flags.has('due')||flags.has('twice')||combined||((flags.has('drop')||flags.has('written'))&&missed>=2);
  if(recommend)flags.add('talk');
- return {s,track,group,evidence,flags,missed,meet,count:tasks.length};
+ if(recommend||flags.has('upcoming'))flags.add('agenda');
+ const priority=flags.has('due')?0:flags.has('upcoming')?1:recommend?2:flags.has('written')||flags.has('drop')?3:4;
+ return {priority,s,track,group,evidence,flags,missed,meet,count:tasks.length};
+}
+function classOrder(x,y){
+ return x.priority-y.priority||(x.priority<2?x.meet.localeCompare(y.meet):0)||x.s.code.localeCompare(y.s.code,'tr',{numeric:true});
 }
 function monthlyRows(a,stats,month,mode,now){
  const start=month+'-01',byClass=new Map();
@@ -206,17 +233,18 @@ function classPanel(a,stats){
  .krClasses button{margin:5px 5px 0 0;min-height:42px}
  .krClasses [role=status]{background:#eaf4f7;padding:10px;margin:12px 0;border-radius:10px}
  @media print{.krClasses{display:none!important}}
- </style><summary>Sınıf ve şube takibi</summary>
+ </style><summary>Sınıf ve şube takibi · Haftalık görüşme listesi</summary>
+ <p>Önce tarihi gelen görüşmeler, ardından önümüzdeki altı günün randevuları ve yeni görüşme önerileri gösterilir. Yazılılarda aynı dersin son 30 günde değişen kayıtları karşılaştırılır. Tarihler dosyaya kayıt günüdür.</p>
  <p>Netler aynı oturumun farklı tarihlerdeki son tam denemelerine aittir. Hedef farkı iki sonuç için de bugünkü hedefle hesaplanır. Görevler son 7 tamamlanmış günü kapsar.</p>
  <div class="krFilters"><label>Sınıf ve şube<select></select></label><label>Takip konusu<select></select></label><label>Öğrenci kodu ara<input type="search" autocomplete="off" maxlength="32"></label></div>
  <div role="status"></div><div class="krRows"></div>
- <p>Görüşme önerisi, görüşme günü geldiğinde, iki ardışık net düşüşünde veya bir düşüşle birlikte en az iki görev işaretsiz kaldığında görünür. Önce kayıtları öğrenciyle doğrulayın. Denemelerin zorlukları farklı olabilir.</p>`;
+ <p>Görüşme önerisi, görüşme günü geldiğinde, iki ardışık net düşüşünde, hem yazılı hem net düştüğünde veya bir düşüşle birlikte en az iki görev işaretsiz kaldığında görünür. Önce kayıtları öğrenciyle doğrulayın. Denemelerin zorlukları farklı olabilir.</p>`;
  const [group,filter]=root.querySelectorAll('select'),query=root.querySelector('input'),status=root.querySelector('[role=status]'),rows=root.querySelector('.krRows');
  const groups=[...new Set(stats.map(t=>t.group))].sort((x,y)=>x.localeCompare(y,'tr',{numeric:true}));
  group.add(new Option('Tüm sınıflar',''));groups.forEach(g=>group.add(new Option(g,g)));
  if(!groups.includes(classView.group))classView.group='';
  group.value=classView.group;
- const choices=[['','Tüm öğrenciler'],['drop','Son neti düşen'],['twice','Art arda iki düşüş'],['gap','Hedef farkı büyüyen'],['late','Eksik görev kaydı'],['talk','Görüşme önerisi'],['due','Görüşme tarihi gelen'],['data','Ölçüm eksik']];
+ const choices=[['','Tüm öğrenciler'],['agenda','Haftalık görüşme listesi'],['written','Yazılı kaydı düşen'],['upcoming','Yaklaşan görüşmeler'],['drop','Son neti düşen'],['twice','Art arda iki düşüş'],['gap','Hedef farkı büyüyen'],['late','Eksik görev kaydı'],['talk','Görüşme önerisi'],['due','Görüşme tarihi gelen'],['data','Ölçüm eksik']];
  query.value=classView.query;
  const text=(tag,v)=>{const el=document.createElement(tag);el.textContent=v;return el};
  function drawList(){
@@ -225,18 +253,18 @@ function classPanel(a,stats){
   filter.replaceChildren();
   choices.forEach(([k,v])=>filter.add(new Option(v+' ('+count(k)+')',k)));
   filter.value=classView.filter;
-  const visible=pool.filter(t=>!filter.value||t.flags.has(filter.value)).sort((x,y)=>x.s.code.localeCompare(y.s.code,'tr',{numeric:true}));
-  status.textContent=visible.length+' / '+pool.length+' öğrenci gösteriliyor · Seçili grupta '+count('talk')+' görüşme önerisi · '+count('late')+' öğrencide eksik görev kaydı';
+  const visible=pool.filter(t=>!filter.value||t.flags.has(filter.value)).sort(classOrder);
+  status.textContent=visible.length+' / '+pool.length+' öğrenci gösteriliyor · '+count('agenda')+' kişi görüşme listesinde · '+count('written')+' öğrencide yazılı düşüşü · '+count('talk')+' görüşme önerisi · '+count('late')+' öğrencide eksik görev kaydı';
   rows.replaceChildren();
   if(!visible.length)rows.append(text('p','Bu seçimde kayıt yok. Sınıf veya takip filtresini değiştirin.'));
   for(const t of visible){
     const card=document.createElement('article');
-    if(t.flags.has('talk'))card.className='krMeet';
+    if(t.flags.has('agenda'))card.className='krMeet';
     card.append(text('strong',t.s.code+' · '+t.group+' · '+name(t.track)));
     card.append(text('p',t.count?'Görevler · '+(t.count-t.missed)+'/'+t.count+' tamamlandı':'Geçmiş 7 gün için görev yok.'));
     t.evidence.forEach(v=>card.append(text('p',v)));
-    if(t.flags.has('talk'))card.append(text('strong','Görüşme önerisi'));
-    card.append(text('p',t.missed?'“Yapıp da işaretlemediğin görev var mı? Hangisini daha küçük bir adıma bölelim?”':t.flags.has('drop')?'“En çok süreyi hangi soruda harcadın? Birlikte bir örneğe bakalım mı?”':'“Bu hafta hangi çalışma biçimini sürdürmek istersin?”'));
+    if(t.priority<3)card.append(text('strong',['Görüşme tarihi geldi','Yaklaşan görüşme','Görüşme önerisi'][t.priority]));
+    card.append(text('p',t.flags.has('written')?'“Son yazılıda puan kaybettiğin bir soruyu birlikte inceleyelim mi? Hangi adımı yeniden denemek istersin?”':t.missed?'“Yapıp da işaretlemediğin görev var mı? Hangisini daha küçük bir adıma bölelim?”':t.flags.has('drop')?'“En çok süreyi hangi soruda harcadın? Birlikte bir örneğe bakalım mı?”':'“Bu hafta hangi çalışma biçimini sürdürmek istersin?”'));
     for(const [title,tab] of [['Görüşme',2],['Plan',0],['Karne',3],['Deneme',5]])card.append(btn(title,()=>{a.select(t.s.id);a.go(tab)}));
     rows.append(card);
   }
