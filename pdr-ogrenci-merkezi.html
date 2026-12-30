@@ -399,90 +399,6 @@
     <a href="egitim-koclugu-analiz-ve-evrak-merkezi.html" style="padding:7px 11px;border-radius:9px;background:#1d4ed8;color:#fff;font-weight:700;font-size:12.5px;text-decoration:none">📊 4’lü Hata Analizi →</a>
   </div>
 </section>
-<script>
-(function(){
-  function dlW(fn, title, body){
-    const d='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}h1{font-size:13.5pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:6pt;text-align:left}th{background:#f3e8ef}</style></head><body><h1>'+title+'</h1>'+body+'
-<script>
-(function(){
-  const PRESETS = {
-    sinav: {
-      konu: 'Sınav Kaygısı ve Zaman Yönetimi',
-      ozet: 'Öğrenci sınav ve denemelerde süre yetiştirememe ile yoğun heyecan yaşadığını ifade etti. Bedensel belirtiler ve olumsuz otomatik düşünceler birlikte incelendi.',
-      karar: '4-4-6 nefes egzersizi ve turlama tekniği prova edildi; 2 hafta sonra kontrol görüşmesi planlandı ve veliye sınav kaygısı A4 broşürü paylaşıldı.'
-    },
-    akademik: {
-      konu: 'Akademik Düşüş ve Verimli Ders Çalışma Planı',
-      ozet: 'Son yazılı ve deneme sonuçlarındaki düşüşün nedenleri (planlama eksikliği, tekrar sıklığı, uyku/ekran dengesi) değerlendirildi.',
-      karar: '25+5 Pomodoro bloklu haftalık ders çalışma programı oluşturuldu; öncelikli 2 ders için hata defteri tutma kararı alındı.'
-    },
-    devamsizlik: {
-      konu: 'Devamsızlık ve Okula Aidiyet Desteği',
-      ozet: 'Son haftalardaki devamsızlık nedenleri ve okula gelmeyi zorlaştıran etkenler öğrenci/veli ile yargılayıcı olmayan dille ele alındı.',
-      karar: 'Adım adım okula devam planı hazırlandı; sınıf rehber öğretmeniyle günlük karşılama ve 1 hafta sonra izleme görüşmesi planlandı.'
-    },
-    zorbalik: {
-      konu: 'Akran Çatışması ve Güvenli Sınırlar',
-      ozet: 'Yaşanan akran çatışması/zorbalık olayı tarafsız biçimde dinlendi; güç dengesizliği ve güvenlik ihtiyacı değerlendirildi.',
-      karar: 'Okul içi koruma planı ve güvenli yetişkin ağı belirlendi; sınır koyma becerileri çalışıldı ve veli bilgilendirmesi planlandı.'
-    },
-    ofke: {
-      konu: 'Öfke ve Duygu Yönetimi',
-      ozet: 'Tetikleyici durumlar, öfke öncesi bedensel ipuçları ve dürtüsel tepkilerin sonuçları üzerinde çalışıldı.',
-      karar: 'Duygu termometresi ve "Dur–Düşün–Seç" alternatif tepki kartı verildi; 2 haftalık duygu takip çizelgesi başlatıldı.'
-    },
-    aile: {
-      konu: 'Aile İçi İletişim ve Duygusal Uyum',
-      ozet: 'Aile içi değişim/iletişim sürecinin öğrencinin okul rutini ve duygusal durumu üzerindeki etkileri değerlendirildi.',
-      karar: 'Öğrenci için okul içi güvenli rutinler güçlendirildi; veliye çocukla sağlıklı iletişim önerileri sunuldu ve takip randevusu verildi.'
-    },
-    bep: {
-      konu: 'Özel Eğitim, BEP ve RAM Eğitsel Değerlendirme',
-      ozet: 'Öğrencinin güçlü yönleri ve bireysel öğrenme ihtiyaçları incelenerek BEP / destek eğitim odası / RAM süreci hakkında bilgilendirme yapıldı.',
-      karar: 'Sınıf içi uyarlamalar belirlendi; BEP geliştirme birimi ve veli iş birliğiyle kaba değerlendirme süreci başlatıldı.'
-    },
-    ekran: {
-      konu: 'Teknoloji, Oyun ve Ekran Dengesi',
-      ozet: 'Günlük ekran/oyun süresi, gece uykusu ve ders odaklanması üzerindeki etkiler öğrenciyle birlikte değerlendirildi.',
-      karar: 'Aile ile ortak ekran sözleşmesi ve yatmadan 1 saat önce ekransız rutin önerildi; 2 hafta sonra değerlendirme planlandı.'
-    }
-  };
-  const sel = document.getElementById('mGorKonu');
-  const oz = document.getElementById('mGorOzet');
-  const kr = document.getElementById('mGorKarar');
-  if (sel) sel.onchange = () => {
-    const p = PRESETS[sel.value];
-    if (p) { oz.value = p.ozet; kr.value = p.karar; }
-  };
-  const btn = document.getElementById('btnModalOrgmDoc');
-  if (btn) btn.onclick = () => {
-    const form = btn.closest('form');
-    const getVal = selStr => { const el = form ? form.querySelector(selStr) : null; return (el && el.value) ? el.value.trim() : '—'; };
-    const escH = s => String(s||'—').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    const tur = (document.getElementById('mGorTur')||{}).value || 'Bireysel Öğrenci Görüşmesi';
-    const p = PRESETS[(sel||{}).value];
-    const konu = p ? p.konu : 'Bireysel Rehberlik Görüşmesi';
-    const ozet = (oz && oz.value.trim()) || '—';
-    const karar = (kr && kr.value.trim()) || '—';
-    const inputs = form ? [...form.querySelectorAll('input[type="text"], input:not([type])')] : [];
-    const sube = inputs[0] ? (inputs[0].value.trim() || '—') : '—';
-    const no = inputs[1] ? (inputs[1].value.trim() || '—') : '—';
-    const ad = inputs[2] ? (inputs[2].value.trim() || 'ÖĞR-01') : 'ÖĞR-01';
-    const veli = inputs[3] ? (inputs[3].value.trim() || '—') : '—';
-    const tarih = new Date().toLocaleDateString('tr-TR');
-    const title = 'ÖRGM ' + tur.toUpperCase() + ' FORMU';
-    const body = '<p><strong>Tarih:</strong> '+tarih+' | <strong>Öğrenci Adı/Kodu:</strong> '+escH(ad)+' | <strong>Şube:</strong> '+escH(sube)+' | <strong>Okul No:</strong> '+escH(no)+'</p>'
-      +'<table><tr><th style="width:30%">Görüşme Türü</th><td>'+escH(tur)+'</td></tr>'
-      +'<tr><th>Veli Adı &amp; İletişim</th><td>'+escH(veli)+'</td></tr>'
-      +'<tr><th>Görüşme Konusu</th><td>'+escH(konu)+'</td></tr>'
-      +'<tr><th>Görüşme Özeti</th><td style="height:60pt">'+escH(ozet)+'</td></tr>'
-      +'<tr><th>Alınan Kararlar ve Eylem Adımları</th><td style="height:55pt">'+escH(karar)+'</td></tr></table>'
-      +'<table><tr><th>Görüşülen (İmza)</th><th>Psikolojik Danışman (İmza)</th></tr><tr><td style="height:40pt"></td><td></td></tr></table>';
-    const d='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}h1{font-size:13.5pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:6pt;text-align:left;vertical-align:top}th{background:#f3e8ef}</style></head><body><h1>'+title+'</h1>'+body+'</body></html>';
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',d],{type:'application/msword;charset=utf-8'})); a.download='ORGM-'+ad.replace(/[^a-zA-Z0-9_-]/g,'')+'-Formu.doc'; a.click();
-  };
-})();
-</script>
 </body></html>';
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',d],{type:'application/msword;charset=utf-8'})); a.download=fn; a.click();
   }
@@ -660,16 +576,26 @@
         </div>
         <input type="text" id="mRiskText" class="input" style="width:100%;margin-bottom:10px;" placeholder="Risk maddeleri (virgülle ayırın, isteğe bağlı)"  aria-label="Risk maddeleri (virgülle ayırın, isteğe bağlı)" />
         <div id="mPlacementPreview" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:10px;background:#fff7fb;border:1px solid #d9b8cb;font-size:12.5px;color:#3d1b30;line-height:1.5;"></div>
-        <div id="krModalGorusmeBox" style="margin:10px 0 12px;padding:12px 14px;border-radius:12px;background:#f8f4fb;border:1.5px solid #dec6e8">
-          <div style="font-weight:800;font-size:13px;color:#5a173b;margin-bottom:8px">📋 Hızlı Görüşme Konusu &amp; Otomatik ORGM Formu (İsteğe Bağlı)</div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:8px">
+        <div id="krModalGorusmeBox" style="margin:12px 0;padding:14px 16px;border-radius:14px;background:linear-gradient(155deg,#fdf7fb,#fff);border:1.5px solid #dec6d8;box-shadow:0 4px 14px rgba(120,28,80,.06)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <strong style="font-size:13.5px;color:#5a173b">📋 Hızlı Görüşme Kaydı &amp; Otomatik ORGM Formu</strong>
+            <span style="font-size:11.5px;color:#781c50;background:#fce7f3;padding:2px 8px;border-radius:999px;font-weight:700">Konu seçince otomatik dolar</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px">
             <select id="mGorTur" class="input" aria-label="Görüşme Türü">
-              <option value="Bireysel Öğrenci Görüşmesi">Bireysel Öğrenci Görüşmesi</option>
-              <option value="Veli Görüşmesi">Veli Görüşmesi</option>
-              <option value="Öğretmen Görüşmesi (Müşavirlik)">Öğretmen Görüşmesi (Müşavirlik)</option>
+              <option value="Bireysel Öğrenci Görüşmesi">👤 Bireysel Öğrenci Görüşmesi</option>
+              <option value="Veli Görüşmesi">👨‍👩‍👧 Veli Görüşmesi</option>
+              <option value="Öğretmen Görüşmesi (Müşavirlik)">👨‍🏫 Öğretmen Görüşmesi (Müşavirlik)</option>
+            </select>
+            <select id="mGorBasvuru" class="input" aria-label="Başvuru Şekli">
+              <option value="PDR Daveti / Planlı İzleme">Başvuru: PDR Daveti</option>
+              <option value="Öğrenci Kendi İsteği">Başvuru: Öğrenci İsteği</option>
+              <option value="Sınıf / Branş Öğretmeni Yönlendirmesi">Başvuru: Öğretmen Yönlendirmesi</option>
+              <option value="Veli Talebi">Başvuru: Veli Talebi</option>
+              <option value="Okul İdaresi / Disiplin Yönlendirmesi">Başvuru: İdare / Disiplin</option>
             </select>
             <select id="mGorKonu" class="input" aria-label="Görüşme Konusu">
-              <option value="">— Görüşme Konusu Seçin (Otomatik Dolar) —</option>
+              <option value="">— Görüşme Konusu Seçin (12 Hazır Şablon) —</option>
               <option value="sinav">Sınav Kaygısı ve Zaman Yönetimi</option>
               <option value="akademik">Akademik Düşüş / Ders Çalışma Planı</option>
               <option value="devamsizlik">Devamsızlık ve Okula Aidiyet</option>
@@ -677,11 +603,25 @@
               <option value="ofke">Öfke ve Duygu Yönetimi</option>
               <option value="aile">Aile İçi İletişim / Boşanma Süreci</option>
               <option value="bep">Özel Eğitim / BEP / RAM Yönlendirme</option>
-              <option value="ekran">Teknoloji ve Ekran Dengesi</option>
+              <option value="ekran">Teknoloji, Oyun ve Ekran Dengesi</option>
+              <option value="meslek">Mesleki Rehberlik / LGS-YKS Tercih</option>
+              <option value="uyum">Okula ve Çevreye Uyum</option>
+              <option value="ihmal">İhmal / İstismar Şüphesi (TCK Md. 279)</option>
+              <option value="yas">Ani Kayıp / Yas / Kriz Desteği</option>
             </select>
           </div>
-          <textarea id="mGorOzet" rows="2" class="input" style="width:100%;margin-bottom:6px;font-size:12.5px" placeholder="Görüşme özeti (konu seçince otomatik dolar, düzenleyebilirsiniz)"></textarea>
-          <textarea id="mGorKarar" rows="2" class="input" style="width:100%;font-size:12.5px" placeholder="Alınan kararlar ve eylem adımları (konu seçince otomatik dolar)"></textarea>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px">
+            <select id="mGorSevk" class="input" aria-label="Kurum Yönlendirme">
+              <option value="Kurum Yönlendirmesi Yok">Yönlendirme: Yok (Okul İçi Takip)</option>
+              <option value="RAM (Rehberlik ve Araştırma Merkezi)">Yönlendirme: RAM</option>
+              <option value="ÇERSH / Hastane (Çocuk-Ergen Ruh Sağlığı)">Yönlendirme: ÇERSH / Hastane</option>
+              <option value="ASPİM / ALO 183 / Sosyal Hizmet">Yönlendirme: ASPİM / ALO 183</option>
+              <option value="ÇİM / Cumhuriyet Başsavcılığı (TCK Md. 279)">Yönlendirme: ÇİM / Adli Bildirim (TCK 279)</option>
+            </select>
+            <input type="date" id="mGorTakip" class="input" aria-label="Sonraki Takip Tarihi" title="Sonraki Takip Tarihi">
+          </div>
+          <textarea id="mGorOzet" rows="2" class="input" style="width:100%;margin-bottom:6px;font-size:12.5px" placeholder="Görüşme özeti (konu seçince sahaya uygun metin otomatik dolar, düzenleyebilirsiniz)"></textarea>
+          <textarea id="mGorKarar" rows="2" class="input" style="width:100%;font-size:12.5px" placeholder="Alınan kararlar, evde/sınıfta uygulanacak adımlar ve takip planı"></textarea>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <button type="submit" class="btn sm">360° PDR'ye Kaydet</button>
@@ -2331,5 +2271,82 @@
   })();
   </script>
 <script src="kr-kurumsal-plan-cikti.js"></script>
+
+<script id="kr360BridgeScript">
+(function(){
+  function dlW(fn, title, body){
+    var d = '<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr">'
+      + '<head><meta charset="utf-8"><title>' + title + '<\/title>'
+      + '<style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45;color:#111}h1{font-size:13.5pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:6pt;text-align:left;vertical-align:top}th{background:#f3e8ef}<\/style><\/head>'
+      + '<body><h1>' + title + '<\/h1>' + body + '<\/body><\/html>';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff', d], { type:'application/msword;charset=utf-8' }));
+    a.download = fn;
+    a.click();
+  }
+  function escH(s){ return String(s||'—').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  var today = new Date().toLocaleDateString('tr-TR');
+
+  // Top bridge buttons
+  var bV = document.getElementById('btnOrgmVeli');
+  var bO = document.getElementById('btnOrgmOgrt');
+  var bA = document.getElementById('btnOrgmAylik');
+  if(bV) bV.onclick = function(){ dlW('ORGM-Veli-Gorusme-Formu.doc','ÖRGM VELİ GÖRÜŞME FORMU (360° PDR)','<p><strong>Tarih:<\/strong> '+today+' | <strong>Öğrenci Kodu / Sınıf:<\/strong> ÖĞR-… / …<\/p><table><tr><th>Görüşülen Veli<\/th><td><\/td><th>Yakınlık<\/th><td>Anne / Baba / Vasi<\/td><\/tr><tr><th>Görüşme Konusu<\/th><td colspan="3"><\/td><\/tr><tr><th>Görüşme Özeti<\/th><td colspan="3" style="height:65pt"><\/td><\/tr><tr><th>Sonuç, Öneriler &amp; Takip Tarihi<\/th><td colspan="3" style="height:55pt"><\/td><\/tr><\/table><table><tr><th>Veli (İmza)<\/th><th>Psikolojik Danışman (İmza)<\/th><\/tr><tr><td style="height:40pt"><\/td><td><\/td><\/tr><\/table>'); };
+  if(bO) bO.onclick = function(){ dlW('ORGM-Ogretmen-Gorusme-Formu.doc','ÖRGM ÖĞRETMEN GÖRÜŞME FORMU (MÜŞAVİRLİK)','<p><strong>Tarih:<\/strong> '+today+' | <strong>Öğrenci Kodu / Sınıf:<\/strong> ÖĞR-… / …<\/p><table><tr><th>Görüşülen Öğretmen &amp; Branş<\/th><td><\/td><th>Başvuru<\/th><td>Öğretmen / PDR Daveti<\/td><\/tr><tr><th>Sınıf İçi Gözlem &amp; Görüşme Özeti<\/th><td colspan="3" style="height:65pt"><\/td><\/tr><tr><th>Sınıf İçi Uyarlama &amp; Ortak Eylem Planı<\/th><td colspan="3" style="height:55pt"><\/td><\/tr><\/table><table><tr><th>Öğretmen (İmza)<\/th><th>Psikolojik Danışman (İmza)<\/th><\/tr><tr><td style="height:40pt"><\/td><td><\/td><\/tr><\/table>'); };
+  if(bA) bA.onclick = function(){
+    var r=''; for(var i=1;i<=12;i++) r+='<tr><td>'+i+'<\/td><td><\/td><td><\/td><td><\/td><td><\/td><td><\/td><\/tr>';
+    dlW('ORGM-Aylik-Gorusme-Kayit-Cizelgesi.doc','ÖRGM AYLIK GÖRÜŞME KAYIT ÇİZELGESİ','<p><strong>Ay / Yıl:<\/strong> ……………… 2027 | <strong>Psikolojik Danışman:<\/strong> …………………………<\/p><table><tr><th>No<\/th><th>Tarih<\/th><th>Öğrenci Kodu / Sınıf<\/th><th>Görüşülen<\/th><th>Konu / SSDP<\/th><th>Takip / Sevk<\/th><\/tr>'+r+'<\/table>');
+  };
+
+  // Modal 12 presets
+  var PRESETS = {
+    sinav: { konu:'Sınav Kaygısı ve Zaman Yönetimi', ozet:'Öğrenci sınav ve denemelerde süre yetiştirememe ile yoğun heyecan yaşadığını ifade etti. Bedensel belirtiler ve olumsuz otomatik düşünceler birlikte incelendi.', karar:'4-4-6 nefes egzersizi ve turlama tekniği prova edildi; 2 hafta sonra kontrol görüşmesi planlandı ve veliye sınav kaygısı A4 broşürü paylaşıldı.' },
+    akademik: { konu:'Akademik Düşüş ve Verimli Ders Çalışma Planı', ozet:'Son yazılı ve deneme sonuçlarındaki düşüşün nedenleri (planlama eksikliği, tekrar sıklığı, uyku/ekran dengesi) değerlendirildi.', karar:'25+5 Pomodoro bloklu haftalık ders çalışma programı oluşturuldu; öncelikli 2 ders için hata defteri tutma kararı alındı.' },
+    devamsizlik: { konu:'Devamsızlık ve Okula Aidiyet Desteği', ozet:'Son haftalardaki devamsızlık nedenleri ve okula gelmeyi zorlaştıran etkenler öğrenci/veli ile yargılayıcı olmayan dille ele alındı.', karar:'Adım adım okula devam planı hazırlandı; sınıf rehber öğretmeniyle günlük karşılama ve 1 hafta sonra izleme görüşmesi planlandı.' },
+    zorbalik: { konu:'Akran Çatışması ve Güvenli Sınırlar', ozet:'Yaşanan akran çatışması/zorbalık olayı tarafsız biçimde dinlendi; güç dengesizliği ve güvenlik ihtiyacı değerlendirildi.', karar:'Okul içi koruma planı ve güvenli yetişkin ağı belirlendi; sınır koyma becerileri çalışıldı ve veli bilgilendirmesi planlandı.' },
+    ofke: { konu:'Öfke ve Duygu Yönetimi', ozet:'Tetikleyici durumlar, öfke öncesi bedensel ipuçları ve dürtüsel tepkilerin sonuçları üzerinde çalışıldı.', karar:'Duygu termometresi ve "Dur–Düşün–Seç" alternatif tepki kartı verildi; 2 haftalık duygu takip çizelgesi başlatıldı.' },
+    aile: { konu:'Aile İçi İletişim ve Duygusal Uyum', ozet:'Aile içi değişim/iletişim sürecinin öğrencinin okul rutini ve duygusal durumu üzerindeki etkileri değerlendirildi.', karar:'Öğrenci için okul içi güvenli rutinler güçlendirildi; veliye çocukla sağlıklı iletişim önerileri sunuldu ve takip randevusu verildi.' },
+    bep: { konu:'Özel Eğitim, BEP ve RAM Eğitsel Değerlendirme', ozet:'Öğrencinin güçlü yönleri ve bireysel öğrenme ihtiyaçları incelenerek BEP / destek eğitim odası / RAM süreci hakkında bilgilendirme yapıldı.', karar:'Sınıf içi uyarlamalar belirlendi; BEP geliştirme birimi ve veli iş birliğiyle kaba değerlendirme süreci başlatıldı.' },
+    ekran: { konu:'Teknoloji, Oyun ve Ekran Dengesi', ozet:'Günlük ekran/oyun süresi, gece uykusu ve ders odaklanması üzerindeki etkiler öğrenciyle birlikte değerlendirildi.', karar:'Aile ile ortak ekran sözleşmesi ve yatmadan 1 saat önce ekransız rutin önerildi; 2 hafta sonra değerlendirme planlandı.' },
+    meslek: { konu:'Mesleki Rehberlik ve LGS/YKS Hedef Planlama', ozet:'Öğrencinin ilgi, yetenek ve akademik eğilimleri doğrultusunda hedef okul/bölüm seçenekleri değerlendirildi.', karar:'81 İl Lise Tercih Robotu / YKS hedef puan analizi yapıldı; aylık deneme takip çizelgesi oluşturuldu.' },
+    uyum: { konu:'Okula ve Çevreye Uyum Desteği', ozet:'Öğrencinin yeni okul/sınıf ortamına uyum süreci, arkadaşlık ilişkileri ve ders içi katılım durumu görüşüldü.', karar:'Sınıf içi akran eşleştirme ve haftalık kısa uyum kontrol görüşmeleri planlandı.' },
+    ihmal: { konu:'İhmal / İstismar Şüphesi — Gizli Değerlendirme (TCK Md. 279)', ozet:'Öğrencinin beyanı yönlendirici soru sorulmadan, kendi ifadeleriyle kayıt altına alındı; güvenlik değerlendirmesi yapıldı.', karar:'TCK Md. 279 gereği idari onay beklenmeden yetkili adli makamlara bildirim ve 5395 Md. 6 sosyal hizmet koordinasyonu başlatıldı (kapalı zarf).' },
+    yas: { konu:'Ani Kayıp / Yas ve Psikososyal Destek', ozet:'Psikolojik İlk Yardım (İzle–Dinle–Bağ Kur) ilkeleri doğrultusunda öğrencinin duygusal güvenliği ve destek ağı değerlendirildi.', karar:'Okul içi güvenli yetişkin ve sınıf rutini desteği sağlandı; yoğun belirtilerin sürmesi halinde ÇERSH yönlendirmesi planlandı.' }
+  };
+  var sel = document.getElementById('mGorKonu');
+  var oz = document.getElementById('mGorOzet');
+  var kr = document.getElementById('mGorKarar');
+  if (sel) sel.onchange = function(){ var pr = PRESETS[sel.value]; if(pr){ oz.value = pr.ozet; kr.value = pr.karar; } };
+
+  var btnM = document.getElementById('btnModalOrgmDoc');
+  if (btnM) btnM.onclick = function(){
+    var form = btnM.closest('form');
+    var inputs = form ? [].slice.call(form.querySelectorAll('input[type="text"], input:not([type])')) : [];
+    var sube = inputs[0] ? (inputs[0].value.trim() || '—') : '—';
+    var no = inputs[1] ? (inputs[1].value.trim() || '—') : '—';
+    var ad = inputs[2] ? (inputs[2].value.trim() || 'ÖĞR-01') : 'ÖĞR-01';
+    var veli = inputs[3] ? (inputs[3].value.trim() || '—') : '—';
+    var tur = (document.getElementById('mGorTur')||{}).value || 'Bireysel Öğrenci Görüşmesi';
+    var basv = (document.getElementById('mGorBasvuru')||{}).value || 'PDR Daveti';
+    var sevk = (document.getElementById('mGorSevk')||{}).value || 'Yok';
+    var takip = (document.getElementById('mGorTakip')||{}).value || '2 hafta sonra';
+    var pr = PRESETS[(sel||{}).value];
+    var konu = pr ? pr.konu : 'Bireysel Rehberlik Görüşmesi';
+    var ozet = (oz && oz.value.trim()) || '—';
+    var karar = (kr && kr.value.trim()) || '—';
+    var title = 'ÖRGM ' + tur.toUpperCase() + ' FORMU';
+    var body = '<p><strong>Tarih:<\/strong> '+today+' | <strong>Öğrenci Adı/Kodu:<\/strong> '+escH(ad)+' | <strong>Şube:<\/strong> '+escH(sube)+' | <strong>Okul No:<\/strong> '+escH(no)+'<\/p>'
+      + '<table><tr><th style="width:30%">Görüşme Türü<\/th><td>'+escH(tur)+'<\/td><\/tr>'
+      + '<tr><th>Başvuru Şekli<\/th><td>'+escH(basv)+'<\/td><\/tr>'
+      + '<tr><th>Veli Adı &amp; İletişim<\/th><td>'+escH(veli)+'<\/td><\/tr>'
+      + '<tr><th>Görüşme Konusu<\/th><td>'+escH(konu)+'<\/td><\/tr>'
+      + '<tr><th>Görüşme Özeti<\/th><td style="height:60pt">'+escH(ozet)+'<\/td><\/tr>'
+      + '<tr><th>Alınan Kararlar ve Eylem Adımları<\/th><td style="height:55pt">'+escH(karar)+'<\/td><\/tr>'
+      + '<tr><th>Kurum Yönlendirme / Takip Tarihi<\/th><td>'+escH(sevk)+' · Takip: '+escH(takip)+'<\/td><\/tr><\/table>'
+      + '<table><tr><th>Görüşülen (İmza)<\/th><th>Psikolojik Danışman (İmza)<\/th><\/tr><tr><td style="height:40pt"><\/td><td><\/td><\/tr><\/table>';
+    dlW('ORGM-' + ad.replace(/[^a-zA-Z0-9_-]/g,'') + '-Formu.doc', title, body);
+  };
+})();
+</script>
 </body>
 </html>
