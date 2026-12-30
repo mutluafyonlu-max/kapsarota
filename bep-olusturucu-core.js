@@ -8862,6 +8862,37 @@ function krLessonSeed(t){
  const name=t.name,low=name.toLocaleLowerCase('tr-TR');
  const steps=t.steps.filter(s=>s.startsWith('KDA ')).map(s=>s.replace(/^KDA \d+ · /,''));
  const result=(type,context,tasks,cards,answer)=>({type,context,tasks:tasks.join('\n'),cards:cards.join('\n'),answer});
+ if(/onluk bozmadan çıkarma|iki basamaklı onluk bozarak çıkarma/.test(low)){
+   const borrow=low.includes('bozarak'),pairs=borrow?[[32,15],[41,26],[53,18]]:[[16,4],[19,7],[18,13]];
+   return result('Çubuklarla çıkarma',borrow?'Onluk çubuklar ve birlik küpler kullan. Birlikler yetmediğinde bir onluğu 10 birlikle değiştir.':'Onluk ve birlikleri kur. Çıkan sayı kadar parçayı ayır ve kalanları say.',pairs.map(([a,b])=>a+' − '+b+' işlemini modelle. Kaç onluk ve kaç birlik kaldı?'),pairs.flatMap(([a,b])=>[a+' − '+b,String(a-b)]),pairs.map(([a,b])=>a+' − '+b+' = '+(a-b)).join(' • ')+'. Önce sonuç kartlarını ayırın. Çözümden sonra karıştırıp eşleştirin.');
+ }
+ if(/iki basamaklı sayıları onluk/.test(low))return result('Sayıyı kur','On çubuğu bir demet yap. Tek kalan çubukları demetin yanına koy.',
+ ['14 sayısını oluştur. Kaç demet ve kaç tek çubuk var?','23 sayısını çizerek göster.','30 için kaç tek çubuk gerekir? Sayıyı onluk ve birlik olarak yaz.'],
+ ['14','3 onluk, 0 birlik','23','1 onluk, 4 birlik','30','2 onluk, 3 birlik'],'14 = 10 + 4, 23 = 20 + 3, 30 = 30 + 0. Sıfır birliği ayrıca söylemesini veya göstermesini isteyin.');
+ if(/tekrarlı toplama.*çarpma/.test(low))return result('Eşit gruplar','Her tabağı bir daireyle çiz. İçine pulları yerleştir. Her çalışmada önce toplama, sonra çarpma işlemini yaz.',
+ ['3 tabağa ikişer pul koy. Toplam kaç pul var?','2 tabağa dörder pul koy. Toplamı bul.','4 tabağa beşer pul koy. Kaç pul kullandın?'],
+ ['3 grup, ikişer','4 + 4','2 grup, dörder','5 + 5 + 5 + 5','4 grup, beşer','2 + 2 + 2'],'2 + 2 + 2 = 3 × 2 = 6, 4 + 4 = 2 × 4 = 8, 5 + 5 + 5 + 5 = 4 × 5 = 20. Grup sayısını ve her gruptaki pul sayısını ayrı sorun.');
+ if(/eşit paylaştırma ve gruplama olarak bölme/.test(low))return result('Paylaş ve grupla','12 pul ve 4 boş kap hazırla. Her görevden sonra pulları geri topla.',
+ ['12 pulu 3 kaba eşit dağıt. Her kapta kaç pul var?','12 pulu üçerli grupla. Kaç grup oldu?','8 pulu 4 kaba eşit dağıt. Her kaptaki sayıyı göster.'],
+ ['12 pul, 3 kap','4 grup','12 pul, üçerli','2 pul','8 pul, 4 kap','4 pul'],'Sırayla kap başına 4 pul, 4 grup ve kap başına 2 pul. İlk iki yanıtta 4 sayısının neyi gösterdiğini açıklatın.');
+ if(/büyük harf.*nokta|büyük harf.*sonunda nokta/.test(low))return result('Cümle tamircisi','Her cümleyi yeniden yaz. İlk harfi ve cümlenin sonunu kontrol et.',
+ ['kuş uçtu','bugün kitap okudum','bahçede top oynadık'],
+ ['kuş','kitap okudum','bugün','top oynadık','bahçede','uçtu'],'Kuş uçtu. Bugün kitap okudum. Bahçede top oynadık. Başlangıç harfi ve son noktayı ayrı kaydedin. Kartlarla farklı anlamlı cümleler de kurulabilir.');
+ if(/zıt ve eş anlamlı|zıt\/eş anlamlı/.test(low))return result('Sözcük çiftleri','Kartları karıştır. Her kartı bir kez kullan. Çiftlerin benzer mi karşıt mı anlam taşıdığını söyle veya göster.',
+ ['Büyük ve sıcak sözcüklerinin karşıtlarını bul.','Okul ve cevap sözcüklerinin eş anlamlılarını bul.','Seçtiğin bir çiftle iki kısa cümle kur.'],
+ ['büyük','yanıt','sıcak','mektep','okul','küçük','cevap','soğuk'],'Karşıtlar büyük–küçük ve sıcak–soğuk. Eş anlamlılar okul–mektep ve cevap–yanıt. Örnek kullanım “Çay sıcak. Su soğuk.”');
+ if(/şekil ve renk örüntülerinde eksik/.test(low))return result('Eksik kart hangisi?','Soru işareti yerine uygun kartı koy. Tekrar eden bölümü parmağınla göster.',
+ ['● ▲ ● ? ● ▲','Mavi, sarı, sarı, mavi, ?, sarı','■ ● ▲ ■ ● ?'],
+ ['▲','Mavi','●','Sarı','■','▲'],'Üçgen, sarı, üçgen. Tekrar birimleri sırayla iki, üç ve üç öğeli. Renk adlarını okuyun veya kartları birlikte boyayın.');
+ if(/oyunda kuralları bozmadan sırasını bekleme|akranla sırasını bekleme ve oyun/.test(low))return result('Ortak kule','Bir arkadaşınla altı bloktan bir kule yap. Her turda yalnızca bir blok ekle. Sıra kartını elinde tutan kişi oynar.',
+ ['İlk oyuncuyu birlikte seçin ve kartı ona verin.','Sıra kartı sana geldiğinde bir blok ekle ve kartı arkadaşına ver.','Kule bitene kadar sırayla devam edin. İkinci oyuna diğer kişi başlasın.'],
+ ['Sıra bende','Bekliyorum','Bir blok ekle','Kartı devret','Yeni tur','Oyun bitti'],'Sırasını bekleme, tek blok ekleme ve kartı devretmeyi ayrı gözleyin. İlk oyunda model olun. İkinci oyunda yalnızca gerektiğinde sözel hatırlatma yapın.');
+ if(/söz alarak dinleme/.test(low))return result('Söz sende','Bir arkadaşınla sevdiğiniz oyunlar hakkında konuşun. Söz kartı kimdeyse o anlatır.',
+ ['Arkadaşın bir oyunu anlatsın. Sözünü bitirmesini bekle.','Söz iste. Kartı alınca duyduğun oyun hakkında bir soru sor.','Kendi oyununu anlat ve kartı geri ver.'],
+ ['Dinliyorum','Söz istiyorum','Nasıl oynanır?','Kaç kişi oynar?','Benim oyunum','Söz sende'],'Konuşma bitene kadar beklemeyi, söz istemeyi ve konuyla ilgili soru sormayı bağımsız olarak kaydedin. İşaret veya iletişim cihazıyla katılımı kabul edin.');
+ if(/6 temel duyguyu/.test(low))return result('Öyküdeki duygu','Her kısa öyküde iki kişi var. Her biri için bir duygu kartı seç ve hangi ipucunu kullandığını göster.',
+ ['Ada hediyesini sevinçle açtı. Can kaybolan oyuncağı için ağladı.','Ece kulesi bozulunca öfkeyle kaşlarını çattı. Ali gök gürleyince ürktü.','Deniz kutudan beklemediği bir şey çıkınca hayretle baktı. Ela huzurla müzik dinledi.'],
+ ['Sakin','Kızgın','Mutlu','Şaşkın','Üzgün','Korkmuş'],'Olası eşleştirmeler Ada–mutlu, Can–üzgün, Ece–kızgın, Ali–korkmuş, Deniz–şaşkın, Ela–sakin. Öyküleri seslendirin. Farklı yanıtın gerekçesini dinleyin. Her kişiyi ayrı değerlendirin.');
  if(/para üst|para üzer|para değişimi/.test(low))return result('Sınıf dükkânı','Bir silgi 6 TL, bir defter 12 TL, bir kalem 8 TL. Ödemeleri örnek para kartlarıyla yap.',
  ['Bir silgi alıp 10 TL verdin. Kaç TL geri alırsın?','Bir defter için 20 TL verdin. Para üstünü kartlarla göster.','Bir kalem ve bir silgi için 20 TL verdin. Kalan parayı bul.'],
  ['Silgi • 6 TL','Defter • 12 TL','Kalem • 8 TL','20 TL','10 TL','5 TL','2 TL','2 TL','1 TL','1 TL'],'Sırayla 4 TL, 8 TL ve 6 TL. Para üstü ile ürün bedelinin toplamını kontrol ettirin. Kartları her görevde yeniden kullanın.');
