@@ -133,6 +133,12 @@
     });
   }
 
+  function recordDay(st){
+    const rows=normalizeAcademicScores(st.academicScores);
+    const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+    const earlier=(st.scoreDays||[]).filter(e=>e.date!==date);
+    st.scoreDays=(rows.length?[...earlier,{date,rows}]:earlier).slice(-366);
+  }
   function ensureStudentShape(raw) {
     const className = normalizeClass(raw.className || raw.sinif || 'Genel');
     const grade = Number(raw.grade) || extractGrade(className);
@@ -152,6 +158,7 @@
       outcomes: raw.outcomes && typeof raw.outcomes === 'object' ? raw.outcomes : {},
       studyPlan: raw.studyPlan || null,
       academicScores: normalizeAcademicScores(raw.academicScores),
+      scoreDays:(Array.isArray(raw.scoreDays)?raw.scoreDays:[]).filter(e=>/^20\d\d-\d\d-\d\d$/.test(e?.date)).slice(-366).map(e=>({date:e.date,rows:normalizeAcademicScores(e.rows)})),
       writtenAvg: scoreNumber(raw.writtenAvg),
       examNet: scoreNumber(raw.examNet),
       meetings: Array.isArray(raw.meetings) ? raw.meetings : [],
@@ -197,6 +204,7 @@
         if (shaped.pdrNote && !existing.pdrNote) existing.pdrNote = shaped.pdrNote;
         if (options.updateAcademic) {
           existing.academicScores = shaped.academicScores;
+          recordDay(existing);
           existing.writtenAvg = shaped.writtenAvg;
           existing.examNet = shaped.examNet;
           if(!options.preserveStudyPlan)existing.studyPlan = null;
@@ -204,6 +212,7 @@
         existing.updatedAt = new Date().toISOString();
         updated++;
       } else {
+        if(shaped.academicScores.length)recordDay(shaped);
         state.students.push(shaped);
         byId.set(shaped.id, shaped);
         byKey.set(key, shaped);
@@ -236,7 +245,10 @@
     if (idx === -1) return null;
     const cur = state.students[idx];
     const next = Object.assign({}, cur, patch, { updatedAt: new Date().toISOString() });
-    if (Object.hasOwn(patch, 'academicScores')) next.academicScores = normalizeAcademicScores(patch.academicScores);
+    if (Object.hasOwn(patch, 'academicScores')) {
+      next.academicScores=normalizeAcademicScores(patch.academicScores);
+      if(!cur.scoreDays?.length||JSON.stringify(next.academicScores)!==JSON.stringify(cur.academicScores))recordDay(next);
+    }
     if (patch.className) {
       next.className = normalizeClass(patch.className);
       next.grade = Number(patch.grade) || extractGrade(next.className);
@@ -261,6 +273,7 @@
       id: makeId('mt'),
       type: meeting.type || 'Veli Görüşmesi',
       date: meeting.date || new Date().toISOString().slice(0, 10),
+      requestBy:String(meeting.requestBy||'').slice(0,60),service:String(meeting.service||'').slice(0,60),
       participant: String(meeting.participant || '').trim(),
       topic: String(meeting.topic || '').trim(),
       decisions: String(meeting.decisions || '').trim(),
