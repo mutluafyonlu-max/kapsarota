@@ -434,6 +434,159 @@ function makeTymmCode(g, areaName, idx, itemTag, itemTopic){
   return 'KR-'+gTag+'-'+(idx+1);
 }
 
+function krBatchMatch(students,records,cls){
+ const norm=v=>window.KRStudentCode.read(v);
+ const group=s=>String(s.className||'GENEL').trim().toUpperCase();
+ const matches=[];
+ const codes=students.map(s=>norm(s.name));
+ const byCode=code=>records.filter(r=>r&&norm(r.code)===code);
+ const add=(code,label,rec,error='')=>{
+   if(rec&&!error){
+     if(rec.type!=='BEP')error='BEP kaydı değil';
+     else if(!rec.area||!rec.grade||!Array.isArray(rec.scores)||!Array.isArray(rec.selectedTargets))error='Hedef seçip klasöre kaydedin';
+     else if(rec.batchClone)error='Kopya kaydı inceleyip yeniden kaydedin';
+     else if(byCode(code).filter(v=>v.area===rec.area&&v.grade===rec.grade).length!==1)error='Aynı öğrenci ve ders için birden fazla kayıt';
+     else if(codes.filter(c=>c===code).length>1)error='Öğrenci kodu listede birden fazla kullanılmış';
+     else if(cls){
+       const grade=label.match(/^(\d{1,2})(?:\D|$)/);
+       if(grade&&/^\d+$/.test(rec.grade)&&Number(grade[1])!==Number(rec.grade))error='Sınıf düzeyi uyuşmuyor';
+     }
+   }
+   matches.push({code,label,rec,error});
+ };
+ if(cls){
+   for(const s of students.filter(v=>group(v)===cls)){
+     const code=norm(s.name);
+     if(!code){add('',cls,null,'Geçerli öğrenci kodu gerekli');continue}
+     const plans=byCode(code);
+     if(!plans.length)add(code,cls,null,'BEP klasöründe kayıt yok');
+     for(const rec of plans)add(code,cls,rec);
+   }
+ }else for(const rec of records){
+   const code=norm(rec?.code);add(code,'Klasör',rec,code?'':'Geçersiz kod');
+ }
+ return matches;
+}
+function krBatchTargets(rec,items){
+ if(!items||items===FALLBACK_ITEMS||items.length!==rec.scores.length||items.length!==rec.selectedTargets.length)throw Error('Ders içeriğini yeniden kontrol edin');
+ const targets=[];
+ items.forEach((it,i)=>{
+   const score=rec.scores[i];
+   if(!Number.isInteger(score)||score<0||score>5||typeof rec.selectedTargets[i]!=='boolean')throw Error('Geçersiz puan veya seçim');
+   if(!rec.selectedTargets[i])return;
+   if(!score||rec.targetNames&&rec.targetNames[i]!==it[1])throw Error('Hedef veya puan değişmiş. Kaydı yenileyin');
+   targets.push({name:it[1],tag:it[0],desc:it[2],method:it[3],mat:it[4],score,steps:krPlanSteps(rec.grade,it,score,'BEP')});
+ });
+ if(!targets.length)throw Error('Ölçülmüş ve seçilmiş hedef yok');
+ return targets;
+}
+function krBatchPlan(ctx,r,from,to){
+ const lines=['Öğrenci kodu · '+r.code+'   |   '+ctx.year+'   |   '+ctx.areaLabel,
+   'Düzey · '+(/^\d+$/.test(r.grade)&&+r.grade>0?r.grade+'. sınıf':getLevelLabel(r.grade)),
+   'Dönem · '+from.split('-').reverse().join('.')+' – '+to.split('-').reverse().join('.'),
+   'Okul · '+(r.school||'__________'),'Sorumlu · '+(r.resp||'__________'),
+   'Seçili hedefler ve öğretim planı'];
+ ctx.targets.forEach((t,i)=>lines.push('',(i+1)+'. '+t.name,'Başlangıç performansı · '+t.score+'/5','Hedef ve ölçüt · '+t.desc,...t.steps,'Yöntem · '+t.method,'Materyal · '+[t.mat,r.mat].filter(Boolean).join(' / ')));
+ lines.push('','Destek hizmeti · '+(r.supportSvc||'__________'),'Öğretim düzenlemesi · '+(r.behav||'__________'),'BEP geliştirme birimi değerlendirmesi ve imzalar · __________________');
+ return lines.join('\n');
+}
+function krBatchZip(prepared,kinds,from,to,D){
+ const files=[];
+ const titles={plan:'Bireyselleştirilmiş eğitim planı taslağı',report:'Dönem sonu değerlendirme raporu',family:'Veli gelişim karnesi'};
+ const names={plan:'BEP',report:'Donem',family:'Veli'};
+ for(const [index,p] of prepared.entries()){
+   const {rec,ctx,code,data}=p;
+   const folder=String(index+1).padStart(2,'0')+'-'+code+'/';
+   for(const k of kinds){
+     if(k!=='plan'&&!data.some(d=>d.rows.length))continue;
+     const text=k==='plan'?krBatchPlan(ctx,rec,from,to):krPeriodText(ctx,code,data,from,to,k);
+     const html='<h1>'+titles[k]+'</h1>'+text.split(/\r?\n/).map(line=>{
+       const tag=/^\d+\.\s/.test(line)?'h2':'p';
+       return '<'+tag+'>'+escR(line)+'</'+tag+'>';
+     }).join('');
+     files.push({name:folder+names[k]+'.docx',data:D.buildDocxUint8Array(titles[k],html)});
+   }
+ }
+ if(!files.length)throw Error('Seçili belgeler için yeterli kayıt yok.');
+ return {bytes:D.makeZip(files),count:files.length};
+}
+function krInitBatch(){
+ const panel=document.getElementById('krBatch');
+ if(!panel)return;
+ const get=id=>document.getElementById(id);
+ const cls=get('krClass'),from=get('krFrom'),to=get('krTo'),year=get('krYear'),view=get('krMatchesBatch'),status=get('krBatchState'),save=get('krPack'),check=get('krCheck');
+ const readList=()=>{const a=JSON.parse(localStorage.getItem('kr_kocluk_ogrenciler_v1')||'[]');if(!Array.isArray(a))throw Error();return a};
+ let seq=0,prepared=[],snapshot='';
+ const stamp=()=>JSON.stringify([getRoster(),readList().map(s=>[s.name,s.className]),year.value,from.value,to.value,cls.value]);
+ function reset(){seq++;prepared=[];save.disabled=true;view.replaceChildren();status.textContent=''}
+ function setup(){
+   reset();
+   try{
+     const groups=[...new Set(readList().map(s=>String(s.className||'GENEL').trim().toUpperCase()))].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
+     const prev=cls.value;cls.replaceChildren(new Option('BEP klasöründeki tüm ders kayıtları',''));
+     groups.forEach(g=>cls.add(new Option('Şube · '+g,g)));cls.value=groups.includes(prev)?prev:groups[0]||'';
+     from.value=get('bepStart').value;to.value=get('bepEnd').value;year.value=get('bepYear').value;
+   }catch{status.textContent='Öğrenci listesi okunamadı. Depolama ayarlarınızı kontrol edin.'}
+ }
+ panel.ontoggle=()=>{if(panel.open)setup()};
+ window.addEventListener('kr:studentsImported',()=>{if(panel.open)setup()});
+ for(const field of [cls,from,to,year])field.addEventListener('input',reset);
+ check.onclick=async()=>{
+   reset();const ticket=seq;
+   if(!year.value.trim()||!from.value||!to.value||from.value>to.value){status.textContent='Yıl ve tarih aralığını kontrol edin.';return}
+   try{
+    snapshot=stamp();
+    const list=krBatchMatch(readList(),getRoster(),cls.value);
+    if(!list.length){status.textContent='Bu seçimde kayıt bulunamadı.';return}
+    status.textContent='Hedefler ve ölçümler kontrol ediliyor…';
+    const bands=[...new Set(list.filter(p=>!p.error).map(p=>getBand(p.rec.grade)))];
+    const values=await Promise.all(bands.map(loadBand)),profiles=await loadProfiles();
+    if(ticket!==seq)return;
+    if(snapshot!==stamp()){status.textContent='Kayıtlar değişti. Kontrolü tekrarlayın.';return}
+    for(const p of list){
+      const {rec:r,code}=p;
+      const label=document.createElement('label'),box=document.createElement('input');
+      label.style.cssText='display:block;padding:8px;border-bottom:1px solid #dadde1;overflow-wrap:anywhere';box.type='checkbox';box.style.width='auto';
+      let detail='';
+      if(!p.error)try{
+        if(r.batchYear&&r.batchYear!==year.value.trim())throw Error('Eğitim yılı farklı');
+        const bank=values[bands.indexOf(getBand(r.grade))];
+        const items=resolveAreaItems(bank,profiles,r.grade,r.area);
+        const targets=krBatchTargets(r,items);
+        p.ctx={gradeVal:r.grade,areaLabel:r.area,year:year.value.trim(),targets};
+        p.data=krPeriodData(p.ctx,code,from.value,to.value,localStorage);
+        const measured=p.data.filter(d=>d.rows.length).length;
+        const legacy=!r.batchYear||!r.targetNames;
+        detail=targets.length+' hedef · '+measured+' hedefte ölçüm'+(measured?'':' · Yalnız BEP taslağı')+(legacy?' · Eski kayıt, yıl ve hedefleri kontrol edip işaretleyin':'');
+        box.checked=!legacy;p.box=box;prepared.push(p);
+      }catch(e){p.error=e instanceof SyntaxError?'Ölçüm kaydı okunamadı':e.message}
+      box.disabled=!!p.error;
+      label.append(box,document.createTextNode(' '+(code||'Kod yok')+' · '+(r?.area||p.label)+' · '+(p.error||detail)));
+      if(!p.error){
+        const info=document.createElement('details'),title=document.createElement('summary');title.textContent='Puanları ve hedefleri incele';info.append(title);
+        for(const t of p.ctx.targets){const line=document.createElement('div');line.textContent=t.score+'/5 · '+t.name;info.append(line)}
+        view.append(label,info);
+      }else view.append(label);
+    }
+    status.textContent=prepared.length+' uygun ders kaydı · '+(list.length-prepared.length)+' eksik veya uyumsuz kayıt. Yalnız işaretliler indirilecek.';
+    save.disabled=!prepared.length;
+   }catch{reset();status.textContent='Liste veya kayıtlar okunamadı. Önce sınıf klasörünü kontrol edin.'}
+ };
+ save.onclick=()=>{
+   const chosen=prepared.filter(p=>p.box.checked), kinds=['plan','report','family'].filter(k=>get('krDoc-'+k).checked);
+   if(!chosen.length||!kinds.length){status.textContent='En az bir kayıt ve belge türü seçin.';return}
+   try{
+     if(snapshot!==stamp()||chosen.some(p=>JSON.stringify(p.data)!==JSON.stringify(krPeriodData(p.ctx,p.code,from.value,to.value,localStorage)))){
+       reset();status.textContent='Kayıt veya ölçüm değişti. Önizlemeyi yenileyin.';return;
+     }
+     const file=krBatchZip(chosen,kinds,from.value,to.value,window.KR_DOCX);
+     const url=URL.createObjectURL(new Blob([file.bytes],{type:'application/zip'})),a=document.createElement('a');
+     a.href=url;a.download='BEP-Sinif-'+to.value+'.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+     status.textContent=file.count+' Word belgesi hazırlandı. Ölçümsüz derslerde karne ve dönem raporu oluşturulmadı.';
+   }catch(e){status.textContent='Arşiv oluşturulamadı. '+e.message}
+ };
+}
+
 const ROSTER_KEY='kapsarota_bep_roster_v1';
 const MAX_ROSTER=50;
 function getRoster(){try{const r=JSON.parse(localStorage.getItem(ROSTER_KEY)||'[]');return Array.isArray(r)?r:[];}catch(_){return [];}}
@@ -476,6 +629,7 @@ function renderRoster(){
   box.querySelectorAll('[data-rload]').forEach(b=>b.addEventListener('click',async()=>{
     const rec=getRoster()[Number(b.dataset.rload)]; if(!rec) return;
     document.getElementById('bepCode').value=rec.code;
+    if(rec.batchYear)document.getElementById('bepYear').value=rec.batchYear;
     if(rec.school && document.getElementById('bepSchool')) document.getElementById('bepSchool').value=rec.school;
     if(rec.resp && document.getElementById('bepResp')) document.getElementById('bepResp').value=rec.resp;
     if(rec.mat!==undefined && document.getElementById('bepMat')) document.getElementById('bepMat').value=rec.mat;
@@ -491,7 +645,7 @@ function renderRoster(){
   box.querySelectorAll('[data-rclone]').forEach(b=>b.addEventListener('click',()=>{
     const list=getRoster(); const rec=list[Number(b.dataset.rclone)]; if(!rec) return;
     const nextCode=rec.code+'-K'+(list.length+1);
-    list.unshift(Object.assign({}, rec, {code:nextCode, savedAt:new Date().toISOString()}));
+    list.unshift(Object.assign({}, rec, {code:nextCode, batchClone:true, savedAt:new Date().toISOString()}));
     setRoster(list); renderRoster();
     if(typeof notify==='function') notify(rec.code+' kopyalandı → '+nextCode);
   }));
@@ -517,6 +671,7 @@ if(rSave) rSave.addEventListener('click',()=>{
   if(getRoster().some(x=>x.code.toUpperCase()===code&&x.grade===gradeEl.value&&x.area===areaEl.value)&&!confirm('Bu öğrencinin mevcut ders kaydı güncellensin mi?'))return;
   const list=getRoster().filter(x=>!(x.code.toUpperCase()===code && x.grade===gradeEl.value && x.area===areaEl.value));
   list.unshift({
+    batchYear:document.getElementById('bepYear').value.trim(),targetNames:currentItems.map(it=>it[1]),
     code, type:typeEl.value, grade:gradeEl.value, gradeLabel:getLevelLabel(gradeEl.value),
     diag:diagEl.value, area:areaEl.value,evidence:readEvidence(),reviewWeeks, scores:scores.slice(),selectedTargets:selectedTargets.slice(),
     school:(document.getElementById('bepSchool')||{}).value||'',
@@ -8990,7 +9145,7 @@ if(ramWipeBtn) ramWipeBtn.addEventListener('click',()=>wipeRamIdentity(false));
 
 let lastCtx=null;
 document.addEventListener('input',e=>{
-  if(!e.target.matches('input,select,textarea')||e.target.closest('#resultSec')||e.target.type==='search')return;
+  if(!e.target.matches('input,select,textarea')||e.target.closest('#resultSec,#krBatch')||e.target.type==='search')return;
   document.getElementById('resultSec').hidden=true;
   lastCtx=null;lastHtml='';lastPlain='';
 });
@@ -9470,5 +9625,6 @@ document.getElementById('copyBep').addEventListener('click',()=>{
   }
 })();
 
+krInitBatch();
 function fb(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');notify('Panoya kopyalandı.');}catch(_){}document.body.removeChild(ta);}
 })();
