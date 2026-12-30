@@ -96,7 +96,11 @@ window.KRShare=(()=>{
  }
  function start(){
   document.querySelector('.roles a[href="?panel='+role+'"]').setAttribute('aria-current','page');
-  if(role==='koc')return false;
+  if(role==='koc'){
+   const invite=document.createElement('details'),title=document.createElement('summary');
+   title.textContent='Öğrenciye bağlantı gönder';title.style.cssText='cursor:pointer;font-weight:700;padding:12px 0';
+   invite.append(title);studentLink(invite);document.querySelector('.roles').after(invite);return false;
+  }
   const area=$('portal');area.hidden=false;
   area.innerHTML=`<h2>${role==='ogrenci'?'Öğrenci':'Veli'} paneli</h2><section class="block"><p>Üye girişi yaptıktan sonra hesabınızı kontrol edin. İlk paylaşım için hesap kodunuzu yalnızca koçunuza iletin. Alternatif olarak koçunuzun ilettiği haftalık JSON dosyasını açabilirsiniz.</p><label>Akademik dosya<input id="open" type="file" accept=".json"></label><button id="connect">Üye hesabımdan kontrol et</button><div id="connection" role="status"></div><section id="view"></section></section>`;
   $('open').onchange=async e=>{try{renderPortal(await importFile(e.target.files[0]));}catch{$('view').textContent='Bu panel için geçerli bir paylaşım dosyası seçin.';}};
@@ -104,12 +108,31 @@ window.KRShare=(()=>{
    try{const id=await auth();$('connection').textContent='Koçunuza ileteceğiniz hesap kodu '+id;
     const items=await fetchItems('recipient',id);
     const received=items.filter(r=>r.role===role);
+    if(role==='ogrenci'){
+     const copy=document.createElement('button');copy.type='button';copy.textContent='Hesap kodumu kopyala';
+     copy.onclick=async()=>{try{await navigator.clipboard.writeText(id);copy.textContent='Kod kopyalandı · Yalnızca koçunla paylaş'}catch{copy.textContent='Yukarıdaki kodu seçip kopyala'}};
+     $('connection').append(copy);
+    }
     if(!received.length)$('connection').append(' · Bu panelde henüz paylaşım yok.');
     for(const row of received){
      const b=document.createElement('button');b.textContent=row.payload.code+' · '+row.payload.week;b.onclick=()=>renderPortal(row.payload,row);$('connection').append(b);
     }
    }catch(e){fail(e);}
   };return true;
+ }
+ function studentLink(parent){
+  const link='https://www.kapsarota.com/profesyonel-egitim-koclugu.html?panel=ogrenci';
+  const message='Sevgili öğrencilerim, haftalık çalışma planınıza aşağıdaki bağlantıdan ulaşabilirsiniz. İlk girişte Üye girişi yaptıktan sonra öğrenci paneline dönün ve “Üye hesabımdan kontrol et” düğmesine basın. Hesap kodunuzu sadece bana özel mesajla gönderin. Şifrenizi paylaşmayın. Planınızı paylaştıktan sonra aynı düğmeyle haftanızı açıp görevlerinizi işaretleyin ve “İlerlemeyi ilet” düğmesine basın.\n'+link;
+  const block=document.createElement('section');block.className='block';
+  block.innerHTML='<h3>Öğrenci giriş bağlantısı</h3><p>Ortak bağlantıyı sınıf grubuna gönderebilirsiniz. Kişisel görevler için öğrenciyle ayrıca hesap eşleştirin. Bu bağlantı not toplama formu değildir.</p>';
+  const field=document.createElement('textarea');field.readOnly=true;field.rows=2;field.style.width='100%';field.setAttribute('aria-label','Öğrenci bağlantısı veya hazır mesaj');field.value=link;
+  const status=document.createElement('p');status.setAttribute('role','status');block.append(field);
+  for(const [title,value] of [['Öğrenci bağlantısını kopyala',link],['WhatsApp mesajını kopyala',message]]){
+   const b=document.createElement('button');b.type='button';b.textContent=title;
+   b.onclick=async()=>{field.value=value;field.rows=value===link?2:7;try{await navigator.clipboard.writeText(value);status.textContent='Kopyalandı. Mesaj gönderilmedi.'}catch{field.focus();field.select();status.textContent='Seçili metni kopyalayabilirsiniz.'}};
+   block.append(b);
+  }
+  block.append(status);parent.append(block);
  }
  function controls(a,p){
   if(a.demo){p.insertAdjacentHTML('beforeend','<p>Örnek dosya paylaşılamaz. Paylaşım için bir öğrenci kodu oluşturun.</p>');return;}
