@@ -691,7 +691,7 @@
         if(row.grade<60)o.priority+=2;
       }
       if(row.net!=null){
-        o.lines.push('Kayıtlı net '+reportNumber(row.net)+(row.total?' / '+row.total:''));
+        o.hasExam=true;o.lines.push('Kayıtlı net '+reportNumber(row.net)+(row.total?' / '+row.total:''));
         if(row.goal!=null&&row.net<row.goal){o.priority+=2;o.lines.push('Hedefe '+reportNumber(row.goal-row.net)+' net kaldı')}
       }
     }
@@ -699,6 +699,7 @@
       const values=row.values.filter(Number.isFinite);
       if(values.length<2)continue;
       const o=get(row.subject);
+      if(o.grade==null)o.grade=values.at(-1);
       o.lines.push('Veliden son iki yazılı '+values.slice(-2).map(reportNumber).join(' → '));
       if(values.at(-1)<values.at(-2))o.priority+=2;
     }
@@ -708,7 +709,7 @@
       const [last,previous]=Array.from(new Map(exams.map(e=>[e.date,e])).values()).reverse();
       for(const part of last?.parts||[]){
         if(!Number.isFinite(part.net)||!(part.total>0))continue;
-        const o=get(part.subject);
+        const o=get(part.subject);o.hasExam=true;
         const past=previous?.parts?.find(p=>key(p.subject)===key(part.subject)&&p.total===part.total&&Number.isFinite(p.net));
         o.lines.push(m.replace('_',' ')+' · '+(past?dateFmt(previous.date)+' '+reportNumber(past.net)+' → ':'')+dateFmt(last.date)+' '+reportNumber(part.net)+' net / '+part.total);
         if(past&&past.net>part.net)o.priority+=3;
@@ -724,11 +725,11 @@
   function supportPlan(s,o,start,kind){
     const focus=o.subject+(o.topic?' · '+o.topic:'');
     const steps=kind>=0?reviewSteps[kind]:
-      o.grade!=null&&o.grade<60?[
+      o.grade!=null&&(o.grade<60||!o.hasExam)?[
         'Son yazılıdan bir soruyu seç. Çözümde puan kaybettiğin adımı bul.',
         'İki açık uçlu soru çöz. Her adımı gerekçelendir ve örnek cevapla karşılaştır.',
         'Aynı konudan beş kısa soru çöz. Açıklamalarını kontrol et.']:
-      ['Son denemeden bir soruyu tekrar çöz. Sorunun senden ne istediğini yaz.',
+      ['Son çalışmandan bir soruyu tekrar çöz. Sorunun senden ne istediğini yaz.',
        'Üç benzer soru çöz. Takıldığın adımı işaretle ve farklı bir yol dene.',
        'Aynı konudan beş yeni soru çöz. İlk denemeden farklı yaptığın bir şeyi yaz.'];
     const jobs=reviewPlan(s,focus,Math.max(0,kind),start),supportId=uid();
@@ -774,12 +775,23 @@
     kind.add(new Option('Ölçüme göre çalışma',-1));
     categories.forEach((v,i)=>kind.add(new Option(v,i)));
     start.type='date';start.min=today();start.max=shifted(today(),365);start.value=weekStart>today()?weekStart:today();
+    const focus=window.KRShare?.studyFocus?.(s,trackOf(s),weekStart);
+    const use=field('Anket önerisini görevlere ekle','input'),include=field('Veli taslağına ders sonuçlarını ekle','input');
+    use.type=include.type='checkbox';use.style.width=include.style.width='auto';use.disabled=!focus;
+    card.append(html('p',focus?dateFmt(weekStart)+' haftası · '+focus.name+' · '+focus.question+' Bu yöntemi seçilen derste denemeyi öğrenciyle kararlaştırın.':'Seçili hafta için anketten bir çalışma önerisi yok. Ders kayıtlarıyla devam edebilirsiniz.'));
     const view=html('div');card.append(controls,view);
     function draw(){
       view.replaceChildren();
       const o=options[subject.selectedIndex];
       if(!start.value||!start.checkValidity()){view.append(html('p','Bugünden itibaren bir yıl içinde bir tarih seçin.'));return}
       const jobs=supportPlan(s,o,start.value,Number(kind.value)),end=jobs[2].date;
+      if(focus&&use.checked){
+        const tips=[focus.action,focus.goal,'Bu hafta hangi yöntem işine yaradı? Bir örnek göster.'];
+        jobs.forEach((job,i)=>{
+          job.check=tips[i]+' '+job.check;
+          job.studyGuide[0]=job.check;
+        });
+      }
       const check='Kontrol günü aynı konudan beş yeni soru çöz. En az dört doğruya bağımsız ulaştıysan bir hafta sonra tekrar et. Aksi durumda zorlandığın adımı öğretmeninle yeniden çalış.';
       const evidence=o.lines.join(' · ');
       view.append(html('strong','Çalışmanın dayanağı'),html('p',evidence),html('p','Öğrenciye sor · Bu derste ilk hangi adımda zorlanıyorsun? Bir örnek gösterebilir misin?'));
@@ -801,6 +813,9 @@
       const strategy=Number(kind.value)>=0?['bir örneği kendi sözleriyle anlatmasını','işlem sonucunu farklı bir yoldan kontrol etmesini','soruda ne istendiğini anlatmasını','soruları hangi sırayla çözdüğünü anlatmasını'][Number(kind.value)]:'bir sorunun çözümünü kendi sözleriyle anlatmasını';
       const draft=html('textarea');draft.rows=6;draft.style.width='100%';
       draft.value=(current==='demo'?'ÖRNEK · ':'')+'Sayın Velimiz, '+dateFmt(start.value)+' – '+dateFmt(end)+' arasında '+o.subject+' dersi için üç kısa çalışma öneriyorum. İlk gün 10, üçüncü gün 15 ve son gün 10 dakika ayırmak yeterli. Çocuğunuzdan '+strategy+' isteyebilirsiniz. Zorlandığında “Hangi adımı birlikte inceleyelim?” diye sorun. Son gün beş yeni soruda hangi yöntemin işe yaradığını birlikte değerlendirelim.';
+      const results=o.lines.filter(line=>!line.startsWith('Açık hata kaydı'));
+      if(include.checked&&results.length)draft.value+='\n\nDers kayıtları · '+results.join(' · ')+'.';
+      draft.value+='\n\nHafta sonunda beş sorudan kaçını yardım almadan çözdüğünü ve kendi başına yapabildiği bir adımı not edebilirsiniz. Bir sonraki görüşmede bu örnek üzerinden ilerleyelim.';
       const label=html('label','Veli mesajı · Düzenlenebilir taslak');label.append(draft);
       const approval=html('label','Mesajı ve alıcıyı kontrol ettim'),box=html('input');box.type='checkbox';box.style.width='auto';approval.prepend(box);
       const status=html('p');status.setAttribute('role','status');
@@ -814,7 +829,7 @@
       view.append(label,approval,copy,status);
     }
     subject.onchange=()=>{kind.value=String(options[subject.selectedIndex].kind);draw()};
-    kind.onchange=start.onchange=draw;subject.onchange();
+    use.onchange=include.onchange=kind.onchange=start.onchange=draw;subject.onchange();
   }
   function reports(p,s) {
     p.append(html('h3','Raporlar'),html('p','Paylaşmadan önce doğru öğrenciyi ve rapor içeriğini kontrol edin.'));
