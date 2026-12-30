@@ -127,6 +127,99 @@
   const weekly = s => s.tasks.filter(t=>same(t,s)&&t.date>=weekStart&&t.date<=shifted(weekStart,6));
   const planned = s=>weekly(s).reduce((n,x)=>n+x.minutes,0);
   const done = s=>weekly(s).filter(x=>x.done).reduce((n,x)=>n+x.minutes,0);
+  const reviewSteps = [
+    ['Çözümlü bir örneği incele. Kapatıp kuralı kendi sözlerinle anlat.',
+     'Üç benzer soruyu notlarına bakmadan çöz. Takıldığın adımı işaretle.',
+     'Beş yeni soru çöz. Dörtten az doğruysa bir örneği öğretmeninle incele.'],
+    ['Yanlış çözümde ilk hatalı satırı bul. İşareti veya işlemi düzelt.',
+     'Dört işlem sorusu çöz. Sonucu ters işlemle ya da tahminle kontrol et.',
+     'Beş soruda her satırı gözden geçir. Aynı hata tekrarlandı mı?'],
+    ['İki soruda isteneni kendi cümlenle yaz. Olumsuz ifadeleri işaretle.',
+     'Üç soruda verilenleri ve isteneni ayır. Çözmeden önce ne aradığını söyle.',
+     'Beş soru çöz. Her cevabın sorulan şeyi karşılayıp karşılamadığını kontrol et.'],
+    ['Üç soru çöz. En çok süre alan adımı belirle ve nedenini düşün.',
+     'Beş soruda önce kolayları çöz. Takıldığın soruyu işaretleyip geri dön.',
+     'Beş yeni soruda süreyi ve doğru sayını karşılaştır. Hangi yöntem işe yaradı?']
+  ];
+  function reviewPlan(s,focus,kind,start){
+    const label=str(focus,87);
+    return [0,2,6].map((offset,i)=>({
+      track:trackOf(s),date:shifted(start,offset),minutes:[10,15,10][i],
+      topic:label+' · '+categories[kind]+' · '+['İlk deneme','Pekiştirme','Kontrol'][i],
+      check:reviewSteps[kind][i], done:false
+    }));
+  }
+  function reviewBlock(s,plan){
+    for(const job of plan){
+      const tasks=s.tasks.filter(t=>same(t,s));
+      if(tasks.some(t=>t.topic===job.topic&&t.date===job.date))return 'Bu tarihte aynı görev zaten var. Önce haftalık planı kontrol edin.';
+      const w=monday(job.date);
+      if(tasks.filter(t=>!t.generated&&monday(t.date)===w).length+plan.filter(t=>monday(t.date)===w).length>14)
+        return dateFmt(w)+' haftasında 14 ek görev sınırı aşılır. Başlangıç gününü değiştirin.';
+    }
+    return '';
+  }
+  function reviewCard(box,s){
+    box.replaceChildren();
+    const options=s.findings.filter(f=>same(f,s)&&!f.closed).map(f=>({name:f.subject+' · '+f.topic,kind:categories.indexOf(f.kind)}));
+    const rows=scores.normalize(s.assessments);
+    const seen=new Set();
+    for(const row of [...scores.analyze(s.assessments).alerts,...rows]){
+      const key=scores.key(row.subject);
+      if(!seen.has(key)&&row.subject){
+        options.push({name:row.subject,kind:-1});seen.add(key);
+      }
+    }
+    box.append(html('h3','Yanlıştan haftalık plana'),html('p','7 gün · 3 kısa çalışma · 35 dakika. Hata nedenini öğrenciyle birlikte seçin.'));
+    if(!options.length){box.append(html('p','Önce bir ders sonucu girin veya aşağıdaki hata defterine bir bulgu ekleyin.'));return;}
+    const grid=html('div','','kcw-field-grid');
+    function field(title,el){
+      const label=html('label',title);label.append(el);grid.append(label);return el;
+    }
+    const choice=field('Ders veya açık bulgu',html('select'));
+    options.forEach((o,i)=>choice.add(new Option(o.name+(o.kind>=0?' · '+categories[o.kind]:''),i)));
+    const kind=field('Hata türü',html('select'));
+    kind.add(new Option('Birlikte seçin',''));
+    categories.forEach((c,i)=>kind.add(new Option(c,i)));
+    const start=field('İlk çalışma günü',html('input'));
+    start.type='date';start.min=start.value=today();start.max=shifted(today(),365);
+    const list=html('div');list.setAttribute('aria-live','polite');
+    box.append(grid,list);
+    function preview(){
+      list.replaceChildren();
+      if(!kind.value||!start.value||!start.checkValidity()){list.append(html('p','Hata türü ve önümüzdeki bir yıl içinde bir tarih seçin.'));return;}
+      const plan=reviewPlan(s,options[choice.selectedIndex].name,+kind.value,start.value);
+      for(const t of plan){
+        const load=s.tasks.filter(x=>same(x,s)&&x.date===t.date).reduce((n,x)=>n+Number(x.minutes),0);
+        list.append(html('strong',dateFmt(t.date)+' · '+t.minutes+' dk · Gün toplamı '+(load+t.minutes)+' dk'),html('p',t.check));
+      }
+      const reason=reviewBlock(s,plan);
+      if(reason){list.append(html('p',reason));return;}
+      list.append(button('3 görevi haftalık plana ekle',()=>{
+        if(active()!==s||reviewBlock(s,plan))return preview();
+        s.tasks.push(...plan.map(t=>({...t,id:uid()})));
+        if(!save()){s.tasks.splice(-3);return;}
+        weekStart=monday(plan[0].date);go(0);
+        say('Üç görev eklendi. Son kontrol günü '+dateFmt(plan[2].date)+'.');
+      },'kcw-primary'));
+    }
+    choice.onchange=()=>{const k=options[choice.selectedIndex].kind;kind.value=k<0?'':String(k);preview();};
+    kind.onchange=start.onchange=preview;choice.onchange();
+  }
+  function dailyFocus(p,s){
+    if(weekStart!==monday(today()))return;
+    const tasks=ordered(weekly(s).filter(t=>t.date===today()));
+    if(!tasks.length)return;
+    const left=tasks.filter(t=>!t.done);
+    const card=html('section','','kcw-card');
+    card.append(html('h3','Bugün · '+(tasks.length-left.length)+' / '+tasks.length+' görev tamamlandı'));
+    if(left.length){
+      const t=left[0];
+      card.append(html('strong',t.topic+' · '+t.minutes+' dk'),html('p',t.check||'Bitirince öğrendiğin bir şeyi kendi sözlerinle anlat.'));
+      card.append(button('Bu görevi tamamladım',()=>{t.done=true;update('Görev tamamlandı.');},'kcw-primary'));
+    }else card.append(html('p','Bugünkü planını tamamladın. Yarın da kullanmak istediğin bir yöntem neydi?'));
+    p.append(card);
+  }
   function week(p,s) {
     p.append(html('h3','Haftalık çalışma planı'));
     const dates=html('div','','kcw-row');
@@ -134,6 +227,7 @@
       html('strong',dateFmt(weekStart)+' – '+dateFmt(shifted(weekStart,6))),
       button('Sonraki hafta',()=>{weekStart=shifted(weekStart,7);edit='';render();}));
     p.append(dates,html('p',weekly(s).length? `Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`:'Henüz plan yok.'));
+    dailyFocus(p,s);
     const prev=s.tasks.filter(t=>same(t,s)&&t.date>=shifted(weekStart,-7)&&t.date<weekStart);
     if(prev.length){
       const sum=prev.reduce((n,t)=>n+(t.done?t.minutes:0),0);
@@ -148,6 +242,7 @@
       edit='score:'+a.subject;render();$('task-form')?.elements.topic.focus();
     })));
     panel.append(button('Yazılı ve net gir',()=>{tab=1;edit='';render();$('pane').querySelector('[data-score="subject"]')?.focus();}));
+    panel.append(button('7 günlük tekrar planı hazırla',()=>{go(1);$('review')?.scrollIntoView({block:'center'});}));
     p.append(panel,open);
     ordered(weekly(s)).filter(t=>!t.generated).forEach(t=>{
       const card=html('article','','kcw-card');
@@ -202,7 +297,9 @@
     p.append(editor);
     const alerts=html('div','');alerts.id='legacyScoreWarnings';p.append(alerts);
     const summary=html('section','','kcw-card');p.append(summary);
+    const review=html('section','','kcw-card');review.id='kcw-review';p.insertBefore(review,summary);
     const trend=()=>{
+      reviewCard(review,s);
       scores.warnings(alerts,scores.analyze(s.assessments));
       summary.replaceChildren(html('strong','Son iki kayıt · '+(s.track||'LGS').replace('_',' ')));
       const history=(s.scoreHistory||[]).filter(x=>x.track===(s.track||'LGS'));
