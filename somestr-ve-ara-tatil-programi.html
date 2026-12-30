@@ -133,7 +133,7 @@
     <style>@media print{#kisisel{display:none!important}}</style><section id="kisisel" class="card"><h2>Kendi çalışma planını hazırla</h2><p>Yukarıdaki DOC seçeneği genel çizelge içindir. Kişisel planını kaydetmek için oluşturduğun planın sonundaki Yazdır / PDF düğmesini kullan.</p><p>Bu bölümdeki ölçümler yalnızca bu tarayıcıda, seçili düzey için saklanır. Ortak cihazda kişisel bilgi girme. Koçla çalışıyorsan <a href="profesyonel-egitim-koclugu.html?panel=koc">koçluk dosyasında</a> Konu ve sömestr sekmesini kullan.</p>
 <label>Çalışma alanı <select id="krCycleMode"><option value="LGS">8. sınıf · LGS</option><option value="ARA">Ara sınıflar · okul dersleri</option><option value="TYT">YKS · TYT, AYT ve YDT</option></select></label>
 <div id="krCycleHost"></div><a href="https://www.meb.gov.tr/2026-2027-egitim-ogretim-yili-takvimi-aciklandi/haber/41057/trtr">MEB çalışma takvimi</a></section>
-<script src="kr-study-cycle.js?v=1"></script><script>
+<script src="kr-study-cycle.js?v=2"></script><script>
 (()=>{const sel=document.getElementById('krCycleMode'),host=document.getElementById('krCycleHost');
 sel.onchange=()=>{host.replaceChildren();KRStudyCycle.mount(host,null,sel.value)};
 sel.onchange();
