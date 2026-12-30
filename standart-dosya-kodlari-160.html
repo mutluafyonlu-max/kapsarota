@@ -727,6 +727,43 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       <li><a href="sinif-rehberlik-dosyasi-evraklari.html">Sınıf rehberlik dosyası evrakları</a></li>
     </ul>
   </section>
+
+<section id="krErehberlikEslesme" style="margin:22px 0;padding:20px;border-radius:16px;background:#fff;border:1.5px solid #e4cddb">
+  <h2 style="margin:0 0 8px;color:#481332;font-size:19px">🔗 MEB e-Rehberlik Modülü Kod Eşleştirme &amp; Anonim Örnek Dolu Form</h2>
+  <p style="margin:0 0 12px;font-size:13.5px;color:#5a4a5e">Standart Dosya Planı (160) kodlarının MEB e-Rehberlik işlem türleriyle pratik eşleştirmesi:</p>
+  <input type="search" id="krErFilter" placeholder="Kod veya işlem ara (örn. 160.02, BEP, 5395, veli)..." style="width:100%;max-width:420px;padding:8px 12px;border:1px solid #d5c1ce;border-radius:9px;margin-bottom:10px;font-size:13.5px">
+  <div style="overflow-x:auto">
+  <table id="krErTbl" style="width:100%;border-collapse:collapse;font-size:13.2px">
+    <thead><tr style="background:#f5eaf1;color:#481332"><th style="border:1px solid #dfd1da;padding:7px">SSDP Kodu</th><th style="border:1px solid #dfd1da;padding:7px">Dosya Konusu</th><th style="border:1px solid #dfd1da;padding:7px">MEB e-Rehberlik Modülü Karşılığı</th><th style="border:1px solid #dfd1da;padding:7px">Saklama / Gizlilik</th></tr></thead>
+    <tbody>
+      <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>160.01.01</strong></td><td style="border:1px solid #e4d8e0;padding:7px">Okul Rehberlik Programı</td><td style="border:1px solid #e4d8e0;padding:7px">Yıllık Çalışma Programı (RPD Komisyonu)</td><td style="border:1px solid #e4d8e0;padding:7px">EBYS / Kurum Dosyası</td></tr>
+      <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>160.02.01</strong></td><td style="border:1px solid #e4d8e0;padding:7px">Bireysel Psikolojik Danışma</td><td style="border:1px solid #e4d8e0;padding:7px">Bireysel Görüşme Kaydı (Öğrenci/Veli)</td><td style="border:1px solid #e4d8e0;padding:7px">Kilitli Dolap · Gizli</td></tr>
+      <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>160.02.04</strong></td><td style="border:1px solid #e4d8e0;padding:7px">Özel Eğitim &amp; RAM İşlemleri</td><td style="border:1px solid #e4d8e0;padding:7px">BEP / RAM Eğitsel Değerlendirme Yönlendirme</td><td style="border:1px solid #e4d8e0;padding:7px">Kilitli Dolap · KVKK</td></tr>
+      <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>160.02.08</strong></td><td style="border:1px solid #e4d8e0;padding:7px">Veli / Öğretmen Seminerleri</td><td style="border:1px solid #e4d8e0;padding:7px">Müşavirlik / Grup Bilgilendirme Faaliyeti</td><td style="border:1px solid #e4d8e0;padding:7px">Yoklama + Faaliyet Raporu</td></tr>
+      <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>160.02.11</strong></td><td style="border:1px solid #e4d8e0;padding:7px">5395 Tedbir &amp; Kriz Müdahale</td><td style="border:1px solid #e4d8e0;padding:7px">Danışmanlık/Eğitim Tedbiri &amp; Sevk İşlemleri</td><td style="border:1px solid #e4d8e0;padding:7px">Kapalı Zarf · Kilitli Dolap</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="margin-top:12px">
+    <button type="button" id="btnOrnekDolu160" style="padding:9px 15px;border-radius:10px;border:1.5px solid #781c50;background:#781c50;color:#fff;font-weight:700;font-size:13.2px;cursor:pointer">📄 Anonimleştirilmiş Örnek Dolu Rehberlik Görüşme Formu İndir (.doc)</button>
+  </div>
+</section>
+<script>
+(function(){
+  const inp=document.getElementById('krErFilter');
+  if(inp) inp.oninput=()=>{
+    const q=inp.value.toLowerCase();
+    document.querySelectorAll('#krErTbl tbody tr').forEach(tr=>{
+      tr.style.display=tr.textContent.toLowerCase().includes(q)?'':'none';
+    });
+  };
+  const btn=document.getElementById('btnOrnekDolu160');
+  if(btn) btn.onclick=()=>{
+    const doc='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>Örnek Dolu Form</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt}table{width:100%;border-collapse:collapse}th,td{border:1pt solid #666;padding:6pt;text-align:left}th{background:#f3e8ef}</style></head><body><h1>ANONİMLEŞTİRİLMİŞ ÖRNEK DOLU PDR GÖRÜŞME FORMU (SSDP 160.02.01)</h1><table><tr><th>Öğrenci Kodu</th><td>ÖĞR-8B-12 (Anonim)</td><th>Tarih / Oturum</th><td>30.12.2026 · 1. Görüşme</td></tr><tr><th>Başvuru / Yönlendirme</th><td colspan="3">Sınıf rehber öğretmeni yönlendirmesi (sınav kaygısı ve son 2 denemede net düşüşü).</td></tr><tr><th>Görüşme Özeti</th><td colspan="3">Öğrenci deneme sınavlarında süre yetiştirememe kaygısı yaşadığını ifade etti. 4-4-6 nefes egzersizi ve turlama tekniği birlikte prova edildi.</td></tr><tr><th>Alınan Karar &amp; İzleme</th><td colspan="3">2 hafta sonra kontrol görüşmesi planlandı; veliye sınav kaygısı A4 broşürü iletildi.</td></tr></table></body></html>';
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',doc],{type:'application/msword;charset=utf-8'})); a.download='KapsaRota-Ornek-Dolu-160-Gorusme-Formu.doc'; a.click();
+  };
+})();
+</script>
 </main>
 
 <footer class="no-print">KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik Merkezi</a> · <a href="yeni-calismalarimiz.html">Yeni Çalışmalarımız</a></footer>

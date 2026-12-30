@@ -273,6 +273,62 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
   <section id="veliye-ne-desem">
     <div class="eyebrow" style="color:#781c50">Hızlı Araç · Veli Görüşme Rehberi</div>
     <h2>“Veliye Ne Desem?” Hızlı Görüşme Kartları</h2>
+<section id="krVeliyeNeDesemPro" style="margin:22px 0;padding:20px;border-radius:16px;background:#fff;border:1.5px solid #e4cddb">
+  <h3 style="margin:0 0 6px;color:#481332;font-size:18px">💬 “Veliye Ne Desem?” — Duruma Göre Filtreli Görüşme, Direnç Yönetimi &amp; WhatsApp Taslağı</h3>
+  <p style="margin:0 0 12px;font-size:13.5px;color:#5a4a5e">Durumu seçin; önerilen/kaçınılması gereken ifadeleri, veli direnç gösterirse yanıt önerisini ve tek tıkla kopyalanabilir WhatsApp/SMS taslağını hemen kullanın.</p>
+  <div id="krVndTabs" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px"></div>
+  <div id="krVndBody"></div>
+</section>
+<script>
+(function(){
+  const DATA = [
+    { id:'devamsizlik', lbl:'📅 Devamsızlık',
+      use:'“Son iki haftada okula devamda aksama olduğunu fark ettik. Çocuğumuzun okula aidiyetini güçlendirmek için evde veya okulda zorlandığı bir durum var mı birlikte konuşmak istedik.”',
+      avoid:'“Çocuğunuz sürekli devamsızlık yapıyor, sınıfta kalacak, hiç ilgilenmiyorsunuz.”',
+      resist:'Veli “Evde söz dinlemiyor / okula gitmek istemiyor” derse: “Bu süreci tek başınıza sırtlanmak zorunda değilsiniz; gelin ilk 1 hafta için küçük, adım adım bir okula dönüş planı yapalım.”',
+      wa:'Sayın Velimiz, öğrencimizin son günlerdeki devam durumunu desteklemek ve okul-aile iş birliğiyle çözüm üretmek için rehberlik servisimizde kısa bir görüşme planlamak isteriz. Uygun olduğunuz gün/saati paylaşabilir misiniz?' },
+    { id:'akademik', lbl:'📉 Akademik Düşüş',
+      use:'“Çocuğumuzun güçlü yönlerini biliyoruz; son dönemde ders performansında belirgin bir düşüş gözlemledik. Bunun ardında odaklanma, uyku veya kaygı gibi bir etken olup olmadığını birlikte inceleyelim.”',
+      avoid:'“Hiç ders çalışmıyor, tembelleşti, diğer arkadaşlarının çok gerisinde kaldı.”',
+      resist:'Veli “Evde saatlerce masada oturuyor ama olmuyor” derse: “Süre uzun olsa da çalışma yöntemi veya öğrenme stili uyuşmuyor olabilir; birlikte 25 dakikalık verimli blok planı deneyelim.”',
+      wa:'Sayın Velimiz, öğrencimizin ders başarısını ve çalışma rutinini güçlendirmek adına rehberlik servisimizde kısa bir değerlendirme görüşmesi yapmak isteriz. Uygun zamanınızı iletebilir misiniz?' },
+    { id:'davranis', lbl:'⚡ Davranış Problemi',
+      use:'“Sınıf içinde bazı anlarda öfkesini/dürtülerini yönetmekte zorlandığını görüyoruz. Amacımız etiketlemek değil, bu davranışı tetikleyen ihtiyacı bulup çocuğumuza sağlıklı baş etme becerisi kazandırmak.”',
+      avoid:'“Çocuğunuz çok yaramaz/saldırgan, sınıfın düzenini bozuyor, herkes şikâyetçi.”',
+      resist:'Veli “Diğer çocuklar onu kışkırtıyor” derse: “Haklısınız, akran etkileşimlerini de mutlaka inceliyoruz; bunun yanında çocuğumuzun zorlandığı anlarda kendini koruyabileceği sakin tepkileri birlikte çalışalım.”',
+      wa:'Sayın Velimiz, öğrencimizin okul içi akran ilişkileri ve duygu yönetimi becerilerini desteklemek amacıyla rehberlik servisimizde görüşmek isteriz. Uygun olduğunuz saati paylaşabilir misiniz?' },
+    { id:'bosanma', lbl:'🏠 Boşanma Süreci',
+      use:'“Aile içi değişim dönemleri çocuklar için belirsizlik yaratabilir. Çocuğumuzun iki evde de güvende hissetmesi ve okul rutinini koruması için okul olarak yanınızdayız.”',
+      avoid:'“Boşanmanız çocuğu çok etkiledi, dersleri bu yüzden bozuldu.”',
+      resist:'Veli diğer ebeveyni suçlarsa: “Yaşadığınız zorluğu anlıyorum; görüşmemizde odağımızı çocuğumuzun okul içindeki duygusal güvenliği ve günlük rutini üzerinde tutmamız ona en çok faydayı sağlayacaktır.”',
+      wa:'Sayın Velimiz, öğrencimizin okul içi duygusal uyumunu ve günlük rutinini desteklemek üzere rehberlik servisimizde kısa bir bilgilendirme görüşmesi planlamak isteriz.' },
+    { id:'ozelegitim', lbl:'🧩 Özel Eğitim / RAM Yönlendirme',
+      use:'“Çocuğumuzun öğrenme hızını ve güçlü yönlerini daha yakından destekleyebilmek için RAM eğitsel değerlendirmesiyle okul içinde bireyselleştirilmiş destek (BEP/destek eğitim odası) alması ona büyük kolaylık sağlayacaktır.”',
+      avoid:'“Çocuğunuzda gerilik var, normal sınıfta yapamıyor, RAM’a gitmesi şart.”',
+      resist:'Veli “Etiketlenmesinden korkuyorum” derse: “Kaygınızı çok iyi anlıyorum; bu süreç çocuğunuzu etiketlemek için değil, sınavlarda ve derslerde hak ettiği ek destek ve uyarlamalara ulaşabilmesi içindir. Tüm bilgiler gizli tutulur.”',
+      wa:'Sayın Velimiz, öğrencimizin bireysel öğrenme ihtiyaçlarına en uygun eğitsel desteği planlayabilmek adına rehberlik servisimizde yüz yüze görüşmek isteriz. Uygun olduğunuz günü paylaşabilir misiniz?' }
+  ];
+  const tabs=document.getElementById('krVndTabs'), body=document.getElementById('krVndBody');
+  function render(idx){
+    const d=DATA[idx];
+    tabs.innerHTML=DATA.map((x,i)=>'<button type="button" data-i="'+i+'" style="padding:7px 12px;border-radius:999px;border:1.5px solid '+(i===idx?'#781c50':'#dec9d6')+';background:'+(i===idx?'#781c50':'#fff')+';color:'+(i===idx?'#fff':'#481332')+';font-weight:700;font-size:13px;cursor:pointer">'+x.lbl+'</button>').join('');
+    tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>render(Number(b.dataset.i)));
+    body.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px">'
+      +'<div style="padding:12px 14px;border-radius:12px;background:#ecfdf5;border:1px solid #86efac"><strong style="color:#065f46;display:block;margin-bottom:4px">✓ Kullanılması Önerilen İfade</strong><div style="font-size:13.5px">'+d.use+'</div></div>'
+      +'<div style="padding:12px 14px;border-radius:12px;background:#fff1f2;border:1px solid #fda4af"><strong style="color:#9f1239;display:block;margin-bottom:4px">× Kaçınılması Gereken İfade</strong><div style="font-size:13.5px">'+d.avoid+'</div></div>'
+      +'</div>'
+      +'<div style="margin-top:10px;padding:12px 14px;border-radius:12px;background:#eff6ff;border:1px solid #93c5fd"><strong style="color:#1e40af;display:block;margin-bottom:4px">🛡️ Veli Direnç Gösterirse Yanıt Önerisi</strong><div style="font-size:13.5px">'+d.resist+'</div></div>'
+      +'<div style="margin-top:10px;padding:12px 14px;border-radius:12px;background:#faf5f8;border:1px solid #e4cddb;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div style="font-size:13.2px;flex:1"><strong>📲 WhatsApp / SMS Taslağı:</strong> '+d.wa+'</div><button type="button" id="btnCopyWa" style="padding:8px 13px;border-radius:9px;border:1px solid #781c50;background:#781c50;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer">📋 Taslağı Kopyala</button></div>';
+    document.getElementById('btnCopyWa').onclick=function(){
+      navigator.clipboard.writeText(d.wa);
+      this.textContent='✅ Kopyalandı!';
+      setTimeout(()=>{this.textContent='📋 Taslağı Kopyala';},1800);
+    };
+  }
+  render(0);
+})();
+</script>
+
     <p>Zorlu veli görüşmelerinde savunmaya iten cümleler yerine iş birliği kuran hazır ifadeler. Konuyu seçip cümleyi tek tıkla kopyalayabilirsiniz.</p>
     <div class="toolbar">
       <div class="filter-group" id="veliButtons" aria-label="Veli görüşme konusu">
