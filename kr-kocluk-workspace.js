@@ -220,6 +220,87 @@
     }else card.append(html('p','Bugünkü planını tamamladın. Yarın da kullanmak istediğin bir yöntem neydi?'));
     p.append(card);
   }
+  function coachingPulse(s){
+    const track=trackOf(s), db=s.studio?.[track]||{};
+    const modes=track.startsWith('YKS_')?['TYT',track.replace('YKS','AYT')]:[track];
+    const end=shifted(weekStart,6), num=n=>Number(n.toFixed(2)).toLocaleString('tr-TR');
+    const exams=(db.exams||[]).filter(e=>!e.partial&&Number.isFinite(e.net)&&e.date<=today()&&e.date<=end)
+      .sort((a,b)=>a.date.localeCompare(b.date));
+    const results=modes.map(mode=>{
+      const series=exams.filter(e=>e.mode===mode),last=series.at(-1),prev=series.at(-2),third=series.at(-3);
+      const label=mode.replace('_',' '), goal=db.goals?.[mode];
+      if(!last)return {text:label+' · Henüz tam deneme yok.',fresh:false};
+      let text=label+' · '+dateFmt(last.date)+' · '+num(last.net)+' net';
+      if(Number.isFinite(goal)){
+        const diff=goal-last.net;
+        text+=' · Şimdiki hedef '+num(goal)+' · '+(diff>0?num(diff)+' net kaldı':'Hedefe ulaştın');
+      }
+      let tip='';
+      if(prev){
+        const change=last.net-prev.net;
+        text+=' · Önceki denemeye göre '+(change>0?'+':'')+num(change)+' net';
+        if(change<0){
+          const drops=(last.parts||[]).map(p=>{
+            const before=prev.parts?.find(x=>x.subject===p.subject&&x.total===p.total);
+            return {subject:p.subject,loss:before?before.net-p.net:0};
+          }).filter(x=>x.loss>0).sort((a,b)=>b.loss-a.loss);
+          const focus=drops[0];
+          tip=(third&&prev.net<third.net?'İki kez üst üste düşüş. ':'Tek düşüş eğilim göstermez. ')+
+            (focus?focus.subject+' dersinde '+num(focus.loss)+' net azalma. ':'')+
+            'İki soruyu yeniden çöz. Nerede takıldığını hata defterine yaz.';
+        }
+      }else text+=' · İlk ölçüm';
+      return {text,tip,fresh:last.date>=weekStart};
+    });
+    const tasks=weekly(s), finished=tasks.filter(t=>t.done),days=new Set(finished.map(t=>t.date)).size;
+    const target=s.coachTargets?.[track]||{};
+    const aim=Number(target.days)||3;
+    const progress=finished.length+' / '+tasks.length+' görev · '+done(s)+' / '+planned(s)+' dk · '+days+' çalışma günü';
+    const encouragement=!tasks.length?'İlk adım için kısa bir görev seç.':days>=aim?'Haftalık gün hedefine ulaştın. Sana en çok yardımcı olan yöntemi anlat.':
+      days?'Emek verdiğin her gün önemli. Bir sonraki adımını seç.':'En kısa görevle başla. İlk beş dakikada tek bir soruya odaklan.';
+    return {results,target,aim,progress,days,encouragement};
+  }
+  function coachingCard(p,s){
+    const track=trackOf(s),{results,target,aim,progress,days,encouragement}=coachingPulse(s);
+    const card=html('section','','kcw-card');
+    card.append(html('h3',target.school?'Hedefim · '+target.school:'Hedefim ve haftalık gelişimim'),
+      html('strong',progress),html('p','Haftalık hedefim '+aim+' gün · '+encouragement));
+    const bar=html('progress');bar.max=aim;bar.value=Math.min(days,aim);bar.style.width='100%';
+    bar.setAttribute('aria-label','Çalışılan günlerin haftalık hedefe oranı');card.append(bar);
+    for(const r of results){
+      card.append(html('p',r.text));
+      if(r.tip&&r.fresh)card.append(html('strong',r.tip));
+    }
+    const details=html('details'),form=html('form');
+    details.append(html('summary','Hedefimi düzenle'));
+    const school=html('input'),count=html('select');
+    school.maxLength=90;school.value=target.school||'';
+    const label=html('label',track==='LGS'?'Hedef lise':track.startsWith('YKS_')?'Hedef üniversite ve bölüm':'Akademik hedef');
+    label.append(school);
+    const freq=html('label','Haftada kaç gün çalışmak istiyorum?');
+    for(let d=1;d<=7;d++)count.add(new Option(d+' gün',d));
+    count.value=String(aim);freq.append(count);
+    const submit=html('button','Hedefimi kaydet','kcw-primary');submit.type='submit';
+    form.append(label,freq,submit);
+    form.onsubmit=e=>{
+      e.preventDefault();
+      (s.coachTargets??={})[track]={school:str(school.value,90),days:+count.value};
+      update('Hedef güncellendi.');
+    };
+    details.append(form);card.append(details);
+    const actions=html('div','','kcw-row');
+    actions.append(button('Net hedefi ve denemeler',()=>go(5)),button('Hata defterine git',()=>go(1)),button('Haftalık veli raporu',()=>go(3)));
+    card.append(actions);p.append(card);
+  }
+  function familyWeek(s){
+    const {progress,days,results}=coachingPulse(s), fresh=results.filter(r=>r.fresh);
+    return ['Sayın Velimiz,',dateFmt(weekStart)+' – '+dateFmt(shifted(weekStart,6)),
+      weekly(s).length?'Tamamlanan çalışmalar · '+progress:'Bu haftaya henüz görev girilmedi.',
+      ...fresh.map(r=>r.text),...(!fresh.length?['Bu hafta için tam deneme kaydı yok.']:[]),
+      '',days?'Çocuğunuza “Bu hafta hangi yöntem işini kolaylaştırdı?” diye sorabilirsiniz.':'Birlikte küçük bir başlangıç seçin. “Bugün hangi konuyla başlamak istersin?” diye sorun.',
+      fresh.some(r=>r.tip)?'Denemelerin zorlukları değişebilir. Birlikte iki zor soruyu seçin ve çözüm yolunu anlatması için zaman tanıyın.':'Haftaya çocuğunuzun seçtiği bir çalışma için birlikte uygun bir zaman belirleyin.'
+    ].join('\n');
+  }
   function week(p,s) {
     p.append(html('h3','Haftalık çalışma planı'));
     const dates=html('div','','kcw-row');
@@ -228,6 +309,7 @@
       button('Sonraki hafta',()=>{weekStart=shifted(weekStart,7);edit='';render();}));
     p.append(dates,html('p',weekly(s).length? `Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`:'Henüz plan yok.'));
     dailyFocus(p,s);
+    coachingCard(p,s);
     const prev=s.tasks.filter(t=>same(t,s)&&t.date>=shifted(weekStart,-7)&&t.date<weekStart);
     if(prev.length){
       const sum=prev.reduce((n,t)=>n+(t.done?t.minutes:0),0);
@@ -378,7 +460,7 @@
     const templates={
       'Öğrenci planı':()=>academic(s)+'\n'+weekly(s).filter(t=>t.check).map(t=>`${t.topic}: ${t.check}`).join('\n')+'\n\n'+scores.lines(scores.analyze(s.assessments)).join('\n'),
       'Koç takip notu':()=>academic(s)+'\n\n'+s.findings.map(f=>[f.subject,f.topic,f.kind,f.evidence].filter(Boolean).join(' · ')).join('\n')+'\n\n'+s.meetings.map(m=>[dateFmt(m.date),m.planned,m.realized,m.barrier,m.adjust,m.decision].filter(Boolean).join(' · ')).join('\n'),
-      'Veli akademik özeti':()=>academic(s)
+      'Veli akademik özeti':()=>familyWeek(s)
     };
     const view=html('div',''); view.hidden=true;
     for(const [name,template] of Object.entries(templates)) {
