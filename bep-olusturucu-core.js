@@ -8453,6 +8453,99 @@ function krPlanSteps(grade,item,score,kind){
   steps.push(z?'Ürün takibi · İlk ve son çalışmada kanıt kullanımı, özgünlük ve gerekçeyi ayrı puanlayın (0 yok, 1 kısmen, 2 tam).':'İzleme · Hedefteki ölçüte göre doğru/deneme sayısını ve ipucu düzeyini kaydedin. Sonraki yoklamada materyali değiştirin.');
   return steps;
 }
+function krObservationOK(r){
+  return r&&typeof r.date==='string'&&/^20\d\d-\d\d-\d\d$/.test(r.date)&&Number.isFinite(Date.parse(r.date))&&new Date(r.date).toISOString().slice(0,10)===r.date&&
+    [r.trials,r.solo,r.help,r.limit].every(Number.isInteger)&&r.trials>=1&&r.trials<=1000&&r.solo>=0&&r.help>=0&&r.solo+r.help<=r.trials&&r.limit>=1&&r.limit<=100&&
+    ['Yok','Sözel','Görsel','Model','Diğer'].includes(r.prompt)&&(r.prompt!=='Yok'||!r.help);
+}
+function krNextStep(history){
+  if(!history.length)return 'Henüz ölçüm yok. Öğrenciye uygun karşılaştırılabilir fırsatlar belirleyin.';
+  const last=history.at(-1),run=[];
+  for(const r of history.slice().reverse()){
+    if(r.limit!==last.limit||r.trials!==last.trials)break;
+    run.push(r);
+  }
+  if(run.length<2)return 'Başlangıç ölçümü · Aynı ölçüt ve fırsat sayısıyla başka bir gün tekrar gözleyin.';
+  const met=r=>100*r.solo>=r.limit*r.trials;
+  if(run.slice(0,2).every(met))return 'Kalıcılığı kontrol edin · Son iki ölçümde bağımsız başarı ölçütü karşılandı. Bir hafta sonra yeni bir materyalle tekrar gözleyin. Tamamlama kararını ekip versin.';
+  if(met(last))return 'Sürdürün · Son ölçümde ölçüt karşılandı. Başka bir gün bağımsız uygulamayı tekrar kontrol edin.';
+  if(run.length>=3&&run.slice(0,3).every(r=>!met(r))&&last.solo<=run[1].solo&&run[1].solo<=run[2].solo)return 'Desteği gözden geçirin · Üç ölçümde bağımsız doğru sayısı artmadı. Ön koşulu kontrol edin, görevi küçültün ve tek bir öğretim değişikliğini deneyin.';
+  if(last.help&&100*(last.solo+last.help)>=last.limit*last.trials)return 'İpucunu kademeli azaltın · Destekle ölçüte ulaşılıyor. Yanıt için bekleyin ve bağımsız denemeleri ayrı izleyin.';
+  return 'Sürdürün · Henüz iki ardışık başarı yok. Hata yapılan basamağı modelleyip aynı koşullarda yeniden ölçün.';
+}
+function krFollow(ctx){
+ const root=document.getElementById('krFollow');
+ if(!root)return;
+ root.hidden=ctx.pType!=='BEP'||!ctx.targets.length;root.replaceChildren();
+ if(root.hidden)return;
+ const el=(tag,txt='')=>{const e=document.createElement(tag);e.textContent=txt;return e};
+ const btn=(txt,fn)=>{const b=el('button',txt);b.type='button';b.className='btn';b.onclick=fn;return b};
+ root.append(el('summary','Hedef izleme · Ölçüm, grafik ve sonraki adım'));
+ const code=document.getElementById('bepCode').value.trim().toLocaleUpperCase('tr');
+ if(!code){root.append(el('p','İzleme için öğrenciye özgü bir kod girip taslağı yeniden oluşturun.'));return}
+ root.append(el('p',code+' · '+ctx.year+' · '+ctx.areaLabel),el('p','Yalnızca deneme sayısıyla ölçülebilen hedeflerde kullanın. Kayıtlar bu tarayıcıda kalır. Taslağı temizlemek ölçümleri silmez. Öğrenciler için ayrı kod kullanın.'));
+ const select=el('select');select.setAttribute('aria-label','İzlenecek hedef');select.style.width='100%';
+ ctx.targets.forEach((t,i)=>select.add(new Option((i+1)+'. '+t.name,i)));
+ const desc=el('p'),form=el('div'),history=el('div'),msg=el('p'),actions=el('div');
+ form.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px';
+ actions.className='actions';msg.setAttribute('role','status');
+ const field=(label,type,min,max)=>{
+   const wrap=el('label',label),node=el(type==='select'?'select':'input');
+   if(type!=='select'){node.type=type;node.min=min;node.max=max;node.required=true}
+   node.style.cssText='width:100%;box-sizing:border-box;min-height:42px';wrap.append(node);form.append(wrap);return node;
+ };
+ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+ const date=field('Gözlem tarihi','date','2000-01-01',today()),trials=field('Toplam fırsat','number',1,1000),solo=field('Bağımsız doğru','number',0,1000),help=field('İpucuyla doğru','number',0,1000),prompt=field('En yoğun ipucu','select'),limit=field('Bağımsız başarı ölçütü (%)','number',1,100);
+ for(const v of ['Yok','Sözel','Görsel','Model','Diğer'])prompt.add(new Option(v,v));
+ const target=()=>ctx.targets[+select.value];
+ const key=()=> 'kr-bep-monitor-v1:'+JSON.stringify([code,ctx.year,ctx.gradeVal,ctx.areaLabel,target().name,target().tag]);
+ let rows=[],raw=null;
+ const percent=r=>Math.round(1000*r.solo/r.trials)/10;
+ const status=el('p');status.setAttribute('role','status');
+ function refresh(){
+   history.replaceChildren();status.textContent=krNextStep(rows);
+   for(const r of rows.slice(-8)){
+     const bar=el('progress');bar.max=r.trials;bar.value=r.solo;bar.style.width='100%';bar.setAttribute('aria-label',r.date+' bağımsız doğru');
+     const line=el('div');line.style.marginBottom='8px';
+     line.append(el('span',r.date.split('-').reverse().join('.')+' · '+r.solo+'/'+r.trials+' bağımsız (%'+percent(r)+') · '+r.help+' ipucuyla · '+r.prompt+' · Ölçüt %'+r.limit),bar);
+     history.append(line);
+   }
+   if(rows.length>8)history.append(el('p','Son sekiz kayıt gösteriliyor. Excel tüm kayıtları içerir.'));
+ }
+ function read(){
+   desc.textContent=target().desc;rows=[];msg.textContent='';
+   try{
+    raw=localStorage.getItem(key());
+    const list=raw===null?[]:JSON.parse(raw);
+    if(!Array.isArray(list)||!list.every(krObservationOK))throw Error();
+    rows=list.sort((a,b)=>a.date.localeCompare(b.date));actions.hidden=false;
+   }catch{raw=undefined;msg.textContent='Kayıt okunamadı. Mevcut veriler korunuyor.'}
+   date.value=today();solo.value='';trials.value=rows.at(-1)?.trials||'';limit.value=rows.at(-1)?.limit||'';help.value='0';prompt.value='Yok';refresh();
+ }
+ function write(list){
+   if(raw===undefined||!root.isConnected||ctx!==lastCtx)return false;
+   try{
+    if(localStorage.getItem(key())!==raw){msg.textContent='Kayıt başka bir sekmede değişti. Taslağı yeniden açın.';return false}
+    const data=list.length?JSON.stringify(list):null;
+    if(data===null)localStorage.removeItem(key());else localStorage.setItem(key(),data);
+    if(localStorage.getItem(key())!==data)throw Error();
+    raw=data;rows=list;refresh();return true;
+   }catch{msg.textContent='Yerel kayıt yapılamadı. Tarayıcının depolama ayarını kontrol edin.';return false}
+ }
+ actions.append(btn('Ölçümü kaydet',()=>{
+   const r={date:date.value,trials:trials.valueAsNumber,solo:solo.valueAsNumber,help:help.valueAsNumber,prompt:prompt.value,limit:limit.valueAsNumber};
+   if(!krObservationOK(r)||r.date>today()){msg.textContent='Tarihi ve tam sayıları kontrol edin. Doğru yanıtların toplamı fırsatları aşamaz. Destekli doğru varsa ipucu seçin. Ölçüt %1–100 olmalı.';return}
+   if(rows.some(v=>v.date===r.date)&&!confirm('Bu hedef için aynı günün kaydı değiştirilsin mi?'))return;
+   if(write([...rows.filter(v=>v.date!==r.date),r].sort((a,b)=>a.date.localeCompare(b.date))))msg.textContent='Ölçüm kaydedildi.';
+ }),btn('İzlemeyi Excel’e aktar',()=>{
+   if(!rows.length||!window.KR_XLSX){msg.textContent='Ölçüm yok veya Excel aracı yüklenmedi.';return}
+   window.KR_XLSX.downloadWorkbook('BEP-Hedef-Izleme.xlsx',[{name:'Hedef izleme',rows:[['Öğrenci kodu',code],['Yıl',ctx.year],['Alan',ctx.areaLabel],['Hedef',target().name],['Tarih','Fırsat','Bağımsız doğru','İpucuyla doğru','İpucu','Bağımsız %','Ölçüt %'],...rows.map(r=>[r.date,r.trials,r.solo,r.help,r.prompt,percent(r),r.limit]),['Öneri',krNextStep(rows)]]}]);
+ }),btn('Bu hedefin ölçümlerini sil',()=>{
+   if(rows.length&&confirm(code+' · '+target().name+' için '+rows.length+' ölçüm silinsin mi?')&&write([]))read();
+ }));
+ select.onchange=read;root.append(select,desc,form,actions,msg,status,history);read();
+}
+
 function krSupportLine(score){
   return ['',
     'İlk çalışma · Beceriyi tek adıma indirin. Modelden sonra öğrencinin katıldığı adımı ve kullandığı desteği kaydedin.',
@@ -8778,6 +8871,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   outEl.innerHTML=lastHtml;
   outEl.hidden=false;
   const sec=document.getElementById('resultSec');
+  krFollow(lastCtx);
   sec.hidden=false;
   sec.scrollIntoView({behavior:'smooth',block:'start'});
   notify('Otomatik '+pType+' taslağı hazırlandı ('+gradeText+' · '+targets.length+' hedef).');
