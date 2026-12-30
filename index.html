@@ -322,59 +322,60 @@ header.nav .kr-guide-link{white-space:nowrap;font-size:13px}
 @media(max-width:960px){.teacherGrid{grid-template-columns:1fr;gap:9px}#krTeachers article>a:first-child{padding:12px 15px;gap:3px}#krTeachers span{padding-right:30px;margin:0 0 4px}#krTeachers article>a:nth-child(2){bottom:1px}#krTeachers strong{font-size:18px}}
 @media(min-width:961px) and (max-width:1080px){#krTeachers article>a:nth-child(2){font-size:12px}}
 </style><style id="kr-vibrant-cards">
-/* 3 Rol Kartı — Canlı, yüksek kontrastlı ve modern vitrin */
-.kr-role-strip > div{
-  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease !important;
-  box-shadow:0 8px 22px rgba(30,20,45,.07) !important;
+/* Hero 6 Kart + Geniş Atölye Şeridi (#neler-var.homeTools) — Canlı, dikkat çekici renk kodlu tasarım */
+#neler-var.homeTools > a{
+  border-radius:16px !important;
+  box-shadow:0 6px 18px rgba(30,20,45,.08) !important;
+  transition:transform .2s ease,box-shadow .2s ease !important;
 }
-.kr-role-strip > div:hover{
+#neler-var.homeTools > a:hover{
   transform:translateY(-3px);
-  box-shadow:0 14px 30px rgba(30,20,45,.13) !important;
+  box-shadow:0 14px 28px rgba(30,20,45,.15) !important;
 }
-.kr-role-strip > div:nth-child(1){
-  background:linear-gradient(155deg,#fff5fa 0%,#ffffff 62%,#fdf2f8 100%) !important;
-  border:1.5px solid #e9b9d3 !important;
-  border-top:5px solid #8c1d59 !important;
+#neler-var.homeTools > a:nth-child(1){background:linear-gradient(150deg,#fce7f3 0%,#fff 68%) !important;border:1.5px solid #f472b6 !important;border-top:5px solid #be185d !important}
+#neler-var.homeTools > a:nth-child(1) .toolBenefit{background:#be185d !important;color:#fff !important}
+#neler-var.homeTools > a:nth-child(2){background:linear-gradient(150deg,#dbeafe 0%,#fff 68%) !important;border:1.5px solid #60a5fa !important;border-top:5px solid #2563eb !important}
+#neler-var.homeTools > a:nth-child(2) .toolBenefit{background:#2563eb !important;color:#fff !important}
+#neler-var.homeTools > a:nth-child(3){background:linear-gradient(150deg,#ede9fe 0%,#fff 68%) !important;border:1.5px solid #a78bfa !important;border-top:5px solid #7c3aed !important}
+#neler-var.homeTools > a:nth-child(3) .toolBenefit{background:#7c3aed !important;color:#fff !important}
+#neler-var.homeTools > a:nth-child(4){background:linear-gradient(150deg,#d1fae5 0%,#fff 68%) !important;border:1.5px solid #34d399 !important;border-top:5px solid #059669 !important}
+#neler-var.homeTools > a:nth-child(4) .toolBenefit{background:#059669 !important;color:#fff !important}
+#neler-var.homeTools > a:nth-child(5){background:linear-gradient(150deg,#ffedd5 0%,#fff 68%) !important;border:1.5px solid #fb923c !important;border-top:5px solid #ea580c !important}
+#neler-var.homeTools > a:nth-child(5) .toolBenefit{background:#ea580c !important;color:#fff !important}
+#neler-var.homeTools > a:nth-child(6){background:linear-gradient(150deg,#cffafe 0%,#fff 68%) !important;border:1.5px solid #22d3ee !important;border-top:5px solid #0891b2 !important}
+#neler-var.homeTools > a:nth-child(6) .toolBenefit{background:#0891b2 !important;color:#fff !important}
+#neler-var.homeTools > a:nth-child(7){background:linear-gradient(120deg,#781c50 0%,#9d174d 55%,#be185d 100%) !important;border:1.5px solid #781c50 !important;color:#fff !important}
+#neler-var.homeTools > a:nth-child(7) strong,#neler-var.homeTools > a:nth-child(7) span{color:#fff !important}
+
+/* 3 Rol Kartı — Canlı, yüksek kontrastlı vitrin */
+.kr-role-strip > div{
+  transition:transform .2s ease,box-shadow .2s ease !important;
+  box-shadow:0 8px 22px rgba(30,20,45,.08) !important;
 }
-.kr-role-strip > div:nth-child(1) a:not([style*="margin-left"]){
-  background:#fce7f3 !important;color:#781c50 !important;border:1px solid #f3b8d6 !important;font-weight:700 !important;
-}
+.kr-role-strip > div:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(30,20,45,.14) !important}
+.kr-role-strip > div:nth-child(1){background:linear-gradient(155deg,#fce7f3 0%,#ffffff 65%) !important;border:1.5px solid #f472b6 !important;border-top:5px solid #8c1d59 !important}
+.kr-role-strip > div:nth-child(1) a:not([style*="margin-left"]){background:#fce7f3 !important;color:#781c50 !important;border:1px solid #f472b6 !important;font-weight:700 !important}
 .kr-role-strip > div:nth-child(1) a:not([style*="margin-left"]):hover{background:#8c1d59 !important;color:#fff !important}
-.kr-role-strip > div:nth-child(2){
-  background:linear-gradient(155deg,#eff6ff 0%,#ffffff 62%,#eef2ff 100%) !important;
-  border:1.5px solid #bfdbfe !important;
-  border-top:5px solid #1d4ed8 !important;
-}
-.kr-role-strip > div:nth-child(2) a:not([style*="margin-left"]){
-  background:#dbeafe !important;color:#1e40af !important;border:1px solid #93c5fd !important;font-weight:700 !important;
-}
+.kr-role-strip > div:nth-child(2){background:linear-gradient(155deg,#dbeafe 0%,#ffffff 65%) !important;border:1.5px solid #60a5fa !important;border-top:5px solid #1d4ed8 !important}
+.kr-role-strip > div:nth-child(2) a:not([style*="margin-left"]){background:#dbeafe !important;color:#1e40af !important;border:1px solid #60a5fa !important;font-weight:700 !important}
 .kr-role-strip > div:nth-child(2) a:not([style*="margin-left"]):hover{background:#1d4ed8 !important;color:#fff !important}
-.kr-role-strip > div:nth-child(3){
-  background:linear-gradient(155deg,#ecfdf5 0%,#ffffff 62%,#f0fdfa 100%) !important;
-  border:1.5px solid #a7f3d0 !important;
-  border-top:5px solid #059669 !important;
-}
-.kr-role-strip > div:nth-child(3) a:not([style*="margin-left"]){
-  background:#d1fae5 !important;color:#065f46 !important;border:1px solid #6ee7b7 !important;font-weight:700 !important;
-}
+.kr-role-strip > div:nth-child(3){background:linear-gradient(155deg,#d1fae5 0%,#ffffff 65%) !important;border:1.5px solid #34d399 !important;border-top:5px solid #059669 !important}
+.kr-role-strip > div:nth-child(3) a:not([style*="margin-left"]){background:#d1fae5 !important;color:#065f46 !important;border:1px solid #34d399 !important;font-weight:700 !important}
 .kr-role-strip > div:nth-child(3) a:not([style*="margin-left"]):hover{background:#059669 !important;color:#fff !important}
 
-/* Öne Çıkan Araçlar (6 Kart) — Renkli üst şerit, canlı zemin ve hover derinliği */
-.kr-featured-sec > div:nth-child(2) > a{
+/* Öne Çıkan Araçlar (6 Kart) — Canlı zemin, kalın renkli şerit ve hover derinliği */
+.kr-featured-sec > div:last-of-type > a{
   border-radius:16px !important;
-  box-shadow:0 6px 18px rgba(30,20,45,.07) !important;
-  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease !important;
+  box-shadow:0 6px 18px rgba(30,20,45,.08) !important;
+  transition:transform .2s ease,box-shadow .2s ease !important;
 }
-.kr-featured-sec > div:nth-child(2) > a:hover{
-  transform:translateY(-3px);
-  box-shadow:0 14px 28px rgba(30,20,45,.14) !important;
-}
-.kr-featured-sec > div:nth-child(2) > a:nth-child(1){background:linear-gradient(160deg,#ecfdf5 0%,#fff 70%) !important;border:1.5px solid #86efac !important;border-left:5px solid #059669 !important}
-.kr-featured-sec > div:nth-child(2) > a:nth-child(2){background:linear-gradient(160deg,#eef2ff 0%,#fff 70%) !important;border:1.5px solid #a5b4fc !important;border-left:5px solid #4f46e5 !important}
-.kr-featured-sec > div:nth-child(2) > a:nth-child(3){background:linear-gradient(160deg,#fff7ed 0%,#fff 70%) !important;border:1.5px solid #fdba74 !important;border-left:5px solid #ea580c !important}
-.kr-featured-sec > div:nth-child(2) > a:nth-child(4){background:linear-gradient(160deg,#fdf2f8 0%,#fff 70%) !important;border:1.5px solid #f9a8d4 !important;border-left:5px solid #be185d !important}
-.kr-featured-sec > div:nth-child(2) > a:nth-child(5){background:linear-gradient(160deg,#eff6ff 0%,#fff 70%) !important;border:1.5px solid #93c5fd !important;border-left:5px solid #2563eb !important}
-.kr-featured-sec > div:nth-child(2) > a:nth-child(6){background:linear-gradient(160deg,#f5f3ff 0%,#fff 70%) !important;border:1.5px solid #c4b5fd !important;border-left:5px solid #7c3aed !important}
+.kr-featured-sec > div:last-of-type > a:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(30,20,45,.15) !important}
+.kr-featured-sec > div:last-of-type > a:nth-child(1){background:linear-gradient(155deg,#d1fae5 0%,#fff 68%) !important;border:1.5px solid #34d399 !important;border-left:6px solid #059669 !important}
+.kr-featured-sec > div:last-of-type > a:nth-child(2){background:linear-gradient(155deg,#e0e7ff 0%,#fff 68%) !important;border:1.5px solid #818cf8 !important;border-left:6px solid #4f46e5 !important}
+.kr-featured-sec > div:last-of-type > a:nth-child(3){background:linear-gradient(155deg,#ffedd5 0%,#fff 68%) !important;border:1.5px solid #fb923c !important;border-left:6px solid #ea580c !important}
+.kr-featured-sec > div:last-of-type > a:nth-child(4){background:linear-gradient(155deg,#fce7f3 0%,#fff 68%) !important;border:1.5px solid #f472b6 !important;border-left:6px solid #be185d !important}
+.kr-featured-sec > div:last-of-type > a:nth-child(5){background:linear-gradient(155deg,#dbeafe 0%,#fff 68%) !important;border:1.5px solid #60a5fa !important;border-left:6px solid #2563eb !important}
+.kr-featured-sec > div:last-of-type > a:nth-child(6){background:linear-gradient(155deg,#ede9fe 0%,#fff 68%) !important;border:1.5px solid #a78bfa !important;border-left:6px solid #7c3aed !important}
 </style></head><body><a href="#icerik" class="skip">İçeriğe geç</a><header class="wrap nav"><a class="brand" href="/"><img alt="" src="logo.png" width="44" height="44" decoding="async"/><span>KapsaRota</span></a><nav aria-label="Ana menü" class="navlinks"><button type="button" hidden class="drawer-toggle" data-drawer-open aria-expanded="false" aria-controls="kr-drawer" aria-haspopup="dialog">☰ Menü</button><a class="drawer-fallback-item" href="bep-ve-ozel-egitim.html">BEP ve Özel Eğitim</a><a class="drawer-fallback-item" href="rehberlik-ve-tedbir.html">Rehberlik ve Tedbir</a><a class="drawer-fallback-item" href="sinav-ve-kocluk.html">Sınav ve Koçluk</a><a class="drawer-fallback-item" href="rehberler.html">Kaynak Merkezi</a><div class="kr-nav-actions"><a href="panel.html?v=53" aria-label="Giriş yap veya üye ol">Giriş yap / Üye ol</a><a class="kr-guide-link" href="rehber-hakkimizda.html">KapsaRota ne işe yarar?</a><div class="kr-quick-nav"><details class="kr-preference" name="kr-quick-menu"><summary>Tercih Sihirbazı</summary><div class="kr-preference-menu"><strong>LGS · Lise seçimi</strong><a href="tercih-sihirbazi.html#lgs">Sınavla alan liseler ve net senaryosu</a><a href="tercih-sihirbazi.html#lgs-obp">Yerel yerleştirme ve OBP</a><a href="tercih-sihirbazi.html#lgs-pansiyon">Pansiyonlu okul rehberi</a><strong>YKS · Üniversite seçimi</strong><a href="tercih-sihirbazi.html#yks">Bölüm ve üniversite eşleştirme</a></div></details><details class="kr-preference" name="kr-quick-menu"><summary>BEP ve Özel Eğitim</summary><div class="kr-preference-menu"><strong>BEP, ZEP ve Özel Eğitim</strong><a href="bep-pro.html">BEP PRO · Öğrenci gelişim merkezi</a><a href="otomatik-bep-olusturucu.html">Ücretsiz BEP hazırlama ve ZEP oluşturma</a><a href="kaba-degerlendirme-ve-bop.html">Kaba Değerlendirme (KDF), BÖP &amp; Destek Odası</a><a href="bep-ve-ozel-egitim.html">Tüm BEP ve Özel Eğitim bölümü</a><a href="yeni-calismalarimiz.html#kutuphane">BEP &amp; Tedbir Vaka Bankası</a><a href="yeni-calismalarimiz.html#uyarlama">Tanıya Göre Uyarlama &amp; ZEP Sihirbazı</a><a href="zep-ozel-yetenekliler.html">ZEP, BİLSEM ve Özel Yetenekliler</a><a href="rehber-bep.html">BEP hazırlama rehberi</a><a href="bep-dosyasi-ornekleri.html">BEP dosyası örnekleri</a><a href="bep-sinavi-hazirlama.html">BEP sınavı hazırlama</a><a href="bep-toplanti-tutanaklari.html">BEP toplantı tutanakları</a><a href="bep-donem-sonu-paketi.html">BEP dönem sonu paketi</a><a href="rehber-ozel-egitim.html">Özel eğitim materyalleri</a></div></details><details class="kr-preference" name="kr-quick-menu"><summary>Rehberlik</summary><div class="kr-preference-menu"><strong>Rehberlik ve Yeni Araçlar</strong><a href="rehberlik-ve-egitim-atolyeleri.html">Rehberlik ve eğitim atölyeleri</a><a href="risk-haritasi.html">PDF Okuyuculu Sınıf Bazlı Risk Haritası</a><a href="veli-brosurleri-ve-sunumlar.html">Veli seminerleri ve A4 broşürler</a><a href="zumre-ve-sok-tutanaklari.html">Zümre ve ŞÖK Toplantı Tutanakları</a><a href="rehberlik-ve-tedbir.html">Tüm Rehberlik ve Tedbir bölümü</a><a href="yeni-calismalarimiz.html#takvim">BEP ve Rehberlik Yıllık Takvimi</a><a href="yeni-calismalarimiz.html#veliye-ne-desem">“Veliye Ne Desem?” Görüşme Kartları</a><a href="standart-dosya-kodlari-160.html">Sade Dosya Kodları (160) ve Şablonlar</a><a href="rehber-pdr-dokumanlari.html">Rehberlik evrakları</a><a href="pdr-toplanti-ve-mevzuat.html#rpd">RPD komisyonu toplantı tutanakları</a><a href="sinif-rehberlik-dosyasi-evraklari.html">Sınıf rehberlik dosyası</a><a href="uygulama-kutuphanesi.html#yerel-hedef">Yerel hedef çalışmaları ve 81 il</a><a href="uygulama-kutuphanesi.html#kazanim">Kazanım etkinlikleri</a><a href="uygulama-kutuphanesi.html#moduler-pano">Pano Örnekleri</a><a href="pdr-toplanti-ve-mevzuat.html#disiplin">Disiplin görüşü örnekleri</a><a href="pdr-toplanti-ve-mevzuat.html#mevzuat">PDR mevzuatı</a><a href="risk-haritasi.html">PDF Okuyuculu Risk Haritası</a><a href="bugun-ne-okusam.html">Bir Kitap · Bir Film (Bugün Ne Okusam?)</a></div></details><details class="kr-preference" name="kr-quick-menu"><summary>Danışmanlık ve Eğitim Tedbiri</summary><div class="kr-preference-menu"><strong>Danışmanlık ve Eğitim Tedbiri</strong><a href="danismanlik-tedbiri-formlari.html">5395 Tedbir Formları (Plan ve rapor taslakları · Word)</a><a href="yeni-calismalarimiz.html#kutuphane">Adım Adım Tedbir Vaka Örnekleri (Word)</a><a href="rehber-danismanlik-tedbiri.html">Danışmanlık tedbiri rehberi</a><a href="danismanlik-tedbiri-oturum-planlari.html">Danışmanlık oturumları ve izleme formları</a><a href="rehber-egitim-tedbiri.html">Eğitim tedbiri rehberi</a><a href="tedbir-v13.html">Danışmanlık tedbiri plan aracı · Üyelikli</a><a href="egitim-tedbiri.html">Eğitim tedbiri plan aracı · Üyelikli</a></div></details><details class="kr-preference" name="kr-quick-menu"><summary>Eğitim Koçluğu</summary><div class="kr-preference-menu"><strong>Sınav ve Eğitim Koçluğu</strong><a href="profesyonel-egitim-koclugu.html">Profesyonel Eğitim Koçluğu &amp; Ders Programı Planı</a><a href="veli-giris.html">Veli girişi · Deneme ve yazılılar</a><a href="sinav-ve-kocluk.html">Tüm Sınav ve Koçluk bölümü</a><a href="rehber-egitim-koclugu.html">Eğitim koçluğu rehberi</a><a href="lgs-yks-calisma-programi-pdf.html">2026–2027 LGS &amp; YKS Çalışma Programı (PDF/Word)</a><a href="calisma-programi-olustur.html">Çalışma programı oluştur</a><a href="deneme-analizi-araci.html">LGS deneme analizi</a><a href="deneme-analizi-nasil-yapilir.html">Deneme analizi nasıl yapılır?</a><a href="lgs-haftalik-calisma-programi.html">LGS haftalık çalışma programı</a><a href="lgs-net-hesaplama.html">LGS net hesaplama</a><a href="uygulama-kutuphanesi.html#lgs-konu">LGS konu takibi</a><a href="uygulama-kutuphanesi.html#lgs-sunum">LGS veli sunumu</a><a href="kocluk.html">Eğitim koçluğu paneli · Üyelikli</a></div></details></div></div></nav></header><dialog class="kr-drawer" id="kr-drawer" aria-labelledby="kr-drawer-title"><div class="drawer-heading"><h2 id="kr-drawer-title">KapsaRota menüsü</h2><button type="button" class="drawer-close" data-drawer-close>Kapat</button></div><p class="menu-hint">Çalışma alanları ve yeni kaynaklar</p><nav aria-label="Yan menü"><a href="bep-ve-ozel-egitim.html">BEP ve Özel Eğitim</a><a href="rehberlik-ve-tedbir.html">Rehberlik ve Tedbir</a><a href="egitim-sureclerinin-guvenligi-2026-15.html">2026/15 Eğitim Süreçlerinin Güvenliği Paketi</a><a href="belgeler-ve-araclar.html">Belgeler ve Araçlar</a><a href="pdr-ogrenci-merkezi.html">Sınıf Listesi &amp; 360° PDR Takip Merkezi</a><a href="sinav-ve-kocluk.html">Sınav ve Koçluk</a><a href="rehberler.html">Kaynak Merkezi</a><a href="profesyonel-egitim-koclugu.html">Profesyonel Eğitim Koçluğu Stüdyosu</a><a href="veli-giris.html">Veli girişi · Deneme ve yazılılar</a><a href="tercih-sihirbazi.html">LGS ve YKS Tercih Sihirbazı</a><a href="uygulama-kutuphanesi.html#lgs-konu">LGS konu takibi</a><a href="uygulama-kutuphanesi.html#lgs-sunum">LGS veli sunumu</a><a href="uygulama-kutuphanesi.html#kazanim">Kazanım etkinlikleri</a><a href="uygulama-kutuphanesi.html#yerel-hedef">81 il ve yerel hedef çalışmaları</a><a href="uygulama-kutuphanesi.html#moduler-pano">Pano Örnekleri</a><a href="bugun-ne-okusam.html">Bir Kitap · Bir Film (Bugün Ne Okusam?)</a><a href="rotaai.html">RotaAI</a><a href="rehber-hakkimizda.html">KapsaRota ne işe yarar?</a></nav></dialog><main id="icerik"><section class="hero new-hero" id="kr-home"><div class="wrap"><h1>Okul rehberliği ve özel eğitim araçları</h1>
 <div id="kr-search" role="search" aria-label="KapsaRota araçları">
 <label for="kr-find">Hangi aracı veya belgeyi arıyorsunuz?</label>
