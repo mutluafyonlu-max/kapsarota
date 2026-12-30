@@ -130,7 +130,17 @@
       </div>
     </section>
 
-    <section class="kpi-grid" id="kpiGrid"></section>
+    <style>@media print{#kisisel{display:none!important}}</style><section id="kisisel" class="card"><h2>Kendi çalışma planını hazırla</h2><p>Yukarıdaki DOC seçeneği genel çizelge içindir. Kişisel planını kaydetmek için oluşturduğun planın sonundaki Yazdır / PDF düğmesini kullan.</p><p>Bu bölümdeki ölçümler yalnızca bu tarayıcıda, seçili düzey için saklanır. Ortak cihazda kişisel bilgi girme. Koçla çalışıyorsan <a href="profesyonel-egitim-koclugu.html?panel=koc">koçluk dosyasında</a> Konu ve sömestr sekmesini kullan.</p>
+<label>Çalışma alanı <select id="krCycleMode"><option value="LGS">8. sınıf · LGS</option><option value="ARA">Ara sınıflar · okul dersleri</option><option value="TYT">YKS · TYT, AYT ve YDT</option></select></label>
+<div id="krCycleHost"></div><a href="https://www.meb.gov.tr/2026-2027-egitim-ogretim-yili-takvimi-aciklandi/haber/41057/trtr">MEB çalışma takvimi</a></section>
+<script src="kr-study-cycle.js?v=1"></script><script>
+(()=>{const sel=document.getElementById('krCycleMode'),host=document.getElementById('krCycleHost');
+sel.onchange=()=>{host.replaceChildren();KRStudyCycle.mount(host,null,sel.value)};
+sel.onchange();
+document.querySelectorAll('#gradePills .gpill').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.g==='lgs8'?'LGS':b.dataset.g==='yks12'?'TYT':'ARA';if(m!==sel.value){sel.value=m;sel.onchange()}}));
+})();</script>
+<h2>Alternatif genel program · Sınıf düzeyine göre örnek çizelge</h2>
+<section class="kpi-grid" id="kpiGrid"></section>
 
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
@@ -230,11 +240,11 @@
       },
       lgs8: {
         label: '8. Sınıf (LGS Özel Kampı)',
-        dailyHours: '4,5 – 5,5 Saat',
-        dailyQ: '140–180 Soru + 3 Deneme',
+        dailyHours: '45–90 dakika',
+        dailyQ: 'Kısa test ve yanlış analizi',
         reading: '25 Paragraf + 20 dk Kitap',
-        examNote: '1. Dönem %100 Konu Kapatma + Süreli Deneme',
-        advice: 'LGS’de 1. dönem konuları sınavın yaklaşık %55–60’ını oluşturur! Bu 15 günlük kampın tek amacı: 1. dönemden tek bir eksik konu bırakmamak, yanlış defterini temizlemek ve 2. döneme yüksek net ortalamasıyla girmektir.',
+        examNote: 'Öncelikli konular ve tekrar',
+        advice: 'Son denemeden iki soru seç. Önce hatanın nedenini belirle, sonra benzerini çöz. Yazılı hedefinde cevabını gerekçeli yaz. Süreyi ve soru sayısını enerjine göre azaltabilirsin.',
         subjects: {
           'Matematik (LGS 1. Dönem)': ['Çarpanlar ve Katlar (EBOB-EKOK)', 'Üslü İfadeler ve Bilimsel Gösterim', 'Kareköklü İfadeler ve Gerçek Sayılar', 'Veri Analizi (Daire-Sütun-Çizgi Grafiği)', 'Basit Olayların Olma Olasılığı', 'Cebirsel İfadeler ve Özdeşlikler'],
           'Fen Bilimleri (LGS 1. Dönem)': ['Mevsimler ve İklim', 'DNA ve Genetik Kod (Kalıtım-Mutasyon-Biyoteknoloji)', 'Basınç (Katı, Sıvı, Gaz Basıncı)', 'Madde ve Endüstri (Periyodik Sistem, Fiziksel/Kimyasal Değişim, Asit-Baz)'],
@@ -272,7 +282,7 @@
         dailyQ: '120–150 Soru',
         reading: '25 Paragraf + 20 Problem',
         examNote: '11. Sınıf 1. Dönem Tamamlama + TYT İlk 5 Konu',
-        advice: '11. sınıf konuları AYT’nin %50’sidir! Sömestr tatilinde hem 11. sınıf 1. dönemini eksiksiz kapatın hem de TYT Matematik (Problemler) ve Türkçe (Paragraf) kampını başlatın.',
+        advice: 'Sömestr tatilinde hem 11. sınıf 1. dönemini eksiksiz kapatın hem de TYT Matematik (Problemler) ve Türkçe (Paragraf) kampını başlatın.',
         subjects: {
           '11. Sınıf Matematik (AYT Temeli)': ['Trigonometri (Tam Tekrar + Bol Soru)', 'Analitik Geometri (Nokta ve Doğru)', 'Fonksiyonlarda Uygulamalar ve Parabol'],
           'TYT Başlangıç Paketi': ['TYT Türkçe: Paragraf ve Dil Bilgisi Temeli', 'TYT Matematik: Temel Kavramlar, Sayı-Kesir-Yaş Problemleri', 'TYT Geometri: Üçgenler Tekrarı'],
@@ -290,7 +300,7 @@
         dailyQ: '180–240 Soru + 4 Deneme',
         reading: '30 Paragraf + 25 Problem',
         examNote: 'TYT Konu Kapatma + AYT 1. Dönem Tamamlama',
-        advice: 'YKS’de sömestr kampı oyunun kaderini değiştiren 15 gündür! Sabahları mutlaka TYT deneme/rutin (Paragraf + Problem + Geometri), öğleden sonra AYT 1. dönem konu kapatma, akşamları branş denemesi ve yanlış analizi yapın.',
+        advice: 'Sabahları mutlaka TYT deneme/rutin (Paragraf + Problem + Geometri), öğleden sonra AYT 1. dönem konu kapatma, akşamları branş denemesi ve yanlış analizi yapın.',
         subjectsByTrack: {
           say: {
             'TYT Tamamlama': ['TYT Türkçe: Paragraf + Ses/Yazım/Noktalama', 'TYT Mat: Tüm Problemler & Fonksiyon-Polinom-Olasılık', 'TYT Geometri: Üçgenler + Çokgenler/Dörtgenler', 'TYT Fen & Sosyal: Hızlı Branş Denemesi + Eksik Not'],
