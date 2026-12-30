@@ -500,7 +500,7 @@
         <p>Acil işaretli, orta veya yüksek düzeydeki kayıtlar ve değerlendirme bekleyen gözlemler. Tarihsiz eski sınıflamaları ayrıca inceleyin.</p>
       </section>
       <div class="tabs" id="classTabs"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><label>Rapor ayı <input type="month" id="classPeriod"></label><button class="btn sm sec" type="button" id="classDownload">Seçili sınıfın gelişim raporu · Word</button><button class="btn sm sec" type="button" id="krRegister">Aylık bireysel görüşme çizelgesi · Word</button></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><label>Rapor ayı <input type="month" id="classPeriod"></label><button class="btn sm sec" type="button" id="classDownload">Seçili sınıfın gelişim raporu · Word</button><button class="btn sm sec" type="button" id="krRegister">Aylık bireysel görüşme çizelgesi · Word</button><button class="btn sm sec" type="button" id="krAnnual">Yıl sonu ve e-Rehberlik özeti</button></div><div id="krAnnualView"></div>
 
       <div class="filters">
         <input type="search" id="searchInput" class="input grow" placeholder="Kod, örnek no, şube veya etiket ara..."  aria-label="Kod, örnek no, şube veya etiket ara..." />
@@ -1004,6 +1004,7 @@
     function validAlias(code){return window.KRStudentCode.valid(code);}
     function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(!s.reviewedAt&&s.riskFactors?.length));}
     function renderAll() {
+      $('krAnnualView').replaceChildren();
       const students = appState.students || [];
       const classes = Array.from(new Set(students.map(s => s.className))).sort();
       $('kpiStudents').textContent = students.length;
@@ -1410,7 +1411,38 @@
     }
     $('classPeriod').value=dayTR().slice(0,7);
     $('classDownload').onclick=exportClass;
+    function annualStats(students,group,month){
+      const year=Number(month.slice(0,4))-(Number(month.slice(5))<7?1:0);
+      const months=Array.from({length:12},(_,i)=>String(year+(i>=6?1:0))+'-'+String((i+6)%12+1).padStart(2,'0'));
+      const grouped=months.map(k=>registerRows(students,group,k)),all=grouped.flat();
+      const types=['Öğrenci','Veli','Öğretmen'];
+      const counts=rows=>types.map(t=>rows.filter(r=>r[4]===t).length);
+      const summary=rows=>counts(rows).join(' / ')+' / '+rows.length;
+      const lines=['Dönem · Temmuz '+year+' – Haziran '+(year+1),'Şube · '+(group==='ALL'?'Tüm sınıflar':group),
+       'Bireysel görüşmeler · Öğrenci / Veli / Öğretmen / Toplam',...months.map((m,i)=>m+' · '+summary(grouped[i])),'Toplam · '+summary(all)];
+      for(const [idx,title] of [[5,'Konu alanı'],[6,'Çalışma türü'],[3,'Öğrenci cinsiyeti']]){
+        const countsByKey=new Map();
+        for(const row of all)countsByKey.set(row[idx],(countsByKey.get(row[idx])||0)+1);
+        lines.push(title+' · Görüşme sayısı');
+        for(const [key,n] of countsByKey)lines.push((key==='—'?'Belirtilmedi':key)+' · '+n);
+      }
+      lines.push('Kapsam · Yalnız kayıtlı bireysel görüşmeler sayılır. Aynı öğrenciyle yapılan farklı görüşmeler ayrı sayılır. Grup, şube, ev ziyareti ve telefon kayıtları kapsam dışıdır.','Kontrol · Boş alanları ve aylık toplamları kurum kayıtlarıyla karşılaştırın.','Düzenleyen ve imza · …………………………');
+      return {year,lines,total:all.length};
+    }
+    function showAnnual(){
+      const month=$('classPeriod').value,host=$('krAnnualView');
+      host.replaceChildren();if(!month)return toast('Önce rapor ayını seçin.');
+      const group=selectedClass,stats=annualStats(appState.students,group,month);
+      const heading=document.createElement('strong');
+      heading.textContent=stats.year+'–'+(stats.year+1)+' · '+stats.total+' bireysel görüşme';host.append(heading);
+      const note=document.createElement('p');note.textContent='e-Rehberlik için kontrol özeti. Otomatik veri gönderilmez. Dönem, seçtiğiniz rapor ayına göre belirlenir.';host.append(note);
+      const area=document.createElement('textarea');area.rows=10;area.style.width='100%';area.readOnly=true;area.value=stats.lines.join('\n');area.setAttribute('aria-label','Yıl sonu görüşme istatistikleri');
+      host.append(area,quickBtn('Word indir',()=>downloadDocx('Gorusmeler-Yil-'+stats.year+'.docx','Yıl sonu rehberlik raporu · Bireysel görüşmeler',stats.lines)),quickBtn('Özeti kopyala',async()=>{
+        try{await navigator.clipboard.writeText(area.value);note.textContent='Özet kopyalandı.'}catch{area.select();note.textContent='Özeti elle kopyalayabilirsiniz.'}
+      }),quickBtn('Kapat',()=>host.replaceChildren()));
+    }
     $('krRegister').onclick=exportRegister;
+    $('krAnnual').onclick=showAnnual;$('classPeriod').addEventListener('change',()=>$('krAnnualView').replaceChildren());
     $('krMonth').onchange=()=>{if($('kr-month').getAttribute('aria-pressed')==='true')$('kr-month').click()};
     $('mtType').onchange=()=>{
       const type=$('mtType').value,isAdult=adultType(type);
