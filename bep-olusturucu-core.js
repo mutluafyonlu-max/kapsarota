@@ -8335,10 +8335,10 @@ function renderSkills(){
     row.innerHTML='<div class="skill-text"><span class="skill-tag" style="background:#eef0ff;color:#251d5c;margin-right:6px">'+code+'</span><span class="skill-tag">'+item[0]+'</span><strong>'+(i+1)+'. '+item[1]+'</strong><span>'+item[2]+'</span></div><div class="score-btns" role="group" aria-label="'+item[1]+' puanı">'+[1,2,3,4,5].map(n=>'<button type="button" class="sc-btn" data-i="'+i+'" data-v="'+n+'" aria-pressed="'+(sc===n?'true':'false')+'">'+n+'</button>').join('')+'</div>';
     const ref=window.KR_TYMM?.reference?.(gradeEl.value,areaEl.value,item[1]);
     if(ref){
-      const a=document.createElement('a');a.href=ref.url;a.target='_blank';a.rel='noopener';a.textContent=ref.code+(ref.relation==='related'?' · İlgili MEB çıktısı ↗':' · MEB kaynağı ↗');
+      const a=document.createElement('a');a.href=ref.url;a.target='_blank';a.rel='noopener';a.textContent='İlgili program kaynağı ↗';
       if(ref.relation==='related'){
         const note=document.createElement('small');
-        note.textContent='Yerel hedef · '+ref.scope+' · '+(ref.url.startsWith('https://mufredat.meb.gov.tr/')?'MEB':'TYMM')+' programı s. '+ref.url.split('#page=')[1];
+        note.textContent='Yerel hedef · '+ref.scope+' · Kaynak bağlantısı doğrudan kazanım eşleşmesini doğrulamaz.';
         note.style.display='block';
         row.querySelector('.skill-text').append(note);
       }
@@ -8446,7 +8446,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   items.forEach((it,i)=>{
     const sc=scores[i]||0;
     const mapped=window.KR_TYMM?.reference?.(g,areaLabel,it[1]);
-    const tCode=mapped?.relation==='related'?'İlgili çıktı '+mapped.code+' · '+mapped.scope:makeTymmCode(g, areaLabel, i, it[0], it[1]);
+    const tCode=makeTymmCode(g, areaLabel, i, it[0], it[1]);
     if(!sc) return;
     measured.push({code:tCode,name:it[1],score:sc,weeks:Number(reviewWeeks[i])||0,selected:!!selectedTargets[i]});
     if(sc===5) strengths.push('['+tCode+'] '+it[1]+' (Puan: '+sc+'/5)');
