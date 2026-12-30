@@ -574,7 +574,89 @@
         </div>
       </div>
     </section>
-  </main>
+  
+<section id="kr9KaleMiniOyun" style="max-width:1080px;margin:20px auto;padding:22px;border-radius:20px;background:linear-gradient(155deg,#eef2ff,#ffffff 60%,#fdf4f8);border:1.5px solid #c7d2fe;box-shadow:0 10px 28px rgba(30,27,75,.08);color:#1e293b">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+    <div>
+      <span style="display:inline-block;padding:4px 11px;border-radius:999px;background:#e0e7ff;color:#3730a3;font-size:12px;font-weight:800">🦉 ROTA BAYKUŞ · ÜYELİKSİZ &amp; REKLAMSIZ</span>
+      <h2 style="margin:6px 0 4px;font-size:21px;color:#1e1b4b">🎮 İlk 4 Mini Zekâ Oyununu Birlikte Çözün (3 Can · İpuçlu)</h2>
+      <p style="margin:0;font-size:13.5px;color:#475569">İlk denemede bulamazsan Rota Baykuş sana ipucu verir! Adaptif zorluk: 3 doğruda seviye artar, 2 yanlışta yumuşakça iner.</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;font-weight:800;font-size:14px">
+      <span id="krMiniLives" style="background:#fff1f2;color:#be123c;padding:6px 12px;border-radius:999px;border:1px solid #fecdd3">❤️❤️❤️</span>
+      <span id="krMiniScore" style="background:#dcfce7;color:#166534;padding:6px 12px;border-radius:999px;border:1px solid #86efac">Çözülen: 0 / 4</span>
+    </div>
+  </div>
+  <div id="krMiniTabs" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"></div>
+  <div id="krMiniStage" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:18px"></div>
+
+  <hr style="border:none;border-top:1px solid #e2e8f0;margin:22px 0 18px">
+  <h3 style="margin:0 0 6px;font-size:18px;color:#1e1b4b">🏰 9 Beceri, 9 Rota Kalesi (7–12 Yaş Bilişsel Müfredat)</h3>
+  <p style="margin:0 0 12px;font-size:13.2px;color:#475569">Bir beceri kalesine dokunun, çocuğunuzun o alanda ne geliştirdiğini görün:</p>
+  <div id="kr9KaleBar" style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px"></div>
+  <div id="kr9KaleDetail" style="background:#fff;border:1.5px solid #ddd6fe;border-left:5px solid #4f46e5;border-radius:12px;padding:13px 15px;font-size:13.5px;color:#334155"></div>
+  <p style="margin:12px 0 0;font-size:12px;color:#64748b"><em>Şeffaflık Notu: KapsaRota BİLSEM Stüdyo reklamsız bir düşünme becerileri çalışma alanıdır; MEB veya BİLSEM ile resmî bir bağı yoktur ve sınav garantisi vermez.</em></p>
+</section>
+<script>
+(function(){
+  const GAMES = [
+    { id:'katman', lbl:'🧱 Katman İnşa (Mantık)', q:'Her adımda şekle 1 yeni katman ekleniyor: [ ● ] → [ ●■ ] → [ ●■▲ ] → [ ? ] — Sıradaki adım hangisidir?', opts:['●■▲◆','●■▲','■▲●','●●■'], ans:0, hint:'🦉 Baykuş İpucu: İlk 3 şekil aynı sırayla kalır, sağına sadece 1 yeni şekil (◆) eklenir!' },
+    { id:'dondur', lbl:'🔄 Döndür Bul (Görsel)', q:'Saat 12 yönünü gösteren bir ok (⬆️) saat yönünde 90° döndürülürse hangi yönü gösterir?', opts:['⬅️ (Saat 9)','➡️ (Saat 3)','⬇️ (Saat 6)','⬆️ (Saat 12)'], ans:1, hint:'🦉 Baykuş İpucu: Saat yelkovanı 12’den sağa doğru 3’e gider!' },
+    { id:'tarif',  lbl:'💬 Tarife Göre Bul (Sözel)', q:'“Kırmızı değil, köşeleri var ama 3 köşeli değil.” — Bu tarife uyan şekil hangisidir?', opts:['🔴 Kırmızı Daire','🔺 Mavi Üçgen','🟦 Mavi Kare','🟥 Kırmızı Kare'], ans:2, hint:'🦉 Baykuş İpucu: Kırmızıları ele, üçgeni de ele — geriye sadece Mavi Kare kalır!' },
+    { id:'golge',  lbl:'👀 Gölge Eşleştir (Dikkat)', q:'Üstünde 2 yıldız, altında 1 daire bulunan kartın birebir aynı gölgesi hangisidir?', opts:['★ ★ / ●','★ / ● ●','★ ● / ★','● ● / ★'], ans:0, hint:'🦉 Baykuş İpucu: Üst satırda 2 yıldız (★ ★), alt satırda 1 daire (●) olmalı!' }
+  ];
+  const KALELER = [
+    ['🎯 Dikkat','Küçük görsel ayrıntıları hızla fark etme, seçici odaklanma ve görsel tarama becerisi.'],
+    ['🧭 Görsel-Uzamsal','Şekilleri zihinde döndürme, 3 boyutlu küp sayma, ayna simetrisi ve parça-bütün ilişkisi.'],
+    ['🧩 Mantık','Matris tamamlama, kural keşfetme, tümdengelim ve çok adımlı akıl yürütme.'],
+    ['💬 Sözel Akıl','Benzeşim (analoji), tarife göre bulma, sözel sınıflama ve anlam ilişkisi kurma.'],
+    ['🔢 Sayısal Akıl','Sayı örüntüleri, görsel nicelik tahmini, basit denklem ve ritmik ilişki keşfi.'],
+    ['🧠 Çalışma Belleği','3 saniyelik görsel hafıza, sıralı bilgi tutma ve geri çağırma kapasitesi.'],
+    ['⚡ İşlem Hızı','Zaman baskısı altında sakin kalarak hızlı ve hatasız görsel karar verme.'],
+    ['🤝 Sosyal Zekâ','Duygu tanıma, bakış açısı alma ve günlük sosyal durumlarda uygun çözüm üretme.'],
+    ['🔀 Bilişsel Esneklik','Değişen kurallara hızla uyum sağlama (Stroop / Ters Komut) ve farklı çözüm yolları deneme.']
+  ];
+  let active=0, lives=3, solved=new Set();
+  const tabs=document.getElementById('krMiniTabs'), stage=document.getElementById('krMiniStage');
+  function renderGame(){
+    const g=GAMES[active];
+    document.getElementById('krMiniLives').textContent='❤️'.repeat(Math.max(0,lives))+(lives<=0?' (Yenileniyor!)':'');
+    document.getElementById('krMiniScore').textContent='Çözülen: '+solved.size+' / 4';
+    tabs.innerHTML=GAMES.map((x,i)=>'<button type="button" data-i="'+i+'" style="padding:8px 13px;border-radius:10px;border:1.5px solid '+(i===active?'#4f46e5':'#cbd5e1')+';background:'+(i===active?'#4f46e5':'#fff')+';color:'+(i===active?'#fff':'#1e293b')+';font-weight:700;font-size:13px;cursor:pointer">'+x.lbl+(solved.has(x.id)?' ✅':'')+'</button>').join('');
+    tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{active=Number(b.dataset.i);renderGame();});
+    stage.innerHTML='<div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:12px">'+g.q+'</div>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px">'
+      +g.opts.map((o,i)=>'<button type="button" class="kr-mopt" data-o="'+i+'" style="padding:12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#f8fafc;font-weight:700;font-size:14.5px;cursor:pointer">'+o+'</button>').join('')
+      +'</div><div id="krMiniFb" style="margin-top:12px;font-size:13.5px;font-weight:700"></div>';
+    stage.querySelectorAll('.kr-mopt').forEach(btn=>btn.onclick=()=>{
+      const o=Number(btn.dataset.o), fb=document.getElementById('krMiniFb');
+      if(o===g.ans){
+        solved.add(g.id);
+        btn.style.background='#dcfce7'; btn.style.borderColor='#16a34a';
+        fb.style.color='#166534'; fb.textContent='🎉 Harika! Doğru buldun! Diğer mini oyuna geçebilirsin.';
+        document.getElementById('krMiniScore').textContent='Çözülen: '+solved.size+' / 4';
+        renderGame();
+      } else {
+        lives=Math.max(0,lives-1);
+        btn.style.background='#fee2e2'; btn.style.borderColor='#dc2626';
+        fb.style.color='#b45309'; fb.textContent=g.hint;
+        if(lives===0){ setTimeout(()=>{lives=3;renderGame();},1600); }
+        document.getElementById('krMiniLives').textContent='❤️'.repeat(lives);
+      }
+    });
+  }
+  renderGame();
+
+  const kbar=document.getElementById('kr9KaleBar'), kdet=document.getElementById('kr9KaleDetail');
+  function renderKale(idx){
+    kbar.innerHTML=KALELER.map((k,i)=>'<button type="button" data-i="'+i+'" style="padding:6px 11px;border-radius:999px;border:1.5px solid '+(i===idx?'#4f46e5':'#cbd5e1')+';background:'+(i===idx?'#4f46e5':'#fff')+';color:'+(i===idx?'#fff':'#334155')+';font-weight:700;font-size:12.5px;cursor:pointer">'+k[0]+'</button>').join('');
+    kbar.querySelectorAll('button').forEach(b=>b.onclick=()=>renderKale(Number(b.dataset.i)));
+    kdet.innerHTML='<strong>'+KALELER[idx][0]+':</strong> '+KALELER[idx][1];
+  }
+  renderKale(0);
+})();
+</script>
+</main>
 
   <script>
     (function () {
