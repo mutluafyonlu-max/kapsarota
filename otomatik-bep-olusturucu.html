@@ -703,9 +703,118 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
       <label class="field">Sorumlu Kişi / Birim
         <input type="text" id="bepResp" value="Uygulayan: sınıf/branş öğretmeni; izleyen: BEP biriminin belirlediği kişi; veli katkısı: ayrı kararla" maxlength="90" required>
       </label>
-      <label class="field">Özel Materyal (İsteğe Bağlı)
+      <label class="field">Öğretim ve Değerlendirme Materyali (ÖEHY Md. 20/1-c)
         <input type="text" id="bepMat" value="" maxlength="100" placeholder="Boş bırakılırsa hedefe göre önerilir">
       </label>
+      <div id="krOzelEgitimEtkinlikKutusu" style="grid-column:1/-1;margin-top:8px;padding:14px 16px;border-radius:14px;background:#fdf7fa;border:1px solid #e6c6d8">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <strong style="color:#6c1744;font-size:14.5px">🧩 Özel Eğitim Etkinlik Önerileri (Seçili Tanıya Göre Öğretmen Fikir Kutusu)</strong>
+          <span style="font-size:12px;color:#6c5764">Tıklayıp materyal/etkinlik alanına ekleyebilirsiniz</span>
+        </div>
+        <div id="krEtkinlikListe" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px"></div>
+      </div>
+      <script>
+      (function(){
+        const POOL = {
+          disleksi: [
+            'Renkli hece şeritleriyle sesli-sessiz harf eşleştirme kartları',
+            'Parmak takip cetveli ve 14 pt disleksi dostu metinle eşli okuma',
+            '3 dakikalık tekrarlı okuma grafiği (dakikada doğru kelime takibi)',
+            'Sesli hikâye dinleyip 5N1K görsel kartlarını sıralama'
+          ],
+          disgrafi: [
+            'Üçgen kalem tutacağı ve geniş aralıklı kılavuz çizgili defter çalışması',
+            'Kum tepsisi / kabartmalı harf şablonuyla harf yönü pekiştirme',
+            'Kısa cümle tamamlama ve görsel destekli dikte kartları',
+            'Klavye veya sözlü anlatım destekli alternatif yazma görevi'
+          ],
+          diskalkuli: [
+            'Onluk taban blokları ve renkli boncuklarla somut toplama-çıkarma',
+            'Sayı doğrusu üzerinde ileri-geri sıçrama (ritmik sayma) oyunu',
+            'Görsel problem kartları: verileri boyama ve işlem seçme şablonu',
+            'Günlük yaşam market/para üstü rol canlandırma etkinliği'
+          ],
+          dehb: [
+            '10 dakikalık görsel zamanlayıcı (Kum saati/Pomodoro) + mikro mola',
+            '3 adımlı görsel görev listesi (yap-işaretle-ödül puanı)',
+            'Hareketli istasyon kartları: sınıf içi kısa görevlerle dikkat tazeleme',
+            'Sadeleştirilmiş, tek sayfada en fazla 4 soru içeren çalışma yaprağı'
+          ],
+          osb: [
+            'Görsel günlük akış şeması (Önce-Sonra kartları) ile ders geçişi',
+            'Sosyal öykü kartları: sıra bekleme, yardım isteme ve oyun kuralları',
+            'Duyusal mola köşesi ve ilgi alanına (tren/hayvan/sayı) dayalı pekiştireç',
+            'Eşleme-gruplama kutuları (TEACCH yapılandırılmış masa etkinliği)'
+          ],
+          zihinsel: [
+            'Gerçek nesnelerle birebir eşleme ve öz-bakım/günlük yaşam beceri kartları',
+            'Büyük puntolu, tek yönergeli ve bol görselli adım adım çalışma yaprağı',
+            'Model olma → birlikte yapma → ipucuyla yapma → bağımsız yapma zinciri',
+            'Oyun hamuru, mandal ve boncuk dizme ile ince motor + kavram çalışması'
+          ],
+          gorme: [
+            'Büyük puntolu (18-24 pt) yüksek kontrastlı veya Braille kabartmalı kartlar',
+            'Dokunsal harita, kabartmalı geometrik şekiller ve sesli kitap desteği',
+            'Sınıf içi sabit eşya düzeni ve sözlü betimleme ile yönelim etkinliği',
+            'Ekran okuyucu / sesli kayıt ile ödev ve değerlendirme uyarlaması'
+          ],
+          isitme: [
+            'Görsel kavram haritası, dudak okuma için ön sıra yerleşimi ve jest desteği',
+            'Resimli kelime-cümle eşleştirme ve alt yazılı video materyali',
+            'Yazılı yönerge kartları ve akran not paylaşımı',
+            'İşitsel ayırt etme ve ritim/titreşim destekli dil etkinliği'
+          ],
+          zep: [
+            'Açık uçlu SCAMPER ve “Ya şöyle olsaydı?” yaratıcı problem çözme kartları',
+            'Disiplinler arası mini araştırma projesi ve sunum/poster tasarımı',
+            'Zekâ oyunları, örüntü/matris kurma ve akran mentorluğu görevi',
+            'Üst düzey analiz-sentez (Bloom) soruları ve bağımsız deney günlüğü'
+          ],
+          genel: [
+            'Görsel destekli adım adım görev kartları ve somut materyal kullanımı',
+            'Kısa süreli, tek yönergeli ve anında olumlu dönütlü mini etkinlikler',
+            'Eşli akran çalışması ve çoklu duyuya hitap eden (görsel-işitsel-dokunsal) oyunlar',
+            'Öğrencinin güçlü yönüne dayalı seçmeli görev ve gelişim çizelgesi'
+          ]
+        };
+        function pickKey(txt){
+          const s=(txt||'').toLowerCase();
+          if(s.includes('disleksi')) return 'disleksi';
+          if(s.includes('disgrafi')) return 'disgrafi';
+          if(s.includes('diskalkuli')) return 'diskalkuli';
+          if(s.includes('dehb')||s.includes('dikkat')) return 'dehb';
+          if(s.includes('otizm')||s.includes('osb')) return 'osb';
+          if(s.includes('zihinsel')) return 'zihinsel';
+          if(s.includes('görme')||s.includes('braille')) return 'gorme';
+          if(s.includes('işitme')) return 'isitme';
+          if(s.includes('özel yetenek')||s.includes('zep')||s.includes('bilsem')) return 'zep';
+          return 'genel';
+        }
+        function render(){
+          const sel=document.getElementById('bepDiag');
+          const box=document.getElementById('krEtkinlikListe');
+          const mat=document.getElementById('bepMat');
+          if(!box) return;
+          const label=sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '';
+          const items=POOL[pickKey(label)] || POOL.genel;
+          box.innerHTML=items.map(it=>'<button type="button" style="text-align:left;padding:9px 11px;border-radius:10px;border:1px solid #e2c6d5;background:#fff;color:#2b2030;font-size:12.8px;line-height:1.4;cursor:pointer">+ '+it+'</button>').join('');
+          box.querySelectorAll('button').forEach((btn,idx)=>{
+            btn.addEventListener('click',()=>{
+              if(!mat) return;
+              const val=items[idx];
+              mat.value=mat.value ? (mat.value.includes(val)?mat.value:mat.value+', '+val) : val;
+              btn.style.background='#eefaf2'; btn.style.borderColor='#6cc08a';
+            });
+          });
+        }
+        document.addEventListener('DOMContentLoaded',()=>{
+          render();
+          const sel=document.getElementById('bepDiag');
+          if(sel) sel.addEventListener('change',render);
+        });
+        setTimeout(render, 400);
+      })();
+      </script>
       <label class="field">Destek Eğitim Hizmeti (MEB Md. 20)
         <input type="text" id="bepSupportSvc" value="BEP geliştirme birimince belirlenecek" maxlength="180">
       </label>
