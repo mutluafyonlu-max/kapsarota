@@ -871,6 +871,25 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
         </div>
       </div>
       <div style="margin-top:8px"><input type="search" id="rosterSearch" placeholder="Klasörde öğrenci kodu, sınıf veya ders ara (ör. ÖĞR-04, 5. Sınıf, MTAL, Matematik)..." style="width:100%;max-width:440px;padding:6px 10px;border:1px solid #d8c5d2;border-radius:8px;font:13px inherit;color:#2b2030;background:#fff"></div>
+      <details id="krBatch" style="margin-top:14px;background:#f0f8f7;border-radius:12px;padding:14px;font-size:14px;color:#154545">
+        <summary style="cursor:pointer;font-weight:750">Sınıf belgelerini toplu hazırla · Word / ZIP</summary>
+        <p>Öğrenci listesini yükleyin veya kayıtlı BEP klasörünü kullanın. Her öğrencinin puan ve hedeflerini önce Kaydet / Güncelle ile saklayın. Şube eşleştirmesi öğrenci koduyla yapılır.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px">
+          <label>Kaynak veya şube<select id="krClass" style="width:100%"></select></label>
+          <label>Eğitim yılı<input id="krYear" type="text" maxlength="15" style="width:100%"></label>
+          <label>Başlangıç<input id="krFrom" type="date" style="width:100%"></label>
+          <label>Bitiş<input id="krTo" type="date" style="width:100%"></label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0">
+          <label><input style="width:auto" id="krDoc-plan" type="checkbox" checked> BEP taslağı</label>
+          <label><input style="width:auto" id="krDoc-report" type="checkbox" checked> Dönem raporu</label>
+          <label><input style="width:auto" id="krDoc-family" type="checkbox" checked> Veli karnesi</label>
+        </div>
+        <p>Her ders kaydı ayrı klasöre alınır. Ölçüm yoksa yalnızca BEP taslağı hazırlanır. Arşiv şifresizdir. Veliye sadece kendi öğrencisinin karnesini iletin.</p>
+        <button type="button" class="btn" id="krCheck">Listeyi kontrol et</button>
+        <p role="status" id="krBatchState"></p><div id="krMatchesBatch" style="max-height:340px;overflow:auto"></div>
+        <button type="button" class="btn primary" id="krPack" disabled>İşaretli belgeleri ZIP olarak indir</button>
+      </details>
       <div id="rosterList" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;font-size:13px;color:#5d4e63">Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Kaydet / Güncelle"ye basın (50 öğrenciye kadar yerel saklanır).</div>
     </div>
 
@@ -977,7 +996,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 
 <script src="kr-tymm-codes.js?v=20261230-local"></script>
 <script src="bep-dosya-ekleri.js?v=3"></script>
-<script src="bep-olusturucu-core.js?v=donem10074"></script>
+<script src="bep-olusturucu-core.js?v=sinif10074"></script>
 <script id="kr-assistant-loader">
 (()=>{
  const start=()=>{
