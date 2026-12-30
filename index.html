@@ -376,6 +376,79 @@ header.nav .kr-guide-link{white-space:nowrap;font-size:13px}
 .kr-featured-sec > div:last-of-type > a:nth-child(4){background:linear-gradient(155deg,#fce7f3 0%,#fff 68%) !important;border:1.5px solid #f472b6 !important;border-left:6px solid #be185d !important}
 .kr-featured-sec > div:last-of-type > a:nth-child(5){background:linear-gradient(155deg,#dbeafe 0%,#fff 68%) !important;border:1.5px solid #60a5fa !important;border-left:6px solid #2563eb !important}
 .kr-featured-sec > div:last-of-type > a:nth-child(6){background:linear-gradient(155deg,#ede9fe 0%,#fff 68%) !important;border:1.5px solid #a78bfa !important;border-left:6px solid #7c3aed !important}
+
+/* Üst Menü Açılır Listeleri (.kr-preference-menu) — Modern, kompakt, profesyonel SaaS görünümü */
+.kr-quick-nav .kr-preference summary{
+  border-radius:999px !important;
+  font-weight:700 !important;
+  transition:background .15s,border-color .15s,transform .15s,box-shadow .15s !important;
+}
+.kr-quick-nav .kr-preference summary:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(120,28,80,.14);
+}
+.kr-quick-nav .kr-preference[open] summary{
+  background:#781c50 !important;
+  color:#fff !important;
+  border-color:#781c50 !important;
+  box-shadow:0 6px 16px rgba(120,28,80,.24);
+}
+.kr-quick-nav .kr-preference-menu{
+  background:#ffffff !important;
+  border:1.5px solid #e4cddb !important;
+  border-top:4px solid #781c50 !important;
+  border-radius:16px !important;
+  padding:12px !important;
+  min-width:310px !important;
+  max-height:min(70vh,460px) !important;
+  overflow-y:auto !important;
+  box-shadow:0 20px 48px rgba(36,15,34,.2) !important;
+  scrollbar-width:thin;
+  scrollbar-color:#d8b4cb transparent;
+  display:grid !important;
+  gap:3px !important;
+}
+.kr-quick-nav .kr-preference-menu strong{
+  display:block !important;
+  font-size:11.5px !important;
+  letter-spacing:.04em !important;
+  text-transform:uppercase !important;
+  color:#781c50 !important;
+  background:#fdf2f8 !important;
+  padding:6px 10px !important;
+  border-radius:8px !important;
+  margin:4px 0 4px !important;
+}
+.kr-quick-nav .kr-preference-menu a{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  min-height:34px !important;
+  padding:6px 10px !important;
+  border-radius:9px !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  color:#2b2030 !important;
+  line-height:1.3 !important;
+  transition:background .15s,color .15s,transform .15s !important;
+}
+.kr-quick-nav .kr-preference-menu a::after{
+  content:"›";
+  font-size:15px;
+  color:#c084a8;
+  margin-left:8px;
+  transition:transform .15s,color .15s;
+}
+.kr-quick-nav .kr-preference-menu a:hover{
+  background:#fdf2f8 !important;
+  color:#781c50 !important;
+  transform:translateX(3px);
+  text-decoration:none !important;
+}
+.kr-quick-nav .kr-preference-menu a:hover::after{
+  color:#781c50;
+  transform:translateX(2px);
+}
 </style></head><body><a href="#icerik" class="skip">İçeriğe geç</a><header class="wrap nav"><a class="brand" href="/"><img alt="" src="logo.png" width="44" height="44" decoding="async"/><span>KapsaRota</span></a><nav aria-label="Ana menü" class="navlinks"><button type="button" hidden class="drawer-toggle" data-drawer-open aria-expanded="false" aria-controls="kr-drawer" aria-haspopup="dialog">☰ Menü</button><a class="drawer-fallback-item" href="bep-ve-ozel-egitim.html">BEP ve Özel Eğitim</a><a class="drawer-fallback-item" href="rehberlik-ve-tedbir.html">Rehberlik ve Tedbir</a><a class="drawer-fallback-item" href="sinav-ve-kocluk.html">Sınav ve Koçluk</a><a class="drawer-fallback-item" href="rehberler.html">Kaynak Merkezi</a><div class="kr-nav-actions"><a href="panel.html?v=53" aria-label="Giriş yap veya üye ol">Giriş yap / Üye ol</a><a class="kr-guide-link" href="rehber-hakkimizda.html">KapsaRota ne işe yarar?</a><div class="kr-quick-nav"><details class="kr-preference" name="kr-quick-menu"><summary>Tercih Sihirbazı</summary><div class="kr-preference-menu"><strong>LGS · Lise seçimi</strong><a href="tercih-sihirbazi.html#lgs">Sınavla alan liseler ve net senaryosu</a><a href="tercih-sihirbazi.html#lgs-obp">Yerel yerleştirme ve OBP</a><a href="tercih-sihirbazi.html#lgs-pansiyon">Pansiyonlu okul rehberi</a><strong>YKS · Üniversite seçimi</strong><a href="tercih-sihirbazi.html#yks">Bölüm ve üniversite eşleştirme</a></div></details><details class="kr-preference" name="kr-quick-menu"><summary>BEP ve Özel Eğitim</summary><div class="kr-preference-menu"><strong>BEP, ZEP ve Özel Eğitim</strong><a href="bep-pro.html">BEP PRO · Öğrenci gelişim merkezi</a><a href="otomatik-bep-olusturucu.html">Ücretsiz BEP hazırlama ve ZEP oluşturma</a><a href="kaba-degerlendirme-ve-bop.html">Kaba Değerlendirme (KDF), BÖP &amp; Destek Odası</a><a href="bep-ve-ozel-egitim.html">Tüm BEP ve Özel Eğitim bölümü</a><a href="yeni-calismalarimiz.html#kutuphane">BEP &amp; Tedbir Vaka Bankası</a><a href="yeni-calismalarimiz.html#uyarlama">Tanıya Göre Uyarlama &amp; ZEP Sihirbazı</a><a href="zep-ozel-yetenekliler.html">ZEP, BİLSEM ve Özel Yetenekliler</a><a href="rehber-bep.html">BEP hazırlama rehberi</a><a href="bep-dosyasi-ornekleri.html">BEP dosyası örnekleri</a><a href="bep-sinavi-hazirlama.html">BEP sınavı hazırlama</a><a href="bep-toplanti-tutanaklari.html">BEP toplantı tutanakları</a><a href="bep-donem-sonu-paketi.html">BEP dönem sonu paketi</a><a href="rehber-ozel-egitim.html">Özel eğitim materyalleri</a></div></details><details class="kr-preference" name="kr-quick-menu"><summary>Rehberlik</summary><div class="kr-preference-menu"><strong>Rehberlik ve Yeni Araçlar</strong><a href="rehberlik-ve-egitim-atolyeleri.html">Rehberlik ve eğitim atölyeleri</a><a href="risk-haritasi.html">PDF Okuyuculu Sınıf Bazlı Risk Haritası</a><a href="veli-brosurleri-ve-sunumlar.html">Veli seminerleri ve A4 broşürler</a><a href="zumre-ve-sok-tutanaklari.html">Zümre ve ŞÖK Toplantı Tutanakları</a><a href="rehberlik-ve-tedbir.html">Tüm Rehberlik ve Tedbir bölümü</a><a href="yeni-calismalarimiz.html#takvim">BEP ve Rehberlik Yıllık Takvimi</a><a href="yeni-calismalarimiz.html#veliye-ne-desem">“Veliye Ne Desem?” Görüşme Kartları</a><a href="standart-dosya-kodlari-160.html">Sade Dosya Kodları (160) ve Şablonlar</a><a href="rehber-pdr-dokumanlari.html">Rehberlik evrakları</a><a href="pdr-toplanti-ve-mevzuat.html#rpd">RPD komisyonu toplantı tutanakları</a><a href="sinif-rehberlik-dosyasi-evraklari.html">Sınıf rehberlik dosyası</a><a href="uygulama-kutuphanesi.html#yerel-hedef">Yerel hedef çalışmaları ve 81 il</a><a href="uygulama-kutuphanesi.html#kazanim">Kazanım etkinlikleri</a><a href="uygulama-kutuphanesi.html#moduler-pano">Pano Örnekleri</a><a href="pdr-toplanti-ve-mevzuat.html#disiplin">Disiplin görüşü örnekleri</a><a href="pdr-toplanti-ve-mevzuat.html#mevzuat">PDR mevzuatı</a><a href="risk-haritasi.html">PDF Okuyuculu Risk Haritası</a><a href="bugun-ne-okusam.html">Bir Kitap · Bir Film (Bugün Ne Okusam?)</a></div></details><details class="kr-preference" name="kr-quick-menu"><summary>Danışmanlık ve Eğitim Tedbiri</summary><div class="kr-preference-menu"><strong>Danışmanlık ve Eğitim Tedbiri</strong><a href="danismanlik-tedbiri-formlari.html">5395 Tedbir Formları (Plan ve rapor taslakları · Word)</a><a href="yeni-calismalarimiz.html#kutuphane">Adım Adım Tedbir Vaka Örnekleri (Word)</a><a href="rehber-danismanlik-tedbiri.html">Danışmanlık tedbiri rehberi</a><a href="danismanlik-tedbiri-oturum-planlari.html">Danışmanlık oturumları ve izleme formları</a><a href="rehber-egitim-tedbiri.html">Eğitim tedbiri rehberi</a><a href="tedbir-v13.html">Danışmanlık tedbiri plan aracı · Üyelikli</a><a href="egitim-tedbiri.html">Eğitim tedbiri plan aracı · Üyelikli</a></div></details><details class="kr-preference" name="kr-quick-menu"><summary>Eğitim Koçluğu</summary><div class="kr-preference-menu"><strong>Sınav ve Eğitim Koçluğu</strong><a href="profesyonel-egitim-koclugu.html">Profesyonel Eğitim Koçluğu &amp; Ders Programı Planı</a><a href="veli-giris.html">Veli girişi · Deneme ve yazılılar</a><a href="sinav-ve-kocluk.html">Tüm Sınav ve Koçluk bölümü</a><a href="rehber-egitim-koclugu.html">Eğitim koçluğu rehberi</a><a href="lgs-yks-calisma-programi-pdf.html">2026–2027 LGS &amp; YKS Çalışma Programı (PDF/Word)</a><a href="calisma-programi-olustur.html">Çalışma programı oluştur</a><a href="deneme-analizi-araci.html">LGS deneme analizi</a><a href="deneme-analizi-nasil-yapilir.html">Deneme analizi nasıl yapılır?</a><a href="lgs-haftalik-calisma-programi.html">LGS haftalık çalışma programı</a><a href="lgs-net-hesaplama.html">LGS net hesaplama</a><a href="uygulama-kutuphanesi.html#lgs-konu">LGS konu takibi</a><a href="uygulama-kutuphanesi.html#lgs-sunum">LGS veli sunumu</a><a href="kocluk.html">Eğitim koçluğu paneli · Üyelikli</a></div></details></div></div></nav></header><dialog class="kr-drawer" id="kr-drawer" aria-labelledby="kr-drawer-title"><div class="drawer-heading"><h2 id="kr-drawer-title">KapsaRota menüsü</h2><button type="button" class="drawer-close" data-drawer-close>Kapat</button></div><p class="menu-hint">Çalışma alanları ve yeni kaynaklar</p><nav aria-label="Yan menü"><a href="bep-ve-ozel-egitim.html">BEP ve Özel Eğitim</a><a href="rehberlik-ve-tedbir.html">Rehberlik ve Tedbir</a><a href="egitim-sureclerinin-guvenligi-2026-15.html">2026/15 Eğitim Süreçlerinin Güvenliği Paketi</a><a href="belgeler-ve-araclar.html">Belgeler ve Araçlar</a><a href="pdr-ogrenci-merkezi.html">Sınıf Listesi &amp; 360° PDR Takip Merkezi</a><a href="sinav-ve-kocluk.html">Sınav ve Koçluk</a><a href="rehberler.html">Kaynak Merkezi</a><a href="profesyonel-egitim-koclugu.html">Profesyonel Eğitim Koçluğu Stüdyosu</a><a href="veli-giris.html">Veli girişi · Deneme ve yazılılar</a><a href="tercih-sihirbazi.html">LGS ve YKS Tercih Sihirbazı</a><a href="uygulama-kutuphanesi.html#lgs-konu">LGS konu takibi</a><a href="uygulama-kutuphanesi.html#lgs-sunum">LGS veli sunumu</a><a href="uygulama-kutuphanesi.html#kazanim">Kazanım etkinlikleri</a><a href="uygulama-kutuphanesi.html#yerel-hedef">81 il ve yerel hedef çalışmaları</a><a href="uygulama-kutuphanesi.html#moduler-pano">Pano Örnekleri</a><a href="bugun-ne-okusam.html">Bir Kitap · Bir Film (Bugün Ne Okusam?)</a><a href="rotaai.html">RotaAI</a><a href="rehber-hakkimizda.html">KapsaRota ne işe yarar?</a></nav></dialog><main id="icerik"><section class="hero new-hero" id="kr-home"><div class="wrap"><h1>Okul rehberliği ve özel eğitim araçları</h1>
 <div id="kr-search" role="search" aria-label="KapsaRota araçları">
 <label for="kr-find">Hangi aracı veya belgeyi arıyorsunuz?</label>
