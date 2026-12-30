@@ -47,6 +47,21 @@ function rank(list,goal){
   return {...r,priority:score==null?g:g==null?score:score*(1-weight)+g*weight};
  }).sort((a,b)=>(a.priority??101)-(b.priority??101));
 }
+function subjectMethod(item,school,level){
+ const subject=item.subject||'';
+ const pairs=[
+  [/Matematik/,['Soruda verilenleri yaz. Bir örneği tüm işlem basamaklarını gerekçelendirerek çöz.','Önce tahmin et. İşlemi yap, sonucu yerine koyarak ya da ters işlemle denetle.']],
+  [/Türkçe|Edebiyat/,['Bir metnin ana düşüncesini yaz. Metinden iki ifadeyle cevabını destekle.','Soru kökündeki sınırlayıcı sözcüğü işaretle. İki şık arasında kalırsan metinden kanıt ara.']],
+  [/Fen|Fizik|Kimya|Biyoloji/,['Bir kavramı şekil veya tabloyla açıkla. Bir örnek ve bir karşı örnek ver.','Grafik ya da deney sorusunda değişen ve sabit kalanları ayır. Sonucu önce kendin tahmin et.']],
+  [/İngilizce|Yabancı dil/,['Üç sözcüğü yeni birer cümlede kullan. Kitabı kapatıp cümleleri tekrar yaz.','Kısa bir metinde bağlamdan anlam çıkar. Cevabını destekleyen ifadeyi bul.']],
+  [/İnkılap|Tarih|Sosyal/,['Bir olayın nedenini, gelişimini ve sonucunu üç cümleyle açıkla.','Kaynak metinde açıkça verilen bilgiyle kendi yorumunu ayır. İki seçeneği kanıtla ele.']],
+  [/Coğrafya/,['Bir harita veya grafikte iki yeri karşılaştır ve farkın nedenini yaz.','Haritada ölçek ve işaretleri kontrol et. Çıkarımını iki veriyle doğrula.']],
+  [/Din|Felsefe/,['İki yakın kavramı ayır. Her biri için günlük yaşamdan örnek yaz.','Paragraftaki temel düşünceyi bul. Örnekle kavramı eşleştirip diğer seçeneği neden elediğini açıkla.']]
+ ];
+ const pair=pairs.find(([pattern])=>pattern.test(subject));
+ if(!pair)return '';
+ return (level===0?'Bir örnekten yardım al. ':level===2?'Kaynağı kapat. ':'')+pair[1][school?0:1];
+}
 function build(list,goal,start,minutes){
  const pool=rank(list,goal).slice(0,4);
  if(!pool.length)return [];
@@ -54,18 +69,25 @@ function build(list,goal,start,minutes){
   const date=shift(start,i);
   if(i===5||i===6)return {date,rest:true};
   const j=i>6?i-2:i;
-  const item=pool[[0,1,0,2,1,0,3,2,1,0][j]%pool.length];
+  const rotation=[
+   [],[0,0,0,0,0,0,0,0,0,0],[0,1,0,1,0,1,0,1,0,0],
+   [0,1,2,0,1,0,2,1,2,0],[0,1,2,3,0,1,2,3,1,0]
+  ];
+  const item=pool[rotation[pool.length][j]];
   const score=item.priority,level=score==null||score<50?0:score<80?1:2;
   const school=goal==='school'||(goal==='both'&&j%2===1);
   const method=school?'Notları kapat. Bir açık uçlu soruya gerekçeli cevap yaz, defterinle karşılaştır.':
     level===2?'Kısa bir süre tut. Zor soruyu işaretleyip geri dön.':'Sorudaki verileri çizimle göster, sonra bir benzerini dene.';
   const action=j===0?'Ön kontrol için beş kısa soru çöz. Yanlış ve boşlarını ayır.':
     j===9?'İlk konudan beş yeni soru çöz. İlk günle karşılaştır. Tekrar tarihini belirle.':
-    j===4?'Haftanın iki yanlışını çözüme bakmadan yeniden dene.':strategies[level][j%2];
+    j===4?'Haftanın iki yanlışını çözüme bakmadan yeniden dene.':
+    j===5?'Kısa testle başla. Önceki çalışmada kullandığın yöntemi hatırlamaya çalış.':
+    j===7?'Bir arkadaşına anlatır gibi çözüm basamaklarını sırala. Atladığın adımı bul.':
+    j===8?'Eski bir yanlışa benzer yeni bir soru yaz. Çözümünü gerekçelendir.':strategies[level][j%2];
   const block=Math.floor(minutes/3);
   const younger=item.mode==='ARA'&&Number(item.level)<=7;
   const technique=younger&&school?'Ders kitabından bir soru seç. Cevabını önce sesli anlat, sonra üç cümleyle yaz.':method;
-  return {date,minutes,title:item.name,action,method:technique,check:'Bir hatanın nedenini yaz. Doğru ve toplam sayını konu takibine işle.',block};
+  return {date,minutes,title:item.name,action,method:(j%3===0||j===5||j===7)?(subjectMethod(item,school,level)||technique):technique,check:'Bir hatanın nedenini yaz. Doğru ve toplam sayını konu takibine işle.',block};
  });
 }
 function mount(root,a,initial='LGS'){
@@ -77,6 +99,14 @@ function mount(root,a,initial='LGS'){
  let data;
  try{data=a?a.s.topicCycles?.[track]:JSON.parse(localStorage.getItem(localKey))}catch{}
  data=data||{items:[],goal:track==='ARA'?'school':'both',minutes:track==='ARA'?30:60,start:'2027-01-25',plan:[]};
+ // Keep the last active plan in the original fields for existing profiles.
+ function switchLevel(next){
+  if(data.planLevel===next)return;
+  const plans=data.byLevel??={};
+  if(data.planLevel)plans[data.planLevel]={plan:data.plan,caption:data.caption,goal:data.goal,start:data.start,minutes:data.minutes};
+  Object.assign(data,{plan:[],caption:'',goal:'school',start:'2027-01-25',minutes:30},plans[next]||{},{planLevel:next});
+  delete plans[next];
+ }
  const box=el('section',null,'krstudy');root.append(box);
  box.innerHTML=`<style>
  .krstudy{background:#fff;color:#193146;border:1px solid #d5e4e7;border-radius:18px;padding:clamp(12px,2vw,22px);margin:16px auto;font:15px/1.5 system-ui;overflow-wrap:anywhere}
@@ -102,13 +132,19 @@ function mount(root,a,initial='LGS'){
  const mode=field(grid,'Düzey',modes.map(m=>[m==='ARA'?'Ara sınıf':m,m]));
  if(!a&&modes.includes(initial))mode.value=initial;
  const levelChoice=field(grid,'Ara sınıf',[5,6,7,9,10,11].map(n=>[n+'. sınıf',n]));
+ if(mode.value==='ARA'){
+  levelChoice.value=data.planLevel||'5';
+  switchLevel(levelChoice.value);
+ }
  levelChoice.parentElement.hidden=mode.value!=='ARA';
  levelChoice.parentElement.style.display=mode.value==='ARA'?'grid':'none';
  const subject=field(grid,'Ders',[]),topic=field(grid,'Konu',[]),custom=field(grid,'Kendi konum (isteğe bağlı)');custom.maxLength=48;
  const ok=field(grid,'Doğru',null,'number'),total=field(grid,'Toplam soru',null,'number'),grade=field(grid,'Son yazılı / 100',null,'number');
  for(const n of [ok,total,grade]){n.min=n===total?1:0;n.max=n===grade?100:250;n.step=n===grade?'0.01':'1'}
  const status=field(grid,'Çalışma durumu',['Yeni','Çalışıyorum','Tekrar gerekli','Pekişti']);
- function clear(){custom.value=ok.value=total.value=grade.value='';status.selectedIndex=0}
+ const fresh=field(grid,'Aynı sonucu yeni test say',null,'checkbox');
+ fresh.style.width='22px';fresh.style.minHeight='22px';
+ function clear(){fresh.checked=false;custom.value=ok.value=total.value=grade.value='';status.selectedIndex=0}
  function topics(){clear();topic.replaceChildren();for(const v of banks[mode.value][subject.value].split('|'))topic.add(new Option(v,v))}
  function subjects(){subject.replaceChildren();for(const v of Object.keys(banks[mode.value]))subject.add(new Option(v,v));topics()}
  mode.onchange=subjects;subject.onchange=topics;topic.onchange=clear;subjects();
@@ -137,6 +173,13 @@ function mount(root,a,initial='LGS'){
    const card=el('article'),pct=rate(r);
    const diff=pct!=null&&r.before!=null?' · Önceki ölçüme göre '+Math.round(pct-r.before)+' yüzde puan':'';
    card.append(el('strong',r.name),el('p',r.status+(pct==null?'':' · '+r.ok+'/'+r.total+' doğru · %'+Math.round(pct))+diff+(r.grade==null?'':' · Yazılı '+r.grade)+(r.due?' · Tekrar '+fmt(r.due):'')));
+   if(r.history?.length){
+    const history=el('details');
+    history.append(el('summary','Son ölçümler · '+r.history.length+' kayıt'));
+    for(const x of r.history.slice().reverse())history.append(el('p',(x.date?fmt(x.date):'Önceki ölçüm')+' · '+x.ok+'/'+x.total+' doğru · %'+Math.round(rate(x))));
+    card.append(history);
+   }
+   if(r.due&&r.due<=iso())card.append(el('p','Bugün tekrar et · Önce çözüme bakmadan iki eski soruyu dene. Sonra yeni sorulardaki sonucunu kaydet.'));
    card.append(btn('Ölçümü güncelle',()=>{
     mode.value=r.mode;levelChoice.value=r.level||'5';subjects();subject.value=r.subject;topics();topic.value=r.topic;custom.value=r.custom;ok.value=r.ok??'';total.value=r.total??'';grade.value=r.grade??'';status.value=r.status;ok.focus();
    }),btn('Listeden çıkar',()=>{if(confirm('Bu konu ve ölçümü listeden çıkarılsın mı? Mevcut plan değişmez.')){data.items=data.items.filter(t=>t.name!==r.name);save();renderRows()}}));
@@ -151,13 +194,22 @@ function mount(root,a,initial='LGS'){
   const r={name,level:levelChoice.value,mode:mode.value,subject:subject.value,topic:topic.value,custom:custom.value.trim(),status:status.value,
     ok:ok.value===''?old?.ok??null:+ok.value,total:total.value===''?old?.total??null:+total.value,grade:grade.value===''?old?.grade??null:+grade.value};
   const pct=rate(r);
-  r.before=old&&ok.value!==''?rate(old):old?.before;
-  r.due=shift(iso(),pct==null?2:pct<50?1:pct<80?3:7);
+  const measured=ok.value!==''&&(!old||old.ok!==r.ok||old.total!==r.total||fresh.checked);
+  r.before=measured&&old?rate(old):old?.before;
+  r.history=(old?.history||[]).slice(-5);
+  if(measured){
+   if(old&&rate(old)!=null&&!r.history.length)r.history.push({date:'',ok:old.ok,total:old.total});
+   r.history.push({date:iso(),ok:r.ok,total:r.total});
+  }
+  r.due=measured||!old?shift(iso(),pct==null?2:pct<50?1:pct<80?3:7):old.due;
   data.items=[r,...data.items.filter(t=>t.name!==name)];
-  if(save())msg.textContent='Konu kaydedildi. Güncel ölçümleri kullanmak için planı yeniden oluştur.';
+  if(save())msg.textContent='Konu kaydedildi. İstersen yalnız ikinci haftayı güncelleyebilirsin.';
   renderRows();clear();
  };
- levelChoice.onchange=()=>{clear();renderRows();renderPlan()};
+ levelChoice.onchange=()=>{
+  switchLevel(levelChoice.value);clear();goal.value=data.goal;start.value=data.start;duration.value=data.minutes;
+  msg.textContent=notice.textContent='';explain();renderRows();renderPlan();
+ };
  const guide=el('article');box.append(guide);
  function explain(){
   guide.textContent=goal.value==='school'?'Yazılı hedefi · Son kâğıdında puan kaybettiğin iki soruyu seç. İşlem adımlarını ve gerekçeyi yaz. Ders kitabındaki örnekle karşılaştır. Öğretmenine “Tam puan için hangi adım eksik?” diye sor.':
@@ -168,6 +220,24 @@ function mount(root,a,initial='LGS'){
   plan.replaceChildren();if(!data.plan.length)return;
   if(mode.value==='ARA'&&data.planLevel!==levelChoice.value){plan.append(el('p','Kayıtlı çizelge '+data.planLevel+'. sınıfa ait. Yeni plan oluşturursan önceki çizelge değişir.'));return}
   plan.append(el('h3','Sömestr çalışma çizelgem'),el('p',data.caption+(a?' · Görevleri aktardıktan sonra ilerlemeyi Bu hafta sekmesinde izle.':' · Çalışılan gün '+data.plan.filter(t=>t.done).length+'/10')));
+  const refreshMsg=el('p');refreshMsg.setAttribute('role','status');
+  plan.append(btn('Yalnız ikinci haftayı güncelle',()=>{
+   const selected=eligible();
+   if(!selected.length){refreshMsg.textContent='Güncellemek için tekrar edilecek bir konu seç.';return}
+   const next=build(selected,data.goal,data.start,data.minutes);
+   const changes=[];
+   for(let i=7;i<12;i++){
+    const old=data.plan[i];
+    if(old.done||a?.s.tasks.some(x=>a.same(x,a.s)&&x.cycleDay===old.date))continue;
+    const job=next[i];
+    if(i===11&&job.title!==data.plan[0].title)job.action='Bu konudan beş yeni soru çöz. Önceki ölçümle karşılaştır ve bir sonraki adımını yaz.';
+    changes.push([i,job]);
+   }
+   if(!changes.length){refreshMsg.textContent='Tamamlanan veya koça aktarılan günler korundu. Güncellenecek gün kalmadı.';return}
+   if(!confirm('Son ölçümler ve kayıtlı plan hedefiyle ikinci haftanın '+changes.length+' günü yeniden düzenlensin mi? İlk hafta, tamamlanan ve haftalık plana aktarılan günler korunur.'))return;
+   changes.forEach(([i,job])=>{data.plan[i]=job});
+   if(save()){renderPlan();notice.textContent='İkinci hafta güncellendi. İlk haftanın çalışmalarını koruduk.'}
+  }),refreshMsg);
   for(const t of data.plan){
    const card=el('article');plan.append(card);
    card.append(el('strong',fmt(t.date)+' · '+(t.rest?'Dinlenme günü':t.title)));
@@ -194,9 +264,12 @@ function mount(root,a,initial='LGS'){
    a.changeWeek(a.monday(add[0].date));a.say('Görevler eklendi. Öğrenciye her haftayı Rapor bölümünden ayrı paylaşın.');
   }));
  }
+ function eligible(){
+  return data.items.filter(r=>(r.status!=='Pekişti'||(r.due&&r.due<=iso()))&&(mode.value!=='ARA'||r.level===levelChoice.value));
+ }
  box.append(btn('Kişisel planımı oluştur',()=>{
   if(!start.value||!start.reportValidity()){notice.textContent='Geçerli bir başlangıç tarihi seç.';return}
-  const chosen=data.items.filter(r=>r.status!=='Pekişti'&&(mode.value!=='ARA'||r.level===levelChoice.value));
+  const chosen=eligible();
   if(!chosen.length){notice.textContent='Önce yeni veya tekrar gerektiren bir konu kaydet.';return}
   if(data.plan.length&&!confirm('Yeni çizelge mevcut çizelgenin ve gün işaretlerinin yerini alacak. Devam edilsin mi?'))return;
   data.planLevel=levelChoice.value;data.goal=goal.value;data.minutes=+duration.value;data.start=start.value;
