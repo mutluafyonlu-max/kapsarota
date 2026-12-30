@@ -34,7 +34,11 @@
     <div id="dash"></div><div id="kcw-empty"><div class="intro"><div><small>YAZILIYA GÖRE PLANLAMA</small><h2>Hangi derse kaç dakika?</h2><p>Notları girin, çalışma saatlerini seçin. Ders sürelerini ve molaları birlikte düzenleyin.</p><button id="tryplan" class="kcw-primary">Örnek haftayı incele →</button></div><section><strong>Örnek · 18 × 10 dk</strong><p>Matematik · 40 <b>110 dk</b></p><meter min="0" max="180" value="110"></meter><p>Türkçe · 80 <b>70 dk</b></p><meter min="0" max="180" value="70"></meter></section></div></div>
     <div class="kcw-grid" id="kcw-grid" hidden>
       <aside class="kcw-side" id="profile">
-        <label>Öğrenci dosyası <select id="kcw-roster"></select></label><button type="button" id="kcw-pick">Risk haritası / rehberlik / dosyadan öğrenci seç</button>
+        <label>Öğrenci dosyası <select id="kcw-roster"></select></label><details><summary>Sınıf / şube düzenle</summary>
+        <label>Sınıf / şube<input id="kcw-group" maxlength="16" placeholder="8/A" autocomplete="off"></label>
+        <button type="button" id="kcw-setgroup">Şubeyi kaydet</button>
+        <small>Bu cihazdaki koçluk dosyası için geçerli. Sınav grubunu ayrıca seçin.</small></details>
+        <button type="button" id="kcw-pick">Risk haritası / rehberlik / dosyadan öğrenci seç</button>
         <label>Sınav grubu<select id="kcw-track"><option value="LGS">LGS</option><option value="YKS_SAY">YKS Sayısal</option><option value="YKS_EA">YKS Eşit Ağırlık</option><option value="YKS_SOZ">YKS Sözel</option><option value="ARA">Ara sınıf</option><option value="KPSS">KPSS</option></select></label>
         <button type="button" id="kcw-plan">Program oluştur</button>
         <small>Ölçümler ve programlar sınav grubuna göre ayrılır.</small>
@@ -112,6 +116,7 @@
     roster.append(...[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'tr',{numeric:true})).map(x=>x[1]));
     if (demo) roster.append(new Option('Örnek öğrenci', 'demo'));
     roster.value=current;
+    $('group').value=s.className||'Genel';
     $('track').value=s.track||'LGS';$('track').disabled=false;$('plan').disabled=false;document.getElementById('stName').value=s.code;
     $('demo-label').hidden=current!=='demo';
     $('delete').hidden=current==='demo';
@@ -701,6 +706,14 @@
     }
     select('demo');say('Örnek kayıtlar kurgusaldır ve kalıcı olarak saklanmaz.');
   });
+  $('setgroup').onclick=()=>{
+    const s=active();if(!s)return;
+    const value=$('group').value.trim().toLocaleUpperCase('tr-TR').replace(/\s*[-/]\s*|\s+/g,'/');
+    if(!/^(?:[1-9]|1[0-2])(?:\/[A-ZÇĞİÖŞÜ0-9]{1,8})?$/.test(value)&&value!=='GENEL'){say('Sınıfı 8/A, 8 veya Genel biçiminde yazın.');return}
+    const prev=s.className;s.className=value==='GENEL'?'Genel':value;
+    if(!save()){s.className=prev;return}
+    render();say('Sınıf güncellendi. Sınav grubu değişmedi.');
+  };
   $('roster').addEventListener('change',e=>select(e.target.value));
   $('delete').addEventListener('click',()=>{
     const s=active();if(!s||current==='demo'||!confirm(s.code+' kodlu yerel koçluk dosyası silinsin mi?'))return;
