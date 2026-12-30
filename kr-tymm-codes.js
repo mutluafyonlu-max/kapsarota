@@ -3041,13 +3041,17 @@ if(typeof fetch === 'function'){
   }).catch(()=>{});
 }
 
+// Local targets are not official curriculum outcomes. These source links are
+// related references only and require teacher review before use.
 function reference(g, course, topic){
   const item=reviewed.find(x=>x.grade===String(g)&&x.course===course&&x.topic===topic);
-  return item ? {...item,url:item.url||courseUrl(g,course),checked:item.checked||'2026-12-13'} : null;
+  if(!item) return null;
+  const url=item.url||courseUrl(g,course);
+  if(!/^https:\/\/(tymm|mufredat|orgm|meslek\.eba)\.meb\.gov\.tr\//.test(url)) return null;
+  return {code:'',relation:'related',scope:'Öğretmen eşleştirmesi gerekli',url};
 }
 function makeCode(g,course,idx,domain,topic){
-  const ref=reference(g,course,topic);
-  return ref ? ref.code : 'KR-'+gradeTag(g)+'-'+strHash(course+'|'+domain+'|'+topic).toString(36).toUpperCase();
+  return 'KR-'+gradeTag(g)+'-'+strHash(course+'|'+domain+'|'+topic).toString(36).toUpperCase();
 }
 
 const STAGE_META = [

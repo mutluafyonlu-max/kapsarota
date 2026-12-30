@@ -68,7 +68,7 @@
     wrap.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
         <div>
-          <span style="display:inline-block;background:#fdf2f8;color:#562041;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800">✨ PROFESYONEL BEP + BÖP + KDF SÜİTİ · 2.982 MEB/TYMM KODU</span>
+          <span style="display:inline-block;background:#fdf2f8;color:#562041;padding:3px 10px;border-radius:999px;font-size:.75rem;font-weight:800">✨ PROFESYONEL BEP + BÖP + KDF SÜİTİ · YEREL HEDEF ÖRNEKLERİ</span>
           <h2 style="margin:4px 0 0;font-size:1.15rem;color:#562041">Kademeli Kaba Değerlendirme (KDF), Hızlı BEP, BÖP &amp; Gelişim Karnesi</h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -142,7 +142,7 @@
 
     function loadLevel(lvl) {
       currentItems = (KDF_BANKS[lvl] || KDF_BANKS.ortaokul).map(x => ({ ...x }));
-      kdfState = currentItems.map((_, i) => (i % 3 === 0 ? '+' : (i % 3 === 1 ? '±' : '-')));
+      kdfState = currentItems.map(() => '');
       renderKdf();
       runAudit();
     }
@@ -169,17 +169,18 @@
         levelText: document.getElementById('krProLevel').selectedOptions[0].textContent,
         diag: (document.getElementById('krProDiag').value || 'Kaynaştırma / Özel Eğitim').trim(),
         tarih: new Date().toLocaleDateString('tr-TR'),
-        mebCount: (window.KapsaTymmCodes && window.KapsaTymmCodes.count) ? window.KapsaTymmCodes.count() : 1837
+        mebCount: currentItems.length
       };
     }
 
     function calcAreaStats() {
+      if (kdfState.some(x => !x)) return [];
       const map = new Map();
       currentItems.forEach((it, i) => {
         if (!map.has(it.area)) map.set(it.area, { tot: 0, pts: 0 });
         const o = map.get(it.area);
         o.tot += 100;
-        o.pts += (kdfState[i] === '+' ? 100 : (kdfState[i] === '±' ? 50 : 10));
+        o.pts += (kdfState[i] === '+' ? 100 : (kdfState[i] === '±' ? 50 : 0));
       });
       return [...map.entries()].map(([name, o]) => {
         const start = Math.round((o.pts / o.tot) * 100);
@@ -193,16 +194,17 @@
       const mid = kdfState.filter(x => x === '±').length;
       const minus = kdfState.filter(x => x === '-').length;
       const needBep = mid + minus;
-      const smartScore = needBep > 0 ? 96 : 85;
+      const assessed = plus + mid + minus;
       const areas = calcAreaStats();
 
       document.getElementById('krAuditOut').innerHTML = `
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
-          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px"><div style="font-size:.75rem;color:#166534;font-weight:700">🎓 Pedagojik SMART Kalite</div><strong style="font-size:1.2rem;color:#166534">${smartScore} / 100</strong></div>
-          <div style="background:#fdf2f8;border:1px solid #f3d6e4;border-radius:12px;padding:10px"><div style="font-size:.75rem;color:#562041;font-weight:700">🔗 MEB/TYMM Kod Havuzu</div><strong style="font-size:1.2rem;color:#562041">${m.mebCount.toLocaleString('tr-TR')} hedef</strong></div>
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:10px"><div style="font-size:.75rem;color:#166534;font-weight:700">Değerlendirilen madde</div><strong style="font-size:1.2rem;color:#166534">${assessed} / ${currentItems.length}</strong></div>
+          <div style="background:#fdf2f8;border:1px solid #f3d6e4;border-radius:12px;padding:10px"><div style="font-size:.75rem;color:#562041;font-weight:700">KDF madde havuzu</div><strong style="font-size:1.2rem;color:#562041">${m.mebCount.toLocaleString('tr-TR')} madde</strong></div>
           <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:12px;padding:10px"><div style="font-size:.75rem;color:#92400e;font-weight:700">🔍 KDF ↔ BEP Tutarlılığı</div><strong style="font-size:.95rem;color:#92400e">+${plus} Bağımsız · ±${mid} · −${minus} (${needBep} BEP hedefi)</strong></div>
         </div>`;
 
+      if (kdfState.some(x => !x)) { document.getElementById('krChartOut').textContent = 'Grafik için tüm maddeleri değerlendirin.'; return; }
       const rows = areas.map((a, i) => {
         const y = 18 + i * 38;
         return `<text x="8" y="${y + 12}" font-size="11.5" font-weight="700" fill="#1e293b">${a.name}</text>
@@ -234,12 +236,13 @@
       const val = document.getElementById('krCustomKdf').value.trim();
       if (!val) return;
       currentItems.push({ area: 'Özel Hedef', text: val });
-      kdfState.push('-');
+      kdfState.push('');
       document.getElementById('krCustomKdf').value = '';
       renderKdf(); runAudit();
     };
 
     document.getElementById('krBtnDlKdf').onclick = () => {
+      if (kdfState.some(x => !x)) { alert('Önce tüm maddeleri değerlendirin.'); return; }
       const m = getMeta();
       const rows = currentItems.map((it, i) => `<tr><td style="text-align:center">${i+1}</td><td><b>${it.area}</b></td><td>${it.text}</td><td style="text-align:center"><b>${kdfState[i]==='+'?'+ Bağımsız':(kdfState[i]==='±'?'± İpucuyla':'− Yapamıyor')}</b></td></tr>`).join('');
       dlDoc('KapsaRota-Resmi-Kaba-Degerlendirme-Formu.doc', `<h2 style="text-align:center;color:#562041">${m.school.toUpperCase()}<br>KABA DEĞERLENDİRME FORMU (KDF)</h2><table><tr><th>Öğrenci</th><td>${m.student}</td><th>Kademe</th><td>${m.levelText}</td></tr><tr><th>Destek Alanı</th><td>${m.diag}</td><th>Tarih</th><td>${m.tarih}</td></tr></table><table><tr><th>No</th><th>Alan</th><th>Performans / Değerlendirme Maddesi</th><th>Düzey (+ / ± / −)</th></tr>${rows}</table>`);
@@ -247,6 +250,7 @@
 
     document.getElementById('krBtnFastBep').onclick = () => {
       const m = getMeta();
+      if (kdfState.some(x => !x)) { alert('Önce tüm maddeleri değerlendirin.'); return; }
       const needs = currentItems.map((it, i) => ({ ...it, st: kdfState[i] })).filter(x => x.st !== '+');
       if (!needs.length) { alert('Tüm maddeler + (Bağımsız) işaretli. Hızlı BEP için en az bir maddeyi − veya ± seçin.'); return; }
       const rows = needs.map((it, idx) => `<tr><td style="text-align:center">${idx+1}</td><td><b>${it.area}</b><br><small>(KDF: ${it.st})</small></td><td>${it.text}</td><td>1) Model olma ile uygulama<br>2) İpucuyla bağımsız tekrar<br>3) %80 ölçüt ile bağımsız sergileme</td><td>Doğrudan Öğretim · Görsel Kartlar</td><td>Gözlem + Kontrol Listesi</td></tr>`).join('');
@@ -254,6 +258,7 @@
     };
 
     document.getElementById('krBtnDlKarne').onclick = () => {
+      if (kdfState.some(x => !x)) { alert('Önce tüm maddeleri değerlendirin.'); return; }
       const m = getMeta();
       const areas = calcAreaStats();
       const rows = areas.map(a => `<tr><td><b>${a.name}</b></td><td style="text-align:center">%${a.start}</td><td style="text-align:center"><b>%${a.target}</b></td><td style="text-align:center">+${a.target - a.start} puan</td></tr>`).join('');

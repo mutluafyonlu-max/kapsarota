@@ -86,9 +86,10 @@
         '<button type="button" class="kbp-tab" data-kbp-tab="veri">📈 8\'li Veri Takibi (ADÖ · Beceri Analizi · ABC · Grafik)</button>' +
         '<div style="margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
           '<span id="kbpCloudState" style="font-size:11.5px;color:#5c5161;"></span>' +
-          '<button type="button" class="kbp-btn" id="kbpCloudSaveBtn" style="padding:6px 10px;font-size:12px;">☁️ BEP Buluta Kaydet</button>' +
-          '<button type="button" class="kbp-btn sec" id="kbpCloudLoadBtn" style="padding:6px 10px;font-size:12px;">📥 Buluttan Çek</button>' +
+          '<button type="button" class="kbp-btn" id="kbpCloudSaveBtn" style="padding:6px 10px;font-size:12px;">Kazanım listesini buluta kaydet</button>' +
+          '<button type="button" class="kbp-btn sec" id="kbpCloudLoadBtn" style="padding:6px 10px;font-size:12px;">Bulut listesini yükle</button>' +
         '</div>' +
+        '<small>Kazanım listesi buluta gönderilebilir. Öğrenci ve oturum verileri bu işlemle gönderilmez.</small>' +
       '</div>' +
       '<div class="kbp-body">' +
 
@@ -389,48 +390,83 @@
       return window.__krBepSb;
     }
 
+    // Rebuild selections from the bundled catalogue. Never upload free text or VT records.
+    async function catalogueSelections(list) {
+      if (!Array.isArray(list)) return [];
+      var result = [], seen = new Set();
+      for (var entry of list.slice(0, 100)) {
+        if (!entry || !Object.prototype.hasOwnProperty.call(GRADE_FILES, entry.grade)) continue;
+        var grade = String(entry.grade), data = await fetchGradeData(grade);
+        if (!Object.prototype.hasOwnProperty.call(data, entry.course)) continue;
+        var items = data[entry.course];
+        if (!Array.isArray(items)) continue;
+        var item = items.find(function (x) { return Array.isArray(x) && x[1] === entry.topic; });
+        if (!item) continue;
+        var id = grade + '|' + entry.course + '|' + item[1];
+        if (seen.has(id)) continue;
+        seen.add(id);
+        result.push({ id: id, grade: grade, course: entry.course, topic: item[1], kda: item[2] || '' });
+      }
+      return result;
+    }
+
     document.getElementById('kbpCloudSaveBtn').addEventListener('click', async function () {
       var st = document.getElementById('kbpCloudState');
-      st.textContent = '☁️ Kaydediliyor...';
+      if (!confirm('Seçili katalog kazanımları hesabınızın bulut alanına gönderilecek. Öğrenci ve oturum kayıtları gönderilmeyecek. Devam edilsin mi?')) return;
+      st.textContent = 'Kaydediliyor...';
       try {
+        var alt = await catalogueSelections(loadAlt());
+        if (!alt.length) { st.textContent = 'Kaydedilecek katalog kazanımı yok.'; return; }
         var sb = await getBepSb();
-        if (!sb) { st.textContent = '⚠️ Bulut yok'; return; }
+        if (!sb) { st.textContent = 'Bulut bağlantısı yok.'; return; }
         var uRes = await sb.auth.getUser();
         var user = uRes && uRes.data && uRes.data.user;
-        if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi →</a>'; return; }
-        var payload = { alt: loadAlt(), vt: loadVT(), updatedAt: new Date().toISOString() };
-        var tblRes = await sb.from('kapsarota_user_sync_v1').upsert({
-          user_id: user.id, module: 'bep', payload: payload, updated_at: payload.updatedAt
+        if (!user) { st.textContent = 'Önce üye girişi yapın.'; return; }
+        var payload = { alt: alt, updatedAt: new Date().toISOString() };
+        var res = await sb.from('kapsarota_user_sync_v1').upsert({
+          user_id: user.id, module: 'bep_catalog_v2', payload: payload, updated_at: payload.updatedAt
         }, { onConflict: 'user_id,module' });
-        if (tblRes && tblRes.error) {
-          var upd = await sb.auth.updateUser({ data: { kr_bep_pro_sync_v1: { alt: payload.alt.slice(0, 25), vt: payload.vt.slice(-25), updatedAt: payload.updatedAt } } });
-          if (upd && upd.error) throw upd.error;
-        }
-        st.textContent = '🟢 RLS Buluta kaydedildi (' + new Date(payload.updatedAt).toLocaleTimeString('tr-TR') + ')';
+        if (res.error) throw res.error;
+        st.textContent = 'Katalog listesi kaydedildi (' + alt.length + ').';
       } catch (err) {
-        st.textContent = '⚠️ Hata: ' + (err && err.message ? err.message : 'bağlantı yok');
+        st.textContent = 'Kayıt tamamlanamadı. Bağlantı ve hesap yetkisini kontrol edin.';
       }
     });
 
     document.getElementById('kbpCloudLoadBtn').addEventListener('click', async function () {
       var st = document.getElementById('kbpCloudState');
-      st.textContent = '☁️ Çekiliyor...';
+      st.textContent = 'Yükleniyor...';
       try {
         var sb = await getBepSb();
-        if (!sb) { st.textContent = '⚠️ Bulut yok'; return; }
+        if (!sb) { st.textContent = 'Bulut bağlantısı yok.'; return; }
         var uRes = await sb.auth.getUser();
         var user = uRes && uRes.data && uRes.data.user;
-        if (!user) { st.innerHTML = '⚠️ <a href="panel.html" style="color:#761c4c;font-weight:700;">Üye Girişi →</a>'; return; }
-        var saved = null;
-        var tblRes = await sb.from('kapsarota_user_sync_v1').select('payload').eq('user_id', user.id).eq('module', 'bep').maybeSingle();
-        if (tblRes && !tblRes.error && tblRes.data && tblRes.data.payload) saved = tblRes.data.payload;
-        if (!saved) saved = user.user_metadata && user.user_metadata.kr_bep_pro_sync_v1;
-        if (!saved) { st.textContent = 'ℹ️ Bulutta BEP kaydı yok'; return; }
-        if (Array.isArray(saved.alt)) { saveAlt(saved.alt); renderAltSelected(); renderAltItems(currentCourseItems); }
-        if (Array.isArray(saved.vt)) { saveVT(saved.vt); renderVT(); }
-        st.textContent = '✅ Buluttan yüklendi (' + (saved.alt ? saved.alt.length : 0) + ' kazanım, ' + (saved.vt ? saved.vt.length : 0) + ' oturum)';
+        if (!user) { st.textContent = 'Önce üye girişi yapın.'; return; }
+        var res = await sb.from('kapsarota_user_sync_v1').select('payload').eq('user_id', user.id).eq('module', 'bep_catalog_v2').maybeSingle();
+        if (res.error) throw res.error;
+        if (!res.data || !res.data.payload) {
+          if (!confirm('Eski BEP yedeği kontrol edilsin mi? Eski yedek öğrenci ve oturum verileri içerebilir.')) { st.textContent = 'Yükleme iptal edildi.'; return; }
+          var old = await sb.from('kapsarota_user_sync_v1').select('payload').eq('user_id', user.id).eq('module', 'bep').maybeSingle();
+          if (old.error) throw old.error;
+          var legacy = old.data && old.data.payload || user.user_metadata && user.user_metadata.kr_bep_pro_sync_v1;
+          if (!legacy) { st.textContent = 'Bulut yedeği bulunamadı.'; return; }
+          var legacyAlt = await catalogueSelections(legacy.alt);
+          if (legacyAlt.length && confirm('Yerel kazanım seçimleri eski yedekteki katalog seçimleriyle değiştirilsin mi?')) {
+            saveAlt(legacyAlt); renderAltSelected(); renderAltItems(currentCourseItems);
+          }
+          if (Array.isArray(legacy.vt) && legacy.vt.length && confirm('Eski yedekteki oturum kayıtları mevcut yerel oturum kayıtlarının yerine yüklensin mi?')) {
+            saveVT(legacy.vt); renderVT();
+          }
+          st.textContent = 'Eski yedek kontrol edildi.';
+          return;
+        }
+        var alt = await catalogueSelections(res.data.payload.alt);
+        if (!alt.length) { st.textContent = 'Geçerli katalog kazanımı bulunamadı.'; return; }
+        if (!confirm('Yerel kazanım seçimi bulut listesiyle değiştirilsin mi? Oturum kayıtları korunur.')) { st.textContent = 'Yükleme iptal edildi.'; return; }
+        saveAlt(alt); renderAltSelected(); renderAltItems(currentCourseItems);
+        st.textContent = 'Katalog listesi yüklendi (' + alt.length + ').';
       } catch (err) {
-        st.textContent = '⚠️ Hata: ' + (err && err.message ? err.message : 'bağlantı yok');
+        st.textContent = 'Yükleme tamamlanamadı. Bağlantı ve hesap yetkisini kontrol edin.';
       }
     });
   }
