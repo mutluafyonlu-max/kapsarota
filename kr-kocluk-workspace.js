@@ -357,7 +357,13 @@
       const topic=str(form.elements.topic.value,120);
       if(!topic){say('Görev adı boş bırakılamaz.');return;}
       const t={track:trackOf(s),id:existing?.id || uid(),topic,date:form.elements.day.value,minutes:Number(form.elements.minutes.value),check:str(form.elements.check.value,90),done:existing?.done||false};
-      if(existing) Object.assign(existing,t); else s.tasks.push(t);
+      if(existing){
+        if(existing.roadDay)existing.roadEdited=true;
+        if(existing.studyGuide&&(existing.topic!==t.topic||existing.check!==t.check||existing.minutes!==t.minutes)){
+          existing.studyGuide=t.check?[t.check]:[];
+        }
+        Object.assign(existing,t);
+      }else s.tasks.push(t);
       edit=''; weekStart=monday(t.date); update('Haftalık görev kaydedildi.');
     });
     if(existing) form.querySelector('.kcw-actions').append(button('Görevi kaldır',()=>{s.tasks=s.tasks.filter(t=>t.id!==existing.id);edit='';update('Görev plandan kaldırıldı.');}));
@@ -513,9 +519,21 @@
       sheet.append(html('p',result.text));
       if(result.fresh&&result.tip)sheet.append(html('p',result.tip,'advice'));
     }
+    const prevStart=shifted(weekStart,-7);
+    const prior=s.tasks.filter(t=>same(t,s)&&t.date>=prevStart&&t.date<weekStart);
+    if(prior.length&&tasks.length){
+      const past=prior.filter(t=>t.done).length;
+      const pct=Math.round(100*finished/tasks.length),oldPct=Math.round(100*past/prior.length);
+      sheet.append(html('h3','İki haftanın görev takibi'),html('p','Önceki hafta '+past+'/'+prior.length+' (%'+oldPct+') · Seçili hafta '+finished+'/'+tasks.length+' (%'+pct+').'));
+      if(shifted(weekStart,6)>=today())sheet.append(html('p','Hafta tamamlanmadan ilerleme oranı değişebilir.'));
+      else sheet.append(html('p',pct<oldPct?'Bir sonraki görüşmede tamamlanmayan bir görevi seçin. Süresini kısaltmak mı, gününü değiştirmek mi işe yarar?': 'İşe yarayan bir çalışma alışkanlığını seçip gelecek haftaya taşı.'));
+    }
     const items=s.topicCycles?.[track]?.items||[];
     if(items.length){
       sheet.append(html('h3','Güncel konu takibi'));
+      const changes=items.filter(r=>r.total>0&&Number.isFinite(r.before)).map(r=>({name:r.name,diff:Math.round(100*r.ok/r.total-r.before)}));
+      const gain=changes.filter(r=>r.diff>0).sort((a,b)=>b.diff-a.diff)[0];
+      if(gain)sheet.append(html('p','İlerleme · '+gain.name+' konusunda son iki test arasında doğru oranı '+gain.diff+' yüzde puan yükseldi. Hangi yöntemi tekrar kullanabilirsin?','advice'));
       const list=html('div','','units');
       for(const r of items.filter(t=>t.total>0).sort((a,b)=>a.ok/a.total-b.ok/b.total).slice(0,3))
         unit(list,r.name,r.ok+'/'+r.total+' doğru · '+r.status+(r.due?' · Tekrar '+dateFmt(r.due):''),r.ok,r.total);
@@ -574,16 +592,51 @@
       const focus=plan.rows.filter(r=>r.add>0).sort((a,b)=>b.add-a.add).slice(0,3);
       if(!focus.length){results.append(html('p','Kısa bir karma testle doğruluğunu koru. Son iki yanlışını tekrar çöz.'));return}
       const start=weekStart>today()?weekStart:today();
-      const jobs=focus.map((r,i)=>({date:shifted(start,2*i),minutes:25,track:'LGS',subject:lgsSubjects[r.i],topic:lgsSubjects[r.i]+' · Hedefe doğru '+net(r.target)+' net',check:instructions[r.i],studyGuide:['5 dk · Son denemeden bir yanlış veya boş seç.','15 dk · '+instructions[r.i],'5 dk · İki benzer soruda aynı hatayı kontrol et.'],done:false}));
+      const end=shifted(start,6);
+      const existing=s.tasks.filter(t=>same(t,s)&&t.date>=start&&t.date<=end);
+      const days=[0,1,2,3,4,5,6].map(i=>{
+        const date=shifted(start,i),scheduled=existing.filter(t=>t.date===date);
+        return {date,load:scheduled.reduce((n,t)=>n+Number(t.minutes),0),reserved:scheduled.some(t=>t.roadDay)};
+      });
+      const jobs=[],revised=[];
       results.append(html('h4','Öncelikli çalışmalar · Ders başına 25 dakika'));
-      for(const t of jobs)results.append(html('p',dateFmt(t.date)+' · '+t.subject+' · '+t.check));
-      actions.append(button('Bu çalışmaları haftalık plana ekle',()=>{
-        const pending=jobs.filter(j=>!s.tasks.some(t=>same(t,s)&&t.roadDay===j.date&&t.subject===j.subject));
-        if(!pending.length){note.textContent='Bu görevler zaten eklenmiş.';return}
-        if(reviewBlock(s,pending)){note.textContent=reviewBlock(s,pending);return}
+      for(const r of focus){
+        const subject=lgsSubjects[r.i],title=subject+' · Hedefe doğru '+net(r.target)+' net';
+        const prior=existing.find(t=>t.roadDay&&t.subject===subject);
+        if(prior){
+          const canUpdate=!prior.done&&!prior.roadEdited&&prior.topic!==title&&prior.topic.startsWith(subject+' · Hedefe doğru ');
+          if(canUpdate)revised.push({prior,title});
+          results.append(html('p',dateFmt(prior.date)+' · '+prior.topic+' · '+(prior.done?'Tamamlandı':canUpdate?'Yeni hedef '+net(r.target)+' net · Güncelleme bekliyor':'Mevcut görev korunacak')));
+          continue;
+        }
+        const candidates=days.filter(d=>!d.reserved);
+        candidates.sort((x,y)=>x.load-y.load||x.date.localeCompare(y.date));
+        const slot=candidates[0];
+        if(!slot){results.append(html('p',subject+' için bu yedi günde boş hedef günü yok. Sonraki haftayı seç.'));continue}
+        slot.reserved=true;
+        const t={date:slot.date,minutes:25,track:'LGS',subject,topic:title,check:instructions[r.i],studyGuide:['5 dk · Son denemeden bir yanlış veya boş seç.','15 dk · '+instructions[r.i],'5 dk · İki benzer soruda aynı hatayı kontrol et.'],done:false};
+        jobs.push(t);
+        results.append(html('p',dateFmt(t.date)+' · '+subject+' · Gün toplamı '+(slot.load+25)+' dk · '+t.check));
+      }
+      if(!jobs.length&&!revised.length)return;
+      const caption=revised.length?'Hedefleri güncelle ('+revised.length+')'+(jobs.length?' ve görev ekle ('+jobs.length+')':''):'Bu çalışmaları haftalık plana ekle';
+      actions.append(button(caption,()=>{
+        if(active()!==s)return;
+        const pending=jobs.filter(j=>!s.tasks.some(t=>same(t,s)&&t.roadDay&&t.date>=start&&t.date<=end&&t.subject===j.subject));
+        const changes=revised.filter(x=>!x.prior.done&&!x.prior.roadEdited&&x.prior.topic!==x.title);
+        if(!pending.length&&!changes.length){note.textContent='Görevler zaten güncel.';return}
+        const warning=reviewBlock(s,pending);
+        if(warning){note.textContent=warning;return}
+        const original=changes.map(x=>x.prior.topic);
+        changes.forEach(x=>{x.prior.topic=x.title});
         s.tasks.push(...pending.map(t=>({...t,roadDay:t.date,id:uid()})));
-        if(!save()){s.tasks.splice(-pending.length);return}
-        weekStart=monday(start);go(0);say(pending.length+' görev eklendi. Tarihler sonraki haftaya uzanabilir.');
+        if(!save()){
+          if(pending.length)s.tasks.splice(-pending.length);
+          changes.forEach((x,i)=>{x.prior.topic=original[i]});return;
+        }
+        const dates=pending.map(t=>t.date).concat(changes.map(x=>x.prior.date)).sort();
+        weekStart=monday(dates[0]);go(0);
+        say(pending.length+' görev eklendi, '+changes.length+' hedef güncellendi. Son çalışma '+dateFmt(dates.at(-1))+'.');
       }));
     }
     const fields=[...values,goal,...grades];
