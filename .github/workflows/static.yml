@@ -21,6 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check page scripts and safety data
+        run: python3 scripts/check-changed-pages.py
+
       - name: Prepare public site bundle
         run: |
           mkdir -p _site
@@ -46,3 +49,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
