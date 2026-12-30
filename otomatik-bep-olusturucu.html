@@ -887,7 +887,11 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
         </div>
         <p>Her ders kaydı ayrı klasöre alınır. Ölçüm yoksa yalnızca BEP taslağı hazırlanır. Arşiv şifresizdir. Veliye sadece kendi öğrencisinin karnesini iletin.</p>
         <button type="button" class="btn" id="krCheck">Listeyi kontrol et</button>
+        <div id="krBatchStats" style="padding:10px 0;font-weight:700" aria-live="polite"></div>
+        <label><input id="krBatchOnly" type="checkbox" style="width:auto"> Yalnız eksik veya kontrol gerektiren kayıtları göster</label>
         <p role="status" id="krBatchState"></p><div id="krMatchesBatch" style="max-height:340px;overflow:auto"></div>
+        <button type="button" class="btn" id="krBatchExcel" disabled>Sınıf özeti ve kontrol listesi · Excel</button>
+        <p>Excel tüm listedeki öğrenci kodlarını içerir. Öğretmen kullanımı içindir. ZIP’e eklenmez.</p>
         <button type="button" class="btn primary" id="krPack" disabled>İşaretli belgeleri ZIP olarak indir</button>
       </details>
       <div id="rosterList" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;font-size:13px;color:#5d4e63">Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Kaydet / Güncelle"ye basın (50 öğrenciye kadar yerel saklanır).</div>
@@ -996,7 +1000,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 
 <script src="kr-tymm-codes.js?v=20261230-local"></script>
 <script src="bep-dosya-ekleri.js?v=3"></script>
-<script src="bep-olusturucu-core.js?v=sinif10074"></script>
+<script src="bep-olusturucu-core.js?v=kontrol10074"></script>
 <script id="kr-assistant-loader">
 (()=>{
  const start=()=>{
