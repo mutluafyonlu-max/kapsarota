@@ -74,6 +74,18 @@
 .krStudy progress{display:block;width:100%;height:12px;accent-color:#087466;margin:4px 0 12px}
 .krData{background:white;color:#16374b;margin:10px 0 16px;border-color:#91b8be;overflow-wrap:anywhere}
 .krData th{background:#d9f3ee}.krData tr:nth-child(even){background:#f0f6fc}
+</style><style>
+@media(max-width:640px){
+ .wrap{padding:12px 10px 40px}.card,.q-card,.krStudy{padding:12px;overflow-wrap:anywhere}
+ .grid,.opts{grid-template-columns:minmax(0,1fr)}
+ .grid>*,#examBar>*,select{min-width:0;max-width:100%}
+ #examBar button,.opt,.krStudy button,.btn{min-height:44px}
+ #examBar>div:last-child{width:100%;justify-content:space-between}
+ #examBar{position:static}
+ #resultCard,.q-card{overflow-x:auto}
+ #resultCard table{font-size:12px}#resultCard td,#resultCard th{padding:4px}
+ .q-card svg{max-width:100%;height:auto}
+}
 </style></head>
 <body>
   <header>
@@ -620,7 +632,7 @@
           ['Grafik okuma','Üç günde 8, 12 ve 16 fide dikildi. Günlük ortalama kaç fidedir?','12','10','16','36','Toplam 36 fide var. 36 ÷ 3 = 12.']
         ],
         'Fen Bilimleri': [
-          ['Deney yorumlama','İki lambanın parlaklığına pil sayısının etkisi araştırılacak. Hangi işlem uygundur?','Özdeş lambalar ve aynı bağlantı düzeni kullanılmalı, pil sayısı değiştirilmeli.','Yalnız lamba rengi not edilmeli.','Bir lambanın ölçümü atlanmalı.','Her iki devrenin koşulları kaydedilip araştırılan değişken belirlenmeli.','Karşılaştırma için devre bağlantıları ve pil sayısı gibi etkenler açıkça belirlenmelidir.'],
+          ['Deney yorumlama','İki lambanın parlaklığına pil sayısının etkisi araştırılacak. Hangi işlem uygundur?','Özdeş lambalar ve aynı bağlantı düzeni kullanılmalı, pil sayısı değiştirilmeli.','Yalnız lamba rengi not edilmeli.','Bir lambanın ölçümü atlanmalı.','Pil sayısıyla birlikte lambanın türü de değiştirilmeli.','Karşılaştırma için devre bağlantıları ve pil sayısı gibi etkenler açıkça belirlenmelidir.'],
           ['Fen kavramları','Bir cisme etki eden dengelenmiş kuvvetlerin bileşkesi kaç N olur?','0','1','5','10','Dengelenmiş kuvvetler birbirini dengeler ve bileşke sıfırdır.'],
           ['Deney yorumlama','60 °C su 10 dakika sonra 48 °C oldu. Sıcaklık değişimi kaç °C azalmadır?','12','8','48','108','Başlangıçtan son sıcaklığı çıkar. 60 − 48 = 12 °C.']
         ],
@@ -639,7 +651,7 @@
         'Matematik': [
           ['Yüzde hesabı','200 TL ürünün fiyatına önce %10 zam, sonra yeni fiyat üzerinden %10 indirim yapılıyor. Son fiyat kaç TL?','198','200','180','220','200 × 1,10 = 220. 220 × 0,90 = 198 TL.'],
           ['Sayısal işlemler','3x + 7 = 22 ise x kaçtır?','5','3','7','9','Her iki taraftan 7 çıkarılır. 3x = 15, x = 5.'],
-          ['Grafik okuma','Bir veri grubunda 2, 4, 4, 6, 9 değerleri var. Ortanca değer kaçtır?','4','5','6','9','Sıralı beş sayının ortasındaki üçüncü değer 4 tür.']
+          ['Grafik okuma','Bir veri grubunda 2, 4, 4, 6, 9 değerleri var. Ortanca değer kaçtır?','4','5','6','9','Sıralı beş sayının ortasındaki üçüncü değer 4’tür.']
         ],
         'Fen Bilimleri': [
           ['Deney yorumlama','Bir deneyde bağımsız değişkenin etkisini ayırmak için ne yapılır?','Diğer etkili değişkenler kontrol edilir.','Tüm değişkenler aynı anda değiştirilir.','Yalnız sonuç seçilir.','Ölçüm yapılmaz.','Diğer değişkenleri kontrol etmek gözlenen farkı yorumlamayı kolaylaştırır.'],
@@ -690,6 +702,19 @@
       }
       for(const form of ['A','B','C'])for(const q of generateExam(g,'orta',80,form)){
         if(q.work&&q.opts.length===4&&q.ans>=0)pool.push(q);
+      }
+      // Farklı sayılarla aynı beceriyi yeniden çalıştır.
+      const grade=Number(g);
+      function numeric(subj,skill,q,key,work){
+        const options=makeUniqueOpts(key,[-1,2,grade],seededRng(key*131+grade));
+        pool.push({subj,skill,q,...options,work});
+      }
+      for(let i=1;i<=5;i++){
+        const n=grade+i,a=n+5,b=i+3,area=grade>=6;
+        numeric('Matematik','Geometri','Dikdörtgen biçimindeki bir sebze bahçesinin kenarları '+a+' m ve '+b+' m. '+(area?'Bahçenin alanı kaç m²?':'Çevresine bir sıra tel çekmek için kaç metre tel gerekir?'),area?a*b:2*(a+b),area?'Alan iki kenarın çarpımıdır. '+a+' × '+b+' = '+a*b+' m².':'Karşılıklı kenarlar eşittir. 2 × ('+a+' + '+b+') = '+2*(a+b)+' m.');
+        numeric('Matematik','Günlük yaşam problemleri',n+' takımın her birine '+b+' forma verildi. Depoda '+a+' forma kaldı. Başlangıçta kaç forma vardı?',n*b+a,'Dağıtılan forma sayısı '+n+' × '+b+' = '+n*b+'. Kalanları ekle. '+n*b+' + '+a+' = '+(n*b+a)+'.');
+        numeric('Fen Bilimleri','Deney yorumlama','Aynı sıcaklıktaki iki su örneği soğutuluyor. İlk örneğin sıcaklığı '+(a+n)+' °C, ikincinin '+a+' °C azalıyor. Son sıcaklıklar arasındaki fark kaç °C?',n,'Başlangıçlar eşit olduğu için sıcaklık düşüşlerini karşılaştır. '+(a+n)+' − '+a+' = '+n+' °C.');
+        if(grade>=6)numeric('Matematik','Yüzde hesabı',20*n+' koltuklu salonda koltukların %'+5*b+' kadarı dolu. Kaç koltuk boş?',n*(20-b),'Dolu koltuk sayısı '+20*n+' × '+5*b+' / 100 = '+n*b+'. Boş koltuk sayısı '+20*n+' − '+n*b+' = '+n*(20-b)+'.');
       }
       const seen=new Set();
       return pool.filter(q=>{const k=q.subj+'|'+q.q;if(seen.has(k))return false;seen.add(k);return true});
@@ -893,11 +918,11 @@
         ['Fen Bilimleri', `Fen (${count('Fen Bilimleri')})`],
         ['Sosyal Bilgiler', `Sosyal (${count('Sosyal Bilgiler')})`]
       ];
-      document.getElementById('subjTabs').innerHTML = defs.map(([k, lbl]) =>
+      document.getElementById('subjTabs').innerHTML = defs.filter(([k])=>k==='all'||count(k)).map(([k, lbl]) =>
         `<button type="button" class="tab ${activeSubj === k ? 'active' : ''}" data-s="${k}">${lbl}</button>`
       ).join('');
       document.querySelectorAll('#subjTabs .tab').forEach(b => {
-        b.onclick = () => { activeSubj = b.dataset.s; renderTabs(); renderQuestions(); };
+        b.onclick = () => { activeSubj = b.dataset.s; renderTabs(); renderQuestions(); byId("examBar").scrollIntoView(); };
       });
     }
 
@@ -1011,6 +1036,31 @@
         const line=node(box,'div',r.name+' · '+right+'/'+r.total+' doğru'+(r.blank?' · '+r.blank+' boş':''));
         const bar=node(line,'progress','');bar.max=r.total;bar.value=right;bar.setAttribute('aria-label',r.name+' doğru sayısı');
       }
+      const missed=rows.filter(r=>r.errors.length);
+      if(missed.length){
+        const panel=node(box,'div','');panel.className='no-print';
+        node(panel,'h3','Şimdi ne çalışmalıyım?');
+        const g=byId('stGrade').value;
+        const seen=new Set(qs.map(q=>q.q));
+        const pool=miniPool(g);
+        let ready=0;
+        for(const row of missed){
+          const fresh=pool.filter(q=>!seen.has(q.q)&&q.subj+' · '+skillOf(q)===row.name);
+          if(!fresh.length)continue;
+          const btn=node(panel,'button',row.name+' · '+Math.min(5,fresh.length)+' farklı soru çöz');
+          btn.type='button';
+          btn.onclick=()=>{
+            const rng=seededRng(Date.now()%2147483646);
+            const next=shuffleCopy(fresh,rng).slice(0,5).map((q,i)=>{
+              const order=shuffleCopy([0,1,2,3],rng);
+              return {...q,id:i+1,opts:order.map(n=>q.opts[n]),ans:order.indexOf(q.ans)};
+            });
+            startSession(next,Math.max(5,Math.ceil(next.length*1.5)),true);
+          };
+          if(++ready===3)break;
+        }
+        if(!ready)node(panel,'p','Yanlış ve boş sorularını aşağıdaki tekrar bölümünden çözebilirsin.');
+      }
       node(box,'h3','Bir haftalık çalışma planım');
       const weak=rows.filter(x=>x.errors.length);
       if(!weak.length){node(box,'p','Bu denemede tüm yanıtların doğru. Bu hafta iki farklı çözüm yolunu karşılaştır ve bir arkadaşına anlat.');return}
@@ -1120,7 +1170,7 @@
           <button type="button" class="btn ok" id="btnWaShare">📲 WhatsApp’ta Sonucumu Paylaş</button>
           <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
-      if(miniMode){skillReport(rc,QUESTIONS,answers);saveMiniSummary()}else saveOffer(rc);
+      if(miniMode){saveMiniSummary();skillReport(rc,QUESTIONS,answers)}else saveOffer(rc);
       const area=document.createElement('section');area.id='krAgain';rc.append(area);
       const hints={'Matematik':'İstenen büyüklüğü ve birimini belirle. Sonucu tahmin et, sonra işlemini kontrol et.','Türkçe':'Soru kökünde olumsuzluk var mı? Her seçeneği istenen kuralla karşılaştır.','Fen Bilimleri':'Sorudaki olayı kendi sözlerinle anlat. Seçeneklerden hangileri gözlemle çelişiyor?','Sosyal Bilgiler':'Kişi, yer ve zaman ipuçlarını ayır. Her seçeneği bu ipuçlarına göre kontrol et.'};
       practiceAgain(area,QUESTIONS.map(q=>({q,no:q.id,pick:answers[q.id]??-1,group:q.subj,hint:q.hint||hints[q.subj]})),false);
@@ -1161,6 +1211,7 @@
 
     function startSession(qs,minutes,isMini){
       QUESTIONS=qs;miniMode=isMini;
+      window.scrollTo(0,0);
       if(timerInt)clearInterval(timerInt);
       revisit.clear();lastFlag=0;answers = {}; finished = false; activeSubj = 'all';
       document.getElementById('setupCard').classList.add('hidden');
@@ -1205,7 +1256,19 @@
       const letters = ['A','B','C','D'];
       const qHtml = qs.map(q => `${q.word||''}<p><b>${q.id}. (${q.subj})</b> ${q.q}<br>${q.opts.map((o,i) => `${letters[i]}) ${o}`).join(' &nbsp;&nbsp; ')}</p>`).join('');
       const ansHtml = qs.map(q => `${q.id}-${letters[q.ans]}`).join(' | ');
-      const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${g}. Sınıf İOKBS Denemesi</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}</style></head><body>
+      const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${g}. Sınıf İOKBS Denemesi</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}</style><style>
+@media(max-width:640px){
+ .wrap{padding:12px 10px 40px}.card,.q-card,.krStudy{padding:12px;overflow-wrap:anywhere}
+ .grid,.opts{grid-template-columns:minmax(0,1fr)}
+ .grid>*,#examBar>*,select{min-width:0;max-width:100%}
+ #examBar button,.opt,.krStudy button,.btn{min-height:44px}
+ #examBar>div:last-child{width:100%;justify-content:space-between}
+ #examBar{position:static}
+ #resultCard,.q-card{overflow-x:auto}
+ #resultCard table{font-size:12px}#resultCard td,#resultCard th{padding:4px}
+ .q-card svg{max-width:100%;height:auto}
+}
+</style></head><body>
         <h1 style="color:#562041;text-align:center">KapsaRota — ${g}. Sınıf Bursluluk (İOKBS) Hazırlık Denemesi · ${byId("stBook").value} (80 Soru · ${d.toUpperCase()})</h1><hr>
         ${qHtml}<hr><h2 style="color:#562041">CEVAP ANAHTARI</h2><p>${ansHtml}</p><h2>Çözüm adımları</h2>${qs.filter(q=>q.work).map(q=>`<p><b>${q.id}. soru · ${letters[q.ans]}</b> — ${solutionText(q)}</p>`).join("")}<p style="color:#562041"><b>www.kapsarota.com</b></p></body></html>`;
       const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
@@ -1217,4 +1280,3 @@
   <script defer src="kr-seri-rozet.js?v=20261228"></script>
 </body>
 </html>
-

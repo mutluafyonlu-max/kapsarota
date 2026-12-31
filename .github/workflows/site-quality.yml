@@ -7,6 +7,12 @@ on:
     branches: [ main ]
 
 jobs:
+  bursluluk-mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock playwright-core@1.52.0
+      - run: node scripts/test-bursluluk-mobile.cjs
   verify:
     runs-on: ubuntu-latest
     steps:
