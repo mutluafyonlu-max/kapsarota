@@ -141,6 +141,7 @@
         <button type="button" class="btn primary" id="btnStart">🚀 Denemeyi Başlat</button>
         <button type="button" class="btn" id="btnPreviewWord">📥 Seçili Sınıfın 80 Soruluk Word Uyumlu Kitapçığını İndir</button>
       </div>
+      <section id="dailyPlan" class="krStudy"></section>
       <section class="krStudy" aria-labelledby="miniTitle">
         <h2 id="miniTitle">Eksik konulardan mini deneme</h2>
         <p>Yanlış defterindeki kayıtları kullanarak kısa bir çalışma hazırla veya ders ve beceri seç.</p>
@@ -758,9 +759,73 @@
       node(box,'p','Mini deneme beceri sonuçlarını bu tarayıcıya kaydederek sonraki çalışmayı uyarlayabilirsin. Ortak cihazda kayıtları temizleyebilirsin.');
       const btn=node(box,'button','Mini deneme sonucunu kaydet');btn.type='button';
       btn.onclick=()=>{try{
-        localStorage.setItem(miniKey(g),JSON.stringify([{at:Date.now(),skills:[...groups.values()]},...miniHistory(g)].slice(0,30)));
+        localStorage.setItem(miniKey(g),JSON.stringify([{at:Date.now(),daily:daily&&QUESTIONS.every(q=>answers[q.id]!==undefined),skills:[...groups.values()]},...miniHistory(g)].slice(0,30)));
         btn.disabled=true;btn.textContent='Kaydedildi';refreshMini();
       }catch{btn.textContent='Kayıt yapılamadı'}};
+    }
+    let daily=false, watched={}, sampler=null;
+    function trackQuestions(){
+      clearInterval(sampler);watched={};
+      let last=performance.now();
+      sampler=setInterval(()=>{
+        const now=performance.now(), delta=now-last;last=now;
+        if(document.hidden||finished||Date.now()>=deadline||delta>750)return;
+        const bar=byId('examBar').getBoundingClientRect();
+        const top=Math.max(0,bar.bottom);
+        if(top>=innerHeight)return;
+        for(const ratio of [.4,.65,.2,.85]){
+          const card=document.elementFromPoint(innerWidth/2,top+(innerHeight-top)*ratio)?.closest('#qWrap article');
+          if(card){
+            const id=Number(card.id.split('-')[1]);
+            watched[id]=(watched[id]||0)+delta;
+            break;
+          }
+        }
+      },250);
+    }
+    function timeReport(rc){
+      const box=node(rc,'details','');box.className='krStudy';box.id='timeReport';
+      const rows=QUESTIONS.map(q=>({q,ms:watched[q.id]||0})).sort((a,b)=>b.ms-a.ms);
+      node(box,'summary','Soru sürelerim · yaklaşık '+Math.round(rows.reduce((n,x)=>n+x.ms,0)/1000)+' sn');
+      node(box,'p','Ekranın orta bölümünde görünen soruya göre tahmin edilir. Sekme gizliyken sayılmaz. Uzun süre tek başına hata nedeni göstermez.');
+      for(const {q,ms} of rows)node(box,'div',q.id+'. soru · '+skillOf(q)+' · '+(ms?(ms<1000?'1 sn altında':Math.round(ms/1000)+' sn'):'Ölçülmedi')+' · '+(answers[q.id]===undefined?'Boş':answers[q.id]===q.ans?'Doğru':'Yanlış'));
+    }
+    function dashboard(g,weak){
+      const host=byId('dailyPlan');host.replaceChildren();
+      const today=new Date(),day=today.toDateString(),mini=miniHistory(g);
+      const done=mini.some(r=>r.daily&&new Date(r.at).toDateString()===day);
+      node(host,'h2',done?'Bugünkü görev tamamlandı':'Bugünün görevi · 10 soru');
+      const seed=Number(g)*100000000+today.getFullYear()*10000+(today.getMonth()+1)*100+today.getDate();
+      const qs=buildMini(g,10,'all','',seed);
+      const targets=[...new Set(qs.map(q=>q.subj+' · '+skillOf(q)))];
+      const focus=weak.map(([n])=>n).filter(n=>targets.includes(n));
+      node(host,'p',focus.length?'Öncelikli tekrar · '+focus.slice(0,3).join(', '):'Dört dersten karışık çalış. Bitirince çözümleri incele.');
+      const start=node(host,'button',done?'Tekrar çalış':'Günlük göreve başla');start.type='button';start.id='dailyStart';
+      start.onclick=()=>{startSession(qs,15,true,true)};
+      node(host,'p','15 dakika · Tamamlandı işareti için tüm soruları yanıtla ve sonucu kaydet.');
+      const graph=node(host,'details','');graph.id='progressGraph';
+      node(graph,'summary','Gelişim grafiğim · son 10 kayıt');
+      node(graph,'small','Bu tarayıcıdaki sınıf kayıtları, eskiden yeniye. Oran tüm sorular üzerinden hesaplanır. İçerik ve zorluk değişebilir.');
+      let all=[];try{all=records(g)}catch{node(graph,'p','Deneme geçmişi okunamadı.')}
+      for(const [label,list] of [['Tam deneme',all.filter(x=>x.p.length===80)],['Hızlı deneme',all.filter(x=>x.p.length===20)],['Mini ve günlük çalışmalar',mini]]){
+        if(!list.length)continue;
+        node(graph,'h3',label);
+        const points=list.slice(0,10).reverse().map(r=>{
+          const total=r.p?r.p.length:r.skills.reduce((n,x)=>n+x.total,0);
+          if(!total)return;
+          const correct=r.p?r.correct:total-r.skills.reduce((n,x)=>n+x.errors,0);
+          const value=Math.round(100*correct/total);
+          const title=new Date(r.at).toLocaleDateString('tr-TR')+' · '+correct+'/'+total+' doğru · %'+value;
+          const line=node(graph,'div',title);
+          const bar=node(line,'progress','');bar.max=100;bar.value=value;bar.setAttribute('aria-label',title);
+          return value;
+        }).filter(Number.isFinite);
+        if(points.length>1){
+          const diff=points.at(-1)-points.at(-2);
+          node(graph,'strong','Önceki kayda göre '+(diff>0?'+':'')+diff+' yüzde puan');
+        }
+      }
+      if(!all.length&&!mini.length)node(graph,'p','İlk sonucunu kaydettiğinde grafik burada görünecek.');
     }
     function refreshMini(){
       const g=byId('stGrade').value, sub=byId('miniSubject').value;
@@ -770,6 +835,7 @@
       for(const name of [...new Set(pool.map(skillOf))].sort((a,b)=>a.localeCompare(b,'tr')))sel.add(new Option(name,name));
       if([...sel.options].some(o=>o.value===prev))sel.value=prev;
       const weak=[...miniWeakness(g)].filter(([,r])=>r.errors>0).sort((a,b)=>b[1].errors/b[1].total-a[1].errors/a[1].total);
+      dashboard(g,weak);
       byId('miniInfo').textContent=weak.length?'Kayıtlara göre öncelikli beceriler: '+weak.slice(0,3).map(([n])=>n).join(', '):'Doğrulanabilen yanlış kaydı yok. Konu seçebilir veya dengeli çalışmayı başlatabilirsin.';
     }
     function bindMini(){
@@ -1171,6 +1237,8 @@
           <button type="button" class="btn ok" id="btnWaShare">📲 WhatsApp’ta Sonucumu Paylaş</button>
           <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
+      clearInterval(sampler);timeReport(rc);
+      if(daily)node(rc,'p',bTot?'Görevi tamamlamak için bir sonraki çalışmada tüm soruları yanıtla.':'Tüm soruları yanıtladın. Görevi tamamlandı olarak işaretlemek için sonucunu kaydet.');
       if(miniMode){saveMiniSummary();skillReport(rc,QUESTIONS,answers)}else saveOffer(rc);
       const area=document.createElement('section');area.id='krAgain';rc.append(area);
       const hints={'Matematik':'İstenen büyüklüğü ve birimini belirle. Sonucu tahmin et, sonra işlemini kontrol et.','Türkçe':'Soru kökünde olumsuzluk var mı? Her seçeneği istenen kuralla karşılaştır.','Fen Bilimleri':'Sorudaki olayı kendi sözlerinle anlat. Seçeneklerden hangileri gözlemle çelişiyor?','Sosyal Bilgiler':'Kişi, yer ve zaman ipuçlarını ayır. Her seçeneği bu ipuçlarına göre kontrol et.'};
@@ -1210,7 +1278,8 @@
       startSession(QUESTIONS,cnt===80?100:25,false);
     };
 
-    function startSession(qs,minutes,isMini){
+    function startSession(qs,minutes,isMini,isDaily=false){
+      daily=isDaily;trackQuestions();
       QUESTIONS=qs;miniMode=isMini;
       window.scrollTo(0,0);
       if(timerInt)clearInterval(timerInt);
@@ -1235,8 +1304,13 @@
     }
 
     bindMini();
+    document.addEventListener('visibilitychange',()=>{
+      if(!document.hidden&&!byId('setupCard').classList.contains('hidden'))return;
+      if(!document.hidden)refreshMini();
+    });
     document.getElementById('btnBackSetup').onclick = () => {
       if(!finished&&QUESTIONS.length&&!confirm('Ayarlara dönersen bu denemedeki yanıtların silinecek. Devam edilsin mi?'))return;
+      clearInterval(sampler);
       if (timerInt) clearInterval(timerInt);
       document.getElementById('setupCard').classList.remove('hidden');
       document.getElementById('resultCard').classList.add('hidden');
