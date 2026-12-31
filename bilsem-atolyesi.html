@@ -573,6 +573,11 @@
         <p>Profilini seç. Zorluğu otomatik bırakırsan sorular cevaplarına göre değişir.</p>
         <div class="kr-paths no-print"><a href="bilsem-yeni-nesil-atolye.html">Çözümlü soru örnekleri</a> <a href="bilsem-yeni-nesil-studyo.html">1.000 soruluk Stüdyo</a></div>
         <label class="kr-profile" for="krProfile">Öğrenci profili <select id="krProfile"><option value="A">Profil A (mevcut kayıt)</option><option value="B">Profil B</option><option value="C">Profil C</option></select></label>
+<details style="margin:12px 0;padding:14px;border:1px solid #6298bd88;border-radius:16px;background:#4193ba10">
+<summary style="cursor:pointer;font-weight:800" id="passTitle">Gelişim pasaportum</summary>
+<p id="passAcademy"></p><p id="passStudio"></p><strong id="passNext"></strong>
+<p><a href="bilsem-yeni-nesil-studyo.html#krRouteText" style="color:inherit;text-decoration:underline">Stüdyo’da çalışma turumu aç →</a></p>
+<small>Akademi yanıtları ve Stüdyo soruları ayrı sayılır. Stüdyo için aynı sekmeyi kullan veya kişisel cihazında hatırlamayı aç. Akademi yedeği Stüdyo’yu kapsamaz.</small></details>
         
         <div class="pill-row" role="group" aria-label="Zorluk düzeyi seçimi">
           <span style="font-size:13px;font-weight:700;color:var(--teal);">Zorluk:</span>
@@ -1170,7 +1175,9 @@
 
     let currentProfile='A';
     try{const p=localStorage.getItem('kr_bilsem_profile');if(['A','B','C'].includes(p))currentProfile=p;}catch(_){}
-    function krEntryGrade(){
+    const incomingProfile=new URLSearchParams(location.search).get('profil');
+if(/^[ABC]$/.test(incomingProfile||''))currentProfile=incomingProfile;
+function krEntryGrade(){
       const value=new URLSearchParams(location.search).get('sinif');
       return /^[123]$/.test(value||'')?value:'';
     }
@@ -1180,6 +1187,7 @@
         const raw=link.getAttribute('href');
         if(!/^(?:\.\/)?bilsem-(?:atolyesi|yeni-nesil-studyo|turkiye-geneli)\.html(?:[?#]|$)/.test(raw))continue;
         const url=new URL(raw,location.href);
+if(url.pathname.endsWith('/bilsem-yeni-nesil-studyo.html'))url.searchParams.set('profil',currentProfile);
         if(/^[123]$/.test(value))url.searchParams.set('sinif',value);
         else url.searchParams.delete('sinif');
         link.setAttribute('href',raw.split(/[?#]/)[0]+url.search+url.hash);
@@ -2170,7 +2178,36 @@
       });
     }
 
-    function renderStats() {
+    function passportRead(profile,grade){
+  const suffix='_'+profile+'_g'+grade;
+  let raw=null;
+  try{raw=localStorage.getItem('krStudioPersonal1'+suffix)}catch{}
+  try{if(!raw)raw=sessionStorage.getItem('krStudioTab2'+suffix)}catch{}
+  const answers=Object.values(JSON.parse(raw||'{}').answers||{}).filter(x=>x&&typeof x.first==='boolean'&&typeof x.correct==='boolean');
+  const first=answers.filter(x=>x.first).length, fixed=answers.filter(x=>!x.first&&x.correct).length;
+  return {total:answers.length, first, fixed, left:answers.length-first-fixed};
+}
+function passportPaint(){
+  const g=state.grade;
+  $('passTitle').textContent='Gelişim pasaportum · Profil '+currentProfile+' · '+g+'. sınıf';
+  $('passAcademy').textContent='Akademi · '+state.solved+' yanıt · '+state.correct+' doğru';
+  const weak=TOPIC_KEYS.filter(k=>state.byTopic[k]?.s>=3).sort((a,b)=>{const x=state.byTopic[a],y=state.byTopic[b];return x.c/x.s-y.c/y.s})[0];
+  let tip=weak&&state.byTopic[weak].c<state.byTopic[weak].s?'Akademi’de '+TOPICS[weak].short+' alanında üç soru çöz. Her yanıttan önce bulduğun kuralı anlat.':'Stüdyo’da günlük üç soruyu dene. İlk soruda hangi ayrıntıyı fark ettin?';
+  try{
+    const r=passportRead(currentProfile,g);
+    $('passStudio').textContent=r.total?'Stüdyo · '+r.total+' soru · ilk denemede '+r.first+' doğru · '+r.fixed+' düzeltme · '+r.left+' tekrar':'Stüdyo · Bu profilde görünür çalışma yok.';
+    if(r.left)tip='Stüdyo turunda önce '+Math.min(3,r.left)+' yanlışını yeniden çöz. Sonra çözümünü ilk denemenle karşılaştır.';
+  }catch{$('passStudio').textContent='Stüdyo kaydı okunamadı.'}
+  $('passNext').textContent='Sıradaki adımın · '+tip;
+}
+window.addEventListener('pageshow',passportPaint);
+window.addEventListener('focus',passportPaint);
+window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('krStudio'))passportPaint()});
+function renderStats() {
+passportPaint();
+      try{const u=new URL(location.href);if(u.searchParams.has('profil')||u.searchParams.has('sinif')){
+       u.searchParams.set('profil',currentProfile);u.searchParams.set('sinif',state.grade);history.replaceState(history.state,'',u.href)
+      }}catch{}
       krGradeLinks(state.grade);
       document.querySelectorAll('.grade-btn[data-grade]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.grade)===state.grade)));
       $('stSolved').textContent = state.solved;
@@ -3167,7 +3204,7 @@
       if(simActive||backupBusy||!["A","B","C"].includes(p)){ $('krProfile').value=currentProfile; return; }
       stopCoach();currentProfile=p;
       try{localStorage.setItem('kr_bilsem_profile',p);}catch(_){}
-      state=loadState(currentGrade);saveState();loadPractice(currentTopic);
+      state=loadState(currentGrade);saveState();renderStats();loadPractice(currentTopic);
       renderBackupProfile();resetBook();
     }
     $('krProfile').value=currentProfile;
