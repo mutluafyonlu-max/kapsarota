@@ -123,6 +123,7 @@
             <option value="20">⚡ Hızlı Deneme (20 Soru · 25 dk)</option>
           </select>
         </div>
+        <div><label for="stBook">Soru kitapçığı</label><select id="stBook"><option value="B">B · Okul bahçesi ve kitap takası</option><option value="C">C · Sergi panosu ve okul radyosu</option><option value="A">A · İlk deneme</option></select></div>
       </div>
       <div class="btn-row">
         <button type="button" class="btn primary" id="btnStart">🚀 Denemeyi Başlat</button>
@@ -571,12 +572,52 @@
       if(q.subj==='Fen Bilimleri')return q.work?'Deney yorumlama':'Fen kavramları';
       return /harita|iklim|coğraf/.test(q.q)?'Coğrafya':'Sosyal bilgiler kavramları';
     }
-    function generateExam(grade, diff, totalQ) {
+    function solutionText(q){
+      return String(q.work||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    function workshop(g,m,form,rng){
+      const second=form==='C',k=m+(second?4:1);
+      function question(subj,skill,chart,word,q,choices,hint,steps){
+        const opts=shuffleCopy(choices.map(String),rng);
+        return {subj,skill,chart,word,q,opts,ans:opts.indexOf(String(choices[0])),hint,work:steps.map((v,i)=>(i+1)+'. '+v).join('  ')};
+      }
+      function plot(label,inside){
+        return '<svg viewBox="0 0 320 165" role="img" aria-label="'+label+'" style="display:block;width:100%;max-width:440px;margin:12px auto;background:#f1f8fa;border-radius:14px;font:14px sans-serif;fill:#183854">'+inside+'</svg>';
+      }
+      const w=2*k+6,h=k+2,area=w*h;
+      const shape=second?'Sergi panosu':'Okul bahçesi',unit=second?'dm':'m';
+      const label=shape+' · '+w+' '+unit+' × '+h+' '+unit+' dikdörtgen. Sağdaki şeridin genişliği '+k+' '+unit+'.';
+      const cut=48+224*(w-k)/w;
+      const diagram=plot(label,'<rect x="48" y="32" width="224" height="98" fill="#a3e5d8"/><rect x="'+cut+'" y="32" width="'+(272-cut)+'" height="98" fill="#ffd18b"/><path d="M48 32H272V130H48Z M'+cut+' 32V130" fill="none" stroke="#164a5f" stroke-width="2"/><g text-anchor="middle"><text x="160" y="22">'+w+' '+unit+'</text><text x="24" y="86">'+h+' '+unit+'</text><text x="'+((cut+272)/2)+'" y="151">'+k+' '+unit+'</text><text x="118" y="85">Sol bölüm</text></g>');
+      const left=w-k;
+      const geo=[
+        ['Dış kenarları bir kez dolaşan bir şeridin uzunluğu kaç '+unit+' olur?',2*(w+h),'İç çizgiyi sayma.','İki uzun ve iki kısa kenar var.',w+' + '+h+' = '+(w+h),'İki katı '+2*(w+h)+' '+unit+'.'],
+        ['Soldaki bölümün alanı kaç '+unit+'² olur?',left*h,'Önce soldaki genişliği bul.',w+' − '+k+' = '+left,'Yükseklik iki bölümde aynı.',left+' × '+h+' = '+left*h+' '+unit+'².'],
+        ['Sağ ve sol bölümlerin alanları arasındaki fark kaç '+unit+'² olur?',(left-k)*h,'Ortak yüksekliği kullan.','Soldaki genişlik '+left+' '+unit+'.','Genişlik farkı '+left+' − '+k+' = '+(left-k)+'.','Alan farkı '+(left-k)+' × '+h+' = '+(left-k)*h+'.'],
+        ['Sağ bölümün her bir '+unit+'²si için 3 TL, sol bölümün her bir '+unit+'²si için 2 TL harcanıyor. Toplam kaç TL gerekir?',2*area+k*h,'Önce her iki bölümü de 2 TL üzerinden hesapla.','Tüm alan '+area+' '+unit+'².','Temel maliyet '+2*area+' TL.','Sağdaki '+k*h+' birim için birer TL ekle. Toplam '+(2*area+k*h)+' TL.'],
+        ['Dış dikdörtgenin kenarları aynı oranda iki katına çıkarılırsa alan kaç '+unit+'² artar?',3*area,'Yeni alan ile eski alanın farkı isteniyor.','İlk alan '+area+'.','Yeni alan 4 × '+area+' = '+4*area+'.','Artış '+4*area+' − '+area+' = '+3*area+'.'],
+        ['Sağ bölümün karşılıklı iki köşesi arasındaki uzaklığın karesi kaç '+unit+'² olur?',k*k+h*h,'Köşegen bir dik üçgen oluşturur.','Dik kenarlar '+k+' ve '+h+'.','Pisagor bağıntısında kareleri topla.',k*k+' + '+h*h+' = '+(k*k+h*h)+'.'],
+        ['Sol bölümden rastgele seçilen bir noktanın sağ bölümle ortak kenara uzaklığı en çok 1 '+unit+' olsun. Bu koşulu sağlayan bölgenin alanı kaç '+unit+'² olur?',h,'Ortak kenara paralel bir sınır çiz.','İstenen bölge 1 '+unit+' genişliğinde bir şerittir.','Yüksekliği '+h+' '+unit+'.','Alan 1 × '+h+' = '+h+'.'],
+        ['Sol alt köşe başlangıç noktasıdır. Sağa ve yukarı doğru eksenler pozitiftir. Dış dikdörtgenin sol alttan sağ üste giden köşegeni iç çizgiyi hangi y değerinde keser? En yakın tam sayıya yuvarla.',Math.round(left*h/w),'Köşegenin eğimi sabittir.','Eğim '+h+'/'+w+'.','İç çizginin x değeri '+left+'.','y = '+left+' × '+h+' / '+w+' ≈ '+Math.round(left*h/w)+'.']
+      ][g-4];
+      const v=geo[1];
+      const math=question('Matematik',['Çevre','Alan','Alan farkı','Maliyet hesabı','Ölçek ve alan','Pisagor bağıntısı','Geometrik bölge','Doğrunun eğimi'][g-4],diagram,'<p>'+label+'</p>',shape+' · '+geo[0],[v,v+1,v-1,v+Math.max(2,k)],geo[2],geo.slice(3));
+      const table=(caption,rows)=>'<table class="krData" border="1" cellpadding="6" style="width:100%;border-collapse:collapse"><caption>'+caption+'</caption>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+      const notice=second?table('Okul radyosu · Duyuru',[['Salı','Fikir teslimi'],['Perşembe','Ses kaydı'],['Cuma','Yayın'],['Katılım','Tek başına veya iki kişilik ekip']]):table('Kütüphane · Kitap takası',[['Pazartesi','Kitap teslimi'],['Çarşamba','Kitap seçimi'],['Koşul','Her kitap için bir seçim kartı'],['Sınır','En fazla üç kart']]);
+      const tr=question('Türkçe','Duyurudan çıkarım',notice,notice,'Duyuruya göre hangisi doğrudur?',second?['Tek başına katılan biri perşembe günü kayıt yapabilir.','Fikirler yayın günü teslim edilir.','En az iki kişiyle başvuru yapılır.','Ses kaydı yayından sonra yapılır.']:['İki kitap teslim eden biri çarşamba günü iki kart kullanabilir.','Dört kitap getiren dört kart alır.','Seçim pazartesi yapılır.','Bir kitap getiren iki kart alır.'],'Günleri ve katılım koşulunu ayrı ayrı incele.',second?['Tek başına katılıma izin var.','Ses kaydı perşembe günü. Yayın ise cuma.']:['İki kitap iki kart eder ve sınırı aşmaz.','Seçim günü çarşambadır.']);
+      const lab=second?table('Aynı odada soğuyan su · °C',[['Kap','Başlangıç','10 dk sonra'],['K',70,55],['L',65,54],['M',60,48]]):table('Fasulyelerin boyu · cm',[['Saksı','İlk gün','7. gün'],['K',4,10],['L',2,9],['M',6,11]]);
+      const fen=question('Fen Bilimleri','Ölçüm farkı',lab,lab,second?'Sıcaklığı en az azalan kap hangisidir?':'Bir haftada boyu en fazla artan bitki hangi saksıdadır?',['L','M','K','Üçü de eşit'],'Son sütunu tek başına kullanma.',second?['İlk sıcaklıktan son sıcaklığı çıkar.','K 15, L 11, M 12 derece soğudu.','En küçük azalma 11 derecedir.']:['İlk boyu son boydan çıkar.','K 6, L 7, M 5 cm uzadı.','En uzun bitki M olsa da en fazla uzayan L.']);
+      const trip=table('Bisiklet rotası · Ardışık duraklar',[['Park → Müze',k+' km'],['Müze → Göl',(k+2)+' km'],['Göl → Köprü',(k+3)+' km']]);
+      const dist=second?2*k+5:2*k+2;
+      const social=question('Sosyal Bilgiler','Güzergâh okuma',trip,trip,(second?'Müzeden köprüye':'Parktan göle')+' giden biri bu rota üzerinde kaç km yol alır?',[dist,dist+3,dist-2,3*k+5],'Başlangıç ve bitiş arasındaki durakları işaretle.',[second?'Müze, göl ve köprü sırasını izle.':'Park, müze ve göl sırasını izle.',second?(k+2)+' + '+(k+3)+' = '+dist+' km.':k+' + '+(k+2)+' = '+dist+' km.']);
+      return [tr,math,fen,social];
+    }
+    function generateExam(grade, diff, totalQ,form='A') {
       const g = Number(grade);
       const band = g <= 5 ? 'A' : (g <= 8 ? 'B' : 'C');
       const per = totalQ / 4;
       const mult = diff === 'kolay' ? 1 : (diff === 'orta' ? 2 : 3);
-      const rng = seededRng(g * 1009 + mult * 317 + totalQ * 13);
+      const rng = seededRng(g * 1009 + mult * 317 + totalQ * 13 + (form==='B'?179:form==='C'?359:0));
 
       const trList = shuffleCopy(BANKS[band].tr, rng).slice(0, per).map(x => ({ subj: 'Türkçe', q: x[0], opts: x[1], ans: x[2] }));
       const matList = buildMathQuestions(g, diff, per, rng);
@@ -599,6 +640,10 @@
         matList[j]=dailyProblem(g,mult,j,seededRng(g*233+mult*71+totalQ*19+j*109));
       }
       const [mapItem,labItem]=visualPair(g,mult,rng);sosList[per-1]=mapItem;fenList[per-1]=labItem;
+      if(form==='B'||form==='C'){
+        const items=workshop(g,mult,form,rng);
+        [trList,matList,fenList,sosList].forEach((list,i)=>list[Math.floor(per/2)]=items[i]);
+      }
       return [...trList, ...matList, ...fenList, ...sosList].map((q, idx) => ({ id: idx + 1, ...q }));
     }
 
@@ -688,6 +733,7 @@
               return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}">${letters[idx]}) ${o}</button>`;
             }).join('')}
           </div>
+          ${finished&&q.work?'<details class="krStudy"><summary>Çözümü incele</summary><p>'+solutionText(q)+'</p></details>':''}
           ${finished?'':'<div class="reviewTools"><button type="button" data-revisit="'+q.id+'" aria-pressed="'+revisit.has(q.id)+'">'+(revisit.has(q.id)?'✓ Tekrar bakacağım':'Tekrar bak')+'</button>'+(picked!==undefined?'<button type="button" data-erase="'+q.id+'">Yanıtı sil</button>':'')+'</div>'}
         </article>`;
       }).join('');
@@ -809,11 +855,11 @@
       node(host,'small','Oranlar kayıtlı denemeleri kapsar. Zorluklar farklı olabilir ve aynı deneme tekrar edilmiş olabilir.');
       const body=document.createElement('section');
       for(const x of list){
-        const btn=node(host,'button',new Date(x.at).toLocaleDateString('tr-TR')+' · '+x.d+' · '+x.p.length+' soru · '+(x.p.length-x.correct)+' yanlış / boş');
+        const btn=node(host,'button',new Date(x.at).toLocaleDateString('tr-TR')+' · '+(x.form||'A')+' · '+x.d+' · '+x.p.length+' soru · '+(x.p.length-x.correct)+' yanlış / boş');
         btn.type='button';
         btn.onclick=()=>{
           body.replaceChildren();
-          const qs=generateExam(g,x.d,x.p.length),picks={};
+          const qs=generateExam(g,x.d,x.p.length,x.form||"A"),picks={};
           if(signature(qs)!==x.version){node(body,'p','Sorular değiştiği için eski deneme açılamıyor.');return}
           const retry=node(body,'div','');
           qs.forEach(q=>{if(x.p[q.id-1]>=0)picks[q.id]=x.p[q.id-1]});
@@ -834,7 +880,7 @@
     function saveOffer(rc){
       const box=node(rc,'section','');box.className='krStudy';
       const g=byId('stGrade').value,d=byId('stDiff').value;
-      const record={at:Date.now(),d,p:QUESTIONS.map(q=>answers[q.id]??-1),correct:QUESTIONS.filter(q=>answers[q.id]===q.ans).length,version:signature(QUESTIONS)};
+      const record={at:Date.now(),form:byId('stBook').value,d,p:QUESTIONS.map(q=>answers[q.id]??-1),correct:QUESTIONS.filter(q=>answers[q.id]===q.ans).length,version:signature(QUESTIONS)};
       node(box,'p','Son 30 deneme bu tarayıcıda sınıfa göre saklanır. Ortak cihazda başkaları yanıtlarını görebilir.');
       const btn=node(box,'button','Defterime kaydet');btn.type='button';
       btn.onclick=()=>{
@@ -912,7 +958,7 @@
       const g = document.getElementById('stGrade').value;
       const d = document.getElementById('stDiff').value;
       const cnt = Number(document.getElementById('stCount').value);
-      QUESTIONS = generateExam(g, d, cnt);
+      QUESTIONS = generateExam(g, d, cnt,byId("stBook").value);
       try {
         if (window.KAPSA_AUTH?.url) {
           fetch(window.KAPSA_AUTH.url + '/rest/v1/sinav_katilim', {
@@ -960,13 +1006,13 @@
     document.getElementById('btnPreviewWord').onclick = () => {
       const g = document.getElementById('stGrade').value;
       const d = document.getElementById('stDiff').value;
-      const qs = generateExam(g, d, 80);
+      const qs = generateExam(g, d, 80,byId("stBook").value);
       const letters = ['A','B','C','D'];
       const qHtml = qs.map(q => `${q.word||''}<p><b>${q.id}. (${q.subj})</b> ${q.q}<br>${q.opts.map((o,i) => `${letters[i]}) ${o}`).join(' &nbsp;&nbsp; ')}</p>`).join('');
       const ansHtml = qs.map(q => `${q.id}-${letters[q.ans]}`).join(' | ');
       const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>${g}. Sınıf İOKBS Denemesi</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.45}</style></head><body>
-        <h1 style="color:#562041;text-align:center">KapsaRota — ${g}. Sınıf Bursluluk (İOKBS) Hazırlık Denemesi (80 Soru · ${d.toUpperCase()})</h1><hr>
-        ${qHtml}<hr><h2 style="color:#562041">CEVAP ANAHTARI</h2><p>${ansHtml}</p><p style="color:#562041"><b>www.kapsarota.com</b></p></body></html>`;
+        <h1 style="color:#562041;text-align:center">KapsaRota — ${g}. Sınıf Bursluluk (İOKBS) Hazırlık Denemesi · ${byId("stBook").value} (80 Soru · ${d.toUpperCase()})</h1><hr>
+        ${qHtml}<hr><h2 style="color:#562041">CEVAP ANAHTARI</h2><p>${ansHtml}</p><h2>Çözüm adımları</h2>${qs.filter(q=>q.work).map(q=>`<p><b>${q.id}. soru · ${letters[q.ans]}</b> — ${solutionText(q)}</p>`).join("")}<p style="color:#562041"><b>www.kapsarota.com</b></p></body></html>`;
       const blob = new Blob(['\uFEFF' + doc], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `KapsaRota-${g}-Sinif-Bursluluk-${d}-80-Soru.doc`; a.click();
     };
