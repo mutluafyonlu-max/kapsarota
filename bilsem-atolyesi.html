@@ -487,7 +487,7 @@
 #classDesk .btn,#classInvite .btn{margin:6px 4px 6px 0;white-space:normal}
 #classInvite[hidden]{display:none}
 @media print{body.class-print .wrap>:not(#tab-teacher),body.class-print #tab-teacher>:not(#classDesk),body.class-print .no-print{display:none!important}body.class-print #tab-teacher{display:block!important}}
-</style></head>
+</style><style>.kr-class-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:14px 0 6px}#classResults .kr-history{border-left:4px solid #137768;padding:10px;background:#edf9f6;color:#194b4b;break-inside:avoid}#classResults{overflow-wrap:anywhere}</style></head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">KapsaRota · BİLSEM Zekâ Atölyesi</a>
@@ -882,7 +882,10 @@
 <button class="btn secondary" id="classLoad" type="button">Sınıflarımı getir / Yenile</button>
 <button class="btn secondary" id="classReuse" type="button" disabled>Sınıf kodlarını forma aktar</button>
 <button class="btn secondary" id="classPrint" type="button" disabled>Raporu yazdır / PDF</button>
-<label>Sınıf raporu<select id="classFilter"></select></label>
+<div class="kr-class-filters"><label>Sınıf raporu<select id="classFilter"></select></label>
+<label>Öğrenci kodu<select id="krPupil"><option value="">Tüm öğrenciler</option></select></label>
+<label>Görev durumu<select id="krProgress"><option value="">Tüm görevler</option><option value="open">Yanıt bekleyen</option><option value="done">Tamamlanan</option><option value="expired">Süresi dolan</option></select></label></div>
+<small>Bireysel rapor için her öğrenciye sınıf içinde benzersiz bir kod verin. Yeni görevlerde aynı kodu kullanın.</small>
 <p role="status" id="classNote"></p></div>
 <div id="classResults"></div></section>
       <div class="card">
@@ -3408,16 +3411,40 @@
       const done=rows.filter(r=>r.completed_at),sum=k=>done.reduce((n,r)=>n+r[k],0);
       return done.length+'/'+rows.length+' görev tamamlandı · '+(done.length?'Doğru oranı %'+Math.round(100*sum('score')/(5*done.length))+' · İpucu kullanılan soru '+sum('helped')+'/'+(5*done.length):'Henüz yanıt yok');
     }
+    function krTaskStatus(r,now=Date.now()){
+      return r.completed_at?'done':now-Date.parse(r.created_at)>=604800000?'expired':'open';
+    }
+    function krHistory(rows){
+      const sorted=rows.filter(r=>r.completed_at).sort((a,b)=>Date.parse(b.completed_at)-Date.parse(a.completed_at));
+      const last=sorted[0],prev=sorted[1];
+      if(!prev)return '';
+      const point=r=>new Date(r.completed_at).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'})+' · '+r.score+'/5 doğru ('+r.helped+' ipuçlu soru)';
+      return point(prev)+' → '+point(last);
+    }
+    function krPupilOptions(previous=''){
+      const select=$('krPupil'),room=$('classFilter').value;
+      select.replaceChildren(new Option('Tüm öğrenciler',''));
+      const aliases=[...new Set(krRows.filter(r=>r.room===room).map(r=>r.alias))].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
+      aliases.forEach(a=>select.add(new Option(a,a)));
+      if(aliases.includes(previous))select.value=previous;
+    }
     function classDraw(){
-      const room=$('classFilter').value,rows=krRows.filter(r=>r.room===room),box=$('classResults');
-      box.replaceChildren();$('classPrint').disabled=$('classReuse').disabled=!rows.length;
-      if(!rows.length)return;
+      const room=$('classFilter').value,alias=$('krPupil').value,status=$('krProgress').value,box=$('classResults');
+      const all=krRows.filter(r=>r.room===room),now=Date.now();
+      const rows=all.filter(r=>(!alias||r.alias===alias)&&(!status||krTaskStatus(r,now)===status));
+      box.replaceChildren();$('classPrint').disabled=!rows.length;$('classReuse').disabled=!all.length;
+      if(!rows.length){if(all.length)box.textContent='Bu seçimde görev yok. Başka bir durum seçin.';return}
       function add(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
-      add(box,'h3',room+' · Toplu gelişim raporu');
+      add(box,'h3',room+' · '+(alias?alias+' · Bireysel çalışma raporu':'Toplu gelişim raporu'));
+      add(box,'small',new Date().toLocaleDateString('tr-TR')+' · '+$('krProgress').selectedOptions[0].textContent+' · Oran yalnızca tamamlanan görevlerden hesaplanır.');
       add(box,'p',classStats(rows));
       for(const key of new Set(rows.map(x=>x.topic))){
         const group=rows.filter(x=>x.topic===key);
         add(box,'p',TOPICS[key].short+' · '+classStats(group));
+        if(alias)for(const grade of new Set(group.map(x=>x.grade))){
+          const history=krHistory(group.filter(x=>x.grade===grade));
+          if(history)add(box,'p',grade+'. sınıf · Son iki görev · '+history).className='kr-history';
+        }
         if(group.some(x=>x.completed_at&&x.score<3))add(box,'small','Birlikte çalışın · '+STRATEGIES[key]);
       }
       for(const row of rows){
@@ -3431,6 +3458,14 @@
             try{await navigator.clipboard.writeText(link);copy.textContent='Kopyalandı ✓'}catch{prompt('Bu öğrenciye özel bağlantıyı kopyala',link)}
           };
         }
+        if(!closed&&!row.completed_at){
+          const msg=add(card,'button','Veli mesajını kopyala');msg.type='button';msg.className='btn secondary no-print';
+          msg.onclick=async()=>{
+            const end=new Date(Date.parse(row.created_at)+604800000).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul',dateStyle:'short',timeStyle:'short'});
+            const body='Merhaba, çocuğunuz için '+TOPICS[row.topic].short+' alanında 5 soruluk bir çalışma hazırladım. Lütfen kendi başına denemesine fırsat verin. Gerektiğinde ipucu alabilir. Sonunda “Sonucumu gönder” düğmesine dokunmayı unutmayın.\n\nBu bağlantı tek kullanımlıktır. Lütfen başkalarıyla paylaşmayın. Son gönderim '+end+' (Türkiye saati).\n'+location.origin+location.pathname+'#gorev='+row.token;
+            try{await navigator.clipboard.writeText(body);msg.textContent='Mesaj kopyalandı ✓'}catch{prompt('Veliye özel mesajı kopyala',body)}
+          };
+        }
         const del=add(card,'button','Görevi sil');del.type='button';del.className='btn secondary no-print';
         del.onclick=async()=>{
           if(!confirm(row.alias+' için bu görev ve varsa sonucu silinsin mi?'))return;
@@ -3438,9 +3473,10 @@
         };
       }
     }
-    function classClear(){krRows=[];loadedOwner='';$('classFilter').replaceChildren();classDraw()}
+    function classClear(){krRows=[];loadedOwner='';$('classFilter').replaceChildren();krPupilOptions();classDraw()}
     async function classLoad(preferred){
-      const seq=++loadSeq,prev=preferred||$('classFilter').value;
+      const seq=++loadSeq,prev=preferred||$('classFilter').value,pupil=preferred?'':$('krPupil').value;
+      if(preferred)$('krProgress').value='';
       classClear();classNote('Görevler yükleniyor…');
       try{
         const client=await getCloudClient(),user=await accountUser(client),all=[];
@@ -3453,13 +3489,16 @@
         krRows=all;loadedOwner=user.id;
         for(const room of new Set(all.map(x=>x.room)))$('classFilter').add(new Option(room,room));
         if(all.some(x=>x.room===prev))$('classFilter').value=prev;
+        krPupilOptions($('classFilter').value===prev?pupil:'');
         classDraw();classNote(all.length?'Rapor güncel.':'İlk sınıfını ve görevlerini yukarıdan oluşturabilirsin.');
       }catch{if(seq===loadSeq)classNote('Görevler alınamadı. Doğrulanmış hesapla girişini ve bağlantını kontrol et.')}
     }
     for(const k of TOPIC_KEYS)$('classSkill').add(new Option(TOPICS[k].short,k));
     $('classGrade').value=String(currentGrade);
     $('classLoad').onclick=()=>classLoad();
-    $('classFilter').onchange=classDraw;
+    $('classFilter').onchange=()=>{krPupilOptions();classDraw()};
+    $('krPupil').onchange=classDraw;
+    $('krProgress').onchange=classDraw;
     $('classReuse').onclick=()=>{
       const rows=krRows.filter(x=>x.room===$('classFilter').value);if(!rows.length)return;
       $('classRoom').value=rows[0].room;$('classGrade').value=String(rows[0].grade);
