@@ -104,10 +104,10 @@ with zipfile.ZipFile(sys.argv[1]) as z:
          }
        }
        if(count===6){
-         assert.equal(await page.locator('.q-card').count(),36);
-         assert.equal(await page.locator('.q-card svg').count(),18);
+         assert.equal(await page.locator('.q-card').count(),50);
+         assert.equal(await page.locator('.q-card svg').count(),32);
          await page.locator('[data-c="uzamsal"]').click();
-         assert.equal(await page.locator('.q-card').count(),16);
+         assert.equal(await page.locator('.q-card').count(),25);
          await page.locator('#yeni-sorular').click();
          for(const [i,ans] of [2,1,0,3,1,2,1,2,0,3,1,2].entries()){
            const id='#soru-'+(25+i);
