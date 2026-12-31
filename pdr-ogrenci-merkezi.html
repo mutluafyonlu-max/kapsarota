@@ -677,7 +677,7 @@
         <button type="button" class="btn sm sec" id="kr-holiday">Yarıyıl planı</button>
         <button type="button" class="btn sm sec" id="kr-form">Görüşme formu ve karne</button>
         <input type="month" aria-label="Gelişim raporu ayı" id="krMonth">
-        <button type="button" class="btn sm sec" id="kr-month">Aylık gelişim</button></div>
+        <button type="button" class="btn sm sec" id="kr-month">Aylık gelişim</button><button type="button" class="btn sm sec" id="kr-family">Veli raporu</button><button type="button" class="btn sm sec" id="kr-intervention">Müdahale takibi</button></div>
         <details id="krProgress" style="margin:10px 0;background:white;padding:12px;border-radius:10px;overflow-wrap:anywhere"><summary style="font-weight:bold">Gelişim grafiği ve zaman çizelgesi</summary><div id="krHistory"></div></details>
         <div id="krPreview"></div></details>
       <div class="drawer-tabs">
@@ -1490,7 +1490,7 @@ function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(
     }
     function clearPreview(){
       $('krPreview').replaceChildren();
-      for(const key of ['form','week','holiday','month'])$('kr-'+key).setAttribute('aria-pressed','false');
+      for(const key of ['form','week','holiday','month','family','intervention'])$('kr-'+key).setAttribute('aria-pressed','false');
     }
     function afterMeeting(st,m){
       const rows=priorityRows(st),r=rows[0];
@@ -1606,7 +1606,72 @@ function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(
     }
     $('krRegister').onclick=exportRegister;
     $('krAnnual').onclick=showAnnual;$('classPeriod').addEventListener('change',()=>$('krAnnualView').replaceChildren());
-    $('krMonth').onchange=()=>{if($('kr-month').getAttribute('aria-pressed')==='true')$('kr-month').click()};
+    function familySummary(st,month){
+      const lines=['Dönem · '+month.split('-').reverse().join('.'),'Sayın Velimiz,','Bu ayki ders çalışmalarını çocuğunuzla birlikte değerlendirebilmeniz için kayıtlı sonuçları özetledik.',''];
+      const {series}=progressData(st);
+      let count=0,focus='',gain='';
+      for(const [label,{points}] of series){
+        const list=points.filter(p=>p.date.startsWith(month+'-'));
+        if(!list.length)continue;
+        count++;
+        const a=list[0],b=list.at(-1),diff=+(b.value-a.value).toFixed(2);
+        const subject=label.split(' · ')[0];
+        lines.push(label+' · '+prettyDay(a.date)+' → '+a.value+(a.date===b.date?' (tek ölçüm günü)':'  |  '+prettyDay(b.date)+' → '+b.value+'  |  Değişim '+(diff>0?'+':'')+diff));
+        if(a.date!==b.date&&diff<0&&!focus)focus=subject;
+        if(a.date!==b.date&&diff>0&&!gain)gain=subject;
+      }
+      if(!count)lines.push('Bu ay için karşılaştırmaya uygun tarihli sonuç bulunmuyor.');
+      lines.push('','Yazılılar ve soru sayısı bilinen denemeler ayrı gösterilir. Sınavların güçlüğü değişebilir.');
+      if(gain)lines.push('',gain+' dersinde son sonuç ilkinden yüksek. “Sence hangi çalışma şekli sana yardımcı oldu?” diye sorun.');
+      lines.push('','Bu hafta evde', (focus?focus+' dersinden':'Çocuğunuzun seçtiği bir dersten')+' bir soru seçin. Önce çözümünü dinleyin. Takıldığı yerde “İlk adımın ne olabilir?” diye sorun. İki gün sonra benzer bir soruyu yardımsız denemesine fırsat verin.','Hafta sonunda birlikte not alın. Hangi adımı kendi başına yapabildi? Nerede destek istedi?');
+      return lines.join('\n');
+    }
+    function interventionRows(st,date){
+      const lines=[];
+      for(const [label,{points}] of progressData(st).series){
+        const a=points.filter(p=>p.date<date).at(-1),b=points.filter(p=>p.date>date).at(-1);
+        if(!a&&!b)continue;
+        const val=p=>p?prettyDay(p.date)+' · '+p.value:'Kayıt yok';
+        const diff=a&&b?+(b.value-a.value).toFixed(2):null;
+        lines.push(label+' — Önce '+val(a)+' / Sonra '+val(b)+(diff===null?'':' / Fark '+(diff>0?'+':'')+diff));
+      }
+      return lines;
+    }
+    function reviewPanel(st,mode){
+      const root=$('krPreview'),month=$('krMonth').value;
+      clearPreview();
+      $('kr-'+mode).setAttribute('aria-pressed','true');
+      const add=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;root.append(el);return el};
+      if(mode==='family'){
+        if(!month){add('p','Önce rapor ayını seçin.');return}
+        add('p','Veliye vermeden önce sonuçları kontrol edin. Dosyada öğrenci adı ve görüşme notları yer almaz. Otomatik gönderim yapılmaz.');
+        const area=add('textarea','');
+        area.style.cssText='width:100%;min-height:260px;padding:12px;line-height:1.55';
+        area.setAttribute('aria-label','Veli gelişim raporu taslağı');
+        bindDraft(area,st,mode,familySummary(st,month),month);
+        root.append(quickBtn('Veli raporunu Word indir',()=>{
+          if(activeStudentId===st.id&&month===$('krMonth').value&&area.value.trim())downloadDocx('Veli-gelisim-'+month+'.docx','Aylık gelişim özeti',area.value.split(/\r?\n/));
+        }));
+        return;
+      }
+      const list=individualList(st).slice().reverse();
+      if(!list.length){add('p','İzlem için önce bireysel görüşme kaydedin.');return}
+      add('p','Danışman için · Görüşmeden önceki ve sonraki son ölçümler karşılaştırılır. Aynı gün hariçtir. Fark tek başına müdahalenin etkisini göstermez.');
+      const pick=add('select',''),body=add('div','');
+      pick.setAttribute('aria-label','İzlenecek görüşme');pick.style.cssText='width:100%;min-height:44px';
+      list.forEach((m,i)=>pick.add(new Option(prettyDay(m.date)+' · '+(m.topic||'Görüşme'),String(i))));
+      pick.onchange=()=>{
+        const m=list[pick.selectedIndex],rows=interventionRows(st,m.date);
+        body.style.cssText='white-space:pre-line;overflow-wrap:anywhere;line-height:1.65;padding:10px 0';
+        body.textContent=['Karar · '+(m.decisions||'Kaydedilmedi'),'Planlanan takip · '+(m.nextDate?prettyDay(m.nextDate):'Belirlenmedi'),...rows,rows.length?'':'Tarihli ölçüm bulunamadı.','İzlemde sorun · Hangi adımı uyguladın? Ne işine yaradı? Bir sonraki görüşmede sürdürülecek veya değiştirilecek adımı karar alanına kaydedin.'].filter(Boolean).join('\n');
+      };
+      pick.onchange();
+    }
+    for(const mode of ['family','intervention'])$('kr-'+mode).onclick=()=>{
+      const st=appState.students.find(x=>x.id===activeStudentId);
+      if(st)reviewPanel(st,mode);
+    };
+    $('krMonth').onchange=()=>{if($('kr-family').getAttribute('aria-pressed')==='true')$('kr-family').click();if($('kr-month').getAttribute('aria-pressed')==='true')$('kr-month').click()};
     $('mtType').onchange=()=>{
       const type=$('mtType').value,isAdult=adultType(type);
       $('krExtras').hidden=!isAdult&&type!==individual;
