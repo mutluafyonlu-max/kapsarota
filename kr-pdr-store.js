@@ -153,6 +153,7 @@
       reviewedAt: String(raw.reviewedAt||''),
       urgent: raw.urgent===true, urgentAt:String(raw.urgentAt||''),
       followUp: String(raw.followUp||''),
+      reportReminder: String(raw.reportReminder||''),
       riskFactors: Array.isArray(raw.riskFactors) ? raw.riskFactors : [],
       pdrNote: String(raw.pdrNote || ''),
       outcomes: raw.outcomes && typeof raw.outcomes === 'object' ? raw.outcomes : {},
