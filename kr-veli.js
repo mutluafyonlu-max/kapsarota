@@ -578,7 +578,7 @@ async function refresh(automatic=false){
   const report=document.createElement('section');report.setAttribute('role','status');
   const collisions=entries.filter(duplicate);
   if(collisions.length)report.textContent=collisions.length+' kayıtta şube ve numara veya öğrenci kodu tekrarlanıyor. Bu kayıtlar tek tek incelenmeli.';
-  const bulkBtn=act('Koçluğa toplu aktar · '+entries.length+' kayıt',async()=>{
+  const bulkBtn=act('⚡ Hepsini Koçluğa Aktar · '+entries.length+' öğrenci',async()=>{
    await auth();
    if(!confirm('Yeni sonuçlar bu cihazdaki koçluk dosyalarına aktarılacak. Çakışan kayıtlar ve mevcut notları değiştiren gönderiler tek tek incelemeye ayrılacak. Devam edilsin mi?'))return;
    let ok=0,same=0;
@@ -603,7 +603,8 @@ async function refresh(automatic=false){
     }),document.createTextNode(' '+reason));report.append(line);
    }
   });
-  $('list').append(bulkBtn,report);
+  bulkBtn.style.cssText='background:#781c50;color:#fff;border:1.5px solid #781c50;border-radius:10px;padding:9px 15px;font-weight:800;font-size:13.5px;cursor:pointer;margin:0 0 10px;display:inline-flex;align-items:center;gap:6px';
+  box.prepend(bulkBtn,report);
  }
  const sortedClasses=[...byClass.keys()].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true}));
  for(const clsName of sortedClasses){
