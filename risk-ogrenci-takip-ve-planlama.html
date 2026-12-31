@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Risk Grubu Öğrenci Takip, Öncelik Sıralama &amp; Otomatik Müdahale Planı (R1–R36) | KapsaRota</title>
+<meta name="description" content="MEB R1–R36 Risk Haritası kodlarına göre öğrencileri Yüksek, Orta ve Az risk olarak sıralayan, her öğrenci için otomatik PDR çalışma planı ve 30 satırlı Word (.doc) / A4 PDF çizelgesi üreten ücretsiz araç.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.kapsarota.com/risk-ogrenci-takip-ve-planlama.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f8;color:#231b26;font:14.5px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:#781c50;text-decoration:none}
+header{background:#fff;border-bottom:1px solid #e6dbe3;position:sticky;top:0;z-index:20}
+nav{max-width:1100px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#481332;font-size:18px;margin-right:auto}
+main{max-width:1100px;margin:20px auto 52px;padding:0 16px}
+.hero{background:linear-gradient(135deg,#0f172a,#1e3a8a 55%,#781c50);color:#fff;border-radius:20px;padding:24px 26px;margin-bottom:18px}
+.hero h1{margin:0 0 8px;font-size:clamp(21px,3vw,29px);line-height:1.25}
+.hero p{margin:0;color:#e2e8f0;max-width:800px}
+.card{background:#fff;border:1px solid #e4d8e0;border-radius:16px;padding:18px 20px;margin-bottom:18px;box-shadow:0 4px 14px rgba(30,20,45,.04)}
+.card h2{margin:0 0 10px;color:#481332;font-size:18.5px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+label.fld{display:grid;gap:4px;font-size:13px;font-weight:700;color:#481332}
+label.fld input,label.fld select{width:100%;padding:8px 10px;border:1px solid #d7c3d0;border-radius:9px;font:13.5px inherit;background:#fff}
+.code-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;max-height:210px;overflow-y:auto;padding:10px;border:1px solid #e4d8e0;border-radius:12px;background:#faf8fc;margin:10px 0;font-size:12.5px}
+.code-item{display:flex;gap:6px;align-items:flex-start;cursor:pointer;padding:4px 6px;border-radius:7px}
+.code-item:hover{background:#f3e8ef}
+.code-item input{margin-top:2px;accent-color:#781c50}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;font-weight:700;font-size:13.2px;cursor:pointer;border:1.5px solid #781c50}
+.btn-p{background:#781c50;color:#fff}
+.btn-b{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+.btn-s{background:#fff;color:#781c50}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.st-pill{padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:800}
+.st-high{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.st-mid{background:#ffedd5;color:#9a3412;border:1px solid #fdba74}
+.st-low{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.filter-bar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.f-btn{padding:6px 12px;border-radius:999px;border:1.5px solid #dec9d6;background:#fff;color:#481332;font-weight:700;font-size:12.5px;cursor:pointer}
+.f-btn.active{background:#781c50;color:#fff;border-color:#781c50}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid #d9cbd5;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#1e3a8a;color:#fff;font-size:12.5px}
+tr:nth-child(even) td{background:#fcf9fb}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.b-high{background:#fee2e2;color:#991b1b}
+.b-mid{background:#ffedd5;color:#9a3412}
+.b-low{background:#dcfce7;color:#166534}
+.del-btn{border:0;background:#fee2e2;color:#991b1b;border-radius:6px;padding:3px 7px;font-size:11.5px;font-weight:700;cursor:pointer}
+footer{max-width:1100px;margin:0 auto 32px;padding:16px;text-align:center;font-size:13px;color:#6c5c6e;border-top:1px solid #e6dbe3}
+@page{size:A4 landscape;margin:10mm}
+@media print{
+  header,.hero,.no-print,footer,.del-btn{display:none!important}
+  body{background:#fff}
+  main{margin:0;padding:0;max-width:none}
+  .card{border:0;box-shadow:none;padding:0}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav aria-label="Ana menü">
+    <a class="brand" href="index.html"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px">KapsaRota · Risk Takip</a>
+    <a href="risk-haritasi.html">PDF Risk Haritası</a>
+    <a href="pdr-ogrenci-merkezi.html">🧭 360° PDR Merkezi</a>
+    <a href="pdr-kriz-gozlem-pano-merkezi.html">🚨 Kriz &amp; Gözlem</a>
+    <a href="index.html">Ana Sayfa</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Risk Grubu Öğrenci İzleme, Öncelik Sıralama &amp; Otomatik Müdahale Planı</h1>
+    <p>R1–R36 MEB Risk Haritası kodlarını seçin; sistem öğrencileri otomatik olarak <strong>Yüksek → Orta → Az</strong> risk sırasına dizsin, her öğrenci için <strong>somut PDR çalışma planı</strong> önersin ve tek tıkla resmî <strong>Word (.doc) / A4 PDF</strong> çizelgesi üretsin.</p>
+  </section>
+
+  <section class="card no-print">
+    <h2>1. Risk Grubu Öğrenci Ekle (KVKK Uyumlu — Tarayıcıda Saklanır)</h2>
+    <div class="form-grid">
+      <label class="fld">Okul Adı<input id="fOkul" value="Örnek Ortaokulu"></label>
+      <label class="fld">Sınıf / Şube<input id="fSinif" value="7/A" placeholder="Örn. 7/A"></label>
+      <label class="fld">Okul No<input id="fNo" value="142" placeholder="Örn. 142"></label>
+      <label class="fld">Öğrenci Kodu / Adı (Anonim Önerilir)<input id="fKod" value="ÖĞR-7A-01" placeholder="Örn. ÖĞR-7A-01"></label>
+      <label class="fld">Risk Düzeyi (Otomatik veya Manuel)
+        <select id="fSeviye">
+          <option value="auto">Otomatik Belirle (Kodlara Göre)</option>
+          <option value="high">🔴 Yüksek Risk (Öncelikli)</option>
+          <option value="mid">🟠 Orta Risk</option>
+          <option value="low">🟢 Az Risk (Rutin İzleme)</option>
+        </select>
+      </label>
+    </div>
+    <div style="margin-top:10px;font-size:13px;font-weight:700;color:#481332">R1–R36 Risk Faktörlerini Seçin (Birden fazla seçilebilir):</div>
+    <div class="code-grid" id="codeGrid"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-p" id="btnAdd">+ Öğrenciyi Ekle ve Otomatik Planla</button>
+      <button type="button" class="btn btn-s" id="btnSample">✨ 3 Örnek Öğrenci Yükle</button>
+      <button type="button" class="btn btn-b" id="btnDocDolu">📄 Dolu Çizelge + Otomatik Plan İndir (.doc)</button>
+      <button type="button" class="btn btn-s" id="btnDocBos">📋 30 Satırlık Boş Şablon İndir (.doc)</button>
+      <button type="button" class="btn btn-s" onclick="window.print()">🖨️ A4 Yatay PDF Yazdır</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px">
+      <h2 style="margin:0">2. Risk Önceliğine Göre Sıralı İzleme &amp; Otomatik Müdahale Çizelgesi</h2>
+      <div class="stats" id="statsBar" style="margin:0"></div>
+    </div>
+    <div class="filter-bar no-print" id="filterBar">
+      <button type="button" class="f-btn active" data-f="all">Tümü</button>
+      <button type="button" class="f-btn" data-f="high">🔴 Yüksek Risk</button>
+      <button type="button" class="f-btn" data-f="mid">🟠 Orta Risk</button>
+      <button type="button" class="f-btn" data-f="low">🟢 Az Risk</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:4%">No</th>
+            <th style="width:9%">Sınıf / No</th>
+            <th style="width:12%">Öğrenci Kodu</th>
+            <th style="width:10%">Risk Düzeyi</th>
+            <th style="width:13%">Risk Kodları</th>
+            <th style="width:27%">Otomatik Önerilen PDR Müdahale Planı</th>
+            <th style="width:13%">Görüşme Sıklığı</th>
+            <th style="width:8%">Durum / Tarih</th>
+            <th class="no-print" style="width:4%">Sil</th>
+          </tr>
+        </thead>
+        <tbody id="listBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" style="background:#faf8fc">
+    <h2>📚 R1–R36 MEB Risk Haritası Kod Anahtarı</h2>
+    <div id="legendBox" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:5px;font-size:12px;color:#3d2f42"></div>
+  </section>
+</main>
+
+<footer>KapsaRota · <a href="/">Ana sayfa</a> · <a href="risk-haritasi.html">PDF Risk Haritası</a> · <a href="pdr-ogrenci-merkezi.html">360° PDR Merkezi</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
+
+<script>
+const RISK_CODES = [
+  ['R1','Anne-baba birlikte (çok çocuklu)',1,'Aile içi iletişim ve rutin desteği planla.'],
+  ['R2','Anne-baba ayrı / boşanmış',2,'Boşanma sonrası duygusal uyum görüşmesi ve iki-ev rutini desteği.'],
+  ['R3','Yalnızca anne ile yaşayan',1,'Ebeveyn destek görüşmesi ve güvenli yetişkin ağı kontrolü.'],
+  ['R4','Yalnızca baba ile yaşayan',1,'Ebeveyn destek görüşmesi ve güvenli yetişkin ağı kontrolü.'],
+  ['R5','Anne hayatta olmayan',2,'Yas/kayıp duyarlı izleme ve duygusal destek görüşmesi.'],
+  ['R6','Baba hayatta olmayan',2,'Yas/kayıp duyarlı izleme ve duygusal destek görüşmesi.'],
+  ['R7','Anne ve baba hayatta olmayan',3,'Acil koruyucu takip, vasi iletişimi ve sosyal destek koordinasyonu.'],
+  ['R8','Koruyucu aile / kurum bakımında',3,'5395/ASHİM koordinasyonu, gizlilik esaslı öncelikli izleme.'],
+  ['R9','Şehit / gazi yakını',1,'Öncelikli eğitsel ve sosyal destek takibi.'],
+  ['R10','Ailede süreğen / ağır hastalık',2,'Öğrencinin kaygı ve sorumluluk yükünü azaltıcı destek görüşmesi.'],
+  ['R11','Ailede ruhsal hastalık öyküsü',2,'Çocuğun duygusal güvenliği ve ev rutini izlemesi.'],
+  ['R12','Ailede madde/bağımlılık öyküsü',3,'Öncelikli koruyucu izleme, gizli dosya ve gerekli hâlde 5395 Md. 6 değerlendirmesi.'],
+  ['R13','Aile içi şiddet / ihmal şüphesi',3,'ACİL: Güvenlik değerlendirmesi, TCK Md. 279 adli bildirim ve 5395 Md. 6 sosyal hizmet koordinasyonu!'],
+  ['R14','Ekonomik güçlük / barınma riski',2,'Okul sosyal yardım / burs / SYDV yönlendirme desteği.'],
+  ['R15','Mevsimlik tarım işçisi ailesi',2,'Devam izleme, telafi eğitimi ve nakil koordinasyonu.'],
+  ['R16','Özel yetenekli (BİLSEM / ZEP)',1,'ZEP zenginleştirme ve akademik/sosyal uyum desteği.'],
+  ['R17','Özel eğitim / RAM raporu (BEP)',2,'BEP birimi koordinasyonu, KDF/BÖP ve %40 destek eğitim odası takibi.'],
+  ['R18','Süreğen hastalığı olan öğrenci',2,'Okul sağlık planı ve gerekirse Evde/Hastanede Eğitim köprüsü.'],
+  ['R19','Ruhsal zorlanma / yoğun kaygı',3,'Öncelikli bireysel görüşme, risk taraması ve ÇERSH yönlendirme değerlendirmesi.'],
+  ['R20','5395 Danışmanlık / Eğitim Tedbiri',3,'24 Nisan 2026 Tebliği: 15 günde bir asgari 8 oturum Plan-3 + 3 aylık UDR takibi.'],
+  ['R21','Sürekli devamsızlık (10+ gün)',3,'Acil veli görüşmesi, okula dönüş eylem planı ve günlük devam takibi.'],
+  ['R22','Akademik başarısı belirgin düşük',2,'4’lü hata analizi, haftalık 25+5 çalışma programı ve branş öğretmeni iş birliği.'],
+  ['R23','Akran zorbalığı / şiddet riski',3,'Güvenlik/koruma planı, ayrı görüşme (güç dengesizliğinde arabuluculuk yapma) ve veli bilgilendirme.'],
+  ['R24','Siber zorbalık / aşırı ekran',2,'Dijital güvenlik, ekran sözleşmesi ve veli broşürü paylaşımı.'],
+  ['R25','Dil / uyum güçlüğü (yabancı uyruklu)',2,'Akran eşleştirme, Türkçe destek ve çok dilli veli broşürü.'],
+  ['R26','Diğer gözlenen risk faktörü',1,'Sınıf öğretmeni gözlem formu ile 2 haftalık izleme.']
+];
+
+const codeGrid = document.getElementById('codeGrid');
+const legendBox = document.getElementById('legendBox');
+codeGrid.innerHTML = RISK_CODES.map(c => `<label class="code-item"><input type="checkbox" value="${c[0]}"><span><strong>${c[0]}:</strong> ${c[1]}</span></label>`).join('');
+legendBox.innerHTML = RISK_CODES.map(c => `<div><strong>${c[0]}:</strong> ${c[1]}</div>`).join('');
+
+const STORE_KEY = 'kr_risk_takip_v1';
+let rows = [];
+try { rows = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { rows = []; }
+let activeFilter = 'all';
+
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(rows)); } catch {} }
+
+function computeLevel(codes, manual) {
+  if (manual && manual !== 'auto') return manual;
+  let maxW = 1, totalW = 0;
+  codes.forEach(cd => {
+    const obj = RISK_CODES.find(x => x[0] === cd);
+    if (obj) { maxW = Math.max(maxW, obj[2]); totalW += obj[2]; }
+  });
+  if (maxW >= 3 || totalW >= 5) return 'high';
+  if (maxW === 2 || totalW >= 3) return 'mid';
+  return 'low';
+}
+
+function buildPlan(codes, lvl) {
+  const actions = codes.map(cd => {
+    const obj = RISK_CODES.find(x => x[0] === cd);
+    return obj ? obj[3] : '';
+  }).filter(Boolean);
+  const freq = lvl === 'high' ? 'Haftada 1 (48 saat içinde ilk temas)' : (lvl === 'mid' ? '15 günde 1 görüşme + veli iletişimi' : 'Ayda 1 rutin izleme');
+  return { text: actions.length ? actions.join(' • ') : 'Rutin sınıf gözlemi ve dönemlik değerlendirme.', freq };
+}
+
+function render() {
+  const order = { high: 0, mid: 1, low: 2 };
+  rows.sort((a, b) => order[a.lvl] - order[b.lvl]);
+  const cH = rows.filter(r => r.lvl === 'high').length;
+  const cM = rows.filter(r => r.lvl === 'mid').length;
+  const cL = rows.filter(r => r.lvl === 'low').length;
+  document.getElementById('statsBar').innerHTML = `
+    <span class="st-pill st-high">🔴 Yüksek: ${cH}</span>
+    <span class="st-pill st-mid">🟠 Orta: ${cM}</span>
+    <span class="st-pill st-low">🟢 Az: ${cL}</span>`;
+
+  const filtered = activeFilter === 'all' ? rows : rows.filter(r => r.lvl === activeFilter);
+  const tbody = document.getElementById('listBody');
+  if (!filtered.length) {
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#6c5c6e;padding:18px">Henüz öğrenci eklenmedi. Yukarıdan öğrenci ekleyin veya <strong>“✨ 3 Örnek Öğrenci Yükle”</strong> butonuna basın.</td></tr>';
+    return;
+  }
+  const lvlLbl = { high: ['🔴 Yüksek','b-high'], mid: ['🟠 Orta','b-mid'], low: ['🟢 Az','b-low'] };
+  tbody.innerHTML = filtered.map((r, i) => `
+    <tr>
+      <td>${i + 1}</td>
+      <td><strong>${r.sinif}</strong><br><small>No: ${r.no}</small></td>
+      <td><strong>${r.kod}</strong></td>
+      <td><span class="badge ${lvlLbl[r.lvl][1]}">${lvlLbl[r.lvl][0]}</span></td>
+      <td><strong>${r.codes.join(', ') || '—'}</strong></td>
+      <td>${r.plan}</td>
+      <td><strong>${r.freq}</strong></td>
+      <td>${r.tarih}</td>
+      <td class="no-print"><button type="button" class="del-btn" data-id="${r.id}">Sil</button></td>
+    </tr>`).join('');
+  tbody.querySelectorAll('.del-btn').forEach(b => b.onclick = () => {
+    rows = rows.filter(x => x.id !== b.dataset.id);
+    save(); render();
+  });
+}
+
+document.getElementById('btnAdd').onclick = () => {
+  const sinif = document.getElementById('fSinif').value.trim() || '—';
+  const no = document.getElementById('fNo').value.trim() || '—';
+  const kod = document.getElementById('fKod').value.trim() || 'ÖĞR-01';
+  const manual = document.getElementById('fSeviye').value;
+  const codes = [...codeGrid.querySelectorAll('input:checked')].map(x => x.value);
+  const lvl = computeLevel(codes, manual);
+  const pl = buildPlan(codes, lvl);
+  rows.push({ id: String(Date.now()) + Math.random(), sinif, no, kod, codes, lvl, plan: pl.text, freq: pl.freq, tarih: new Date().toLocaleDateString('tr-TR') });
+  codeGrid.querySelectorAll('input:checked').forEach(x => x.checked = false);
+  save(); render();
+};
+
+document.getElementById('btnSample').onclick = () => {
+  const samples = [
+    { sinif:'8/A', no:'214', kod:'ÖĞR-8A-01', codes:['R20','R21'], manual:'auto' },
+    { sinif:'6/B', no:'108', kod:'ÖĞR-6B-02', codes:['R2','R22'], manual:'auto' },
+    { sinif:'5/C', no:'055', kod:'ÖĞR-5C-03', codes:['R16'], manual:'auto' }
+  ];
+  samples.forEach((s, idx) => {
+    const lvl = computeLevel(s.codes, s.manual);
+    const pl = buildPlan(s.codes, lvl);
+    rows.push({ id: 'smp-' + Date.now() + idx, sinif:s.sinif, no:s.no, kod:s.kod, codes:s.codes, lvl, plan:pl.text, freq:pl.freq, tarih:new Date().toLocaleDateString('tr-TR') });
+  });
+  save(); render();
+};
+
+document.querySelectorAll('#filterBar .f-btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#filterBar .f-btn').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  activeFilter = b.dataset.f;
+  render();
+});
+
+function dlWord(fn, title, body) {
+  const d = '<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Calibri,Arial,sans-serif;font-size:10pt;color:#111}h1{font-size:13pt;color:#1e3a8a;border-bottom:2pt solid #1e3a8a;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:8pt 0}th,td{border:1pt solid #666;padding:5pt;text-align:left;vertical-align:top}th{background:#1e3a8a;color:#fff}.leg{font-size:8.5pt;color:#333;margin-top:8pt}</style></head><body><h1>'+title+'</h1>'+body+'</body></html>';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff', d], { type:'application/msword;charset=utf-8' }));
+  a.download = fn; a.click();
+}
+
+const legendHtml = '<div class="leg"><strong>R1–R26 Risk Kodları Anahtarı:</strong> ' + RISK_CODES.map(c=>'<strong>'+c[0]+':</strong> '+c[1]).join(' · ') + '</div>'
+  + '<table style="margin-top:12pt"><tr><th>Sınıf Rehber Öğretmeni (İmza)</th><th>Okul Psikolojik Danışmanı (İmza)</th><th>Okul Müdürü (İmza / Mühür)</th></tr><tr><td style="height:40pt"></td><td></td><td></td></tr></table>';
+
+document.getElementById('btnDocDolu').onclick = () => {
+  const okul = document.getElementById('fOkul').value || 'Okul Adı';
+  const lvlTxt = { high:'Yüksek Risk', mid:'Orta Risk', low:'Az Risk' };
+  const trs = rows.map((r, i) => `<tr><td>${i+1}</td><td>${r.sinif} / ${r.no}</td><td>${r.kod}</td><td><strong>${lvlTxt[r.lvl]}</strong></td><td>${r.codes.join(', ')}</td><td>${r.plan}</td><td>${r.freq}</td><td>${r.tarih}</td></tr>`).join('');
+  dlWord('KapsaRota-Risk-Grubu-Izleme-ve-Otomatik-Plan.doc', 'RİSK GRUBU ÖĞRENCİ İZLEME VE OTOMATİK ÇALIŞMA PLANI ÇİZELGESİ',
+    `<p><strong>Okul:</strong> ${okul} | <strong>Eğitim-Öğretim Yılı:</strong> 2026–2027 | <strong>Düzenleme Tarihi:</strong> ${new Date().toLocaleDateString('tr-TR')}</p>`
+    + `<table><tr><th>No</th><th>Sınıf / No</th><th>Öğrenci Kodu</th><th>Risk Düzeyi</th><th>Risk Kodları</th><th>Otomatik Önerilen PDR Müdahale Planı</th><th>Sıklık</th><th>Tarih</th></tr>${trs}</table>` + legendHtml);
+};
+
+document.getElementById('btnDocBos').onclick = () => {
+  const okul = document.getElementById('fOkul').value || '…………………………';
+  let trs = '';
+  for (let i = 1; i <= 30; i++) trs += `<tr><td>${i}</td><td></td><td></td><td></td><td></td><td></td><td>…/…/2027</td><td></td></tr>`;
+  dlWord('KapsaRota-Risk-Grubu-Bos-30-Satir-Cizelge.doc', 'RİSK GRUBU ÖĞRENCİ İZLEME VE ÇALIŞMA TAKİP ÇİZELGESİ (30 SATIR)',
+    `<p><strong>Okul:</strong> ${okul} | <strong>Sınıf/Şube:</strong> ……… | <strong>Eğitim-Öğretim Yılı:</strong> 2026–2027</p>`
+    + `<table><tr><th>No</th><th>Sınıf/Şube</th><th>Okul No</th><th>Öğrenci Kodu</th><th>Risk Kodları (R)</th><th>Yapılan Çalışma</th><th>Tarih</th><th>Çalışma Sonucu ve Planlanan Adım</th></tr>${trs}</table>` + legendHtml);
+};
+
+render();
+</script>
+</body>
+</html>
