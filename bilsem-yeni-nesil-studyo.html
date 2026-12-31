@@ -225,7 +225,7 @@
         </div>
       </div>
 
-      <section class="kwrap no-print" id="passportBox"><b id="passportWho"></b><p id="passportInfo"></p>
+      <section class="kwrap no-print" id="passportBox"><a href="#krIsles" style="display:block;color:#4338ca;font-weight:800;margin-bottom:8px">🏝️ Üç Ada Macerası · Oyunlara git →</a><b id="passportWho"></b><p id="passportInfo"></p>
 <a id="passportBack" style="color:inherit;text-decoration:underline" href="bilsem-atolyesi.html">Akademi’de profil seç →</a></section>
 <div class="kr-route no-print">
         <div><b id="krRankText"></b><progress id="krGauge" max="10" aria-label="Seviye ilerlemesi"></progress><small id="krNextRank"></small></div>
@@ -508,7 +508,7 @@
               </button>
             </div>
           </div>
-          <div id="krWeekParent"></div><section style="padding:12px;line-height:1.6;color:#163849;background:#f2f7ff;border-radius:12px;margin:10px 0;break-inside:avoid"><b>Veliye haftalık not</b><p id="krFamilyBrief" style="white-space:pre-line"></p></section><div id="krReport"></div>
+          <p id="isFamily" style="font-weight:700;padding:10px"></p><div id="krWeekParent"></div><section style="padding:12px;line-height:1.6;color:#163849;background:#f2f7ff;border-radius:12px;margin:10px 0;break-inside:avoid"><b>Veliye haftalık not</b><p id="krFamilyBrief" style="white-space:pre-line"></p></section><div id="krReport"></div>
           <div class="relative h-72 w-full">
             <canvas id="skillsChart"></canvas>
           </div>
@@ -617,6 +617,32 @@
       </div>
     </section>
   
+<style>
+#krIsles{max-width:1080px;margin:22px auto;border-radius:22px;padding:clamp(14px,3vw,28px);background:linear-gradient(135deg,#142449,#253b71);color:#f8fafc;scroll-margin-top:110px}
+#krIsles button{border-radius:12px;background:#fff;color:#17254c;font-weight:700;padding:11px;min-height:46px}
+#krIsles button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+#krIsles button[aria-pressed=true],#krIsles #isStart{background:#86efce}
+#krIsles button:disabled{cursor:default;opacity:1}
+#isChoices,#isActions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#isChoices button{flex:1 1 140px;font-size:15px}
+#isMap{display:grid;gap:5px;max-width:345px;margin:14px auto}
+#isMap button{aspect-ratio:1;min-width:0;min-height:0;padding:0;font-size:clamp(18px,5vw,25px);line-height:1}
+#isMap .lit{background:#fcd34d;color:#312603}
+#isMap .trail{background:#99f6e4;color:#134e4a}
+#isMap .rock{background:#425786;color:white}
+#krIsles [hidden]{display:none!important}
+</style>
+<section id="krIsles" class="no-print" aria-labelledby="isTitle">
+<div style="font-size:12px;letter-spacing:2px;color:#99f6e4;font-weight:800">ROTA BAYKUŞ İLE KEŞİF</div>
+<h2 id="isTitle" style="font-size:24px;font-weight:800">Üç Ada Macerası</h2>
+<p>Baykuşun kayıp haritasını tamamla. Her adada üç aşamayı geçip bir rozet kazan.</p>
+<div id="isChoices"><button type="button">✨ Işık Koyu</button><button type="button">🔎 İz Adası</button><button type="button">🧭 Köprü Yolu</button></div>
+<div id="isStatus" style="color:#a7f3d0;font-weight:700"></div>
+<p id="isNote" style="margin:8px 0;min-height:48px" role="status"></p>
+<div id="isMap"></div>
+<div id="isActions"><button type="button" id="isStart">Başla</button><button type="button" id="isUndo" hidden>Bir adım geri</button><button type="button" id="isHint" hidden>İpucu</button></div>
+<small id="isSave"></small>
+</section>
 <section id="kr9KaleMiniOyun" style="max-width:1080px;margin:20px auto;padding:22px;border-radius:20px;background:linear-gradient(155deg,#eef2ff,#ffffff 60%,#fdf4f8);border:1.5px solid #c7d2fe;box-shadow:0 10px 28px rgba(30,27,75,.08);color:#1e293b">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
     <div>
@@ -859,7 +885,7 @@
         <h3 style="margin:4px 0 8px;font-size:20px;color:#3b0764">🧩 KEŞİF PAKETİ</h3>
         <div style="display:flex;gap:6px;margin-bottom:12px"><span style="padding:3px 9px;border-radius:999px;background:#dcfce7;color:#166534;font-size:11.5px;font-weight:800">Kolay</span><span style="padding:3px 9px;border-radius:999px;background:#f3e8ff;color:#6d28d9;font-size:11.5px;font-weight:800">Ücretsiz</span></div>
         <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.65;color:#334155">
-          <li>12 Adaptif Mini Zekâ Oyunu (Rota Baykuş İpuçlu)</li>
+          <li>4 mini oyun ve 3 ada macerası · 21 aşama</li>
           <li>9 Beceri Kalesi Müfredat Haritası</li>
           <li>Çocuk Modu (Reklamsız Sade Ekran)</li>
           <li>Türkiye Geneli BİLSEM Denemesi</li>
@@ -1669,13 +1695,14 @@ const suffix=linkedProfile?'_'+linkedProfile+'_g'+passportGrade:'';
 const krKey='krStudioTab2'+suffix,byId=new Map(QUESTIONS.map(q=>[q.id,q]));
       const elKR=id=>document.getElementById(id);
       let round=null,retry=null,tabOK=true,days={},keep=false;
-let recalls={};
+let recalls={},isles=[0,0,0];
       const keepKey='krStudioPersonal1'+suffix;
       let persistent=null;
       try{persistent=localStorage.getItem(keepKey);keep=!!persistent}catch(e){}
       try{
         const saved=JSON.parse(persistent||sessionStorage.getItem(krKey)||'{}');
-        for(const [id,r] of Object.entries(saved.recalls||{})){
+        if(Array.isArray(saved.isles)&&saved.isles.length===3&&saved.isles.every(v=>Number.isInteger(v)&&v>=0&&v<=3))isles=saved.isles;
+for(const [id,r] of Object.entries(saved.recalls||{})){
  if(byId.has(id)&&r&&[0,1,2].includes(r.step)&&/^\d{4}-\d{2}-\d{2}$/.test(r.due))recalls[id]={step:r.step,due:r.due};
 }
 if(saved.days&&typeof saved.days==='object')days=saved.days;
@@ -1690,7 +1717,7 @@ if(saved.days&&typeof saved.days==='object')days=saved.days;
         for(const key in state.mascot)if(Number.isFinite(saved.mascot?.[key]))state.mascot[key]=saved.mascot[key];
       }catch(e){tabOK=false}
       function saveKR(){
-        const data=JSON.stringify({answers:state.answers,stars:state.stars,mascot:state.mascot,days,recalls});
+        const data=JSON.stringify({answers:state.answers,stars:state.stars,mascot:state.mascot,days,recalls,isles});
         try{
           if(keep){localStorage.setItem(keepKey,data);sessionStorage.removeItem(krKey)}
           else sessionStorage.setItem(krKey,data);
@@ -1784,7 +1811,7 @@ elKR('krRecallGo').onclick=()=>{
         if(next){try{if(localStorage.getItem(keepKey)&&!confirm('Bu tarayıcıda başka bir çalışma kayıtlı. Üzerine yazılsın mı?')){elKR('krKeep').checked=false;return}}catch(e){elKR('krKeep').checked=false;showToast('Kalıcı kayıt kullanılamıyor.');return}}
         try{
           if(!next)localStorage.removeItem(keepKey);
-          keep=next;saveKR();paintKR();
+          keep=next;saveKR();paintKR();islandMenu();
         }catch(e){elKR('krKeep').checked=keep;showToast('Tarayıcı kaydı değiştirilemedi.')}
       };
       function poolKR(){
@@ -1816,7 +1843,104 @@ elKR('krRecallGo').onclick=()=>{
           strength:best?.initial?best.cat+' alanında '+best.answered+' sorudan '+best.initial+' tanesini ilk denemede doğru çözdü.':'Birlikte bir soru seçip nasıl düşündüğünü anlatmasını isteyin.',
           next:example?focus.cat+' için önce bir yanlış soruyu birlikte inceleyin. '+example.hint+' Ardından çocuğunuzun kendi çözümünü anlatmasını bekleyin.':entries.length?'Bekleyen yanlış yok. Farklı bir alandan yeni bir soru seçin.':'İlk kısa turdan sonra burada çalışma önerisi göreceksiniz.'};
       }
-      function paintPassport(){
+      function islandPuzzle(mode,level,rand=Math.random){
+ const n=level+3,all=Array.from({length:n*n},(_,i)=>i);
+ function mix(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ if(mode===0)return {n,seq:mix(all).slice(0,3+level)};
+ if(mode===1){
+ const pair=[['▲','▼'],['↗','↘'],['◩','◪']][level];
+ return {n,pair,target:mix(all)[0]};
+ }
+ const adj=i=>[i-n,i+n,i-1,i+1].filter(j=>j>=0&&j<n*n&&Math.abs(i%n-j%n)+Math.abs(Math.floor(i/n)-Math.floor(j/n))===1);
+ const goal=n*n-1;
+ for(let k=0;k<80;k++){
+ const walls=new Set(mix(all.slice(1,-1)).slice(0,[2,5,8][level]));
+ const dist={[goal]:0},queue=[goal];
+ for(const i of queue)for(const j of adj(i))if(!walls.has(j)&&dist[j]===undefined){dist[j]=dist[i]+1;queue.push(j)}
+ if(dist[0]!==undefined)return {n,goal,adj,walls,dist};
+ }
+ const dist=Object.fromEntries(all.map(i=>[i,2*n-2-i%n-Math.floor(i/n)]));
+ return {n,goal,adj,walls:new Set(),dist};
+}
+const islandNames=['Işık Koyu','İz Adası','Köprü Yolu'];
+const islandSummary=()=>islandNames.map((x,i)=>x+' '+isles[i]+'/3'+(isles[i]===3?' ★':'')).join(' · ');
+function islandMenu(mode=0){
+ const map=elKR('isMap'),note=elKR('isNote'),start=elKR('isStart'),undo=elKR('isUndo'),hint=elKR('isHint');
+ const tabs=Array.from(elKR('isChoices').children);
+ tabs.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===mode));b.onclick=()=>islandMenu(i)});
+ const level=Math.min(2,isles[mode]);
+ map.replaceChildren();undo.hidden=hint.hidden=true;
+ function summary(){
+ elKR('isStatus').textContent=islandSummary();
+ elKR('isFamily').textContent='Ada oyunları · '+islandSummary()+'. Oyunlar soru başarı oranına dahil edilmez.';
+ elKR('isSave').textContent=(linkedProfile?'Profil '+linkedProfile+' · '+passportGrade+'. sınıf':'Bağımsız Stüdyo')+' · '+(!tabOK?'Kayıt yapılamadı.':keep?'Rozetler bu tarayıcıda saklanır.':'Rozetler bu sekmede saklanır. Kalıcı kayıt için takvimden hatırlamayı aç.');
+ }
+ summary();
+ note.textContent='Aşama '+(level+1)+' · '+['Fenerlerin üzerindeki sayıları sırayla hatırla. Hazır olunca gizle ve aynı sırayla dokun.','Haritadaki tek farklı işareti bul.','Baykuşu bayrağa en az adımda götür. Kayaların üstünden veya çapraz geçemezsin.'][mode];
+ start.textContent=isles[mode]===3?'Ustalık turu':'Aşamayı başlat';
+ start.onclick=()=>{
+ const p=islandPuzzle(mode,level),cells=[],path=[0];
+ let step=0,memorize=mode===0,finished=false;
+ map.replaceChildren();map.style.gridTemplateColumns='repeat('+p.n+',1fr)';
+ start.textContent=memorize?'Gizle ve çöz':'Yeni düzen';hint.hidden=memorize;undo.hidden=mode!==2;
+ function win(){
+ finished=true;isles[mode]=Math.max(isles[mode],level+1);
+ cells.forEach(c=>c.disabled=true);hint.hidden=undo.hidden=true;
+ saveKR();summary();
+ note.textContent=level===2?'Harita parçası tamam! '+islandNames[mode]+' rozeti senin.':'Başardın! '+(level+2)+'. aşamaya hazırsın.';
+ start.textContent=level===2?'Tekrar oyna':'Sonraki aşama';
+ start.onclick=()=>{islandMenu(mode);start.click()};
+ }
+ function paint(){
+ cells.forEach((c,i)=>{
+ c.className='';c.disabled=memorize||finished;
+ let v='·';
+ if(mode===0){
+ const index=p.seq.indexOf(i);
+ if(index>=0&&(memorize||index<step)){v=String(index+1);c.className='lit';c.disabled=true}
+ }else if(mode===1)v=p.pair[Number(i===p.target)];
+ else if(p.walls.has(i)){v='⛰';c.className='rock';c.disabled=true}
+ else if(path.includes(i)){v=i===path[path.length-1]?'🦉':'•';c.className='trail';c.disabled=true}
+ else if(i===p.goal)v='⚑';
+ c.textContent=v;c.setAttribute('aria-label',(Math.floor(i/p.n)+1)+'. satır '+(i%p.n+1)+'. sütun '+v);
+ });
+ if(mode===2){undo.disabled=path.length===1;note.textContent='Hedef '+p.dist[0]+' adım · Attığın adım '+(path.length-1)+'. Komşu kareye dokun.'}
+ }
+ function select(i){
+ if(finished||memorize)return;
+ if(mode===0){
+ if(i!==p.seq[step]){note.textContent='Bir kez daha düşün. Sırada '+(step+1)+'. ışık var.';return}
+ step++;paint();if(step===p.seq.length)win();else note.textContent='Sırada '+(step+1)+'. ışık var.';
+ }else if(mode===1){
+ if(i!==p.target){note.textContent='İşaretin yönüne dikkat et. Satır satır ilerle.';return}
+ cells[i].className='lit';win();
+ }else{
+ if(!p.adj(path[path.length-1]).includes(i)){note.textContent='Baykuşun hemen yanındaki bir kareye dokun.';return}
+ path.push(i);paint();
+ if(i===p.goal&&path.length-1===p.dist[0])win();
+ else if(path.length-1+p.dist[i]>p.dist[0])note.textContent='Bu yol uzadı. Bir adım geri dönüp başka yön dene.';
+ }
+ }
+ for(let i=0;i<p.n*p.n;i++){
+ const c=document.createElement('button');c.type='button';c.onclick=()=>select(i);map.appendChild(c);cells.push(c);
+ }
+ undo.onclick=()=>{if(path.length>1)path.pop();paint()};
+ hint.onclick=()=>{
+ if(mode===2){const i=path[path.length-1];if(path.length-1+p.dist[i]>p.dist[0]){note.textContent='Bir adım geri git.';return}
+ const j=p.adj(i).find(x=>p.dist[x]===p.dist[i]-1);note.textContent='Bir kare '+(j===i+1?'sağa':j===i-1?'sola':j>i?'aşağı':'yukarı')+' git.'}
+ else note.textContent='Yukarıdan '+(Math.floor((mode===0?p.seq[step]:p.target)/p.n)+1)+'. satıra bak.';
+ };
+ start.onclick=()=>{
+ if(memorize){memorize=false;hint.hidden=false;start.textContent='Yeni düzen';note.textContent='1. ışığın yerini bul.';paint()}
+ else{islandMenu(mode);start.click()}
+ };
+ note.textContent=memorize?'Sayıların yerini öğren. Hazır olunca “Gizle ve çöz”e bas.':'Diğerlerinden farklı olan işarete dokun.';
+ paint();
+ };
+}
+
+islandMenu();
+function paintPassport(){
  const who=elKR('passportWho'),info=elKR('passportInfo');
  if(!linkedProfile){
    who.textContent='Bağımsız Stüdyo';
@@ -1861,7 +1985,7 @@ function paintKR(){
       elKR('krNew').onclick=()=>{
         if(!confirm('Bu öğrencinin cevapları, yıldızları, takvimi ve kalıcı tarayıcı kaydı silinsin mi?'))return;
         try{if(keep)localStorage.removeItem(keepKey)}catch(e){showToast('Kalıcı kayıt silinemedi.');return}
-        keep=false;days={};recalls={};exitKR();state.answers={};state.stars=40;state.streak=1;state.mascot={energy:70,wisdom:55,happy:80,xp:0};saveKR();renderQuestion();
+        keep=false;days={};recalls={};isles=[0,0,0];islandMenu();exitKR();state.answers={};state.stars=40;state.streak=1;state.mascot={energy:70,wisdom:55,happy:80,xp:0};saveKR();renderQuestion();
       };
 
       // Load saved parent settings safely
@@ -2455,7 +2579,7 @@ function paintKR(){
         const payload = {
           platform: 'KapsaRota BİLSEM Stüdyo',
           studentCode: '',
-          learningReport: reportKR(),weeklyReport: krWeek().rows, familyNote:familyNote(krToday()),reviewSchedule:recalls,
+          learningReport: reportKR(),weeklyReport: krWeek().rows, familyNote:familyNote(krToday()),reviewSchedule:recalls,islandLevels:isles,
           exportedAt: new Date().toISOString(),
           parentSettings: state.parent,
           categoryStats: computeCategoryStats(),
