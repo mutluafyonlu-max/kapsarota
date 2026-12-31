@@ -38,11 +38,41 @@
   </header>
   <main class="wrap">
     <section class="hero">
-      <span class="badge">🏛️ DİKEY MERKEZ · PDR · 5395 TEDBİR · KURUL TUTANAKLARI · VELİ AKADEMİLERİ</span>
+      <span class="badge">DİJİTAL EVRAK MERKEZİ · PDR · 5395 TEDBİR · KURUL TUTANAKLARI · VELİ AKADEMİLERİ</span>
       <h1 style="margin:0 0 8px">Okul PDR, 5395 Tedbir &amp; Öğretmen Evrak Merkezi</h1>
       <p style="margin:0;color:#e2e8f0">Psikolojik danışmanlar, sınıf/branş öğretmenleri ve okul yöneticileri için doldurulmuş Word uyumlu, Excel (.xls) ve PowerPoint (.pptx) otomasyon araçları.</p>
     </section>
-    <section class="grid">
+    <section id="evrak-bankasi" style="background:white;border:1px solid #d5e3e6;border-radius:18px;padding:18px;margin-bottom:20px">
+<h2>Dijital Evrak Merkezi</h2>
+<p>25 konu · 100 öğrenci ve 50 veli görüşme taslağı. Aynı konunun farklı görüşme aşamaları için hazırlanmıştır.</p>
+<div class="deGrid"><label>Konu ara<input id="deSearch" type="search" placeholder="Örn. zorbalık, sınav, uyum"></label>
+<label>Belge türü<select id="deType"><option>Öğrenci görüşmesi</option><option>Veli görüşmesi</option><option>5395 rapor çalışma taslağı</option></select></label>
+<label>Konu<select id="deTopic"></select></label><label>Aşama<select id="deStage"></select></label></div>
+<p id="deInfo" role="status"></p>
+<aside id="deHint" style="padding:14px;background:#e9f7f4;color:#134e4a;border-radius:12px;white-space:pre-line"></aside>
+<p>Örnekler kurgusaldır. Yalnızca doğruladığınız bilgileri kaydedin. İsim yerine kod kullanın. Bu editör metni sunucuya göndermez. Sayfa kapandığında düzenlemeler kaybolur.</p>
+<button id="deMake" type="button">Seçili taslağı aç</button>
+<label for="deText" style="display:block;margin:14px 0 5px">Düzenlenebilir belge</label>
+<textarea id="deText" rows="15" autocomplete="off" spellcheck="false"></textarea>
+<div><button type="button" id="deWord">Word indir</button> <button type="button" id="dePdf">Yazdır / PDF kaydet</button> <button type="button" id="deClear">Metni temizle</button></div>
+<p id="deStatus" role="status"></p>
+<details><summary>Uygulama setleri ve vaka bankası</summary>
+<p><a href="yeni-calismalarimiz.html#kutuphane">30 örnek vaka</a> · <a href="danismanlik-tedbiri-formlari.html">Tedbir formları</a> · <a href="danismanlik-tedbiri-oturum-planlari.html">Oturum planları</a></p>
+<p><b>Zorbalık</b> · Güvenlik değerlendirmesi, ayrı görüşmeler ve takip için “Akran zorbalığı” konusunu seçin. <a href="veli-brosuru-zorbalik.html">Veli broşürü</a></p>
+<p><b>Devamsızlık</b> · Engelleri belirleyin ve beş günlük izlem planı hazırlayın. <a href="veli-brosuru-devamsizlik.html">Veli broşürü</a></p>
+<p><b>Uyum</b> · Güvenli alanları belirleyin ve ilk haftayı değerlendirin. <a href="veli-brosuru-okul_uyum_fobi.html">Veli broşürü</a></p></details>
+</section>
+<style>
+#evrak-bankasi .deGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px}
+#evrak-bankasi label,#evrak-bankasi summary{font-weight:700}
+#evrak-bankasi :is(input,select,textarea,button){display:block;width:100%;padding:10px;border:1px solid #98acbc;border-radius:10px;font:inherit;min-height:44px;background:white;color:#172e44}
+#evrak-bankasi textarea{line-height:1.6;resize:vertical}
+#evrak-bankasi button{display:inline-block;width:auto;background:#11655f;color:white;font-weight:bold;cursor:pointer;margin-top:9px}
+#evrak-bankasi #deClear{background:#562041}
+#evrak-bankasi a{color:#075b75;text-decoration:underline}
+</style>
+<script defer src="kr-docx.js"></script><script defer src="kr-evrak-bankasi.js"></script>
+<section class="grid">
       <a class="card" href="ogretmen-kurul-ve-plan-merkezi.html"><span class="tag">6 Resmî Evrak</span><strong>🏛️ Zümre, ŞÖK, Veli/Öğretmenler Kurulu &amp; Yıllık/Günlük Plan</strong><p>TYMM uyumlu 6 resmî kurul tutanağı, 36 haftalık yıllık plan ve 5E günlük ders planı Word uyumlu oluşturucu.</p></a>
       <a class="card" href="5395-danismanlik-tedbiri-rehberi.html"><span class="tag">5395 Uygulama Kılavuzu</span><strong>📘 5395 Danışmanlık &amp; Eğitim Tedbiri Rehberi (Plan-3 · UDR)</strong><p>5 adımda okul PDR uygulama süreci, danışmanlık vs. eğitim tedbiri farkları ve SSS.</p></a>
       <a class="card" href="danismanlik-tedbiri-formlari.html"><span class="tag">5395 Sayılı Kanun</span><strong>⚖️ 5395 Danışmanlık &amp; Eğitim Tedbiri Formları</strong><p>Plan-3, 3 aylık UDR, ara değerlendirme raporu ve çocuk/aile oturum planları.</p></a>
