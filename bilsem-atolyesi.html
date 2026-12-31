@@ -500,6 +500,16 @@
 .kr-suggest{background:#eff9f7;color:#164941;border-radius:12px;padding:14px;margin:12px 0;break-inside:avoid}
 .kr-suggest summary{font-weight:700;cursor:pointer;padding:10px 0}
 @media print{.kr-map{max-height:none;overflow:visible}.kr-map th,.kr-map td{min-width:0;font-size:10pt}.kr-map tr{break-inside:avoid}.kr-map th{position:static!important}}
+</style><style>
+.kr-months{padding:14px;background:#eff8fa;color:#183c53;border-radius:14px;margin:12px 0;break-inside:avoid}
+.kr-month{display:grid;grid-template-columns:85px minmax(65px,1fr) 2.4fr;align-items:center;gap:9px;margin:9px 0;font-size:14px}
+.kr-month small{grid-column:2/-1}.kr-month progress{width:100%;accent-color:#147962}
+.kr-edit-note summary{cursor:pointer;font-weight:700;color:#175462;padding:8px 0}
+.kr-edit-note label{display:block;padding:6px 0}
+#classDesk .kr-edit-note input[type=checkbox],#classDesk #classResults label input[type=checkbox]{width:auto;display:inline;margin-right:9px}
+.kr-note-view:not(:empty){padding:10px;border-left:4px solid #417777;background:#f1faf8;color:#153344;white-space:pre-wrap}
+@media(max-width:620px){.kr-month{grid-template-columns:85px 1fr}.kr-month span:last-child{grid-column:1/-1}}
+@media print{#classResults:not(.kr-with-notes) .kr-note-view,#classResults:not(.kr-with-notes) .kr-public-goal{display:none!important}.kr-edit-note{display:none!important}}
 </style></head>
 <body>
   <header class="topbar">
@@ -3591,11 +3601,94 @@
       }
       if(!alias)add(box,'p','Görev önerisi ve veli mesajı için tablodaki öğrenci kodunu seçin.').className='no-print';
     }
+    const portfolioFields='observed_on,observed_items,observation_note,next_goal';
+    function krMonths(rows,now=new Date()){
+      const local=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',timeZone:'Europe/Istanbul'});
+      const [year,month]=local.format(now).split('-').map(Number);
+      const buckets=Array.from({length:6},(_,i)=>{
+        const d=new Date(Date.UTC(year,month-6+i,1,12));
+        return {key:local.format(d),label:d.toLocaleDateString('tr-TR',{month:'short',year:'numeric',timeZone:'Europe/Istanbul'}),n:0,ok:0,help:0};
+      });
+      for(const r of rows){
+        if(!r.completed_at)continue;
+        const b=buckets.find(x=>x.key===local.format(new Date(r.completed_at)));
+        if(b){b.n++;b.ok+=r.score;b.help+=r.helped}
+      }
+      return buckets.map(b=>({...b,pct:b.n?Math.round(b.ok*20/b.n):null}));
+    }
+    function krPortfolio(box,rows,add){
+      add(box,'h3','Öğrenci portfolyosu · Son altı ay');
+      add(box,'small','Grafik seçili filtrelere ve Türkiye saatine göre tamamlanan görevleri gösterir. Soru türleri değişebilir. Aynı beceriyi karşılaştırmak için beceri filtresini kullanın.');
+      for(const grade of new Set(rows.map(r=>r.grade))){
+        const group=rows.filter(r=>r.grade===grade);
+        const chart=add(box,'section','');chart.className='kr-months';
+        add(chart,'strong',grade+'. sınıf · Aylık doğru oranı');
+        for(const b of krMonths(group)){
+          const line=add(chart,'div','');line.className='kr-month';
+          add(line,'span',b.label);
+          if(!b.n){add(line,'small','Tamamlanan görev yok');continue}
+          const meter=add(line,'progress','');meter.max=100;meter.value=b.pct;meter.setAttribute('aria-label',b.label+' doğru oranı');
+          add(line,'span','%'+b.pct+' · '+b.ok+'/'+(5*b.n)+' doğru · '+b.n+' görev · '+b.help+' ipuçlu soru');
+        }
+        const notes=group.filter(r=>r.observed_on).sort((a,b)=>b.observed_on.localeCompare(a.observed_on));
+        add(chart,'p',notes.length+' görevde öğretmen gözlemi var. Gözlem maddeleri puan veya tanı olarak değerlendirilmez.');
+        const goal=notes.find(r=>r.next_goal);
+        if(goal)add(chart,'p','Son hedef · '+TOPICS[goal.topic].short+' · '+goal.next_goal).className='kr-public-goal';
+      }
+      const label=add(box,'label',' Öğretmen gözlemlerini ve hedefleri yazdırılacak karneye ekle');
+      label.className='no-print';const check=document.createElement('input');check.type='checkbox';label.prepend(check);
+      check.onchange=()=>box.classList.toggle('kr-with-notes',check.checked);
+      add(box,'small',' Her görev kartından gözlem ekleyebilirsiniz. Görev silinirse bağlı gözlem de silinir.').className='no-print';
+    }
+    function krTaskNote(card,row,add){
+      const read=add(card,'div','');read.className='kr-note-view';
+      if(row.observed_on){
+        add(read,'strong','Gözlem · '+row.observed_on.split('-').reverse().join('.'));
+        for(const n of row.observed_items||[])add(read,'p','• '+OBS_ITEMS[n-1]);
+        if(row.observation_note)add(read,'p',row.observation_note);
+        if(row.next_goal)add(read,'p','Sonraki hedef · '+row.next_goal);
+      }
+      const edit=add(card,'details','');edit.className='no-print kr-edit-note';
+      add(edit,'summary',row.observed_on?'Gözlemi düzenle':'Öğretmen gözlemi ekle');
+      edit.ontoggle=()=>{
+        if(!edit.open||edit.dataset.ready)return;
+        edit.dataset.ready='1';
+        const date=add(add(edit,'label','Gözlem tarihi'),'input','');date.type='date';
+        date.max=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());date.value=row.observed_on||date.max;
+        const list=add(edit,'details','');add(list,'summary','Gözlenen davranışları seç · 12 madde');
+        const marks=OBS_ITEMS.map((text,i)=>{
+          const label=add(list,'label',text),input=document.createElement('input');input.type='checkbox';input.checked=(row.observed_items||[]).includes(i+1);label.prepend(input);return input;
+        });
+        add(edit,'small','Yalnızca gözlenen davranışı yazın. Ad, iletişim bilgisi veya tanı eklemeyin. Filtre değiştirmeden önce kaydedin.');
+        const note=add(add(edit,'label','Somut örnek'),'textarea','');note.maxLength=500;note.rows=3;note.value=row.observation_note||'';note.placeholder='Örüntüyü kendi çizimiyle açıkladı.';
+        const goal=add(add(edit,'label','Sonraki hedef'),'textarea','');goal.maxLength=240;goal.rows=2;goal.value=row.next_goal||'';goal.placeholder='Yeni iki örüntüde tekrar eden grubu işaretler.';
+        const msg=add(edit,'p','');msg.setAttribute('role','status');
+        const save=add(edit,'button','Gözlemi kaydet');save.type='button';save.className='btn';
+        const clear=add(edit,'button','Gözlemi sil');clear.type='button';clear.className='btn secondary';clear.hidden=!row.observed_on;
+        async function write(remove){
+          const items=marks.flatMap((m,i)=>m.checked?[i+1]:[]);
+          if(!remove&&(!date.value||!date.checkValidity()||(!note.value.trim()&&!goal.value.trim()&&!items.length))){msg.textContent='Geçerli bir tarih ve en az bir gözlem, örnek veya hedef girin.';return}
+          if(remove&&!confirm('Bu görevin gözlem ve hedef kaydı silinsin mi?'))return;
+          const payload={observed_on:remove?null:date.value,observed_items:remove?[]:items,observation_note:remove?'':note.value.trim(),next_goal:remove?'':goal.value.trim()};
+          save.disabled=clear.disabled=true;
+          try{
+            const client=await getCloudClient(),user=await accountUser(client);
+            if(user.id!==loadedOwner||!krRows.includes(row))throw Error();
+            const res=await client.from(taskTable).update(payload).eq('token',row.token).eq('owner_id',user.id).select(portfolioFields).single();
+            if(res.error||!res.data)throw Error();
+            if(!krRows.includes(row))return;
+            Object.assign(row,res.data);classDraw();classNote(remove?'Gözlem silindi.':'Gözlem kaydedildi.');
+          }catch{msg.textContent='Kaydedilemedi. Hesabı ve bağlantıyı kontrol edin.'}
+          finally{save.disabled=clear.disabled=false}
+        }
+        save.onclick=()=>write(false);clear.onclick=()=>write(true);
+      };
+    }
     function classDraw(){
       const room=$('classFilter').value,alias=$('krPupil').value,status=$('krProgress').value,box=$('classResults');
       const all=krRows.filter(r=>r.room===room),now=Date.now();
       const rows=krSelectRows(all,alias,status,$('krArea').value,now);
-      box.replaceChildren();$('krCsv').disabled=$('classPrint').disabled=!rows.length;$('classReuse').disabled=!all.length;
+      box.classList.remove('kr-with-notes');box.replaceChildren();$('krCsv').disabled=$('classPrint').disabled=!rows.length;$('classReuse').disabled=!all.length;
       if(!rows.length){if(all.length)box.textContent='Bu seçimde görev yok. Başka bir durum seçin.';return}
       function add(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
       add(box,'h3',room+' · '+(alias?alias+' · Bireysel çalışma raporu':'Toplu gelişim raporu'));
@@ -3604,6 +3697,8 @@
       const totals={open:0,done:0,expired:0};
       rows.forEach(x=>totals[krTaskStatus(x,now)]++);
       add(box,'p',$('krArea').selectedOptions[0].textContent+' · '+new Set(rows.map(x=>x.alias)).size+' öğrenci kodu · '+totals.open+' bekleyen · '+totals.done+' tamamlanan · '+totals.expired+' süresi dolan görev').className='kr-history';
+      if(alias)krPortfolio(box,rows,add);
+      else add(box,'p','Aylık grafik ve öğretmen gözlemleri için öğrenci kodunu seçin.').className='no-print';
       krClassMap(box,rows,all,alias,add);
       for(const key of new Set(rows.map(x=>x.topic))){
         const group=rows.filter(x=>x.topic===key);
@@ -3633,9 +3728,10 @@
             try{await navigator.clipboard.writeText(body);msg.textContent='Mesaj kopyalandı ✓'}catch{prompt('Veliye özel mesajı kopyala',body)}
           };
         }
+        if(alias)krTaskNote(card,row,add);
         const del=add(card,'button','Görevi sil');del.type='button';del.className='btn secondary no-print';
         del.onclick=async()=>{
-          if(!confirm(row.alias+' için bu görev ve varsa sonucu silinsin mi?'))return;
+          if(!confirm(row.alias+' için görev, sonuç ve bağlı öğretmen gözlemi silinsin mi?'))return;
           try{const client=await getCloudClient();const res=await client.from(taskTable).delete().eq('token',row.token);if(res.error)throw Error();await classLoad()}catch{classNote('Görev silinemedi.')}
         };
       }
@@ -3648,7 +3744,7 @@
       try{
         const client=await getCloudClient(),user=await accountUser(client),all=[];
         for(let start=0;;start+=250){
-          const res=await client.from(taskTable).select('token,room,alias,grade,topic,score,helped,created_at,completed_at').eq('owner_id',user.id).order('created_at',{ascending:false}).order('token').range(start,start+249);
+          const res=await client.from(taskTable).select('token,room,alias,grade,topic,score,helped,created_at,completed_at,'+portfolioFields).eq('owner_id',user.id).order('created_at',{ascending:false}).order('token').range(start,start+249);
           if(res.error)throw Error();
           all.push(...res.data);if(res.data.length<250)break;
         }
