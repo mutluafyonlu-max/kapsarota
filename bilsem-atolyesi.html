@@ -426,6 +426,19 @@
 .kr-slots.tower{display:grid;max-width:230px;gap:3px}
 .kr-slots.tower .kr-slot{grid-template-columns:1fr 1fr;align-items:center;padding:3px}
 .kr-solution-frame:has(.kr-slots){width:100%}
+</style><style>
+.ka-intro{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 5%;background:radial-gradient(ellipse at 90% 110%,#6862c6,transparent 60%),linear-gradient(105deg,#202454,#44379c);border-radius:24px;color:#fff;overflow:hidden}
+.ka-intro>div{padding:22px 0}.ka-intro strong{color:#a7f3e4;font-size:14px}.ka-intro h1{color:white;font-size:clamp(26px,4.1vw,46px);line-height:1.1;letter-spacing:-.035em;margin:8px 0}.ka-intro p{margin:0;color:#f2edff;font-size:clamp(15px,2vw,19px)}
+.ka-intro svg{width:28%;max-width:265px;height:auto;flex:none}
+.ka-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 20px}
+.ka-picks>*{--ink:#583682;--soft:#f5eeff;--chip:#e7d7ff;display:flex;align-items:center;gap:12px;text-align:left;font:inherit;text-decoration:none;cursor:pointer;padding:16px;background:var(--soft);color:var(--ink);border:1px solid var(--chip);border-radius:18px;transition:box-shadow .15s}
+.ka-picks>:nth-child(2){--ink:#096053;--soft:#e9fbf4;--chip:#b7f0df}.ka-picks>:last-child{--ink:#843e10;--soft:#fff6e5;--chip:#ffdf9f}
+.ka-picks>*>span:first-child{background:var(--chip);border-radius:14px;display:grid;place-items:center;width:44px;height:44px;font-size:24px;flex:none}
+.ka-picks b,.ka-picks small{display:block}.ka-picks b{font-size:17px}.ka-picks small{font-size:13px;line-height:1.4;margin-top:3px}.ka-picks>*:after{content:'›';font-size:25px;margin-left:auto}
+.ka-picks>*:hover,.ka-picks>*:focus-visible{box-shadow:0 0 0 2px var(--ink);color:var(--ink)}
+#ka-settings,#tab-practice{scroll-margin-top:100px}
+@media(max-width:900px){.ka-picks{grid-template-columns:1fr;gap:8px}.ka-picks>*{padding:10px 14px}.ka-intro svg{width:32%}.ka-intro strong{font-size:12px}.ka-picks small{margin-top:0}.ka-picks b{font-size:16px}}
+@media(max-width:480px){.ka-intro{padding:0 12px}.ka-intro svg{width:29%}.ka-intro>div{padding:16px 0}.ka-intro h1{font-size:23px}.ka-intro p{font-size:14px}.ka-picks{margin:10px 0}.ka-picks>*{gap:9px;padding:10px}.ka-picks small{font-size:12px}}
 </style></head>
 <body>
   <header class="topbar">
@@ -440,12 +453,35 @@
   </header>
 
   <main class="wrap"><div class="no-print" style="font-size:14px;line-height:1.6;margin:10px 0;overflow-wrap:anywhere"><a href="/">KapsaRota</a> › <a href="bep-ve-ozel-egitim.html">BEP ve özel eğitim</a> › <span aria-current="page">BİLSEM hazırlık</span></div>
-    <section class="hero">
+    <section class="ka-intro" aria-labelledby="ka-title">
+      <div><strong>KapsaRota · 1, 2 ve 3. sınıf</strong>
+        <h1 id="ka-title">BİLSEM Akademi</h1>
+        <p>Bugün neyi keşfetmek istersin?</p>
+      </div>
+      <svg viewBox="0 0 260 160" aria-hidden="true" focusable="false">
+        <circle cx="140" cy="88" r="72" fill="#8277df"/><path d="M12 102Q88 35 239 42" stroke="#d9d6ff" fill="none" stroke-dasharray="4 6" stroke-width="2"/>
+        <g fill="#ffe479"><path id="ka-star" d="M33 18l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/><use href="#ka-star" x="193" y="64"/><circle cx="65" cy="68" r="4"/></g>
+        <path d="M83 21L111 36Q139 27 164 36L191 21L187 69Q207 139 137 143Q67 138 87 69Z" fill="#36c9bd" stroke="#173863" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="137" cy="105" rx="37" ry="33" fill="#e3fff4"/>
+        <g fill="white" stroke="#183858" stroke-width="4"><circle cx="113" cy="67" r="24"/><circle cx="161" cy="67" r="24"/></g>
+        <g fill="#172e59"><circle cx="117" cy="68" r="11"/><circle cx="157" cy="68" r="11"/></g>
+        <g fill="white"><circle cx="121" cy="64" r="4"/><circle cx="161" cy="64" r="4"/></g>
+        <path fill="#ffb844" d="M125 85l12-9 12 9-12 13Z"/>
+        <path fill="#ffbc51" stroke="#193764" stroke-width="3" d="M72 108Q105 102 137 121Q167 103 202 108L191 142Q163 139 137 151Q109 139 82 142Z"/>
+        <path fill="#fff9e5" d="M80 100Q103 96 137 115Q171 96 194 100L185 132Q163 130 137 144Q111 130 89 132Z"/><path stroke="#e49e48" stroke-width="3" d="M137 115v29"/>
+        <g transform="rotate(24 221 25)"><rect x="210" y="13" width="22" height="22" rx="4" fill="#fc8ba7"/></g>
+      </svg>
+    </section>
+    <nav class="ka-picks no-print" aria-label="Çalışma seç">
+      <a href="bilsem-yeni-nesil-studyo.html#krDailyInfo"><span aria-hidden="true">★</span><div><b>Günlük görevim</b><small>3 soru çöz, haftalık rozetlerini gör.</small></div></a>
+      <button id="ka-free" type="button"><span aria-hidden="true">◆</span><span><b>Serbest çalışma</b><small>22 alandan birini seç, kendi hızında çöz.</small></span></button>
+      <a href="bilsem-turkiye-geneli.html"><span aria-hidden="true">⚑</span><div><b>Türkiye Geneli</b><small>25, 40 veya 60 soruluk denemeye gir.</small></div></a>
+    </nav>
+    <section class="hero" id="ka-settings" tabindex="-1" aria-label="Serbest çalışma ayarları">
       <div>
-        <h1>BİLSEM hazırlık soruları ve tablet alıştırmaları</h1><div id="kr-bilsem-refresh-date" style="display:inline-flex;align-items:center;gap:6px;margin:6px 0 10px;padding:5px 12px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:.8rem;font-weight:800">🔄 Soru Havuzu Son Yenileme: 23 Aralık 2026 · 22 Beceri · 80+ Farklı Soru · Genişletilmiş Zengin Havuz</div>
-        <p>İlkokul <strong>1., 2. ve 3. sınıf</strong> öğrencileri için <strong>22 farklı beceri alanında özgün görsel, sayısal ve sesli alıştırmalar</strong>, adaptif zorluk, <strong>25, 52 ve 80+ soruluk KapsaRota Tablet Pratiği</strong>, 8 Haftalık Çalışma Planı ve Öğretmen Gözlem Formu.</p>
-<div class="kr-paths no-print"><a href="bilsem-yeni-nesil-atolye.html">Çözümlü BİLSEM soru örnekleri</a> <a href="bilsem-turkiye-geneli.html">Türkiye geneli BİLSEM denemesi</a></div>
-
+        <h2 style="font-size:1.24rem;margin:0 0 6px">Serbest çalışma ayarlarım</h2>
+        <p>Profilini ve sınıfını seç. Zorluğu otomatik bırakırsan sorular cevaplarına göre değişir.</p>
+        <div class="kr-paths no-print"><a href="bilsem-yeni-nesil-atolye.html">Çözümlü soru örnekleri</a> <a href="bilsem-yeni-nesil-studyo.html">1.000 soruluk Stüdyo</a></div>
         <label class="kr-profile" for="krProfile">Öğrenci profili <select id="krProfile"><option value="A">Profil A (mevcut kayıt)</option><option value="B">Profil B</option><option value="C">Profil C</option></select></label>
         <div class="pill-row" role="group" aria-label="Sınıf düzeyi seçimi">
           <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıf:</span>
@@ -455,13 +491,13 @@
         </div>
         <div class="pill-row" role="group" aria-label="Zorluk düzeyi seçimi">
           <span style="font-size:13px;font-weight:700;color:var(--teal);">Zorluk:</span>
-          <button type="button" class="diff-btn active" data-diff="adaptive">⚡ Adaptif</button>
+          <button type="button" class="diff-btn active" data-diff="adaptive">⚡ Otomatik</button>
           <button type="button" class="diff-btn" data-diff="1">Kolay</button>
           <button type="button" class="diff-btn" data-diff="2">Orta</button>
           <button type="button" class="diff-btn" data-diff="3">Zor</button>
         </div>
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn" id="btnDaily10">▶ Kişisel Günlük Pratik</button>
+          <button type="button" class="btn" id="btnDaily10">▶ 10 soruluk çalışma</button>
           <button type="button" class="btn secondary" id="btnOpenLessons">🎓 Konu Anlatımına Geç</button>
         </div>
       </div>
@@ -2544,6 +2580,12 @@
       if (name === 'report') renderReport();
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+    $('ka-free').onclick=()=>{
+      switchTab('practice');
+      if(!$('tab-practice').classList.contains('active'))return;
+      $('ka-settings').focus();
+      $('ka-settings').scrollIntoView({block:'start'});
+    };
     let simActive = false, simGrade = currentGrade;
     function setGradeLock(locked) {
       simActive = locked;
