@@ -439,7 +439,7 @@
 #ka-settings,#tab-practice{scroll-margin-top:100px}
 @media(max-width:900px){.ka-picks{grid-template-columns:1fr;gap:8px}.ka-picks>*{padding:10px 14px}.ka-intro svg{width:32%}.ka-intro strong{font-size:12px}.ka-picks small{margin-top:0}.ka-picks b{font-size:16px}}
 @media(max-width:480px){.ka-intro{padding:0 12px}.ka-intro svg{width:29%}.ka-intro>div{padding:16px 0}.ka-intro h1{font-size:23px}.ka-intro p{font-size:14px}.ka-picks{margin:10px 0}.ka-picks>*{gap:9px;padding:10px}.ka-picks small{font-size:12px}}
-</style></head>
+</style><style>.ka-level.pill-row{margin:14px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ka-level .grade-btn{min-height:42px;min-width:78px}.ka-level .grade-btn:focus-visible{outline:3px solid #5147a4;outline-offset:2px}@media(max-width:490px){.ka-level.pill-row>span{width:100%}.ka-level .grade-btn{flex:1;padding:8px 4px;min-width:0}}</style></head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">KapsaRota · BİLSEM Zekâ Atölyesi</a>
@@ -472,6 +472,12 @@
         <g transform="rotate(24 221 25)"><rect x="210" y="13" width="22" height="22" rx="4" fill="#fc8ba7"/></g>
       </svg>
     </section>
+    <div class="pill-row ka-level no-print" role="group" aria-label="Sınıf düzeyi seçimi">
+          <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıfını seç</span>
+          <button type="button" class="grade-btn" data-grade="1">1. Sınıf</button>
+          <button type="button" class="grade-btn active" data-grade="2">2. Sınıf</button>
+          <button type="button" class="grade-btn" data-grade="3">3. Sınıf</button>
+        </div>
     <nav class="ka-picks no-print" aria-label="Çalışma seç">
       <a href="bilsem-yeni-nesil-studyo.html#krDailyInfo"><span aria-hidden="true">★</span><div><b>Günlük görevim</b><small>3 soru çöz, haftalık rozetlerini gör.</small></div></a>
       <button id="ka-free" type="button"><span aria-hidden="true">◆</span><span><b>Serbest çalışma</b><small>22 alandan birini seç, kendi hızında çöz.</small></span></button>
@@ -480,15 +486,10 @@
     <section class="hero" id="ka-settings" tabindex="-1" aria-label="Serbest çalışma ayarları">
       <div>
         <h2 style="font-size:1.24rem;margin:0 0 6px">Serbest çalışma ayarlarım</h2>
-        <p>Profilini ve sınıfını seç. Zorluğu otomatik bırakırsan sorular cevaplarına göre değişir.</p>
+        <p>Profilini seç. Zorluğu otomatik bırakırsan sorular cevaplarına göre değişir.</p>
         <div class="kr-paths no-print"><a href="bilsem-yeni-nesil-atolye.html">Çözümlü soru örnekleri</a> <a href="bilsem-yeni-nesil-studyo.html">1.000 soruluk Stüdyo</a></div>
         <label class="kr-profile" for="krProfile">Öğrenci profili <select id="krProfile"><option value="A">Profil A (mevcut kayıt)</option><option value="B">Profil B</option><option value="C">Profil C</option></select></label>
-        <div class="pill-row" role="group" aria-label="Sınıf düzeyi seçimi">
-          <span style="font-size:13px;font-weight:700;color:var(--plum-dark);">Sınıf:</span>
-          <button type="button" class="grade-btn" data-grade="1">1. Sınıf</button>
-          <button type="button" class="grade-btn active" data-grade="2">2. Sınıf</button>
-          <button type="button" class="grade-btn" data-grade="3">3. Sınıf</button>
-        </div>
+        
         <div class="pill-row" role="group" aria-label="Zorluk düzeyi seçimi">
           <span style="font-size:13px;font-weight:700;color:var(--teal);">Zorluk:</span>
           <button type="button" class="diff-btn active" data-diff="adaptive">⚡ Otomatik</button>
@@ -1036,8 +1037,24 @@
 
     let currentProfile='A';
     try{const p=localStorage.getItem('kr_bilsem_profile');if(['A','B','C'].includes(p))currentProfile=p;}catch(_){}
+    function krEntryGrade(){
+      const value=new URLSearchParams(location.search).get('sinif');
+      return /^[123]$/.test(value||'')?value:'';
+    }
+    function krGradeLinks(grade){
+      const value=String(grade);
+      for(const link of document.querySelectorAll('a[href]')){
+        const raw=link.getAttribute('href');
+        if(!/^(?:\.\/)?bilsem-(?:atolyesi|yeni-nesil-studyo|turkiye-geneli)\.html(?:[?#]|$)/.test(raw))continue;
+        const url=new URL(raw,location.href);
+        if(/^[123]$/.test(value))url.searchParams.set('sinif',value);
+        else url.searchParams.delete('sinif');
+        link.setAttribute('href',raw.split(/[?#]/)[0]+url.search+url.hash);
+      }
+    }
     let currentGrade = 2;
     try { const storedGrade = Number(localStorage.getItem('kr_bilsem_active_grade')); if ([1,2,3].includes(storedGrade)) currentGrade = storedGrade; } catch (_) {}
+    if(krEntryGrade())currentGrade=Number(krEntryGrade());
     function gradeStoreKey(g) { return STORE_KEY + (currentProfile==='A'?'':'_'+currentProfile) + '_g' + g; }
     function loadState(g) {
       const gr = g || currentGrade;
@@ -2021,6 +2038,8 @@
     }
 
     function renderStats() {
+      krGradeLinks(state.grade);
+      document.querySelectorAll('.grade-btn[data-grade]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.grade)===state.grade)));
       $('stSolved').textContent = state.solved;
       $('stAcc').textContent = state.solved ? '%' + Math.round((state.correct / state.solved) * 100) : '%0';
       $('stStreak').textContent = state.streak;
