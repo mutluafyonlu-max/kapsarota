@@ -99,6 +99,18 @@ footer{max-width:1100px;margin:0 auto 32px;padding:16px;text-align:center;font-s
     </div>
     <div style="margin-top:10px;font-size:13px;font-weight:700;color:#481332">R1–R36 Risk Faktörlerini Seçin (Birden fazla seçilebilir):</div>
     <div class="code-grid" id="codeGrid"></div>
+
+    <div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:#f0f9ff;border:1.5px dashed #38bdf8">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <strong style="color:#0369a1;font-size:13.5px">📂 Toplu Dosya Yükle (CSV / TXT / Excel’den Kopyala-Yapıştır · KVKK Yerel)</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <label style="padding:6px 11px;border-radius:8px;background:#0284c7;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer">📁 Dosya Seç (.csv / .txt)<input type="file" id="fUpload" accept=".csv,.txt,.tsv" style="display:none"></label>
+          <button type="button" id="btnCsvTemplate" style="padding:6px 11px;border-radius:8px;border:1px solid #0284c7;background:#fff;color:#0369a1;font-weight:700;font-size:12.5px;cursor:pointer">📥 Örnek CSV İndir</button>
+        </div>
+      </div>
+      <textarea id="fBulkPaste" rows="2" style="width:100%;padding:7px 9px;border:1px solid #bae6fd;border-radius:8px;font-size:12.5px" placeholder="Excel'den yapıştır veya satır satır yaz (Sınıf ; Okul No ; Öğrenci Kodu ; Risk Kodları) — Örn: 8/A ; 104 ; ÖĞR-8A-04 ; R20, R21"></textarea>
+      <button type="button" id="btnBulkAdd" style="margin-top:6px;padding:6px 12px;border-radius:8px;border:1px solid #0284c7;background:#0284c7;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer">⚡ Toplu Aktar ve Sınıflara Ayır</button>
+    </div>
     <div class="actions">
       <button type="button" class="btn btn-p" id="btnAdd">+ Öğrenciyi Ekle ve Otomatik Planla</button>
       <button type="button" class="btn btn-s" id="btnSample">✨ 3 Örnek Öğrenci Yükle</button>
@@ -113,6 +125,9 @@ footer{max-width:1100px;margin:0 auto 32px;padding:16px;text-align:center;font-s
       <h2 style="margin:0">2. Risk Önceliğine Göre Sıralı İzleme &amp; Otomatik Müdahale Çizelgesi</h2>
       <div class="stats" id="statsBar" style="margin:0"></div>
     </div>
+    <div style="font-size:12.5px;font-weight:700;color:#481332;margin-bottom:6px">🏫 Sınıf / Şube Seçin (Otomatik Sınıflama):</div>
+    <div class="filter-bar no-print" id="classBar"></div>
+    <div id="stuDetailCard" style="display:none;margin:12px 0;padding:15px 18px;border-radius:14px;background:linear-gradient(155deg,#fdf4f8,#fff);border:2px solid #781c50;box-shadow:0 8px 22px rgba(120,28,80,.12)"></div>
     <div class="filter-bar no-print" id="filterBar">
       <button type="button" class="f-btn active" data-f="all">Tümü</button>
       <button type="button" class="f-btn" data-f="high">🔴 Yüksek Risk</button>
@@ -186,6 +201,7 @@ const STORE_KEY = 'kr_risk_takip_v1';
 let rows = [];
 try { rows = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch { rows = []; }
 let activeFilter = 'all';
+let activeClass = 'ALL';
 
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(rows)); } catch {} }
 
@@ -221,7 +237,19 @@ function render() {
     <span class="st-pill st-mid">🟠 Orta: ${cM}</span>
     <span class="st-pill st-low">🟢 Az: ${cL}</span>`;
 
-  const filtered = activeFilter === 'all' ? rows : rows.filter(r => r.lvl === activeFilter);
+  // Render dynamic class tabs
+  const classes = [...new Set(rows.map(r => r.sinif).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+  const cbar = document.getElementById('classBar');
+  if (cbar) {
+    cbar.innerHTML = ['ALL', ...classes].map(c => {
+      const cnt = c === 'ALL' ? rows.length : rows.filter(r => r.sinif === c).length;
+      const lbl = c === 'ALL' ? 'Tüm Sınıflar (' + cnt + ')' : c + ' (' + cnt + ')';
+      return '<button type="button" class="f-btn ' + (activeClass === c ? 'active' : '') + '" data-c="' + c + '">' + lbl + '</button>';
+    }).join('');
+    cbar.querySelectorAll('button').forEach(b => b.onclick = () => { activeClass = b.dataset.c; render(); });
+  }
+  const byClass = activeClass === 'ALL' ? rows : rows.filter(r => r.sinif === activeClass);
+  const filtered = activeFilter === 'all' ? byClass : byClass.filter(r => r.lvl === activeFilter);
   const tbody = document.getElementById('listBody');
   if (!filtered.length) {
     tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#6c5c6e;padding:18px">Henüz öğrenci eklenmedi. Yukarıdan öğrenci ekleyin veya <strong>“✨ 3 Örnek Öğrenci Yükle”</strong> butonuna basın.</td></tr>';
@@ -232,7 +260,7 @@ function render() {
     <tr>
       <td>${i + 1}</td>
       <td><strong>${r.sinif}</strong><br><small>No: ${r.no}</small></td>
-      <td><strong>${r.kod}</strong></td>
+      <td><button type="button" class="stu-pick" data-id="${r.id}" style="border:0;background:transparent;color:#781c50;font-weight:800;cursor:pointer;text-decoration:underline;padding:0;text-align:left">${r.kod} 🔍</button></td>
       <td><span class="badge ${lvlLbl[r.lvl][1]}">${lvlLbl[r.lvl][0]}</span></td>
       <td><strong>${r.codes.join(', ') || '—'}</strong></td>
       <td>${r.plan}</td>
@@ -240,6 +268,28 @@ function render() {
       <td>${r.tarih}</td>
       <td class="no-print"><button type="button" class="del-btn" data-id="${r.id}">Sil</button></td>
     </tr>`).join('');
+  tbody.querySelectorAll('.stu-pick').forEach(b => b.onclick = () => {
+    const r = rows.find(x => x.id === b.dataset.id);
+    if (!r) return;
+    const box = document.getElementById('stuDetailCard');
+    const codeDetails = r.codes.map(cd => {
+      const o = RISK_CODES.find(x => x[0] === cd);
+      return o ? '<li><strong>' + o[0] + ' (' + o[1] + '):</strong> ' + o[3] + '</li>' : '';
+    }).join('') || '<li>Genel rutin sınıf gözlemi ve dönemlik değerlendirme.</li>';
+    box.style.display = 'block';
+    box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">'
+      + '<strong style="font-size:15.5px;color:#481332">👤 ' + r.kod + ' (' + r.sinif + ' · No: ' + r.no + ') — Durum &amp; Yapılması Gerekenler</strong>'
+      + '<div style="display:flex;gap:6px"><button type="button" id="btnStuSingleDoc" class="btn btn-p" style="padding:5px 11px;font-size:12px">📄 Bireysel Plan İndir (.doc)</button>'
+      + '<button type="button" onclick="document.getElementById(\'stuDetailCard\').style.display=\'none\'" class="btn btn-s" style="padding:5px 10px;font-size:12px">Kapat</button></div></div>'
+      + '<div style="font-size:13px;margin-bottom:8px"><strong>Risk Düzeyi:</strong> ' + lvlLbl[r.lvl][0] + ' &nbsp;|&nbsp; <strong>Önerilen Görüşme Sıklığı:</strong> ' + r.freq + '</div>'
+      + '<div style="font-size:13px"><strong>✅ Yapılması Gerekenler (Adım Adım PDR Eylem Planı):</strong><ul style="margin:5px 0 0;padding-left:18px;display:grid;gap:4px">' + codeDetails + '</ul></div>';
+    document.getElementById('btnStuSingleDoc').onclick = () => {
+      dlWord('PDR-Bireysel-Risk-Plani-' + r.kod.replace(/[^a-zA-Z0-9_-]/g,'') + '.doc', 'BİREYSEL RİSK İZLEME VE PDR MÜDAHALE PLANI',
+        '<p><strong>Öğrenci Kodu:</strong> ' + r.kod + ' | <strong>Sınıf/No:</strong> ' + r.sinif + ' / ' + r.no + ' | <strong>Risk Düzeyi:</strong> ' + lvlLbl[r.lvl][0] + '</p>'
+        + '<p><strong>Görüşme Sıklığı:</strong> ' + r.freq + '</p><h3>Yapılması Gerekenler</h3><ul>' + codeDetails + '</ul>' + legendHtml);
+    };
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
   tbody.querySelectorAll('.del-btn').forEach(b => b.onclick = () => {
     rows = rows.filter(x => x.id !== b.dataset.id);
     save(); render();
@@ -306,6 +356,52 @@ document.getElementById('btnDocBos').onclick = () => {
   dlWord('KapsaRota-Risk-Grubu-Bos-30-Satir-Cizelge.doc', 'RİSK GRUBU ÖĞRENCİ İZLEME VE ÇALIŞMA TAKİP ÇİZELGESİ (30 SATIR)',
     `<p><strong>Okul:</strong> ${okul} | <strong>Sınıf/Şube:</strong> ……… | <strong>Eğitim-Öğretim Yılı:</strong> 2026–2027</p>`
     + `<table><tr><th>No</th><th>Sınıf/Şube</th><th>Okul No</th><th>Öğrenci Kodu</th><th>Risk Kodları (R)</th><th>Yapılan Çalışma</th><th>Tarih</th><th>Çalışma Sonucu ve Planlanan Adım</th></tr>${trs}</table>` + legendHtml);
+};
+
+
+function parseLines(raw) {
+  const lines = (raw || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  let added = 0;
+  lines.forEach((ln, idx) => {
+    if (/^sınıf|^sinif|^okul/i.test(ln)) return;
+    const sep = ln.includes(';') ? ';' : (ln.includes('\t') ? '\t' : ',');
+    const parts = ln.split(sep).map(x => x.trim());
+    if (parts.length < 3) return;
+    const sinif = parts[0] || '—';
+    const no = parts[1] || '—';
+    const kod = parts[2] || ('ÖĞR-' + (idx + 1));
+    const codeStr = parts.slice(3).join(' ');
+    const codes = (codeStr.match(/R\d+/gi) || []).map(x => x.toUpperCase());
+    const lvl = computeLevel(codes, 'auto');
+    const pl = buildPlan(codes, lvl);
+    rows.push({ id: 'imp-' + Date.now() + '-' + idx + Math.random(), sinif, no, kod, codes, lvl, plan: pl.text, freq: pl.freq, tarih: new Date().toLocaleDateString('tr-TR') });
+    added++;
+  });
+  if (added > 0) { save(); render(); }
+  return added;
+}
+document.getElementById('btnBulkAdd').onclick = () => {
+  const ta = document.getElementById('fBulkPaste');
+  const n = parseLines(ta.value);
+  if (n > 0) { ta.value = ''; alert('✅ ' + n + ' öğrenci sınıflara ayrılarak eklendi!'); }
+};
+document.getElementById('fUpload').onchange = (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const n = parseLines(rd.result);
+    alert(n > 0 ? ('✅ ' + n + ' öğrenci dosyadan sınıflara ayrılarak yüklendi!') : 'Dosyada uygun satır bulunamadı. Örnek CSV şablonunu kullanabilirsiniz.');
+  };
+  rd.readAsText(file, 'UTF-8');
+  e.target.value = '';
+};
+document.getElementById('btnCsvTemplate').onclick = () => {
+  const csv = 'Sınıf;Okul No;Öğrenci Kodu;Risk Kodları\n8/A;104;ÖĞR-8A-04;R20, R21\n8/A;112;ÖĞR-8A-05;R2, R22\n7/B;205;ÖĞR-7B-01;R13\n6/C;308;ÖĞR-6C-02;R17, R22\n5/A;401;ÖĞR-5A-01;R16\n';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'KapsaRota-Risk-Ogrenci-Ornek-Sablon.csv';
+  a.click();
 };
 
 render();
