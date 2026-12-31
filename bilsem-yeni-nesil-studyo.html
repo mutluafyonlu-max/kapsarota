@@ -225,7 +225,9 @@
         </div>
       </div>
 
-      <div class="kr-route no-print">
+      <section class="kwrap no-print" id="passportBox"><b id="passportWho"></b><p id="passportInfo"></p>
+<a id="passportBack" style="color:inherit;text-decoration:underline" href="bilsem-atolyesi.html">Akademi’de profil seç →</a></section>
+<div class="kr-route no-print">
         <div><b id="krRankText"></b><progress id="krGauge" max="10" aria-label="Seviye ilerlemesi"></progress><small id="krNextRank"></small></div>
         <div><b>Benim çalışma turum</b><p id="krRouteText" aria-live="polite"></p><small id="krRouteAreas"></small></div>
         <button id="krGo" type="button">Çalışmaya başla</button>
@@ -1549,10 +1551,14 @@
         parent: { dailyLimit: 25, quietStart: '21:00', quietEnd: '08:00' }
       };
 
-      const krKey='krStudioTab2',byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+      const profileParam=new URLSearchParams(location.search).get('profil');
+const passportGrade=krEntryGrade();
+const linkedProfile=passportGrade&&/^[ABC]$/.test(profileParam||'')?profileParam:'';
+const suffix=linkedProfile?'_'+linkedProfile+'_g'+passportGrade:'';
+const krKey='krStudioTab2'+suffix,byId=new Map(QUESTIONS.map(q=>[q.id,q]));
       const elKR=id=>document.getElementById(id);
       let round=null,retry=null,tabOK=true,days={},keep=false;
-      const keepKey='krStudioPersonal1';
+      const keepKey='krStudioPersonal1'+suffix;
       let persistent=null;
       try{persistent=localStorage.getItem(keepKey);keep=!!persistent}catch(e){}
       try{
@@ -1656,7 +1662,26 @@
           strength:best?.initial?best.cat+' alanında '+best.answered+' sorudan '+best.initial+' tanesini ilk denemede doğru çözdü.':'Birlikte bir soru seçip nasıl düşündüğünü anlatmasını isteyin.',
           next:example?focus.cat+' için önce bir yanlış soruyu birlikte inceleyin. '+example.hint+' Ardından çocuğunuzun kendi çözümünü anlatmasını bekleyin.':entries.length?'Bekleyen yanlış yok. Farklı bir alandan yeni bir soru seçin.':'İlk kısa turdan sonra burada çalışma önerisi göreceksiniz.'};
       }
-      function paintKR(){
+      function paintPassport(){
+ const who=elKR('passportWho'),info=elKR('passportInfo');
+ if(!linkedProfile){
+   who.textContent='Bağımsız Stüdyo';
+   info.textContent='Bu çalışma Akademi profillerinden ayrı tutulur. Profilinle çalışmak için Akademi’den Stüdyo’yu aç.';
+   return;
+ }
+ who.textContent='Gelişim pasaportum · Profil '+linkedProfile+' · '+passportGrade+'. sınıf';
+ elKR('passportBack').textContent='Akademi’ye dön veya profil değiştir →';
+ elKR('krNew').textContent='Bu profilin Stüdyo kaydını sıfırla';
+ const items=Object.values(state.answers);
+ let line='Akademi kaydı okunamadı.';
+ try{
+ const a=JSON.parse(localStorage.getItem('kr_bilsem_atolye_v2'+(linkedProfile==='A'?'':'_'+linkedProfile)+'_g'+passportGrade)||'{}');
+ line='Akademi · '+(Number(a.solved)||0)+' yanıt · '+(Number(a.correct)||0)+' doğru';
+ }catch{}
+ info.textContent=line+' | Stüdyo · '+items.length+' soru · '+items.filter(x=>!x.first&&x.correct).length+' düzeltme';
+}
+function paintKR(){
+ paintPassport();
         drawWeek();
         const r=reportKR(),list=round?.list||planKR(),count=list.filter(q=>!state.answers[q.id]).length;
         elKR('krRankText').textContent='Seviye '+r.level+' · '+r.first+' ilk denemede doğru';
@@ -1666,7 +1691,7 @@
         elKR('krRouteAreas').textContent=[...new Set(list.map(q=>q.category))].join(' · ');
         elKR('krGo').disabled=!round&&!list.length;
         elKR('krGo').textContent=round?'Turu kapat':'Çalışmaya başla';
-        elKR('krSaveMsg').textContent=tabOK?(keep?'İlerleme bu tarayıcıda saklanıyor.':'İlerleme bu sekmede tutulur. Ortak cihazda öğrenci değişince sıfırlayın.'):'Kayıt başarısız. Son değişiklikler kaybolabilir.';
+        elKR('krSaveMsg').textContent=tabOK?(keep?'İlerleme bu tarayıcıda saklanıyor.':'İlerleme bu sekmede tutulur. Ortak cihazda öğrenci değişince profili kontrol edin.'):'Kayıt başarısız. Son değişiklikler kaybolabilir.';
         elKR('krReport').innerHTML='<h3>Veli gelişim özeti · '+new Date().toLocaleDateString('tr-TR')+'</h3><p>Tüm filtreler · '+r.total+' farklı soru · Seviye '+r.level+'</p><p><b>'+r.first+'</b> ilk denemede doğru · <b>'+r.corrected+'</b> tekrarda düzeldi · <b>'+r.missed+'</b> tekrar bekliyor</p><p>'+r.strength+'</p><p><b>Evde birlikte</b> · '+r.next+'</p>'+(r.total?'<table><thead><tr><th>Alan</th><th>Soru</th><th>İlk doğru</th><th>Son doğru</th></tr></thead><tbody>'+r.areas.map(x=>'<tr><td>'+x.cat+'</td><td>'+x.answered+'</td><td>'+x.initial+'</td><td>'+x.correct+'</td></tr>').join('')+'</tbody></table>':'')+'<small>Kayıtlı alıştırmaları özetler. Seviye, ilk denemede doğru çözülen soru sayısına dayanır.</small>';
       }
       function exitKR(){round=null;retry=null;state.weakMode=false;state.currentIndex=0}
@@ -2156,6 +2181,9 @@
           exitKR();
           state.gradeFilter = btn.dataset.grade;
           krGradeLinks(state.gradeFilter);
+ if(linkedProfile)for(const a of document.querySelectorAll('a[href^="bilsem-atolyesi.html"]')){
+ const u=new URL(a.href);u.searchParams.set('profil',linkedProfile);a.href=u.href;
+ }
           state.currentIndex = 0;
           document.querySelectorAll('.grade-btn').forEach(b => {
             b.setAttribute('aria-pressed',String(b===btn));
@@ -2293,10 +2321,12 @@
 
       document.getElementById('btnPrintReport').addEventListener('click', () => window.print());
 
-      window.addEventListener('focus',drawWeek);
+      window.addEventListener('focus',()=>{drawWeek();paintPassport()});
       window.addEventListener('storage',e=>{if(e.key===keepKey&&keep){keep=false;tabOK=false;paintKR();showToast('Başka sekmede kayıt değişti. Bu sekmede kalıcı kayıt durdu.')}});
       // ==================== INIT ====================
       renderPomo();
+      if(linkedProfile)document.querySelectorAll('.grade-btn').forEach(b=>{if(b.dataset.grade!==passportGrade){b.hidden=true;b.style.display='none';b.disabled=true}});
+paintPassport();
       const entryGrade=krEntryGrade();
       if(entryGrade)document.querySelector('.grade-btn[data-grade="'+entryGrade+'"]').click();
       else renderQuestion();
