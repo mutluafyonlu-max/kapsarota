@@ -465,6 +465,21 @@
 #cupName,.cupWrap small{display:block}#cupPaper{display:none}
 @media(max-width:720px){.cupWrap{grid-template-columns:1fr}}
 @media print{body.cup-print>:not(#cupPaper){display:none!important}body.cup-print #cupPaper{display:block!important;text-align:center;border:8px double #433886;break-inside:avoid;padding:12mm 7mm;color:#192b56;overflow-wrap:anywhere}#cupPaper h1{font-size:25pt}#cupPaper h2{font-size:21pt}#cupPaper p{font-size:13pt;line-height:1.45}}
+</style><style>
+#trail .cupFamily button{padding:10px 14px;margin:6px 0;min-height:44px;font-weight:700;color:#124f5b;background:#edfdf8;border:1px solid #68b8a6}
+#gameReason{font-weight:700;color:#135f56}
+.gameActions{display:flex;gap:8px;flex-wrap:wrap}
+#cupGame{background:#f5f7ff;border:1px dashed #8799cd;padding:15px;margin:12px 0;border-radius:14px}
+#gamePaper{display:none}
+@media print{
+ body.games-print>:not(#gamePaper){display:none!important}
+ body.games-print{margin:0!important;padding:0!important;background:white!important}
+ body.games-print #gamePaper{display:block!important;color:#142541;font:11pt/1.32 Arial,sans-serif}
+ #gamePaper .familySheet+.familySheet{break-before:page;page-break-before:always}
+ #gamePaper article{border:1pt dashed #425976;box-sizing:border-box;min-height:74mm;padding:5mm;margin-bottom:3mm;break-inside:avoid;page-break-inside:avoid}
+ #gamePaper h4{font-size:15pt;color:#20486d;margin:2mm 0}
+ #gamePaper p{margin:2mm 0 0}
+}
 </style></head>
 <body>
   <header class="topbar">
@@ -617,9 +632,12 @@
         <button type="button" id="cupPrint">Yazdır / PDF olarak kaydet</button>
         <small>Adın sadece çıktıda kullanılır.</small></section>
       </div>
-      <details class="cupFamily"><summary>Ailece oynayalım · 6 ekransız oyun</summary>
+      <details class="cupFamily" id="aile-oyunlari"><summary>Ailece oynayalım · 12 ekransız oyun</summary>
         <label for="cupPick">Oyun seç</label> <select id="cupPick"></select>
-        <div id="cupGame" aria-live="polite"></div>
+        <button type="button" id="gameMatch">Parkuruma göre öner</button>
+        <div id="gameReason" role="status"></div><div id="cupGame" aria-live="polite"></div>
+        <div class="gameActions"><button type="button" id="gameOne">Bu kartı yazdır</button><button type="button" id="gameAll">12 kartı yazdır / PDF</button></div>
+        <small>A4 dikey seçin. Kesik çizgilerden ayırın. Her kartı sırayla bir aile üyesi yönetsin.</small>
       </details>
       </section>
       <section id="foxTrip" class="no-print" aria-labelledby="foxTitle">
@@ -2191,16 +2209,48 @@
       ['Bavul hafızası','İki kişi · 5 dakika','Biriniz “Bavuluma kitap koydum” desin. Diğeri kitabı tekrarlayıp bir eşya eklesin. Sırayla listeye birer eşya katın.','Takılınca ilk sesi ipucu verin. Üç eşyadan başlayıp listeyi birlikte uzatın.'],
       ['Kareli şehir','Kareli kâğıt ve küçük bir kâğıt parçası · 5 dakika','Üçe üç kare çizin. Kâğıt parçasını sol alt köşeye koyun. İki kare yukarı, bir sağa, bir aşağı ilerleyin. Ortaya geldiniz mi?','Çocuk sağ üst köşeye giden iki farklı yol tarif etsin.'],
       ['Kule mimarı','6 eş kutu · 8 dakika','Soldan sağa bir, iki ve üç kutuluk kuleler kurun. Toplamı bulun. En uzundan bir kutuyu en kısaya aktarın. Şimdi kuleler nasıl görünüyor?','Her kulede iki kutu olduğunu kontrol edin. Toplamın neden değişmediğini konuşun.'],
-      ['Kim nerede?','Üç oyuncak · 5 dakika','Ayı, tavşan ve kedi için üç yer hazırlayın. Ayı tavşanın hemen solunda. Kedi en sağda. Oyuncakları dizin. Ortada kim var?','Tavşanın ortada olduğunu birlikte kontrol edin. Yeni bir sıra kurup iki ipucu üretin.']
+      ['Kim nerede?','Üç oyuncak · 5 dakika','Ayı, tavşan ve kedi için üç yer hazırlayın. Ayı tavşanın hemen solunda. Kedi en sağda. Oyuncakları dizin. Ortada kim var?','Tavşanın ortada olduğunu birlikte kontrol edin. Yeni bir sıra kurup iki ipucu üretin.'],
+      ['Gölge avı','Kâğıt, kalem ve 3 ev eşyası · 6 dakika','Bir kaşık, tarak ve anahtarı kâğıda koyup dış çizgilerini çizin. Eşyaları kaldırın ve kâğıdı çevirin. Çocuk her eşyayı kendi çizgisine yerleştirsin.','Şekillerin yarısını bir kâğıtla örtün. Hangi ayrıntı eşyanın ne olduğunu ele verdi?'],
+      ['Şifreli posta','Kâğıt ve kalem · 6 dakika','Daire A, üçgen L, kare M olsun. Üçgen, daire, kare, daire çizin. Yan yana yazınca hangi kelime çıkıyor?','LAMA yanıtını kontrol edin. Sonra çocuk ELMA yazmak için E harfine yeni bir şekil seçsin ve size şifreli mesajını versin.'],
+      ['Sesin izinde','Bir kitap ve bir kalem · 4 dakika','Kitabı kapatın, masaya kalemle hafifçe dokunun ve bir kez alkışlayın. Çocuk dinledikten sonra sesleri aynı sırada çıkarsın.','İki sesin yerini değiştirin. İlk sıraya göre nelerin değiştiğini bulup birlikte tekrar edin.'],
+      ['Ayna arkadaşım','İki kişi · 5 dakika','Yüz yüze durun. Biriniz yavaşça sağ elini kaldırırken diğeri aynadaki görüntü gibi sol elini kaldırsın. Üç hareket yapıp rolleri değiştirin.','Biriniz iki elini farklı yüksekliklerde tutsun. Eller karşılıklı aynı hizaya geldi mi?'],
+      ['Kayıp parça','Bir kâğıt ve boya kalemi · 7 dakika','Kâğıda büyük bir ev çizin. Kâğıdı dört parçaya ayırın. Bir parçayı saklayın. Çocuk üç parçayı birleştirip eksik yerde hangi çizgilerin olacağını tahmin etsin.','Saklanan parçayı yerine koyun. Tahmininizi hangi çizgiye bakarak yaptığınızı birbirinize anlatın.'],
+      ['Üç ipucu','Bir kap, kalem ve kitap · 5 dakika','Üç nesneyi masaya koyun. “İçime bir şey koyamazsın. Sayfalarım yok. İz bırakabilirim.” Hangi nesneyi anlattım? Her ipucundan sonra bir olasılığı tartışın.','Kalemi bulduktan sonra çocuk bir nesne seçsin. Adını söylemeden iki ipucuyla size buldursun.']
     ];
-    function homeCard(i){
+    const gameSkills=['Görsel dikkat','Örüntü','Sıralı hafıza','Yön bulma','Uzamsal düşünme','Sözel mantık','Siluet eşleme','Şifre çözme','İşitsel hafıza','Ayna simetrisi','Parça ve bütün','Çıkarım'];
+    function gameMarkup(i){
       const [name,kit,play,more]=homeGames[i];
-      $('cupGame').innerHTML='<h4>'+name+'</h4><small>'+kit+'</small><p>'+play+'</p><p><b>İkinci tur</b> · '+more+'</p>';
+      return '<small>KapsaRota · BİLSEM Akademi · '+(i+1)+'/'+homeGames.length+'</small><h4>'+name+' · '+gameSkills[i]+'</h4><b>'+kit+'</b><p>'+play+'</p><p><b>İkinci tur</b> · '+more+'</p>';
     }
+    function homeCard(i){$('cupGame').innerHTML=gameMarkup(i)}
+    function familyPages(indices){
+      const pages=[];
+      for(let p=0;p<indices.length;p+=3){
+        pages.push('<div class="familySheet">'+indices.slice(p,p+3).map(i=>'<article>'+gameMarkup(i)+'</article>').join('')+'</div>');
+      }
+      return pages.join('');
+    }
+    function printGames(all){
+      if(simActive||document.getElementById('gamePaper'))return;
+      const paper=document.createElement('section');paper.id='gamePaper';
+      paper.innerHTML=familyPages(all?homeGames.map((_,i)=>i):[Number($('cupPick').value)]);
+      document.body.append(paper);document.body.classList.add('games-print');
+      try{window.print()}finally{document.body.classList.remove('games-print');paper.remove()}
+    }
+    $('gameOne').onclick=()=>printGames(false);
+    $('gameAll').onclick=()=>printGames(true);
+    $('gameMatch').onclick=()=>{
+      const stages=trailStatus(state);
+      const index=stages.findIndex(x=>!x.earned);
+      const i=index<0?new Date().getDay()%6:index;
+      const pick=Number($('cupPick').value)===i?i+6:i;
+      $('cupPick').value=String(pick);homeCard(pick);
+      $('gameReason').textContent=(index<0?'Tüm madalyaları kazandın. Bugünün önerisi':stages[i].label+' durağı için öneri')+' · '+gameSkills[pick];
+    };
     let cupOwner='';
     function drawCup(){
       const v=cupState(state),owner=currentProfile+'-'+state.grade;
-      if(owner!==cupOwner){$('cupName').value='';cupOwner=owner}
+      if(owner!==cupOwner){$('cupName').value='';$('gameReason').textContent='';cupOwner=owner}
       const medals=trailStatus(state).filter(x=>x.earned);
       $('cupStatus').textContent=v.week.split('-').reverse().join('.')+' haftası · '+v.wins.length+'/6 yıldız'+(!v.left.length?' · Kupayı kazandın!':'');
       $('cupTasks').innerHTML=v.tasks.map(t=>'<span>'+(v.wins.includes(t)?'★ ':'☆ ')+TOPICS[t].short+'</span>').join('');
@@ -2217,7 +2267,8 @@
       loadPractice(v.left[0]);$('prPrompt').scrollIntoView({block:'center'});
     };
     $('cupPick').innerHTML=homeGames.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('');
-    $('cupPick').onchange=()=>homeCard(Number($('cupPick').value));homeCard(0);
+    $('cupPick').onchange=()=>{$('gameReason').textContent='';homeCard(Number($('cupPick').value))};homeCard(0);
+    if(location.hash==='#aile-oyunlari')$('aile-oyunlari').open=true;
     $('cupPrint').onclick=()=>{
       drawCup();if($('cupPrint').disabled)return;
       const panel=document.createElement('section');panel.id='cupPaper';
