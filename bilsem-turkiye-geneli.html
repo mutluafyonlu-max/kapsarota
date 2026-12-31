@@ -119,22 +119,22 @@
       <div class="meta-row">
         <div class="meta-box"><small>📅 İlk yayın</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
         <div class="meta-box"><small>⏱️ Durum / Geri Sayım</small><strong id="cd-text">Erken Erişim Açık</strong></div>
-        <div class="meta-box"><small>🧩 Geniş Soru Havuzu</small><strong>15 Beceri · 25 / 40 / 60 Soru (KapsaRota Pratiği)</strong></div>
+        <div class="meta-box"><small>🧩 Geniş Soru Havuzu</small><strong>22 Beceri · 25 / 40 / 60 Soru (KapsaRota Pratiği)</strong></div>
         <div class="meta-box"><small>📄 Çıktı &amp; Ücret</small><strong>%100 Ücretsiz · PDF Karne</strong></div>
       </div>
     </section>
 
     <!-- SETUP -->
     <section id="setup-card" class="card">
-      <h2 style="margin-top:0">1. Katılım Bilgileri (Üyeliksiz &amp; KVKK Uyumlu)</h2>
+      <h2 style="margin-top:0">1. Katılım Bilgileri (Üyeliksiz)</h2>
       <div class="grid2">
         <div>
-          <label for="tg-nick">Öğrenci Rumuzu veya Baş Harfleri</label>
-          <input id="tg-nick" maxlength="24" placeholder="Örn: Zeynep K. veya A.Y.">
+          <label for="tg-nick">Otomatik rumuzun</label>
+          <input id="tg-nick" readonly autocomplete="off">
         </div>
         <div>
           <label for="tg-city">İl Seçimi (İl Sıralaması İçin)</label>
-          <select id="tg-city"></select>
+          <select id="tg-city"><option value="">İlini seç</option></select>
         </div>
       </div>
       <div class="grid2" style="margin-top:14px">
@@ -147,7 +147,7 @@
           </div>
         </div>
         <div>
-          <label>Sınav Uzunluğu (KapsaRota Pratiği · 15 Beceri)</label>
+          <label>Sınav Uzunluğu (KapsaRota Pratiği · 22 Beceri)</label>
           <div class="grade-row" style="grid-template-columns:repeat(3,1fr)">
             <button type="button" class="gbtn" data-qcnt="25">25 Soru · 25 Dk</button>
             <button type="button" class="gbtn" data-qcnt="40">40 Soru · 40 Dk</button>
@@ -163,8 +163,9 @@
           </div>
         </div>
       </div>
-      <div class="kvkk">
-        <strong>KapsaRota Pratiği Kuralları:</strong> Seçtiğiniz uzunluğa göre <strong>25, 40 veya 60 soru (pratik uzunluğu)</strong> (22 farklı bilişsel beceriden her girişte yenilenen havuz) sunulur. Şıkkı işaretledikten sonra <strong>Sonraki Soru</strong> ile ilerleyin; klavyede <strong>A/B/C/D</strong> ve <strong>← / →</strong> tuşlarını da kullanabilirsiniz. 1. sınıflar için her soruda <strong>🔊 Soruyu Dinle</strong> desteği vardır.
+      <label><input type="checkbox" id="practiceOnly" style="width:auto"> Yeni sorularla alıştırma yap (sıralamaya gönderme)</label>
+<div class="kvkk">Haftalık denemede aynı sınıf, soru sayısı ve zorluk için sorular pazartesi yenilenir. Her gönderim ayrı sayılır. Rumuzun, ilin ve sonucun listede görünebilir.<br>
+        <strong>KapsaRota Pratiği Kuralları:</strong> Seçtiğiniz uzunluğa göre <strong>25, 40 veya 60 soru (pratik uzunluğu)</strong> sunulur. Şıkkı işaretledikten sonra <strong>Sonraki Soru</strong> ile ilerleyin; klavyede <strong>A/B/C/D</strong> ve <strong>← / →</strong> tuşlarını da kullanabilirsiniz. 1. sınıflar için her soruda <strong>🔊 Soruyu Dinle</strong> desteği vardır.
       </div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <button id="btn-start" class="btn btn-gold" type="button">🚀 Denemeyi Başlat</button>
@@ -208,7 +209,7 @@
         <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-primary" type="button" onclick="window.print()">🖨️ A4 PDF / Yazdır</button>
           <button id="btn-toggle-rev" class="btn btn-ghost" type="button">🔍 Soru-Soru Çözümleri Gör</button>
-          <button id="btn-retry" class="btn btn-gold" type="button">🔄 Yeni Sorularla Tekrar Çöz</button>
+          <button id="btn-retry" class="btn btn-gold" type="button">🔄 Yeni Sorularla Alıştırma Yap</button>
         </div>
       </div>
 
@@ -241,7 +242,7 @@
     <!-- LEADERBOARD -->
     <section id="board-card" class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-        <h2 style="margin:0">🏅 Anlık Türkiye Sıralaması (İlk 20)</h2>
+        <h2 style="margin:0">🏅 Haftalık Türkiye Sıralaması (İlk 20)<small id="groupName" style="display:block;font-size:15px;margin-top:6px"></small></h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <button class="gbtn active lb-tab" data-lg="1" type="button" style="padding:7px 14px">1. Sınıf</button>
           <button class="gbtn lb-tab" data-lg="2" type="button" style="padding:7px 14px">2. Sınıf</button>
@@ -267,15 +268,33 @@
 <script>
 (() => {
   'use strict';
-  const EXAM_CODE = '2026-12-20';
+  function weekKey(now=Date.now()){
+    const d=new Date(now+10800000);
+    d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
+    return d.toISOString().slice(0,10);
+  }
+  const groupCode=()=>weekKey()+'-'+selectedQCount+'-'+selectedDiff;
+  let examCode, practice=false, statsVersion=0;
+  let state=1;
+  function roll(){
+    state=(Math.imul(1664525,state)+1013904223)>>>0;
+    return state/4294967296;
+  }
+  function seedForm(code){
+    state=2166136261;
+    for(const c of code)state=Math.imul(state^c.charCodeAt(0),16777619)>>>0;
+  }
   let examLimitSec = 60 * 60;
   let selectedQCount = 60;
   let selectedDiff = 'karma';
   const CITIES = ['Adana','Adıyaman','Afyonkarahisar','Ağrı','Aksaray','Amasya','Ankara','Antalya','Ardahan','Artvin','Aydın','Balıkesir','Bartın','Batman','Bayburt','Bilecik','Bingöl','Bitlis','Bolu','Burdur','Bursa','Çanakkale','Çankırı','Çorum','Denizli','Diyarbakır','Düzce','Edirne','Elazığ','Erzincan','Erzurum','Eskişehir','Gaziantep','Giresun','Gümüşhane','Hakkari','Hatay','Iğdır','Isparta','İstanbul','İzmir','Kahramanmaraş','Karabük','Karaman','Kars','Kastamonu','Kayseri','Kırıkkale','Kırklareli','Kırşehir','Kilis','Kocaeli','Konya','Kütahya','Malatya','Manisa','Mardin','Mersin','Muğla','Muş','Nevşehir','Niğde','Ordu','Osmaniye','Rize','Sakarya','Samsun','Siirt','Sinop','Sivas','Şanlıurfa','Şırnak','Tekirdağ','Tokat','Trabzon','Tunceli','Uşak','Van','Yalova','Yozgat','Zonguldak'];
 
   const $ = id => document.getElementById(id);
+  const rand=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+  const alias=['Panda','Kutup','Tilki','Martı','Yıldız','Bulut','Kirpi','Kozalak'][rand()%8]+'-'+(10000+rand()%90000);
+  $('tg-nick').value=alias;
   const citySel = $('tg-city');
-  CITIES.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; if (c === 'Afyonkarahisar') o.selected = true; citySel.appendChild(o); });
+  CITIES.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; citySel.appendChild(o); });
 
   function krEntryGrade(){
       const value=new URLSearchParams(location.search).get('sinif');
@@ -311,13 +330,13 @@
   });
   document.querySelectorAll('.gbtn[data-qcnt]').forEach(b => {
     b.onclick = () => {
-      selectedQCount = Number(b.dataset.qcnt);
+      selectedQCount = Number(b.dataset.qcnt); loadBoard(selectedGrade);loadLiveStats();
       document.querySelectorAll('.gbtn[data-qcnt]').forEach(x => x.classList.toggle('active', x === b));
     };
   });
   document.querySelectorAll('.gbtn[data-diff]').forEach(b => {
     b.onclick = () => {
-      selectedDiff = b.dataset.diff;
+      selectedDiff = b.dataset.diff; loadBoard(selectedGrade);loadLiveStats();
       document.querySelectorAll('.gbtn[data-diff]').forEach(x => x.classList.toggle('active', x === b));
     };
   });
@@ -334,8 +353,8 @@
   // --- REALISTIC MULTI-ATTRIBUTE BILSEM QUESTION ENGINE ---
   const PAL = ['#dc2626','#2563eb','#16a34a','#d97706','#7c3aed','#0891b2'];
   const SHP = ['circle','square','triangle','diamond','hex','star'];
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+  const pick = a => a[Math.floor(roll() * a.length)];
+  const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(roll() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
   function svgGlyph(shape, color, rot = 0, inner = 'none', dots = 0) {
     const cx = 40, cy = 40, r = 24;
@@ -592,14 +611,14 @@
     return gridChoice('Desenleri birleştirme','İki tabloyu çevirmeden üst üste koy. En az birinde boyalı olan her kare boyalı kalıyor. Hangi desen oluşur?',stage,n,union,variants,'Sol üstten başla. İki tabloda da boş olan bir kare sonuçta da boş kalmalı.','Bir kare iki tabloda da boyalı. Onu bir kez sayınca '+union.length+' kare kalır. Üstten alta satır başına boyalı kare sayıları '+Array.from({length:n},(_,r)=>union.filter(v=>Math.floor(v/n)===r).length).join(', ')+'.');
   }
   function qSlide(g){
-    const n=g+2,start=Math.floor(Math.random()*n),right=pick([true,false]),r=Math.floor(Math.random()*n);
+    const n=g+2,start=Math.floor(roll()*n),right=pick([true,false]),r=Math.floor(roll()*n);
     const at=i=>r*n+(start+(right?i:-i)+n*4)%n;
     const stage='<div style="text-align:center;color:#312e81;font-size:22px">'+[0,1,2].map(i=>tileGrid(n,[at(i)],64)).join(' ')+' ?</div>';
     return gridChoice('Kayan kare','Kare her adımda aynı yönde bir kutu kayıyor. Kenarı geçince satırın diğer ucundan devam ediyor. Sıradaki tablo hangisi?',stage,n,[at(3)],shuffle(Array.from({length:n*n},(_,i)=>i).filter(i=>i!==at(3))).map(i=>[i]),'İlk iki tabloyu karşılaştır. Satır aynı kalırken sütun hangi yönde değişiyor?','Kare '+(right?'sağa':'sola')+' kayıyor. Soldan sayınca sütunlar '+[0,1,2,3].map(i=>at(i)%n+1).join(' → ')+'.');
   }
   function towerTask(g,fill){
     const n=2+g, top=g+2;
-    const heights=Array.from({length:n},()=>1+Math.floor(Math.random()*top));
+    const heights=Array.from({length:n},()=>1+Math.floor(roll()*top));
     if(heights.every(h=>h===heights[0]))heights[0]=heights[0]%top+1;
     const blocks=heights.map((h,i)=>Array.from({length:h},(_,j)=>
       '<g transform="translate('+(3+i*42)+' '+(12+32*(top-j-1))+')" stroke="#312e81" stroke-linejoin="round"><path fill="#c7d2fe" d="M0 0l9 -9h32l-9 9z"/><path fill="#6366f1" d="M32 0l9 -9v32l-9 9z"/><rect width="32" height="32" fill="#a5b4fc"/></g>').join('')).join('');
@@ -787,7 +806,7 @@
   function showRanks(d,city){
     const tr=rankLine('Türkiye',d.tr_rank,d.tr_total),local=rankLine(city,d.city_rank,d.city_total);
     $('k-tr').textContent=tr.short;$('k-city').textContent=local.short;
-    $('krRanks').textContent=local.line+'\n'+tr.line+'\nAynı sınıf ve deneme koduna ait kayıtlar. Soru sayısı ve zorluk değişebilir. Oran, sıranın kayıt sayısına bölünüp yüzde olarak yukarı yuvarlanmasıyla bulunur. Resmî yüzdelik dilim değildir.';
+    $('krRanks').textContent=local.line+'\n'+tr.line+'\nAynı hafta, sınıf, soru sayısı ve zorluktaki gönderimler. Oran, sıranın kayıt sayısına bölünüp yüzde olarak yukarı yuvarlanmasıyla bulunur. Resmî yüzdelik dilim değildir.';
   }
   function skillReport(qs,picks){
     const groups=new Map();
@@ -824,7 +843,7 @@
     $('exam-card').classList.add('hidden');
     $('result-card').classList.remove('hidden');
     $('res-title').textContent = `${activeNick} · ${activeGrade}. Sınıf Sonuç Karnesi`;
-    $('res-sub').textContent = `${activeCity} · Türkiye Geneli Online BİLSEM Denemesi (${EXAM_CODE})`;
+    $('res-sub').textContent = `${activeCity} · Türkiye Geneli Online BİLSEM Denemesi · ${practice?"Alıştırma":examCode.slice(0,10)+" haftası"}`;
     $('k-cor').textContent = `${correct}D · ${wrong}Y · ${blank}B`;
     $('k-score').textContent = `${score} / 100`;
     $('k-time').textContent = fmtTime(durSec);
@@ -850,19 +869,25 @@
       return `<div class="rev-item ${isOk ? 'ok' : (u === -1 ? '' : 'bad')}"><strong>Soru ${i + 1} · ${q.cat}</strong> — <span>${st}</span><div style="font-size:.9rem;margin-top:4px">${q.text}</div><div class="rev-row"><div class="rev-box"><small>Doğru Cevap (${letters[q.ans]})</small><div>${q.opts[q.ans]}</div></div>${u !== -1 && !isOk ? `<div class="rev-box"><small>Senin Seçimin (${letters[u]})</small><div>${q.opts[u]}</div></div>` : ''}</div></div>`;
     }).join('');
 
+    if(practice){
+      $('k-tr').textContent=$('k-city').textContent='—';
+      $('krRanks').textContent='Alıştırma sonucu sıralamaya katılmaz.';
+      $('sync-note').textContent='Karnen ve çalışma planın hazır.';
+      return;
+    }
     try {
       const cfg = window.KAPSA_AUTH;
       const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_submit', {
         method: 'POST',
         headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_exam_code: EXAM_CODE, p_grade: activeGrade, p_nickname: activeNick, p_city: activeCity, p_correct: correct, p_total: total, p_duration_sec: durSec })
+        body: JSON.stringify({ p_exam_code: examCode, p_grade: activeGrade, p_nickname: activeNick, p_city: activeCity, p_correct: correct, p_total: total, p_duration_sec: durSec })
       });
       if (!r.ok) throw new Error('rpc');
       const d = await r.json();
       if(version!==reportVersion)return;
       showRanks(d,activeCity);
       $('sync-note').textContent = 'Sonuç gönderildi. Sıralama gönderim anını gösterir.';
-      loadBoard(activeGrade);
+      loadBoard(activeGrade);loadLiveStats();
     } catch {
       if(version!==reportVersion)return;
       $('k-tr').textContent='—';$('k-city').textContent='—';
@@ -874,6 +899,7 @@
   async function loadBoard(grade) {
     document.querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.lg) === grade));
     const request=++boardVersion;
+    $('groupName').textContent=weekKey().split('-').reverse().join('.')+' haftası · '+grade+'. sınıf · '+selectedQCount+' soru · '+({karma:'Dengeli',kolay:'Kolay',zor:'Zor'})[selectedDiff];
     const tb = $('lb-body');
     tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Yükleniyor…</td></tr>';
     try {
@@ -881,7 +907,7 @@
       const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_board', {
         method: 'POST',
         headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_exam_code: EXAM_CODE, p_grade: grade })
+        body: JSON.stringify({ p_exam_code: groupCode(), p_grade: grade })
       });
       if (!r.ok) throw new Error('err');
       const rows = await r.json();
@@ -898,9 +924,12 @@
   }
 
   $('btn-start').onclick = () => {
-    const nick = $('tg-nick').value.trim();
-    if (nick.length < 2) { alert('Lütfen en az 2 karakterli bir rumuz veya baş harf girin (Örn: A.Y.).'); return; }
-    reportVersion++;activeNick = nick; activeCity = citySel.value; activeGrade = selectedGrade;
+    const nick=alias;
+    practice=$('practiceOnly').checked;
+    if(!practice&&!citySel.value){alert('İl sıralaması için ilini seç.');citySel.focus();return;}
+    examCode=groupCode();
+    seedForm(practice?String(rand()):examCode+'-'+selectedGrade);
+    reportVersion++;activeNick = nick; activeCity = practice?"Bireysel":citySel.value; activeGrade = selectedGrade;
     examLimitSec = selectedQCount * 60;
     examQs = buildExam(activeGrade, selectedQCount); curIdx = 0; answers = new Array(examQs.length).fill(-1);
     startMs = Date.now();
@@ -923,7 +952,7 @@
   $('btn-finish').onclick = () => finishExam(false);
   $('btn-speak').onclick = () => speakText(examQs[curIdx]?.text || '');
   $('btn-toggle-rev').onclick = () => $('review-wrap').classList.toggle('hidden');
-  $('btn-retry').onclick = () => { $('result-card').classList.add('hidden'); $('setup-card').classList.remove('hidden'); };
+  $('btn-retry').onclick = () => { $('practiceOnly').checked=true; $('result-card').classList.add('hidden'); $('setup-card').classList.remove('hidden'); };
   $('btn-board-open').onclick = () => $('board-card').scrollIntoView({ behavior: 'smooth' });
   document.querySelectorAll('.lb-tab').forEach(b => { b.onclick = () => loadBoard(Number(b.dataset.lg)); });
 
@@ -941,18 +970,21 @@
   });
 
   async function loadLiveStats() {
+    const req=++statsVersion;
+    for(const key of ['g1','g2','g3','total'])$('st-'+key).textContent='—';
     try {
       const cfg = window.KAPSA_AUTH;
       const counts = await Promise.all([1, 2, 3].map(async g => {
         const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_board', {
           method: 'POST',
           headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_exam_code: EXAM_CODE, p_grade: g })
+          body: JSON.stringify({ p_exam_code: groupCode(), p_grade: g })
         });
-        if (!r.ok) return 0;
+        if (!r.ok) throw Error('stats');
         const arr = await r.json();
         return Array.isArray(arr) ? arr.length : 0;
       }));
+      if(req!==statsVersion)return;
       const fmt = n => n >= 20 ? '20+' : String(n);
       $('st-g1').textContent = fmt(counts[0]);
       $('st-g2').textContent = fmt(counts[1]);
