@@ -666,6 +666,10 @@
         <button type="button" class="btn sm ghost" id="btnCloseProfile">Kapat</button>
       </div>
 
+      <details style="margin-bottom:12px;background:#e1f6f2;color:#124847;border-radius:12px;padding:12px">
+        <summary style="cursor:pointer;font-weight:750">Öğrenci 360° · Gelişim dosyası</summary>
+        <div id="krOverview" style="display:grid;gap:7px;margin-top:12px;font-size:14px;overflow-wrap:anywhere"></div>
+      </details>
       <details id="krQuick" style="padding:12px;background:#f7f4fc;border-radius:12px;margin-bottom:12px">
         <summary style="cursor:pointer;font-weight:750;color:var(--plum)">Hızlı hazırlık · Görüşme, rapor ve ders planı</summary>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px">
@@ -1365,8 +1369,36 @@ function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(
       const st=appState.students.find(s=>s.id===activeStudentId);
       if(st&&$('krProgress').open)drawProgress(st);
     };
+    function studentOverview(st) {
+      if(st.id!==activeStudentId)return;
+      const box=$('krOverview');
+      const rows=priorityRows(st);
+      const meetings=(st.meetings||[]).filter(m=>m.date).sort((a,b)=>b.date.localeCompare(a.date));
+      const states=Object.values(st.outcomes||{});
+      const fmt=d=>d?d.split('-').reverse().join('.'):'Belirlenmedi';
+      const lines=[
+        ['Görüşmeler',(st.meetings||[]).length+' kayıt'+(meetings.length?' · Son görüşme '+fmt(meetings[0].date):'')],
+        ['Profil izlemi',fmt(st.followUp)+(st.followUp&&st.followUp<dayTR()?' · Tarih geçti':'')],
+        ['Kazanımlar',states.filter(x=>x==='tamamlandi').length+' tamamlandı · '+states.filter(x=>x==='calisiliyor').length+' çalışılıyor'],
+        ['Çalışma planı',st.studyPlan?'Kayıtlı':'Henüz hazırlanmadı']
+      ];
+      const focus=rows[0];
+      const suggestion=!focus?'Öğrenciyle birlikte bir ders seçin ve ilk yazılı veya deneme sonucunu kaydedin.':
+        focus.subject+' dersinde son sınavdan bir soru seçin. Öğrenciden çözüm yolunu anlatmasını isteyin. Birlikte benzer bir soru belirleyip sonraki görüşmede kontrol edin.';
+      box.replaceChildren();
+      const line=(title,value)=>{
+        const el=document.createElement('div'),label=document.createElement('strong');
+        label.textContent=title+' · ';
+        el.append(label,document.createTextNode(value));
+        box.append(el);
+      };
+      lines.forEach(pair=>line(...pair));
+      rows.forEach(r=>line(r.subject,[r.grade!=null?'Yazılı '+r.grade+'/100':'',r.net!=null?'Net '+r.net+(r.total>0?'/'+r.total:''):'',r.goal!=null?'Hedef net '+r.goal:''].filter(Boolean).join(' · ')));
+      line('Görüşme önerisi',suggestion);
+    }
     function refreshProgress(){
       const st=appState.students.find(s=>s.id===activeStudentId);
+      if(st)studentOverview(st);
       if(st&&$('krProgress').open)drawProgress(st);
     }
     const planRank=r=>Math.max(r.grade==null?0:100-r.grade,r.total>0&&r.net!=null?100*(1-r.net/r.total):0,r.goal!=null&&r.net!=null&&r.net<r.goal?25:0);
@@ -1682,6 +1714,7 @@ function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(
     }
 
     function renderOutcomes(st) {
+      studentOverview(appState.students.find(x=>x.id===st.id)||st);
       const g = $('pGradeSelect').value || '8';
       const subj = $('pSubjectSelect').value;
       const list = (curriculum.grades[g] && curriculum.grades[g].subjects && curriculum.grades[g].subjects[subj]) || [];
@@ -1709,6 +1742,7 @@ function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(
     }
 
     function renderMeetingTimeline(st) {
+      studentOverview(st);
       const box = $('pMeetingTimeline');
       const list = st.meetings || [];
       if (!list.length) {
