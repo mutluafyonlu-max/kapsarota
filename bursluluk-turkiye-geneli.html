@@ -66,6 +66,14 @@
 .q-card:focus{outline:3px solid #00847b}
 @media(max-width:640px){#examBar{padding:8px;gap:6px}#subjTabs{flex-wrap:nowrap;overflow:auto;width:100%}#subjTabs button{flex:none}}
 @media(max-height:520px){#examBar{position:static}}
+</style><style>
+.krStudy{background:linear-gradient(125deg,#ebf8f6,#f6f8ff);border:1px solid #b6dedb;border-radius:16px;padding:16px;margin:16px 0;color:#15384a;text-align:left;line-height:1.55}
+.krStudy summary,.krData caption{font-weight:800;color:#075953;padding:6px;cursor:pointer}
+.krStudy button{display:block;background:white;color:#164862;border:1px solid #8cbab9;border-radius:11px;margin:8px 0;min-height:44px;padding:10px 14px;font:inherit;cursor:pointer;text-align:left}
+.krStudy button:not(:disabled):hover{background:#d5efec}
+.krStudy progress{display:block;width:100%;height:12px;accent-color:#087466;margin:4px 0 12px}
+.krData{background:white;color:#16374b;margin:10px 0 16px;border-color:#91b8be;overflow-wrap:anywhere}
+.krData th{background:#d9f3ee}.krData tr:nth-child(even){background:#f0f6fc}
 </style></head>
 <body>
   <header>
@@ -120,6 +128,7 @@
         <button type="button" class="btn primary" id="btnStart">🚀 Denemeyi Başlat</button>
         <button type="button" class="btn" id="btnPreviewWord">📥 Seçili Sınıfın 80 Soruluk Word Uyumlu Kitapçığını İndir</button>
       </div>
+      <details id="studyOpen" class="krStudy"><summary>Yanlış defterim ve haftalık gelişim</summary><div id="studyLog"></div></details>
     </section>
 
     <div class="bar" id="examBar">
@@ -540,6 +549,28 @@
         [`Bir ürünün ${p*10} TL olan fiyatı önce %20 artırılıyor, sonra yeni fiyattan %25 indirim yapılıyor. Son fiyat ilk fiyattan kaç TL düşüktür?`,p,'İndirimi zamlı fiyat üzerinden hesapla.',`Zamlı fiyat ${p*12} TL. Dörtte biri çıkarılınca ${p*9} TL kalır. İlk fiyattan bu değeri çıkar.`]);
       return {subj:'Matematik',q,hint,work:method+' Sonuç '+answer+'.',...makeUniqueOpts(answer,[1,-2,3],rng)};
     }
+    function visualPair(g,m,rng){
+      const grid=(title,rows)=>'<table class="krData" border="1" cellpadding="7" style="border-collapse:collapse;width:100%;text-align:center"><caption>'+title+'</caption>'+rows.map((r,i)=>'<tr>'+r.map(x=>i?'<td>'+x+'</td>':'<th>'+x+'</th>').join('')+'</tr>').join('')+'</table>';
+      function item(subj,skill,chart,q,choices,hint,work){
+        const opts=shuffleCopy(choices,rng);
+        return {subj,skill,chart,word:chart,q,opts,ans:opts.indexOf(choices[0]),hint,work};
+      }
+      const a=g+m,b=a+2,c=a+4;
+      const map=grid('Mahalle krokisi · Kuzey yukarıda',[['Park','Okul','Fırın'],['Müze','Meydan','Postane'],['Kütüphane','Durak','Pazar']]);
+      const route=g<=5?['Meydandan bir kare kuzeye gidersen nereye varırsın?','Okul','Meydanın hemen üstünde okul var.']:g<=8?['Kütüphaneden iki kare kuzeye, ardından bir kare doğuya yürüyorsun. Son durağın neresi?','Okul','İki kare kuzeyde park var. Parkın doğusunda okul yer alıyor.']:['Postaneden bir kare batıya gidip sola dönüyorsun. Bir kare daha ilerlersen nereye varırsın?','Durak','Meydanda batıya bakıyorsun. Solun güney yönü. Meydanın güneyinde durak var.'];
+      const places=shuffleCopy(['Park','Okul','Durak','Müze','Pazar','Fırın','Postane'].filter(x=>x!==route[1]),rng);
+      const data=grid('Aynı rampadan bırakılan oyuncak arabanın aldığı yol (cm)',[['Zemin','1. ölçüm','2. ölçüm'],['Halı',a,b],['Tahta',c,c+2],['Taş',b,c]]);
+      return [item('Sosyal Bilgiler','Krokide yön bulma',map,route[0],[route[1],...places.slice(0,3)],'Her hareketten sonra bulunduğun kareyi işaretle.',route[2]),
+      g<=5?item('Fen Bilimleri','Ölçümleri karşılaştırma',data,'Araba her iki ölçümde de en uzun yolu hangi zeminde almıştır?',['Tahta','Halı','Taş','Üçünde eşit'],'Her sütunun en büyük değerini bul.',c+' ve '+(c+2)+' cm ile iki sütunda da tahta önde.'):
+      item('Fen Bilimleri','Deney verilerini yorumlama',data,'Yalnızca bu iki ölçüme göre hangi sonuç doğrudur?',['Her zeminde ikinci ölçüm ilkinden 2 cm fazladır.','Taşta alınan yol her seferinde en uzundur.','Halıda iki ölçüm eşittir.','Tahtada ikinci ölçüm ilkinden 4 cm fazladır.'],'Her satırda ikinci değerden ilkini çıkar.','Halı, tahta ve taş için farklar sırasıyla '+b+' − '+a+', '+(c+2)+' − '+c+' ve '+c+' − '+b+' olur. Üç fark da 2 cm.')]
+    }
+    function skillOf(q){
+      if(q.skill)return q.skill;
+      if(q.subj==='Matematik')return q.chart?'Grafik okuma':q.hint?'Günlük yaşam problemleri':/yüzde|%/.test(q.q)?'Yüzde hesabı':/alanı|çevre|üçgen/.test(q.q)?'Geometri':'Sayısal işlemler';
+      if(q.subj==='Türkçe')return q.work?'Metinden çıkarım':/yazım|noktalama/.test(q.q)?'Yazım ve noktalama':/eş anlam|zıt anlam|mecaz/.test(q.q)?'Sözcükte anlam':'Dil ve anlam';
+      if(q.subj==='Fen Bilimleri')return q.work?'Deney yorumlama':'Fen kavramları';
+      return /harita|iklim|coğraf/.test(q.q)?'Coğrafya':'Sosyal bilgiler kavramları';
+    }
     function generateExam(grade, diff, totalQ) {
       const g = Number(grade);
       const band = g <= 5 ? 'A' : (g <= 8 ? 'B' : 'C');
@@ -567,6 +598,7 @@
         matList[per-1-j]=chartQuestion(g,mult,rng,j);
         matList[j]=dailyProblem(g,mult,j,seededRng(g*233+mult*71+totalQ*19+j*109));
       }
+      const [mapItem,labItem]=visualPair(g,mult,rng);sosList[per-1]=mapItem;fenList[per-1]=labItem;
       return [...trList, ...matList, ...fenList, ...sosList].map((q, idx) => ({ id: idx + 1, ...q }));
     }
 
@@ -725,6 +757,93 @@
     for(const g of groups)add(nav,'button',(g||'Tümü')+' ('+missed.filter(x=>!g||x.group===g).length+')').onclick=()=>render(g);
     render('');
   }
+    const byId=id=>document.getElementById(id);
+    function node(parent,tag,value){
+      const el=document.createElement(tag);el.textContent=value;parent.append(el);return el;
+    }
+    function skillReport(root,qs,picks){
+      const box=node(root,'section','');box.className='krStudy';
+      node(box,'h3','Beceri özeti');
+      const groups=new Map();
+      for(const q of qs){
+        const name=q.subj+' · '+skillOf(q);
+        if(!groups.has(name))groups.set(name,{name,total:0,errors:[],blank:0});
+        const row=groups.get(name);row.total++;
+        if(picks[q.id]!==q.ans)row.errors.push(q);
+        if(picks[q.id]===undefined)row.blank++;
+      }
+      const rows=[...groups.values()].sort((a,b)=>b.errors.length-a.errors.length);
+      for(const r of rows){
+        const right=r.total-r.errors.length;
+        const line=node(box,'div',r.name+' · '+right+'/'+r.total+' doğru'+(r.blank?' · '+r.blank+' boş':''));
+        const bar=node(line,'progress','');bar.max=r.total;bar.value=right;bar.setAttribute('aria-label',r.name+' doğru sayısı');
+      }
+      node(box,'h3','Bir haftalık çalışma planım');
+      const weak=rows.filter(x=>x.errors.length);
+      if(!weak.length){node(box,'p','Bu denemede tüm yanıtların doğru. Bu hafta iki farklı çözüm yolunu karşılaştır ve bir arkadaşına anlat.');return}
+      const steps=['Sorunun senden istediğini tek cümleyle yaz.','İpucunu açmadan yeniden çöz.','İki seçeneği neden elediğini anlat.','Benzer bir soru yaz ve çöz.','İlk çözümünde nerede takıldığını işaretle.','Çözümü birine anlat.','Soruyu yeniden çöz ve ilk yanıtınla karşılaştır.'];
+      steps.forEach((step,i)=>{
+        const r=weak[i%weak.length],q=r.errors[Math.floor(i/weak.length)%r.errors.length];
+        const line=node(box,'p','');node(line,'strong',(i+1)+'. gün · '+r.name);
+        node(line,'div',q.id+'. soru · '+step);
+      });
+    }
+    const keyFor=g=>'kr.iokbs.v1.'+g;
+    function records(g){
+      const data=JSON.parse(localStorage.getItem(keyFor(g))||'[]');
+      if(!Array.isArray(data))throw Error();
+      return data.filter(x=>x&&Number.isFinite(x.at)&&['kolay','orta','zor'].includes(x.d)&&Array.isArray(x.p)&&[20,80].includes(x.p.length)&&x.p.every(v=>Number.isInteger(v)&&v>=-1&&v<4)&&Number.isInteger(x.correct)&&x.correct>=0&&x.correct<=x.p.length);
+    }
+    function historyView(){
+      const host=byId('studyLog'),g=byId('stGrade').value;host.replaceChildren();
+      let list;
+      try{list=records(g)}catch{node(host,'p','Bu tarayıcıda kayıtlar okunamadı.');return}
+      node(host,'h3',g+'. sınıf · Haftalık gelişim');
+      if(!list.length){node(host,'p','Henüz kayıt yok. Denemeden sonra “Defterime kaydet” seçeneğini kullanabilirsin.');return}
+      const now=Date.now();
+      for(const [label,offset] of [['Son 7 gün',0],['Önceki 7 gün',7]]){
+        const items=list.filter(x=>now-x.at>=offset*86400000&&now-x.at<(offset+7)*86400000);
+        const count=items.reduce((n,x)=>n+x.p.length,0),right=items.reduce((n,x)=>n+x.correct,0);
+        node(host,'p',label+' · '+(count?items.length+' deneme · '+right+'/'+count+' doğru (%'+Math.round(100*right/count)+')':'Kayıt yok'));
+      }
+      node(host,'small','Oranlar kayıtlı denemeleri kapsar. Zorluklar farklı olabilir ve aynı deneme tekrar edilmiş olabilir.');
+      const body=document.createElement('section');
+      for(const x of list){
+        const btn=node(host,'button',new Date(x.at).toLocaleDateString('tr-TR')+' · '+x.d+' · '+x.p.length+' soru · '+(x.p.length-x.correct)+' yanlış / boş');
+        btn.type='button';
+        btn.onclick=()=>{
+          body.replaceChildren();
+          const qs=generateExam(g,x.d,x.p.length),picks={};
+          if(signature(qs)!==x.version){node(body,'p','Sorular değiştiği için eski deneme açılamıyor.');return}
+          const retry=node(body,'div','');
+          qs.forEach(q=>{if(x.p[q.id-1]>=0)picks[q.id]=x.p[q.id-1]});
+          practiceAgain(retry,qs.map(q=>({q,no:q.id,pick:picks[q.id]??-1,group:q.subj,hint:q.hint||'Soru kökünü yeniden oku ve seçenekleri tek tek kontrol et.'})),false);
+          skillReport(body,qs,picks);
+          body.scrollIntoView({block:'start'});
+        };
+      }
+      const clear=node(host,'button','Bu sınıfın defterini temizle');clear.type='button';
+      clear.onclick=()=>{if(confirm('Bu tarayıcıdaki '+g+'. sınıf deneme kayıtları silinsin mi?')){localStorage.removeItem(keyFor(g));historyView()}};
+      host.append(body);
+    }
+    function signature(qs){
+      let n=0;for(const c of JSON.stringify(qs))n=(31*n+c.charCodeAt(0))|0;return n;
+    }
+    byId('studyOpen').ontoggle=()=>{if(byId('studyOpen').open)historyView()};
+    byId('stGrade').addEventListener('change',()=>{if(byId('studyOpen').open)historyView()});
+    function saveOffer(rc){
+      const box=node(rc,'section','');box.className='krStudy';
+      const g=byId('stGrade').value,d=byId('stDiff').value;
+      const record={at:Date.now(),d,p:QUESTIONS.map(q=>answers[q.id]??-1),correct:QUESTIONS.filter(q=>answers[q.id]===q.ans).length,version:signature(QUESTIONS)};
+      node(box,'p','Son 30 deneme bu tarayıcıda sınıfa göre saklanır. Ortak cihazda başkaları yanıtlarını görebilir.');
+      const btn=node(box,'button','Defterime kaydet');btn.type='button';
+      btn.onclick=()=>{
+        try{localStorage.setItem(keyFor(g),JSON.stringify([record,...records(g)].slice(0,30)));
+          btn.disabled=true;btn.textContent='Kaydedildi · Ayarlardan yanlış defterini açabilirsin';historyView()
+        }catch{btn.textContent='Kaydedilemedi · Tarayıcı depolamasını kontrol et'}
+      };
+      skillReport(rc,QUESTIONS,answers);
+    }
     function finishExam() {
       if (finished || !QUESTIONS.length) return;
       const expired = Date.now() >= deadline;
@@ -768,6 +887,7 @@
           <button type="button" class="btn ok" id="btnWaShare">📲 WhatsApp’ta Sonucumu Paylaş</button>
           <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
+      saveOffer(rc);
       const area=document.createElement('section');area.id='krAgain';rc.append(area);
       const hints={'Matematik':'İstenen büyüklüğü ve birimini belirle. Sonucu tahmin et, sonra işlemini kontrol et.','Türkçe':'Soru kökünde olumsuzluk var mı? Her seçeneği istenen kuralla karşılaştır.','Fen Bilimleri':'Sorudaki olayı kendi sözlerinle anlat. Seçeneklerden hangileri gözlemle çelişiyor?','Sosyal Bilgiler':'Kişi, yer ve zaman ipuçlarını ayır. Her seçeneği bu ipuçlarına göre kontrol et.'};
       practiceAgain(area,QUESTIONS.map(q=>({q,no:q.id,pick:answers[q.id]??-1,group:q.subj,hint:q.hint||hints[q.subj]})),false);
