@@ -1231,15 +1231,14 @@ if(url.pathname.endsWith('/bilsem-yeni-nesil-studyo.html'))url.searchParams.set(
     function skillFor(topic) {
       return state.skill?.[topic] || { level: state.grade, run: 0, mistakes: 0, stage: 0, due: '', assisted: 0, independent: 0 };
     }
-    function updateSkill(q, ok, assisted) {
+    function updateSkill(q, ok, assisted, adaptiveTrial=false) {
       state.skill ||= {};
       const sk = {...skillFor(q.topic)};
       if (assisted) sk.assisted++;
       if (ok && !assisted) {
         sk.independent++;
-        sk.run++;
-        sk.mistakes = 0;
-        if (state.diffMode === 'adaptive' && sk.run >= 3) { sk.level = Math.min(3, sk.level + 1); sk.run = 0; }
+        if(adaptiveTrial){sk.run++;sk.mistakes=0;}
+        if (adaptiveTrial && sk.run >= 3) { sk.level = Math.min(3, sk.level + 1); sk.run = 0; }
         // Do not advance the review interval repeatedly in the same day.
         if (!sk.due || sk.due <= dayKey()) {
           const gaps = [1,3,7];
@@ -1247,11 +1246,9 @@ if(url.pathname.endsWith('/bilsem-yeni-nesil-studyo.html'))url.searchParams.set(
           sk.stage = Math.min(2, sk.stage + 1);
         }
       } else {
-        sk.run = 0;
-        if (!ok) sk.mistakes++;
-        else sk.mistakes = 0;
-        if (state.diffMode === 'adaptive' && sk.mistakes >= 2) { sk.level = Math.max(1, sk.level-1); sk.mistakes = 0; }
-        sk.stage = 0;
+        if(adaptiveTrial){sk.run=0;sk.mistakes=ok?0:sk.mistakes+1;}
+        if (adaptiveTrial && sk.mistakes >= 2) { sk.level = Math.max(1, sk.level-1); sk.mistakes = 0; }
+        sk.stage = 1;
         sk.due = futureDay(1);
       }
       state.skill[q.topic] = sk;
@@ -2227,22 +2224,18 @@ passportPaint();
       document.querySelectorAll('.diff-btn').forEach(b => b.classList.toggle('active', String(b.dataset.diff) === String(state.diffMode)));
     }
 
-    function recordAnswer(q, isOk, assisted = false) {
-      updateSkill(q, isOk, assisted);
+    function recordAnswer(q, isOk, assisted = false, adaptiveTrial=false) {
+      updateSkill(q, isOk, assisted, adaptiveTrial);
       recordActivity(isOk,assisted);
       state.solved++;
       if (isOk) {
         state.correct++;
         state.streak++;
         state.wrongStreak = 0;
-        if (state.diffMode === 'adaptive' && state.streak % 3 === 0 && state.adaptiveLvl < 3) state.adaptiveLvl++;
       } else {
         state.streak = 0;
         state.wrongStreak++;
-        if (state.diffMode === 'adaptive' && state.wrongStreak >= 2 && state.adaptiveLvl > 1) {
-          state.adaptiveLvl--;
-          state.wrongStreak = 0;
-        }
+
         state.wrongs.unshift({
           topic: q.topic,
           topicName: TOPICS[q.topic].short,
@@ -2264,7 +2257,7 @@ passportPaint();
     let memTimer = null;
     let sessionQCount = 0;
     let coach = null, hintCount = 0, answeredPractice = false;
-    function dueTopics() { return TOPIC_KEYS.filter(t => skillFor(t).due && skillFor(t).due <= dayKey()); }
+    function dueTopics() { return TOPIC_KEYS.filter(t => skillFor(t).due && skillFor(t).due <= dayKey()).sort((a,b)=>skillFor(a).due.localeCompare(skillFor(b).due)); }
     function priorityTopics() {
       const due = dueTopics();
       return TOPIC_KEYS.slice().sort((a,b) => {
@@ -2478,7 +2471,7 @@ passportPaint();
       const count=limit||Number($('coachLength').value)||10;
       // Focus first on due/struggling areas, then explore others, with no back-to-back identical areas.
       const pool=reviewOnly?topics:topics.slice(0,Math.max(5,Math.ceil(count*.7)));
-      const queue=Array.from({length:reviewOnly?Math.min(count,Math.max(topics.length,5)):count},(_,i)=>pool[i%pool.length]);
+      const queue=Array.from({length:reviewOnly?Math.min(count,topics.length):count},(_,i)=>pool[i%pool.length]);
       coach={queue,done:0,ok:0,help:0};
       switchTab('practice');
       loadPractice(queue[0]);
@@ -2596,7 +2589,7 @@ passportPaint();
       renderCoach();
       const lvlName = lvl === 1 ? 'Kolay' : lvl === 2 ? 'Orta' : 'Zor';
       $('prTopicBadge').textContent = TOPICS[currentTopic].short;
-      $('prLevelBadge').textContent = `${state.grade}. Sınıf · ${state.diffMode === 'adaptive' ? 'Adaptif (' + lvlName + ')' : lvlName}`;
+      $('prLevelBadge').textContent = `${state.grade}. Sınıf · ${coach?.task ? 'Öğretmen görevi' : repeatLevel ? 'Benzer soru' : state.diffMode === 'adaptive' ? 'Otomatik (' + lvlName + ')' : lvlName}`;
       $('prQCounter').textContent = `Soru #${sessionQCount}`;
       $('prPrompt').textContent = currentQ.prompt;
       $('prFeedback').className = 'feedback-box';
@@ -2658,7 +2651,8 @@ passportPaint();
             });
             const beforeTrail=trailStatus(state);
             cupPoint(currentQ.topic,opt.ok);
-            recordAnswer(currentQ, opt.ok, usedHint);
+            const adaptiveTrial=state.diffMode==='adaptive'&&!coach?.task&&!repeatLevel;
+            recordAnswer(currentQ, opt.ok, usedHint,adaptiveTrial);
             if(coach?.task&&coach.done===5)finishLesson(coach.task,coach.ok,coach.help);
             const newMedal=trailStatus(state).find((x,i)=>x.earned&&!beforeTrail[i].earned);
             renderCoach();
@@ -2668,6 +2662,18 @@ passportPaint();
             fb.innerHTML = (opt.ok ? '<strong>✅ Harika, doğru cevap!</strong> ' : '<strong>❌ Bu kez olmadı, doğrusu yeşil ile işaretlendi.</strong> ') +
               currentQ.explanation + (newMedal?' <strong>🏅 '+newMedal.label+' madalyasını kazandın!</strong>':'') + (earned?' <strong>🦊 Beş adayı da gezdin! Aile görevin seni bekliyor.</strong>':'') +
               ' <button type="button" class="btn" style="margin-left:10px;padding:5px 12px;font-size:12.5px;" id="prInlineNext">Sonraki Soru →</button>';
+            const sk=skillFor(currentQ.topic);
+            const note=document.createElement('p');
+            note.style.cssText='font-weight:600;line-height:1.55;margin:10px 0';
+            const reason=!adaptiveTrial?'Bu soru otomatik seviyeni değiştirmez.':
+              sk.level>lvl?'Üç soruyu ipucusuz çözdün. Bu alanda bir üst seviyeye geçiyorsun.':
+              sk.level<lvl?'Bu alanda iki soru zor geldi. Bir sonraki çalışmada daha kolay bir örnekle başlayacağız.':
+              !opt.ok?'Yeşil seçeneği kendi seçiminle karşılaştır. Hangi ayrıntı farklı?':
+              usedHint?'İpucunu kullandın. Şimdi kuralı kendi sözlerinle anlatmayı dene.':
+              sk.level===3?'En üst seviyedesin. Çözümünü bir arkadaşına nasıl anlatırdın?':
+              'Bu alanda bir üst seviye için art arda '+(3-sk.run)+' soruyu daha ipucusuz doğru çöz.';
+            note.textContent=reason+' Tekrar günü · '+sk.due.split('-').reverse().join('.');
+            fb.insertBefore(note,$('prInlineNext'));
             const nxt = $('prInlineNext');
             if (nxt) { nxt.textContent=coach && coach.done>=coach.queue.length?'Pratiği tamamla':'Sonraki Soru →'; nxt.onclick=continuePractice; }
           };
