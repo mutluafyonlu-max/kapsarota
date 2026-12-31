@@ -33,7 +33,7 @@ assert.equal(k.analyzeStudent({}).last,null);
 let calls=0;window.KRVeliImport=()=>{calls++;return false;};k.hookImport();const before=storage.getItem(R);
 assert.equal(window.KRVeliImport('TEST-14',report,'unused'),false);assert.equal(storage.getItem(R),before);assert.equal(calls,1);
 ctx.location={search:''};ctx.URLSearchParams=URLSearchParams;
-vm.runInContext(fs.readFileSync('koc-paylas.js','utf8').replace('return {start,controls};','window.__growth=growth;return {start,controls};'),ctx);
+vm.runInContext(fs.readFileSync('koc-paylas.js','utf8').replace('function growth(a){','window.__growth=growth; function growth(a){'),ctx);
 const sample=snapshot.coach[0];
 const grow=window.__growth({s:sample,trackOf:()=> 'LGS',scores:{normalize:v=>v,key:v=>v}});
 assert.equal(grow[0].gradeDiff,10);assert.equal(grow[0].netDiff,3);
