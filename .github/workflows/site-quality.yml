@@ -64,4 +64,5 @@ jobs:
           node scripts/test-pdr-cloud.cjs
 
       - name: Mobile Chrome performance and navigation
+        if: ${{ !cancelled() }}
         run: node tests/mobile-home.cjs

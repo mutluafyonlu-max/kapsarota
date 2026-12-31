@@ -27,7 +27,7 @@ async function main(){
  const fill=(name,value)=>{const a=d.querySelector('#kcw form [name="'+name+'"]');a.value=value;return a;};
  assert.equal(id('kcw-empty').hidden,false);
  click('Örnek öğrenciyle dene');click('Analiz');click('Plana görev ekle');fill('check','5 soruluk kısa yoklama');
- click('Görevi kaydet');click('Tamamlandı olarak işaretle');click('Rapor');click('Veli akademik özeti önizle');
+ click('Görevi kaydet');click('Tamamlandı olarak işaretle');click('Rapor ve karne');click('Veli akademik özeti önizle');
  const pre=d.querySelector('#kcw pre').textContent;
  assert.match(pre,/ÖRNEK VERİ/);assert.match(pre,/Tamamlanan: 20 dk/);assert.doesNotMatch(pre,/İşlem hatası|yoklama/);
  assert.equal(btn('Onayla ve kopyala').disabled,true);
@@ -38,7 +38,7 @@ async function main(){
  const records=JSON.parse(w.localStorage.getItem('kr_academic_coaching_v1'));assert.equal(records.length,1);assert.equal(records[0].tasks.length,1);
  click('Sonraki hafta');assert.match(id('kcw-pane').textContent,/Henüz plan yok/);click('Önceki hafta');assert.match(id('kcw-pane').textContent,/Türkçe · paragraf/);
  click('Görüşme');fill('barrier','Koça özel not');fill('decision','Yöntemi birlikte değiştir');click('Görüşme kararını kaydet');
- click('Rapor');click('Veli akademik özeti önizle');assert.doesNotMatch(d.querySelector('#kcw pre').textContent,/Koça özel not|Yöntemi birlikte değiştir/);
+ click('Rapor ve karne');click('Veli akademik özeti önizle');assert.doesNotMatch(d.querySelector('#kcw pre').textContent,/Koça özel not|Yöntemi birlikte değiştir/);
  assert.ok(id('krAgendaBox'),'legacy agenda remains');
  assert.equal(id('krCoachQuickBar'),null);
  w.localStorage.setItem('kr_risk_haritasi_saved_v1',JSON.stringify({students:[{id:'s1',name:'TEST PRIVATE NAME',className:'8/A',rawText:'PRIVATE RISK',factorIds:['secret']},{id:'d1',name:'DEMO NAME',className:'8/B'}]}));
