@@ -129,6 +129,18 @@
         <button type="button" class="btn primary" id="btnStart">🚀 Denemeyi Başlat</button>
         <button type="button" class="btn" id="btnPreviewWord">📥 Seçili Sınıfın 80 Soruluk Word Uyumlu Kitapçığını İndir</button>
       </div>
+      <section class="krStudy" aria-labelledby="miniTitle">
+        <h2 id="miniTitle">Eksik konulardan mini deneme</h2>
+        <p>Yanlış defterindeki kayıtları kullanarak kısa bir çalışma hazırla veya ders ve beceri seç.</p>
+        <div class="grid">
+          <div><label for="miniSubject">Ders</label><select id="miniSubject"><option value="all">Tüm dersler</option><option>Türkçe</option><option>Matematik</option><option>Fen Bilimleri</option><option>Sosyal Bilgiler</option></select></div>
+          <div><label for="miniSkill">Beceri</label><select id="miniSkill"><option value="">Otomatik / tüm beceriler</option></select></div>
+          <div><label for="miniCount">Soru sayısı</label><select id="miniCount"><option value="5">5 soru</option><option value="10" selected>10 soru</option><option value="15">15 soru</option></select></div>
+        </div>
+        <p id="miniInfo" role="status"></p>
+        <div class="btn-row"><button type="button" class="btn primary" id="miniStart">Mini denemeyi başlat</button><button type="button" class="btn" id="miniClear">Mini deneme özetlerini sil</button></div>
+        <small>Seçilen beceride yeterli soru yoksa mevcut soru sayısıyla başlar. Kayıt isteğe bağlıdır ve bu tarayıcıda tutulur.</small>
+      </section>
       <details id="studyOpen" class="krStudy"><summary>Yanlış defterim ve haftalık gelişim</summary><div id="studyLog"></div></details>
     </section>
 
@@ -572,6 +584,181 @@
       if(q.subj==='Fen Bilimleri')return q.work?'Deney yorumlama':'Fen kavramları';
       return /harita|iklim|coğraf/.test(q.q)?'Coğrafya':'Sosyal bilgiler kavramları';
     }
+    // Yeni, özgün alıştırmalar. Her satır konu, soru, doğru yanıt, üç çeldirici ve çözüm içerir.
+    const miniBank = {
+      lower: {
+        'Türkçe': [
+          ['Metinden çıkarım','Mina yağmur başlayınca bahçedeki kitapları içeri taşıdı. Mina neyi önlemek istedi?','Kitapların ıslanmasını','Bahçenin büyümesini','Kitapların okunmasını','Kapının açılmasını','Yağmur başladıktan sonra kitapları içeri taşıması, onları sudan korumak istediğini gösterir.'],
+          ['Yazım ve noktalama','Hangisinde özel ad doğru yazılmıştır?','Ankara’ya gittik.','ankara’ya gittik.','Ankara ya gittik.','ankara Ya gittik.','Şehir adları büyük harfle başlar. Gelen ek kesme işaretiyle ayrılır.'],
+          ['Sözcükte anlam','“Geniş” sözcüğünün karşıt anlamı hangisidir?','Dar','Uzun','Büyük','Derin','Geniş ve dar, genişlik bakımından karşıt anlamlıdır.']
+        ],
+        'Matematik': [
+          ['Sayısal işlemler','Bir rafta 24 kitap var. 7 kitap ödünç verilip 5 kitap geri gelirse rafta kaç kitap olur?','22','12','26','36','Önce 24 − 7 = 17. Sonra 17 + 5 = 22.'],
+          ['Geometri','Uzun kenarı 8 cm, kısa kenarı 3 cm olan dikdörtgenin çevresi kaç cm?','22','24','11','16','İki uzun ve iki kısa kenarı topla. 2 × (8 + 3) = 22 cm.'],
+          ['Grafik okuma','Pazartesi 12, salı 18, çarşamba 15 kitap okundu. En çok ve en az okunan gün arasındaki fark kaç kitaptır?','6','3','9','45','En büyük sayı 18, en küçük 12. Fark 18 − 12 = 6.']
+        ],
+        'Fen Bilimleri': [
+          ['Deney yorumlama','Eşit miktarda su bulunan iki kaptan biri güneşte, diğeri gölgede duruyor. Hangisinin daha hızlı buharlaştığını anlamak için ne ölçülür?','Eşit süre sonunda kalan su miktarı','Kapların rengi','Odada bulunan sandalye sayısı','Kapakların sayısı','Başlangıç miktarı ve süre eşitse kalan suyu karşılaştırarak buharlaşmayı değerlendirebiliriz.'],
+          ['Fen kavramları','Işığı büyük ölçüde geçiren madde hangisidir?','Temiz cam','Tahta','Karton','Metal levha','Temiz cam saydamdır ve ışığın geçmesine izin verir.'],
+          ['Deney yorumlama','Bir bitki her gün sulanıyor, diğeri hiç sulanmıyor. Işığı ve toprağı aynı. Karşılaştırılan değişken hangisi?','Verilen su','Toprak türü','Işık','Bitki türü','Düzenekte değiştirilen koşul verilen sudur.']
+        ],
+        'Sosyal Bilgiler': [
+          ['Coğrafya','Kuzeydeki okuldan güneye yürüyen öğrenci hangi yöne ilerler?','Güney','Kuzey','Doğu','Batı','Hareketin yönü güney olarak verilmiştir.'],
+          ['Sosyal bilgiler kavramları','Bir ürünün kusurlu çıktığını fark eden tüketici önce hangi belgeyi saklamış olmalıdır?','Fiş veya fatura','Ders programı','Kütüphane kartı','Otobüs güzergâhı','Fiş veya fatura alışverişi belgelemeye yardımcı olur.'],
+          ['Sosyal bilgiler kavramları','Grup çalışmasında farklı görüşleri dinlemek neyi destekler?','İş birliğini','Dışlamayı','İsrafı','Kural ihlalini','Görüşleri dinlemek katılımı ve iş birliğini destekler.']
+        ]
+      },
+      middle: {
+        'Türkçe': [
+          ['Metinden çıkarım','Kütüphane cuma günleri geç kapanınca çalışan velilerin çocukları da etkinliğe katılabildi. Hangisi çıkarılabilir?','Saat düzenlemesi bazı öğrencilerin katılımını kolaylaştırdı.','Tüm veliler cuma çalışır.','Diğer günlerde etkinlik yapılmaz.','Katılan herkes aynı yaştadır.','Metin bazı öğrencilerin katılımının kolaylaştığını söylüyor. Diğer genellemeler için bilgi yok.'],
+          ['Yazım ve noktalama','Hangisinde bağlaç doğru yazılmıştır?','Ben de yarışmaya katıldım.','Bende yarışmaya katıldım.','Ben yarışmayada katıldım.','Ben deyarışmaya katıldım.','Bağlaç olan de ayrı yazılır.'],
+          ['Sözcükte anlam','“Bu sözler içimi ısıttı.” cümlesinde ısıtmak hangi anlamda kullanılmıştır?','Mutlu etmek','Sıcaklığı artırmak','Üşümek','Ateş yakmak','Sözler gerçek sıcaklığı değiştirmez. Burada olumlu duygu uyandırma anlatılır.']
+        ],
+        'Matematik': [
+          ['Yüzde hesabı','240 sayfalık kitabın %25’i okundu. Kaç sayfa kaldı?','180','60','160','200','240 × 25/100 = 60 sayfa okunur. 240 − 60 = 180 kalır.'],
+          ['Geometri','Tabanı 12 cm, yüksekliği 5 cm olan üçgenin alanı kaç cm²?','30','60','17','34','Üçgen alanı taban × yükseklik / 2. 12 × 5 / 2 = 30.'],
+          ['Grafik okuma','Üç günde 8, 12 ve 16 fide dikildi. Günlük ortalama kaç fidedir?','12','10','16','36','Toplam 36 fide var. 36 ÷ 3 = 12.']
+        ],
+        'Fen Bilimleri': [
+          ['Deney yorumlama','İki lambanın parlaklığına pil sayısının etkisi araştırılacak. Hangi işlem uygundur?','Özdeş lambalar ve aynı bağlantı düzeni kullanılmalı, pil sayısı değiştirilmeli.','Yalnız lamba rengi not edilmeli.','Bir lambanın ölçümü atlanmalı.','Her iki devrenin koşulları kaydedilip araştırılan değişken belirlenmeli.','Karşılaştırma için devre bağlantıları ve pil sayısı gibi etkenler açıkça belirlenmelidir.'],
+          ['Fen kavramları','Bir cisme etki eden dengelenmiş kuvvetlerin bileşkesi kaç N olur?','0','1','5','10','Dengelenmiş kuvvetler birbirini dengeler ve bileşke sıfırdır.'],
+          ['Deney yorumlama','60 °C su 10 dakika sonra 48 °C oldu. Sıcaklık değişimi kaç °C azalmadır?','12','8','48','108','Başlangıçtan son sıcaklığı çıkar. 60 − 48 = 12 °C.']
+        ],
+        'Sosyal Bilgiler': [
+          ['Coğrafya','Ölçeği 1/100 000 olan haritada 2 cm gerçekte kaç km?','2','20','0,2','200','2 × 100 000 = 200 000 cm, yani 2 km.'],
+          ['Sosyal bilgiler kavramları','Belediyenin hizmetleri hakkında görüş bildirmek isteyen kişi hangi hakkını kullanabilir?','Dilekçe hakkı','Seçme yaşı hakkı','Mülkiyet hakkı','Seyahat hakkı','Dilekçe hakkı yetkili makamlara talep ve şikâyet iletmeyi sağlar.'],
+          ['Sosyal bilgiler kavramları','Bir tarihî olayla ilgili iki farklı tanık anlatımı bulundu. İlk yapılacak uygun işlem hangisi?','Kaynakları başka kanıtlarla karşılaştırmak','İlk anlatımı kesin doğru saymak','İkisini de silmek','Tarihleri yok saymak','Kaynakların tutarlılığı ve başka kanıtlarla ilişkisi değerlendirilir.']
+        ]
+      },
+      upper: {
+        'Türkçe': [
+          ['Metinden çıkarım','Araştırmacı yalnızca gönüllü okurlarla görüştü. Sonuçları bütün nüfusa genellerken hangi sınırlılığı dikkate almalıdır?','Örneklemin tüm nüfusu temsil etmeyebileceğini','Bütün okurların aynı düşündüğünü','Gönüllülerin hiç görüş bildirmediğini','Metnin sözcük sayısını','Gönüllüler kendi kendini seçen bir gruptur. Genelleme için temsil gücü değerlendirilir.'],
+          ['Sözcükte anlam','“Yazarın dili oldukça yalın.” cümlesinde yalın sözcüğü neyi anlatır?','Süssüz ve anlaşılır oluşu','Metnin uzun oluşu','Konunun tarihî oluşu','Yazarın yaşını','Yalın anlatım gereksiz süslerden uzak, açık anlatımdır.'],
+          ['Yazım ve noktalama','Hangisinde bağlaç doğru yazılmıştır?','O da toplantıya geldi.','Oda toplantıya geldi.','O toplantıyada geldi.','O d a toplantıya geldi.','Bağlaç olan da ayrı yazılır.']
+        ],
+        'Matematik': [
+          ['Yüzde hesabı','200 TL ürünün fiyatına önce %10 zam, sonra yeni fiyat üzerinden %10 indirim yapılıyor. Son fiyat kaç TL?','198','200','180','220','200 × 1,10 = 220. 220 × 0,90 = 198 TL.'],
+          ['Sayısal işlemler','3x + 7 = 22 ise x kaçtır?','5','3','7','9','Her iki taraftan 7 çıkarılır. 3x = 15, x = 5.'],
+          ['Grafik okuma','Bir veri grubunda 2, 4, 4, 6, 9 değerleri var. Ortanca değer kaçtır?','4','5','6','9','Sıralı beş sayının ortasındaki üçüncü değer 4 tür.']
+        ],
+        'Fen Bilimleri': [
+          ['Deney yorumlama','Bir deneyde bağımsız değişkenin etkisini ayırmak için ne yapılır?','Diğer etkili değişkenler kontrol edilir.','Tüm değişkenler aynı anda değiştirilir.','Yalnız sonuç seçilir.','Ölçüm yapılmaz.','Diğer değişkenleri kontrol etmek gözlenen farkı yorumlamayı kolaylaştırır.'],
+          ['Fen kavramları','Bir sistemin kinetik enerjisi 10 J, potansiyel enerjisi 15 J ise mekanik enerjisi kaç J?','25','5','150','15','Mekanik enerji kinetik ve potansiyel enerjinin toplamıdır. 10 + 15 = 25 J.'],
+          ['Deney yorumlama','Bir cihaz 12 V gerilimde 3 A akım çekiyor. Gücü kaç W?','36','4','15','9','Elektriksel güç P = V × I. 12 × 3 = 36 W.']
+        ],
+        'Sosyal Bilgiler': [
+          ['Coğrafya','Bir haritanın ölçeği 1/500 000. Haritadaki 3 cm gerçek uzunlukta kaç km?','15','150','1,5','3','3 × 500 000 = 1 500 000 cm = 15 km.'],
+          ['Sosyal bilgiler kavramları','Bir tarihçinin döneme ait mektupları olayın gerçekleştiği koşullarla birlikte incelemesi hangi yaklaşımı destekler?','Kaynağı bağlamında değerlendirmeyi','Her mektubu kesin doğru saymayı','Kaynakları tarihsiz okumayı','Tek görüşü yeterli bulmayı','Belgenin üretildiği koşulları incelemek tarihsel yorumun güvenilirliğini artırır.'],
+          ['Sosyal bilgiler kavramları','Bir araştırmanın yalnızca tek kentte yapılması hangi konuda sınırlılık yaratabilir?','Sonuçların başka kentlere genellenmesinde','Verilerin kaydedilebilmesinde','Soruların okunabilmesinde','Katılımcıların sayılabilmesinde','Yerel koşullar farklı olabilir. Genelleme için örneklemin kapsamı önemlidir.']
+        ]
+      }
+    };
+
+    const subjects=['Türkçe','Matematik','Fen Bilimleri','Sosyal Bilgiler'];
+    const miniKey=g=>'kr.iokbs.mini.v1.'+g;
+    let miniMode=false;
+    function miniHistory(g){
+      try {
+        const a=JSON.parse(localStorage.getItem(miniKey(g))||'[]');
+        return Array.isArray(a)?a.filter(x=>x&&Number.isFinite(x.at)&&Array.isArray(x.skills)&&x.skills.every(r=>typeof r.name==='string'&&Number.isInteger(r.total)&&r.total>0&&Number.isInteger(r.errors)&&r.errors>=0&&r.errors<=r.total)):[];
+      }catch{return []}
+    }
+    function miniWeakness(g){
+      const counts=new Map();
+      const add=(q,wrong)=>{const name=q.subj+' · '+skillOf(q);const row=counts.get(name)||{total:0,errors:0};row.total++;if(wrong)row.errors++;counts.set(name,row)};
+      let saved=[];try{saved=records(g)}catch{}
+      // Yalnızca aynı soru imzasıyla yeniden oluşturulabilen eski kayıtları kullan.
+      for(const r of saved){
+        try{
+          if(r.form&&!['A','B','C'].includes(r.form))continue;
+          const qs=generateExam(g,r.d,r.p.length,r.form||'A');
+          if(signature(qs)!==r.version)continue;
+          qs.forEach(q=>add(q,r.p[q.id-1]!==q.ans));
+        }catch{}
+      }
+      for(const r of miniHistory(g))for(const v of r.skills){
+        const row=counts.get(v.name)||{total:0,errors:0};
+        row.total+=v.total;row.errors+=v.errors;counts.set(v.name,row);
+      }
+      return counts;
+    }
+    function miniPool(g){
+      const band=Number(g)<=5?'lower':Number(g)<=8?'middle':'upper';
+      const pool=[];
+      for(const subj of subjects)for(const [skill,q,correct,a,b,c,work] of miniBank[band][subj]){
+        pool.push({subj,skill,q,opts:[correct,a,b,c],ans:0,work});
+      }
+      for(const form of ['A','B','C'])for(const q of generateExam(g,'orta',80,form)){
+        if(q.work&&q.opts.length===4&&q.ans>=0)pool.push(q);
+      }
+      const seen=new Set();
+      return pool.filter(q=>{const k=q.subj+'|'+q.q;if(seen.has(k))return false;seen.add(k);return true});
+    }
+    function buildMini(g,count,subject,skill,seed){
+      const rng=seededRng(seed), weak=miniWeakness(g);
+      const pool=shuffleCopy(miniPool(g).filter(q=>(subject==='all'||q.subj===subject)&&(!skill||skillOf(q)===skill)),rng);
+      const buckets=new Map();
+      for(const q of pool){
+        const name=q.subj+' · '+skillOf(q);
+        if(!buckets.has(name))buckets.set(name,[]);
+        buckets.get(name).push(q);
+      }
+      const rank=name=>{const r=weak.get(name);return r&&r.errors>0?2+r.errors/r.total:0};
+      const names=[...buckets.keys()].sort((a,b)=>rank(b)-rank(a));
+      // Önce yanlış yapılan beceriler, ardından kalan beceriler arasında sırayla seçim.
+      const chosen=[];
+      for(const priority of [true,false]){
+        const group=names.filter(n=>(rank(n)>0)===priority);
+        while(chosen.length<count&&group.some(n=>buckets.get(n).length)){
+          for(const n of group){
+            if(chosen.length===count)break;
+            const q=buckets.get(n).pop();if(q)chosen.push(q);
+          }
+        }
+      }
+      return chosen.map((q,i)=>{
+        const order=shuffleCopy([0,1,2,3],rng);
+        return {...q,id:i+1,opts:order.map(n=>q.opts[n]),ans:order.indexOf(q.ans)};
+      });
+    }
+    function saveMiniSummary(){
+      const g=byId('stGrade').value, groups=new Map();
+      for(const q of QUESTIONS){
+        const name=q.subj+' · '+skillOf(q);
+        const r=groups.get(name)||{name,total:0,errors:0};
+        r.total++;if(answers[q.id]!==q.ans)r.errors++;groups.set(name,r);
+      }
+      const box=node(byId('resultCard'),'section','');box.className='krStudy';
+      node(box,'p','Mini deneme beceri sonuçlarını bu tarayıcıya kaydederek sonraki çalışmayı uyarlayabilirsin. Ortak cihazda kayıtları temizleyebilirsin.');
+      const btn=node(box,'button','Mini deneme sonucunu kaydet');btn.type='button';
+      btn.onclick=()=>{try{
+        localStorage.setItem(miniKey(g),JSON.stringify([{at:Date.now(),skills:[...groups.values()]},...miniHistory(g)].slice(0,30)));
+        btn.disabled=true;btn.textContent='Kaydedildi';refreshMini();
+      }catch{btn.textContent='Kayıt yapılamadı'}};
+    }
+    function refreshMini(){
+      const g=byId('stGrade').value, sub=byId('miniSubject').value;
+      const pool=miniPool(g).filter(q=>sub==='all'||q.subj===sub);
+      const sel=byId('miniSkill'),prev=sel.value;
+      sel.replaceChildren(new Option('Otomatik / tüm beceriler',''));
+      for(const name of [...new Set(pool.map(skillOf))].sort((a,b)=>a.localeCompare(b,'tr')))sel.add(new Option(name,name));
+      if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+      const weak=[...miniWeakness(g)].filter(([,r])=>r.errors>0).sort((a,b)=>b[1].errors/b[1].total-a[1].errors/a[1].total);
+      byId('miniInfo').textContent=weak.length?'Kayıtlara göre öncelikli beceriler: '+weak.slice(0,3).map(([n])=>n).join(', '):'Doğrulanabilen yanlış kaydı yok. Konu seçebilir veya dengeli çalışmayı başlatabilirsin.';
+    }
+    function bindMini(){
+      byId('miniSubject').onchange=refreshMini;
+      byId('stGrade').addEventListener('change',refreshMini);
+      byId('miniClear').onclick=()=>{if(confirm('Bu sınıfın mini deneme özetleri silinsin mi?')){try{localStorage.removeItem(miniKey(byId('stGrade').value))}catch{}refreshMini()}};
+      byId('miniStart').onclick=()=>{
+        const g=byId('stGrade').value,count=Number(byId('miniCount').value);
+        const qs=buildMini(g,count,byId('miniSubject').value,byId('miniSkill').value,Date.now()%2147483646);
+        if(!qs.length){byId('miniInfo').textContent='Bu seçim için soru bulunamadı.';return}
+        startSession(qs,Math.max(5,Math.ceil(qs.length*1.5)),true);
+      };
+      refreshMini();
+    }
+
     function solutionText(q){
       return String(q.work||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     }
@@ -698,13 +885,13 @@
     }
 
     function renderTabs() {
-      const per = QUESTIONS.length / 4;
+      const count = s => QUESTIONS.filter(q=>q.subj===s).length;
       const defs = [
         ['all', `Tümü (${QUESTIONS.length})`],
-        ['Türkçe', `Türkçe (${per})`],
-        ['Matematik', `Matematik (${per})`],
-        ['Fen Bilimleri', `Fen (${per})`],
-        ['Sosyal Bilgiler', `Sosyal (${per})`]
+        ['Türkçe', `Türkçe (${count('Türkçe')})`],
+        ['Matematik', `Matematik (${count('Matematik')})`],
+        ['Fen Bilimleri', `Fen (${count('Fen Bilimleri')})`],
+        ['Sosyal Bilgiler', `Sosyal (${count('Sosyal Bilgiler')})`]
       ];
       document.getElementById('subjTabs').innerHTML = defs.map(([k, lbl]) =>
         `<button type="button" class="tab ${activeSubj === k ? 'active' : ''}" data-s="${k}">${lbl}</button>`
@@ -869,7 +1056,7 @@
         };
       }
       const clear=node(host,'button','Bu sınıfın defterini temizle');clear.type='button';
-      clear.onclick=()=>{if(confirm('Bu tarayıcıdaki '+g+'. sınıf deneme kayıtları silinsin mi?')){localStorage.removeItem(keyFor(g));historyView()}};
+      clear.onclick=()=>{if(confirm('Bu tarayıcıdaki '+g+'. sınıf deneme kayıtları silinsin mi?')){localStorage.removeItem(keyFor(g));historyView();refreshMini()}};
       host.append(body);
     }
     function signature(qs){
@@ -885,7 +1072,7 @@
       const btn=node(box,'button','Defterime kaydet');btn.type='button';
       btn.onclick=()=>{
         try{localStorage.setItem(keyFor(g),JSON.stringify([record,...records(g)].slice(0,30)));
-          btn.disabled=true;btn.textContent='Kaydedildi · Ayarlardan yanlış defterini açabilirsin';historyView()
+          btn.disabled=true;btn.textContent='Kaydedildi · Ayarlardan yanlış defterini açabilirsin';historyView();refreshMini()
         }catch{btn.textContent='Kaydedilemedi · Tarayıcı depolamasını kontrol et'}
       };
       skillReport(rc,QUESTIONS,answers);
@@ -933,7 +1120,7 @@
           <button type="button" class="btn ok" id="btnWaShare">📲 WhatsApp’ta Sonucumu Paylaş</button>
           <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
-      saveOffer(rc);
+      if(miniMode){skillReport(rc,QUESTIONS,answers);saveMiniSummary()}else saveOffer(rc);
       const area=document.createElement('section');area.id='krAgain';rc.append(area);
       const hints={'Matematik':'İstenen büyüklüğü ve birimini belirle. Sonucu tahmin et, sonra işlemini kontrol et.','Türkçe':'Soru kökünde olumsuzluk var mı? Her seçeneği istenen kuralla karşılaştır.','Fen Bilimleri':'Sorudaki olayı kendi sözlerinle anlat. Seçeneklerden hangileri gözlemle çelişiyor?','Sosyal Bilgiler':'Kişi, yer ve zaman ipuçlarını ayır. Her seçeneği bu ipuçlarına göre kontrol et.'};
       practiceAgain(area,QUESTIONS.map(q=>({q,no:q.id,pick:answers[q.id]??-1,group:q.subj,hint:q.hint||hints[q.subj]})),false);
@@ -943,6 +1130,7 @@
         window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
       };
       document.getElementById('btnNewTry').onclick = () => {
+        refreshMini();
         document.getElementById('setupCard').classList.remove('hidden');
         document.getElementById('resultCard').classList.add('hidden');
         document.getElementById('examBar').style.display = 'none';
@@ -968,12 +1156,18 @@
           }).catch(() => {});
         }
       } catch (_) {}
+      startSession(QUESTIONS,cnt===80?100:25,false);
+    };
+
+    function startSession(qs,minutes,isMini){
+      QUESTIONS=qs;miniMode=isMini;
+      if(timerInt)clearInterval(timerInt);
       revisit.clear();lastFlag=0;answers = {}; finished = false; activeSubj = 'all';
       document.getElementById('setupCard').classList.add('hidden');
       document.getElementById('resultCard').classList.add('hidden');
       document.getElementById('examBar').style.display = 'flex';
       document.getElementById("btnFinish").hidden = false;
-      secs = cnt === 80 ? 100 * 60 : 25 * 60;
+      secs = minutes * 60;
       deadline = Date.now() + secs * 1000;
       if (timerInt) clearInterval(timerInt);
       document.getElementById('timerTxt').textContent = `⏱️ ${String(Math.floor(secs/60)).padStart(2,'0')}:00`;
@@ -986,8 +1180,9 @@
       renderTabs();
       updateAnsCount();
       renderQuestions();
-    };
+    }
 
+    bindMini();
     document.getElementById('btnBackSetup').onclick = () => {
       if(!finished&&QUESTIONS.length&&!confirm('Ayarlara dönersen bu denemedeki yanıtların silinecek. Devam edilsin mi?'))return;
       if (timerInt) clearInterval(timerInt);
@@ -1022,3 +1217,4 @@
   <script defer src="kr-seri-rozet.js?v=20261228"></script>
 </body>
 </html>
+
