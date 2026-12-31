@@ -368,7 +368,27 @@ const readingSets=[
  ['Can','mutfakta','Can mutfakta elmayı yıkadı. Elmayı dilimledi. Karnı acıktığı için bir dilim yedi.','Karnı acıktığı için','Elma Molası','Futbol Maçı',['Yıkama','Dilimleme','Yeme'],'elma • dilim • mutfak'],
  ['Ece','sınıfta','Ece sınıfta kâğıdı katladı. Bir yıldız kesti. Panoyu süslemek istediği için yıldızı panoya astı.','Panoyu süslemek istediği için','Yeni Bir Süs','Ormanda Yürüyüş',['Katlama','Kesme','Asma'],'yıldız • pano • sınıf']
 ];
+const practiceGoals=['On nesneye kadar birer sayar','İki gruptan daha fazla olanı seçer','İki grubun toplamını bulur','On içinde çıkarma işlemi yapar','Para üstünü hesaplar','Bütçesine uygun ürünü seçer','İki tam saat arasındaki süreyi bulur','Yardım ister','Oyuna katılmak için izin ister','İstemediği etkinliği reddeder','Gereksinim duyduğunda mola ister'];
+function practicalExample(title,i){
+ const a=[3,2,5][i],b=[2,5,4][i],dots=n=>'● '.repeat(n).trim(),cash=[10,20,50][i],cost=[7,12,35][i];
+ const scene=['yapboz','boyama','eşleştirme'][i];
+ const [task,answer]=[
+ ['Noktaları birer birer say. Kaç tane var?\n'+dots(a+b),a+b],
+ ['Hangi grupta daha çok nokta var?\nA   '+dots(a)+'\nB   '+dots(b),a>b?'A':'B'],
+ ['İki grupta toplam kaç nokta var?\n'+dots(a)+'   +   '+dots(b),a+b],
+ [dots(a+b)+'\n'+b+' noktanın üstünü çiz. Kaç tane kaldı?',a],
+ ['Ürün etiketi  [ '+cost+' TL ]    Ödeme  [ '+cash+' TL ]\nKaç TL para üstü alırsın?',cash-cost+' TL'],
+ ['Bütçen '+cash+' TL. Hangisini alabilirsin?\n'+(i===1?'Kalem '+cost+' TL  |  Defter '+(cash+5)+' TL':'Kalem '+(cash+5)+' TL  |  Defter '+cost+' TL'),i===1?'Kalem':'Defter'],
+ ['Başlangıç 0'+(6+i)+'.00    →    Bitiş '+(10+2*i)+'.00\nKaç saat geçti?',4+i+' saat'],
+ ['Bir '+scene+' etkinliğinde zorlandın. Yardım istemeyi göster.','“Bana yardım eder misin?” Söz, işaret veya iletişim kartı kabul edilir.'],
+ ['Arkadaşların '+['saklambaç','yakalamaca','sessiz sinema'][i]+' oynuyor. Katılmak için nasıl izin istersin?','“Ben de oynayabilir miyim?” veya aynı anlamı taşıyan iletişim kartı.'],
+ ['Bir arkadaşın seni '+scene+' etkinliğine çağırdı. Katılmak istemiyorsun. Seçimini bildir.','“Hayır, teşekkür ederim.” Baş hareketi veya ret kartı da geçerlidir.'],
+ ['Bir '+scene+' etkinliğinde yoruldun. Ara istemeyi göster.','“Biraz ara verebilir miyim?” veya mola kartını gösterme.']
+ ][practiceGoals.indexOf(title)];
+ return {task,answer:String(answer)};
+}
 function readingExample(title,i){
+ if(practiceGoals.includes(title))return practicalExample(title,i);
  if(!Object.hasOwn(readingPractice,title))return null;
  const [prompt,n]=readingPractice[title], [name,place,text,why,right,other,steps,words]=readingSets[i];
  const extra=n===3?(i===1?[other,right]:[right,other]).join(' / '):n===4?[steps[2],steps[0],steps[1]].join(' / '):n===5?words:'';
@@ -385,7 +405,7 @@ function kitPanel(){
  const k=kitInfo(g);
  if(!k.title||k.title==='Yeni hedef')return '<article>Önce kısa dönemli amacı belirleyin. '+btn('Planı aç','go(0)')+'</article>';
  const input=(key,title,value)=>'<label>'+title+'<textarea rows="3" data-kit="'+key+'">'+esc(value)+'</textarea></label>';
- return '<article><h2>Hedefe özel dört belge</h2><strong>'+esc(k.title)+'</strong>'+(Object.hasOwn(readingPractice,k.title)?'<p>Hedefe uygun bir alıştırma seçin. Yönergeyi ve yanıtı düzenleyebilirsiniz.</p>'+readingSets.map((_,i)=>btn('Alıştırma '+(i+1),'useReading('+i+')')).join(''):'')+'<p>Uygulamadan önce görevi, araçları ve iletişim biçimini öğrenciye göre düzenleyin. Öğretmen notu yalnızca 1. ve 3. belgelerde yer alır.</p><div class="grid">'+input('kitTask','Öğrenci yönergesi',k.task)+input('kitAnswer','Öğretmen için hazırlık ve beklenen yanıt',k.answer)+'</div>'+input('home','Evde uygulama',k.home)+'<small>Alanları doldurduktan sonra önizlemeyi yenileyin. Yaptığınız düzenlemeler bu hedefe kaydedilir.</small>'+btn('Önizlemeyi yenile','render()')+kitNames.map((title,i)=>'<details><summary>'+(i+1)+'. '+title+'</summary>'+kitDocument(g,i)+outputs(12+i)+'</details>').join('')+'</article>';
+ return '<article><h2>Hedefe özel dört belge</h2><strong>'+esc(k.title)+'</strong>'+((Object.hasOwn(readingPractice,k.title)||practiceGoals.includes(k.title))?'<p>Hedefe uygun bir alıştırma seçin. Yönergeyi ve yanıtı düzenleyebilirsiniz.</p>'+readingSets.map((_,i)=>btn('Alıştırma '+(i+1),'useReading('+i+')')).join(''):'')+'<p>Uygulamadan önce görevi, araçları ve iletişim biçimini öğrenciye göre düzenleyin. Öğretmen notu yalnızca 1. ve 3. belgelerde yer alır.</p><div class="grid">'+input('kitTask','Öğrenci yönergesi',k.task)+input('kitAnswer','Öğretmen için hazırlık ve beklenen yanıt',k.answer)+'</div>'+input('home','Evde uygulama',k.home)+'<small>Alanları doldurduktan sonra önizlemeyi yenileyin. Yaptığınız düzenlemeler bu hedefe kaydedilir.</small>'+btn('Önizlemeyi yenile','render()')+kitNames.map((title,i)=>'<details><summary>'+(i+1)+'. '+title+'</summary>'+kitDocument(g,i)+outputs(12+i)+'</details>').join('')+'</article>';
 }
 function kitDocument(b,i){
  const k=kitInfo(b),m=Number(b.method),para=v=>'<p style="white-space:pre-wrap">'+esc(v).replaceAll('\n','</p><p>')+'</p>',h=v=>'<h3>'+esc(v)+'</h3>';
