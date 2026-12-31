@@ -168,7 +168,7 @@
   }
   function reviewCard(box,s){
     box.replaceChildren();
-    const options=s.findings.filter(f=>same(f,s)&&!f.closed).map(f=>({name:f.subject+' · '+f.topic,kind:categories.indexOf(f.kind)}));
+    const options=s.findings.filter(f=>same(f,s)&&!f.closed).map(f=>({subject:f.subject,name:f.subject+' · '+f.topic,kind:categories.indexOf(f.kind)}));
     const rows=scores.normalize(s.assessments);
     const seen=new Set();
     for(const row of [...scores.analyze(s.assessments).alerts,...rows]){
@@ -204,7 +204,8 @@
       if(reason){list.append(html('p',reason));return;}
       list.append(button('3 görevi haftalık plana ekle',()=>{
         if(active()!==s||reviewBlock(s,plan))return preview();
-        s.tasks.push(...plan.map(t=>({...t,id:uid()})));
+        const source=options[choice.selectedIndex],subject=source.subject||source.name,supportId=uid();
+        s.tasks.push(...plan.map((t,i)=>({...t,id:uid(),supportId,supportStep:i,supportStart:plan[0].date,subject,supportKey:scores.key(subject)})));
         if(!save()){s.tasks.splice(-3);return;}
         weekStart=monday(plan[0].date);go(0);
         say('Üç görev eklendi. Son kontrol günü '+dateFmt(plan[2].date)+'.');
@@ -309,6 +310,8 @@
     ].join('\n');
   }
   function week(p,s) {
+    const due=impactPlans(s).filter(x=>x.complete&&((x.end<=today()&&x.control.supportScore==null)||(x.follow<=today()&&x.control.supportScore!=null&&x.control.supportRecall==null)));
+    if(due.length)p.append(button('Kontrol veya tekrar bekleyen planlar · '+due.length,()=>{go(3);$('pane').querySelector('[data-impact]')?.scrollIntoView({block:'start'})},'kcw-primary'));
     p.append(html('h3','Haftalık çalışma planı'));
     const dates=html('div','','kcw-row');
     dates.append(button('Önceki hafta',()=>{weekStart=shifted(weekStart,-7);edit='';render();}),
@@ -733,38 +736,130 @@
        'Üç benzer soru çöz. Takıldığın adımı işaretle ve farklı bir yol dene.',
        'Aynı konudan beş yeni soru çöz. İlk denemeden farklı yaptığın bir şeyi yaz.'];
     const jobs=reviewPlan(s,focus,Math.max(0,kind),start),supportId=uid();
-    return jobs.map((t,i)=>({...t,supportId,subject:o.subject,supportKey:scores.key(o.subject),
+    return jobs.map((t,i)=>({...t,supportId,supportStep:i,supportStart:start,subject:o.subject,supportKey:scores.key(o.subject),
       topic:str(focus,82)+' · Destek · '+['Başlangıç','Uygulama','Kontrol'][i],
       check:steps[i],studyGuide:[steps[i],i===2?'Beş yeni soruda doğru sayını ve yardım aldığın adımı koçunla paylaş.':'Bir sonraki görüşme için bir soru hazırla.']}));
+  }
+  function impactPlans(s){
+    const groups=new Map();
+    for(const t of s.tasks||[]){
+      if(!t.supportId||!same(t,s))continue;
+      if(!groups.has(t.supportId))groups.set(t.supportId,[]);
+      groups.get(t.supportId).push(t);
+    }
+    const plans=[];
+    for(const group of groups.values()){
+      const tasks=ordered(group);
+      const control=tasks.find(t=>t.supportStep===2)||tasks.find(t=>t.topic?.endsWith(' · Kontrol'))||tasks.at(-1);
+      const begin=tasks.find(t=>t.supportStep===0)?.date||control.supportStart||tasks[0].date;
+      const end=control.date,follow=shifted(end,7);
+      plans.push({tasks,control,begin,end,follow,subject:control.subject||'Ders',complete:tasks.length===3&&tasks[0].date===begin&&tasks.at(-1)===control&&begin<end});
+    }
+    return plans.sort((a,b)=>b.end.localeCompare(a.end));
+  }
+  function impactEvidence(s,plan,now){
+    const {begin,end,subject}=plan,track=trackOf(s),key=scores.key(subject);
+    if(now<end)return [];
+    const from=shifted(begin,-28),to=shifted(end,28);
+    const lines=[],sets=new Map();
+    function add(label,d,n){
+      if(!Number.isFinite(n)||!d||d<from||d>to||d>now)return;
+      if(!sets.has(label))sets.set(label,new Map());
+      const days=sets.get(label);
+      if(days.has(d)&&days.get(d)!==n)days.set(d,null);else days.set(d,n);
+    }
+    for(const e of s.studio?.[track]?.exams||[]){
+      if(e.partial||!e.mode)continue;
+      for(const v of e.parts||[])if(v.subject&&scores.key(v.subject)===key&&v.total>0)
+        add(e.mode+' · '+v.total+' soru · net',e.date,v.net);
+    }
+    let prev;
+    const history=(s.scoreHistory||[]).filter(h=>h.track===track&&h.subject&&scores.key(h.subject)===key).slice().reverse();
+    for(const h of history){
+      if(Number.isFinite(h.grade)&&h.grade!==prev)add('Yazılı not kaydı / 100',h.date,h.grade);
+      prev=h.grade;
+    }
+    for(const [label,days] of sets){
+      const rows=[...days].filter(x=>Number.isFinite(x[1])).sort((a,b)=>a[0].localeCompare(b[0]));
+      const a=rows.filter(x=>x[0]<begin).at(-1),b=rows.find(x=>x[0]>=end);
+      if(a&&b)lines.push(label+' · '+dateFmt(a[0])+' '+reportNumber(a[1])+' → '+dateFmt(b[0])+' '+reportNumber(b[1])+' ('+(b[1]>a[1]?'+':'')+reportNumber(b[1]-a[1])+')');
+    }
+    return lines;
+  }
+  function impactLines(s,plan,now=today()){
+    const {tasks,control:t,begin,end,follow,complete,subject}=plan;
+    const valid=v=>Number.isInteger(v)&&v>=0&&v<=5;
+    const a=t.supportBase,b=t.supportScore,c=t.supportRecall;
+    const fmt=v=>valid(v)?v+'/5':'ölçülmedi';
+    const finished=tasks.filter(x=>x.done).length;
+    const lines=[subject+' · '+dateFmt(begin)+' – '+dateFmt(end),
+      'Görevler · '+finished+'/'+tasks.length+' tamamlandı. Tamamlanan görevlerin plan süresi '+tasks.filter(x=>x.done).reduce((sum,x)=>sum+Number(x.minutes||0),0)+' dk.',
+      'Bağımsız doğru · Başlangıç '+fmt(a)+' → Kontrol '+fmt(b)+' → Tekrar '+fmt(c)];
+    if(!complete){lines.push('Görevler eksik veya tarih sırası değişmiş. Haftalık planı kontrol edin.');return lines}
+    if(valid(a)&&valid(b))lines.push('Başlangıçtan kontrole · '+(b>a?'+':'')+(b-a)+' doğru / 5');
+    if(valid(b)&&valid(c))lines.push('Kontrolden tekrara · '+(c>b?'+':'')+(c-b)+' doğru / 5');
+    if(!valid(a))lines.push('Başlangıç kaydı yok. İlerleme miktarı hesaplanamaz.');
+    if(!valid(b))lines.push((now<end?'Planlanan kontrol · ':'Kontrol sonucu bekleniyor · ')+dateFmt(end));
+    else if(!valid(c))lines.push((now<follow?'Kalıcılık kontrolü · ':'Kalıcılık kontrolü bekleniyor · ')+dateFmt(follow));
+    const result=valid(c)?c:b;
+    if(finished<3)lines.push('Öğrenciyle tamamlanmayan görevi seçin. Süreyi veya günü birlikte değiştirin.');
+    if(valid(result))lines.push(valid(c)&&c<b?'Kontrole göre daha az doğru var. Unutulan adımı bulup iki benzer soruyla yeniden deneyin.':result>=4?'Bir yeni örnekte öğrenciden çözüm yolunu açıklamasını isteyin.':result>=2?'Öğrencinin takıldığı adımı modelleyin. Ardından ipucunu azaltarak yeniden deneyin.':'Hedefi tek beceriye indirin. Birlikte bir örnek çözün, sonra bağımsız deneme yapın.');
+    const evidence=impactEvidence(s,plan,now);
+    if(evidence.length)lines.push(...evidence);
+    else lines.push('Karşılaştırılabilir yazılı veya deneme çifti yok.');
+    if(t.supportChoice)lines.push('Koç kararı · '+t.supportChoice);
+    return lines;
+  }
+  function impactPanel(card,s){
+    const plans=impactPlans(s);
+    if(!plans.length){card.append(html('p','İlk destek planını eklediğinizde üç ölçümü burada izleyebilirsiniz.','kcw-note'));return}
+    const history=html('details');history.open=true;history.dataset.impact='yes';
+    history.append(html('summary','Başarı ve müdahale analizi · '+plans.length+' plan'),
+      html('p','Başlamadan önce, kontrol gününde ve 7 gün sonra aynı beceriden benzer güçlükte beş farklı soru sorun. Yardım almadan çözülenleri sayın. Ölçülmeyen alanı boş bırakın.'),
+      html('p','Aynı ders ve sınav grubunda, başlangıçtan önceki 28 günün son kaydı ile kontrolden itibaren 28 gün içindeki ilk kayıt karşılaştırılır. Denemelerde tür ve soru sayısı eşleşir. Yazılılarda notun kayıt tarihi kullanılır. Değişim tek başına yöntemin etkisini kanıtlamaz.','kcw-note'));
+    for(const plan of plans){
+      const t=plan.control,row=html('details','','kcw-card');
+      const title=html('summary'),result=html('div');
+      const paint=()=>{
+        const lines=impactLines(s,plan);
+        title.textContent=lines[0]+' · '+(!plan.complete?'Planı incele':t.supportScore==null?'Kontrol '+dateFmt(plan.end):t.supportRecall==null?'Tekrar '+dateFmt(plan.follow):'Ölçümler kaydedildi');
+        result.replaceChildren(...lines.slice(1).map(x=>html('p',x)));
+      };
+      paint();row.append(title,result);
+      if(!plan.complete){history.append(row);continue}
+      const fields=html('div','','kcw-field-grid');
+      function selectField(name,choices,value){
+        const l=html('label',name),el=html('select');
+        for(const [v,label] of choices)el.add(new Option(label,v));
+        el.value=value==null?'':String(value);l.append(el);fields.append(l);return el;
+      }
+      const range=[['','Ölçülmedi'],...Array.from({length:6},(_,i)=>[String(i),i+' / 5'])];
+      const base=selectField('Başlangıç · '+dateFmt(plan.begin),range,t.supportBase);
+      const end=selectField('Kontrol · '+dateFmt(plan.end),range,t.supportScore);
+      const recall=selectField('Tekrar · '+dateFmt(plan.follow),range,t.supportRecall);
+      const choice=selectField('Koç kararı',['','Sürdür','Süreyi düzenle','Yöntemi değiştir','Hedefi küçült','Yeni örneğe geç'].map(v=>[v,v||'Karar bekleniyor']),t.supportChoice);
+      base.disabled=today()<plan.begin;end.disabled=today()<plan.end;
+      const sync=()=>{recall.disabled=today()<plan.follow||end.value===''};
+      end.onchange=sync;sync();
+      const status=html('p');status.setAttribute('role','status');
+      row.append(fields,button('Değerlendirmeyi kaydet',()=>{
+        if(active()!==s||!same(t,s))return;
+        if(end.value===''&&recall.value!==''){status.textContent='Önce tekrar sonucunu temizleyin veya kontrol sonucunu seçin.';recall.disabled=false;return}
+        const old={...t},read=el=>el.value===''?null:Number(el.value);
+        Object.assign(t,{supportBase:read(base),supportScore:read(end),supportRecall:read(recall),supportChoice:choice.value});
+        if(!save()){for(const key of ['supportBase','supportScore','supportRecall','supportChoice'])if(!(key in old))delete t[key];Object.assign(t,old);status.textContent='Kaydedilemedi.';return}
+        reportText='';const preview=$('pane').querySelector('[data-impact-preview]');if(preview){preview.hidden=true;preview.replaceChildren()}
+        paint();status.textContent=current==='demo'?'Örnek değerlendirme geçici olarak işlendi.':'Değerlendirme kaydedildi.';
+      },'kcw-primary'),status);
+      history.append(row);
+    }
+    card.append(history);
   }
   function supportCard(p,s){
     const options=supportOptions(s),card=html('section','','kcw-card');
     card.append(html('h3','Bireysel destek · 7 gün'),html('p','Güncel öğrenci dosyası kullanılır. Önce düşüş, hedef farkı, 60 altı yazılı ve açık hata kayıtları olan dersleri inceleyin. Eksik ölçümler puanlanmaz.'));
     p.append(card);
-    const past=s.tasks.filter(t=>same(t,s)&&t.supportId&&t.topic.endsWith(' · Kontrol')).sort((a,b)=>b.date.localeCompare(a.date));
-    if(past.length){
-      const history=html('details');
-      history.append(html('summary','Destek planlarım · İzleme ve değerlendirme ('+past.length+')'));
-      for(const t of past){
-        const row=html('article','','kcw-card'),group=s.tasks.filter(x=>x.supportId===t.supportId&&same(x,s));
-        row.append(html('strong',t.subject+' · '+dateFmt(t.date)+' · '+group.filter(x=>x.done).length+'/'+group.length+' görev tamamlandı'));
-        const label=html('label','Beş soruda bağımsız doğru sayısı'),field=html('select'),feedback=html('p');
-        field.add(new Option('Ölçüm yapılmadı',''));
-        for(let i=0;i<=5;i++)field.add(new Option(i+' / 5',i));
-        field.value=t.supportScore==null?'':String(t.supportScore);label.append(field);
-        const show=()=>{feedback.textContent=field.value===''?'Sonuç bekleniyor.':+field.value>=4?'Bir hafta sonra farklı sorularla kalıcılığı kontrol edin.':+field.value>=2?'Bir örneği birlikte çözün. Ardından benzerini yardımsız denemesini isteyin.':'Konuyu daha küçük bir adıma bölün. İlk adımı modelleyin.'};
-        show();field.onchange=show;
-        row.append(label,feedback,button('Değerlendirmeyi kaydet',()=>{
-          if(active()!==s)return;
-          const old=t.supportScore;
-          t.supportScore=field.value===''?null:+field.value;
-          if(!save()){t.supportScore=old;return}
-          say(current==='demo'?'Örnek değerlendirme geçici olarak işlendi.':'Kontrol sonucu kaydedildi.');
-        }));
-        history.append(row);
-      }
-      card.append(history);
-    }
+    impactPanel(card,s);
     if(!options.length){card.append(html('p','Henüz bir ölçüm veya açık hata kaydı yok.'),button('Analize git',()=>go(1)));return}
     const controls=html('div','','kcw-field-grid');
     const field=(title,tag)=>{
@@ -792,7 +887,7 @@
           job.studyGuide[0]=job.check;
         });
       }
-      const check='Kontrol günü aynı konudan beş yeni soru çöz. En az dört doğruya bağımsız ulaştıysan bir hafta sonra tekrar et. Aksi durumda zorlandığın adımı öğretmeninle yeniden çalış.';
+      const check='Başlamadan önce aynı konudan beş soruyu yardım almadan çöz ve doğru sayını kaydet. Kontrol günü aynı konudan beş yeni soru çöz. En az dört doğruya bağımsız ulaştıysan bir hafta sonra tekrar et. Aksi durumda zorlandığın adımı öğretmeninle yeniden çalış.';
       const evidence=o.lines.join(' · ');
       view.append(html('strong','Çalışmanın dayanağı'),html('p',evidence),html('p','Öğrenciye sor · Bu derste ilk hangi adımda zorlanıyorsun? Bir örnek gösterebilir misin?'));
       const lines=jobs.map(t=>dateFmt(t.date)+' · '+t.minutes+' dk · '+t.check);
@@ -835,11 +930,12 @@
     p.append(html('h3','Raporlar'),html('p','Paylaşmadan önce doğru öğrenciyi ve rapor içeriğini kontrol edin.'));
     const choices=html('div','','kcw-row');
     const templates={
+      'Destek değerlendirmesi':()=>['Öğrenci kodu · '+s.code+' · '+trackOf(s),'Karşılaştırmalar gözlemseldir. Yazılılarda kayıt tarihi esas alınır.',...(impactPlans(s).length?impactPlans(s).map(x=>impactLines(s,x).join('\n')):['Destek planı bulunmuyor.'])].join('\n\n'),
       'Öğrenci planı':()=>academic(s)+'\n'+weekly(s).filter(t=>t.check).map(t=>`${t.topic}: ${t.check}`).join('\n')+'\n\n'+scores.lines(scores.analyze(s.assessments)).join('\n'),
       'Koç takip notu':()=>academic(s)+'\n\n'+s.findings.map(f=>[f.subject,f.topic,f.kind,f.evidence].filter(Boolean).join(' · ')).join('\n')+'\n\n'+s.meetings.map(m=>[dateFmt(m.date),m.planned,m.realized,m.barrier,m.adjust,m.decision].filter(Boolean).join(' · ')).join('\n'),
       'Veli akademik özeti':()=>familyWeek(s)
     };
-    const view=html('div',''); view.hidden=true;
+    const view=html('div',''); view.hidden=true;view.dataset.impactPreview='yes';
     for(const [name,template] of Object.entries(templates)) {
       choices.append(button(name+' önizle',()=>{
         reportText=(current==='demo'?'ÖRNEK VERİ\n':'')+name.toLocaleUpperCase('tr')+'\n\n'+template();
@@ -879,6 +975,8 @@
     if(!demo){
       demo=newStudent('ORNEK-8A-01');demo.id='demo';
       window.KRPro.seed(demo,api());
+      const sample=supportPlan(demo,{subject:'Matematik',topic:'Kesirler'},shifted(today(),-14),1);
+      sample.forEach((t,i)=>demo.tasks.push({...t,id:uid(),done:true,...(i===2?{supportBase:2,supportScore:4,supportRecall:3}: {})}));
       demo.findings.push({id:uid(),subject:'Matematik',topic:'Kesirlerde payda eşitleme',kind:'İşlem hatası',evidence:'Örnek denemede 5 sorunun 3’ünde payda eşitleme hatası.'});
       demo.meetings.push({date:date(),nextDate:shifted(today(),7),decision:'Sonraki görüşmede kısa yoklamayı birlikte gözden geçir.',adjust:'Mevcut hedefi sürdür',confirmed:false});
     }
