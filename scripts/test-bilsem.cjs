@@ -28,11 +28,26 @@ assert.equal(engines.length,1,'BİLSEM engine script not uniquely identified');
 const engine=engines[0];
 const tail=/\}\)\(\);\s*$/;
 assert.match(engine,tail,'BİLSEM engine closure not found');
-const js=engine.replace(tail,'globalThis.api={GENERATORS,TOPIC_KEYS,loadPractice,recordAnswer,skillFor,effectiveLevel,startCoach,continuePractice,stopCoach,startSim,finishSim,renderReport,dayKey,loadState,get state(){return state}, get coach(){return coach}, get currentQ(){return currentQ}, captureBackup, sealBackup, openBackup, applyBackup, sanitizeSnapshot, selectProfile, makeBook, paperFrame, activityTotals, pastDays, saveEncryptedCloud, NET_POOL, netFold, mazeStep, mazeKey, moveMaze, get mazeTrail(){return mazeTrail}, get solutionFrames(){return solutionFrames}, get solutionIndex(){return solutionIndex}, get simQueue(){return simQueue}, get simActive(){return simActive}};\n  })();');
+const js=engine.replace(tail,'globalThis.api={motionRoute,motionScore,motionRows,GENERATORS,TOPIC_KEYS,loadPractice,recordAnswer,skillFor,effectiveLevel,startCoach,continuePractice,stopCoach,startSim,finishSim,renderReport,dayKey,loadState,get state(){return state}, get coach(){return coach}, get currentQ(){return currentQ}, captureBackup, sealBackup, openBackup, applyBackup, sanitizeSnapshot, selectProfile, makeBook, paperFrame, activityTotals, pastDays, saveEncryptedCloud, NET_POOL, netFold, mazeStep, mazeKey, moveMaze, get mazeTrail(){return mazeTrail}, get solutionFrames(){return solutionFrames}, get solutionIndex(){return solutionIndex}, get simQueue(){return simQueue}, get simActive(){return simActive}};\n  })();');
 vm.runInContext(js,ctx,{timeout:15000});
 const a=ctx.api;
 assert.ok(a,'BİLSEM test instrumentation did not initialize');
 assert.equal(a.TOPIC_KEYS.length,22);
+for(const n of [3,4])for(let i=0;i<500;i++){
+ const {path,arrows}=a.motionRoute(n,5);
+ assert.equal(path.length,6);
+ arrows.forEach((dir,j)=>{
+ const x=path[j],y=path[j+1];
+ assert(y>=0&&y<n*n);
+ assert.equal(Math.abs(x%n-y%n)+Math.abs(Math.floor(x/n)-Math.floor(y/n)),1);
+ assert.equal(y-x,{'←':-1,'→':1,'↑':-n,'↓':n}[dir]);
+ });
+}
+const gameHistory=[],beforeGame=a.state.solved;
+for(const correct of [true,false,true,true,true,true,true,true])gameHistory.push(a.motionScore(gameHistory,correct));
+assert.deepEqual(gameHistory.map(x=>x.level),[1,1,1,2,2,3,3,3]);
+assert.equal(a.motionRows([gameHistory])[0].length,8);
+assert.equal(a.state.solved,beforeGame);
 assert.equal(a.NET_POOL.length,35);assert.equal(a.NET_POOL.filter(n=>n.fold.valid).length,11);
 for(let lvl=1;lvl<=3;lvl++)for(let i=0;i<200;i++){
  const q=a.GENERATORS.maze(lvl), m=q.maze;

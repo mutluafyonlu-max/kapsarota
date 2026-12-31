@@ -665,7 +665,28 @@
 
     <!-- 1. 22 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
-      <section id="trail" tabindex="-1" class="no-print" aria-labelledby="trailTitle">
+      <details class="card no-print" id="motionLab">
+<summary style="cursor:pointer;font-weight:800;color:#144d59;padding:10px">Hareket, hafıza ve dikkat · 3 oyun</summary>
+<p>Bir oyun seç. İki doğru tur üst üste gelince bir sonraki seviyeye geçersin. Yanıt verirken süre sınırı yok.</p>
+<div class="mlControls"><button type="button" data-game="0">Gizli rota</button><button type="button" data-game="1">Işık sırası</button><button type="button" data-game="2">Şekil avı</button></div>
+<label><input type="checkbox" id="mlStill"> Hareket yerine adımları göster</label>
+<p id="mlMsg" role="status"></p><div id="mlBoard"></div>
+<div class="mlControls"><button type="button" id="mlNext" hidden>Yeni tur</button><button type="button" id="mlCancel" hidden>Turu bırak</button></div>
+<p id="mlStats"></p></details>
+<style>
+#motionLab{background:linear-gradient(135deg,#f0fdfa,#eff6ff);color:#153b50}
+#motionLab .mlControls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#motionLab button{border:1px solid #75a9b5;border-radius:13px;background:white;color:#123c53;font:inherit;font-weight:700;min-height:46px;padding:8px 12px;cursor:pointer}
+#motionLab button[aria-pressed=true],#motionLab #mlNext{background:#11645e;color:white}
+#mlBoard{max-width:380px;margin:auto;display:grid;gap:6px;position:relative}
+#mlBoard button{padding:2px;font-size:21px;min-width:0}
+#mlBoard button:disabled{opacity:1;cursor:default}
+#mlBoard .lit{background:#ffdb78;color:#362605;border:2px solid #986209}
+#mlBoard .hit{background:#c9f5e7;border:2px solid #087556}
+#mlBoard .miss{background:#ffe1de;border:2px dashed #a33735}
+#mlBoard .orb{position:absolute;pointer-events:none;width:22px;height:22px;border-radius:50%;background:#fbbf24;border:3px solid #633c12;transform:translate(-50%,-50%);transition:top .38s,left .38s}
+</style>
+<section id="trail" tabindex="-1" class="no-print" aria-labelledby="trailTitle">
         <div class="trail-head"><span id="trailIcon" aria-hidden="true"></span><div><h2 id="trailTitle">Zekâ parkurum</h2><strong id="trailCount" aria-live="polite"></strong></div>
         <div><small>Avatarını seç</small><div id="trailChoose" role="group" aria-label="Avatarlar"></div></div></div>
         <p id="trailHint"></p><div id="trailMap"></div>
@@ -862,6 +883,7 @@
         <div id="sessionHistoryList"></div>
       </div>
 
+      <div class="card"><h3>Oyun gelişimi · Son 10 tur</h3><p>Oyunlar deneme puanına eklenmez. Bu sonuçlar tanısal değerlendirme değildir.</p><div id="mlReport"></div></div>
       <div class="card">
         <div class="stage-header">
           <h2 style="margin:0;color:var(--plum-dark);">📊 Veli Gelişim Karnesi (22 Beceri Alanı)</h2>
@@ -1202,7 +1224,7 @@ if(url.pathname.endsWith('/bilsem-yeni-nesil-studyo.html'))url.searchParams.set(
       try {
         const s = JSON.parse(localStorage.getItem(gradeStoreKey(gr)) || '{}');
         return {
-          grade: gr,cup:s.cup,avatar:Number.isInteger(s.avatar)&&s.avatar>=0&&s.avatar<6?s.avatar:0,
+          grade: gr,motion:motionRows(s.motion),cup:s.cup,avatar:Number.isInteger(s.avatar)&&s.avatar>=0&&s.avatar<6?s.avatar:0,
           diffMode: s.diffMode || 'adaptive',
           adaptiveLvl: s.adaptiveLvl || gr,
           solved: s.solved || 0,
@@ -2201,7 +2223,7 @@ window.addEventListener('pageshow',passportPaint);
 window.addEventListener('focus',passportPaint);
 window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('krStudio'))passportPaint()});
 function renderStats() {
-passportPaint();
+window.resetBilsemMotion?.();motionSummary();passportPaint();
       try{const u=new URL(location.href);if(u.searchParams.has('profil')||u.searchParams.has('sinif')){
        u.searchParams.set('profil',currentProfile);u.searchParams.set('sinif',state.grade);history.replaceState(history.state,'',u.href)
       }}catch{}
@@ -3956,6 +3978,130 @@ passportPaint();
     renderLab();
     renderDailyCards();
     renderLessonCards();
+    function motionRows(raw){
+      return [0,1,2].map(i=>{
+        const r=raw?.[i];
+        return Array.isArray(r)?r.filter(x=>x&&typeof x.ok==='boolean'&&[1,2,3].includes(x.level)&&[0,1].includes(x.run)&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).slice(-30):[];
+      });
+    }
+    function motionScore(history,ok){
+      const last=history.at(-1),level=last?.level||1,run=ok?(last?.run||0)+1:0;
+      return {date:dayKey(),ok,level:Math.min(3,level+(run===2?1:0)),run:run%2};
+    }
+    function motionRoute(n,steps){
+      const path=[rand(n*n)],arrows=[];
+      for(let j=0;j<steps;j++){
+        const k=path.at(-1),x=k%n,y=Math.floor(k/n);
+        const options=[[x>0,-1,'←'],[x<n-1,1,'→'],[y>0,-n,'↑'],[y<n-1,n,'↓']].filter(([valid,d])=>valid&&k+d!==path.at(-2));
+        const [,delta,arrow]=pick(options);path.push(k+delta);arrows.push(arrow);
+      }
+      return {path,arrows};
+    }
+    function motionSummary(){
+      const root=$('mlReport');if(!root?.replaceChildren)return;
+      root.replaceChildren();
+      const rows=motionRows(state.motion);
+      ['Gizli rota','Işık sırası','Şekil avı'].forEach((name,i)=>{
+        const recent=rows[i].slice(-10),last=recent.at(-1);
+        if(!last)return;
+        const p=document.createElement('p'),right=recent.filter(x=>x.ok).length;
+        p.textContent=name+' · Son '+recent.length+' turda '+right+' doğru · Seviye '+last.level+'/3 · '+last.date;
+        const bar=document.createElement('progress');bar.max=recent.length;bar.value=right;bar.setAttribute('aria-label',name+' doğru tur sayısı');
+        root.append(p,bar);
+        if(right<recent.length){
+          const tip=document.createElement('p');tip.textContent=['Birlikte kareli kâğıda bir başlangıç noktası koyun. Okları tek tek izleyin.','İki seslik bir ritim tutun. Çocuğunuz tekrarladıkça bir ses ekleyin.','Bir satırı parmağınızla izleyip aynı şekilleri birlikte bulun.'][i];root.append(tip);
+        }
+      });
+      if(!root.children.length)root.textContent='İlk oyun tamamlandığında sonuçlar burada görünür.';
+    }
+    function initMotion(){
+      const lab=$('motionLab');if(!lab?.querySelectorAll||!$('mlBoard')?.replaceChildren)return;
+      const board=$('mlBoard'),msg=$('mlMsg'),next=$('mlNext'),cancel=$('mlCancel'),still=$('mlStill');
+      const modes=[...lab.querySelectorAll('[data-game]')];
+      let token=0,mode=0,owner=state;
+      still.checked=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||false;
+      function stop(){
+        token++;board.replaceChildren();msg.textContent='';next.hidden=cancel.hidden=true;
+        $('mlStats').textContent='';modes.forEach(b=>b.setAttribute('aria-pressed','false'));
+      }
+      lab.ontoggle=()=>{if(!lab.open)stop()};
+      cancel.onclick=stop;next.onclick=()=>play(mode);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden&&!cancel.hidden)stop()});
+      window.resetBilsemMotion=()=>{if(owner!==state){stop();owner=state}};
+      modes.forEach((b,i)=>b.onclick=()=>play(i));
+      async function play(i){
+        stop();owner=state;mode=i;const id=token,rows=motionRows(state.motion),history=rows[i],level=history.at(-1)?.level||1;
+        const n=i===2?level+2:level===3?4:3,slow=still.checked;
+        const valid=()=>token===id&&owner===state;
+        const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+        modes[i].setAttribute('aria-pressed','true');cancel.hidden=false;
+        $('mlStats').textContent='Seviye '+level+' / 3 · '+state.grade+'. sınıf';
+        board.style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))';
+        let choose=()=>{};
+        const cells=Array.from({length:n*n},(_,k)=>{
+          const b=document.createElement('button');b.type='button';b.disabled=true;b.textContent=k+1;
+          b.onclick=()=>{if(valid())choose(k)};board.append(b);return b;
+        });
+        function finish(ok,explain){
+          if(!valid())return;
+          token++;cells.forEach(b=>b.disabled=true);cancel.hidden=true;next.hidden=false;
+          const result=motionScore(history,ok);history.push(result);state.motion=rows.map(r=>r.slice(-30));
+          msg.textContent=(ok?'Doğru! ':'Birlikte kontrol edelim. ')+explain+(result.level>level?' Yeni seviye açıldı!':'');
+          $('mlStats').textContent='Seviye '+result.level+'/3 · Son '+state.motion[i].length+' turda '+state.motion[i].filter(x=>x.ok).length+' doğru';
+          saveState();motionSummary();
+        }
+        if(i===0){
+          const {path,arrows}=motionRoute(n,level+2);
+          const start=path[0],end=path.at(-1),clue='Başlangıç '+(start+1)+' · '+arrows.join(' ');
+          msg.textContent='Başlangıcı izle. Son oku sen uygula.';
+          const orb=document.createElement('span');orb.className='orb';if(!slow)board.append(orb);
+          for(const k of path.slice(0,-1)){
+            if(!valid())return;
+            if(slow){cells.forEach(b=>b.className='');cells[k].className='lit'}
+            else{orb.style.left=(100*(k%n+.5)/n)+'%';orb.style.top=(100*(Math.floor(k/n)+.5)/n)+'%'}
+            await pause(850);
+          }
+          if(!valid())return;
+          orb.remove();cells.forEach(b=>b.className='');
+          msg.textContent=clue+' · Son ok dahil bütün adımları izleyince hangi kareye ulaşırsın?';
+          choose=k=>{cells[end].className='hit';if(k!==end)cells[k].className='miss';finish(k===end,'Rota '+path.map(v=>v+1).join(' → '))};
+        }else if(i===1){
+          const seq=[];let step=0;
+          for(let j=0;j<level+2;j++)seq.push(pick(cells.map((_,k)=>k).filter(k=>k!==seq.at(-1))));
+          msg.textContent='Işıkları izle. Sonra aynı sırayla karelere dokun.';
+          await pause(550);
+          for(const k of seq){
+            if(!valid())return;
+            cells[k].className='lit';cells[k].textContent='★ '+(k+1);
+            await pause(slow?1300:850);
+            if(!valid())return;cells[k].className='';cells[k].textContent=k+1;await pause(220);
+          }
+          if(!valid())return;
+          msg.textContent='Sıra sende · '+seq.length+' kare';
+          choose=k=>{
+            const ok=k===seq[step];step++;
+            if(!ok||step===seq.length){cells[k].className=ok?'hit':'miss';finish(ok,'Işık sırası '+seq.map(x=>x+1).join(' → '));return}
+            msg.textContent=step+' / '+seq.length+' · Devam et';
+          };
+        }else{
+          const pair=pick([['▲','▼'],['◀','▶'],['◆','◇']]),targets=new Set();
+          const pool=cells.map((_,k)=>k);
+          for(let j=0;j<level+1;j++)targets.add(pool.splice(rand(pool.length),1)[0]);
+          cells.forEach((b,k)=>{b.textContent=pair[targets.has(k)?0:1];b.setAttribute('aria-label',(k+1)+'. kare '+b.textContent)});
+          const found=new Set();msg.textContent='Tüm '+pair[0]+' şekillerini bul. Toplam '+targets.size+' tane.';
+          choose=k=>{
+            if(targets.has(k)){found.add(k);cells[k].disabled=true;cells[k].className='hit';if(found.size<targets.size){msg.textContent=pair[0]+' · '+found.size+' / '+targets.size;return}}
+            else cells[k].className='miss';
+            for(const x of targets)cells[x].className='hit';
+            finish(found.size===targets.size,'Hedef '+pair[0]+' · Kareler '+[...targets].sort((a,b)=>a-b).map(v=>v+1).join(', '));
+          };
+        }
+        if(valid())cells.forEach(b=>b.disabled=false);
+      }
+      motionSummary();
+    }
+
+    initMotion();
     initArtAndLightGames();
     initObs();
     renderReport();
