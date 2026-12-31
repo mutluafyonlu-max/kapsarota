@@ -29,7 +29,7 @@ async function main(){
  click('Örnek öğrenciyle dene');click('Analiz');click('Plana görev ekle');fill('check','5 soruluk kısa yoklama');
  click('Görevi kaydet');click('Tamamlandı olarak işaretle');click('Rapor ve karne');click('Veli akademik özeti önizle');
  const pre=d.querySelector('#kcw pre').textContent;
- assert.match(pre,/ÖRNEK VERİ/);assert.match(pre,/Tamamlanan: 20 dk/);assert.doesNotMatch(pre,/İşlem hatası|yoklama/);
+ assert.match(pre,/ÖRNEK VERİ/);assert.match(pre,/Tamamlanan çalışmalar · 1 \/ \d+ görev · 20 \/ \d+ dk/);assert.doesNotMatch(pre,/İşlem hatası|yoklama/);
  assert.equal(btn('Onayla ve kopyala').disabled,true);
  const approval=d.querySelector('#kcw input[type=checkbox]');approval.click();
  assert.equal(btn('Onayla ve kopyala').disabled,false);
