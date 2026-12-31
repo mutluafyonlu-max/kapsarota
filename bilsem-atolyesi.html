@@ -666,10 +666,10 @@
     <!-- 1. 22 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
       <details class="card no-print" id="motionLab">
-<summary style="cursor:pointer;font-weight:800;color:#144d59;padding:10px">Hareket, hafıza ve dikkat · 3 oyun</summary>
-<p>Bir oyun seç. İki doğru tur üst üste gelince bir sonraki seviyeye geçersin. Yanıt verirken süre sınırı yok.</p>
-<div class="mlControls"><button type="button" data-game="0">Gizli rota</button><button type="button" data-game="1">Işık sırası</button><button type="button" data-game="2">Şekil avı</button></div>
-<label><input type="checkbox" id="mlStill"> Hareket yerine adımları göster</label>
+<summary style="cursor:pointer;font-weight:800;color:#144d59;padding:10px">Hareket, hafıza ve dikkat · 8 oyun</summary>
+<p>Bir oyun seç. Tangramda ilk seçimde doğru parçaları yerleştir, labirentte duvara çarpmadan ilerle. İki doğru tur üst üste gelince bir sonraki seviyeye geçersin. Yanıt verirken süre sınırı yok.</p>
+<div class="mlControls"><button type="button" data-game="0">Gizli rota</button><button type="button" data-game="1">Işık sırası</button><button type="button" data-game="2">Şekil avı</button><button type="button" data-game="3">Şekil örüntüsü</button><button type="button" data-game="4">Küp yuvarlama</button><button type="button" data-game="5">Eksik parça</button><button type="button" data-game="6">Tangram</button><button type="button" data-game="7">Hareketli labirent</button></div>
+<label><input type="checkbox" id="mlStill"> Hareketi azalt</label>
 <p id="mlMsg" role="status"></p><div id="mlBoard"></div>
 <div class="mlControls"><button type="button" id="mlNext" hidden>Yeni tur</button><button type="button" id="mlCancel" hidden>Turu bırak</button></div>
 <p id="mlStats"></p></details>
@@ -3979,7 +3979,7 @@ window.resetBilsemMotion?.();motionSummary();passportPaint();
     renderDailyCards();
     renderLessonCards();
     function motionRows(raw){
-      return [0,1,2].map(i=>{
+      return [0,1,2,3,4,5,6,7].map(i=>{
         const r=raw?.[i];
         return Array.isArray(r)?r.filter(x=>x&&typeof x.ok==='boolean'&&[1,2,3].includes(x.level)&&[0,1].includes(x.run)&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)).slice(-30):[];
       });
@@ -4001,7 +4001,7 @@ window.resetBilsemMotion?.();motionSummary();passportPaint();
       const root=$('mlReport');if(!root?.replaceChildren)return;
       root.replaceChildren();
       const rows=motionRows(state.motion);
-      ['Gizli rota','Işık sırası','Şekil avı'].forEach((name,i)=>{
+      ['Gizli rota','Işık sırası','Şekil avı','Şekil örüntüsü','Küp yuvarlama','Eksik parça','Tangram','Hareketli labirent'].forEach((name,i)=>{
         const recent=rows[i].slice(-10),last=recent.at(-1);
         if(!last)return;
         const p=document.createElement('p'),right=recent.filter(x=>x.ok).length;
@@ -4009,10 +4009,91 @@ window.resetBilsemMotion?.();motionSummary();passportPaint();
         const bar=document.createElement('progress');bar.max=recent.length;bar.value=right;bar.setAttribute('aria-label',name+' doğru tur sayısı');
         root.append(p,bar);
         if(right<recent.length){
-          const tip=document.createElement('p');tip.textContent=['Birlikte kareli kâğıda bir başlangıç noktası koyun. Okları tek tek izleyin.','İki seslik bir ritim tutun. Çocuğunuz tekrarladıkça bir ses ekleyin.','Bir satırı parmağınızla izleyip aynı şekilleri birlikte bulun.'][i];root.append(tip);
+          const tip=document.createElement('p');tip.textContent=['Birlikte kareli kâğıda bir başlangıç noktası koyun. Okları tek tek izleyin.','İki seslik bir ritim tutun. Çocuğunuz tekrarladıkça bir ses ekleyin.','Bir satırı parmağınızla izleyip aynı şekilleri birlikte bulun.','İki renkli kalemle kısa bir örüntü kurup devamını isteyin.','Bir kutunun yüzlerini işaretleyip birlikte yuvarlayın.','Bir satırdaki şekilleri sayıp eksik olanı arayın.','Kâğıt üçgenleri boyutlarına göre ayırın.','Kareli kâğıtta kısa bir yol çizip yönleri söyleyin.'][i];root.append(tip);
         }
       });
       if(!root.children.length)root.textContent='İlk oyun tamamlandığında sonuçlar burada görünür.';
+    }
+    function rollFaces(f,d){
+      const [u,r,b,l,front,back]=f;
+      return [[l,u,r,b,front,back],[r,b,l,u,front,back],[front,r,back,l,b,u],[back,r,front,l,u,b]][d];
+    }
+    function spatialGame(i,level,board,msg,valid,finish,still){
+      board.replaceChildren();board.style.gridTemplateColumns='1fr';
+      const art=document.createElement('div'),tools=document.createElement('div');
+      tools.className='mlControls';art.style.cssText='text-align:center;font-size:26px;line-height:1.8;overflow-wrap:anywhere';
+      board.append(art,tools);
+      function control(label,run){
+        const b=document.createElement('button');b.type='button';b.textContent=label;
+        b.onclick=()=>{if(valid())run(b)};tools.append(b);return b;
+      }
+      function end(ok,text){
+        for(const b of tools.children)b.disabled=true;
+        finish(ok,text);
+      }
+      function options(list,key,explain,reveal){
+        for(const v of shuffle(list))control(v,b=>{
+          b.className=v===key?'hit':'miss';
+          for(const btn of tools.children)if(btn.textContent===key)btn.className='hit';
+          reveal();end(v===key,explain);
+        });
+      }
+      if(i===3){
+        const pool=shuffle(['●','▲','■','★','◆']),pattern=pool.slice(0,level+1);
+        if(level===3)pattern[2]=pattern[0];
+        const seq=[...pattern,...pattern,...pattern.slice(0,rand(pattern.length))],key=pattern[seq.length%pattern.length];
+        msg.textContent='Tekrarlanan şekil grubunu bul. Sırada hangisi var?';
+        art.textContent=seq.join(' ')+' ?';
+        options(pool,key,'Tekrar eden grup '+pattern.join(' ')+' · Sonraki şekil '+key,()=>art.textContent=seq.concat(key).join(' '));
+      }else if(i===4){
+        const faces=shuffle(['A','B','C','D','E','F']),dirs=[rand(4)];
+        while(dirs.length<level)dirs.push(pick([0,1,2,3].filter(d=>d!==(dirs.at(-1)^1))));
+        const names=['sağa','sola','arkaya','öne'],answer=dirs.reduce(rollFaces,faces);
+        const draw=f=>{
+          art.innerHTML='<svg width="200" viewBox="0 0 200 190" role="img" aria-label="Üst '+f[0]+', sağ '+f[1]+', ön '+f[4]+'"><path fill="#fde68a" d="M100 8L184 49L100 90L16 49Z"/><path fill="#99f6e4" d="M16 49L100 90V182L16 141Z"/><path fill="#a5b4fc" d="M100 90L184 49V141L100 182Z"/><g text-anchor="middle" fill="#14263d" font-size="25"><text x="100" y="57">'+f[0]+'</text><text x="58" y="123">'+f[4]+'</text><text x="142" y="123">'+f[1]+'</text></g></svg><div style="font-size:15px">Sol '+f[3]+' · Alt '+f[2]+' · Arka '+f[5]+'</div>';
+        };
+        draw(faces);
+        msg.textContent='Yeşil yüz ön, mor yüz sağ. Küpü her adımda çeyrek tur yuvarla. '+dirs.map(d=>names[d]).join(' → ')+' · Hangi yüz üste gelir?';
+        let f=faces;
+        const trace=dirs.map(d=>{f=rollFaces(f,d);return names[d]+' → üst '+f[0]});
+        options(['A','B','C','D','E','F'],answer[0],trace.join(' · '),()=>draw(answer));
+      }else if(i===5){
+        const shapes=shuffle(['★','◆','▲','●']).slice(0,level+1),n=shapes.length,blank=rand(n*n),step=pick([1,n-1]);
+        const grid=Array.from({length:n*n},(_,k)=>shapes[(Math.floor(k/n)*step+k%n)%n]);
+        art.style.cssText='display:grid;gap:5px;grid-template-columns:repeat('+n+',1fr);text-align:center;font-size:28px';
+        grid.forEach((v,k)=>{const cell=document.createElement('span');cell.style.cssText='background:white;padding:9px;border-radius:9px';cell.textContent=k===blank?'?':v;art.append(cell)});
+        msg.textContent='Her satır ve sütunda her şekil bir kez var. Eksik şekli seç.';
+        options(shapes,grid[blank],'Bu satırda eksik olan '+grid[blank]+' sütunu da tamamlar.',()=>art.children[blank].textContent=grid[blank]);
+      }else if(i===6){
+        const pieces=['0,0 4,0 2,2','0,0 0,4 2,2','4,2 4,4 2,4','0,4 2,4 3,3 1,3','1,3 2,2 3,3','2,2 3,1 4,2 3,3','3,1 4,0 4,2'];
+        const kinds=['Büyük üçgen','Büyük üçgen','Orta üçgen','Paralelkenar','Küçük üçgen','Kare','Küçük üçgen'];
+        const order=shuffle([0,1,2,3,4,5,6]).slice(0,[2,4,7][level-1]),angle=90*rand(4);
+        let pos=0,miss=0;
+        function paint(){
+          art.innerHTML='<svg width="240" style="max-width:100%" viewBox="-.1 -.1 4.2 4.2" role="img" aria-label="Kesik çizgili turuncu alanı tamamla"><g transform="rotate('+angle+' 2 2)">'+pieces.map((pts,j)=>{
+            const active=j===order[pos],empty=order.slice(pos).includes(j);
+            return '<polygon points="'+pts+'" fill="'+(active?'#fcd34d':empty?'#f8fafc':['#0f766e','#818cf8','#fb7185','#38bdf8','#c084fc','#34d399','#fb923c'][j])+'" stroke="#263750" stroke-width=".035" '+(active?'stroke-dasharray=".1 .05"':'')+'/>';
+          }).join('')+'</g></svg>';
+        }
+        paint();msg.textContent='Tangram · Kesik çizgili sarı boşluğa uygun parçayı seç. Tam kare 7 parçadan oluşur.';
+        for(const k of new Set(kinds))control(k,()=>{
+          if(k!==kinds[order[pos]]){miss++;msg.textContent='Kenarları say, üçgense boyutunu karşılaştır. Tekrar dene.';return}
+          pos++;paint();msg.textContent=pos+' / '+order.length+' parça yerleşti.';
+          if(pos===order.length)end(!miss,'Kare tamamlandı. '+miss+' ek deneme yaptın.');
+        });
+      }else{
+        const m=genMaze(level).maze,trail=[m.start];let bumps=0;
+        const paint=()=>{art.innerHTML=drawMaze(m,trail,trail.at(-1));const svg=art.querySelector('svg');svg.style.cssText='max-width:100%;height:auto';
+          if(!still&&trail.length>1){const a=trail.at(-2),b=trail.at(-1);svg.querySelector('circle')?.animate?.([{transform:'translate('+36*(a[0]-b[0])+'px,'+36*(a[1]-b[1])+'px)'},{transform:'translate(0,0)'}],{duration:180})}
+        };
+        paint();msg.textContent='Oklarla A’dan B’ye git. Duvarlara dokunmadan ilerle.';
+        MAZE_ARROWS.forEach((symbol,d)=>control(symbol,()=>{
+          const to=mazeStep(m,trail.at(-1),d);
+          if(!to){bumps++;msg.textContent='Duvar var. Açık bir yön seç.';return}
+          trail.push(to);paint();msg.textContent=(trail.length-1)+' adım';
+          if(mazeKey(to)===mazeKey(m.end))end(!bumps,'Hedefe ulaştın. Senin yolun '+(trail.length-1)+' adım. En kısa yol '+m.dirs.length+' adım · '+m.dirs.map(k=>MAZE_ARROWS[k]).join(' '));
+        }).setAttribute('aria-label',MAZE_WORDS[d]));
+      }
     }
     function initMotion(){
       const lab=$('motionLab');if(!lab?.querySelectorAll||!$('mlBoard')?.replaceChildren)return;
@@ -4050,6 +4131,7 @@ window.resetBilsemMotion?.();motionSummary();passportPaint();
           $('mlStats').textContent='Seviye '+result.level+'/3 · Son '+state.motion[i].length+' turda '+state.motion[i].filter(x=>x.ok).length+' doğru';
           saveState();motionSummary();
         }
+        if(i>=3)return spatialGame(i,level,board,msg,valid,finish,slow);
         if(i===0){
           const {path,arrows}=motionRoute(n,level+2);
           const start=path[0],end=path.at(-1),clue='Başlangıç '+(start+1)+' · '+arrows.join(' ');

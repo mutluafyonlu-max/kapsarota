@@ -28,11 +28,34 @@ assert.equal(engines.length,1,'BİLSEM engine script not uniquely identified');
 const engine=engines[0];
 const tail=/\}\)\(\);\s*$/;
 assert.match(engine,tail,'BİLSEM engine closure not found');
-const js=engine.replace(tail,'globalThis.api={motionRoute,motionScore,motionRows,GENERATORS,TOPIC_KEYS,loadPractice,recordAnswer,skillFor,effectiveLevel,startCoach,continuePractice,stopCoach,startSim,finishSim,renderReport,dayKey,loadState,get state(){return state}, get coach(){return coach}, get currentQ(){return currentQ}, captureBackup, sealBackup, openBackup, applyBackup, sanitizeSnapshot, selectProfile, makeBook, paperFrame, activityTotals, pastDays, saveEncryptedCloud, NET_POOL, netFold, mazeStep, mazeKey, moveMaze, get mazeTrail(){return mazeTrail}, get solutionFrames(){return solutionFrames}, get solutionIndex(){return solutionIndex}, get simQueue(){return simQueue}, get simActive(){return simActive}};\n  })();');
+const js=engine.replace(tail,'globalThis.api={spatialGame,rollFaces,motionRoute,motionScore,motionRows,GENERATORS,TOPIC_KEYS,loadPractice,recordAnswer,skillFor,effectiveLevel,startCoach,continuePractice,stopCoach,startSim,finishSim,renderReport,dayKey,loadState,get state(){return state}, get coach(){return coach}, get currentQ(){return currentQ}, captureBackup, sealBackup, openBackup, applyBackup, sanitizeSnapshot, selectProfile, makeBook, paperFrame, activityTotals, pastDays, saveEncryptedCloud, NET_POOL, netFold, mazeStep, mazeKey, moveMaze, get mazeTrail(){return mazeTrail}, get solutionFrames(){return solutionFrames}, get solutionIndex(){return solutionIndex}, get simQueue(){return simQueue}, get simActive(){return simActive}};\n  })();');
 vm.runInContext(js,ctx,{timeout:15000});
 const a=ctx.api;
 assert.ok(a,'BİLSEM test instrumentation did not initialize');
 assert.equal(a.TOPIC_KEYS.length,22);
+for(let d=0;d<4;d++){
+ const faces=[0,1,2,3,4,5];
+ assert.deepEqual([...a.rollFaces(a.rollFaces(faces,d),d^1)],faces);
+}
+assert.equal(a.motionRows([]).length,8);
+for(let i=3;i<=7;i++)for(let level=1;level<=3;level++){
+ const old=document.createElement;
+ class NodeStub extends El{
+   append(...args){this.children.push(...args)}
+   replaceChildren(){this.children=[]}
+   querySelector(){return new NodeStub()}
+ }
+ document.createElement=()=>new NodeStub();
+ try{
+ const board=new NodeStub(),msg=new NodeStub();let done=0;
+ a.spatialGame(i,level,board,msg,()=>!done,()=>done++,true);
+ const buttons=board.children[1].children;
+ assert(buttons.length>=2&&msg.textContent);
+ if(i===6){for(let j=0;j<7;j++)buttons.forEach(b=>b.onclick());}
+ else if(i!==7)buttons[0].onclick();
+ if(i!==7)assert.equal(done,1);
+ }finally{document.createElement=old}
+}
 for(const n of [3,4])for(let i=0;i<500;i++){
  const {path,arrows}=a.motionRoute(n,5);
  assert.equal(path.length,6);
