@@ -94,6 +94,12 @@
 #qOptions .kt-grid span{font-size:12px;border-radius:2px}
 #qVisual>.kt-grid{width:min(100%,135px)}
 @media(max-width:380px){.kt-pair span{font-size:12px;letter-spacing:0}.kt-duo span{font-size:12px}.kt-box{padding:5px}}
+</style><style>
+.kr-route{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:16px;background:linear-gradient(120deg,#ecfeff,#eff6ff);border:1px solid #b6dfe8;border-radius:18px;color:#153954;font-size:14px}
+.kr-route>div{flex:1 1 230px}.kr-route small{color:#415670}.kr-route progress{display:block;width:100%;height:12px;margin:5px 0;accent-color:#087f80}
+#krGo,.kr-retry{border-radius:12px;background:#0e6272;color:white;font-weight:700;padding:11px 16px}#krGo:disabled{opacity:.5}#krNew{text-decoration:underline;font-size:12px}.kr-retry{margin:8px 0}
+#krReport{font-size:14px;color:#173653;background:#f2f8fc;padding:14px;border-radius:14px;margin:14px 0}#krReport h3{font-weight:800}#krReport p{margin:8px 0}#krReport table{width:100%;font-size:12px;margin:10px 0}#krReport th,#krReport td{padding:5px 2px;border-bottom:1px solid #c9dae8;text-align:center}#krReport td:first-child{text-align:left}
+@media print{#krReport{background:white}#krReport tr{break-inside:avoid}.kr-route,.kr-retry{display:none}}
 </style></head>
 <body class="min-h-screen flex flex-col">
 <div style="background:#1e1b4b;color:#fff;padding:8px 14px;font-size:12.5px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;text-align:center">
@@ -205,6 +211,12 @@
         </div>
       </div>
 
+      <div class="kr-route no-print">
+        <div><b id="krRankText"></b><progress id="krGauge" max="10" aria-label="Seviye ilerlemesi"></progress><small id="krNextRank"></small></div>
+        <div><b>Benim çalışma turum</b><p id="krRouteText" aria-live="polite"></p><small id="krRouteAreas"></small></div>
+        <button id="krGo" type="button">Çalışmaya başla</button>
+        <div style="flex-basis:100%"><small id="krSaveMsg"></small> <button type="button" id="krNew">Yeni öğrenci için sıfırla</button></div>
+      </div>
       <!-- Question Stage -->
       <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <!-- Left/Main Question Card -->
@@ -214,7 +226,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <span id="qBadgeCat" class="rounded-lg bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700">Matris</span>
               <span id="qBadgeGrade" class="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">1–2. Sınıf</span>
-              <span id="qProgress" class="text-xs font-semibold text-slate-500">Soru 1 / 500</span>
+              <span id="qProgress" class="text-xs font-semibold text-slate-500">Soru 1 / 1000</span>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" id="btnSpeak" class="flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition">
@@ -253,7 +265,7 @@
           </div>
 
           <!-- Options Grid -->
-          <div id="qOptions" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
+          <button id="krRetry" class="kr-retry" type="button" hidden>Çözümü gizle ve tekrar dene</button><div id="qOptions" class="grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
 
           <!-- Feedback & Step-by-Step Explanation -->
           <div id="qFeedback" class="mt-5 hidden rounded-2xl border p-4">
@@ -467,6 +479,7 @@
               </button>
             </div>
           </div>
+          <div id="krReport"></div>
           <div class="relative h-72 w-full">
             <canvas id="skillsChart"></canvas>
           </div>
@@ -728,7 +741,7 @@
           <li><strong>50 Özgün Yeni Nesil Soru</strong> &amp; 13 Konu Haritası</li>
           <li>3 sn Görsel Hafıza + Sesli Okuma Desteği</li>
           <li>Web Audio Müzik/Ritim &amp; Çizim Tahtası</li>
-          <li>8 Alanlı Bilişsel Gelişim Karnesi</li>
+          <li>14 Alanlı Bilişsel Gelişim Karnesi</li>
         </ul>
       </div>
       <a href="bilsem-yeni-nesil-atolye.html" style="display:block;text-align:center;padding:11px;border-radius:12px;background:#2563eb;color:#fff;font-weight:800;font-size:13.5px;text-decoration:none">Gelişim Atölyesini Aç →</a>
@@ -1498,6 +1511,80 @@
         parent: { dailyLimit: 25, quietStart: '21:00', quietEnd: '08:00' }
       };
 
+      const krKey='krStudioTab2',byId=new Map(QUESTIONS.map(q=>[q.id,q]));
+      const elKR=id=>document.getElementById(id);
+      let round=null,retry=null,tabOK=true;
+      try{
+        const saved=JSON.parse(sessionStorage.getItem(krKey)||'{}');
+        for(const [id,a] of Object.entries(saved.answers||{})){
+          const q=byId.get(id);
+          if(q&&a&&Number.isInteger(a.chosen)&&q.options[a.chosen]&&typeof a.first==='boolean'){
+            state.answers[id]={chosen:a.chosen,correct:q.correct===a.chosen,first:a.first};
+            if(a.first){state.stars+=15;state.mascot.xp+=15;state.streak++}else state.streak=0;
+          }
+        }
+        if(Number.isFinite(saved.stars))state.stars=saved.stars;
+        for(const key in state.mascot)if(Number.isFinite(saved.mascot?.[key]))state.mascot[key]=saved.mascot[key];
+      }catch(e){tabOK=false}
+      function saveKR(){
+        try{sessionStorage.setItem(krKey,JSON.stringify({answers:state.answers,stars:state.stars,mascot:state.mascot}));tabOK=true}catch(e){tabOK=false}
+      }
+      function poolKR(){
+        return QUESTIONS.filter(q=>(state.gradeFilter==='all'||q.grades.includes(state.gradeFilter))&&(state.catFilter==='all'||q.category===state.catFilter||(state.catFilter==='kesif'&&q.lab)||(state.catFilter==='ufuk'&&q.ufuk)));
+      }
+      function planKR(){
+        const pool=poolKR(),wrong=pool.filter(q=>state.answers[q.id]?.correct===false),fresh=pool.filter(q=>!state.answers[q.id]);
+        const weight=new Map();
+        wrong.forEach(q=>weight.set(q.category,(weight.get(q.category)||0)+1));
+        const rank=q=>weight.get(q.category)||0;
+        wrong.sort((a,b)=>rank(b)-rank(a));
+        const list=wrong.slice(0,3);
+        for(const q of list.slice()){
+          const next=fresh.find(x=>x.category===q.category&&!list.includes(x));
+          if(next&&list.length<5)list.push(next);
+        }
+        const used=new Set(list.map(q=>q.category));
+        for(const q of fresh)if(list.length<5&&!used.has(q.category)){list.push(q);used.add(q.category)}
+        for(const q of [...wrong,...fresh])if(list.length<5&&!list.includes(q))list.push(q);
+        return list;
+      }
+      function reportKR(){
+        const entries=Object.values(state.answers),first=entries.filter(a=>a.first).length,corrected=entries.filter(a=>!a.first&&a.correct).length;
+        const missed=entries.length-first-corrected;
+        const areas=computeCategoryStats().filter(x=>x.answered).map(x=>({...x,miss:x.answered-x.correct,initial:QUESTIONS.filter(q=>q.category===x.cat&&state.answers[q.id]?.first).length}));
+        const focus=areas.slice().sort((a,b)=>b.miss-a.miss)[0],best=areas.slice().sort((a,b)=>b.initial-a.initial)[0];
+        const example=focus&&QUESTIONS.find(q=>q.category===focus.cat&&state.answers[q.id]?.correct===false);
+        return {total:entries.length,first,corrected,missed,level:1+Math.floor(first/10),areas,
+          strength:best?.initial?best.cat+' alanında '+best.answered+' sorudan '+best.initial+' tanesini ilk denemede doğru çözdü.':'Birlikte bir soru seçip nasıl düşündüğünü anlatmasını isteyin.',
+          next:example?focus.cat+' için önce bir yanlış soruyu birlikte inceleyin. '+example.hint+' Ardından çocuğunuzun kendi çözümünü anlatmasını bekleyin.':entries.length?'Bekleyen yanlış yok. Farklı bir alandan yeni bir soru seçin.':'İlk kısa turdan sonra burada çalışma önerisi göreceksiniz.'};
+      }
+      function paintKR(){
+        const r=reportKR(),list=round?.list||planKR(),count=list.filter(q=>!state.answers[q.id]).length;
+        elKR('krRankText').textContent='Seviye '+r.level+' · '+r.first+' ilk denemede doğru';
+        elKR('krGauge').value=r.first%10;
+        elKR('krNextRank').textContent=r.total===QUESTIONS.length?'Tüm soruları denedin. Yanlışlarına dönebilirsin.':'Her 10 ilk deneme doğrusunda bir seviye yükselirsin.';
+        elKR('krRouteText').textContent=round?(round.done.size===list.length?'Tur tamamlandı! '+list.length+' soruyu da denedin.':round.done.size+' / '+list.length+' tamamlandı'):(list.length?(list.length-count)+' tekrar · '+count+' yeni soru':'Bu seçimde bekleyen soru yok.');
+        elKR('krRouteAreas').textContent=[...new Set(list.map(q=>q.category))].join(' · ');
+        elKR('krGo').disabled=!round&&!list.length;
+        elKR('krGo').textContent=round?'Turu kapat':'Çalışmaya başla';
+        elKR('krSaveMsg').textContent=tabOK?'İlerleme bu sekmede tutulur. Ortak cihazda öğrenci değişince sıfırlayın.':'Tarayıcı kaydı kapalı. Yenileyince ilerleme silinir.';
+        elKR('krReport').innerHTML='<h3>Veli gelişim özeti · '+new Date().toLocaleDateString('tr-TR')+'</h3><p>Tüm filtreler · '+r.total+' farklı soru · Seviye '+r.level+'</p><p><b>'+r.first+'</b> ilk denemede doğru · <b>'+r.corrected+'</b> tekrarda düzeldi · <b>'+r.missed+'</b> tekrar bekliyor</p><p>'+r.strength+'</p><p><b>Evde birlikte</b> · '+r.next+'</p>'+(r.total?'<table><thead><tr><th>Alan</th><th>Soru</th><th>İlk doğru</th><th>Son doğru</th></tr></thead><tbody>'+r.areas.map(x=>'<tr><td>'+x.cat+'</td><td>'+x.answered+'</td><td>'+x.initial+'</td><td>'+x.correct+'</td></tr>').join('')+'</tbody></table>':'')+'<small>Yalnızca bu sekmedeki alıştırmaları özetler. Seviye, ilk denemede doğru çözülen soru sayısına dayanır.</small>';
+      }
+      function exitKR(){round=null;retry=null;state.weakMode=false;state.currentIndex=0}
+      elKR('krGo').onclick=()=>{
+        if(round)exitKR();
+        else{
+          const list=planKR();if(!list.length)return;
+          exitKR();round={list,done:new Set()};
+        }
+        renderQuestion();
+      };
+      elKR('krRetry').onclick=()=>{const q=getFilteredQuestions()[state.currentIndex];if(q){retry=q.id;renderQuestion()}};
+      elKR('krNew').onclick=()=>{
+        if(!confirm('Bu sekmedeki tüm cevaplar, yıldızlar ve seviye sıfırlansın mı?'))return;
+        exitKR();state.answers={};state.stars=40;state.streak=1;state.mascot={energy:70,wisdom:55,happy:80,xp:0};saveKR();renderQuestion();
+      };
+
       // Load saved parent settings safely
       try {
         const saved = localStorage.getItem('kapsarota_bilsem_parent_v1');
@@ -1560,6 +1647,7 @@
       }
 
       function getFilteredQuestions() {
+        if(round)return round.list;
         if (state.weakMode) {
           const weakIds = getWeakIds();
           const list = QUESTIONS.filter(q => weakIds.includes(q.id));
@@ -1638,7 +1726,9 @@
         if (state.currentIndex < 0) state.currentIndex = list.length - 1;
 
         const q = list[state.currentIndex];
-        const prevAns = state.answers[q.id];
+        const prevAns = retry===q.id || (round&&!round.done.has(q.id)) ? null : state.answers[q.id];
+        elKR('krRetry').hidden=!prevAns||prevAns.correct;
+        elKR('btnNextQ').textContent=round&&round.done.size===round.list.length?'Turu bitir':'Sonraki →';
 
         document.getElementById('qBadgeCat').textContent = q.category;
         document.getElementById('qBadgeGrade').textContent = q.gradeLabel;
@@ -1706,6 +1796,7 @@
             <div class="flex h-20 items-center justify-center">${opt.html}</div>
             <span class="${q.ufuk && (q.category==='Görsel Dönüş'||q.category==='Parça-Bütün')?'sr-only':'text-xs font-semibold text-slate-700'}">${opt.text}</span>
           `;
+          btn.disabled=!!prevAns;
           btn.addEventListener('click', () => handleAnswer(q, idx));
           optEl.appendChild(btn);
         });
@@ -1728,7 +1819,7 @@
         fb.classList.remove('hidden', 'border-emerald-200', 'bg-emerald-50/70', 'border-rose-200', 'bg-rose-50/70');
         fb.classList.add(isCorrect ? 'border-emerald-200' : 'border-rose-200', isCorrect ? 'bg-emerald-50/70' : 'bg-rose-50/70');
         document.getElementById('feedbackHeadline').textContent = isCorrect
-          ? '✅ Harika! Doğru cevap (+15 ⭐)'
+          ? (state.answers[q.id].first?'✅ Harika! Doğru cevap (+15 ⭐)':'✅ Tekrarda doğru çözdün!')
           : '💡 Tekrar düşünelim — Adım Adım Çözüm:';
         document.getElementById('feedbackHeadline').className = 'text-sm font-extrabold ' + (isCorrect ? 'text-emerald-800' : 'text-rose-800');
         document.getElementById('feedbackSteps').textContent = q.solution;
@@ -1741,7 +1832,10 @@
 
         const isCorrect = chosenIdx === q.correct;
         const alreadyAnswered = Boolean(state.answers[q.id]);
-        state.answers[q.id] = { chosen: chosenIdx, correct: isCorrect };
+        const before=reportKR().level;
+        state.answers[q.id] = { chosen: chosenIdx, correct: isCorrect,first:state.answers[q.id]?.first??isCorrect };
+        retry=null;if(round)round.done.add(q.id);
+        if(reportKR().level>before)showToast('Yeni seviye! '+reportKR().level+'. seviyeye ulaştın.');
 
         if (isCorrect) {
           if (!alreadyAnswered) {
@@ -1803,6 +1897,7 @@
           </div>
         `).join('');
 
+        saveKR();paintKR();
         updateChart(stats);
         updateMascotUI();
       }
@@ -1958,7 +2053,7 @@
 
       document.querySelectorAll('.grade-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.weakMode = false;
+          exitKR();
           state.gradeFilter = btn.dataset.grade;
           state.currentIndex = 0;
           document.querySelectorAll('.grade-btn').forEach(b => {
@@ -1970,18 +2065,20 @@
       });
 
       document.getElementById('categoryFilter').addEventListener('change', (e) => {
-        state.weakMode = false;
+        exitKR();
         state.catFilter = e.target.value;
         state.currentIndex = 0;
         renderQuestion();
       });
 
       document.getElementById('btnWeakPractice').addEventListener('click', () => {
+        if(round&&state.weakMode){exitKR();renderQuestion();return}
         if (getWeakIds().length === 0) {
           showToast('Harika! Şu an tekrar edilmesi gereken yanlış cevaplı soru bulunmuyor.');
           return;
         }
-        state.weakMode = !state.weakMode;
+        exitKR();state.weakMode=true;
+        round={list:QUESTIONS.filter(q=>state.answers[q.id]?.correct===false),done:new Set()};
         state.currentIndex = 0;
         showToast(state.weakMode ? 'Zayıf alanlara özel tekrar modu açıldı.' : 'Tüm sorular moduna dönüldü.');
         renderQuestion();
@@ -2003,7 +2100,12 @@
       document.getElementById('krFresh').onclick=()=>krJump(true);
       document.getElementById('krUnseen').onclick=()=>krJump(false);
       document.getElementById('btnNextQ').addEventListener('click', () => {
-        state.currentIndex++;
+        if(round&&round.done.size===round.list.length){
+          exitKR();renderQuestion();showToast('Tur tamamlandı. Yeni planın hazır.');return;
+        }
+        if(round&&round.done.has(round.list[state.currentIndex].id)){
+          state.currentIndex=round.list.findIndex(q=>!round.done.has(q.id));
+        }else state.currentIndex++;
         renderQuestion();
       });
 
@@ -2068,7 +2170,8 @@
       document.getElementById('btnExportJson').addEventListener('click', () => {
         const payload = {
           platform: 'KapsaRota BİLSEM Stüdyo',
-          studentCode: 'OGR-01',
+          studentCode: '',
+          learningReport: reportKR(),
           exportedAt: new Date().toISOString(),
           parentSettings: state.parent,
           categoryStats: computeCategoryStats(),
