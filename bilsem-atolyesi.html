@@ -453,6 +453,18 @@
 #trailMap small{font-weight:700;color:#325687}#trailMap span{font-size:13px;line-height:1.45}#trailMap .won{background:#fff7d9;border-color:#edbd59}
 @media(max-width:740px){#trailMap{grid-template-columns:repeat(2,minmax(0,1fr))}.trail-head>div:last-child{margin:0}#trailMap button{padding:9px;font-size:14px}}
 @media(max-width:370px){#trailMap{grid-template-columns:1fr}}
+</style><style>
+.cupWrap{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:14px}
+.cupWrap section,.cupFamily{padding:15px;border-radius:16px;background:white;min-width:0}
+.cupWrap h3,.cupFamily h4{margin:4px 0 10px;color:#30286a}
+.cupFamily{margin-top:12px}.cupFamily summary{cursor:pointer;font-weight:700;color:#185863;padding:6px 0}
+#cupTasks{display:flex;gap:6px;flex-wrap:wrap}#cupTasks span{border-radius:9px;background:#fff3c8;color:#713f12;padding:6px;font-size:13px}
+#trail .cupWrap button{padding:10px 14px;margin:12px 0;background:#31448e;color:white;font-weight:bold}
+#trail .cupWrap button:disabled{background:#59667e;cursor:default}
+#cupName,#cupPick{max-width:100%;box-sizing:border-box;border:1px solid #889dbb;border-radius:10px;padding:10px;font:inherit}
+#cupName,.cupWrap small{display:block}#cupPaper{display:none}
+@media(max-width:720px){.cupWrap{grid-template-columns:1fr}}
+@media print{body.cup-print>:not(#cupPaper){display:none!important}body.cup-print #cupPaper{display:block!important;text-align:center;border:8px double #433886;break-inside:avoid;padding:12mm 7mm;color:#192b56;overflow-wrap:anywhere}#cupPaper h1{font-size:25pt}#cupPaper h2{font-size:21pt}#cupPaper p{font-size:13pt;line-height:1.45}}
 </style></head>
 <body>
   <header class="topbar">
@@ -594,6 +606,21 @@
         <div class="trail-head"><span id="trailIcon" aria-hidden="true"></span><div><h2 id="trailTitle">Zekâ parkurum</h2><strong id="trailCount" aria-live="polite"></strong></div>
         <div><small>Avatarını seç</small><div id="trailChoose" role="group" aria-label="Avatarlar"></div></div></div>
         <p id="trailHint"></p><div id="trailMap"></div>
+      <div class="cupWrap">
+        <section><h3>Haftalık zekâ turnuvası</h3>
+        <b id="cupStatus" role="status"></b>
+        <p>Her duraktan bir görev seni bekliyor. Turnuvada doğru çözdüğün her farklı görev bir yıldız kazandırır. İpucu serbest. Pazartesi yeni tur başlar.</p>
+        <div id="cupTasks"></div><button type="button" id="cupStart"></button></section>
+        <section><h3>Başarı sertifikam</h3><p id="cupUnlock"></p>
+        <label for="cupName">Sertifikadaki ad veya rumuz</label>
+        <input type="text" id="cupName" autocomplete="off" maxlength="40" placeholder="İsteğe bağlı">
+        <button type="button" id="cupPrint">Yazdır / PDF olarak kaydet</button>
+        <small>Adın sadece çıktıda kullanılır.</small></section>
+      </div>
+      <details class="cupFamily"><summary>Ailece oynayalım · 6 ekransız oyun</summary>
+        <label for="cupPick">Oyun seç</label> <select id="cupPick"></select>
+        <div id="cupGame" aria-live="polite"></div>
+      </details>
       </section>
       <section id="foxTrip" class="no-print" aria-labelledby="foxTitle">
 <div style="display:flex;gap:12px;align-items:center"><svg aria-hidden="true" style="width:65px;flex:none" viewBox="0 0 80 80"><path fill="#ff963c" d="M4 5L29 18H51L76 5 71 49 40 75 9 49Z"/><path fill="#fff3d9" d="M9 49Q25 33 40 63Q55 33 71 49L40 75Z"/><path stroke="#172552" stroke-width="4" stroke-linecap="round" fill="none" d="M19 38q5-8 10 0M51 38q5-8 10 0"/><path fill="#172552" d="M33 59H47L40 68Z"/></svg>
@@ -1081,7 +1108,7 @@
       try {
         const s = JSON.parse(localStorage.getItem(gradeStoreKey(gr)) || '{}');
         return {
-          grade: gr,avatar:Number.isInteger(s.avatar)&&s.avatar>=0&&s.avatar<6?s.avatar:0,
+          grade: gr,cup:s.cup,avatar:Number.isInteger(s.avatar)&&s.avatar>=0&&s.avatar<6?s.avatar:0,
           diffMode: s.diffMode || 'adaptive',
           adaptiveLvl: s.adaptiveLvl || gr,
           solved: s.solved || 0,
@@ -2141,7 +2168,73 @@
     function trailAvatar(){
       return trailAvatars[state.avatar]||trailAvatars[0];
     }
+    function cupWeek(now=new Date()){
+      const key=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
+      const d=new Date(key+'T12:00:00Z');
+      d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);
+      return d.toISOString().slice(0,10);
+    }
+    function cupState(data,week=cupWeek()){
+      const shift=Math.floor(Date.parse(week)/604800000);
+      const tasks=trailSteps.map(([,keys],i)=>{const a=keys.split(' ');return a[(shift+i)%a.length]});
+      const wins=tasks.filter(t=>data.cup?.week===week&&Array.isArray(data.cup.wins)&&data.cup.wins.includes(t));
+      return {week,tasks,wins,left:tasks.filter(t=>!wins.includes(t))};
+    }
+    function cupPoint(topic,ok){
+      if(!ok||!coach?.cupWeek)return;
+      const v=cupState(state);
+      if(coach.cupWeek===v.week&&v.left.includes(topic))state.cup={week:v.week,wins:[...v.wins,topic]};
+    }
+    const homeGames=[
+      ['Ne değişti?','4 ev eşyası · 5 dakika','Bir kalem, kitap, kaşık ve çorap dizin. Çocuk arkasını dönünce iki eşyanın yerini değiştirin. Önce hangi ikisinin değiştiğini, sonra eski yerlerini göstermesini isteyin.','Rolleri değiştirin. Bir turda hiçbir şeyi değiştirmeyin.'],
+      ['Gizli kural','Kâğıt ve kalem · 5 dakika','Bir daire, iki üçgen, bir daire, iki üçgen çizin. Kâğıdı çocuğa verin. Sonraki üç şekli çizsin ve kuralını söylesin.','Bu kez çocuk bir tekrar grubu çizsin. Siz devam ederken bir hata yapın, bulmasını isteyin.'],
+      ['Bavul hafızası','İki kişi · 5 dakika','Biriniz “Bavuluma kitap koydum” desin. Diğeri kitabı tekrarlayıp bir eşya eklesin. Sırayla listeye birer eşya katın.','Takılınca ilk sesi ipucu verin. Üç eşyadan başlayıp listeyi birlikte uzatın.'],
+      ['Kareli şehir','Kareli kâğıt ve küçük bir kâğıt parçası · 5 dakika','Üçe üç kare çizin. Kâğıt parçasını sol alt köşeye koyun. İki kare yukarı, bir sağa, bir aşağı ilerleyin. Ortaya geldiniz mi?','Çocuk sağ üst köşeye giden iki farklı yol tarif etsin.'],
+      ['Kule mimarı','6 eş kutu · 8 dakika','Soldan sağa bir, iki ve üç kutuluk kuleler kurun. Toplamı bulun. En uzundan bir kutuyu en kısaya aktarın. Şimdi kuleler nasıl görünüyor?','Her kulede iki kutu olduğunu kontrol edin. Toplamın neden değişmediğini konuşun.'],
+      ['Kim nerede?','Üç oyuncak · 5 dakika','Ayı, tavşan ve kedi için üç yer hazırlayın. Ayı tavşanın hemen solunda. Kedi en sağda. Oyuncakları dizin. Ortada kim var?','Tavşanın ortada olduğunu birlikte kontrol edin. Yeni bir sıra kurup iki ipucu üretin.']
+    ];
+    function homeCard(i){
+      const [name,kit,play,more]=homeGames[i];
+      $('cupGame').innerHTML='<h4>'+name+'</h4><small>'+kit+'</small><p>'+play+'</p><p><b>İkinci tur</b> · '+more+'</p>';
+    }
+    let cupOwner='';
+    function drawCup(){
+      const v=cupState(state),owner=currentProfile+'-'+state.grade;
+      if(owner!==cupOwner){$('cupName').value='';cupOwner=owner}
+      const medals=trailStatus(state).filter(x=>x.earned);
+      $('cupStatus').textContent=v.week.split('-').reverse().join('.')+' haftası · '+v.wins.length+'/6 yıldız'+(!v.left.length?' · Kupayı kazandın!':'');
+      $('cupTasks').innerHTML=v.tasks.map(t=>'<span>'+(v.wins.includes(t)?'★ ':'☆ ')+TOPICS[t].short+'</span>').join('');
+      $('cupStart').disabled=simActive||!v.left.length;
+      $('cupStart').textContent=!v.left.length?'🏆 Tamamlandı':v.wins.length?'Kalan görevleri dene':'Turnuvayı başlat';
+      $('cupPrint').disabled=simActive||(!medals.length&&!!v.left.length);
+      $('cupUnlock').textContent=medals.length||!v.left.length?'Sertifikan hazır. Adını boş bırakırsan avatar adın kullanılır.':'İlk parkur madalyanı veya haftalık kupanı kazandığında sertifikan açılır.';
+    }
+    $('cupStart').onclick=()=>{
+      if(simActive||backupBusy)return;
+      const v=cupState(state);drawCup();if(!v.left.length)return;
+      if(coach&&coach.done<coach.queue.length&&!confirm('Açık çalışmadan turnuvaya geçmek ister misin?'))return;
+      coach={queue:v.left,done:0,ok:0,help:0,cupWeek:v.week};
+      loadPractice(v.left[0]);$('prPrompt').scrollIntoView({block:'center'});
+    };
+    $('cupPick').innerHTML=homeGames.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('');
+    $('cupPick').onchange=()=>homeCard(Number($('cupPick').value));homeCard(0);
+    $('cupPrint').onclick=()=>{
+      drawCup();if($('cupPrint').disabled)return;
+      const panel=document.createElement('section');panel.id='cupPaper';
+      const add=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;panel.append(e)};
+      const won=trailStatus(state).filter(x=>x.earned).map(x=>x.label),v=cupState(state);
+      add('strong','KAPSAROTA  ·  BİLSEM AKADEMİ');add('h1','Başarı Sertifikası');
+      add('h2',$('cupName').value.trim()||trailAvatar()[1]);
+      add('p',state.grade+'. sınıf çalışmalarında gösterdiğin merak ve emek için seni kutluyoruz!');
+      if(won.length)add('p','Kazandığın madalyalar · '+won.join(' • '));
+      if(!v.left.length)add('p','Haftalık zekâ kupası · 6/6 yıldız · '+v.week.split('-').reverse().join('.')+' haftası');
+      add('p',new Date().toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'}));
+      add('small','KapsaRota alıştırmalarına ait motivasyon belgesidir. Resmî BİLSEM değerlendirmesi içermez.');
+      document.body.append(panel);document.body.classList.add('cup-print');
+      try{window.print()}finally{document.body.classList.remove('cup-print');panel.remove();$('cupName').value=''}
+    };
     function drawTrail(){
+      drawCup();
       const stages=trailStatus(state),next=stages.findIndex(x=>!x.earned),medals=stages.filter(x=>x.earned).length;
       const [icon,name]=trailAvatar();
       $('trailIcon').textContent=icon;
@@ -2200,6 +2293,7 @@
         startCoach(false,5-done);
       };
     }
+    window.addEventListener('focus',drawCup);
     function renderCoach() {
       drawTrail();drawFox();
       const due=dueTopics(), focus=priorityTopics().slice(0,3);
@@ -2211,7 +2305,7 @@
       $('coachFocus').innerHTML=focus.map(t=>`<div class="stat-card"><strong style="font-size:14px;">${TOPICS[t].short}</strong><span>${due.includes(t)?'Tekrar zamanı':state.byTopic[t]?.s?'Pekiştirme önerisi':'Yeni keşif'} · Seviye ${effectiveLevel(t)}</span></div>`).join('');
       $('coachStop').hidden=!coach;
       $('coachProgress').hidden=!coach;
-      if (coach) $('coachProgress').textContent = (Number.isInteger(coach.stage)?trailSteps[coach.stage][0]:'Kişisel pratik')+` · ${coach.done} / ${coach.queue.length} soru · ${coach.ok} doğru · ${coach.help} ipuçlu`;
+      if (coach) $('coachProgress').textContent = (coach.cupWeek?'Haftalık turnuva':Number.isInteger(coach.stage)?trailSteps[coach.stage][0]:'Kişisel pratik')+` · ${coach.done} / ${coach.queue.length} soru · ${coach.ok} doğru · ${coach.help} ipuçlu`;
       const grid=$('reviewGrid');
       if(grid) grid.innerHTML=TOPIC_KEYS.map(t=>{
         const sk=skillFor(t), d=state.byTopic[t]||{s:0,c:0};
@@ -2238,11 +2332,12 @@
       if (!coach) { loadPractice(currentTopic); return; }
       if (!answeredPractice) return;
       if (coach.done>=coach.queue.length) {
+        const cupRound=!!coach.cupWeek;
         const stageResult=Number.isInteger(coach.stage)?trailStatus(state)[coach.stage]:null;
-        const msg=stageResult?(stageResult.earned?'🏅 '+stageResult.label+' tamamlandı! Parkurdan başka bir durak seçebilirsin.':'Bu tur bitti. '+stageResult.todo.length+' beceri kaldı. Parkurda aynı durağa dokunarak tekrar deneyebilirsin.'):`Keşif tamamlandı! ${coach.done} soru, ${coach.ok} doğru, ${coach.help} ipuçlu deneme. Bugün gösterdiğin çaba çok değerli. İstersen şimdi dinlen.`;
+        const msg=coach.cupWeek?(coach.cupWeek!==cupWeek()?'Yeni hafta başladı. Yeni görevleri parkurda bulabilirsin.':cupState(state).left.length?'Bu tur bitti. '+cupState(state).left.length+' görevi yeniden deneyebilirsin.':'🏆 Altı yıldız topladın! Sertifikanı parkurdan alabilirsin.'):stageResult?(stageResult.earned?'🏅 '+stageResult.label+' tamamlandı! Parkurdan başka bir durak seçebilirsin.':'Bu tur bitti. '+stageResult.todo.length+' beceri kaldı. Parkurda aynı durağa dokunarak tekrar deneyebilirsin.'):`Keşif tamamlandı! ${coach.done} soru, ${coach.ok} doğru, ${coach.help} ipuçlu deneme. Bugün gösterdiğin çaba çok değerli. İstersen şimdi dinlen.`;
         stopCoach();
         $('prFeedback').textContent=msg;
-        if(stageResult){
+        if(stageResult||cupRound){
           const back=document.createElement('button');back.type='button';back.className='btn';back.textContent='Parkura dön';back.onclick=()=>$('trail').focus();$('prFeedback').append(' ',back);
         }
         return;
@@ -2403,6 +2498,7 @@
               else if (i === idx && !opt.ok) b.classList.add('wrong');
             });
             const beforeTrail=trailStatus(state);
+            cupPoint(currentQ.topic,opt.ok);
             recordAnswer(currentQ, opt.ok, usedHint);
             const newMedal=trailStatus(state).find((x,i)=>x.earned&&!beforeTrail[i].earned);
             renderCoach();
@@ -3021,7 +3117,7 @@
     const cleanDisplayDate=s=>typeof s==='string'&&/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(s)?s:'';
     function sanitizeSnapshot(raw){
       if(!raw||raw.version!==1||!["A","B","C"].includes(raw.profile)||![1,2,3].includes(raw.grade)||!raw.data||!Array.isArray(raw.sessions))throw Error('Yedek biçimi geçersiz.');
-      const x=raw.data,grade=raw.grade,solved=int(x.solved),clean={grade,avatar:Number.isInteger(x.avatar)&&x.avatar>=0&&x.avatar<6?x.avatar:0,diffMode:['adaptive','1','2','3'].includes(String(x.diffMode))?String(x.diffMode):'adaptive',adaptiveLvl:Math.min(3,Math.max(1,int(x.adaptiveLvl)||grade)),solved,correct:Math.min(solved,int(x.correct)),streak:Math.min(solved,int(x.streak)),wrongStreak:Math.min(solved,int(x.wrongStreak)),byTopic:{},skill:{},daily:{},activity:{},wrongs:[]};
+      const x=raw.data,grade=raw.grade,solved=int(x.solved),clean={grade,cup:cupState(x),avatar:Number.isInteger(x.avatar)&&x.avatar>=0&&x.avatar<6?x.avatar:0,diffMode:['adaptive','1','2','3'].includes(String(x.diffMode))?String(x.diffMode):'adaptive',adaptiveLvl:Math.min(3,Math.max(1,int(x.adaptiveLvl)||grade)),solved,correct:Math.min(solved,int(x.correct)),streak:Math.min(solved,int(x.streak)),wrongStreak:Math.min(solved,int(x.wrongStreak)),byTopic:{},skill:{},daily:{},activity:{},wrongs:[]};
       for(const t of TOPIC_KEYS){
         const r=x.byTopic?.[t],k=x.skill?.[t];
         if(r&&typeof r==='object'){const s=int(r.s);clean.byTopic[t]={s,c:Math.min(s,int(r.c))};}
