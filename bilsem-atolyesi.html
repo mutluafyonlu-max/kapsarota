@@ -510,6 +510,19 @@
 .kr-note-view:not(:empty){padding:10px;border-left:4px solid #417777;background:#f1faf8;color:#153344;white-space:pre-wrap}
 @media(max-width:620px){.kr-month{grid-template-columns:85px 1fr}.kr-month span:last-child{grid-column:1/-1}}
 @media print{#classResults:not(.kr-with-notes) .kr-note-view,#classResults:not(.kr-with-notes) .kr-public-goal{display:none!important}.kr-edit-note{display:none!important}}
+</style><style>
+.kr-doc-tool{margin:15px 0;padding:15px;background:#f0f6ff;color:#183656;border:1px solid #c5d7ef;border-radius:16px}
+.kr-doc-tool summary{font-weight:bold;cursor:pointer}
+.kr-doc-tool label{display:block;font-weight:600;margin:12px 0}
+.kr-doc-tool textarea{font-weight:400;line-height:1.5}
+.kr-doc-tool a{display:block;padding:10px 0;color:#233887}
+#krStudySheet{display:none}
+@media print{
+ body.kr-study-print>:not(#krStudySheet){display:none!important}
+ body.kr-study-print #krStudySheet{display:block!important;overflow-wrap:anywhere;font:11pt/1.4 Arial,sans-serif;color:#142643}
+ #krStudySheet h1{font-size:19pt;margin:6pt 0}#krStudySheet h2{font-size:12pt;margin:10pt 0 3pt;break-after:avoid}
+ #krStudySheet p{margin:0 0 6pt;white-space:pre-wrap}#krStudySheet div{break-inside:avoid}
+}
 </style></head>
 <body>
   <header class="topbar">
@@ -3616,7 +3629,72 @@
       }
       return buckets.map(b=>({...b,pct:b.n?Math.round(b.ok*20/b.n):null}));
     }
+    const krProjects=[
+      ['odd attention shadow',2,'Ayrıntı araştırmacısı','Aynı nesneyi farklı açılardan çiz. Bir arkadaşının nesneyi hangi ayrıntıdan tanıdığını kaydet.','İki çizimi karşılaştır. En yararlı ipucunu seçip yeni bir nesneyle dene.','İki çizim ve gerekçeli ipucu kartı','İki ayırt edici ayrıntıyı gösterir ve birinin seçimini açıklar.'],
+      ['pattern cipher number matrix',1,'Kuralını kodla','İki sembolle tekrarlayan bir dizi kur. Kuralı gizle ve arkadaşından diziyi sürdürmesini iste.','Bir sembolü değiştir. Yeni kuralı yaz veya göster. Bir arkadaşının nerede takıldığını gözleyip yönergeyi düzelt.','İki örüntü kartı ve çözüm anahtarı','Her iki diziyi de kendi kuralına göre üç adım sürdürür.'],
+      ['memory digit events',2,'Hatırlama laboratuvarı','Dört nesneyi incele. Üzerlerini kapatıp hatırladıklarını çiz. Kaç nesne hatırladığını işaretle.','Başka dört nesneyi bu kez ikili gruplara ayır. Aynı süre sonunda tekrar dene. İki denemede nelerin farklı olduğunu anlat.','İki satırlık gözlem çizelgesi','İki sonucu kaydeder ve en az bir farkı ya da benzerliği belirtir.'],
+      ['maze rotation symmetry paper',1,'Robotuma yol çiziyorum','Dört satır ve dört sütunlu bir alanda başlangıç ve hedef seç. Bir engel koy. Yön kartlarını sırala.','Bir arkadaşın komutları izlesin. Hatalı adımı değiştir. Aynı hedefe ikinci bir yol bul.','Yön kartları ve iki rota','İki rotayı adım adım dener ve kısa olanı ya da eşit olduklarını gösterir.'],
+      ['part cubes net',1,'Küçük mimar','Altı eş kutuyla bir yapı kur. Önden ve üstten görünüşünü çiz.','Çizimlerini kullanarak bir arkadaşından yapıyı kurmasını iste. Eksik kalan bilgiyi çizime ekle.','Yapı modeli ve iki görünüş','İki görünüşü modelle karşılaştırır ve bir ayrıntının neden gerekli olduğunu gösterir.'],
+      ['analogy logic',0,'İpucu yazarı','Üç nesneyi sırala. Dizilişi göstermeden iki ipucu ver. Arkadaşından sırayı kurmasını iste.','Başka bir sıralama da uyuyorsa ipuçlarından birini değiştir. Yeniden dene.','Bilmece kartı ve gerekçeli çözüm','Her ipucunu sırada gösterir ve ikinci bir sıralamanın mümkün olup olmadığını kontrol eder.'],
+      ['listening auditory music',3,'Sesli öykü','Alkış ve masa vuruşu gibi iki sesi farklı şekillerle göster. Dört işaretlik bir ses dizisi oluştur.','Arkadaşın diziyi uygulasın. Bir işareti değiştirip farkı anlat. İstenirse hareket veya görsel kart kullan.','Sembol anahtarı ve iki ses dizisi','Dört işareti sırasıyla uygular ve değişen adımı gösterir.']
+    ];
+    function krDrafts(rows,key,grade){
+      const subset=rows.filter(r=>r.grade===grade&&r.topic===key);
+      const notes=subset.filter(r=>r.observed_on).sort((a,b)=>b.observed_on.localeCompare(a.observed_on));
+      const done=subset.filter(r=>r.completed_at).sort((a,b)=>Date.parse(b.completed_at)-Date.parse(a.completed_at));
+      const [,mod,name,first,second,product,rubric]=krProjects.find(a=>a[0].split(' ').includes(key));
+      const result=done.length?done.slice(0,3).map(r=>new Date(r.completed_at).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'})+' · '+r.score+'/5 doğru · '+r.helped+' ipuçlu soru').join('\n'):'Tamamlanmış görev yok.';
+      const observations=notes.slice(0,3).map(r=>[r.observed_on.split('-').reverse().join('.'),...(r.observed_items||[]).map(n=>OBS_ITEMS[n-1]),r.observation_note].filter(Boolean).join(' · ')).join('\n')||'Henüz kayıtlı gözlem yok.';
+      const next=notes.find(r=>r.next_goal)?.next_goal||'';
+      const access=['','Önce nesnelerle gösterin. Öğrenci çizerek veya işaret ederek yanıt verebilir.','Öğrenciden iki adımı sırayla anlatmasını ve bir örneği değiştirmesini isteyin.','Öğrenciye kendi kuralını belirleme ve farklı bir çözümü gerekçelendirme fırsatı verin.'][grade];
+      return {mod,docs:[
+        ['Öğretmen gözlem raporu',['Son üç tamamlanan görev',result],['Tarihli gözlem örnekleri · En son üç kayıt',observations],['Farklı bir ortamda gözlenecek davranış',next],['Öğretmenin değerlendirmesi ve izleme tarihi',''],['Kullanım amacı','Aday gösterme öncesinde öğretmenin gözlemlerini düzenler. Alıştırma sonuçları tek başına adaylık veya tanı kararı vermez.']],
+        ['Veli görüşme formu',['Görüşme tarihi ve katılımcı rolleri',''],['Veliyle paylaşılacak sınıf içi örnek',''],['Ailenin gözlemi',''],['Evde birlikte deneyelim',krHomeTips[key]],['Okulda yapılacak çalışma ve sorumlusu',''],['Takip tarihi ve görüşme özeti','']],
+        ['ZEP etkinlik önerisi',['İki haftalık çalışma · '+name,'Önerilen süre haftada iki kez 15 dakika. '+access],['Bireysel hedef',next||rubric],['1. hafta · Tasarla',first],['2. hafta · Dene ve geliştir',second],['Öğrenci ürünü',product],['Gözlenebilir ölçüt',rubric],['Öğrenciye sor','İkinci denemende neyi değiştirdin? Tekrar denesen ne yapardın?']]
+      ]};
+    }
+    function krDocumentTool(box,rows,add){
+      const root=add(box,'details','');root.className='no-print kr-doc-tool';
+      add(root,'summary','Gözlem raporu, veli görüşmesi ve ZEP hazırlama');
+      add(root,'p','Seçili rapor filtrelerindeki kayıtlar kullanılır. Buradaki düzenlemeler geçicidir. Filtre değiştirmeden veya kayıt yapmadan önce çıktınızı alın.');
+      const pairs=[...new Map(rows.map(r=>[r.grade+'-'+r.topic,r])).values()];
+      const pick=add(add(root,'label','Sınıf ve beceri'),'select','');
+      pairs.forEach((r,i)=>pick.add(new Option(r.grade+'. sınıf · '+TOPICS[r.topic].short,i)));
+      const kind=add(add(root,'label','Belge'),'select','');
+      ['Öğretmen gözlem raporu','Veli görüşme formu','ZEP etkinlik önerisi'].forEach((title,i)=>kind.add(new Option(title,i)));
+      const body=add(root,'div',''),cache=new Map();
+      const draw=()=>{
+        body.replaceChildren();
+        const row=pairs[+pick.value],index=+kind.value;
+        if(!cache.has(row))cache.set(row,krDrafts(rows,row.topic,row.grade));
+        const {mod,docs}=cache.get(row),[title,...fields]=docs[index];
+        const sub=row.room+' · '+row.grade+'. sınıf · '+row.alias+' · '+TOPICS[row.topic].short;
+        add(body,'strong',sub);
+        if(index===1)add(body,'p','Özel gözlemler ve puanlar bu forma otomatik eklenmez. Paylaşacağınız örneği kendiniz yazın.');
+        for(const field of fields){
+          const input=add(add(body,'label',field[0]),'textarea','');input.rows=Math.min(9,Math.max(2,Math.ceil(field[1].length/70)));input.value=field[1];input.oninput=()=>field[1]=input.value;
+        }
+        const print=add(body,'button','Bu belgeyi yazdır / PDF');print.className='btn';print.type='button';
+        print.onclick=()=>{
+          const sheet=add(document.body,'section','');sheet.id='krStudySheet';
+          add(sheet,'small','KapsaRota · BİLSEM Akademi · '+new Date().toLocaleDateString('tr-TR'));
+          add(sheet,'h1',title);add(sheet,'strong',sub);
+          for(const [label,value] of fields){
+            const block=add(sheet,'div','');add(block,'h2',label);add(block,'p',value.trim()||'__________________________________________');
+          }
+          add(sheet,'small','Öğretmen çalışma taslağı · Resmî form değildir.');
+          document.body.classList.add('kr-study-print');
+          try{window.print()}finally{document.body.classList.remove('kr-study-print');sheet.remove()}
+        };
+        if(index===2){
+          const link=add(body,'a','İlgili ZEP modülünü aç ↗');link.href='otomatik-bep-olusturucu.html?type=zep&mod='+mod;link.target='_blank';link.rel='noopener noreferrer';
+          add(body,'small','Yalnızca modül seçimi aktarılır. Belge metni ve öğrenci bilgileri bu sayfada kalır.');
+        }
+      };
+      pick.onchange=kind.onchange=draw;draw();
+    }
     function krPortfolio(box,rows,add){
+      krDocumentTool(box,rows,add);
       add(box,'h3','Öğrenci portfolyosu · Son altı ay');
       add(box,'small','Grafik seçili filtrelere ve Türkiye saatine göre tamamlanan görevleri gösterir. Soru türleri değişebilir. Aynı beceriyi karşılaştırmak için beceri filtresini kullanın.');
       for(const grade of new Set(rows.map(r=>r.grade))){
