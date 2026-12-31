@@ -235,7 +235,11 @@
       </div>
       <section class="kwrap no-print">
         <div class="khead"><div><b>Günlük zekâ görevim</b><p id="krDailyInfo" aria-live="polite"></p></div><button id="krDaily" type="button">Göreve başla</button></div>
-        <details><summary id="krWeekSummary">Haftalık takvimim</summary>
+        <div style="margin:10px 0;background:#f3f1ff;border-radius:12px;padding:12px;color:#382875">
+<div class="khead"><b>Akıllı tekrarım</b><button type="button" id="krRecallGo">Tekrarı başlat</button></div>
+<p id="krRecallNote" aria-live="polite"></p>
+<small>İlk yanlışından bir gün sonra tekrar dene. Doğru çözdükçe aralık önce 3, sonra 7 güne çıkar. Aynı gün tekrar çözmek tarihi öne çekmez. Sekmeyi kapattığında takvimin de saklansın istiyorsan yalnızca kişisel cihazında aşağıdaki takvimden hatırlamayı aç.</small></div>
+<details><summary id="krWeekSummary">Haftalık takvimim</summary>
           <p>Görevler seçtiğin sınıf ve alana göre hazırlanır. Takvim tüm alanları kapsar. Bir sorunun her gün yalnızca ilk cevabı sayılır.</p>
           <div id="krDays"></div><b>Haftanın rozetleri</b><div id="krAwards"></div>
           <label><input type="checkbox" id="krKeep"> Bu tarayıcıda ilerlememi hatırla</label>
@@ -504,7 +508,7 @@
               </button>
             </div>
           </div>
-          <div id="krWeekParent"></div><div id="krReport"></div>
+          <div id="krWeekParent"></div><section style="padding:12px;line-height:1.6;color:#163849;background:#f2f7ff;border-radius:12px;margin:10px 0;break-inside:avoid"><b>Veliye haftalık not</b><p id="krFamilyBrief" style="white-space:pre-line"></p></section><div id="krReport"></div>
           <div class="relative h-72 w-full">
             <canvas id="skillsChart"></canvas>
           </div>
@@ -1558,12 +1562,16 @@ const suffix=linkedProfile?'_'+linkedProfile+'_g'+passportGrade:'';
 const krKey='krStudioTab2'+suffix,byId=new Map(QUESTIONS.map(q=>[q.id,q]));
       const elKR=id=>document.getElementById(id);
       let round=null,retry=null,tabOK=true,days={},keep=false;
+let recalls={};
       const keepKey='krStudioPersonal1'+suffix;
       let persistent=null;
       try{persistent=localStorage.getItem(keepKey);keep=!!persistent}catch(e){}
       try{
         const saved=JSON.parse(persistent||sessionStorage.getItem(krKey)||'{}');
-        if(saved.days&&typeof saved.days==='object')days=saved.days;
+        for(const [id,r] of Object.entries(saved.recalls||{})){
+ if(byId.has(id)&&r&&[0,1,2].includes(r.step)&&/^\d{4}-\d{2}-\d{2}$/.test(r.due))recalls[id]={step:r.step,due:r.due};
+}
+if(saved.days&&typeof saved.days==='object')days=saved.days;
         for(const [id,a] of Object.entries(saved.answers||{})){
           const q=byId.get(id);
           if(q&&a&&Number.isInteger(a.chosen)&&q.options[a.chosen]&&typeof a.first==='boolean'){
@@ -1575,7 +1583,7 @@ const krKey='krStudioTab2'+suffix,byId=new Map(QUESTIONS.map(q=>[q.id,q]));
         for(const key in state.mascot)if(Number.isFinite(saved.mascot?.[key]))state.mascot[key]=saved.mascot[key];
       }catch(e){tabOK=false}
       function saveKR(){
-        const data=JSON.stringify({answers:state.answers,stars:state.stars,mascot:state.mascot,days});
+        const data=JSON.stringify({answers:state.answers,stars:state.stars,mascot:state.mascot,days,recalls});
         try{
           if(keep){localStorage.setItem(keepKey,data);sessionStorage.removeItem(krKey)}
           else sessionStorage.setItem(krKey,data);
@@ -1587,10 +1595,39 @@ const krKey='krStudioTab2'+suffix,byId=new Map(QUESTIONS.map(q=>[q.id,q]));
       const krShift=(date,n)=>new Date(Date.parse(date+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
       function krLog(q,ok,date=krToday()){
         const day=days[date]??={};
-        if(!Object.hasOwn(day,q.id))day[q.id]=ok;
+        if(!Object.hasOwn(day,q.id)){
+ day[q.id]=ok;
+ const r=recalls[q.id];
+ if(!ok)recalls[q.id]={step:0,due:krShift(date,1)};
+ else if(r&&r.due<=date){
+   if(r.step===2)delete recalls[q.id];
+   else recalls[q.id]={step:r.step+1,due:krShift(date,r.step===0?3:7)};
+ }
+}
         for(const key of Object.keys(days))if(key<krShift(date,-27))delete days[key];
       }
-      function krWeek(date=krToday()){
+      function recallPlan(pool,date){
+ const pending=pool.filter(q=>recalls[q.id]).sort((a,b)=>recalls[a.id].due.localeCompare(recalls[b.id].due));
+ return {ready:pending.filter(q=>recalls[q.id].due<=date),next:pending.find(q=>recalls[q.id].due>date)};
+}
+function familyNote(date){
+ const counts=new Map(),active=new Set();
+ let n=0,ok=0,old=0,oldOk=0;
+ for(let i=0;i<14;i++){
+  const d=krShift(date,-i);
+  for(const [id,v] of Object.entries(days[d]||{})){
+   const q=byId.get(id);if(!q||typeof v!=='boolean')continue;
+   if(i>=7){old++;oldOk+=Number(v);continue}
+   active.add(d);n++;ok+=Number(v);
+   const c=counts.get(q.category)||{name:q.category,n:0,miss:0};c.n++;if(!v)c.miss++;counts.set(q.category,c);
+  }
+ }
+ if(!n)return 'Son 7 gün için kayıt yok. Birlikte bir soru seçin ve “İlk hangi ayrıntıyı fark ettin?” diye sorun.';
+ const focus=[...counts.values()].sort((a,b)=>b.miss-a.miss||b.n-a.n)[0];
+ const suggestion=/hafıza|bellek/i.test(focus.name)?'Üç nesneyi gösterip üzerlerini örtün. Çocuğunuzdan sırasıyla saymasını isteyin.':/örüntü|sıra|şifre/i.test(focus.name)?'İki kaşık ve bir kalemle tekrarlayan bir sıra kurun. “Sırada ne var, neden?” diye sorun.':/yön|dönüş|uzam|küp/i.test(focus.name)?'Bir kutunun bir yüzüne işaret koyun. Çevirmeden önce işaretin nereye geleceğini sorun.':'Bir soruda iki seçeneği karşılaştırın. “Hangisini eledin, hangi ipucu sana yardım etti?” diye sorun.';
+ return 'Son 7 gün · '+active.size+' gün çalıştı. Günlük ilk yanıtlarda '+n+' soruda '+ok+' doğru. '+(old?'Önceki 7 gün · '+oldOk+'/'+old+' doğru. Soru türleri değişebilir.':'Önceki hafta için kayıt yok.')+'\n'+focus.name+' · '+(focus.miss?focus.n+' yanıtta '+focus.miss+' yanlış var. Birini birlikte inceleyin.':'Tüm yanıtlar doğru. Yeni bir örnek deneyin.')+'\nEvde 5 dakika · '+suggestion;
+}
+function krWeek(date=krToday()){
         const monday=krShift(date,-((new Date(date+'T12:00:00Z').getUTCDay()+6)%7));
         const pool=poolKR(),weights=new Map();
         for(const q of pool)if(state.answers[q.id]?.correct===false)weights.set(q.category,(weights.get(q.category)||0)+1);
@@ -1601,10 +1638,11 @@ const krKey='krStudioTab2'+suffix,byId=new Map(QUESTIONS.map(q=>[q.id,q]));
           return {key,count:logs.length,correct:logs.filter(([,v])=>v).length,target,areas:[...new Set(logs.map(([id])=>byId.get(id).category))]};
         });
         const now=rows.find(x=>x.key===date),done=days[date]||{};
-        const picks=pool.filter(q=>!Object.hasOwn(done,q.id)&&!state.answers[q.id]?.correct);
+        const review=recallPlan(pool,date);
+const picks=pool.filter(q=>!Object.hasOwn(done,q.id)&&!state.answers[q.id]?.correct&&!recalls[q.id]);
         const rank=q=>(state.answers[q.id]?100:0)+(q.category===now.target?10:0)+(weights.get(q.category)||0);
         picks.sort((a,b)=>rank(b)-rank(a));
-        const list=picks.slice(0,Math.max(0,3-now.count));
+        const list=[...review.ready,...picks].slice(0,Math.max(0,3-now.count));
         const active=rows.filter(x=>x.count).length,count=rows.reduce((a,x)=>a+x.count,0),correct=rows.reduce((a,x)=>a+x.correct,0);
         const badges=[['İlk adım',count>=1,'1 soru dene'],['Görev yıldızı',rows.some(x=>x.count>=3),'Bir günde 3 soru dene'],['Meraklı kâşif',new Set(rows.flatMap(x=>x.areas)).size>=3,'3 alan keşfet'],['Düzenli çalışma',active>=3,'3 ayrı gün çalış']];
         return {rows,now,list,active,count,correct,badges};
@@ -1619,8 +1657,17 @@ const krKey='krStudioTab2'+suffix,byId=new Map(QUESTIONS.map(q=>[q.id,q]));
         elKR('krWeekSummary').textContent=summary;
         elKR('krAwards').innerHTML=w.badges.map(([title,ok,goal])=>'<div class="'+(ok?'kwon':'')+'">'+(ok?'★ ':'☆ ')+title+'<small>'+goal+'</small></div>').join('');
         elKR('krWeekParent').textContent=summary+'. Her sorunun o günkü ilk yanıtı sayılır. Haftanın rozetleri: '+(w.badges.filter(x=>x[1]).map(x=>x[0]).join(', ')||'Henüz yok')+'.';
-        elKR('krKeep').checked=keep;
+        const review=recallPlan(poolKR(),krToday());
+elKR('krRecallGo').disabled=!!round||!review.ready.length;
+elKR('krRecallNote').textContent=review.ready.length?review.ready.length+' soru seni bekliyor. İlk alan · '+review.ready[0].category+' · Bir turda en fazla 5 soru.':review.next?'Sıradaki tekrar · '+recalls[review.next.id].due.split('-').reverse().join('.')+' · '+review.next.category:'Seçtiğin alanda bekleyen tekrar yok.';
+elKR('krFamilyBrief').textContent=familyNote(krToday());
+elKR('krKeep').checked=keep;
       }
+elKR('krRecallGo').onclick=()=>{
+ const list=recallPlan(poolKR(),krToday()).ready.slice(0,5);
+ if(round||!list.length)return;
+ exitKR();round={list,done:new Set()};renderQuestion();
+};
       elKR('krDaily').onclick=()=>{
         const list=krWeek().list;if(!list.length||round)return;
         exitKR();round={list,done:new Set()};renderQuestion();
@@ -1707,7 +1754,7 @@ function paintKR(){
       elKR('krNew').onclick=()=>{
         if(!confirm('Bu öğrencinin cevapları, yıldızları, takvimi ve kalıcı tarayıcı kaydı silinsin mi?'))return;
         try{if(keep)localStorage.removeItem(keepKey)}catch(e){showToast('Kalıcı kayıt silinemedi.');return}
-        keep=false;days={};exitKR();state.answers={};state.stars=40;state.streak=1;state.mascot={energy:70,wisdom:55,happy:80,xp:0};saveKR();renderQuestion();
+        keep=false;days={};recalls={};exitKR();state.answers={};state.stars=40;state.streak=1;state.mascot={energy:70,wisdom:55,happy:80,xp:0};saveKR();renderQuestion();
       };
 
       // Load saved parent settings safely
@@ -2301,7 +2348,7 @@ function paintKR(){
         const payload = {
           platform: 'KapsaRota BİLSEM Stüdyo',
           studentCode: '',
-          learningReport: reportKR(),weeklyReport: krWeek().rows,
+          learningReport: reportKR(),weeklyReport: krWeek().rows, familyNote:familyNote(krToday()),reviewSchedule:recalls,
           exportedAt: new Date().toISOString(),
           parentSettings: state.parent,
           categoryStats: computeCategoryStats(),
