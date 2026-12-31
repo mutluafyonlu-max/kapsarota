@@ -5,6 +5,8 @@ class El {
  constructor(){this.style={setProperty(){}};this.children=[];this.dataset={};this.classList={toggle(){},add(){}};this.value='10';this._html='';this.hidden=false;}
  set innerHTML(v){this._html=v;this.children=[];}
  get innerHTML(){return this._html}
+ insertBefore(el,before){const i=this.children.indexOf(before);this.children.splice(i<0?this.children.length:i,0,el);return el}
+ add(el){this.appendChild(el)}
  appendChild(el){this.children.push(el);}
  querySelector(){return null;}
  querySelectorAll(sel){if(sel==='button')return this.children;return [];}
@@ -17,7 +19,7 @@ const get=id=>{if(!elements.has(id))elements.set(id,new El());return elements.ge
 const map=new Map();
 const document={getElementById:get,querySelectorAll(){return []},createElement(){return new El()},body:new El()};
 const localStorage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
-const ctx={console,document,localStorage,setTimeout:(fn)=>{fn();return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},confirm:()=>true,window:{speechSynthesis:{cancel(){}}},Date,Math,TextEncoder,TextDecoder,Uint8Array,crypto:require('node:crypto').webcrypto,btoa,atob,Blob,CompressionStream,DecompressionStream};
+const ctx={Option:class{constructor(text,value){this.text=text;this.value=value}},URLSearchParams,location:{search:"",hash:""},console,document,localStorage,setTimeout:(fn)=>{fn();return 1},clearTimeout(){},setInterval(){return 1},clearInterval(){},confirm:()=>true,window:{addEventListener(){},speechSynthesis:{cancel(){}}},Date,Math,TextEncoder,TextDecoder,Uint8Array,crypto:require('node:crypto').webcrypto,btoa,atob,Blob,CompressionStream,DecompressionStream};
 vm.createContext(ctx);
 // Instrument the final IIFE boundary rather than depending on adjacent startup calls.
 const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)].map(m=>m[1]);
@@ -63,9 +65,9 @@ for(let i=0;i<5;i++){
 assert.equal(a.coach,null);assert.equal(a.state.daily[a.dayKey()],5);
 let topic='rotation';a.state.skill[topic]={level:2,run:0,mistakes:0,stage:0,due:'',assisted:0,independent:0};
 const q=a.GENERATORS[topic](2);
-a.recordAnswer(q,true);a.recordAnswer(q,true);a.recordAnswer(q,true);
+a.recordAnswer(q,true,false,true);a.recordAnswer(q,true,false,true);a.recordAnswer(q,true,false,true);
 assert.equal(a.effectiveLevel(topic),3);assert.equal(a.effectiveLevel('matrix'),2);
-a.recordAnswer(q,false);a.recordAnswer(q,false);
+a.recordAnswer(q,false,false,true);a.recordAnswer(q,false,false,true);
 assert.equal(a.effectiveLevel(topic),2);
 a.recordAnswer(q,true,true);
 assert.equal(a.skillFor(topic).assisted,1);
