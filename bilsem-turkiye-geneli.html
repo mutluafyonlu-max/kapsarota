@@ -277,11 +277,36 @@
   const citySel = $('tg-city');
   CITIES.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; if (c === 'Afyonkarahisar') o.selected = true; citySel.appendChild(o); });
 
-  let selectedGrade = 1;
+  function krEntryGrade(){
+      const value=new URLSearchParams(location.search).get('sinif');
+      return /^[123]$/.test(value||'')?value:'';
+    }
+    function krGradeLinks(grade){
+      const value=String(grade);
+      for(const link of document.querySelectorAll('a[href]')){
+        const raw=link.getAttribute('href');
+        if(!/^(?:\.\/)?bilsem-(?:atolyesi|yeni-nesil-studyo|turkiye-geneli)\.html(?:[?#]|$)/.test(raw))continue;
+        const url=new URL(raw,location.href);
+        if(/^[123]$/.test(value))url.searchParams.set('sinif',value);
+        else url.searchParams.delete('sinif');
+        link.setAttribute('href',raw.split(/[?#]/)[0]+url.search+url.hash);
+      }
+    }
+  let selectedGrade = Number(krEntryGrade())||1;
+  function syncExamGrade(){
+    krGradeLinks(selectedGrade);
+    document.querySelectorAll('.gbtn[data-g]').forEach(x=>{
+      const on=Number(x.dataset.g)===selectedGrade;
+      x.classList.toggle('active',on);
+      x.setAttribute('aria-pressed',String(on));
+    });
+  }
+  syncExamGrade();
   document.querySelectorAll('.gbtn[data-g]').forEach(b => {
     b.onclick = () => {
       selectedGrade = Number(b.dataset.g);
-      document.querySelectorAll('.gbtn[data-g]').forEach(x => x.classList.toggle('active', x === b));
+      syncExamGrade();
+      loadBoard(selectedGrade);
     };
   });
   document.querySelectorAll('.gbtn[data-qcnt]').forEach(b => {
@@ -943,7 +968,7 @@
     loadBoard(activeTab ? Number(activeTab.dataset.lg) : 1);
   };
 
-  window.addEventListener('DOMContentLoaded', () => { loadLiveStats(); loadBoard(1); });
+  window.addEventListener('DOMContentLoaded', () => { loadLiveStats(); loadBoard(selectedGrade); });
 })();
 </script>
 <script>
@@ -958,12 +983,12 @@
         sent = true;
         try {
           if (window.KAPSA_AUTH?.url) {
-            const gEl = document.querySelector('select[id*="grade"],select[id*="sinif"],select');
+            const gEl = document.querySelector('.gbtn[data-g].active');
             const ilEl = document.querySelector('select[id*="il"],select[id*="city"]');
             fetch(window.KAPSA_AUTH.url + '/rest/v1/sinav_katilim', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'apikey': window.KAPSA_AUTH.publishableKey, 'Prefer': 'return=minimal' },
-              body: JSON.stringify({ sinav_turu: 'bilsem', sinif: gEl ? gEl.value : '', il: ilEl ? ilEl.value : '', zorluk: '' })
+              body: JSON.stringify({ sinav_turu: 'bilsem', sinif: gEl ? gEl.dataset.g : '', il: ilEl ? ilEl.value : '', zorluk: '' })
             }).catch(() => {});
           }
         } catch (_) {}
