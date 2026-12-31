@@ -1516,6 +1516,21 @@
       krThousand(QUESTIONS);
 
       const ALL_CATS = ['Matris', 'Simetri', 'Küp', 'Hafıza', 'Şifreleme', 'Gölge', 'İşitsel', 'Parça-Bütün', 'Dedektif', 'Örüntü', 'Dikkat', 'Görsel Dönüş', 'Terazi', 'Sayı Makinesi'];
+      function krEntryGrade(){
+      const value=new URLSearchParams(location.search).get('sinif');
+      return /^[123]$/.test(value||'')?value:'';
+    }
+    function krGradeLinks(grade){
+      const value=String(grade);
+      for(const link of document.querySelectorAll('a[href]')){
+        const raw=link.getAttribute('href');
+        if(!/^(?:\.\/)?bilsem-(?:atolyesi|yeni-nesil-studyo|turkiye-geneli)\.html(?:[?#]|$)/.test(raw))continue;
+        const url=new URL(raw,location.href);
+        if(/^[123]$/.test(value))url.searchParams.set('sinif',value);
+        else url.searchParams.delete('sinif');
+        link.setAttribute('href',raw.split(/[?#]/)[0]+url.search+url.hash);
+      }
+    }
       const state = {
         stars: 40,
         streak: 1,
@@ -1590,7 +1605,7 @@
       }
       function drawWeek(){
         const w=krWeek(),names=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
-        elKR('krDailyInfo').textContent=w.now.count>=3?'Bugünkü görevi tamamladın!':w.list.length?'Bugün 3 farklı soru · '+w.now.count+'/3 · '+[...new Set(w.list.map(x=>x.category))].join(', '):'Bu seçimde yeni görev kalmadı. Alan filtresini genişletebilirsin.';
+        elKR('krDailyInfo').textContent=w.now.count>=3?'Bugünkü görevi tamamladın!':w.list.length?(state.gradeFilter==='all'?'Tüm sınıflar':state.gradeFilter+'. sınıf')+' · Bugün 3 farklı soru · '+w.now.count+'/3 · '+[...new Set(w.list.map(x=>x.category))].join(', '):'Bu seçimde yeni görev kalmadı. Alan filtresini genişletebilirsin.';
         elKR('krDaily').disabled=!w.list.length||!!round;
         elKR('krDaily').textContent=round?'Önce açık turu bitir':w.now.count>=3?'Tamamlandı':'Göreve başla';
         elKR('krDays').innerHTML=w.rows.map((x,i)=>'<div class="'+(x.key===w.now.key?'ktoday':'')+'"><b>'+names[i]+' '+x.key.slice(8)+'.'+x.key.slice(5,7)+'</b><progress max="3" value="'+Math.min(x.count,3)+'"></progress><small>'+(x.count?x.correct+'/'+x.count+' doğru':x.key<w.now.key?'Kayıt yok':'Öneri')+'</small><span>'+(x.count?x.areas.join(', '):x.key<w.now.key?'':x.target)+'</span></div>').join('');
@@ -2140,8 +2155,10 @@
         btn.addEventListener('click', () => {
           exitKR();
           state.gradeFilter = btn.dataset.grade;
+          krGradeLinks(state.gradeFilter);
           state.currentIndex = 0;
           document.querySelectorAll('.grade-btn').forEach(b => {
+            b.setAttribute('aria-pressed',String(b===btn));
             b.className = 'grade-btn rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-200';
           });
           btn.className = 'grade-btn rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white';
@@ -2280,7 +2297,9 @@
       window.addEventListener('storage',e=>{if(e.key===keepKey&&keep){keep=false;tabOK=false;paintKR();showToast('Başka sekmede kayıt değişti. Bu sekmede kalıcı kayıt durdu.')}});
       // ==================== INIT ====================
       renderPomo();
-      renderQuestion();
+      const entryGrade=krEntryGrade();
+      if(entryGrade)document.querySelector('.grade-btn[data-grade="'+entryGrade+'"]').click();
+      else renderQuestion();
     })();
   </script>
   <script defer src="kr-cro-kopru.js?v=20261229"></script>
