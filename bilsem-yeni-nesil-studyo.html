@@ -739,6 +739,113 @@
 })();
 </script>
 
+
+<section id="krTabletSim" style="max-width:1080px;margin:22px auto;padding:22px;border-radius:20px;background:#f8fafc;border:2px solid #93c5fd;box-shadow:0 10px 28px rgba(30,58,138,.09);color:#1e293b">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+    <div>
+      <span style="display:inline-block;padding:4px 11px;border-radius:999px;background:#dbeafe;color:#1e40af;font-size:12px;font-weight:800">📱 GERÇEK MEB TABLET SINAVI SİMÜLASYONU · GÖZ YORMAYAN MOD</span>
+      <h2 style="margin:6px 0 4px;font-size:21px;color:#1e3a8a">Tablet Sınavı Provası (1 · 2 · 3. Sınıf Seçicili)</h2>
+      <p style="margin:0;font-size:13.5px;color:#475569">Büyük dokunmatik seçenekler, soru başı 40 sn zaman çubuğu ve sesli okuma desteğiyle gerçek tablet sınavı deneyimi.</p>
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+      <select id="krTabGrade" style="padding:8px 12px;border-radius:10px;border:1.5px solid #93c5fd;font-weight:700;font-size:13px;background:#fff;color:#1e3a8a">
+        <option value="1">1. Sınıf Provası</option>
+        <option value="2">2. Sınıf Provası</option>
+        <option value="3">3. Sınıf Provası</option>
+      </select>
+      <button type="button" id="krTabSpeak" style="padding:8px 12px;border-radius:10px;border:1.5px solid #2563eb;background:#fff;color:#2563eb;font-weight:700;font-size:13px;cursor:pointer">🔊 Soruyu Sesli Oku</button>
+      <button type="button" id="krTabStart" style="padding:8px 14px;border-radius:10px;border:1.5px solid #1d4ed8;background:#1d4ed8;color:#fff;font-weight:800;font-size:13px;cursor:pointer">▶️ Tablet Provasını Başlat</button>
+    </div>
+  </div>
+  <div id="krTabBox" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:16px;padding:18px;text-align:center;color:#475569;font-size:14px">
+    Sınıf düzeyini seçip <strong>“▶️ Tablet Provasını Başlat”</strong> butonuna dokunun (8 soruluk mini tablet provası, anında karne!).
+  </div>
+</section>
+<script>
+(function(){
+  const BANK = {
+    1: [
+      { q:'Sıradaki şekil hangisidir?  ●  ■  ●  ■  ●  ?', opts:['●','■','▲','◆'], ans:1 },
+      { q:'Hangisi diğerlerinden FARKLIDIR?', opts:['🍎 Elma','🍌 Muz','🚗 Araba','🍇 Üzüm'], ans:2 },
+      { q:'2, 4, 6, 8, ? — Soru işaretine hangi sayı gelir?', opts:['9','10','11','12'], ans:1 },
+      { q:'Kuş → Yuva ise Arı → ?', opts:['Kovan','Kümes','Ahır','Deniz'], ans:0 },
+      { q:'Üstte 1 yıldız, altta 2 kalp olan kart hangisidir?', opts:['★ / ♥ ♥','★ ★ / ♥','♥ / ★ ★','♥ ♥ / ★'], ans:0 },
+      { q:'Göz → Görmek ise Kulak → ?', opts:['Yürümek','Duymak','Tatmak','Tutmak'], ans:1 },
+      { q:'10, 9, 8, ?, 6 — Eksik sayı hangisidir?', opts:['5','7','8','4'], ans:1 },
+      { q:'Kış → Kar ise Yaz → ?', opts:['Buz','Sıcak','Sis','Dolu'], ans:1 }
+    ],
+    2: [
+      { q:'3, 6, 9, 12, ? — Sıradaki sayı hangisidir?', opts:['14','15','16','18'], ans:1 },
+      { q:'Terzi → Diker ise Fırıncı → ?', opts:['Sular','Örer','Pişirir','Boyar'], ans:2 },
+      { q:'Saat 12 yönündeki ok saat yönünde 90° dönerse nereyi gösterir?', opts:['Saat 3 (➡️)','Saat 6 (⬇️)','Saat 9 (⬅️)','Saat 12 (⬆️)'], ans:0 },
+      { q:'Can, Ali’den uzun; Ece, Can’dan uzundur. En uzun kimdir?', opts:['Ali','Can','Ece','Bilinmez'], ans:2 },
+      { q:'20, 17, 14, 11, ? — Eksik sayı hangisidir?', opts:['9','8','7','10'], ans:1 },
+      { q:'Kitap → Sayfa ise Ağaç → ?', opts:['Taş','Bulut','Yaprak','Cam'], ans:2 },
+      { q:'“K L M N” sırasının aynadaki (tersten) görüntüsü hangisidir?', opts:['N M L K','M N K L','K L N M','N L M K'], ans:0 },
+      { q:'Eldiven → El ise Bere → ?', opts:['Kol','Baş','Ayak','Diz'], ans:1 }
+    ],
+    3: [
+      { q:'2, 5, 10, 17, ? — Artış (+3, +5, +7, +9) kuralına göre sıradaki sayı?', opts:['24','25','26','28'], ans:2 },
+      { q:'Bir sırada Ali baştan 4., sondan 5. sıradadır. Sırada kaç kişi vardır?', opts:['7','8','9','10'], ans:1 },
+      { q:'Saat 6 yönündeki ok saat yönünün TERSİNE 90° dönerse nereyi gösterir?', opts:['Saat 9 (⬅️)','Saat 3 (➡️)','Saat 12 (⬆️)','Saat 6 (⬇️)'], ans:1 },
+      { q:'Litre → Sıvı ise Kilogram → ?', opts:['Uzunluk','Sıcaklık','Ağırlık','Zaman'], ans:2 },
+      { q:'3 küp yan yana, ortadakinin üstünde 2 küp daha var. Toplam kaç küp?', opts:['4','5','6','7'], ans:1 },
+      { q:'64, 32, 16, 8, ? — Sıradaki sayı hangisidir?', opts:['6','4','2','0'], ans:1 },
+      { q:'Keman → Kemancı ise Davul → ?', opts:['Sazcı','Piyanist','Davulcu','Flütçü'], ans:2 },
+      { q:'Hangi sayı örüntüyü bozar?  5, 10, 15, 21, 25', opts:['10','15','21','25'], ans:2 }
+    ]
+  };
+  let qs=[], idx=0, score=0, timer=null, left=40;
+  const box=document.getElementById('krTabBox');
+  function stopT(){ if(timer){ clearInterval(timer); timer=null; } }
+  function speakQ(){
+    if(!qs[idx] || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(qs[idx].q); u.lang='tr-TR'; u.rate=0.95;
+    window.speechSynthesis.speak(u);
+  }
+  document.getElementById('krTabSpeak').onclick=speakQ;
+  function render(){
+    stopT();
+    if(idx>=qs.length){
+      const pct=Math.round(score*100/qs.length);
+      box.innerHTML='<div style="padding:10px"><h3 style="margin:0 0 8px;color:#1e3a8a;font-size:20px">🎉 Tablet Sınavı Provası Tamamlandı!</h3>'
+        +'<div style="font-size:26px;font-weight:900;color:'+(pct>=75?'#16a34a':'#d97706')+';margin-bottom:8px">'+score+' / '+qs.length+' Doğru (%'+pct+')</div>'
+        +'<p style="margin:0 0 12px;color:#475569">Harika bir çalışma! Farklı bir sınıf seviyesi seçip tekrar deneyebilirsiniz.</p>'
+        +'<button type="button" id="krTabRetry" style="padding:10px 18px;border-radius:10px;border:0;background:#1d4ed8;color:#fff;font-weight:800;cursor:pointer">🔄 Tekrar Çöz</button></div>';
+      document.getElementById('krTabRetry').onclick=start;
+      return;
+    }
+    const q=qs[idx]; left=40;
+    box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;font-weight:800;color:#1e3a8a"><span>Soru '+(idx+1)+' / '+qs.length+'</span><span id="krTabTime" style="color:#b45309">⏱️ 40 sn</span></div>'
+      +'<div style="height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:14px"><div id="krTabBar" style="height:100%;width:100%;background:#2563eb;transition:width 1s linear"></div></div>'
+      +'<div style="font-size:17px;font-weight:800;color:#0f172a;margin-bottom:16px;text-align:left">'+q.q+'</div>'
+      +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">'
+      +q.opts.map((o,i)=>'<button type="button" class="kr-topt" data-i="'+i+'" style="padding:16px 12px;border-radius:14px;border:2px solid #cbd5e1;background:#f8fafc;font-size:16px;font-weight:800;cursor:pointer;color:#1e293b">'+o+'</button>').join('')
+      +'</div>';
+    box.querySelectorAll('.kr-topt').forEach(b=>b.onclick=()=>{
+      stopT();
+      const pick=Number(b.dataset.i);
+      if(pick===q.ans){ score++; b.style.background='#dcfce7'; b.style.borderColor='#16a34a'; }
+      else { b.style.background='#fee2e2'; b.style.borderColor='#dc2626'; }
+      setTimeout(()=>{ idx++; render(); }, 650);
+    });
+    timer=setInterval(()=>{
+      left--;
+      const tEl=document.getElementById('krTabTime'), bEl=document.getElementById('krTabBar');
+      if(tEl) tEl.textContent='⏱️ '+left+' sn';
+      if(bEl) bEl.style.width=(left*2.5)+'%';
+      if(left<=0){ stopT(); idx++; render(); }
+    }, 1000);
+  }
+  function start(){
+    const g=document.getElementById('krTabGrade').value;
+    qs=BANK[g]||BANK[1]; idx=0; score=0; render();
+  }
+  document.getElementById('krTabStart').onclick=start;
+})();
+</script>
+
 <section id="krBilsemPaketVitrini" style="max-width:1080px;margin:22px auto;padding:26px 22px;border-radius:22px;background:radial-gradient(circle at top,#3b0764,#1e1b4b 60%,#0f172a);color:#fff;border:2px solid #eab308;box-shadow:0 16px 40px rgba(30,27,75,.28)">
   <div style="text-align:center;margin-bottom:20px">
     <span style="display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,#f59e0b,#eab308);color:#111827;font-weight:900;font-size:12px;letter-spacing:.05em">⏳ BİLSEM &amp; DİKKAT GELİŞİMİNDE 3 KADEMELİ PROGRAM</span>
