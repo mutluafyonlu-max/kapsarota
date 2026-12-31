@@ -8943,6 +8943,26 @@ const krLessonSupports=[
 ];
 const krPracticeLevels=['Kolay','Orta','İleri'];
 function krPracticeIndex(t){return [1,2].includes(+t.score)?0:[4,5].includes(+t.score)?2:1}
+function krHomePractice(seed){
+ const examples={
+ 'Çubuklarla çıkarma':'İki basamaklı sayıları onluk şeritler ve tek karelerle kurun. İlk işlemde çıkarılacak parçaları ayırın. Çocuğunuz kalanı göstersin ve parçaları yeniden birleştirerek kontrol etsin.',
+ 'Onluk ve birlik atölyesi':'İlk işlemdeki sayıları kâğıda çizin. Her onluk için bir çizgi, her birlik için bir nokta kullanın. Noktaları birlikte sayın. On nokta varsa çevresini çizip bir onlukla değiştirin.',
+ 'Sayıyı kur':'Bir sayı kartı seçin. Onlukları uzun çizgiler, birlikleri noktalarla gösterin. Çocuğunuzdan çizime uyan kartı bulmasını isteyin. Sonra rolleri değişin.',
+ 'Eşit gruplar':'Üç kâğıt tabak çizin. Her birine iki elma çizin. Her tabakta eşit sayıda elma olduğunu kontrol ettirin. Toplamı çizim üzerinden bulmasını isteyin.',
+ 'Paylaş ve grupla':'Altı çorap resmi çizin. İki çekmece resmi arasında eşit paylaştırın. Her çekmecede kaç çorap olduğunu ve eşitliği nasıl kontrol ettiğini sorun.',
+ 'Sınıf dükkânı':'Ürün kartlarını masaya koyun. Biriniz satıcı, diğeriniz müşteri olsun. İlk alışverişi canlandırın. Ücretle para üstünü birleştirince başlangıçtaki para elde ediliyor mu?',
+ 'Günüm ve saat':'Kâğıda bir saat çizin. Kartlardan birindeki saati akrep ve yelkovanla gösterin. Çocuğunuz aynı saati bulsun. O saatte evde neler yaptığınızı konuşun.',
+ 'Öykü dedektifi':'Metni birlikte inceleyin. Bir soruyu seçin. Çocuğunuz yanıtını söylesin veya göstersin. Yanıtı bulmasına yardım eden sözcüğün altını çizin.',
+ 'Hece ritmi':'Evdeki iki eşyanın adını sırayla söyleyin. Her hecede masaya bir kez dokunun. Çocuğunuz bir eşya seçsin, bu kez ritmi siz takip edin.',
+ 'Cümle tamircisi':'İlk cümleyi bir kâğıda geçirin. Çocuğunuzun düzeltmek istediği yeri göstermesini bekleyin. İki biçimi yan yana okuyun.',
+ 'Sözcük çiftleri':'İlk sözcük kartını ortaya koyun. Yanına uygun iki seçenekten birini seçmesini isteyin. Bulduğu çiftten bir sözcüğü günlük bir cümlede kullanın.',
+ 'Takıldığım adımı anlatıyorum':'Birlikte çanta hazırlayın. Yardım istemek için kullanacağı sözü veya işareti önceden seçin. İstediğinde yalnızca o adımda destek olun.',
+ 'Önce, sonra, en son':'Sofra hazırlığından üç adımı çizin. Kartları karıştırın. Çocuğunuz sıraya koysun. Farklı bir sıranın da işe yarayıp yaramayacağını birlikte deneyin.',
+ 'Ortak kule':'Birlikte kutulardan kule yapın. Sırayla bir kutu koyun. Sırasını nasıl belirttiğini gözleyin.',
+ 'Söz sende':'Birlikte sevdiğiniz bir etkinlik hakkında konuşun. Söz sırasını bir kartla belirtin. Konuşmak ya da işaret etmek için zaman tanıyın.'
+ };
+ return examples[seed.type]||'Aşağıdaki görevlerden birini seçin. Evde kullanabileceğiniz bir örnek belirleyin. İlk adımı gösterin, sonra çocuğunuzun kendi yöntemiyle denemesine fırsat verin.';
+}
 function krPracticeDraft(t){
  const seed=krLessonSeed(t);
  const examples={
@@ -8963,7 +8983,7 @@ function krPracticeDraft(t){
  'Markete gitmeden':['Domates.','Ekmek, peynir, süt.','Ekmek, domates, süt.']
  };
  const practice=examples[seed.type]||['İlk görevi birlikte incele. Öğretmenin bir örnek göstersin. İlk adımı sen dene.','Bir görevi seç ve dene. Bitirince yaptığını yönergeyle karşılaştır.','Öğretmeninle farklı bir örnek veya ortam seç. Aynı beceriyi orada uygula. Neyi değiştirdiğini göster.'];
- return {...seed,method:t.method||'',material:t.mat||'',criterion:t.desc||'',level:krPracticeIndex(t),practice:[...practice],notes:[...(keys[seed.type]||['Modelden sonra öğrencinin katıldığı ilk adımı kaydedin.','İlk denemede ne kadar destek gerektiğini kaydedin.','Değişen koşulu ve bağımsız yapılan adımı kaydedin.'])]};
+ return {...seed,home:krHomePractice(seed),method:t.method||'',material:t.mat||'',criterion:t.desc||'',level:krPracticeIndex(t),practice:[...practice],notes:[...(keys[seed.type]||['Modelden sonra öğrencinin katıldığı ilk adımı kaydedin.','İlk denemede ne kadar destek gerektiğini kaydedin.','Değişen koşulu ve bağımsız yapılan adımı kaydedin.'])]};
 }
 function krLessonParts(t,d){
  const v=d.practice?d:krPracticeDraft(t),level=v.level,caption='Uygulama düzeyi • '+krPracticeLevels[level];
@@ -8992,6 +9012,8 @@ function krLessonParts(t,d){
  ['Öğrenci çalışma kâğıdı','Calisma',strip+student+(level<2?activity:'')+p('Yanıtını yazabilir, çizebilir, işaret edebilir veya gösterebilirsin.')+tasks.map((s,i)=>(enabled('focus')||enabled('reading')?head('Görev '+(i+1))+splitSteps(s).map(v=>p((enabled('focus')?'□ ':'')+v)).join(''):head((i+1)+'. '+s))+p('__________________________________________')+p('__________________________________________')).join('')+(level===2?activity+p('__________________________________________'):'')+head('Bugün nasıl çalıştım?')+p('□ Kendim denedim     □ Yardım aldım     □ Bir daha denemek istiyorum')],
  ['Kesme ve eşleme kartları','Kartlar',p('Kartları çizgilerden ayırın. Gerektiğinde gerçek nesne veya görselle birlikte kullanın.')+table(['Kart','Kart'],materials)+supportCards],
  ['Hedef değerlendirme formu','Degerlendirme',title+p(caption)+p('Ek çalışma • '+v.practice[level])+p('Model gösterilen denemeyi bağımsız başarıya katmayın.')+p('Tarih _____________    Ortam _____________    Uygulayan _____________')+p(d.criterion)+observe+head('Gözlem kaydı')+p('Her fırsatta bir sonuç işaretleyin. Uygulanmayan satırları boş bırakın. Gerektiğinde yeni sayfa kullanın.')+table(['Fırsat','Bağımsız doğru','İpucuyla doğru','Diğer tepki','İpucu / not'],Array.from({length:5},(_,i)=>[String(i+1),'□','□','□','________']))+p('Toplam fırsat ____   Bağımsız doğru ____   İpucuyla doğru ____')+p('Ürün, süre veya sıklık ölçümü için gözlem ve birim ________________________')+p('Sonraki adım ______________________   İzleme tarihi ______________')]];
+ const homeLevel=['Önce bir örnek gösterin. Sonra ilk adımı birlikte deneyin.','İlk denemede bekleyin. İhtiyaç duyarsa tek bir ipucu verin.','Aynı beceriyi farklı bir nesne veya ortamla denemesini isteyin.'][level];
+ docs.push(['Aile çalışması','Aile',title+head('Evde birlikte • 5 dakika')+p(d.home?.trim()||krHomePractice(v))+p(homeLevel)+head('Bir görev seçin')+p('Kart gereken görevlerde öğretmenin verdiği kesme ve eşleme kartlarını kullanın.')+body+tasks.map((x,i)=>p((i+1)+'. '+x)).join('')+guidance+head('Çocuğunuzun seçimine yer açın')+p('Yanıtı sözle, çizerek veya işaretle verebilir. Yorulursa ara verin. “Bu adımı kendi başına yaptın.” gibi somut bir geri bildirim verin.')+head('Öğretmene kısa not')+p('Her denemede uygun kutuyu işaretleyin. Denemediğiniz satırı boş bırakın.')+table(['Tarih','Kendi yaptı','Destekle yaptı','Henüz yapmadı'],[['________','□','□','□'],['________','□','□','□']])+p('En rahat yaptığı adım __________________________')+p('İşe yarayan destek veya sorumuz __________________________')]);
  return docs.map(([title,file,content])=>({title,file,html:'<h1>'+title+'</h1>'+content}));
 }
 function krLessonPanel(ctx){
@@ -9014,7 +9036,7 @@ function krLessonPanel(ctx){
  parts().forEach((d,i)=>kind.add(new Option(d.title,i)));
  const fields={};
  edit.append(make('summary','İçeriği öğrenciye göre düzenle'));
- for(const [key,label] of Object.entries({context:'Öğrenci yönergesi ve örnek',tasks:'Görevler • Her satıra bir görev',cards:'Kartlar • Her satıra bir kart',method:'Öğretim yöntemi',material:'Malzeme ve erişim araçları',criterion:'Hedef ve ölçüt',answer:'Öğretmen kontrol notu veya cevaplar'})){
+ for(const [key,label] of Object.entries({home:'Aile çalışması • Evde uygulama',context:'Öğrenci yönergesi ve örnek',tasks:'Görevler • Her satıra bir görev',cards:'Kartlar • Her satıra bir kart',method:'Öğretim yöntemi',material:'Malzeme ve erişim araçları',criterion:'Hedef ve ölçüt',answer:'Öğretmen kontrol notu veya cevaplar'})){
    const wrap=make('label',label),field=make('textarea');field.rows=key==='cards'?5:3;field.maxLength=2500;field.style.cssText='width:100%;box-sizing:border-box;display:block;font:inherit;margin:4px 0 10px';
    field.oninput=()=>{draft()[key]=field.value;draw()};wrap.append(field);edit.append(wrap);fields[key]=field;
  }
@@ -9068,14 +9090,14 @@ function krLessonPanel(ctx){
       });
       const url=URL.createObjectURL(new Blob([D.makeZip(files)],{type:'application/zip'})),a=make('a');
       a.href=url;a.download='BEP-Uygulama.zip';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
-      status.textContent=files.length+' belge hazırlandı. Öğrenciye yalnızca uygun çalışma kâğıdını ve kartları verin.';
+      status.textContent=files.length+' belge hazırlandı. Aileye ev çalışmasını ve gerekiyorsa kartları verin. Öğretmen belgelerini ayrı tutun.';
     }
    }catch(e){status.textContent='Belge hazırlanamadı. '+e.message}
  }
  select.onchange=load;kind.onchange=draw;
  actions.append(button('Word indir',()=>output('word')),button('Yazdır / PDF',()=>output('print')),button('Tüm hedefleri ZIP indir',()=>output('zip')));
  preview.style.cssText='background:white;color:#203447;padding:12px;border-radius:10px;overflow:auto;max-height:400px;margin-top:10px';
- panel.append(make('summary','Sınıf içi uygulama • Hedef başına 4 belge'),select,info,levelBox,supports,edit,kind,actions,status,preview);
+ panel.append(make('summary','Akıllı Materyal Atölyesi • Hedef başına 5 belge'),select,info,levelBox,supports,edit,kind,actions,status,preview);
  load();
 }
 function krSupportLine(score){
