@@ -439,7 +439,21 @@
 #ka-settings,#tab-practice{scroll-margin-top:100px}
 @media(max-width:900px){.ka-picks{grid-template-columns:1fr;gap:8px}.ka-picks>*{padding:10px 14px}.ka-intro svg{width:32%}.ka-intro strong{font-size:12px}.ka-picks small{margin-top:0}.ka-picks b{font-size:16px}}
 @media(max-width:480px){.ka-intro{padding:0 12px}.ka-intro svg{width:29%}.ka-intro>div{padding:16px 0}.ka-intro h1{font-size:23px}.ka-intro p{font-size:14px}.ka-picks{margin:10px 0}.ka-picks>*{gap:9px;padding:10px}.ka-picks small{font-size:12px}}
-</style><style>.ka-level.pill-row{margin:14px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ka-level .grade-btn{min-height:42px;min-width:78px}.ka-level .grade-btn:focus-visible{outline:3px solid #5147a4;outline-offset:2px}@media(max-width:490px){.ka-level.pill-row>span{width:100%}.ka-level .grade-btn{flex:1;padding:8px 4px;min-width:0}}</style></head>
+</style><style>.ka-level.pill-row{margin:14px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px}.ka-level .grade-btn{min-height:42px;min-width:78px}.ka-level .grade-btn:focus-visible{outline:3px solid #5147a4;outline-offset:2px}@media(max-width:490px){.ka-level.pill-row>span{width:100%}.ka-level .grade-btn{flex:1;padding:8px 4px;min-width:0}}</style><style>
+#trail{scroll-margin-top:95px;padding:clamp(14px,2vw,24px);margin:15px 0;border:1px solid #bfcde8;border-radius:22px;color:#213660;background:linear-gradient(125deg,#effaff,#f5f2ff)}
+#trail h2{margin:0;color:#292862;font-size:23px}.trail-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.trail-head>div:last-child{margin-left:auto}
+#trailIcon{font-size:38px;border-radius:50%;background:white;padding:7px}
+#trailChoose{display:flex;gap:4px;flex-wrap:wrap}
+#trail button{font:inherit;cursor:pointer;color:#203656;background:white;border:2px solid #cedbf0;border-radius:15px}
+#trail button:focus-visible,#trail button:hover{outline:3px solid #553da7;outline-offset:2px}
+#trailChoose button{font-size:22px;min-width:44px;min-height:44px;padding:2px}
+#trailChoose [aria-pressed=true],#trailMap [aria-current]{border-color:#5545b1;background:#edeaff}
+#trailMap{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#trailMap button{text-align:left;padding:12px;display:grid;align-content:start;gap:5px;overflow-wrap:anywhere}
+#trailMap small{font-weight:700;color:#325687}#trailMap span{font-size:13px;line-height:1.45}#trailMap .won{background:#fff7d9;border-color:#edbd59}
+@media(max-width:740px){#trailMap{grid-template-columns:repeat(2,minmax(0,1fr))}.trail-head>div:last-child{margin:0}#trailMap button{padding:9px;font-size:14px}}
+@media(max-width:370px){#trailMap{grid-template-columns:1fr}}
+</style></head>
 <body>
   <header class="topbar">
     <a class="brand" href="index.html">KapsaRota · BİLSEM Zekâ Atölyesi</a>
@@ -498,6 +512,7 @@
           <button type="button" class="diff-btn" data-diff="3">Zor</button>
         </div>
         <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn teal" id="trailJump">🏅 Zekâ parkurum</button>
           <button type="button" class="btn" id="btnDaily10">▶ 10 soruluk çalışma</button>
           <button type="button" class="btn secondary" id="btnOpenLessons">🎓 Konu Anlatımına Geç</button>
         </div>
@@ -575,6 +590,11 @@
 
     <!-- 1. 22 ALANLI ALIŞTIRMA -->
     <section id="tab-practice" class="panel active">
+      <section id="trail" tabindex="-1" class="no-print" aria-labelledby="trailTitle">
+        <div class="trail-head"><span id="trailIcon" aria-hidden="true"></span><div><h2 id="trailTitle">Zekâ parkurum</h2><strong id="trailCount" aria-live="polite"></strong></div>
+        <div><small>Avatarını seç</small><div id="trailChoose" role="group" aria-label="Avatarlar"></div></div></div>
+        <p id="trailHint"></p><div id="trailMap"></div>
+      </section>
       <section id="foxTrip" class="no-print" aria-labelledby="foxTitle">
 <div style="display:flex;gap:12px;align-items:center"><svg aria-hidden="true" style="width:65px;flex:none" viewBox="0 0 80 80"><path fill="#ff963c" d="M4 5L29 18H51L76 5 71 49 40 75 9 49Z"/><path fill="#fff3d9" d="M9 49Q25 33 40 63Q55 33 71 49L40 75Z"/><path stroke="#172552" stroke-width="4" stroke-linecap="round" fill="none" d="M19 38q5-8 10 0M51 38q5-8 10 0"/><path fill="#172552" d="M33 59H47L40 68Z"/></svg>
 <div><h2 id="foxTitle">Kapsa Tilki ile Zekâ Adaları</h2><p id="foxNote" role="status"></p></div></div>
@@ -1061,7 +1081,7 @@
       try {
         const s = JSON.parse(localStorage.getItem(gradeStoreKey(gr)) || '{}');
         return {
-          grade: gr,
+          grade: gr,avatar:Number.isInteger(s.avatar)&&s.avatar>=0&&s.avatar<6?s.avatar:0,
           diffMode: s.diffMode || 'adaptive',
           adaptiveLvl: s.adaptiveLvl || gr,
           solved: s.solved || 0,
@@ -2103,6 +2123,55 @@
         return weight(b,db)-weight(a,da) || da.s-db.s;
       });
     }
+    const trailAvatars=[['🦊','Tilki'],['🦉','Baykuş'],['🐼','Panda'],['🐬','Yunus'],['🐢','Kaplumbağa'],['🐝','Arı']];
+    const trailSteps=[
+      ['İz Avcısı','odd attention shadow'],
+      ['Şifre Ustası','pattern number cipher matrix'],
+      ['Hafıza Kaşifi','memory digit events'],
+      ['Yön Kaptanı','maze rotation symmetry paper'],
+      ['Küp Mimarı','part cubes net analogy'],
+      ['İpucu Dedektifi','listening auditory music logic']
+    ];
+    function trailStatus(data){
+      return trailSteps.map(([label,keys])=>{
+        const topics=keys.split(' '),todo=topics.filter(t=>!(data.byTopic[t]?.c>0));
+        return {label,topics,todo,earned:todo.length===0};
+      });
+    }
+    function trailAvatar(){
+      return trailAvatars[state.avatar]||trailAvatars[0];
+    }
+    function drawTrail(){
+      const stages=trailStatus(state),next=stages.findIndex(x=>!x.earned),medals=stages.filter(x=>x.earned).length;
+      const [icon,name]=trailAvatar();
+      $('trailIcon').textContent=icon;
+      $('trailCount').textContent=name+' · Profil '+currentProfile+' · '+state.grade+'. sınıf · '+medals+'/6 madalya';
+      $('trailHint').textContent=next<0?'Bütün madalyalar senin! İstediğin durağı yeniden oynayabilirsin.':'Sıradaki önerim '+stages[next].label+'. Her beceride bir doğru cevapla madalyayı kazan. İpucu kullanabilirsin.';
+      $('trailChoose').querySelectorAll('button').forEach((b,i)=>{
+        b.setAttribute('aria-pressed',String(trailAvatars[i]===trailAvatar()));
+        b.disabled=simActive;
+      });
+      $('trailMap').innerHTML=stages.map((x,i)=>'<button type="button" data-stage="'+i+'" '+(simActive?'disabled ':'')+(next===i?'aria-current="step" ':'')+'class="'+(x.earned?'won':'')+'"><b>'+(x.earned?'🏅':(i+1)+'.')+' '+x.label+'</b><small>'+ (x.topics.length-x.todo.length)+'/'+x.topics.length+' beceri · '+(x.earned?'Yeniden oyna':x.todo.length<x.topics.length?'Devam et':'Başla')+'</small><span>'+(x.earned?x.topics:x.todo).map(t=>TOPICS[t].short).join(' · ')+'</span></button>').join('');
+    }
+    $('trailChoose').innerHTML=trailAvatars.map(([icon,name],i)=>'<button type="button" data-face="'+i+'" aria-label="'+name+'" title="'+name+'">'+icon+'</button>').join('');
+    $('trailChoose').onclick=e=>{
+      const b=e.target.closest('button[data-face]');
+      if(!b||simActive||backupBusy)return;
+      state.avatar=Number(b.dataset.face);saveState();drawTrail();
+    };
+    $('trailMap').onclick=e=>{
+      const b=e.target.closest('button[data-stage]');
+      if(!b||simActive||backupBusy)return;
+      const stage=Number(b.dataset.stage),x=trailStatus(state)[stage];
+      if(coach&&coach.done<coach.queue.length&&!confirm('Açık çalışmayı bırakıp '+x.label+' durağına geçmek ister misin? Çözdüğün sorular kayıtlı kalır.'))return;
+      const queue=(x.earned?x.topics:x.todo).slice();
+      coach={queue,done:0,ok:0,help:0,stage};
+      loadPractice(queue[0]);$('prPrompt').scrollIntoView({block:'center'});
+    };
+    $('trailJump').onclick=()=>{
+      switchTab('practice');
+      if($('tab-practice').classList.contains('active'))$('trail').focus();
+    };
     function drawFox(){
       const n=Math.min(5,state.daily?.[dayKey()]||0);
       const days=Object.values(state.daily||{}).filter(v=>v>=5).length;
@@ -2132,7 +2201,7 @@
       };
     }
     function renderCoach() {
-      drawFox();
+      drawTrail();drawFox();
       const due=dueTopics(), focus=priorityTopics().slice(0,3);
       const today=state.daily?.[dayKey()]||0;
       $('coachSummary').textContent = `${state.grade}. sınıf · Bugün kişisel pratikte ${today} soru çözdün. Her beceri kendi hızında ilerler.`;
@@ -2142,7 +2211,7 @@
       $('coachFocus').innerHTML=focus.map(t=>`<div class="stat-card"><strong style="font-size:14px;">${TOPICS[t].short}</strong><span>${due.includes(t)?'Tekrar zamanı':state.byTopic[t]?.s?'Pekiştirme önerisi':'Yeni keşif'} · Seviye ${effectiveLevel(t)}</span></div>`).join('');
       $('coachStop').hidden=!coach;
       $('coachProgress').hidden=!coach;
-      if (coach) $('coachProgress').textContent = `Kişisel pratik: ${coach.done} / ${coach.queue.length} soru · ${coach.ok} doğru · ${coach.help} ipuçlu`;
+      if (coach) $('coachProgress').textContent = (Number.isInteger(coach.stage)?trailSteps[coach.stage][0]:'Kişisel pratik')+` · ${coach.done} / ${coach.queue.length} soru · ${coach.ok} doğru · ${coach.help} ipuçlu`;
       const grid=$('reviewGrid');
       if(grid) grid.innerHTML=TOPIC_KEYS.map(t=>{
         const sk=skillFor(t), d=state.byTopic[t]||{s:0,c:0};
@@ -2169,9 +2238,13 @@
       if (!coach) { loadPractice(currentTopic); return; }
       if (!answeredPractice) return;
       if (coach.done>=coach.queue.length) {
-        const msg=`Keşif tamamlandı! ${coach.done} soru, ${coach.ok} doğru, ${coach.help} ipuçlu deneme. Bugün gösterdiğin çaba çok değerli. İstersen şimdi dinlen.`;
+        const stageResult=Number.isInteger(coach.stage)?trailStatus(state)[coach.stage]:null;
+        const msg=stageResult?(stageResult.earned?'🏅 '+stageResult.label+' tamamlandı! Parkurdan başka bir durak seçebilirsin.':'Bu tur bitti. '+stageResult.todo.length+' beceri kaldı. Parkurda aynı durağa dokunarak tekrar deneyebilirsin.'):`Keşif tamamlandı! ${coach.done} soru, ${coach.ok} doğru, ${coach.help} ipuçlu deneme. Bugün gösterdiğin çaba çok değerli. İstersen şimdi dinlen.`;
         stopCoach();
         $('prFeedback').textContent=msg;
+        if(stageResult){
+          const back=document.createElement('button');back.type='button';back.className='btn';back.textContent='Parkura dön';back.onclick=()=>$('trail').focus();$('prFeedback').append(' ',back);
+        }
         return;
       }
       loadPractice(coach.queue[coach.done]);
@@ -2329,13 +2402,15 @@
               if (currentQ.options[i].ok) b.classList.add('correct');
               else if (i === idx && !opt.ok) b.classList.add('wrong');
             });
+            const beforeTrail=trailStatus(state);
             recordAnswer(currentQ, opt.ok, usedHint);
+            const newMedal=trailStatus(state).find((x,i)=>x.earned&&!beforeTrail[i].earned);
             renderCoach();
             const fb = $('prFeedback');
             const earned=coach && state.daily[dayKey()]===5;
             fb.className = 'feedback-box ' + (opt.ok ? 'ok' : 'err');
             fb.innerHTML = (opt.ok ? '<strong>✅ Harika, doğru cevap!</strong> ' : '<strong>❌ Bu kez olmadı, doğrusu yeşil ile işaretlendi.</strong> ') +
-              currentQ.explanation + (earned?' <strong>🦊 Beş adayı da gezdin! Aile görevin seni bekliyor.</strong>':'') +
+              currentQ.explanation + (newMedal?' <strong>🏅 '+newMedal.label+' madalyasını kazandın!</strong>':'') + (earned?' <strong>🦊 Beş adayı da gezdin! Aile görevin seni bekliyor.</strong>':'') +
               ' <button type="button" class="btn" style="margin-left:10px;padding:5px 12px;font-size:12.5px;" id="prInlineNext">Sonraki Soru →</button>';
             const nxt = $('prInlineNext');
             if (nxt) { nxt.textContent=coach && coach.done>=coach.queue.length?'Pratiği tamamla':'Sonraki Soru →'; nxt.onclick=continuePractice; }
@@ -2607,7 +2682,7 @@
     };
     let simActive = false, simGrade = currentGrade;
     function setGradeLock(locked) {
-      simActive = locked;
+      simActive = locked;drawTrail();
       $('krProfile').disabled=locked;
       document.querySelectorAll('.grade-btn').forEach(b => {
         b.disabled = locked;
@@ -2946,7 +3021,7 @@
     const cleanDisplayDate=s=>typeof s==='string'&&/^\d{1,2}\.\d{1,2}\.\d{4}$/.test(s)?s:'';
     function sanitizeSnapshot(raw){
       if(!raw||raw.version!==1||!["A","B","C"].includes(raw.profile)||![1,2,3].includes(raw.grade)||!raw.data||!Array.isArray(raw.sessions))throw Error('Yedek biçimi geçersiz.');
-      const x=raw.data,grade=raw.grade,solved=int(x.solved),clean={grade,diffMode:['adaptive','1','2','3'].includes(String(x.diffMode))?String(x.diffMode):'adaptive',adaptiveLvl:Math.min(3,Math.max(1,int(x.adaptiveLvl)||grade)),solved,correct:Math.min(solved,int(x.correct)),streak:Math.min(solved,int(x.streak)),wrongStreak:Math.min(solved,int(x.wrongStreak)),byTopic:{},skill:{},daily:{},activity:{},wrongs:[]};
+      const x=raw.data,grade=raw.grade,solved=int(x.solved),clean={grade,avatar:Number.isInteger(x.avatar)&&x.avatar>=0&&x.avatar<6?x.avatar:0,diffMode:['adaptive','1','2','3'].includes(String(x.diffMode))?String(x.diffMode):'adaptive',adaptiveLvl:Math.min(3,Math.max(1,int(x.adaptiveLvl)||grade)),solved,correct:Math.min(solved,int(x.correct)),streak:Math.min(solved,int(x.streak)),wrongStreak:Math.min(solved,int(x.wrongStreak)),byTopic:{},skill:{},daily:{},activity:{},wrongs:[]};
       for(const t of TOPIC_KEYS){
         const r=x.byTopic?.[t],k=x.skill?.[t];
         if(r&&typeof r==='object'){const s=int(r.s);clean.byTopic[t]={s,c:Math.min(s,int(r.c))};}
