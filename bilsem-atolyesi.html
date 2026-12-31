@@ -871,20 +871,25 @@
 <h2>Öğretmen paneli · Sınıf görevleri</h2>
 <div class="no-print">
 <p><a href="panel.html" target="_blank" rel="noopener">Çalışma Paneli’nde</a> doğrulanmış hesabınla giriş yap. Sınıfı oluşturmak için adını yaz ve her öğrenciye farklı bir kod ver. Ad, telefon veya okul numarası yazma.</p>
+<details class="krGen"><summary>Öğrenci kodlarını otomatik hazırla</summary>
+<p>İlk görevde her öğrenci için bir kod oluşturun. Aynı sınıfa tekrar görev verirken kayıtlı kodları forma aktarın.</p>
+<div class="kr-class-filters"><label>Kod başlangıcı<input id="krPrefix" maxlength="16" value="Mavi"></label><label>Öğrenci sayısı<input id="krSize" type="number" min="1" max="60" step="1" value="20"></label>
+<button class="btn secondary" type="button" id="krGenerate">Kodları hazırla</button></div></details>
 <form id="classForm">
 <label>Sınıf adı<input id="classRoom" required maxlength="32" placeholder="2-B"></label>
 <label>Düzey<select id="classGrade"><option value="1">1. sınıf</option><option value="2">2. sınıf</option><option value="3">3. sınıf</option></select></label>
 <label>Beceri<select id="classSkill"></select></label>
 <label>Öğrenci kodları · Her satıra bir kod<textarea id="classAliases" required rows="4" placeholder="Mavi01&#10;Mavi02"></textarea></label>
 <button class="btn" type="submit">5 soruluk görevleri oluştur</button>
-</form>
+</form><p id="krPreview" role="status"></p>
 <p>Her bağlantıyı yalnızca ilgili öğrenciyle paylaş. Bağlantıya sahip kişi tek sonuç gönderebilir. Süre 7 gün. Sonuçlar alıştırma amaçlıdır. Öğretmen silene kadar hesapta kalır.</p>
 <button class="btn secondary" id="classLoad" type="button">Sınıflarımı getir / Yenile</button>
 <button class="btn secondary" id="classReuse" type="button" disabled>Sınıf kodlarını forma aktar</button>
 <button class="btn secondary" id="classPrint" type="button" disabled>Raporu yazdır / PDF</button>
+<button class="btn secondary" type="button" id="krCsv" disabled>Seçili raporu indir (CSV)</button>
 <div class="kr-class-filters"><label>Sınıf raporu<select id="classFilter"></select></label>
 <label>Öğrenci kodu<select id="krPupil"><option value="">Tüm öğrenciler</option></select></label>
-<label>Görev durumu<select id="krProgress"><option value="">Tüm görevler</option><option value="open">Yanıt bekleyen</option><option value="done">Tamamlanan</option><option value="expired">Süresi dolan</option></select></label></div>
+<label>Beceri alanı<select id="krArea"><option value="">Tüm beceriler</option></select></label><label>Görev durumu<select id="krProgress"><option value="">Tüm görevler</option><option value="open">Yanıt bekleyen</option><option value="done">Tamamlanan</option><option value="expired">Süresi dolan</option></select></label></div>
 <small>Bireysel rapor için her öğrenciye sınıf içinde benzersiz bir kod verin. Yeni görevlerde aynı kodu kullanın.</small>
 <p role="status" id="classNote"></p></div>
 <div id="classResults"></div></section>
@@ -3274,7 +3279,7 @@
       if(!cloudClient.krDeskWatch){
         cloudClient.krDeskWatch=true;
         cloudClient.auth.onAuthStateChange((event,session)=>{
-          if(event==='SIGNED_OUT'||(loadedOwner&&loadedOwner!==session?.user?.id)){loadSeq++;classClear();$('classAliases').value='';$('classRoom').value='';classNote('Hesap değişti. Görevleri yeniden yükle.')}
+          if(event==='SIGNED_OUT'||(loadedOwner&&loadedOwner!==session?.user?.id)){loadSeq++;classClear();$('classAliases').value='';$('classRoom').value='';$('krPreview').textContent='';$('krPrefix').value='Mavi';classNote('Hesap değişti. Görevleri yeniden yükle.')}
         });
       }
       return cloudClient;
@@ -3407,6 +3412,48 @@
       if(!items.length||items.length>60||items.some(x=>x.length>24)||new Set(items.map(x=>x.toLocaleLowerCase('tr-TR'))).size!==items.length)throw Error('1–60 farklı kod kullan. Her kod en fazla 24 karakter olabilir.');
       return items;
     }
+    function classCodes(prefix,n){
+      prefix=prefix.trim();
+      if(!/^[a-zA-ZçğıöşüÇĞİÖŞÜ][a-zA-ZçğıöşüÇĞİÖŞÜ0-9_-]{0,15}$/.test(prefix)||!Number.isInteger(n)||n<1||n>60)throw Error('Harfle başlayan kısa bir kod ve 1–60 arasında tam sayı girin.');
+      return Array.from({length:n},(_,i)=>prefix+String(i+1).padStart(2,'0'));
+    }
+    function classPreview(){
+      const target=$('krPreview'),raw=$('classAliases').value;
+      if(!raw.trim()){target.textContent='';return}
+      try{
+        const a=classAliasList(raw);
+        target.textContent=a.length+' öğrenci · '+$('classGrade').value+'. sınıf · '+TOPICS[$('classSkill').value].short+' · Kişi başına 5 soru';
+      }catch(err){target.textContent=err.message}
+    }
+    $('krGenerate').onclick=()=>{
+      try{
+        const codes=classCodes($('krPrefix').value,Number($('krSize').value));
+        if($('classAliases').value.trim()&&!confirm('Formdaki kodlar değişecek. Kayıtlı görevler korunacak. Devam edilsin mi?'))return;
+        $('classAliases').value=codes.join('\n');classPreview();
+      }catch(err){$('krPreview').textContent=err.message}
+    };
+    $('classForm').addEventListener('input',classPreview);
+    function krSelectRows(all,alias,status,area,now){
+      return all.filter(r=>(!alias||r.alias===alias)&&(!area||r.topic===area)&&(!status||krTaskStatus(r,now)===status));
+    }
+    function krReportCsv(rows,now){
+      const field=v=>{
+        let t=String(v??'').replace(/[\r\n\t]/g,' ');
+        if(/^[\s\u200b-\u200f]*[=+@-]/.test(t))t="'"+t;
+        return '"'+t.replace(/"/g,'""')+'"';
+      };
+      const date=v=>v?new Date(v).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'}):'';
+      const status={open:'Yanıt bekliyor',done:'Tamamlandı',expired:'Süresi doldu'};
+      const lines=[['Sınıf','Düzey','Öğrenci kodu','Beceri','Durum','Doğru','Soru','İpucu kullanılan soru','Oluşturma (TSİ)','Tamamlanma (TSİ)']];
+      for(const r of rows)lines.push([r.room,r.grade,r.alias,TOPICS[r.topic].short,status[krTaskStatus(r,now)],r.completed_at?r.score:'',5,r.completed_at?r.helped:'',date(r.created_at),date(r.completed_at)]);
+      return '\uFEFF'+lines.map(a=>a.map(field).join(';')).join('\r\n');
+    }
+    $('krCsv').onclick=()=>{
+      const now=Date.now(),rows=krSelectRows(krRows.filter(r=>r.room===$('classFilter').value),$('krPupil').value,$('krProgress').value,$('krArea').value,now);
+      if(!rows.length){classDraw();return}
+      const url=URL.createObjectURL(new Blob([krReportCsv(rows,now)],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+      a.download='Bilsem-Rapor-'+dayKey()+'.csv';a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+    };
     function classStats(rows){
       const done=rows.filter(r=>r.completed_at),sum=k=>done.reduce((n,r)=>n+r[k],0);
       return done.length+'/'+rows.length+' görev tamamlandı · '+(done.length?'Doğru oranı %'+Math.round(100*sum('score')/(5*done.length))+' · İpucu kullanılan soru '+sum('helped')+'/'+(5*done.length):'Henüz yanıt yok');
@@ -3431,13 +3478,16 @@
     function classDraw(){
       const room=$('classFilter').value,alias=$('krPupil').value,status=$('krProgress').value,box=$('classResults');
       const all=krRows.filter(r=>r.room===room),now=Date.now();
-      const rows=all.filter(r=>(!alias||r.alias===alias)&&(!status||krTaskStatus(r,now)===status));
-      box.replaceChildren();$('classPrint').disabled=!rows.length;$('classReuse').disabled=!all.length;
+      const rows=krSelectRows(all,alias,status,$('krArea').value,now);
+      box.replaceChildren();$('krCsv').disabled=$('classPrint').disabled=!rows.length;$('classReuse').disabled=!all.length;
       if(!rows.length){if(all.length)box.textContent='Bu seçimde görev yok. Başka bir durum seçin.';return}
       function add(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
       add(box,'h3',room+' · '+(alias?alias+' · Bireysel çalışma raporu':'Toplu gelişim raporu'));
       add(box,'small',new Date().toLocaleDateString('tr-TR')+' · '+$('krProgress').selectedOptions[0].textContent+' · Oran yalnızca tamamlanan görevlerden hesaplanır.');
       add(box,'p',classStats(rows));
+      const totals={open:0,done:0,expired:0};
+      rows.forEach(x=>totals[krTaskStatus(x,now)]++);
+      add(box,'p',$('krArea').selectedOptions[0].textContent+' · '+new Set(rows.map(x=>x.alias)).size+' öğrenci kodu · '+totals.open+' bekleyen · '+totals.done+' tamamlanan · '+totals.expired+' süresi dolan görev').className='kr-history';
       for(const key of new Set(rows.map(x=>x.topic))){
         const group=rows.filter(x=>x.topic===key);
         add(box,'p',TOPICS[key].short+' · '+classStats(group));
@@ -3476,7 +3526,7 @@
     function classClear(){krRows=[];loadedOwner='';$('classFilter').replaceChildren();krPupilOptions();classDraw()}
     async function classLoad(preferred){
       const seq=++loadSeq,prev=preferred||$('classFilter').value,pupil=preferred?'':$('krPupil').value;
-      if(preferred)$('krProgress').value='';
+      if(preferred){$('krProgress').value='';$('krArea').value=''}
       classClear();classNote('Görevler yükleniyor…');
       try{
         const client=await getCloudClient(),user=await accountUser(client),all=[];
@@ -3494,6 +3544,8 @@
       }catch{if(seq===loadSeq)classNote('Görevler alınamadı. Doğrulanmış hesapla girişini ve bağlantını kontrol et.')}
     }
     for(const k of TOPIC_KEYS)$('classSkill').add(new Option(TOPICS[k].short,k));
+    for(const k of TOPIC_KEYS)$('krArea').add(new Option(TOPICS[k].short,k));
+    $('krArea').onchange=classDraw;
     $('classGrade').value=String(currentGrade);
     $('classLoad').onclick=()=>classLoad();
     $('classFilter').onchange=()=>{krPupilOptions();classDraw()};
@@ -3503,7 +3555,7 @@
       const rows=krRows.filter(x=>x.room===$('classFilter').value);if(!rows.length)return;
       $('classRoom').value=rows[0].room;$('classGrade').value=String(rows[0].grade);
       $('classAliases').value=[...new Set(rows.map(x=>x.alias))].join('\n');
-      $('classSkill').focus();classNote('Önceki görevlerdeki kodlar aktarıldı. Listeyi kontrol edip yeni beceriyi seç.');
+      classPreview();$('classSkill').focus();classNote('Önceki görevlerdeki kodlar aktarıldı. Listeyi kontrol edip yeni beceriyi seç.');
     };
     $('classForm').onsubmit=async e=>{
       e.preventDefault();const room=$('classRoom').value.trim(),grade=Number($('classGrade').value),topic=$('classSkill').value;
@@ -3511,7 +3563,12 @@
       let aliases;try{aliases=classAliasList($('classAliases').value)}catch(err){return classNote(err.message)}
       const btn=e.target.querySelector('button');btn.disabled=true;
       try{
-        const client=await getCloudClient();await accountUser(client);
+        const client=await getCloudClient();const account=await accountUser(client);
+        const check=await client.from(taskTable).select('alias').eq('owner_id',account.id).eq('room',room).eq('grade',grade).eq('topic',topic).is('completed_at',null).gt('created_at',new Date(Date.now()-604800000).toISOString());
+        if(check.error)throw Error();
+        const pending=new Set(check.data.map(x=>x.alias.toLocaleLowerCase('tr-TR')));
+        const count=aliases.filter(x=>pending.has(x.toLocaleLowerCase('tr-TR'))).length;
+        if(count&&!confirm(count+' öğrenci için aynı beceride açık görev var. Bu öğrencilere de ek görev oluşturulsun mu?'))return;
         const res=await client.from(taskTable).insert(aliases.map(alias=>({alias,room,grade,topic})));
         if(res.error)throw Error();
         await classLoad(room);
