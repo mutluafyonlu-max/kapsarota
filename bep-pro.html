@@ -387,6 +387,15 @@ function calendar(){return review26()+'<h2>Öğrenci izleme takvimi</h2>'+ (p.go
 function ai(){return '<h2>RotaAI</h2>'+field('intent','Ne hazırlamak istiyorsunuz?')+choice26('intent')+'<p>Hedefi kontrol edin, asistanı açıp taslak üretin. Yalnızca kurgusal içerik kullanın.</p>'+btn('Hedefi asistana taşı','transferAI()')+btn('Son çıktıyı al','transferAI(true)')+field('assistant','Öğretmen incelemesi için taslak','area')+outputs(8)}
 function transferAI(read){let s=$('kr-rotaai-host')?.shadowRoot;if(!s)return alert('Asistan yüklenemedi');if(read){let t=s.querySelector('#outputBox').value;if(!t)return alert('Önce taslak üretin');g.assistant=(g.assistant||'')+t+'\n';go(6);return}
 let mod=s.querySelector('#module');mod.value='BEP Akademi';mod.dispatchEvent(new Event('change'));let a=s.querySelector('#detail');a.value=[g.intent,g.title,g.condition,g.tools].filter(Boolean).join(' · ');a.dispatchEvent(new Event('input'));if(s.querySelector('.panel').hidden)s.querySelector('.launcher')?.click()}
+if(!cloud&&location.hash==='#is-merkezi'){
+ history.replaceState(null,'',location.pathname+location.search);
+ try{
+ const rawLink=sessionStorage.getItem('kr.bep.desk');sessionStorage.removeItem('kr.bep.desk');
+ const x=JSON.parse(rawLink),person=db.list[x.i],target=person?.goals[x.j];
+ if(!target||!Number.isInteger(x.i)||!Number.isInteger(x.j)||target.review!==x.date||person.updated!==x.stamp||!Number.isFinite(x.at)||Math.abs(Date.now()-x.at)>60000)throw Error();
+ db.i=x.i;person.j=x.j;tab=5;
+ }catch{$('status').textContent='Bağlantı doğrulanamadı. İş merkezini yenileyip hedefi yeniden seçin.'}
+}
 if(location.hash==='#materyal'){tab=4;history.replaceState(null,'',location.pathname)}
 if(!cloud&&location.hash==='#demo'){history.replaceState(null,'',location.pathname);add(true);go(2)}
 if(!cloud&&location.hash==='#aktar'){let x=JSON.parse(sessionStorage.getItem('kr.pro.transfer')||'null');if(x&&confirm(x.code+' için '+x.items.length+' hedef yeni kayıt olarak eklensin mi?')){add(false,{code:x.code,goals:x.items.map(t=>({...goal(t.name),base:t.score+'/5',plan:t.method||'',condition:t.desc||''}))});if(!locked&&raw===JSON.stringify(db))sessionStorage.removeItem('kr.pro.transfer')}history.replaceState(null,'',location.pathname)}
