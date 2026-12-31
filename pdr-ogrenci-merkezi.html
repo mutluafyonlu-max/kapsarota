@@ -677,7 +677,7 @@
         <button type="button" class="btn sm sec" id="kr-holiday">Yarıyıl planı</button>
         <button type="button" class="btn sm sec" id="kr-form">Görüşme formu ve karne</button>
         <input type="month" aria-label="Gelişim raporu ayı" id="krMonth">
-        <button type="button" class="btn sm sec" id="kr-month">Aylık gelişim</button><button type="button" class="btn sm sec" id="kr-family">Veli raporu</button><button type="button" class="btn sm sec" id="kr-intervention">Müdahale takibi</button></div>
+        <button type="button" class="btn sm sec" id="kr-month">Aylık gelişim</button><button type="button" class="btn sm sec" id="kr-family">Veli raporu</button><button type="button" class="btn sm sec" id="kr-intervention">Müdahale takibi</button><button type="button" id="kr-visual" class="btn sm sec">Görsel karne</button></div>
         <details id="krProgress" style="margin:10px 0;background:white;padding:12px;border-radius:10px;overflow-wrap:anywhere"><summary style="font-weight:bold">Gelişim grafiği ve zaman çizelgesi</summary><div id="krHistory"></div></details>
         <div id="krPreview"></div></details>
       <div class="drawer-tabs">
@@ -1490,7 +1490,7 @@ function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(
     }
     function clearPreview(){
       $('krPreview').replaceChildren();
-      for(const key of ['form','week','holiday','month','family','intervention'])$('kr-'+key).setAttribute('aria-pressed','false');
+      for(const key of ['form','week','holiday','month','family','intervention','visual'])$('kr-'+key).setAttribute('aria-pressed','false');
     }
     function afterMeeting(st,m){
       const rows=priorityRows(st),r=rows[0];
@@ -1606,6 +1606,78 @@ function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(
     }
     $('krRegister').onclick=exportRegister;
     $('krAnnual').onclick=showAnnual;$('classPeriod').addEventListener('change',()=>$('krAnnualView').replaceChildren());
+    function cardObservationOK(r){
+  return r&&typeof r.date==='string'&&/^20\d\d-\d\d-\d\d$/.test(r.date)&&Number.isFinite(Date.parse(r.date))&&new Date(r.date).toISOString().slice(0,10)===r.date&&
+    [r.trials,r.solo,r.help,r.limit].every(Number.isInteger)&&r.trials>=1&&r.trials<=1000&&r.solo>=0&&r.help>=0&&r.solo+r.help<=r.trials&&r.limit>=1&&r.limit<=100&&
+    ['Yok','Sözel','Görsel','Model','Diğer'].includes(r.prompt)&&(r.prompt!=='Yok'||!r.help);
+}
+    function cardTargets(st,input,year,month,students,storage){
+      const read=window.KRStudentCode.read,code=read(input);
+      if(!code||code!==read(st.name)||students.filter(x=>read(x.name)===code).length!==1)throw Error('Öğrenci kodu eşleşmedi veya birden fazla profilde kullanılıyor.');
+      const prefix='kr-bep-monitor-v1:',found=[];
+      for(let i=0;i<storage.length;i++){
+        const key=storage.key(i);
+        if(!key?.startsWith(prefix))continue;
+        let parts;try{parts=JSON.parse(key.slice(prefix.length))}catch{continue}
+        if(!Array.isArray(parts)||parts.length!==6)continue;
+        const [id,y,g,area,name,tag]=parts;
+        if(read(id)!==code||y!==year||String(g)!==String(st.grade))continue;
+        const rows=JSON.parse(storage.getItem(key));
+        if(!Array.isArray(rows)||!rows.every(cardObservationOK)||new Set(rows.map(r=>r.date)).size!==rows.length)throw Error('Hedef ölçümlerinde hatalı veya yinelenen kayıt var.');
+        const points=rows.filter(r=>r.date.startsWith(month+'-')).sort((a,b)=>a.date.localeCompare(b.date));
+        if(points.length)found.push({label:[area,name,tag].filter(Boolean).join(' · '),points});
+      }
+      return found;
+    }
+    function visualCard(st){
+      clearPreview();
+      const month=$('krMonth').value,root=$('krPreview');
+      $('kr-visual').setAttribute('aria-pressed','true');
+      function add(parent,tag,txt){
+        const el=document.createElement(tag);el.textContent=txt;parent.append(el);return el;
+      }
+      if(!/^\d{4}-\d\d$/.test(month)){add(root,'p','Karne için ay seçin.');return}
+      add(root,'h3','Gelişim karnesi · '+month.split('-').reverse().join('.'));
+      function chart(parent,title,points,max,observed){
+        const block=add(parent,'section','');
+        block.style.cssText='background:white;color:#213249;border:1px solid #d8e1ef;border-radius:14px;padding:12px;margin:10px 0;overflow-wrap:anywhere;break-inside:avoid';
+        add(block,'strong',title);
+        for(const r of points){
+          const v=observed?100*r.solo/r.trials:r.value;
+          const line=add(block,'div',prettyDay(r.date)+' · '+(observed?r.solo+'/'+r.trials+' bağımsız (%'+Math.round(v)+') · '+r.help+' ipucuyla · Ölçüt %'+r.limit:String(v)));
+          line.style.marginTop='8px';
+          const track=add(block,'div',''),bar=add(track,'div','');
+          track.style.cssText='background:#e9edf6;height:9px;border-radius:9px;overflow:hidden';
+          bar.style.cssText='height:100%;background:'+(observed?'#00736b':'#633aa4')+';width:'+Math.max(0,Math.min(100,100*v/max))+'%';
+        }
+        if(points.length===1)add(block,'small','Değişimi görmek için ikinci ölçüm gerekir.');
+      }
+      let n=0;
+      for(const [title,{points,max}] of progressData(st).series){
+        const rows=points.filter(r=>r.date.startsWith(month+'-'));
+        if(rows.length){chart(root,title,rows,max,false);n++}
+      }
+      if(!n)add(root,'p','Bu ay tarihli yazılı veya soru sayısı bilinen deneme kaydı yok.');
+      add(root,'h4','BEP / ZEP · Hedef izleme');
+      add(root,'p','Bu tarayıcıdaki planın aynı öğrenciye ait olduğunu kontrol edin. Sınıf '+st.grade+' · Kod ve öğretim yılı birebir eşleşmelidir. Plan türü ölçümlerde ayrı tutulmaz.');
+      const code=add(root,'input',''),year=add(root,'input',''),panel=document.createElement('div');
+      for(const [el,title] of [[code,'Plandaki öğrenci kodu'],[year,'Öğretim yılı']]){
+        el.className='input';el.placeholder=title;el.setAttribute('aria-label',title);el.autocomplete='off';el.oninput=()=>panel.replaceChildren();
+      }
+      const start=Number(month.slice(0,4))-(Number(month.slice(5))<9?1:0);
+      year.value=start+'-'+(start+1);
+      root.append(quickBtn('Eşleşen ölçümleri göster',()=>{
+        panel.replaceChildren();
+        if(activeStudentId!==st.id||month!==$('krMonth').value)return;
+        try{
+          const rows=cardTargets(st,code.value,year.value.trim(),month,appState.students,localStorage);
+          if(!rows.length)add(panel,'p','Bu ay, sınıf ve öğretim yılı için eşleşen ölçüm yok.');
+          for(const r of rows)chart(panel,r.label,r.points,100,true);
+        }catch(e){panel.textContent=e.message.startsWith('Öğrenci kodu')||e.message.startsWith('Hedef ölçümlerinde')?e.message:'Yerel ölçümler okunamadı.'}
+      }),panel);
+    }
+    $('kr-visual').onclick=()=>{const st=appState.students.find(x=>x.id===activeStudentId);if(st)visualCard(st)};
+    window.addEventListener('storage',e=>{if((!e.key||e.key.startsWith('kr-bep-monitor-v1:'))&&$('kr-visual').getAttribute('aria-pressed')==='true')clearPreview()});
     function familySummary(st,month){
       const lines=['Dönem · '+month.split('-').reverse().join('.'),'Sayın Velimiz,','Bu ayki ders çalışmalarını çocuğunuzla birlikte değerlendirebilmeniz için kayıtlı sonuçları özetledik.',''];
       const {series}=progressData(st);
@@ -1671,7 +1743,7 @@ function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(
       const st=appState.students.find(x=>x.id===activeStudentId);
       if(st)reviewPanel(st,mode);
     };
-    $('krMonth').onchange=()=>{if($('kr-family').getAttribute('aria-pressed')==='true')$('kr-family').click();if($('kr-month').getAttribute('aria-pressed')==='true')$('kr-month').click()};
+    $('krMonth').onchange=()=>{if($('kr-visual').getAttribute('aria-pressed')==='true')$('kr-visual').click();if($('kr-family').getAttribute('aria-pressed')==='true')$('kr-family').click();if($('kr-month').getAttribute('aria-pressed')==='true')$('kr-month').click()};
     $('mtType').onchange=()=>{
       const type=$('mtType').value,isAdult=adultType(type);
       $('krExtras').hidden=!isAdult&&type!==individual;
