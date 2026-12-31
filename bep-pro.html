@@ -355,11 +355,37 @@ function kitInfo(b){
  const ref=catalog[area],ed=b.kitDraft?.title===title?b.kitDraft:{};
  return {title,task:ed.kitTask??hit?.[1]??b.tasks??'',answer:ed.kitAnswer??hit?.[2]??'',home:ed.home??(b.home||kitHomes[area]||''),tools:b.tools||ref?.[2]||'',plan:b.plan||ref?.[3]||''}
 }
+const readingPractice={
+ 'Metindeki ana kişiyi belirtir':['Öykü kimin hakkında?',0],
+ 'Olayın geçtiği yeri gösterir':['Olay nerede geçiyor?',1],
+ 'Bir olayın nedenini metinden bulur':['Son eylemin nedenini göster.',2],
+ 'Metne uygun başlığı seçer':['Öyküye uygun başlığı seç.',3],
+ 'Olayları oluş sırasına dizer':['Olayları sıraya koy.',4],
+ 'İki heceli sözcüğü okur':['Sözcükleri sırayla oku.',5]
+};
+const readingSets=[
+ ['Ada','bahçede','Ada bahçede toprağı kazdı. Bir fidan dikti. Toprak kuru olduğu için fidanı suladı.','Toprak kuru olduğu için','Fidan Dikimi','Deniz Gezisi',['Toprağı kazma','Fidan dikme','Sulama'],'bahçe • fidan • toprak'],
+ ['Can','mutfakta','Can mutfakta elmayı yıkadı. Elmayı dilimledi. Karnı acıktığı için bir dilim yedi.','Karnı acıktığı için','Elma Molası','Futbol Maçı',['Yıkama','Dilimleme','Yeme'],'elma • dilim • mutfak'],
+ ['Ece','sınıfta','Ece sınıfta kâğıdı katladı. Bir yıldız kesti. Panoyu süslemek istediği için yıldızı panoya astı.','Panoyu süslemek istediği için','Yeni Bir Süs','Ormanda Yürüyüş',['Katlama','Kesme','Asma'],'yıldız • pano • sınıf']
+];
+function readingExample(title,i){
+ if(!Object.hasOwn(readingPractice,title))return null;
+ const [prompt,n]=readingPractice[title], [name,place,text,why,right,other,steps,words]=readingSets[i];
+ const extra=n===3?(i===1?[other,right]:[right,other]).join(' / '):n===4?[steps[2],steps[0],steps[1]].join(' / '):n===5?words:'';
+ return {task:[n===5?'':text,prompt,extra].filter(Boolean).join('\n'),answer:[name,place,why,right,steps.join(' → '),words][n]};
+}
+function useReading(i){
+ const example=readingExample(String(g.title||'').trim(),i);if(!example)return;
+ const fields=['kitTask','kitAnswer'].map(key=>document.querySelector('[data-kit="'+key+'"]'));
+ if(fields.some(x=>!x)||!confirm('Yönerge ve beklenen yanıt bu örnekle değiştirilsin mi? Ev çalışması korunur.'))return;
+ fields.forEach((el,j)=>{el.value=j?example.answer:example.task;el.dispatchEvent(new Event('input',{bubbles:true}))});
+ render();
+}
 function kitPanel(){
  const k=kitInfo(g);
  if(!k.title||k.title==='Yeni hedef')return '<article>Önce kısa dönemli amacı belirleyin. '+btn('Planı aç','go(0)')+'</article>';
  const input=(key,title,value)=>'<label>'+title+'<textarea rows="3" data-kit="'+key+'">'+esc(value)+'</textarea></label>';
- return '<article><h2>Hedefe özel dört belge</h2><strong>'+esc(k.title)+'</strong><p>Uygulamadan önce görevi, araçları ve iletişim biçimini öğrenciye göre düzenleyin. Öğretmen notu yalnızca 1. ve 3. belgelerde yer alır.</p><div class="grid">'+input('kitTask','Öğrenci yönergesi',k.task)+input('kitAnswer','Öğretmen için hazırlık ve beklenen yanıt',k.answer)+'</div>'+input('home','Evde uygulama',k.home)+'<small>Alanları doldurduktan sonra önizlemeyi yenileyin. Yaptığınız düzenlemeler bu hedefe kaydedilir.</small>'+btn('Önizlemeyi yenile','render()')+kitNames.map((title,i)=>'<details><summary>'+(i+1)+'. '+title+'</summary>'+kitDocument(g,i)+outputs(12+i)+'</details>').join('')+'</article>';
+ return '<article><h2>Hedefe özel dört belge</h2><strong>'+esc(k.title)+'</strong>'+(Object.hasOwn(readingPractice,k.title)?'<p>Hedefe uygun bir alıştırma seçin. Yönergeyi ve yanıtı düzenleyebilirsiniz.</p>'+readingSets.map((_,i)=>btn('Alıştırma '+(i+1),'useReading('+i+')')).join(''):'')+'<p>Uygulamadan önce görevi, araçları ve iletişim biçimini öğrenciye göre düzenleyin. Öğretmen notu yalnızca 1. ve 3. belgelerde yer alır.</p><div class="grid">'+input('kitTask','Öğrenci yönergesi',k.task)+input('kitAnswer','Öğretmen için hazırlık ve beklenen yanıt',k.answer)+'</div>'+input('home','Evde uygulama',k.home)+'<small>Alanları doldurduktan sonra önizlemeyi yenileyin. Yaptığınız düzenlemeler bu hedefe kaydedilir.</small>'+btn('Önizlemeyi yenile','render()')+kitNames.map((title,i)=>'<details><summary>'+(i+1)+'. '+title+'</summary>'+kitDocument(g,i)+outputs(12+i)+'</details>').join('')+'</article>';
 }
 function kitDocument(b,i){
  const k=kitInfo(b),m=Number(b.method),para=v=>'<p style="white-space:pre-wrap">'+esc(v).replaceAll('\n','</p><p>')+'</p>',h=v=>'<h3>'+esc(v)+'</h3>';

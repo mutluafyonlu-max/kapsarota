@@ -446,6 +446,11 @@
 <div class="deskFlex"><div><h2 id="deskTitle">Günlük iş merkezim</h2><small id="deskDate"></small></div>
 <button type="button" class="btn sm sec" id="deskRefresh">Listeyi yenile</button></div>
 <p id="deskStats"></p>
+<details><summary>Aylık görüşme özeti</summary>
+<label>Rapor ayı <input id="deskMonth" type="month"></label>
+<p id="deskMonthly" role="status" style="white-space:pre-line"></p>
+<button type="button" id="deskDownload" class="btn sm sec">Özeti indir (.txt)</button>
+<p>Seçili ayda bugüne kadar girilmiş görüşme tarihleri sayılır. İleri tarihli kayıtlar, öğrenci adları ve görüşme notları rapora alınmaz. Aynı öğrenci için ayrı profiller ayrı sayılır.</p></details>
 <div id="deskFilters" aria-label="İşleri zamana göre süz"></div>
 <div class="deskFlex"><label>İş türü <select id="deskKind"><option value="">Tümü</option><option>Öncelikli</option><option>Görüşme</option><option>Profil izlemi</option><option>Akademik</option><option>Tedbir raporu</option><option>BEP</option></select></label>
 <label><input type="checkbox" id="deskCodes"> Kayıt kodlarını göster</label></div>
@@ -1088,6 +1093,18 @@ function deskBuild(students,plans,today){
  jobs.sort((a,b)=>Number(b.kind==='Öncelikli')-Number(a.kind==='Öncelikli')||a.date.localeCompare(b.date));
  return {jobs,todayCount,weekCount,end};
 }
+function monthSummary(students,month,today){
+ let total=0,profiles=0,repeated=0,days=new Set();
+ for(const st of students){
+   let count=0;
+   for(const m of Array.isArray(st.meetings)?st.meetings:[]){
+     if(!deskDateValid(m?.date)||m.date>today||m.date.slice(0,7)!==month)continue;
+     count++;days.add(m.date);
+   }
+   total+=count;if(count)profiles++;if(count>1)repeated++;
+ }
+ return ['PDR · Aylık görüşme özeti · '+month,'Veri kesim tarihi · '+today,'Görüşme kaydı · '+total,'Görüşme yapılan gün · '+days.size,'Görüşülen öğrenci profili · '+profiles,'Birden fazla görüşme kaydı olan profil · '+repeated].join('\n');
+}
 let deskGroup='due',deskLimit=10;
 function deskRender(){
  const today=dayTR(),host=$('deskList'),show=$('deskCodes').checked,kind=$('deskKind').value;
@@ -1095,6 +1112,19 @@ function deskRender(){
  try{const local=JSON.parse(localStorage.getItem('kr.bep.pro.1')||'{"list":[]}');if(!Array.isArray(local.list))throw Error();plans=local.list}
  catch{issue='Yerel BEP dosyaları okunamadı. Tarihleri BEP PRO ekranından kontrol edin.'}
  const {jobs,todayCount,weekCount,end}=deskBuild(appState.students||[],plans,today);
+ const month=$('deskMonth'),out=$('deskMonthly');
+ month.max=today.slice(0,7);if(!month.value)month.value=month.max;
+ const updateMonth=()=>{
+   const valid=/^\d{4}-(0[1-9]|1[0-2])$/.test(month.value)&&month.value<=month.max;
+   $('deskDownload').disabled=!valid;
+   out.textContent=valid?monthSummary(appState.students||[],month.value,today):'Geçerli bir ay seçin.';
+ };
+ month.onchange=updateMonth;updateMonth();
+ $('deskDownload').onclick=()=>{
+   updateMonth();if($('deskDownload').disabled)return;
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+out.textContent],{type:'text/plain;charset=utf-8'}));
+   a.download='PDR-Gorusme-'+month.value+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+ };
  $('deskDate').textContent=prettyDay(today)+' · Türkiye saati · Tüm sınıflar';
  $('deskStats').textContent='Görüşme kayıtları · Bugün '+todayCount+' · Son 7 gün '+weekCount+' · Önümüzdeki 6 gün için '+jobs.filter(x=>x.group==='soon').length+' planlı iş';
  $('deskBep').textContent=issue||'Yerel BEP PRO · '+plans.length+' dosya. Tarihli hedefler iş listesine dahildir.';
