@@ -100,6 +100,19 @@
 #krGo,.kr-retry{border-radius:12px;background:#0e6272;color:white;font-weight:700;padding:11px 16px}#krGo:disabled{opacity:.5}#krNew{text-decoration:underline;font-size:12px}.kr-retry{margin:8px 0}
 #krReport{font-size:14px;color:#173653;background:#f2f8fc;padding:14px;border-radius:14px;margin:14px 0}#krReport h3{font-weight:800}#krReport p{margin:8px 0}#krReport table{width:100%;font-size:12px;margin:10px 0}#krReport th,#krReport td{padding:5px 2px;border-bottom:1px solid #c9dae8;text-align:center}#krReport td:first-child{text-align:left}
 @media print{#krReport{background:white}#krReport tr{break-inside:avoid}.kr-route,.kr-retry{display:none}}
+</style><style>
+.kwrap{padding:16px;border:1px solid #c4d6f8;border-radius:18px;background:white;color:#183658;font-size:14px}
+.khead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#krDaily{background:#4c3898;color:white;font-weight:bold;border-radius:12px;padding:10px 15px}
+#krDaily:disabled{background:#526782}.kwrap summary{margin:10px 0;cursor:pointer;font-weight:bold;color:#453181}
+#krDays,#krAwards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0}
+#krAwards{grid-template-columns:repeat(4,minmax(0,1fr))}
+#krDays div,#krAwards div{background:#f1f5fa;border-radius:10px;padding:8px;font-size:12px;overflow-wrap:anywhere}
+#krDays .ktoday{background:#eef2ff;box-shadow:inset 0 0 0 2px #7361c5}
+#krDays progress{width:100%;accent-color:#067c76;height:10px;display:block;margin:6px 0}
+#krAwards .kwon{background:#fff1c6;color:#764305}.kwrap small{display:block;font-size:12px}
+#krWeekParent{padding:10px;font-size:13px;background:#edf9f7;border-radius:10px}
+@media(max-width:720px){#krDays{grid-template-columns:repeat(3,minmax(0,1fr))}#krAwards{grid-template-columns:1fr 1fr}}
 </style></head>
 <body class="min-h-screen flex flex-col">
 <div style="background:#1e1b4b;color:#fff;padding:8px 14px;font-size:12.5px;display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;text-align:center">
@@ -217,6 +230,15 @@
         <button id="krGo" type="button">Çalışmaya başla</button>
         <div style="flex-basis:100%"><small id="krSaveMsg"></small> <button type="button" id="krNew">Yeni öğrenci için sıfırla</button></div>
       </div>
+      <section class="kwrap no-print">
+        <div class="khead"><div><b>Günlük zekâ görevim</b><p id="krDailyInfo" aria-live="polite"></p></div><button id="krDaily" type="button">Göreve başla</button></div>
+        <details><summary id="krWeekSummary">Haftalık takvimim</summary>
+          <p>Görevler seçtiğin sınıf ve alana göre hazırlanır. Takvim tüm alanları kapsar. Bir sorunun her gün yalnızca ilk cevabı sayılır.</p>
+          <div id="krDays"></div><b>Haftanın rozetleri</b><div id="krAwards"></div>
+          <label><input type="checkbox" id="krKeep"> Bu tarayıcıda ilerlememi hatırla</label>
+          <small>Yalnızca kişisel cihazında aç. Bu tarayıcıyı kullananlar sonuçları görebilir. Kapatınca kalıcı kayıt silinir, açık sekmedeki çalışma devam eder.</small>
+        </details>
+      </section>
       <!-- Question Stage -->
       <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <!-- Left/Main Question Card -->
@@ -479,7 +501,7 @@
               </button>
             </div>
           </div>
-          <div id="krReport"></div>
+          <div id="krWeekParent"></div><div id="krReport"></div>
           <div class="relative h-72 w-full">
             <canvas id="skillsChart"></canvas>
           </div>
@@ -1513,9 +1535,13 @@
 
       const krKey='krStudioTab2',byId=new Map(QUESTIONS.map(q=>[q.id,q]));
       const elKR=id=>document.getElementById(id);
-      let round=null,retry=null,tabOK=true;
+      let round=null,retry=null,tabOK=true,days={},keep=false;
+      const keepKey='krStudioPersonal1';
+      let persistent=null;
+      try{persistent=localStorage.getItem(keepKey);keep=!!persistent}catch(e){}
       try{
-        const saved=JSON.parse(sessionStorage.getItem(krKey)||'{}');
+        const saved=JSON.parse(persistent||sessionStorage.getItem(krKey)||'{}');
+        if(saved.days&&typeof saved.days==='object')days=saved.days;
         for(const [id,a] of Object.entries(saved.answers||{})){
           const q=byId.get(id);
           if(q&&a&&Number.isInteger(a.chosen)&&q.options[a.chosen]&&typeof a.first==='boolean'){
@@ -1527,8 +1553,64 @@
         for(const key in state.mascot)if(Number.isFinite(saved.mascot?.[key]))state.mascot[key]=saved.mascot[key];
       }catch(e){tabOK=false}
       function saveKR(){
-        try{sessionStorage.setItem(krKey,JSON.stringify({answers:state.answers,stars:state.stars,mascot:state.mascot}));tabOK=true}catch(e){tabOK=false}
+        const data=JSON.stringify({answers:state.answers,stars:state.stars,mascot:state.mascot,days});
+        try{
+          if(keep){localStorage.setItem(keepKey,data);sessionStorage.removeItem(krKey)}
+          else sessionStorage.setItem(krKey,data);
+          tabOK=true;
+        }catch(e){tabOK=false}
       }
+      const krDayFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'});
+      const krToday=()=>krDayFormat.format(new Date());
+      const krShift=(date,n)=>new Date(Date.parse(date+'T12:00:00Z')+n*86400000).toISOString().slice(0,10);
+      function krLog(q,ok,date=krToday()){
+        const day=days[date]??={};
+        if(!Object.hasOwn(day,q.id))day[q.id]=ok;
+        for(const key of Object.keys(days))if(key<krShift(date,-27))delete days[key];
+      }
+      function krWeek(date=krToday()){
+        const monday=krShift(date,-((new Date(date+'T12:00:00Z').getUTCDay()+6)%7));
+        const pool=poolKR(),weights=new Map();
+        for(const q of pool)if(state.answers[q.id]?.correct===false)weights.set(q.category,(weights.get(q.category)||0)+1);
+        const cats=[...new Set(pool.map(q=>q.category))].sort((a,b)=>(weights.get(b)||0)-(weights.get(a)||0));
+        const rows=Array.from({length:7},(_,i)=>{
+          const key=krShift(monday,i),logs=Object.entries(days[key]||{}).filter(([id,v])=>byId.has(id)&&typeof v==='boolean');
+          const target=cats.length?cats[(i+(weights.size?7*cats.length-((new Date(date+'T12:00:00Z').getUTCDay()+6)%7):Math.floor(Date.parse(monday)/604800000)))%cats.length]:'';
+          return {key,count:logs.length,correct:logs.filter(([,v])=>v).length,target,areas:[...new Set(logs.map(([id])=>byId.get(id).category))]};
+        });
+        const now=rows.find(x=>x.key===date),done=days[date]||{};
+        const picks=pool.filter(q=>!Object.hasOwn(done,q.id)&&!state.answers[q.id]?.correct);
+        const rank=q=>(state.answers[q.id]?100:0)+(q.category===now.target?10:0)+(weights.get(q.category)||0);
+        picks.sort((a,b)=>rank(b)-rank(a));
+        const list=picks.slice(0,Math.max(0,3-now.count));
+        const active=rows.filter(x=>x.count).length,count=rows.reduce((a,x)=>a+x.count,0),correct=rows.reduce((a,x)=>a+x.correct,0);
+        const badges=[['İlk adım',count>=1,'1 soru dene'],['Görev yıldızı',rows.some(x=>x.count>=3),'Bir günde 3 soru dene'],['Meraklı kâşif',new Set(rows.flatMap(x=>x.areas)).size>=3,'3 alan keşfet'],['Düzenli çalışma',active>=3,'3 ayrı gün çalış']];
+        return {rows,now,list,active,count,correct,badges};
+      }
+      function drawWeek(){
+        const w=krWeek(),names=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+        elKR('krDailyInfo').textContent=w.now.count>=3?'Bugünkü görevi tamamladın!':w.list.length?'Bugün 3 farklı soru · '+w.now.count+'/3 · '+[...new Set(w.list.map(x=>x.category))].join(', '):'Bu seçimde yeni görev kalmadı. Alan filtresini genişletebilirsin.';
+        elKR('krDaily').disabled=!w.list.length||!!round;
+        elKR('krDaily').textContent=round?'Önce açık turu bitir':w.now.count>=3?'Tamamlandı':'Göreve başla';
+        elKR('krDays').innerHTML=w.rows.map((x,i)=>'<div class="'+(x.key===w.now.key?'ktoday':'')+'"><b>'+names[i]+' '+x.key.slice(8)+'.'+x.key.slice(5,7)+'</b><progress max="3" value="'+Math.min(x.count,3)+'"></progress><small>'+(x.count?x.correct+'/'+x.count+' doğru':x.key<w.now.key?'Kayıt yok':'Öneri')+'</small><span>'+(x.count?x.areas.join(', '):x.key<w.now.key?'':x.target)+'</span></div>').join('');
+        const summary='Bu hafta · '+w.active+' gün · '+w.count+' soru denemesi · '+w.correct+' doğru';
+        elKR('krWeekSummary').textContent=summary;
+        elKR('krAwards').innerHTML=w.badges.map(([title,ok,goal])=>'<div class="'+(ok?'kwon':'')+'">'+(ok?'★ ':'☆ ')+title+'<small>'+goal+'</small></div>').join('');
+        elKR('krWeekParent').textContent=summary+'. Her sorunun o günkü ilk yanıtı sayılır. Haftanın rozetleri: '+(w.badges.filter(x=>x[1]).map(x=>x[0]).join(', ')||'Henüz yok')+'.';
+        elKR('krKeep').checked=keep;
+      }
+      elKR('krDaily').onclick=()=>{
+        const list=krWeek().list;if(!list.length||round)return;
+        exitKR();round={list,done:new Set()};renderQuestion();
+      };
+      elKR('krKeep').onchange=()=>{
+        const next=elKR('krKeep').checked;
+        if(next){try{if(localStorage.getItem(keepKey)&&!confirm('Bu tarayıcıda başka bir çalışma kayıtlı. Üzerine yazılsın mı?')){elKR('krKeep').checked=false;return}}catch(e){elKR('krKeep').checked=false;showToast('Kalıcı kayıt kullanılamıyor.');return}}
+        try{
+          if(!next)localStorage.removeItem(keepKey);
+          keep=next;saveKR();paintKR();
+        }catch(e){elKR('krKeep').checked=keep;showToast('Tarayıcı kaydı değiştirilemedi.')}
+      };
       function poolKR(){
         return QUESTIONS.filter(q=>(state.gradeFilter==='all'||q.grades.includes(state.gradeFilter))&&(state.catFilter==='all'||q.category===state.catFilter||(state.catFilter==='kesif'&&q.lab)||(state.catFilter==='ufuk'&&q.ufuk)));
       }
@@ -1559,6 +1641,7 @@
           next:example?focus.cat+' için önce bir yanlış soruyu birlikte inceleyin. '+example.hint+' Ardından çocuğunuzun kendi çözümünü anlatmasını bekleyin.':entries.length?'Bekleyen yanlış yok. Farklı bir alandan yeni bir soru seçin.':'İlk kısa turdan sonra burada çalışma önerisi göreceksiniz.'};
       }
       function paintKR(){
+        drawWeek();
         const r=reportKR(),list=round?.list||planKR(),count=list.filter(q=>!state.answers[q.id]).length;
         elKR('krRankText').textContent='Seviye '+r.level+' · '+r.first+' ilk denemede doğru';
         elKR('krGauge').value=r.first%10;
@@ -1567,8 +1650,8 @@
         elKR('krRouteAreas').textContent=[...new Set(list.map(q=>q.category))].join(' · ');
         elKR('krGo').disabled=!round&&!list.length;
         elKR('krGo').textContent=round?'Turu kapat':'Çalışmaya başla';
-        elKR('krSaveMsg').textContent=tabOK?'İlerleme bu sekmede tutulur. Ortak cihazda öğrenci değişince sıfırlayın.':'Tarayıcı kaydı kapalı. Yenileyince ilerleme silinir.';
-        elKR('krReport').innerHTML='<h3>Veli gelişim özeti · '+new Date().toLocaleDateString('tr-TR')+'</h3><p>Tüm filtreler · '+r.total+' farklı soru · Seviye '+r.level+'</p><p><b>'+r.first+'</b> ilk denemede doğru · <b>'+r.corrected+'</b> tekrarda düzeldi · <b>'+r.missed+'</b> tekrar bekliyor</p><p>'+r.strength+'</p><p><b>Evde birlikte</b> · '+r.next+'</p>'+(r.total?'<table><thead><tr><th>Alan</th><th>Soru</th><th>İlk doğru</th><th>Son doğru</th></tr></thead><tbody>'+r.areas.map(x=>'<tr><td>'+x.cat+'</td><td>'+x.answered+'</td><td>'+x.initial+'</td><td>'+x.correct+'</td></tr>').join('')+'</tbody></table>':'')+'<small>Yalnızca bu sekmedeki alıştırmaları özetler. Seviye, ilk denemede doğru çözülen soru sayısına dayanır.</small>';
+        elKR('krSaveMsg').textContent=tabOK?(keep?'İlerleme bu tarayıcıda saklanıyor.':'İlerleme bu sekmede tutulur. Ortak cihazda öğrenci değişince sıfırlayın.'):'Kayıt başarısız. Son değişiklikler kaybolabilir.';
+        elKR('krReport').innerHTML='<h3>Veli gelişim özeti · '+new Date().toLocaleDateString('tr-TR')+'</h3><p>Tüm filtreler · '+r.total+' farklı soru · Seviye '+r.level+'</p><p><b>'+r.first+'</b> ilk denemede doğru · <b>'+r.corrected+'</b> tekrarda düzeldi · <b>'+r.missed+'</b> tekrar bekliyor</p><p>'+r.strength+'</p><p><b>Evde birlikte</b> · '+r.next+'</p>'+(r.total?'<table><thead><tr><th>Alan</th><th>Soru</th><th>İlk doğru</th><th>Son doğru</th></tr></thead><tbody>'+r.areas.map(x=>'<tr><td>'+x.cat+'</td><td>'+x.answered+'</td><td>'+x.initial+'</td><td>'+x.correct+'</td></tr>').join('')+'</tbody></table>':'')+'<small>Kayıtlı alıştırmaları özetler. Seviye, ilk denemede doğru çözülen soru sayısına dayanır.</small>';
       }
       function exitKR(){round=null;retry=null;state.weakMode=false;state.currentIndex=0}
       elKR('krGo').onclick=()=>{
@@ -1581,8 +1664,9 @@
       };
       elKR('krRetry').onclick=()=>{const q=getFilteredQuestions()[state.currentIndex];if(q){retry=q.id;renderQuestion()}};
       elKR('krNew').onclick=()=>{
-        if(!confirm('Bu sekmedeki tüm cevaplar, yıldızlar ve seviye sıfırlansın mı?'))return;
-        exitKR();state.answers={};state.stars=40;state.streak=1;state.mascot={energy:70,wisdom:55,happy:80,xp:0};saveKR();renderQuestion();
+        if(!confirm('Bu öğrencinin cevapları, yıldızları, takvimi ve kalıcı tarayıcı kaydı silinsin mi?'))return;
+        try{if(keep)localStorage.removeItem(keepKey)}catch(e){showToast('Kalıcı kayıt silinemedi.');return}
+        keep=false;days={};exitKR();state.answers={};state.stars=40;state.streak=1;state.mascot={energy:70,wisdom:55,happy:80,xp:0};saveKR();renderQuestion();
       };
 
       // Load saved parent settings safely
@@ -1834,7 +1918,7 @@
         const alreadyAnswered = Boolean(state.answers[q.id]);
         const before=reportKR().level;
         state.answers[q.id] = { chosen: chosenIdx, correct: isCorrect,first:state.answers[q.id]?.first??isCorrect };
-        retry=null;if(round)round.done.add(q.id);
+        krLog(q,isCorrect);retry=null;if(round)round.done.add(q.id);
         if(reportKR().level>before)showToast('Yeni seviye! '+reportKR().level+'. seviyeye ulaştın.');
 
         if (isCorrect) {
@@ -2171,7 +2255,7 @@
         const payload = {
           platform: 'KapsaRota BİLSEM Stüdyo',
           studentCode: '',
-          learningReport: reportKR(),
+          learningReport: reportKR(),weeklyReport: krWeek().rows,
           exportedAt: new Date().toISOString(),
           parentSettings: state.parent,
           categoryStats: computeCategoryStats(),
@@ -2191,6 +2275,8 @@
 
       document.getElementById('btnPrintReport').addEventListener('click', () => window.print());
 
+      window.addEventListener('focus',drawWeek);
+      window.addEventListener('storage',e=>{if(e.key===keepKey&&keep){keep=false;tabOK=false;paintKR();showToast('Başka sekmede kayıt değişti. Bu sekmede kalıcı kayıt durdu.')}});
       // ==================== INIT ====================
       renderPomo();
       renderQuestion();
