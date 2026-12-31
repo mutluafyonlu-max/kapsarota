@@ -1237,7 +1237,7 @@
           <button type="button" class="btn ok" id="btnWaShare">📲 WhatsApp’ta Sonucumu Paylaş</button>
           <button type="button" class="btn" id="btnNewTry">🔄 Yeni Deneme Başlat</button>
         </div>`;
-      clearInterval(sampler);timeReport(rc);
+      clearInterval(sampler);timeReport(rc);if(assignment)sendTask(rc,assignment,dTot,yTot);
       if(daily)node(rc,'p',bTot?'Görevi tamamlamak için bir sonraki çalışmada tüm soruları yanıtla.':'Tüm soruları yanıtladın. Görevi tamamlandı olarak işaretlemek için sonucunu kaydet.');
       if(miniMode){saveMiniSummary();skillReport(rc,QUESTIONS,answers)}else saveOffer(rc);
       const area=document.createElement('section');area.id='krAgain';rc.append(area);
@@ -1279,7 +1279,7 @@
     };
 
     function startSession(qs,minutes,isMini,isDaily=false){
-      daily=isDaily;trackQuestions();
+      assignment=null;daily=isDaily;trackQuestions();
       QUESTIONS=qs;miniMode=isMini;
       window.scrollTo(0,0);
       if(timerInt)clearInterval(timerInt);
@@ -1303,7 +1303,42 @@
       renderQuestions();
     }
 
+    let assignment=null;
+    function offerTask(){
+      const params=new URLSearchParams(location.hash.slice(1));
+      const t=params.get('odev'),g=params.get('g'),f=params.get('f');
+      if(!t)return;
+      const area=document.createElement('section');area.className='krStudy';byId('setupCard').prepend(area);
+      if(!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(t)||!['A','B','C'].includes(f)||!Array.from(byId('stGrade').options).some(o=>o.value===g)){
+        node(area,'p','Ödev bağlantısı eksik. Öğretmeninden yeni bağlantı iste.');return;
+      }
+      node(area,'h2','Öğretmen ödevi · '+g+'. sınıf · '+f);
+      node(area,'p','20 soru · 25 dakika · Orta düzey. Bitirdiğinde doğru, yanlış ve boş sayın bağlantıyı oluşturan hesaba iletilir. Yalnız tanıdığın öğretmenin gönderdiği bağlantıyı kullan. Aşağıdaki bağımsız denemeler paylaşılmaz.');
+      const start=node(area,'button','Ödevi başlat ve sonucu paylaş');start.type='button';start.id='assignmentStart';
+      start.onclick=()=>{
+        byId('stGrade').value=g;byId('stBook').value=f;byId('stDiff').value='orta';
+        refreshMini();
+        startSession(generateExam(g,'orta',20,f),25,false);
+        assignment={t,g:Number(g),f};
+      };
+    }
+    function sendTask(rc,task,c,w){
+      const area=node(rc,'section','');area.className='krStudy';rc.prepend(area);
+      const status=node(area,'p','');status.setAttribute('role','status');
+      const retry=node(area,'button','Gönderimi yeniden dene');retry.type='button';
+      retry.onclick=async()=>{
+        retry.hidden=true;status.textContent='Ödev sonucu gönderiliyor…';
+        try{
+          const cfg=window.KAPSA_AUTH;
+          const response=await fetch(cfg.url+'/rest/v1/rpc/kr_iokbs_send',{method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({...task,c,w}),signal:AbortSignal.timeout(15000)});
+          if(!response.ok)throw Error();
+          status.textContent=await response.json()===true?'Ödev sonucu öğretmen paneline iletildi.':'Sonuç kaydedilemedi. Bağlantı kullanılmış, silinmiş veya süresi dolmuş olabilir.';
+        }catch{status.textContent='Gönderim doğrulanamadı. Sayfadan ayrılmadan yeniden dene.';retry.hidden=false}
+      };
+      retry.onclick();
+    }
     bindMini();
+    offerTask();
     document.addEventListener('visibilitychange',()=>{
       if(!document.hidden&&!byId('setupCard').classList.contains('hidden'))return;
       if(!document.hidden)refreshMini();

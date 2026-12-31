@@ -40,6 +40,17 @@ const fs=require('node:fs');
  assert.equal(await page.locator('#progressGraph progress').count(),0);
  await page.tap('#btnStart');
  assert.equal(await page.locator('#qWrap article').count(),80);
+ await page.addInitScript(()=>{window.KAPSA_AUTH={url:'https://example.test',publishableKey:'test'}});
+ let payload;
+ await page.route('**/rpc/kr_iokbs_send',r=>{payload=r.request().postDataJSON();return r.fulfill({json:true})});
+ await page.goto('https://example.test/task#odev=11111111-1111-4111-8111-111111111111&g=7&f=B');
+ await page.tap('#assignmentStart');
+ assert.equal(await page.locator('#qWrap article').count(),20);
+ await page.locator('#qWrap .opt').first().tap();
+ await page.tap('#btnFinish');
+ await page.getByText('Ödev sonucu öğretmen paneline iletildi.').waitFor();
+ assert.equal(payload.c+payload.w,1);
+ assert.equal(payload.g,7);
  assert.deepEqual(errors,[]);
  await page.close();
  }

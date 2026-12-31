@@ -310,6 +310,58 @@
     ].join('\n');
   }
   function week(p,s) {
+    if(current!=='demo'){
+      const panel=document.createElement('details');
+      panel.innerHTML='<summary>Bursluluk ödevleri · 20 soru</summary><p>Seçili öğrenciye özel bağlantı 7 gün geçerlidir. Yalnız öğrenciyle paylaşın. İlk sonuç kabul edilir. Sonuçlar cihazdan bildirilir ve sınav doğrulaması sağlamaz.</p><label>Sınıf <select data-grade></select></label> <label>Kitapçık <select data-form><option>A</option><option>B</option><option>C</option></select></label><p role="status"></p><div></div>';
+      p.append(panel);
+      const grade=panel.querySelector('[data-grade]'),form=panel.querySelector('[data-form]'),status=panel.querySelector('[role=status]'),list=panel.querySelector('div');
+      for(let i=4;i<=11;i++)grade.add(new Option(i+'. sınıf',i));
+      grade.value=String(parseInt(s.className)||5);
+      if(!grade.value)grade.value='5';
+      let busy=false;
+      async function loadTasks(action,token){
+        if(busy)return;
+        busy=true;status.textContent='Bağlanılıyor…';list.replaceChildren();
+        try{
+          const cfg=window.KAPSA_AUTH;
+          const db=window.krIokbsClient??=(await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')).createClient(cfg.url,cfg.publishableKey);
+          const {data}=await db.auth.getUser();
+          if(!data?.user?.email_confirmed_at){status.textContent='Önce doğrulanmış hesabınızla giriş yapın.';return}
+          const table=()=>db.from('kr_iokbs_tasks');
+          if(action==='new'){
+            const {error}=await table().insert({student:String(s.id),grade:Number(grade.value),form:form.value});
+            if(error)throw error;
+          }
+          if(action==='delete'){
+            const {error}=await table().delete().eq('token',token);
+            if(error)throw error;
+          }
+          const result=await table().select('*').eq('student',String(s.id)).order('created_at',{ascending:false});
+          if(result.error)throw result.error;
+          status.textContent=result.data.length+' ödev · Yeni sonuçlar için listeyi yenileyin.';
+          for(const r of result.data){
+            const item=document.createElement('section');list.append(item);
+            const expired=Date.now()-Date.parse(r.created_at)>=604800000;
+            item.textContent=new Date(r.created_at).toLocaleDateString('tr-TR')+' · '+r.grade+'. sınıf · '+r.form+' · '+(r.submitted?r.correct+' doğru · '+r.wrong+' yanlış · '+(20-r.correct-r.wrong)+' boş · '+(r.correct-r.wrong/3).toFixed(2)+' net':expired?'Süresi doldu':'Bekleniyor');
+            if(!expired&&!r.submitted){
+              const url=new URL('bursluluk-turkiye-geneli.html',location.href);
+              url.hash='odev='+r.token+'&g='+r.grade+'&f='+r.form;
+              const input=document.createElement('input');input.readOnly=true;input.value=url.href;input.setAttribute('aria-label','Ödev bağlantısı');
+              item.append(input,button('Bağlantıyı kopyala',async()=>{
+                try{await navigator.clipboard.writeText(input.value);status.textContent='Kopyalandı.'}
+                catch{input.select();status.textContent='Seçilen bağlantıyı kopyalayın.'}
+              }));
+            }
+            item.append(button('Ödevi sil',()=>{if(confirm('Bağlantı ve varsa sonuç silinsin mi?'))loadTasks('delete',r.token)}));
+          }
+        }catch{status.textContent='İşlem doğrulanamadı. Bağlantınızı kontrol edip listeyi yenileyin.'}
+        finally{busy=false}
+      }
+      panel.insertBefore(button('Ödev oluştur',()=>loadTasks('new')),status);
+      panel.insertBefore(button('Listeyi yenile',()=>loadTasks()),status);
+      panel.ontoggle=()=>{if(panel.open)loadTasks()};
+    }
+
     const due=impactPlans(s).filter(x=>x.complete&&((x.end<=today()&&x.control.supportScore==null)||(x.follow<=today()&&x.control.supportScore!=null&&x.control.supportRecall==null)));
     if(due.length)p.append(button('Kontrol veya tekrar bekleyen planlar · '+due.length,()=>{go(3);$('pane').querySelector('[data-impact]')?.scrollIntoView({block:'start'})},'kcw-primary'));
     p.append(html('h3','Haftalık çalışma planı'));
