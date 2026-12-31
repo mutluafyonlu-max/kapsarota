@@ -44,6 +44,9 @@ jobs:
       - name: Run BİLSEM question engine regression tests
         run: node scripts/test-bilsem.cjs
 
+      - name: Run bursluluk mini exam regression tests
+        run: node scripts/test-bursluluk-mini.cjs
+
       - name: Install browser test runtime
         run: npm install --no-save --no-package-lock jsdom@26.1.0 playwright-core@1.52.0
 
