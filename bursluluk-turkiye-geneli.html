@@ -55,7 +55,18 @@
 <meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
 <meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027 Bursluluk Sınavı (İOKBS) kaç soru ve kaç dakikadır?", "acceptedAnswer": {"@type": "Answer", "text": "MEB 2027 İOKBS tüm sınıf düzeylerinde 80 soru (20 Türkçe, 20 Matematik, 20 Fen, 20 Sosyal/Din) ve 100 dakika olarak uygulanır."}}, {"@type": "Question", "name": "Denemeyi Word kitapçık olarak indirebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, seçtiğiniz sınıf ve zorluk seviyesine göre 80 benzersiz soruluk Word (.doc) kitapçığı ve cevap anahtarını tek tıkla indirebilirsiniz."}}]}</script>
-</head>
+<style>
+.hero{background:linear-gradient(112deg,#11324f,#006b69 80%,#008172);border-bottom:5px solid #efb44b}
+#examNav:not([hidden]),.reviewTools{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#examNav{width:100%}#examProgress{flex:1;min-width:34px;width:30%;accent-color:#00756e}
+.reviewTools{margin-top:12px}
+#examNav button,.reviewTools button{background:#e0f5f1;color:#07524f;border:1px solid #96d2c9;border-radius:10px;padding:8px 11px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+#examNav button:disabled{color:#536374;background:#f1f4f6;cursor:default}
+.reviewTools button[aria-pressed=true]{background:#ffedbb;color:#684006;border-color:#d9941a}
+.q-card:focus{outline:3px solid #00847b}
+@media(max-width:640px){#examBar{padding:8px;gap:6px}#subjTabs{flex-wrap:nowrap;overflow:auto;width:100%}#subjTabs button{flex:none}}
+@media(max-height:520px){#examBar{position:static}}
+</style></head>
 <body>
   <header>
     <a href="index.html">🏆 KapsaRota · Bursluluk (İOKBS) Hazırlık Denemesi</a>
@@ -70,11 +81,11 @@
     <section class="hero">
       <span class="badge">İOKBS HAZIRLIK · BİREYSEL ÇALIŞMA</span>
       <h1>Bursluluk (İOKBS) Hazırlık Denemesi</h1>
-      <p>4–11. sınıflar için 20 soruluk hızlı deneme veya 80 soruluk tam deneme seçin. Süre dolunca yanıtlarınız otomatik değerlendirilir. Ders bazında doğru, yanlış, boş ve netlerinizi inceleyebilirsiniz. Bu çalışma resmî sınav değildir.</p>
+      <p>20 soru için 25, 80 soru için 100 dakikan var. Takıldığın soruyu “Tekrar bak” ile işaretle. Süre dolunca karnen otomatik hazırlanır. Bu çalışma resmî sınav değildir.</p>
     </section>
 
     <section class="card" id="setupCard"><p>Günlük yaşamdan çok aşamalı problemleri çöz, fen deneylerini yorumla. Denemeden sonra yanlış ve boş sorularına tekrar dönebilirsin. Matematikte ikinci yanıtının ardından çözüm adımlarını görebilirsin.</p>
-      <h2>1️⃣ Sınav Bilgilerini ve Zorluk Seviyesini Seçin</h2>
+      <h2>Denemeni seç</h2>
       <div class="grid">
         <div>
           <label for="stGrade">Sınıf Düzeyi</label>
@@ -112,11 +123,12 @@
     </section>
 
     <div class="bar" id="examBar">
+      <div id="examNav"><progress id="examProgress" max="1" value="0" aria-label="Yanıtlama oranı"></progress><button type="button" id="jumpBlank">İlk boş</button><button type="button" id="jumpFlag">Tekrar bak</button></div>
       <div class="tabs" id="subjTabs"></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <span id="ansCount" style="font-size:.82rem;font-weight:800;color:#475569">0 / 80</span>
         <strong id="timerTxt" style="color:var(--brand)">⏱️ 100:00</strong>
-        <button type="button" class="btn ok" id="btnFinish">✅ Sınavı Bitir &amp; Karnemi Gör</button>
+        <button type="button" class="btn ok" id="btnFinish">Denemeyi bitir</button>
         <button type="button" class="btn" id="btnBackSetup" style="padding:8px 11px">⚙️ Ayarlar</button>
       </div>
     </div>
@@ -560,7 +572,50 @@
 
     let QUESTIONS = [], answers = {}, activeSubj = 'all', finished = false, timerInt = null, secs = 0, deadline = 0;
 
+    const revisit=new Set();
+    function examSummary(){
+      const blank=QUESTIONS.filter(q=>answers[q.id]===undefined);
+      return {blank,marked:QUESTIONS.filter(q=>revisit.has(q.id))};
+    }
+    function mapUpdate(){
+      const {blank,marked}=examSummary(),nav=document.getElementById('examNav');
+      nav.hidden=finished;
+      document.getElementById('jumpBlank').textContent='İlk boş · '+blank.length;
+      document.getElementById('jumpFlag').textContent='Tekrar bak · '+marked.length;
+      document.getElementById('jumpBlank').disabled=!blank.length;
+      document.getElementById('jumpFlag').disabled=!marked.length;
+      document.getElementById('examProgress').value=QUESTIONS.length?1-blank.length/QUESTIONS.length:0;
+    }
+    function jump(q){
+      if(!q||finished)return;
+      activeSubj='all';renderTabs();renderQuestions();
+      const el=document.getElementById('question-'+q.id);
+      el.style.scrollMarginTop=(document.getElementById('examBar').offsetHeight+12)+'px';
+      el.focus({preventScroll:true});el.scrollIntoView({block:'start'});
+    }
+    let lastFlag=0;
+    document.getElementById('jumpBlank').onclick=()=>jump(examSummary().blank[0]);
+    document.getElementById('jumpFlag').onclick=()=>{
+      const {marked}=examSummary(),q=marked.find(x=>x.id>lastFlag)||marked[0];
+      if(q){lastFlag=q.id;jump(q)}
+    };
+    document.getElementById('qWrap').addEventListener('click',e=>{
+      const btn=e.target.closest('[data-revisit],[data-erase]');
+      if(!btn||finished)return;
+      if(Date.now()>=deadline)return finishExam();
+      if(btn.dataset.erase){
+        const id=Number(btn.dataset.erase);
+        delete answers[id];updateAnsCount();renderQuestions();
+        document.getElementById('question-'+id).focus({preventScroll:true});return;
+      }
+      const id=Number(btn.dataset.revisit);
+      if(revisit.has(id))revisit.delete(id);else revisit.add(id);
+      btn.setAttribute('aria-pressed',String(revisit.has(id)));
+      btn.textContent=revisit.has(id)?'✓ Tekrar bakacağım':'Tekrar bak';
+      mapUpdate();
+    });
     function updateAnsCount() {
+      mapUpdate();
       const cnt = Object.keys(answers).length;
       document.getElementById('ansCount').textContent = `İşaretlenen: ${cnt} / ${QUESTIONS.length}`;
     }
@@ -588,7 +643,7 @@
       const letters = ['A','B','C','D'];
       document.getElementById('qWrap').innerHTML = list.map(q => {
         const picked = answers[q.id];
-        return `<article class="q-card">
+        return `<article class="q-card" tabindex="-1" id="question-${q.id}">
           <div class="q-head"><span>Soru ${q.id} · ${q.subj} (${grade}. Sınıf)</span><span>${picked !== undefined ? 'Seçilen: ' + letters[picked] : 'Boş'}</span></div>
           ${q.chart||''}<div><strong>${q.q}</strong></div>
           <div class="opts">
@@ -601,6 +656,7 @@
               return `<button type="button" class="${cls}" data-qid="${q.id}" data-idx="${idx}">${letters[idx]}) ${o}</button>`;
             }).join('')}
           </div>
+          ${finished?'':'<div class="reviewTools"><button type="button" data-revisit="'+q.id+'" aria-pressed="'+revisit.has(q.id)+'">'+(revisit.has(q.id)?'✓ Tekrar bakacağım':'Tekrar bak')+'</button>'+(picked!==undefined?'<button type="button" data-erase="'+q.id+'">Yanıtı sil</button>':'')+'</div>'}
         </article>`;
       }).join('');
 
@@ -611,6 +667,7 @@
             answers[Number(b.dataset.qid)] = Number(b.dataset.idx);
             updateAnsCount();
             renderQuestions();
+            document.querySelector('#qWrap [data-qid="'+b.dataset.qid+'"][data-idx="'+b.dataset.idx+'"]')?.focus({preventScroll:true});
           };
         });
       }
@@ -678,7 +735,7 @@
         return window.alert('Süre doldu. Yanıt olmadığı için karne oluşturulmadı.');
       }
       finished = true;
-      document.getElementById('btnFinish').hidden = true;
+      mapUpdate();document.getElementById('btnFinish').hidden = true;
       document.getElementById('timerTxt').textContent = expired ? 'Süre doldu' : 'Tamamlandı';
       if (timerInt) clearInterval(timerInt);
       const total = QUESTIONS.length;
@@ -745,7 +802,7 @@
           }).catch(() => {});
         }
       } catch (_) {}
-      answers = {}; finished = false; activeSubj = 'all';
+      revisit.clear();lastFlag=0;answers = {}; finished = false; activeSubj = 'all';
       document.getElementById('setupCard').classList.add('hidden');
       document.getElementById('resultCard').classList.add('hidden');
       document.getElementById('examBar').style.display = 'flex';
@@ -766,6 +823,7 @@
     };
 
     document.getElementById('btnBackSetup').onclick = () => {
+      if(!finished&&QUESTIONS.length&&!confirm('Ayarlara dönersen bu denemedeki yanıtların silinecek. Devam edilsin mi?'))return;
       if (timerInt) clearInterval(timerInt);
       document.getElementById('setupCard').classList.remove('hidden');
       document.getElementById('resultCard').classList.add('hidden');
@@ -773,7 +831,11 @@
       document.getElementById('qWrap').innerHTML = '';
     };
 
-    document.getElementById('btnFinish').onclick = finishExam;
+    document.getElementById('btnFinish').onclick = ()=>{
+      const {blank,marked}=examSummary();
+      if(Date.now()<deadline&&Object.keys(answers).length&&!confirm(blank.length+' boş soru var. Tekrar bakmak için '+marked.length+' soru işaretledin. Denemeyi bitirmek istiyor musun?'))return;
+      finishExam();
+    };
 
     document.getElementById('btnPreviewWord').onclick = () => {
       const g = document.getElementById('stGrade').value;
