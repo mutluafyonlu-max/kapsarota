@@ -480,6 +480,13 @@
  #gamePaper h4{font-size:15pt;color:#20486d;margin:2mm 0}
  #gamePaper p{margin:2mm 0 0}
 }
+</style><style>
+#classForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;align-items:end}
+#classDesk input,#classDesk select,#classDesk textarea{display:block;max-width:100%;width:100%;box-sizing:border-box;border:1px solid #879ab9;padding:10px;border-radius:10px;font:inherit}
+#classDesk article{padding:12px;border:1px solid #c3d5ea;border-radius:12px;margin:8px 0;overflow-wrap:anywhere;break-inside:avoid}
+#classDesk .btn,#classInvite .btn{margin:6px 4px 6px 0;white-space:normal}
+#classInvite[hidden]{display:none}
+@media print{body.class-print .wrap>:not(#tab-teacher),body.class-print #tab-teacher>:not(#classDesk),body.class-print .no-print{display:none!important}body.class-print #tab-teacher{display:block!important}}
 </style></head>
 <body>
   <header class="topbar">
@@ -494,7 +501,7 @@
   </header>
 
   <main class="wrap"><div class="no-print" style="font-size:14px;line-height:1.6;margin:10px 0;overflow-wrap:anywhere"><a href="/">KapsaRota</a> › <a href="bep-ve-ozel-egitim.html">BEP ve özel eğitim</a> › <span aria-current="page">BİLSEM hazırlık</span></div>
-    <section class="ka-intro" aria-labelledby="ka-title">
+    <section id="classInvite" class="card no-print" hidden aria-live="polite"></section><section class="ka-intro" aria-labelledby="ka-title">
       <div><strong>KapsaRota · 1, 2 ve 3. sınıf</strong>
         <h1 id="ka-title">BİLSEM Akademi</h1>
         <p>Bugün neyi keşfetmek istersin?</p>
@@ -562,7 +569,7 @@
       <button type="button" class="tab-btn" data-tab="discovery">🎧 Dinleme &amp; 3B Keşif</button>
       <button type="button" class="tab-btn" data-tab="booklet">🖨️ Ücretsiz Kitapçık</button>
       <button type="button" class="tab-btn" data-tab="backup">🔒 Veli Yedekleme</button>
-      <button type="button" class="tab-btn" data-tab="teacher">👩‍🏫 Öğretmen &amp; PDR Rehberi</button>
+      <button type="button" class="tab-btn" data-tab="teacher">👩‍🏫 Öğretmen paneli ve PDR</button>
     </div>
 
     <!-- 0. KONU ANLATIM & KURAL LABORATUVARI -->
@@ -860,7 +867,24 @@
     </section>
 
     <!-- 4. ÖĞRETMEN & PDR BİLSEM REHBERİ -->
-    <section id="tab-teacher" class="panel">
+    <section id="tab-teacher" class="panel"><section class="card" id="classDesk">
+<h2>Öğretmen paneli · Sınıf görevleri</h2>
+<div class="no-print">
+<p><a href="panel.html" target="_blank" rel="noopener">Çalışma Paneli’nde</a> doğrulanmış hesabınla giriş yap. Sınıfı oluşturmak için adını yaz ve her öğrenciye farklı bir kod ver. Ad, telefon veya okul numarası yazma.</p>
+<form id="classForm">
+<label>Sınıf adı<input id="classRoom" required maxlength="32" placeholder="2-B"></label>
+<label>Düzey<select id="classGrade"><option value="1">1. sınıf</option><option value="2">2. sınıf</option><option value="3">3. sınıf</option></select></label>
+<label>Beceri<select id="classSkill"></select></label>
+<label>Öğrenci kodları · Her satıra bir kod<textarea id="classAliases" required rows="4" placeholder="Mavi01&#10;Mavi02"></textarea></label>
+<button class="btn" type="submit">5 soruluk görevleri oluştur</button>
+</form>
+<p>Her bağlantıyı yalnızca ilgili öğrenciyle paylaş. Bağlantıya sahip kişi tek sonuç gönderebilir. Süre 7 gün. Sonuçlar alıştırma amaçlıdır. Öğretmen silene kadar hesapta kalır.</p>
+<button class="btn secondary" id="classLoad" type="button">Sınıflarımı getir / Yenile</button>
+<button class="btn secondary" id="classReuse" type="button" disabled>Sınıf kodlarını forma aktar</button>
+<button class="btn secondary" id="classPrint" type="button" disabled>Raporu yazdır / PDF</button>
+<label>Sınıf raporu<select id="classFilter"></select></label>
+<p role="status" id="classNote"></p></div>
+<div id="classResults"></div></section>
       <div class="card">
         <h2 style="margin-top:0;color:var(--plum-dark);">👩‍🏫 Sınıf Öğretmeni &amp; PDR İçin BİLSEM Aday Gösterme Gözlem Listesi</h2>
         <p style="color:var(--muted);font-size:14px;">MEB BİLSEM aday gösterme sürecinde sınıf öğretmeninin gözlemine yardımcı olmak amacıyla hazırlanmış <strong>12 maddelik eğitsel gözlem kontrol listesi</strong>dir. Resmî tanı aracı değildir; sınıf içi gözlem ve ZEP (Zenginleştirilmiş Eğitim Planı) planlamasında yol göstericidir.</p>
@@ -2356,7 +2380,7 @@
       $('coachFocus').innerHTML=focus.map(t=>`<div class="stat-card"><strong style="font-size:14px;">${TOPICS[t].short}</strong><span>${due.includes(t)?'Tekrar zamanı':state.byTopic[t]?.s?'Pekiştirme önerisi':'Yeni keşif'} · Seviye ${effectiveLevel(t)}</span></div>`).join('');
       $('coachStop').hidden=!coach;
       $('coachProgress').hidden=!coach;
-      if (coach) $('coachProgress').textContent = (coach.cupWeek?'Haftalık turnuva':Number.isInteger(coach.stage)?trailSteps[coach.stage][0]:'Kişisel pratik')+` · ${coach.done} / ${coach.queue.length} soru · ${coach.ok} doğru · ${coach.help} ipuçlu`;
+      if (coach) $('coachProgress').textContent = (coach.task?'Öğretmen görevi':coach.cupWeek?'Haftalık turnuva':Number.isInteger(coach.stage)?trailSteps[coach.stage][0]:'Kişisel pratik')+` · ${coach.done} / ${coach.queue.length} soru · ${coach.ok} doğru · ${coach.help} ipuçlu`;
       const grid=$('reviewGrid');
       if(grid) grid.innerHTML=TOPIC_KEYS.map(t=>{
         const sk=skillFor(t), d=state.byTopic[t]||{s:0,c:0};
@@ -2383,6 +2407,7 @@
       if (!coach) { loadPractice(currentTopic); return; }
       if (!answeredPractice) return;
       if (coach.done>=coach.queue.length) {
+        if(coach.task){stopCoach();$('prFeedback').textContent='Görev tamamlandı. Gönderim durumunu sayfanın başında görebilirsin.';$('classInvite').scrollIntoView({block:'center'});return}
         const cupRound=!!coach.cupWeek;
         const stageResult=Number.isInteger(coach.stage)?trailStatus(state)[coach.stage]:null;
         const msg=coach.cupWeek?(coach.cupWeek!==cupWeek()?'Yeni hafta başladı. Yeni görevleri parkurda bulabilirsin.':cupState(state).left.length?'Bu tur bitti. '+cupState(state).left.length+' görevi yeniden deneyebilirsin.':'🏆 Altı yıldız topladın! Sertifikanı parkurdan alabilirsin.'):stageResult?(stageResult.earned?'🏅 '+stageResult.label+' tamamlandı! Parkurdan başka bir durak seçebilirsin.':'Bu tur bitti. '+stageResult.todo.length+' beceri kaldı. Parkurda aynı durağa dokunarak tekrar deneyebilirsin.'):`Keşif tamamlandı! ${coach.done} soru, ${coach.ok} doğru, ${coach.help} ipuçlu deneme. Bugün gösterdiğin çaba çok değerli. İstersen şimdi dinlen.`;
@@ -2393,7 +2418,7 @@
         }
         return;
       }
-      loadPractice(coach.queue[coach.done]);
+      loadPractice(coach.queue[coach.done],undefined,coach.task?currentQ:undefined);
     }
     function speakPractice(text) {
       try {
@@ -2469,7 +2494,8 @@
       currentTopic = topic || currentTopic;
       sessionQCount++;
       renderTopicGrid();
-      const lvl = repeatLevel || effectiveLevel(currentTopic);
+      if(coach?.task&&(currentTopic!==coach.task.topic||state.grade!==coach.task.grade||coach.done>=5))stopCoach();
+      const lvl = coach?.task?.grade||repeatLevel || effectiveLevel(currentTopic);
       currentQ = GENERATORS[currentTopic](lvl);
       for(let attempt=0;prior && attempt<8 && currentQ.stimulus===prior.stimulus &&
           currentQ.prompt===prior.prompt && currentQ.audioText===prior.audioText;attempt++){
@@ -2534,6 +2560,7 @@
                 $('prPrompt').scrollIntoView({block:'center'});
               };
             }
+            if(coach?.task)$('similarPractice').hidden=true;
             const usedHint = hintCount>0 || $('prStrategyBox').open;
             if(coach) {
               coach.done++;
@@ -2551,6 +2578,7 @@
             const beforeTrail=trailStatus(state);
             cupPoint(currentQ.topic,opt.ok);
             recordAnswer(currentQ, opt.ok, usedHint);
+            if(coach?.task&&coach.done===5)finishLesson(coach.task,coach.ok,coach.help);
             const newMedal=trailStatus(state).find((x,i)=>x.earned&&!beforeTrail[i].earned);
             renderCoach();
             const fb = $('prFeedback');
@@ -3240,6 +3268,12 @@
         const lib=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
         cloudClient=lib.createClient(window.KAPSA_AUTH.url,window.KAPSA_AUTH.publishableKey,{auth:{persistSession:true,autoRefreshToken:true}});
       }
+      if(!cloudClient.krDeskWatch){
+        cloudClient.krDeskWatch=true;
+        cloudClient.auth.onAuthStateChange((event,session)=>{
+          if(event==='SIGNED_OUT'||(loadedOwner&&loadedOwner!==session?.user?.id)){loadSeq++;classClear();$('classAliases').value='';$('classRoom').value='';classNote('Hesap değişti. Görevleri yeniden yükle.')}
+        });
+      }
       return cloudClient;
     }
     async function accountUser(client){
@@ -3362,6 +3396,132 @@
       if ($('btnStartLight')) $('btnStartLight').onclick = () => { round = 1; playRound(); };
     }
 
+    const taskTable='kr_bilsem_tasks';
+    let krRows=[],loadedOwner='',loadSeq=0;
+    const classNote=text=>$('classNote').textContent=text;
+    function classAliasList(s){
+      const items=s.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
+      if(!items.length||items.length>60||items.some(x=>x.length>24)||new Set(items.map(x=>x.toLocaleLowerCase('tr-TR'))).size!==items.length)throw Error('1–60 farklı kod kullan. Her kod en fazla 24 karakter olabilir.');
+      return items;
+    }
+    function classStats(rows){
+      const done=rows.filter(r=>r.completed_at),sum=k=>done.reduce((n,r)=>n+r[k],0);
+      return done.length+'/'+rows.length+' görev tamamlandı · '+(done.length?'Doğru oranı %'+Math.round(100*sum('score')/(5*done.length))+' · İpucu kullanılan soru '+sum('helped')+'/'+(5*done.length):'Henüz yanıt yok');
+    }
+    function classDraw(){
+      const room=$('classFilter').value,rows=krRows.filter(r=>r.room===room),box=$('classResults');
+      box.replaceChildren();$('classPrint').disabled=$('classReuse').disabled=!rows.length;
+      if(!rows.length)return;
+      function add(parent,tag,value){const node=document.createElement(tag);node.textContent=value;parent.append(node);return node}
+      add(box,'h3',room+' · Toplu gelişim raporu');
+      add(box,'p',classStats(rows));
+      for(const key of new Set(rows.map(x=>x.topic))){
+        const group=rows.filter(x=>x.topic===key);
+        add(box,'p',TOPICS[key].short+' · '+classStats(group));
+        if(group.some(x=>x.completed_at&&x.score<3))add(box,'small','Birlikte çalışın · '+STRATEGIES[key]);
+      }
+      for(const row of rows){
+        const card=add(box,'article',''),closed=Date.now()-Date.parse(row.created_at)>=604800000;
+        add(card,'strong',row.alias+' · '+row.grade+'. sınıf · '+TOPICS[row.topic].short);
+        add(card,'p',new Date(row.created_at).toLocaleDateString('tr-TR')+' · '+(row.completed_at?row.score+'/5 doğru · '+row.helped+' ipuçlu soru':closed?'Süresi doldu':'Yanıt bekleniyor'));
+        if(!closed&&!row.completed_at){
+          const copy=add(card,'button','Özel bağlantıyı kopyala');copy.type='button';copy.className='btn no-print';
+          copy.onclick=async()=>{
+            const link=location.origin+location.pathname+'#gorev='+row.token;
+            try{await navigator.clipboard.writeText(link);copy.textContent='Kopyalandı ✓'}catch{prompt('Bu öğrenciye özel bağlantıyı kopyala',link)}
+          };
+        }
+        const del=add(card,'button','Görevi sil');del.type='button';del.className='btn secondary no-print';
+        del.onclick=async()=>{
+          if(!confirm(row.alias+' için bu görev ve varsa sonucu silinsin mi?'))return;
+          try{const client=await getCloudClient();const res=await client.from(taskTable).delete().eq('token',row.token);if(res.error)throw Error();await classLoad()}catch{classNote('Görev silinemedi.')}
+        };
+      }
+    }
+    function classClear(){krRows=[];loadedOwner='';$('classFilter').replaceChildren();classDraw()}
+    async function classLoad(preferred){
+      const seq=++loadSeq,prev=preferred||$('classFilter').value;
+      classClear();classNote('Görevler yükleniyor…');
+      try{
+        const client=await getCloudClient(),user=await accountUser(client),all=[];
+        for(let start=0;;start+=250){
+          const res=await client.from(taskTable).select('token,room,alias,grade,topic,score,helped,created_at,completed_at').eq('owner_id',user.id).order('created_at',{ascending:false}).order('token').range(start,start+249);
+          if(res.error)throw Error();
+          all.push(...res.data);if(res.data.length<250)break;
+        }
+        if(seq!==loadSeq)return;
+        krRows=all;loadedOwner=user.id;
+        for(const room of new Set(all.map(x=>x.room)))$('classFilter').add(new Option(room,room));
+        if(all.some(x=>x.room===prev))$('classFilter').value=prev;
+        classDraw();classNote(all.length?'Rapor güncel.':'İlk sınıfını ve görevlerini yukarıdan oluşturabilirsin.');
+      }catch{if(seq===loadSeq)classNote('Görevler alınamadı. Doğrulanmış hesapla girişini ve bağlantını kontrol et.')}
+    }
+    for(const k of TOPIC_KEYS)$('classSkill').add(new Option(TOPICS[k].short,k));
+    $('classGrade').value=String(currentGrade);
+    $('classLoad').onclick=()=>classLoad();
+    $('classFilter').onchange=classDraw;
+    $('classReuse').onclick=()=>{
+      const rows=krRows.filter(x=>x.room===$('classFilter').value);if(!rows.length)return;
+      $('classRoom').value=rows[0].room;$('classGrade').value=String(rows[0].grade);
+      $('classAliases').value=[...new Set(rows.map(x=>x.alias))].join('\n');
+      $('classSkill').focus();classNote('Önceki görevlerdeki kodlar aktarıldı. Listeyi kontrol edip yeni beceriyi seç.');
+    };
+    $('classForm').onsubmit=async e=>{
+      e.preventDefault();const room=$('classRoom').value.trim(),grade=Number($('classGrade').value),topic=$('classSkill').value;
+      if(!room)return classNote('Sınıf adını yaz.');
+      let aliases;try{aliases=classAliasList($('classAliases').value)}catch(err){return classNote(err.message)}
+      const btn=e.target.querySelector('button');btn.disabled=true;
+      try{
+        const client=await getCloudClient();await accountUser(client);
+        const res=await client.from(taskTable).insert(aliases.map(alias=>({alias,room,grade,topic})));
+        if(res.error)throw Error();
+        await classLoad(room);
+      }catch{classNote('Görev oluşturulamadı. Hesabını ve bağlantını kontrol et.')}finally{btn.disabled=false}
+    };
+    $('classPrint').onclick=()=>{document.body.classList.add('class-print');try{window.print()}finally{document.body.classList.remove('class-print')}};
+    async function lessonRPC(token,result={}){
+      const client=await getCloudClient();
+      const res=await client.rpc('kr_bilsem_assignment',{p_token:token,...result});
+      if(res.error)throw Error();return res.data;
+    }
+    function finishLesson(task,score,help){
+      const box=$('classInvite');box.hidden=false;
+      const msg='5 soruda '+score+' doğru · '+help+' ipuçlu soru. ';
+      box.textContent=msg+'Bu iki sayı öğretmenine gönderilecek. ';
+      const send=document.createElement('button');send.className='btn';send.textContent='Sonucumu gönder';box.append(send);
+      send.onclick=async()=>{
+        send.disabled=true;
+        try{
+          const result=await lessonRPC(task.token,{p_score:score,p_help:help});
+          box.textContent=msg+(result?.done?'Sonucun öğretmenine ulaştı.':'Bağlantı daha önce kullanılmış veya süresi dolmuş.');
+        }catch{send.disabled=false;send.textContent='Gönderilemedi · Yeniden dene'}
+      };
+      box.scrollIntoView({block:'center'});
+    }
+    async function readLesson(){
+      if(location.hash==='#ogretmen'){
+        switchTab('teacher');$('classDesk').scrollIntoView();return;
+      }
+      if(!location.hash.startsWith('#gorev='))return;
+      const token=location.hash.slice(7),box=$('classInvite');
+      box.hidden=false;box.textContent='Öğretmen görevi açılıyor…';
+      if(!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(token)){box.textContent='Görev bağlantısı eksik.';return}
+      try{
+        const data=await lessonRPC(token);
+        if(!data||!TOPIC_KEYS.includes(data.topic)||![1,2,3].includes(data.grade)){box.textContent='Görev tamamlanmış, kaldırılmış veya süresi dolmuş.';return}
+        box.textContent=data.grade+'. sınıf · '+TOPICS[data.topic].short+' · 5 soru. Bitince doğru ve ipucu sayılarını öğretmenine gönderebilirsin. ';
+        const start=document.createElement('button');start.className='btn';start.textContent='Öğretmen görevine başla';box.append(start);
+        start.onclick=()=>{
+          if(simActive||backupBusy)return;
+          if(currentGrade!==data.grade)document.querySelector('.grade-btn[data-grade="'+data.grade+'"]').click();
+          if(currentGrade!==data.grade)return;
+          switchTab('practice');
+          coach={task:{token,...data},queue:Array(5).fill(data.topic),done:0,ok:0,help:0};
+          loadPractice(data.topic);$('prPrompt').scrollIntoView({block:'center'});
+        };
+      }catch{box.textContent='Görev alınamadı. Bağlantını kontrol edip sayfayı yenile.'}
+    }
+
     renderTopicGrid();
     renderLab();
     renderDailyCards();
@@ -3370,6 +3530,7 @@
     initObs();
     renderReport();
     loadPractice('matrix');
+    readLesson();
   })();
   </script>
 </body>
