@@ -173,6 +173,33 @@ footer{max-width:1060px;margin:0 auto 32px;padding:16px;text-align:center;font-s
       <li><strong>KVKK &amp; Gizlilik:</strong> Tüm hesaplamalar ve Word/PDF çıktılar yalnızca tarayıcınızda üretilir; öğrenci verisi sunuculara aktarılmaz.</li>
     </ul>
   </section>
+
+<section id="hizliNetAraci" style="background:#fff;border:1.5px solid #cbd5e1;border-radius:18px;padding:20px 22px;margin:20px 0;box-shadow:0 6px 20px rgba(15,23,42,.05)">
+  <h2 style="margin:0 0 6px;font-size:18px;color:#1e3a8a">🎯 Ücretsiz Sınav Araçları: LGS / TYT / AYT Hızlı Net &amp; Telafi / Uyku / Kaygı Kontrolü</h2>
+  <p style="margin:0 0 14px;font-size:13px;color:#475569">Sınav türünü seçin; doğru/yanlış sayısından anlık netinizi hesaplayın ve haftalık telafi (buffer) bloğu ile uyku-mola-kaygı dengenizi kaydedin.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px">
+      <strong style="display:block;margin-bottom:8px;color:#0f172a">1. Anlık Net &amp; Hedef Farkı</strong>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px">
+        <label>Sınav Türü<select id="hnTur" style="width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:7px;margin-top:3px"><option value="lgs">LGS (3 Yanlış 1 Doğru)</option><option value="tyt">TYT (4 Yanlış 1 Doğru)</option><option value="ayt">AYT (4 Yanlış 1 Doğru)</option></select></label>
+        <label>Hedef Net<input id="hnHedef" type="number" value="75" min="1" max="120" style="width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:7px;margin-top:3px"></label>
+        <label>Doğru Sayısı<input id="hnD" type="number" value="64" min="0" max="120" style="width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:7px;margin-top:3px"></label>
+        <label>Yanlış Sayısı<input id="hnY" type="number" value="12" min="0" max="120" style="width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:7px;margin-top:3px"></label>
+      </div>
+      <div id="hnSonuc" style="margin-top:10px;padding:9px 11px;border-radius:9px;background:#eff6ff;color:#1e3a8a;font-weight:800;font-size:13.5px"></div>
+    </div>
+    <div style="background:#fdfaf6;border:1px solid #e5d8c8;border-radius:12px;padding:14px">
+      <strong style="display:block;margin-bottom:8px;color:#481332">2. Haftalık Telafi (Buffer) &amp; Uyku / Kaygı Dengesi</strong>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px">
+        <label>Aksayan Görev (Adet)<input id="bfAksayan" type="number" value="2" min="0" max="20" style="width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:7px;margin-top:3px"></label>
+        <label>Günlük Uyku (Saat)<input id="bfUyku" type="number" value="8" min="4" max="12" step="0.5" style="width:100%;padding:6px;border:1px solid #cbd5e1;border-radius:7px;margin-top:3px"></label>
+        <label style="grid-column:1/-1">Sınav Kaygısı Düzeyi (1–10)<input id="bfKaygi" type="range" min="1" max="10" value="4" style="width:100%"></label>
+      </div>
+      <div id="bfOneri" style="margin-top:8px;padding:9px 11px;border-radius:9px;background:#fdf4f8;color:#781c50;font-size:12.8px;line-height:1.45"></div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>KapsaRota · <a href="/">Ana sayfa</a> · <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a> · <a href="kapsarota-pro-studyo.html">Pro Stüdyo</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
@@ -321,6 +348,29 @@ function renderVeliGrafik() {
 }
 ['vHedefAd','vHedefPuan','vPuanlar','vNot'].forEach(id => document.getElementById(id).oninput = renderVeliGrafik);
 renderVeliGrafik();
+
+function hesaplaHizliNet(){
+  const tur=document.getElementById('hnTur').value;
+  const d=Number(document.getElementById('hnD').value)||0;
+  const y=Number(document.getElementById('hnY').value)||0;
+  const h=Number(document.getElementById('hnHedef').value)||75;
+  const net=Math.max(0, d - y/(tur==='lgs'?3:4));
+  const fark=Math.max(0, h - net);
+  document.getElementById('hnSonuc').textContent = 'Güncel Net: ' + net.toFixed(2) + ' · ' + (fark===0 ? '✅ Hedef nete ulaşıldı!' : 'Hedefe kalan: ' + fark.toFixed(2) + ' net');
+}
+function hesaplaBuffer(){
+  const a=Number(document.getElementById('bfAksayan').value)||0;
+  const u=Number(document.getElementById('bfUyku').value)||8;
+  const k=Number(document.getElementById('bfKaygi').value)||4;
+  const telafi = a>0 ? ('Pazar günü ' + (a*25) + ' dk Telafi (Buffer) Bloğu ayırın. ') : 'Haftalık plan eksiksiz ilerliyor. ';
+  const uyku = u<7.5 ? 'Uyku 7,5 saatin altında; gece ekranı 45 dk önce kapatın. ' : 'Uyku süresi öğrenme belleği için dengeli. ';
+  const kaygi = k>=7 ? 'Kaygı yüksek ('+k+'/10): 4-4-6 nefes egzersizi ve turlama tekniğini uygulayın.' : 'Kaygı yönetilebilir düzeyde ('+k+'/10).';
+  document.getElementById('bfOneri').textContent = telafi + uyku + kaygi;
+}
+['hnTur','hnD','hnY','hnHedef'].forEach(id=>document.getElementById(id).oninput=hesaplaHizliNet);
+['bfAksayan','bfUyku','bfKaygi'].forEach(id=>document.getElementById(id).oninput=hesaplaBuffer);
+hesaplaHizliNet(); hesaplaBuffer();
+
 </script>
 </body>
 </html>
