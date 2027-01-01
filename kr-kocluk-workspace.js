@@ -268,10 +268,65 @@
     }
     p.append(box);
   }
+  const recallIntervals=[1,3,7,14];
+  function reviewQueue(s,now){
+    return s.findings.filter(f=>same(f,s)&&!f.closed&&f.retry&&f.retry<=now)
+      .sort((a,b)=>a.retry.localeCompare(b.retry));
+  }
+  function reviewChange(f,grade,now){
+    const level=Math.min(3,Math.max(0,Number.isInteger(f.reviewLevel)?f.reviewLevel:0));
+    const next=grade===2?level+1:grade===1?level:0;
+    const closed=next===4;
+    return {reviewLevel:next,closed,retry:closed?'':shifted(now,grade===2?recallIntervals[next]:1),
+      lastReview:{date:now,grade,prior:{retry:f.retry||'',reviewLevel:level,closed:!!f.closed}}};
+  }
+  function recallPanel(p,s,rest){
+    const now=today(),queue=reviewQueue(s,now);
+    const recent=s.findings.filter(f=>same(f,s)&&f.lastReview?.date===now);
+    if(!queue.length&&!recent.length)return;
+    const panel=html('section','','kcw-card');
+    panel.style.cssText='border-left:4px solid #81254e;padding:16px;overflow-wrap:anywhere';
+    p.append(panel);
+    const heading=html('h3','Hata defterim · '+queue.length+' tekrar bekliyor');
+    heading.tabIndex=-1;heading.id='kcw-recall';panel.append(heading);
+    function change(f,patch){
+      if(active()!==s||!same(f,s)||today()!==now){render();return}
+      const before={...f};Object.assign(f,patch);
+      if(!save()){for(const k in patch)f[k]=before[k];return}
+      render();$('kcw-recall')?.focus();
+    }
+    if(recent.length){
+      const log=html('details','');
+      log.append(html('summary','Bugün değerlendirilen konu · '+recent.length));
+      for(const f of recent){
+        const r=f.lastReview;
+        log.append(html('p',f.subject+' · '+f.topic+' — '+['Yeniden deneyeceğim','İpucu aldım','Kendim çözdüm'][r.grade]+(f.closed?' · Tamamlandı':' · '+dateFmt(f.retry))));
+        if(r.prior)log.append(button('Son değerlendirmeyi geri al',()=>change(f,{...r.prior,lastReview:null})));
+      }
+      panel.append(log);
+    }
+    if(!queue.length){panel.append(html('p','Bugünkü tekrarların tamam. Eline sağlık!'));return}
+    const f=queue[0],area=html(rest?'details':'div','');
+    if(rest)area.append(html('summary','Bugün planlı görev yok. İstersen bir konuya bakabilirsin.'));
+    panel.append(area);
+    area.append(html('strong',f.subject+' · '+f.topic),html('p',[f.question,f.kind].filter(Boolean).join(' · ')),
+      html('p','Çözüme bakmadan soruyu yeniden deneyebilirsin. Hangi adımla başladın?'));
+    const reveal=html('details','');
+    reveal.append(html('summary','Denememi kontrol et'),html('p',f.solution||'Çözümünü cevap anahtarıyla karşılaştırabilirsin.'));
+    if(f.strategy)reveal.append(html('p','Hatırlatma · '+f.strategy));
+    reveal.append(html('p','Nasıl geçti?'));
+    const row=html('div','');row.style.cssText='display:flex;flex-wrap:wrap;gap:8px';
+    ['Tekrar deneyeceğim','İpucu aldım','Kendim çözdüm'].forEach((title,grade)=>{
+      const patch=reviewChange(f,grade,now);
+      const b=button(title+' · '+(patch.closed?'Tamamla':dateFmt(patch.retry)),()=>change(f,patch));
+      b.style.minHeight='44px';row.append(b);
+    });
+    reveal.append(row);area.append(reveal);
+  }
   function dailyFocus(p,s){
     if(weekStart!==monday(today()))return;
     const tasks=ordered(weekly(s).filter(t=>t.date===today()));
-    if(!tasks.length)return;
+    if(!tasks.length){recallPanel(p,s,true);return}
     const left=tasks.filter(t=>!t.done);
     const card=html('section','','kcw-card');
     card.append(html('h3','Bugün · '+(tasks.length-left.length)+' / '+tasks.length+' görev tamamlandı'));
@@ -280,7 +335,10 @@
       card.append(html('strong',t.topic+' · '+t.minutes+' dk'),html('p',t.check||'Bitirince öğrendiğin bir şeyi kendi sözlerinle anlat.'));
       card.append(button('Bu görevi tamamladım',()=>{t.done=true;update('Görev tamamlandı.');},'kcw-primary'));
     }else card.append(html('p','Bugünkü planını tamamladın. Yarın da kullanmak istediğin bir yöntem neydi?'));
-    p.append(card);
+    const progress=html('progress','');progress.max=tasks.length;progress.value=tasks.length-left.length;
+    progress.setAttribute('aria-label','Bugünkü görev ilerlemesi');progress.style.cssText='width:100%;accent-color:#81254e';
+    card.querySelector('h3').after(progress);
+    p.append(card);recallPanel(p,s,false);
   }
   function coachingPulse(s){
     const track=trackOf(s), db=s.studio?.[track]||{};
@@ -654,9 +712,11 @@
       detail.append(button('Çözümü kaydet',()=>{
         if(fields.retry.value&&f.examDate&&fields.retry.value<f.examDate){msg.textContent='Tekrar tarihi denemeden önce olamaz.';return}
         const prev={...f};for(const [k,v] of Object.entries(fields))f[k]=v.value.trim();
+        if(prev.retry!==f.retry)f.lastReview=null;
         if(save()){msg.textContent='Çözüm kaydedildi.';detail.querySelector('summary').textContent=(f.closed?'✓ Tekrar tamamlandı':'Çözüm ve tekrar')+(f.retry?' · '+dateFmt(f.retry):'')}
-        else{for(const k in fields)f[k]=prev[k];msg.textContent='Kaydedilemedi. Tekrar deneyin.'}
+        else{f.lastReview=prev.lastReview;for(const k in fields)f[k]=prev[k];msg.textContent='Kaydedilemedi. Tekrar deneyin.'}
       }),msg);
+      if(!f.retry&&!f.closed)detail.append(button('Yarın hatırlat',()=>{fields.retry.value=shifted(f.examDate>today()?f.examDate:today(),1);msg.textContent='Tarihi onaylamak için çözümü kaydedin.'}));
       card.append(detail);
       card.append(button('Plana görev ekle',()=>{tab=0; edit='finding:'+f.id; render(); $('task-form')?.elements.topic.focus();}));
       p.append(card);
@@ -665,6 +725,7 @@
     form.innerHTML=`<div class="kcw-field-grid"><label>Deneme tarihi<input type="date" name="examDate"></label><label>Branş neti (isteğe bağlı)<input name="net" type="number" min="-30" max="180" step="0.01"></label><label>Branş soru sayısı<input name="examTotal" type="number" min="1" max="180" step="1"></label><label>Hedef net (isteğe bağlı)<input name="examGoal" type="number" min="0" max="180" step=".01"></label></div><div class="kcw-field-grid"><label>Ders<input name="subject" required maxlength="40"></label><label>Konu<input name="topic" required maxlength="78"></label></div>
       <label>Hata türü<select name="kind">${categories.map(x=>`<option>${x}</option>`).join('')}</select></label>
       <label>Somut bulgu <input name="evidence" maxlength="130" placeholder="Örn. 5 sorunun 3’ünde payda eşitleme hatası"></label>
+      <p>İlk tekrar için bir gün sonrasını öneriyoruz. Tarihi değiştirebilirsiniz.</p>
       <button type="submit" class="kcw-primary">Bulguyu kaydet</button>`;
     form.addEventListener('submit',e=>{
       e.preventDefault();
@@ -673,7 +734,7 @@
       const net=form.elements.net.value, total=form.elements.examTotal.value, goal=form.elements.examGoal.value;
       if(total && ((net!=='' && Math.abs(+net)>+total)||(goal!=='' && +goal>+total))){say('Net veya hedef branş soru sayısını aşamaz.');return;}
       const examDate=form.elements.examDate.value;
-      s.findings.unshift({id:uid(),track:trackOf(s),subject,topic,kind:form.elements.kind.value,examDate,net,evidence:str(form.elements.evidence.value,130)});
+      s.findings.unshift({id:uid(),track:trackOf(s),subject,topic,kind:form.elements.kind.value,examDate,net,retry:shifted(examDate>today()?examDate:today(),1),evidence:str(form.elements.evidence.value,130)});
       if(net!==''){
         const rows=scores.normalize(s.assessments), prior=rows.find(r=>scores.key(r.subject)===scores.key(subject));
         s.assessmentExamDates ||= {};
