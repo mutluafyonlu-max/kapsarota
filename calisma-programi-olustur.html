@@ -199,7 +199,19 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <script defer src="kr-calisma-deneme-kopru.js?v=2"></script>
 <script src="auth-config.js"></script>
 <script defer src="kr-auto-sync.js"></script>
-</head>
+<style>
+#planOptions{border-block:1px solid #e5dbe1;margin:16px 0;padding:3px 0}
+#planOptions summary{cursor:pointer;font-weight:700;padding:13px 0;color:#702048}
+#planOptions[open]{padding-bottom:16px}
+.planRoute,#planResult{background:#f8f3f7;border-radius:14px;padding:16px;color:#53233e;line-height:1.55}
+.planRoute{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.planRoute small{display:block;color:#574e59}
+#planResult,#plan-motoru{scroll-margin-top:100px}
+#planResult p{margin:5px 0}
+#plan-motoru select{max-width:100%;min-width:0}
+#plan-motoru .field{min-width:0}
+@media(max-width:540px){.planRoute .btn{width:100%;text-align:center}#plan-motoru .form-grid{grid-template-columns:1fr}}
+</style></head>
 <body>
 <header class="no-print">
   <nav class="top-nav" aria-label="Ana menü">
@@ -224,14 +236,8 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
   <div class="hero no-print">
     <div class="eyebrow">KapsaRota · Akıllı Öğrenci &amp; Koçluk Çalışma Merkezi · 2026–2027</div>
     <h1>Kişiye özel ders çalışma programı oluşturucu</h1>
-    <p><strong>İlkokul (3–4), Ortaokul (5–6–7), Lise Ara Sınıflar (9–10–11)</strong> için <strong>Okul Başarısı / OBP</strong> odaklı ya da <strong>LGS / TYT / AYT</strong> için hedef lise–üniversite odaklı plan oluşturun; haftalık okul ders programını ve yazılı notlarını girin, motor zayıf derslere otomatik yoğunluk versin ve <strong>yazılı / deneme kritik stratejilerini</strong> A4 Word (<code>.docx</code>) çıktısına işlesin.</p>
-    <div class="hero-badges">
-      <span class="hero-badge">🔒 Yerel kayıt · Kodlu planlarda isteğe bağlı eşitleme</span>
-      <span class="hero-badge">🎒 Ara Sınıflar (3–11. Sınıf Okul Başarısı) + LGS/YKS</span>
-      <span class="hero-badge">🏫 Okul Ders Programı ↔ Aynı Gün Tekrar</span>
-      <span class="hero-badge">📊 Yazılı Notuna Göre Otomatik Öncelik</span>
-    </div>
-    <div class="hero-links">
+<p>Gün ve süre seçin. Yazılı notlarını eklerseniz zorlandığınız derslere daha fazla zaman ayrılır.</p>
+<div class="hero-links">
       <a href="#plan-motoru">Akıllı Çalışma Planı</a>
       <a href="#yazili-panel">Yazılı Notları</a>
       <a href="#okul-program-panel">Okul Ders Programı</a>
@@ -242,25 +248,15 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
   <!-- BÖLÜM 1: KURUM/ÖĞRENCİ BİLGİLERİ & HAFTALIK PLAN MOTORU -->
   <section id="plan-motoru" aria-labelledby="planBaslik">
     <div class="no-print">
-      <div class="eyebrow" style="color:#761c4c">1. Bölüm · Hedef Lise / Üniversite, Kurum Anteti ve Tempo Ayarları</div>
-      <h2 id="planBaslik">Pazartesi–Pazar Akıllı Çalışma Bloklarını Oluşturun</h2>
-      <div class="form-grid">
-        <label class="field">Okul / Kurum Adı (A4 Antet)
-          <input type="text" id="cSchool" value="[OKUL / KURUM ADI] MÜDÜRLÜĞÜ" maxlength="90">
-        </label>
-        <label class="field">Öğretim Yılı / Hafta
-          <input type="text" id="cYear" value="2026–2027 · 1. Hafta" maxlength="40">
-        </label>
-        <label class="field">Öğrenci Kodu / Adı (KVKK — Anonim Kod Önerilir)
+      <div class="eyebrow" style="color:#761c4c">1 / 2 · Plan ayarları</div>
+      <h2 id="planBaslik">Haftalık çalışma düzeninizi seçin</h2>
+      <div class="form-grid"><label class="field">Öğrenci Kodu / Adı (KVKK — Anonim Kod Önerilir)
           <input type="text" id="cStudent" value="ÖĞR-8A-01" maxlength="40">
         </label>
-        <label class="field">Sınıf / Şube
+<label class="field">Sınıf / Şube
           <input type="text" id="cBranch" value="8/A" maxlength="20">
         </label>
-        <label class="field">Koç / Rehber Öğretmen
-          <input type="text" id="cCoach" value="[Eğitim Koçu / Psikolojik Danışman]" maxlength="70">
-        </label>
-        <label class="field">Sınıf Düzeyi / Program Türü
+<label class="field">Sınıf Düzeyi / Program Türü
           <select id="cExam">
             <optgroup label="Ara Sınıflar — Okul Başarısı Odaklı">
               <option value="ARA_ILKOKUL">İlkokul Ara Sınıflar (3–4. Sınıf · Okul Başarısı)</option>
@@ -276,13 +272,10 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
             </optgroup>
           </select>
         </label>
-        <label class="field">Hedef (Okul Başarısı / Lise / Üniversite)
+<label class="field">Hedef (Okul Başarısı / Lise / Üniversite)
           <select id="cTarget"></select>
         </label>
-        <label class="field">Kişisel Hedef Notu (İsteğe bağlı)
-          <input type="text" id="cTargetName" placeholder="Örn: Takdir Belgesi / Fen Lisesi / İTÜ Bilgisayar" maxlength="70">
-        </label>
-        <label class="field">Haftalık Çalışma Günü
+<label class="field">Haftalık Çalışma Günü
           <select id="cDays">
             <option value="3">3 Gün (4 Gün Dinlenme/Hafif)</option>
             <option value="4">4 Gün</option>
@@ -291,7 +284,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
             <option value="7">7 Gün (Pazar Hafif Tekrar)</option>
           </select>
         </label>
-        <label class="field">Günlük Net Çalışma Süresi
+<label class="field">Günlük Net Çalışma Süresi
           <select id="cMins">
             <option value="60">60 dk (2 × 25 dk + 10 dk Tekrar · Ara Sınıf)</option>
             <option value="90">90 dk (2 × 40 dk + 10 dk Analiz)</option>
@@ -301,16 +294,27 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
             <option value="210">210 dk (4 × 45 dk + 30 dk Analiz)</option>
             <option value="240">240 dk (5 × 40 dk + 40 dk Analiz)</option>
           </select>
+        </label></div>
+<details id="planOptions"><summary>Belge bilgileri, hedef notu ve ders öncelikleri</summary><div class="form-grid"><label class="field">Okul / Kurum Adı (A4 Antet)
+          <input type="text" id="cSchool" value="[OKUL / KURUM ADI] MÜDÜRLÜĞÜ" maxlength="90">
         </label>
-        <label class="field">1. Öncelikli Ders (Yazılı girilmezse kullanılır)
+<label class="field">Öğretim Yılı / Hafta
+          <input type="text" id="cYear" value="2026–2027 · 1. Hafta" maxlength="40">
+        </label>
+<label class="field">Koç / Rehber Öğretmen
+          <input type="text" id="cCoach" value="[Eğitim Koçu / Psikolojik Danışman]" maxlength="70">
+        </label>
+<label class="field">Kişisel Hedef Notu (İsteğe bağlı)
+          <input type="text" id="cTargetName" placeholder="Örn: Takdir Belgesi / Fen Lisesi / İTÜ Bilgisayar" maxlength="70">
+        </label>
+<label class="field">1. Öncelikli Ders (Yazılı girilmezse kullanılır)
           <select id="cPri1"></select>
         </label>
-        <label class="field">2. Öncelikli Ders (Yazılı girilmezse kullanılır)
+<label class="field">2. Öncelikli Ders (Yazılı girilmezse kullanılır)
           <select id="cPri2"></select>
-        </label>
-      </div>
-
-      <!-- YAZILI NOTLARI İLE OTOMATİK AĞIRLIKLANDIRMA -->
+        </label></div></details>
+<div class="planRoute"><div><strong id="planTime"></strong><small id="planLocal" role="status">Değişiklikler bu tarayıcıya kaydedilir.</small></div><a class="btn primary" href="#planResult">Planı önizle ↓</a></div>
+<!-- YAZILI NOTLARI İLE OTOMATİK AĞIRLIKLANDIRMA -->
       <div class="smart-panel" id="yazili-panel">
         <div class="smart-panel-head">
           <h3>📊 Son Yazılı Notları (0–100) — Zayıf Derslere Otomatik Yoğunluk</h3>
@@ -338,11 +342,12 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       </div>
 
       <!-- CANLI HEDEF TEMPO DEĞERLENDİRMESİ -->
+      <div id="planResult" tabindex="-1"><strong>2 / 2 · Haftalık planınız</strong><p id="planTotal"></p><a href="#plan-motoru">Ayarları düzenle ↑</a></div>
       <div class="target-banner" id="targetBanner" aria-live="polite"></div>
 
       <div class="actions">
-        <button type="button" class="btn primary" id="dlPlanWord">📄 Haftalık Programı A4 Word (.docx) İndir</button>
-        <button type="button" class="btn dark" id="dlTopicWord">📄 Konu Takibi &amp; Gelişim Föyünü İndir (.docx)</button>
+        <button type="button" class="btn primary" id="dlPlanWord">Planı Word olarak indir</button>
+        <button type="button" class="btn dark" id="dlTopicWord">Konu takibini indir</button>
         <button type="button" class="btn" id="printPlanBtn">🖨️ Yazdır (A4)</button>
         <button type="button" class="btn" id="resetPlanBtn">↺ Varsayılana Sıfırla</button>
       </div>
@@ -1180,6 +1185,10 @@ function renderPlanPreview(){
   const ta=buildTempoAnalysis(pr);
   renderTargetBanner(ta);
   els.preview.innerHTML=buildWeeklyPlanHtml();
+  const total=Number(els.cDays.value)*Number(els.cMins.value);
+  const duration=Math.floor(total/60)+' saat'+(total%60?' '+total%60+' dakika':'');
+  document.getElementById('planTime').textContent='Haftalık hedef · '+duration;
+  document.getElementById('planTotal').textContent=els.cExam.selectedOptions[0]?.textContent+' · '+els.cDays.value+' gün × '+els.cMins.value+' dakika · '+duration;
 }
 
 function savePlan(){
@@ -1191,8 +1200,11 @@ function savePlan(){
       scheduleByExam
     };
     Object.keys(DEFAULTS).forEach(k=>{d[k]=els[k].value;});
-    localStorage.setItem(PLAN_KEY,JSON.stringify(d));
-  }catch(_){}
+    const data=JSON.stringify(d);
+    localStorage.setItem(PLAN_KEY,data);
+    if(localStorage.getItem(PLAN_KEY)!==data)throw Error();
+    document.getElementById('planLocal').textContent='Plan ayarları bu tarayıcıya kaydedildi.';
+  }catch(_){document.getElementById('planLocal').textContent='Ayarlar kaydedilemedi. Planı Word olarak indirin.'}
 }
 function saveTopics(){try{localStorage.setItem(TOPIC_KEY,JSON.stringify(topicState));}catch(_){}}
 
@@ -1317,7 +1329,10 @@ document.getElementById('dlTopicWord').addEventListener('click',()=>{
 });
 document.getElementById('printPlanBtn').addEventListener('click',()=>window.print());
 document.getElementById('resetPlanBtn').addEventListener('click',()=>{
-  try{localStorage.removeItem(PLAN_KEY);localStorage.removeItem(LEGACY_KEY);}catch(_){}
+  if(document.getElementById('kr-vb-select')?.value)return notify('Önce veli kaydı seçimini kaldırın.');
+  if(!confirm((scope||'Bağımsız taslak')+' için plan, yazılı notları, netler ve okul programı sıfırlansın mı? Konu takibi korunur.'))return;
+  try{localStorage.removeItem(PLAN_KEY);localStorage.removeItem(LEGACY_KEY);}catch(_){return notify('Plan silinemedi. Tarayıcı izinlerini kontrol edin.')}
+  document.getElementById('planLocal').textContent='Plan ayarları sıfırlandı.';
   gradesByExam={};
   scheduleByExam={};
   Object.keys(DEFAULTS).forEach(k=>{if(k!=='cTarget') els[k].value=DEFAULTS[k];});

@@ -92,6 +92,14 @@ const server=http.createServer((req,res)=>{
    await page.selectOption('#krPubChannel',{index:1});
    assert.match(await page.inputValue('#krPubText'),/45 soruluk 10 PDF/);
    console.log('KR_PUBLISH_PANEL PASS');
+   await visit('calisma-programi-olustur.html');
+   assert.equal(await page.locator('#planOptions').evaluate(n=>n.open),false);
+   await page.selectOption('#cDays','5');
+   await page.selectOption('#cMins','90');
+   assert.match(await page.textContent('#planTime'),/7 saat 30 dakika/);
+   assert.match(await page.textContent('#planLocal'),/kaydedildi/);
+   await page.locator('#planOptions summary').evaluate(n=>n.click());
+   assert.ok(await page.locator('#cCoach').isVisible());
    console.log('KR_PLAN_MOBILE PASS');
    await context.close();
  }
@@ -130,6 +138,11 @@ const server=http.createServer((req,res)=>{
        assert.equal(new URL(await page.locator('#kr-hits a').first().evaluate(a=>a.href)).pathname,'/'+path);
      }
      await page.locator('#kr-find').press('Escape');
+     await page.locator('#roleButtons button[value="0"]').evaluate(n=>n.click());
+     assert.equal(await page.locator('#kr-personal > .homeTools > a').count(),3);
+     await page.locator('#kr-personal summary').evaluate(n=>n.click());
+     assert.ok(await page.locator('#kr-personal details a').first().isVisible());
+     await page.locator('#roleButtons button[value=""]').evaluate(n=>n.click());
      await page.locator('[data-drawer-open]').first().click({timeout:5000});
      assert.ok(await page.locator('#kr-drawer').isVisible());
      await page.goto(base+'/rehberlik-servisi-2.html');
