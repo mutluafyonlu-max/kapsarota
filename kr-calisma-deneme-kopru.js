@@ -157,7 +157,15 @@
     let active = null;
     refreshSelect();
 
+    const scope=window.krPlanScope||'';
+    const netKey=scope?'kr_study_v2_nets:'+scope:'kapsarota_draft_nets';
+    function saveNets(){
+      localStorage.setItem(netKey,JSON.stringify(SUBJS.map((_,i)=>byId('kr-dn-'+i).value)));
+    }
     sel.onchange = () => {
+      if(sel.value&&localStorage.getItem('kr_study_v2_plan:'+sel.value.toUpperCase())&&sessionStorage.getItem('kr.plan.source')===null&&!confirm('Bu öğrencinin planındaki notlar veli kaydıyla değiştirilsin mi?')){sel.value=active?.code||'';return}
+      if(window.krSwitchPlan&&sel.value.toUpperCase()!==scope)return window.krSwitchPlan(sel.value,sel.value);
+      if(!sel.value)return;
       const code = sel.value;
       active = null;
       msg.textContent = '';
@@ -196,6 +204,7 @@
       if (student) student.dispatchEvent(new Event('input', { bubbles: true }));
       updateDenemeSummary();
       if (!rec) return;
+      saveNets();
       active = { code, fields, snapshot: JSON.stringify(rec) };
       msg.textContent = code + ' yüklendi. Plan türünü değiştirmek için öğrenci seçimini kaldırın.';
       if (fields.some(f => f.multi || f.net.readOnly)) {
@@ -265,17 +274,41 @@
     };
 
     SUBJS.forEach((_, i) => {
-      document.getElementById('kr-dn-' + i).addEventListener('input', updateDenemeSummary);
+      document.getElementById('kr-dn-' + i).addEventListener('input', ()=>{saveNets();updateDenemeSummary()});
     });
     document.getElementById('kr-dn-sample').onclick = () => {
       SUBJS.forEach((s, i) => { document.getElementById('kr-dn-' + i).value = s.sample; });
-      updateDenemeSummary();
+      saveNets();updateDenemeSummary();
     };
     document.getElementById('kr-dn-clear').onclick = () => {
       SUBJS.forEach((_, i) => { document.getElementById('kr-dn-' + i).value = ''; });
-      updateDenemeSummary();
+      saveNets();updateDenemeSummary();
     };
 
+    const nets=JSON.parse(localStorage.getItem(netKey)||'[]');
+    SUBJS.forEach((_,i)=>byId('kr-dn-'+i).value=nets[i]??'');
+    const source=sessionStorage.getItem('kr.plan.source');
+    if(source&&source.toUpperCase()===scope){sel.value=source;if(sel.value)sel.onchange()}
+    sessionStorage.removeItem('kr.plan.source');
+    const marks=JSON.parse(localStorage.getItem('kr_study_v2_marks:'+scope)||'null');
+    if(scope&&marks?.code===scope){
+      const btn=document.createElement('button');btn.type='button';btn.className='mini-btn';
+      btn.textContent='Koçluk Pro · '+scope+' yazılı ve netlerini al';
+      bridge.prepend(btn);
+      btn.onclick=()=>{
+        if(active||exam.value!=='LGS'||student.value!==scope||byId('cBranch').value!==marks.className)return msg.textContent='Önce veli seçimini kaldırın, şube ve LGS planını kontrol edin.';
+        if(!confirm(scope+' için plan notları ve netleri Koçluk Pro kaydıyla değiştirilsin mi?'))return;
+        SUBJS.forEach((s,i)=>{
+          const m=marks.marks.find(a=>a[0]===s.name),input=getGradeInputFor(s.name);
+          if(!m||!input)return;
+          input.value=m[1];input.dispatchEvent(new Event('input',{bubbles:true}));
+          byId('kr-dn-'+i).value=m[2];
+        });
+        saveNets();updateDenemeSummary();msg.textContent='Koçluk Pro notları plana aktarıldı.';
+      };
+    }
+    function showLgs(){byId('kr-deneme-panel').hidden=exam.value!=='LGS';bridge.hidden=exam.value!=='LGS'}
+    exam.addEventListener('change',showLgs);showLgs();
     updateDenemeSummary();
   }
 

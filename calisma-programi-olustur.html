@@ -77,7 +77,7 @@
           "name": "Konu takip işaretlerim ve kurum bilgilerim kaybolur mu, sunucuya gider mi?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Verileriniz yalnızca kendi tarayıcınızın localStorage belleğinde saklanır ve sayfa yenilense de korunur; harici bir sunucuya gönderilmez. KVKK uyumu için öğrenci adı yerine anonim kod kullanılması önerilir."
+            "text": "Bağımsız taslak tarayıcıda kalır. Kodlu planlar eşitlemeyi açtığınızda şifreli buluta aktarılır. KVKK uyumu için öğrenci adı yerine anonim kod kullanılması önerilir."
           }
         }
       ]
@@ -196,7 +196,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 @media print{header,footer,.no-print,.toast{display:none!important}body{background:#fff}main{max-width:none;padding:0}section{border:0;padding:0;margin:0;box-shadow:none}.a4-preview{border:0;box-shadow:none;padding:0;margin:0}}
 </style>
 <script defer src="kr-lise-hedef-havuzu.js?v=1"></script>
-<script defer src="kr-calisma-deneme-kopru.js?v=1"></script>
+<script defer src="kr-calisma-deneme-kopru.js?v=2"></script>
 <script src="auth-config.js"></script>
 <script defer src="kr-auto-sync.js"></script>
 </head>
@@ -226,7 +226,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     <h1>Kişiye özel ders çalışma programı oluşturucu</h1>
     <p><strong>İlkokul (3–4), Ortaokul (5–6–7), Lise Ara Sınıflar (9–10–11)</strong> için <strong>Okul Başarısı / OBP</strong> odaklı ya da <strong>LGS / TYT / AYT</strong> için hedef lise–üniversite odaklı plan oluşturun; haftalık okul ders programını ve yazılı notlarını girin, motor zayıf derslere otomatik yoğunluk versin ve <strong>yazılı / deneme kritik stratejilerini</strong> A4 Word (<code>.docx</code>) çıktısına işlesin.</p>
     <div class="hero-badges">
-      <span class="hero-badge">🔒 %100 Tarayıcınızda · localStorage Korumalı</span>
+      <span class="hero-badge">🔒 Yerel kayıt · Kodlu planlarda isteğe bağlı eşitleme</span>
       <span class="hero-badge">🎒 Ara Sınıflar (3–11. Sınıf Okul Başarısı) + LGS/YKS</span>
       <span class="hero-badge">🏫 Okul Ders Programı ↔ Aynı Gün Tekrar</span>
       <span class="hero-badge">📊 Yazılı Notuna Göre Otomatik Öncelik</span>
@@ -411,7 +411,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     </details>
     <details class="faq-item">
       <summary>5. Konu takip işaretlerim ve kurum bilgilerim kaybolur mu, sunucuya gider mi?</summary>
-      <p>Verileriniz yalnızca kendi tarayıcınızın <code>localStorage</code> belleğinde saklanır ve harici sunucuya gönderilmez. KVKK uyumu için öğrenci adı yerine anonim kod kullanmanız önerilir.</p>
+      <p>Bağımsız taslak tarayıcıda kalır. Kodlu planlar eşitlemeyi açtığınızda şifreli buluta aktarılır. KVKK uyumu için öğrenci adı yerine anonim kod kullanmanız önerilir.</p>
     </details>
     <div style="margin-top:14px;font-size:12.5px;color:#5d4e63">📅 <strong>Son güncelleme:</strong> 7 Aralık 2026 · <a href="sinav-ve-kocluk.html">Sınav ve Koçluk Merkezi</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></div>
   </section>
@@ -626,9 +626,18 @@ const LGS_TOPICS = [
 ];
 
 const WEEKDAYS = ['Pazartesi','Salı','Çarşamba','Perşembe','Cuma'];
-const PLAN_KEY='kapsarota_calisma_plani_v2';
-const LEGACY_KEY='kapsarota_calisma_plani_v1';
-const TOPIC_KEY='kr_lgs_studio_v1';
+const params=new URLSearchParams(location.search);
+const scope=(params.get('code')||sessionStorage.getItem('kr.plan.code')||'').trim().toUpperCase().slice(0,40);
+sessionStorage.setItem('kr.plan.code',scope);
+const PLAN_KEY=scope?'kr_study_v2_plan:'+scope:'kapsarota_calisma_plani_v2';
+const LEGACY_KEY=scope?PLAN_KEY:'kapsarota_calisma_plani_v1';
+const TOPIC_KEY=scope?'kr_study_v2_topics:'+scope:'kr_lgs_studio_v1';
+window.krPlanScope=scope;
+window.krSwitchPlan=(code,source='')=>{
+ sessionStorage.setItem('kr.plan.code',code.trim().toUpperCase());
+ sessionStorage.setItem('kr.plan.source',source);
+ location.replace(location.pathname+'?plan='+Date.now());
+};
 
 const DEFAULTS={
   cSchool:'[OKUL / KURUM ADI] MÜDÜRLÜĞÜ',
@@ -1210,7 +1219,7 @@ function loadAll(){
   const urlCode=sp.get('code');
   const urlBranch=sp.get('branch');
   const urlWeak=sp.get('weak');
-  if(urlCode) els.cStudent.value=urlCode;
+  if(urlCode) els.cStudent.value=scope;
   if(urlBranch){
     els.cBranch.value=urlBranch;
     const gm=/^(\d{1,2})\b/.exec(urlBranch.trim());
@@ -1312,6 +1321,9 @@ document.getElementById('resetPlanBtn').addEventListener('click',()=>{
   gradesByExam={};
   scheduleByExam={};
   Object.keys(DEFAULTS).forEach(k=>{if(k!=='cTarget') els[k].value=DEFAULTS[k];});
+  if(scope)els.cStudent.value=scope;
+  localStorage.removeItem(scope?'kr_study_v2_nets:'+scope:'kapsarota_draft_nets');
+  document.querySelectorAll('[id^="kr-dn-"][type="number"]').forEach(n=>{n.value='';n.dispatchEvent(new Event('input'))});
   populateTargets();
   populatePriorities();
   renderGradesPanel();
@@ -1321,6 +1333,30 @@ document.getElementById('resetPlanBtn').addEventListener('click',()=>{
 });
 
 loadAll();
+const profiles=JSON.parse(localStorage.getItem('kr_kocluk_detay_profil_v1')||'{}');
+const profile=profiles[scope.toLowerCase()];
+const picker=document.createElement('select');
+picker.setAttribute('aria-label','Kayıtlı haftalık plan');
+picker.add(new Option('Bağımsız taslak',''));
+const codes=new Set([...Object.values(profiles).filter(p=>p?.track!=='KPSS').map(p=>p.code),...Object.keys(localStorage).filter(k=>k.startsWith('kr_study_v2_plan:')).map(k=>k.split(':').slice(1).join(':')),scope]);
+for(const c of codes)if(c)picker.add(new Option(c,c));
+picker.value=scope;
+picker.onchange=()=>window.krSwitchPlan(picker.value);
+const bar=document.createElement('div');bar.className='smart-panel';
+bar.append('Haftalık plan · Öğrenci seçin ',picker);
+const back=document.createElement('a');back.href='profesyonel-egitim-koclugu.html';back.textContent=' Koçluk Pro’ya dön';bar.append(back);
+els.cStudent.closest('label')?.parentElement?.before(bar);
+if(!bar.isConnected)els.cStudent.parentElement.before(bar);
+if(scope){
+ els.cStudent.value=scope;els.cStudent.readOnly=true;
+ if(!localStorage.getItem(PLAN_KEY)&&!params.get('branch')){
+  els.cBranch.value=profile?.className||'';
+  const g=parseInt(profile?.className);
+  els.cExam.value=g===12?'TYT':g>=9?'ARA_LISE':g>=5&&g<=7?'ARA_ORTAOKUL':'LGS';
+  populateTargets();populatePriorities();
+ }
+ savePlan();
+}
 renderGradesPanel();
 renderSchoolSchedule();
 renderTopicTracker();

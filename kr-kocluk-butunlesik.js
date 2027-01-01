@@ -136,6 +136,17 @@
 
     main.appendChild(sec);
 
+    const planBtn=document.createElement('button');
+    planBtn.type='button';planBtn.textContent='Kaydedilen profille haftalık planı aç';
+    document.getElementById('kbSaveProfBtn').after(planBtn);
+    planBtn.onclick=()=>{
+      const code=document.getElementById('kbCode').value.trim().toUpperCase();
+      const p=loadProfiles()[code.toLowerCase()];
+      if(!validCode(code)||p?.code!==code||p.className!==document.getElementById('kbClass').value||p.track!==document.getElementById('kbTrack').value)return alert('Önce profili kaydedin.');
+      if(p.track==='KPSS')return alert('Bu plan okul sınıfları içindir.');
+      sessionStorage.setItem('kr.plan.code',code);
+      location.href='calisma-programi-olustur.html';
+    };
     function evaluate() {
       let totalNet = 0;
       const rows = SUBJS.map(function (s, i) {
@@ -177,6 +188,14 @@
       document.getElementById('kbMinutes').value=25;
       document.getElementById('kbOutputBox').replaceChildren();
       if(document.getElementById('kbMeetNote'))document.getElementById('kbMeetNote').value='';
+      if(p?.track?.startsWith('LGS')){
+        const saved=JSON.parse(localStorage.getItem('kr_study_v2_marks:'+p.code)||'null');
+        if(saved?.code===p.code&&saved.className===p.className)saved.marks.forEach((m,i)=>{
+          sec.querySelector('.kb-w[data-i="'+i+'"]').value=m[1];
+          sec.querySelector('.kb-d[data-i="'+i+'"]').value=m[3]??'';
+          sec.querySelector('.kb-y[data-i="'+i+'"]').value=m[4]??'';
+        });
+      }
       evaluate();
       if(p){document.getElementById('kbClass').value=p.className;document.getElementById('kbTrack').value=p.track;dirty=false}
       msg.textContent='';
@@ -191,7 +210,17 @@
         if(all[k]&&!confirm(code+' mevcut. Akademik profil güncellensin mi?'))return;
         window.KRDirectory?.add([{code,className}]);
         all[k]={code,className,track:document.getElementById('kbTrack').value,updatedAt:new Date().toISOString()};
-        saveProfiles(all);dirty=false;
+        saveProfiles(all);
+        if(all[k].track.startsWith('LGS')&&className.startsWith('8/')){
+          const marks=SUBJS.map((name,i)=>{
+            const val=t=>sec.querySelector('.kb-'+t+'[data-i="'+i+'"]').value;
+            const d=val('d'),y=val('y'),max=i<3?20:10;
+            if(+d<0||+y<0||+d + +y>max||+val('w')<0||+val('w')>100)throw Error('Notları ve soru sayılarını kontrol edin.');
+            return [name==='Sosyal / İnkılap'?'İnkılap Tarihi':name,val('w'),d||y?Number((Number(d)-Number(y)/3).toFixed(2)):'',d,y];
+          });
+          writeChecked('kr_study_v2_marks:'+code,{code,className,marks});
+        }
+        dirty=false;
         msg.textContent='Yerel profil doğrulandı · Buluta gönderilmedi';
       }catch(e){dirty=true;msg.textContent='Yerel profil kaydedilemedi. '+e.message;retry.hidden=false;retry.onclick=()=>this.click()}
     };

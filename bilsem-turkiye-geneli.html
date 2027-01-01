@@ -244,14 +244,16 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
         <h2 style="margin:0">🏅 Haftalık Türkiye Sıralaması (İlk 20)<small id="groupName" style="display:block;font-size:15px;margin-top:6px"></small></h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-          <button class="gbtn active lb-tab" data-lg="1" type="button" style="padding:7px 14px">1. Sınıf</button>
+          <button class="gbtn lb-tab" data-lg="0" type="button">Tüm sınıflar</button><button class="gbtn active lb-tab" data-lg="1" type="button" style="padding:7px 14px">1. Sınıf</button>
           <button class="gbtn lb-tab" data-lg="2" type="button" style="padding:7px 14px">2. Sınıf</button>
           <button class="gbtn lb-tab" data-lg="3" type="button" style="padding:7px 14px">3. Sınıf</button>
           <button id="btn-stats-refresh" class="btn btn-ghost" type="button" style="padding:7px 12px;font-size:.82rem">🔄 Yenile</button>
         </div>
       </div>
-      <div class="kpi-grid" style="margin:0 0 14px">
-        <div class="kpi"><small>Toplam Katılım (Görünen)</small><strong id="st-total">—</strong></div>
+      <p>Her sınıf kendi içinde sıralanır. Yalnızca gönderilen sonuçlar gösterilir. Soru sayısını ve zorluğu yukarıdan değiştirebilirsiniz.</p>
+<label>Hafta <select id="boardWeek" style="background:#202941;color:white;padding:8px"><option value="0">Bu hafta</option><option value="7">Geçen hafta</option><option value="14">İki hafta önce</option></select></label>
+<div class="kpi-grid" style="margin:12px 0">
+        <div class="kpi"><small>Görünen sonuçlar</small><strong id="st-total">—</strong></div>
         <div class="kpi"><small>1. Sınıf</small><strong id="st-g1">—</strong></div>
         <div class="kpi"><small>2. Sınıf</small><strong id="st-g2">—</strong></div>
         <div class="kpi"><small>3. Sınıf</small><strong id="st-g3">—</strong></div>
@@ -330,13 +332,13 @@
   });
   document.querySelectorAll('.gbtn[data-qcnt]').forEach(b => {
     b.onclick = () => {
-      selectedQCount = Number(b.dataset.qcnt); loadBoard(selectedGrade);loadLiveStats();
+      selectedQCount = Number(b.dataset.qcnt); loadBoard(selectedGrade);
       document.querySelectorAll('.gbtn[data-qcnt]').forEach(x => x.classList.toggle('active', x === b));
     };
   });
   document.querySelectorAll('.gbtn[data-diff]').forEach(b => {
     b.onclick = () => {
-      selectedDiff = b.dataset.diff; loadBoard(selectedGrade);loadLiveStats();
+      selectedDiff = b.dataset.diff; loadBoard(selectedGrade);
       document.querySelectorAll('.gbtn[data-diff]').forEach(x => x.classList.toggle('active', x === b));
     };
   });
@@ -887,7 +889,7 @@
       if(version!==reportVersion)return;
       showRanks(d,activeCity);
       $('sync-note').textContent = 'Sonuç gönderildi. Sıralama gönderim anını gösterir.';
-      loadBoard(activeGrade);loadLiveStats();
+      $('boardWeek').value='0';loadBoard(activeGrade);
     } catch {
       if(version!==reportVersion)return;
       $('k-tr').textContent='—';$('k-city').textContent='—';
@@ -896,46 +898,45 @@
     }
   }
 
-  async function loadBoard(grade) {
-    document.querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.lg) === grade));
+  async function loadBoard(grade){
     const request=++boardVersion;
-    const diffLbl=({karma:'Dengeli',kolay:'Kolay',zor:'Zor'})[selectedDiff];
-    $('groupName').textContent=weekKey().split('-').reverse().join('.')+' haftası · '+grade+'. sınıf · '+selectedQCount+' soru · '+diffLbl;
-    const tb = $('lb-body');
-    tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Yükleniyor…</td></tr>';
-    try {
-      const cfg = window.KAPSA_AUTH;
-      const fetchCode = async (code) => {
-        const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_board', {
-          method: 'POST',
-          headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_exam_code: code, p_grade: grade })
-        });
-        if (!r.ok) throw new Error('err');
-        return r.json();
-      };
-      let rows = await fetchCode(groupCode());
-      let usedWeek = weekKey();
-      let isFallback = false;
-      if (!rows.length) {
-        for (const daysBack of [7, 14]) {
-          const wk = weekKey(Date.now() - daysBack * 86400000);
-          const prev = await fetchCode(wk + '-' + selectedQCount + '-' + selectedDiff);
-          if (prev && prev.length) { rows = prev; usedWeek = wk; isFallback = true; break; }
-        }
+    document.querySelectorAll('.lb-tab').forEach(b=>b.classList.toggle('active',Number(b.dataset.lg)===grade));
+    const wk=weekKey(Date.now()-Number($('boardWeek').value)*86400000);
+    const code=wk+'-'+selectedQCount+'-'+selectedDiff;
+    $('groupName').textContent=wk.split('-').reverse().join('.')+' haftası · '+(grade?grade+'. sınıf':'Tüm sınıflar')+' · '+selectedQCount+' soru · '+({karma:'Dengeli',kolay:'Kolay',zor:'Zor'})[selectedDiff];
+    const tb=$('lb-body');
+    function note(s){const c=tb.insertRow().insertCell();c.colSpan=6;c.textContent=s;return c}
+    tb.replaceChildren();note('Yükleniyor…');
+    for(const k of ['total','g1','g2','g3'])$('st-'+k).textContent='—';
+    const results=await Promise.all([1,2,3].map(async g=>{
+      try{
+        const cfg=window.KAPSA_AUTH;
+        const r=await fetch(cfg.url+'/rest/v1/rpc/kr_bilsem_tg_board',{method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({p_exam_code:code,p_grade:g})});
+        if(!r.ok)return null;
+        const a=await r.json();return Array.isArray(a)?a.slice(0,20):null;
+      }catch{return null}
+    }));
+    if(request!==boardVersion)return;
+    tb.replaceChildren();
+    if(results.every(Boolean))$('st-total').textContent=results.reduce((s,a)=>s+a.length,0);
+    results.forEach((rows,i)=>{
+      const g=i+1;
+      if(rows)$('st-g'+g).textContent=rows.length;
+      if(grade&&grade!==g)return;
+      if(!rows){note(g+'. sınıf sıralaması alınamadı. Yenile seçeneğini deneyin.');return}
+      if(!rows.length){
+        if(grade)note('Bu sınıfta seçilen hafta ve deneme için sonuç yok.');
+        return;
       }
-      if(request!==boardVersion)return;
-      if (isFallback) {
-        $('groupName').textContent = usedWeek.split('-').reverse().join('.') + ' haftası (Bu hafta henüz kayıt yok, önceki hafta) · ' + grade + '. sınıf · ' + selectedQCount + ' soru · ' + diffLbl;
-      }
-      if (!rows.length) { tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Bu sınıfta henüz kayıt yok — ilk sırayı sen al!</td></tr>'; return; }
-      tb.replaceChildren();
-      rows.slice(0,20).forEach(x=>{
+      if(!grade)note(g+'. sınıf · Türkiye sıralaması').style.color='#67e8f9';
+      rows.forEach(x=>{
         const row=tb.insertRow();
         for(const val of [x.rank_no,x.nickname,x.city,x.correct+'/'+x.total,x.score,fmtTime(x.duration_sec)])row.insertCell().textContent=String(val);
       });
-    } catch {
-      if(request===boardVersion)tb.innerHTML='<tr><td colspan="6">Canlı sıralama şu anda alınamadı.</td></tr>';
+    });
+    if(!tb.rows.length)note('Bu hafta ve deneme için sonuç yok. Başka bir hafta veya soru sayısı seçin.');
+    if(grade&&!results[grade-1]?.length&&results.some(a=>a?.length)){
+      const b=document.createElement('button');b.className='btn btn-ghost';b.textContent='Sonuç olan sınıfları göster';b.onclick=()=>loadBoard(0);note('').append(b);
     }
   }
 
@@ -943,7 +944,7 @@
     const nick=alias;
     practice=$('practiceOnly').checked;
     if(!practice&&!citySel.value){alert('İl sıralaması için ilini seç.');citySel.focus();return;}
-    examCode=groupCode();
+    examCode=groupCode();document.dispatchEvent(new Event('kr-valid-start'));
     seedForm(practice?String(rand()):examCode+'-'+selectedGrade);
     reportVersion++;activeNick = nick; activeCity = practice?"Bireysel":citySel.value; activeGrade = selectedGrade;
     examLimitSec = selectedQCount * 60;
@@ -969,7 +970,7 @@
   $('btn-speak').onclick = () => speakText(examQs[curIdx]?.text || '');
   $('btn-toggle-rev').onclick = () => $('review-wrap').classList.toggle('hidden');
   $('btn-retry').onclick = () => { $('practiceOnly').checked=true; $('result-card').classList.add('hidden'); $('setup-card').classList.remove('hidden'); };
-  $('btn-board-open').onclick = () => $('board-card').scrollIntoView({ behavior: 'smooth' });
+  $('btn-board-open').onclick = () => {loadBoard(0);$('board-card').scrollIntoView({ behavior: 'smooth' });};
   document.querySelectorAll('.lb-tab').forEach(b => { b.onclick = () => loadBoard(Number(b.dataset.lg)); });
 
   window.addEventListener('keydown', e => {
@@ -985,50 +986,14 @@
     }
   });
 
-  async function loadLiveStats() {
-    const req=++statsVersion;
-    for(const key of ['g1','g2','g3','total'])$('st-'+key).textContent='—';
-    try {
-      const cfg = window.KAPSA_AUTH;
-      const counts = await Promise.all([1, 2, 3].map(async g => {
-        const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_board', {
-          method: 'POST',
-          headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_exam_code: groupCode(), p_grade: g })
-        });
-        if (!r.ok) throw Error('stats');
-        const arr = await r.json();
-        return Array.isArray(arr) ? arr.length : 0;
-      }));
-      if(req!==statsVersion)return;
-      const fmt = n => n >= 20 ? '20+' : String(n);
-      $('st-g1').textContent = fmt(counts[0]);
-      $('st-g2').textContent = fmt(counts[1]);
-      $('st-g3').textContent = fmt(counts[2]);
-      const sum = counts[0] + counts[1] + counts[2];
-      $('st-total').textContent = counts.some(c => c >= 20) ? sum + '+' : String(sum);
-    } catch {}
-  }
-
-  $('btn-stats-refresh').onclick = () => {
-    const activeTab = document.querySelector('.lb-tab.active');
-    loadLiveStats();
-    loadBoard(activeTab ? Number(activeTab.dataset.lg) : 1);
-  };
-
-  window.addEventListener('DOMContentLoaded', () => { loadLiveStats(); loadBoard(selectedGrade); });
+  $('boardWeek').onchange=$('btn-stats-refresh').onclick=()=>loadBoard(Number(document.querySelector('.lb-tab.active')?.dataset.lg||0));
+  window.addEventListener('DOMContentLoaded',()=>loadBoard(0));
 })();
 </script>
 <script>
   (() => {
     let sent = false;
-    document.addEventListener('click', (e) => {
-      if (sent) return;
-      const btn = e.target && e.target.closest ? e.target.closest('button') : null;
-      if (!btn) return;
-      const t = (btn.textContent || '').toLowerCase();
-      if (t.includes('başla') || t.includes('denemeyi')) {
-        sent = true;
+    document.addEventListener('kr-valid-start', () => { if(!sent){ sent = true;
         try {
           if (window.KAPSA_AUTH?.url) {
             const gEl = document.querySelector('.gbtn[data-g].active');
