@@ -669,6 +669,14 @@ function renderRoster(){
   const qEl=document.getElementById('rosterSearch');
   if(!box) return;
   const arr=getRoster();
+  const host=document.getElementById('planFollow');
+  if(host&&window.KRPlanFollow)KRPlanFollow.roster(host,arr,(index,row)=>{
+    const fresh=getRoster();
+    if(JSON.stringify(fresh)!==JSON.stringify(arr))throw Error('Klasör değişti');
+    const rec=fresh[index];rec.followLog=[...(Array.isArray(rec.followLog)?rec.followLog:[]),row];
+    setRoster(fresh);renderRoster();
+    document.getElementById('planSaved').textContent='Gözlem kaydedildi · '+row.name;
+  });
   if(cnt) cnt.textContent=arr.length+' / '+MAX_ROSTER;
   if(!arr.length){
     box.innerHTML='Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Kaydet / Güncelle"ye basın (50 öğrenciye kadar yerel saklanır).';
@@ -710,7 +718,7 @@ function renderRoster(){
   box.querySelectorAll('[data-rclone]').forEach(b=>b.addEventListener('click',()=>{
     const list=getRoster(); const rec=list[Number(b.dataset.rclone)]; if(!rec) return;
     const nextCode=rec.code+'-K'+(list.length+1);
-    list.unshift(Object.assign({}, rec, {code:nextCode, batchClone:true, savedAt:new Date().toISOString()}));
+    list.unshift(Object.assign({}, rec, {code:nextCode, followLog:[],batchClone:true, savedAt:new Date().toISOString()}));
     setRoster(list); renderRoster();
     if(typeof notify==='function') notify(rec.code+' kopyalandı → '+nextCode);
   }));
@@ -733,9 +741,12 @@ if(rNew) rNew.addEventListener('click',()=>{
 if(rSave) rSave.addEventListener('click',()=>{
   const code=document.getElementById('bepCode').value.trim().toUpperCase();
   if(!window.KRStudentCode.valid(code))return alert(window.KRStudentCode.message);
-  if(getRoster().some(x=>x.code.toUpperCase()===code&&x.grade===gradeEl.value&&x.area===areaEl.value)&&!confirm('Bu öğrencinin mevcut ders kaydı güncellensin mi?'))return;
-  const list=getRoster().filter(x=>!(x.code.toUpperCase()===code && x.grade===gradeEl.value && x.area===areaEl.value));
+  const match=x=>x.code.toUpperCase()===code&&x.grade===gradeEl.value&&x.area===areaEl.value&&(x.type||'BEP')===typeEl.value;
+  const prior=getRoster().find(match);
+  if(prior&&!confirm('Bu öğrencinin mevcut ders kaydı güncellensin mi?'))return;
+  const list=getRoster().filter(x=>!match(x));
   list.unshift({
+    followLog:Array.isArray(prior?.followLog)?prior.followLog:[],
     batchYear:document.getElementById('bepYear').value.trim(),targetNames:currentItems.map(it=>it[1]),
     code, type:typeEl.value, grade:gradeEl.value, gradeLabel:getLevelLabel(gradeEl.value),
     diag:diagEl.value, area:areaEl.value,evidence:readEvidence(),reviewWeeks, scores:scores.slice(),selectedTargets:selectedTargets.slice(),
@@ -766,7 +777,7 @@ if(rImp) rImp.addEventListener('change',ev=>{
       const existing=getRoster();
       const merged=[...parsed.filter(x=>x&&x.code&&x.area), ...existing];
       const uniq=[]; const seen=new Set();
-      merged.forEach(x=>{const k=x.code+'|'+x.grade+'|'+x.area; if(!seen.has(k)){seen.add(k);uniq.push(x);}});
+      merged.forEach(x=>{const k=x.code+'|'+x.grade+'|'+x.area+'|'+(x.type||'BEP'); if(!seen.has(k)){seen.add(k);uniq.push(x);}});
       setRoster(uniq); renderRoster();
       if(typeof notify==='function') notify('Klasör içe aktarıldı: '+uniq.length+' öğrenci kaydı hazır.');
     }catch(_){ if(typeof notify==='function') notify('Geçerli bir KapsaRota BEP klasörü (.json) seçin.'); }

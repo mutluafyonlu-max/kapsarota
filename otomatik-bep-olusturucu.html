@@ -862,7 +862,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 
     <div id="bepRosterPanel" class="no-print" style="margin-top:14px;padding:14px 16px;border:1.5px solid #d8c5d2;border-radius:12px;background:#fffcfd">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
-        <strong style="color:#481332;font-size:14.5px">🗂️ Çoklu Öğrenci BEP Klasörü <span id="rosterCount" style="font-weight:700;font-size:12.5px;padding:2px 8px;border-radius:999px;background:#f4e6ef;color:#761c4c;margin-left:4px">0 / 50</span> <small style="font-weight:500;color:#625468">(Tarayıcıda Yerel · KVKK Anonim Kod)</small></strong>
+        <strong style="color:#481332;font-size:14.5px">🗂️ Çoklu Öğrenci BEP ve ZEP Klasörü <span id="rosterCount" style="font-weight:700;font-size:12.5px;padding:2px 8px;border-radius:999px;background:#f4e6ef;color:#761c4c;margin-left:4px">0 / 50</span> <small style="font-weight:500;color:#625468">(Tarayıcıda Yerel · KVKK Anonim Kod)</small></strong>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
           <button type="button" class="btn primary" id="rosterSaveBtn" style="padding:6px 11px;font-size:13px">➕ Kaydet / Güncelle</button>
           <button type="button" class="btn" id="rosterNewBtn" style="padding:6px 11px;font-size:13px">✨ Yeni Öğrenci</button>
@@ -894,7 +894,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
         <p>Excel tüm listedeki öğrenci kodlarını içerir. Öğretmen kullanımı içindir. ZIP’e eklenmez.</p>
         <button type="button" class="btn primary" id="krPack" disabled>İşaretli belgeleri ZIP olarak indir</button>
       </details>
-      <div id="rosterList" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;font-size:13px;color:#5d4e63">Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Kaydet / Güncelle"ye basın (50 öğrenciye kadar yerel saklanır).</div>
+      <div id="planFollow"></div><div role="status" id="planSaved"></div><div id="rosterList" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:9px;font-size:13px;color:#5d4e63">Henüz kayıtlı öğrenci yok — bir öğrencinin kodunu ve puanlarını ayarlayıp "Kaydet / Güncelle"ye basın (50 öğrenciye kadar yerel saklanır).</div>
     </div>
 
     <p class="note">Yalnızca kurgusal, hiçbir kişiyle eşleşmeyen kod ve ölçümler kullanın. Kimlik ve RAM karar bilgilerini kurumun yetkili ortamında ekleyin. Yerel klasör bu tarayıcı profilini kullananlara açıktır.</p>
@@ -1007,7 +1007,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 
 <script src="kr-tymm-codes.js?v=20261230-local"></script>
 <script src="bep-dosya-ekleri.js?v=3"></script>
-<script src="bep-olusturucu-core.js?v=uygulama10"></script>
+<script src="kr-plan-follow.js?v=1"></script><script src="bep-olusturucu-core.js?v=izlem11"></script>
 <script id="kr-assistant-loader">
 (()=>{
  const start=()=>{

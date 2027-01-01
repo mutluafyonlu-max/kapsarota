@@ -67,10 +67,12 @@
 
 <section class="card">
 <h2>Yerel faaliyet özeti</h2>
+<p><a href="bep-pro.html#planCalendar">BEP PRO takvimi</a> · <a href="otomatik-bep-olusturucu.html#planFollow">Hedef izleme</a> · <a href="otomatik-bep-olusturucu.html?type=zep">ZEP oluştur</a></p>
+<script src="kr-plan-follow.js?v=1"></script>
 <p>Yalnız bu tarayıcıdaki toplu sayılar. Farklı modüllerde aynı öğrenci bulunabilir.</p>
 <label>Görüşme ayı <input type="month" id="krMonth"></label>
 <button class="btn" id="krCount" type="button">Özeti güncelle</button>
-<p id="krReport" role="status"></p>
+<p id="krReport" style="white-space:pre-line;line-height:1.7" role="status"></p>
 <button class="btn sec" id="krPrint" type="button" hidden>Özeti yazdır</button>
 </section>
 <style media="print">body.krPrint *{visibility:hidden}body.krPrint #krReport{visibility:visible;position:absolute;inset:30px auto auto 25px;white-space:pre-line}</style>
@@ -86,7 +88,10 @@
    const p=(await KapsaPdrStore.load()).students;
    const count=k=>{const a=JSON.parse(localStorage.getItem(k)||'[]');if(!Array.isArray(a))throw Error();return a.length};
    const n=p.flatMap(s=>s.meetings||[]).filter(x=>x.date?.slice(0,7)===month).length;
-   report.textContent=['KapsaRota · Yerel faaliyet özeti',month+' görüşme sayısı '+n,'Güncel toplamlar','PDR dosyası '+p.length,'Çalışma planı '+p.filter(s=>s.studyPlan).length,'BEP kaydı '+count('kapsarota_bep_roster_v1'),'Koçluk kaydı '+count('kr_academic_coaching_v1')].join('  ·  ');
+   report.textContent=['KapsaRota · Yerel faaliyet özeti',month+' görüşme sayısı '+n,'Güncel toplamlar','PDR dosyası '+p.length,'Çalışma planı '+p.filter(s=>s.studyPlan).length,'Koçluk kaydı '+count('kr_academic_coaching_v1')].join('  ·  ');
+   const list=JSON.parse(localStorage.getItem('kapsarota_bep_roster_v1')||'[]');
+   const plans=JSON.parse(localStorage.getItem('kr.bep.pro.1')||'{"list":[]}').list;
+   report.textContent+='\n\n'+KRPlanFollow.totals(list,plans,new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}));
    print.hidden=false
   }catch{report.textContent='Yerel kayıtlar okunamadı.';print.hidden=true}
  };
