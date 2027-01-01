@@ -213,12 +213,91 @@ window.KRShare=(()=>{
   if(!file||file.size>800000)throw Error();
   return JSON.parse(await file.text());
  }
+ function holiday(panel){
+  const base='https://www.kapsarota.com/profesyonel-egitim-koclugu.html?panel=';
+  const area=document.createElement('section');area.className='block';
+  area.innerHTML=`<h3>Ara tatil · Günlük soru takibi</h3>
+  <p>Giriş bağlantısını paylaşın. İlk eşleştirmeyi öğrencinin “Rapor ve karne” sekmesinden yapın.</p>
+  <div style="display:flex;gap:14px;flex-wrap:wrap"><a href="${base}ogrenci" target="_blank" rel="noopener">Öğrenci ekranını aç ↗</a><a href="${base}veli" target="_blank" rel="noopener">Veli ekranını aç ↗</a></div>
+  <p><button type="button" class="kcw-primary">Tüm kayıtları getir</button></p>
+  <p role="status"></p><div hidden><label>Öğrenci kodu ara<input type="search" maxlength="40"></label><label>Hafta<select></select></label><label>Bildiren<select><option value="">Öğrenci ve veli</option><option value="ogrenci">Öğrenci</option><option value="veli">Veli</option></select></label></div>
+  <div data-results style="overflow-wrap:anywhere"></div>`;
+  panel.append(area);
+  const btn=area.querySelector('button'),status=area.querySelector('[role=status]'),filters=area.querySelector('[hidden]'),search=area.querySelector('input'),[week,who]=area.querySelectorAll('select'),out=area.querySelector('[data-results]');
+  let plans=[];
+  function draw(){
+   const codes=new Set(),subsets=plans.filter(p=>(!week.value||week.value===p.payload.week)&&(!who.value||p.role===who.value)&&String(p.payload.code).toUpperCase().includes(search.value.trim().toUpperCase()));
+   const totals={ogrenci:0,veli:0};let entries=0;out.replaceChildren();
+   for(const plan of subsets){
+    const {code,track,week:date}=plan.payload,rows=plan.rows;
+    codes.add(code);entries+=rows.length;
+    const n=rows.reduce((sum,r)=>sum+r.correct+r.wrong,0);totals[plan.role]+=n;
+    const d=document.createElement('details'),summary=document.createElement('summary');
+    summary.style.cssText='cursor:pointer;padding:13px 0;border-top:1px solid #ddd;font-weight:600';
+    summary.textContent=[code,track,date,plan.role==='veli'?'Veli':'Öğrenci',rows.length?n+' soru':'Giriş yok'].join(' · ');
+    d.append(summary);
+    for(const r of rows){
+     const line=document.createElement('p');
+     line.textContent=[r.day,r.subject,r.topic,r.correct+' doğru / '+r.wrong+' yanlış / '+r.skipped+' boş',r.note].filter(Boolean).join(' · ');d.append(line);
+    }
+    if(plan.role==='ogrenci'&&Array.isArray(plan.payload.tasks)){
+     const tasks=plan.payload.tasks,done=tasks.filter(t=>t.done||plan.completed?.includes(t.id));
+     const line=document.createElement('p');line.textContent=done.length+' / '+tasks.length+' görev tamamlandı.';d.append(line);
+    }
+    out.append(d);
+   }
+   status.textContent=codes.size+' öğrenci kodu · '+entries+' kayıt · Öğrenci bildirimi '+totals.ogrenci+' soru · Veli bildirimi '+totals.veli+' soru. Boşlar hariç.';
+   if(!plans.length)status.textContent='Henüz bu hesaptan paylaşılan haftalık plan yok.';
+  }
+  async function refresh(){
+   if(btn.disabled)return;
+   btn.disabled=true;filters.hidden=true;out.replaceChildren();plans=[];status.textContent='Haftalık planlar ve soru kayıtları alınıyor…';
+   try{
+    const owner=await auth(),map=new Map();
+    for(let start=0;;start+=100){
+     const {data,error}=await client.from(table).select('id,role,payload,completed').eq('owner',owner).eq('payload->>type','kr-plan-v1').order('created_at',{ascending:false}).order('id').range(start,start+99);
+     if(error)throw error;
+     for(const r of data)map.set(r.id,{...r,rows:[]});
+     if(data.length<100)break;
+    }
+    const ids=[...map.keys()];
+    for(let i=0;i<ids.length;i+=40){
+     for(let offset=0;;offset+=200){
+      const {data,error}=await client.from('kr_practice_v1').select('*').in('plan_id',ids.slice(i,i+40)).order('day',{ascending:false}).order('plan_id').order('subject').order('topic').range(offset,offset+199);
+      if(error)throw error;
+      for(const r of data)map.get(r.plan_id)?.rows.push(r);
+      if(data.length<200)break;
+     }
+    }
+    if((await auth())!==owner)throw Error('login');
+    plans=[...map.values()].sort((a,b)=>Number(!!b.rows.length)-Number(!!a.rows.length));
+    week.replaceChildren(new Option('Tüm haftalar',''));
+    for(const date of [...new Set(plans.map(p=>p.payload.week))].sort().reverse())week.add(new Option(date,date));
+    search.value='';who.value='';filters.hidden=!plans.length;draw();
+   }catch(e){status.textContent=e.message==='login'?'Üye girişi yaptıktan sonra tekrar deneyin.':'Kayıtlar alınamadı. Bağlantınızı kontrol edip tekrar deneyin.'}
+   finally{btn.disabled=false}
+  }
+  search.oninput=week.onchange=who.onchange=draw;
+  btn.onclick=()=>{
+   const v=$('v-connect');
+   if(v){const parent=$('veli-kayitlari');if(parent)parent.open=true;if(!v.dataset.login&&!v.disabled)v.click()}
+   refresh();
+  };
+  document.addEventListener('click',e=>{
+   if((e.target.id==='v-connect'&&!e.target.dataset.login)||e.target.id==='sync'){
+    panel.open=true;refresh();
+   }
+  });
+  function follow(){if(location.hash==='#ara-tatil-takip'){panel.open=true;panel.scrollIntoView({block:'start'})}}
+  window.addEventListener('hashchange',follow);follow();
+ }
  function start(){
   document.querySelector('.roles a[href="?panel='+role+'"]').setAttribute('aria-current','page');
   if(role==='koc'){
    const invite=document.createElement('details'),title=document.createElement('summary');
-   title.textContent='Öğrenci ve veliye bağlantı gönder';title.style.cssText='cursor:pointer;font-weight:700;padding:12px 0';
-   invite.append(title);studentLink(invite);document.querySelector('.roles').after(invite);return false;
+   title.textContent='Ara Tatil Öğrenci ve Veli Takibi';
+   invite.id='ara-tatil-takip';invite.className='kcw';title.style.cssText='cursor:pointer;font-weight:700;padding:16px;color:#721f49;background:#fbf3f7;border:1px solid #e3cad7;border-radius:12px';
+   invite.append(title);document.querySelector('.roles').after(invite);holiday(invite);studentLink(invite);invite.querySelector('[data-results]').before(invite.lastElementChild);return false;
   }
   const area=$('portal');area.hidden=false;
   area.innerHTML=`<h2>${role==='ogrenci'?'Öğrenci':'Veli'} paneli</h2><section class="block"><p>Üye girişi yaptıktan sonra hesabınızı kontrol edin. İlk paylaşım için hesap kodunuzu yalnızca koçunuza iletin. Alternatif olarak koçunuzun ilettiği haftalık JSON dosyasını açabilirsiniz.</p><label>Akademik dosya<input id="open" type="file" accept=".json"></label><button id="connect">Üye hesabımdan kontrol et</button><div id="connection" role="status"></div><section id="view"></section></section>`;
@@ -246,7 +325,7 @@ window.KRShare=(()=>{
   const link='https://www.kapsarota.com/profesyonel-egitim-koclugu.html?panel=ogrenci';
   const message='Sevgili öğrencilerim, haftalık çalışma planınıza aşağıdaki bağlantıdan ulaşabilirsiniz. İlk girişte Üye girişi yaptıktan sonra öğrenci paneline dönün ve “Üye hesabımdan kontrol et” düğmesine basın. Hesap kodunuzu sadece bana özel mesajla gönderin. Şifrenizi paylaşmayın. Planınızı paylaştıktan sonra aynı düğmeyle haftanızı açıp görevlerinizi işaretleyin ve “İlerlemeyi ilet” düğmesine basın.\n'+link;
   const block=document.createElement('section');block.className='block';
-  block.innerHTML='<h3>Öğrenci giriş bağlantısı</h3><p>Ortak bağlantıyı sınıf grubuna gönderebilirsiniz. Kişisel görevler için öğrenciyle ayrıca hesap eşleştirin. 8. sınıf veli formunu da eklemek için aşağıdaki adımı kullanın.</p><a href="#veli-kayitlari">Veli kayıtları → Grup bağlantısı oluştur → Ortak bağlantıyı kopyala</a>';
+  block.innerHTML='<h3>Öğrenci ve veli bağlantılarını kopyala</h3><p>Ortak bağlantıyı sınıf grubuna gönderebilirsiniz. Kişisel görevler için öğrenciyle ayrıca hesap eşleştirin. 8. sınıf veli formunu da eklemek için aşağıdaki adımı kullanın.</p><a href="#veli-kayitlari">Veli kayıtları → Grup bağlantısı oluştur → Ortak bağlantıyı kopyala</a>';
   const field=document.createElement('textarea');field.readOnly=true;field.rows=2;field.style.width='100%';field.setAttribute('aria-label','Öğrenci bağlantısı veya hazır mesaj');field.value=link;
   const status=document.createElement('p');status.setAttribute('role','status');block.append(field);
   const parentLink=link.replace('panel=ogrenci','panel=veli');
