@@ -162,6 +162,13 @@ const server=http.createServer((req,res)=>{
      await page.locator('#kr-find').press('Escape');
      await page.locator('#roleButtons button[value="0"]').evaluate(n=>n.click());
      assert.equal(await page.locator('#kr-personal > .homeTools > a').count(),3);
+     assert.equal(await page.locator('#krDaily input').count(),3);
+     await page.locator('#krDaily input').first().evaluate(n=>n.click());
+     assert.equal(await page.locator('#krDaily progress').evaluate(n=>n.value),1);
+     await page.locator('#roleButtons button[value="student"]').evaluate(n=>n.click());
+     assert.equal(await page.locator('#krDaily progress').evaluate(n=>n.value),0);
+     await page.locator('#roleButtons button[value="0"]').evaluate(n=>n.click());
+     assert.equal(await page.locator('#krDaily progress').evaluate(n=>n.value),1);
      await page.locator('#kr-personal summary').evaluate(n=>n.click());
      assert.ok(await page.locator('#kr-personal details a').first().isVisible());
      await page.locator('#roleButtons button[value=""]').evaluate(n=>n.click());

@@ -41,6 +41,7 @@ function write(k,v){
 function toggle(p){
  const a=read(fav),remove=a.includes(p);
  if(write(fav,JSON.stringify(remove?a.filter(x=>x!==p):[p,...a]))){
+   window.dispatchEvent(new Event('kr-sync-change'));
    render();status.textContent=remove?'Favorilerden çıkarıldı.':'Bu tarayıcıdaki favorilere eklendi.';
    box.querySelector('summary,button')?.focus({preventScroll:true});
  }
@@ -71,11 +72,12 @@ function render(){
  const history=read(recent);
  if(history.length)button(opts,'Geçmişi temizle',()=>{write(recent,'[]');render()});
  if(check.checked&&history.length){el(details,'strong','Son açılan araçlar');list(history,false)}
- el(details,'p','Bu liste araçları açar. Taslaklar için üye panelini kullanın.');
+ el(details,'p','Eşitlemeyi açınca favoriler hesabınıza aktarılır. Son araçlar bu tarayıcıda kalır.');
  el(details,'a','Çalışmalarıma dön →').href='panel.html#resumeWork';
 }
 if(!home&&!panel&&on())write(recent,JSON.stringify([path,...read(recent).filter(p=>p!==path)].slice(0,5)));
 render();
+window.addEventListener('kr-workspace-restored',render);
 window.addEventListener('storage',e=>{if(!e.key||[fav,recent,enabled].includes(e.key))render()});
 window.addEventListener('pageshow',e=>{if(e.persisted)render()});
 window.addEventListener('hashchange',()=>{if(location.hash==='#krShelf'&&box.querySelector('details'))box.querySelector('details').open=true});

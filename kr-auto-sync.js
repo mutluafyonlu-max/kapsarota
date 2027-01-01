@@ -5,8 +5,14 @@ if(window!==top||window.krSyncLoaded)return;
 window.krSyncLoaded=true;
 const session='kr.sync.unlock.2',meta='kr.sync.base.2',table='kr_workspaces_v2',pdr='pdr360';
 const panel=document.getElementById('krSyncPanel');
-const ids=new Set(('kr.bep.pro.1 kr_academic_coaching_v1 kr_kocluk_karne_v1 kr_kocluk_ogrenciler_v1 kr_kocluk_detay_profil_v1 kapsarota_kocluk_kazanim_v1 kr_akademik_gelisim_v1 kapsarota_kocluk_studyo_v1 kapsarota_bep_roster_v1 kapsarota_bep_draft_v1 kapsarota_kdf_draft_v1 kr_bep_veri_takibi_v1 kr_bep_alt_kazanim_v1 kr_bep_active_file_v1 kr_risk_haritasi_saved_v1 kr_bilsem_atolye_v2 kr_bilsem_sessions_v2 kr_bilsem_profile kapsarota_ai_chat_v1').split(' '));
-const allowed=k=>ids.has(k)||/^(kr\.mat\.v1\.\d+$|kr-bep-monitor-v1:|kr\.iokbs\.(mini\.)?v1\.|kr_study_v2_)/.test(k);
+const favorites='kr.ui.favorites.1';
+function decodeFavorites(raw){
+ const list=JSON.parse(raw??'[]');
+ if(!Array.isArray(list)||list.some(x=>typeof x!=='string'||!/^[-a-zA-Z0-9_]+\.html$/.test(x)))stop('Favori listesi okunamadı. Eşitleme durdu.');
+ return [...new Set(list)];
+}
+const ids=new Set(('kr.ui.favorites.1 kr.bep.pro.1 kr_academic_coaching_v1 kr_kocluk_karne_v1 kr_kocluk_ogrenciler_v1 kr_kocluk_detay_profil_v1 kapsarota_kocluk_kazanim_v1 kr_akademik_gelisim_v1 kapsarota_kocluk_studyo_v1 kapsarota_bep_roster_v1 kapsarota_bep_draft_v1 kapsarota_kdf_draft_v1 kr_bep_veri_takibi_v1 kr_bep_alt_kazanim_v1 kr_bep_active_file_v1 kr_risk_haritasi_saved_v1 kr_bilsem_atolye_v2 kr_bilsem_sessions_v2 kr_bilsem_profile kapsarota_ai_chat_v1').split(' '));
+const allowed=k=>ids.has(k)||/^kr\.daily\.v1\.(?:student|[01245])\.[012]$/.test(k)||/^(kr\.mat\.v1\.\d+$|kr-bep-monitor-v1:|kr\.iokbs\.(mini\.)?v1\.|kr_study_v2_)/.test(k);
 const $=id=>document.getElementById('krSync'+id);
 const enc=new TextEncoder(),pack=x=>{let s='',b=new Uint8Array(x);for(let i=0;i<b.length;i+=16384)s+=String.fromCharCode(...b.subarray(i,i+16384));return btoa(s)};
 const bytes=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
@@ -122,6 +128,19 @@ async function sync(pass,prefer){
   if(locked())return;
   const local=await collect(),a=await fingerprints(local),b=await fingerprints(remote);
   const {result,conflicts}=merge(a,b,base.hashes||{});
+  let combined;
+  if(local[favorites]!==undefined||remote[favorites]!==undefined){
+   const left=decodeFavorites(local[favorites]),right=decodeFavorites(remote[favorites]);
+   const old=new Set(base.favoriteList||[]);
+   // First pairing takes the union. Later removals apply only to previously shared items.
+   if(local[favorites]!==undefined&&remote[favorites]!==undefined&&a[favorites]!==b[favorites]){
+     const list=right.filter(p=>!old.has(p)||left.includes(p));
+     for(const p of left)if(!right.includes(p)&&!old.has(p))list.push(p);
+     combined=JSON.stringify(list);
+     result[favorites]=await hash(combined);
+     const i=conflicts.indexOf(favorites);if(i>=0)conflicts.splice(i,1);
+   }
+  }
   if(conflicts.length){
    if(!prefer||!conflict||conflict.rev!==rev||conflict.local!==JSON.stringify(a)){
     conflict={rev,local:JSON.stringify(a)};
@@ -135,6 +154,7 @@ async function sync(pass,prefer){
    for(const k of conflicts){const h=(prefer==='local'?a:b)[k];if(h!==undefined)result[k]=h}
   }
   const merged={};for(const k of Object.keys(result).sort())merged[k]=result[k]===a[k]?local[k]:remote[k];
+  if(combined!==undefined)merged[favorites]=combined;
   const differs=h=>Object.keys({...result,...h}).some(k=>result[k]!==h[k]);
   const pull=differs(a),push=!row||differs(b);
   if(pull&&!panel)stop('Bulutta yeni kayıt var. Üye panelinde eşitleyin ve bu sayfayı yenileyin.');
@@ -153,8 +173,11 @@ async function sync(pass,prefer){
    next=r.data.revision;
   }
   if(locked())return;
-  if(pull)await restore(local,merged);
-  localStorage.setItem(meta,JSON.stringify({uid:user,rev:next,hashes:result}));
+  if(pull){
+    await restore(local,merged);
+    if(typeof window.dispatchEvent==='function')window.dispatchEvent(new Event('kr-workspace-restored'));
+  }
+  localStorage.setItem(meta,JSON.stringify({uid:user,rev:next,hashes:result,favoriteList:decodeFavorites(merged[favorites])}));
   conflict=null;if(panel)$('Conflict').hidden=true;
   version=JSON.stringify(Object.fromEntries(Object.keys(merged).sort().map(k=>[k,merged[k]])));lastCheck=Date.now();dirty=false;
   status('Eşitlendi · '+new Date().toLocaleTimeString('tr-TR')+(pull?' · Açık çalışma sekmelerini yenileyin.':''));
