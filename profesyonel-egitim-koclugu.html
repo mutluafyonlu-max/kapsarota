@@ -26,7 +26,7 @@
 <script defer src="kr-xlsx.js"></script>
 <script defer src="auth-config.js"></script>
 <script defer src="koc-paylas.js?v=anket2"></script>
-<script defer src="koc-program.js?v=hafta6"></script>
+<script defer src="koc-program.js?v=hafta7"></script>
 <script defer src="kr-pdr-store.js?v=sync3"></script>
 <script defer src="kr-list-importer.js?v=code32a"></script>
 <script defer src="kr-academic-roster.js?v=code32a"></script>
@@ -153,12 +153,12 @@
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
     <h3 style="margin:0;font-size:16px;color:#481332">🏫 Haftalık Okul Ders Programı (Pazartesi–Cuma) — Aynı Gün Tekrar Motoru</h3>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button type="button" id="kpMebOrnek" style="padding:6px 11px;border-radius:8px;border:1.5px solid #781c50;background:#fdf4f8;color:#781c50;font-weight:700;font-size:12px;cursor:pointer">MEB Örnek Okul Programı</button>
+      <button type="button" id="kpSaveWeek">Tabloyu kaydet</button><span role="status" id="kpWeekStatus"></span> <button type="button" id="kpMebOrnek" style="padding:6px 11px;border-radius:8px;border:1.5px solid #781c50;background:#fdf4f8;color:#781c50;font-weight:700;font-size:12px;cursor:pointer">MEB Örnek Okul Programı</button>
       <button type="button" id="kpOkulTemizle" style="padding:6px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#fff;color:#475569;font-weight:700;font-size:12px;cursor:pointer">Seçimleri Temizle</button>
       <button type="button" id="kpOkulYazdir" style="padding:6px 11px;border-radius:8px;border:1.5px solid #0f766e;background:#0f766e;color:#fff;font-weight:700;font-size:12px;cursor:pointer">🖨️ Programı Yazdır (A4)</button>
     </div>
   </div>
-  <p style="margin:0 0 12px;font-size:12.8px;color:#475569">Öğrencinin okulda o gün gördüğü dersleri işaretleyin. Aynı gün tekrar motoru her akşam <strong>1. bloğu o gün okulda işlenen en öncelikli derse</strong> ayırır (48 saat unutmadan sıcak tekrar).</p>
+  <p style="margin:0 0 12px;font-size:12.8px;color:#475569">Bu tablo bu tarayıcıdaki öğrenciler için ortaktır. LGS planında “Ortak okul tablosundan al” seçeneğiyle dersleri kontrol edip aktarabilirsiniz.</p>
   <div id="kpOkulGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px"></div>
   <div id="kpOkulOzet" style="margin-top:12px;padding:10px 13px;border-radius:10px;background:#fdfaf6;border:1px solid #e5d8c8;font-size:12.8px;color:#231b26;line-height:1.5"></div>
 </section>
@@ -176,7 +176,8 @@
   const KEY='kr_okul_ders_prog_v1';
   let state={};
   try{state=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(JSON.stringify(MEB_ORNEK));}catch(e){state=JSON.parse(JSON.stringify(MEB_ORNEK));}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function save(){const msg=document.getElementById('kpWeekStatus');try{localStorage.setItem(KEY,JSON.stringify(state));msg.textContent='Tablo bu cihazda kaydedildi.';}catch(e){msg.textContent='Tablo kaydedilemedi.';}}
+  document.getElementById('kpSaveWeek').onclick=save;
   function render(){
     const host=document.getElementById('kpOkulGrid');
     host.innerHTML=GUNLER.map((g,gi)=>{

@@ -26,19 +26,24 @@ function weights(a){
    return {...r,w:weight+deficit/2};
  }).sort((x,y)=>y.w-x.w);
 }
+const schoolNames=text=>String(text||'').split(/[,;]+/).map(s=>key(s.trim())).filter(Boolean);
 function compute(a,c){
  const rows=weights(a), times=[], week=a.weekStart, old=a.weekly(a.s).filter(t=>t.generated&&t.done);
+ if(c.days.every(d=>d.count>0))throw Error('En az bir esnek gün için blok sayısını 0 yapın.');
+ if(c.days.some(d=>d.count>1)&&c.gap<5)throw Error('Aralarda en az 5 dakika mola bırakın.');
+ for(const r of rows)if(schoolNames(c.weak).includes(key(r.subject))||r.grade!=null&&r.grade<60)r.w+=1;
  for(let i=0;i<7;i++){
   const d=c.days[i], date=a.shifted(week,i), completed=old.filter(t=>t.date===date);
   if(!!d.from!==!!d.to||d.from&&d.to<=d.from)throw Error(days[i]+' için etkinlik saatlerini kontrol edin.');
   if(completed.some(t=>d.from&&mins(t.time)<mins(d.to)&&mins(t.time)+t.minutes>mins(d.from)))throw Error(days[i]+' etkinliği tamamlanmış çalışmayla çakışıyor.');
   let start=mins(d.start);
+  if(i<5&&c.home)start=Math.max(start,mins(c.home)+30);
   for(let j=completed.length;j<d.count;j++){
     const blocked=completed.map(t=>[mins(t.time)-c.gap,mins(t.time)+t.minutes+c.gap]);
     if(d.from)blocked.push([mins(d.from),mins(d.to)]);
     for(const [x,y] of blocked.sort((a,b)=>a[0]-b[0]))if(start<y&&start+c.length>x)start=y;
     if(start+c.length>1440)throw Error(days[i]+' gece yarısını aşıyor. Blok sayısını azaltın.');
-    times.push({date,time:time(start),school:key(d.school)});
+    times.push({date,time:time(start),school:schoolNames(d.school),first:j===0});
     start+=c.length+c.gap;
   }
  }
@@ -46,18 +51,27 @@ function compute(a,c){
  const sum=rows.reduce((n,r)=>n+r.w,0);
  rows.forEach(r=>{r.done=old.filter(t=>key(t.subject)===key(r.subject)).length;r.n=0;r.pct=100*r.w/sum;});
  // Sainte-Laguë allocation, with completed blocks fixed.
- for(let i=0;i<times.length;i++){
+ const reserve=new Map();
+ for(const t of times){
+   if(!t.first)continue;
+   const candidates=rows.filter(r=>t.school.includes(key(r.subject)));
+   if(!candidates.length)continue;
+   const pick=candidates.reduce((x,y)=>y.w/(1+y.n+y.done)>x.w/(1+x.n+x.done)?y:x);
+   pick.n++;reserve.set(t,pick);
+ }
+ for(let i=reserve.size;i<times.length;i++){
   const best=rows.reduce((x,y)=>y.w/(2*(y.done+y.n)+1)>x.w/(2*(x.done+x.n)+1)?y:x);best.n++;
  }
- const pending=rows.map(r=>({...r,left:r.n}));let last='';
- const jobs=times.map((t,i)=>{
-  const choices=pending.filter(r=>r.left>0);
+ const pending=rows.map(r=>({...r,left:r.n-times.filter(t=>reserve.get(t)===r).length}));let last='';
+ const jobs=times.map(t=>{
   const priority=r=>r.left/(r.n||1)+Number(t.school.includes(key(r.subject)))*.6-Number(last===r.subject)*1.2;
-  const r=choices.sort((x,y)=>priority(y)-priority(x))[0];r.left--;last=r.subject;
+  const r=reserve.get(t)||pending.filter(x=>x.left>0).sort((x,y)=>priority(y)-priority(x))[0];
+  if(!reserve.has(t))r.left--;
+  last=r.subject;
   const finding=a.s.findings.find(f=>a.same(f,a.s)&&!f.closed&&key(f.subject)===key(r.subject));
-  const goal=r.grade!=null&&r.grade<60?'Yazılı odağı':'Pekiştirme';
-  const task=finding?finding.topic+' · hata analizi':(t.school.includes(key(r.subject))?'Aynı gün tekrarı':(r.left%2?'Konu tekrarı':'Soru çözümü'));
-  return {id:a.uid(),date:t.date,time:t.time,track:a.trackOf(a.s),topic:r.subject+' · '+goal+' · '+task,subject:r.subject,minutes:c.length,check:'Bir örneği yardımsız çöz ve sonucu kontrol et.',generated:true,done:false};
+  const goal=schoolNames(c.weak).includes(key(r.subject))?'Destek odağı':r.grade!=null&&r.grade<60?'Yazılı odağı':'Pekiştirme';
+  const task=finding?(t.school.includes(key(r.subject))?'Aynı gün tekrarı · ':'')+finding.topic+' · hata analizi':(t.school.includes(key(r.subject))?'Aynı gün tekrarı':(r.left%2?'Konu tekrarı':'Soru çözümü'));
+  return {id:a.uid(),date:t.date,time:t.time,track:a.trackOf(a.s),topic:r.subject+' · '+goal+' · '+task,subject:r.subject,minutes:c.length,check:'Bir örneği yardımsız çözerek sonucunu kontrol edebilirsin.',generated:true,done:false};
  });
  return {rows,jobs,old};
 }
@@ -299,18 +313,37 @@ function dashboard(a){
 }
 function planner(a,p){
  const db=get(a),cfg=config(a),s=a.s;
- const el=box(p,`<h3>Notlardan haftalık programa</h3><p>${a.dateFmt(a.weekStart)} haftası · Düşük yazılı notuna daha fazla zaman ayrılır. Ölçüm yoksa sınav dersleri eşit başlar. İlk kayıttan sonra yalnızca not veya net girdiğiniz dersler planlanır.</p>
+ const el=box(p,`<h3>Notlardan haftalık programa</h3><p>${a.dateFmt(a.weekStart)} haftası · Düşük yazılı notuna daha fazla zaman ayrılır. Ölçüm yoksa sınav dersleri eşit başlar. Okul dersleriyle eşleşen ilk bloklar aynı gün tekrarına ayrılır.</p>
  <div id="legacyScoreEditor"></div><div id="legacyScoreWarnings"></div>
  <form id="settings"><div class="row2"><label>Çalışma süresi (dk)<input type="number" min="10" max="90" step="5" value="${cfg.length}" name="duration" required></label><label>Mola (dk)<input name="gap" type="number" value="${cfg.gap}" min="0" max="60" required></label></div>
- <details><summary>Okul dersleri, kurs, spor ve dinlenme</summary><p>Boş gün için blok sayısını 0 yapın. Etkinlik saatlerine denk gelen bloklar ileri alınır. Okul derslerini virgülle ayırın.</p>
+ <div class="row2"><label>Eve varış (hafta içi, isteğe bağlı)<input name="home" type="time" value="${E(cfg.home||'')}"></label><label>Destek istediğin dersler (virgülle ayır)<input name="weak" maxlength="160" value="${E(cfg.weak||'')}" placeholder="Matematik, Türkçe"></label></div>
+ <p>Eve varıştan sonra en az 30 dakika serbest zaman bırakılır.</p>
+ <details id="weekOptions"><summary>Okul dersleri, kurs, spor ve dinlenme</summary>
+ <div id="scheduleImports"></div><p>Boş gün için blok sayısını 0 yapın. Etkinlik saatlerine denk gelen bloklar ileri alınır. Okul derslerini virgülle ayırın.</p>
  ${cfg.days.map((d,i)=>`<fieldset><legend>${days[i]}</legend><div class="row3">${[['start','Başlangıç','time'],['count','Blok','number'],['school','Okul dersleri','text'],['event','Etkinlik','text'],['from','Başlama','time'],['to','Bitiş','time']].map(([k,l,t])=>`<label>${l}<input type="${t}" name="${k}${i}" value="${E(d[k])}" ${k==='count'?'min="0" max="8" required':k==='start'?'required':'maxlength="80"'}></label>`).join('')}</div></fieldset>`).join('')}</details>
- <div id="planGrid"></div><button id="btnGeneratePlan" class="kcw-primary">Haftaya uygula</button></form>
- <details><summary>Süreler nasıl hesaplanır?</summary><p>Her derse 1 pay verilir. Son yazılı notunun 100’den farkı 50’ye bölünerek eklenir. Ölçülen net hedefin altındaysa en fazla 0,5 ek pay verilir. Bu öneri öğrenciyle değiştirilebilir. Programda yalnız girilen dersler kullanılır. Tamamlanan bloklar korunur, ek görevler ayrıca gösterilir.</p></details>`);
+ <div id="planGrid" role="status"></div><button id="btnGeneratePlan" class="kcw-primary">Haftaya uygula</button></form>
+ <details><summary>Süreler nasıl hesaplanır?</summary><p>Her derse 1 pay verilir. Son yazılı notunun 100’den farkı 50’ye bölünerek eklenir. Ölçülen net hedefin altındaysa en fazla 0,5 ek pay verilir. Bu öneri öğrenciyle değiştirilebilir. 60 altı veya destek istenen derslere 1 ek pay verilir. Okul tekrarları önce ayrılır. Tamamlanan bloklar korunur, ek görevler ayrıca gösterilir.</p></details>`);
  const form=$('settings');
+ if(a.trackOf(s)==='LGS'&&!a.demo){
+  const copySchedule=(personal)=>{
+   try{
+    const code=s.code.trim().toUpperCase();
+    const raw=JSON.parse(localStorage.getItem(personal?'kr_study_v2_plan:'+code:'kr_okul_ders_prog_v1')||'null');
+    if(personal&&raw?.cStudent?.trim().toUpperCase()!==code)throw Error();
+    const source=personal?raw.scheduleByExam.LGS:raw;
+    const week=days.slice(0,5).map((_,i)=>source[i]);
+    if(!week.some(x=>x?.length)||week.some(x=>!Array.isArray(x)||x.some(v=>!subjects.LGS.includes(v))))throw Error();
+    if(!confirm(code+' için '+(personal?'kayıtlı LGS':'ortak okul')+' dersleri aktarılsın mı?\n'+week.map((x,i)=>days[i]+' • '+x.join(', ')).join('\n')))return;
+    week.forEach((x,i)=>form.elements['school'+i].value=x.join(', '));refresh();
+   }catch{alert('Uygun kayıt bulunamadı. Önce dersleri seçip kaydedin.')}
+  };
+  $('scheduleImports').append(btn('Öğrencinin LGS planından al',()=>copySchedule(true)),btn('Ortak okul tablosundan al',()=>copySchedule(false)));
+  $('scheduleImports').querySelectorAll('button').forEach(b=>b.type='button');
+ }
  function refresh(){
-  const f=new FormData(form), c={length:+f.get('duration'),gap:+f.get('gap'),days:cfg.days.map((d,i)=>Object.fromEntries(Object.keys(d).map(k=>[k,k==='count'?+f.get(k+i):f.get(k+i)])))};
+  const f=new FormData(form), c={home:f.get('home'),weak:f.get('weak'),length:+f.get('duration'),gap:+f.get('gap'),days:cfg.days.map((d,i)=>Object.fromEntries(Object.keys(d).map(k=>[k,k==='count'?+f.get(k+i):f.get(k+i)])))};
   const grid=$('planGrid');grid.textContent='';
-  if(!form.checkValidity())return;
+  if(!form.checkValidity()){grid.textContent="Süreleri ve günlük blok sayılarını kontrol edin.";return;}
   try {
    const {jobs,old,rows}=compute(a,c);
    grid.innerHTML=`<h4>Yazılı odağı · ${jobs.length} yeni blok · ${old.length} tamamlanan</h4>${rows.map(r=>`<div class="quota"><strong>${E(r.subject)}</strong><span>${r.grade??'—'}/100</span><meter min="0" max="100" value="${r.pct}"></meter><b>${r.n*c.length+old.filter(t=>key(t.subject)===key(r.subject)).reduce((n,t)=>n+t.minutes,0)} dk</b></div>`).join('')}<p>${rows.some(r=>!r.n&&!r.done)?'Bazı derslere blok kalmadı. Blok sayısını artırabilirsiniz.':''}</p>`;
@@ -325,7 +358,7 @@ function planner(a,p){
  if(before.length&&!confirm(before.length+' tamamlanmamış otomatik blok yenilenecek. Devam edilsin mi?'))return;
  db.cfg=r.c;(db.plans??={})[a.weekStart]=r.c;
  s.tasks=s.tasks.filter(t=>!before.includes(t)).concat(r.jobs);
- a.save();a.go(0);};
+ if(a.save())a.go(0);};
 }
 
 
@@ -416,8 +449,15 @@ function board(a,p){
 }
 function printPlan(a,word=false){
  const cfg=get(a).plans?.[a.weekStart],tasks=a.ordered(a.weekly(a.s));
- const html=`<h2>${a.demo?'ÖRNEK · ':''}${E(a.s.code)} · ${E(name(a.trackOf(a.s)))} · ${a.dateFmt(a.weekStart)}</h2><p>Haftalık program · ${a.planned(a.s)} dakika · ${a.done(a.s)} dakika tamamlandı</p><table><tbody>${days.map((day,i)=>{
- const d=cfg?.days[i];return `<tr><th>${day}</th><td>${d?.from?E(d.from+'–'+d.to+' '+d.event)+'<br>':''}${tasks.filter(t=>t.date===a.shifted(a.weekStart,i)).map(t=>E((t.done?'✓ ':'☐ ')+(t.time||'')+' '+t.topic+' ('+t.minutes+' dk)')).join('<br>')||'Dinlenme'}</td></tr>`;}).join('')}</tbody></table>`;
+ const html=`<h2>${a.demo?'ÖRNEK · ':''}${E(a.s.code)} · ${E(name(a.trackOf(a.s)))} · ${a.dateFmt(a.weekStart)}</h2><p>Haftalık program · ${a.planned(a.s)} dakika · ${a.done(a.s)} dakika tamamlandı</p><table><thead><tr><th>Gün</th><th>Saat</th><th>Ders / Konu</th><th>Süre</th><th>Öncelik</th><th>Not</th></tr></thead><tbody>${days.map((day,i)=>{
+ const d=cfg?.days[i], list=tasks.filter(t=>t.date===a.shifted(a.weekStart,i));
+ const row=(...cells)=>'<tr>'+[day,...cells].map(x=>'<td>'+E(x)+'</td>').join('')+'</tr>';
+ return (d?.from?row(d.from+'–'+d.to,d.event||'Etkinlik',(mins(d.to)-mins(d.from))+' dk','Sabit',''):'')+
+ (list.map(t=>row(t.time,t.topic,t.minutes+' dk',t.topic?.includes('Aynı gün')?'Aynı gün':/Destek odağı|Yazılı odağı/.test(t.topic)?'Destek':'Planlı',t.done?'✓ Tamamlandı':'☐ Bekliyor')).join('')||row('—','Dinlenme','—','Esnek','Serbest zaman'));
+ }).join('')}</tbody></table>
+ <p>Bloklar arasında ${E(cfg?.gap??10)} dakika mola verebilirsin. Cumartesi çalışma süren varsa bir blokta deneme yanlışlarını inceleyebilirsin.</p>
+ <p><b>Veliye öneri</b> Bu hafta hangi çalışmanın işe yaradığını birlikte konuşabilirsiniz.</p>
+ <p><b>Düzenleme Notu</b> Okul derslerini, eve varış saatini ve kursları haftaya göre güncelleyin.</p>`;
  if(word)return KR_DOCX.downloadHtmlAsDocx('Calisma-Plani.docx','Haftalık çalışma planı',html);
  const sheet=box(document.body,html,'kcw-print sheet');document.body.classList.add('kcw-printing');
  try{window.print();}finally{document.body.classList.remove('kcw-printing');sheet.remove();}
