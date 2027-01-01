@@ -250,7 +250,7 @@ with zipfile.ZipFile(sys.argv[1]) as z:
        p.on('pageerror',e=>console.log('KR_ERROR',path,e.message.slice(0,110)));
        await p.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
        if(!await p.locator('#krShelf').count())await p.addScriptTag({url:base+'/kr-shelf.js'});
-       if(fs.existsSync('kr-layout.css'))await p.addStyleTag({path:'kr-layout.css'});
+       if(fs.existsSync('kr-layout.css')&&!await p.locator('#kr-layout-inline,link[href*="kr-layout.css"]').count())await p.addStyleTag({path:'kr-layout.css'});
        for(const width of [360,768]){
          await p.setViewportSize({width,height:900});
          await p.waitForTimeout(220);

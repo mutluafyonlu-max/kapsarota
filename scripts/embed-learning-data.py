@@ -42,10 +42,12 @@ if shelf.exists():
     for page in root.glob('*.html'):
         old=page.read_text(encoding='utf8')
         new=re.sub(r'kr-auto-sync\.js(?:\?v=\d+)?(?=["\x27])','kr-auto-sync.js?v=4',old).replace('kr-shelf.js?v=1','kr-shelf.js?v=2')
-        if (page.name in pages or page.name in {'index.html','panel.html','yonetici-paneli.html','veli-giris.html'}) and 'kr-layout.css' not in new:
+        if (page.name in pages or page.name in {'index.html','panel.html','yonetici-paneli.html','veli-giris.html'}) and 'kr-layout.css' not in new and 'id="kr-layout-inline"' not in new:
             css='<link rel="stylesheet" href="kr-layout.css?v=1">'
+            if page.name=='index.html':
+                css='<style id="kr-layout-inline">'+(root/'kr-layout.css').read_text(encoding='utf8')+'</style>'
             if '</head>' in new.lower():
-                new=re.sub(r'</head>',css+'</head>',new,count=1,flags=re.I)
+                new=re.sub(r'</head>',lambda _:css+'</head>',new,count=1,flags=re.I)
             else:
                 new=re.sub(r'(<meta\b[^>]*charset[^>]*>)',lambda m:m[1]+css,new,count=1,flags=re.I)
         if new!=old:
