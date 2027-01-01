@@ -204,13 +204,29 @@ function groupPanel(){
   });
   share.id='v-share';share.hidden=true;$('copy').after(share);
  }
+ async function syncGroupKey(){
+  try{
+   const cur=getGroup();
+   const rows=await list('owner','kr-vgroup-key-1');
+   if(cur){
+    if(!rows.some(r=>r.payload?.pair?.pub===cur.pub)){
+     await add(sessionId,{type:'kr-vgroup-key-1',pair:cur});
+    }
+   }else if(rows.length&&rows[0]?.payload?.pair?.pub&&rows[0]?.payload?.pair?.priv){
+    localStorage.setItem(groupStore(),JSON.stringify(rows[0].payload.pair));
+    display(rows[0].payload.pair);
+    await refresh(true);
+   }
+  }catch(_){}
+ }
  if(getGroup())display(getGroup());
+ syncGroupKey();
  $('group').onclick=safe(async()=>{
   $('group').disabled=true;
   try{
    await auth();const pair=getGroup()||await makePair();
    if(!getGroup())localStorage.setItem(groupStore(),JSON.stringify(pair));
-   display(getGroup());await refresh();
+   display(getGroup());await syncGroupKey();await refresh();
   }finally{$('group').disabled=false}
  });
  $('copy').onclick=safe(async()=>{
