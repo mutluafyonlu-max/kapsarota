@@ -26,6 +26,13 @@ const server=http.createServer((req,res)=>{
    const visit=path=>page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
    await visit('yeni-calismalarimiz.html');
    assert.equal(await page.locator('#vakaList .vaka-card').count(),30);
+   await visit('veli-brosurleri-ve-sunumlar.html');
+   assert.equal(await page.locator('#sunum-metinleri ol > li').count(),375);
+   for(const id of ['btnSeminerNot','btnSeminerYoklama']){
+     const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#'+id).evaluate(n=>n.click())]);
+     assert.match(file.suggestedFilename(),/\.docx$/);
+     assert.equal(fs.readFileSync(await file.path()).subarray(0,2).toString(),'PK');
+   }
    await visit('rehber-hakkimizda.html');
    assert.equal(await page.locator('link[rel=canonical]').first().getAttribute('href'),'https://www.kapsarota.com/rehber-hakkimizda.html');
    await visit('profesyonel-egitim-koclugu.html');

@@ -250,7 +250,7 @@
     if(light)box.append(html('p','Kalan günler içinde en hafif plan · '+dateFmt(light.date)+' · '+light.total+' dk'));
     for(const t of late){
       box.append(html('strong',dateFmt(t.date)+' · '+t.topic+' · '+t.minutes+' dk'));
-      if(t.generated||t.supportId||t.roadDay||t.time){
+      if(t.generated||t.cycleDay||t.supportId||t.roadDay||t.time){
         box.append(html('p','Bağlı veya saatli görev. İlgili programdaki sırayı kontrol edin.'));
         continue;
       }
@@ -335,7 +335,7 @@
   }
   function catchUpPlan(s,start,now){
     if(start!==monday(now))return [];
-    const jobs=ordered(s.tasks.filter(t=>same(t,s)&&!t.done&&t.date<now&&t.date>=shifted(start,-7)&&!t.generated&&!t.time&&!t.supportId&&!t.roadDay&&!t.supportKey&&Number(t.minutes)>0));
+    const jobs=ordered(s.tasks.filter(t=>same(t,s)&&!t.done&&t.date<now&&t.date>=shifted(start,-7)&&!t.generated&&!t.cycleDay&&!t.time&&!t.supportId&&!t.roadDay&&!t.supportKey&&Number(t.minutes)>0));
     const current=s.tasks.filter(t=>same(t,s)&&t.date>=start&&t.date<=shifted(start,6));
     const days=weekBalance(current,start,now).days.filter(d=>d.date>=now);
     const changes=[];
@@ -382,6 +382,28 @@
       label.append(sel);panel.append(label,hint);
     }
     p.append(panel);
+    const subjects=s.topicCycles?.[trackOf(s)]?.items;
+    if(Array.isArray(subjects)&&subjects.length){
+      const group=html('details','','kcw-card');
+      group.append(html('summary','Konu bazında ilerleme · 6 hafta'),html('p','Kayıtlı ölçümlerden haftalık doğru yanıt oranı hesaplanır. Soru sayısı ve zorluk değişebilir.'));
+      for(const item of subjects){
+        const rows=(Array.isArray(item.history)?item.history:[]).filter(x=>x?.date&&x.date<=today()&&Number.isFinite(x.ok)&&x.ok>=0&&x.ok<=x.total&&x.total>0);
+        const detail=html('details');detail.append(html('summary',item.name));
+        let found=false;
+        for(let i=-5;i<=0;i++){
+          const start=shifted(weekStart,i*7),end=shifted(start,6);
+          const subset=rows.filter(x=>x.date>=start&&x.date<=end);
+          if(!subset.length)continue;
+          const ok=subset.reduce((n,x)=>n+x.ok,0),all=subset.reduce((n,x)=>n+Number(x.total),0);
+          const label=dateFmt(start)+' · '+ok+'/'+all+' doğru · %'+Math.round(100*ok/all);
+          const bar=html('progress');bar.max=all;bar.value=ok;bar.setAttribute('aria-label',label);
+          detail.append(html('p',label),bar);found=true;
+        }
+        if(!found)detail.append(html('p','Bu dönemde tarihli ölçüm yok.'));
+        group.append(detail);
+      }
+      group.append(button('Konu takibini aç',()=>go(7)));p.append(group);
+    }
     const moves=catchUpPlan(s,weekStart,today());
     if(!moves.length)return;
     const box=html('details','','kcw-card');
