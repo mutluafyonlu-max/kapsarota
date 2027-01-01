@@ -1494,4 +1494,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
+  <url>
+    <loc>https://www.kapsarota.com/assets/pdf/KapsaRota_LGS_Ara_Tatil_Takip_ve_Motivasyon_Formu.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.85</priority>
+  </url>
 </urlset>
