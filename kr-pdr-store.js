@@ -159,6 +159,7 @@
       outcomes: raw.outcomes && typeof raw.outcomes === 'object' ? raw.outcomes : {},
       studyPlan: raw.studyPlan || null,
       academicScores: normalizeAcademicScores(raw.academicScores),
+      interventions:Array.isArray(raw.interventions)?raw.interventions:[],
       scoreDays:(Array.isArray(raw.scoreDays)?raw.scoreDays:[]).filter(e=>/^20\d\d-\d\d-\d\d$/.test(e?.date)).slice(-366).map(e=>({date:e.date,rows:normalizeAcademicScores(e.rows)})),
       writtenAvg: scoreNumber(raw.writtenAvg),
       examNet: scoreNumber(raw.examNet),

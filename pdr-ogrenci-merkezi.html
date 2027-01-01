@@ -33,7 +33,8 @@
   }
   </script>
   <script src="kr-student-code.js"></script>
-<script src="kr-pdr-store.js?v=desk360v1"></script>
+<script src="kr-pdr-follow.js?v=1"></script>
+<script src="kr-pdr-store.js?v=desk360v2"></script>
   <script src="kr-pdr-cloud.js?v=code32a"></script>
   <script src="kr-calisma-uyarilari.js?v=1"></script>
   <style>
@@ -458,7 +459,7 @@
 <button type="button" id="deskDownload" class="btn sm sec">Özeti indir (.txt)</button>
 <p>Seçili ayda bugüne kadar girilmiş görüşme tarihleri sayılır. İleri tarihli kayıtlar, öğrenci adları ve görüşme notları rapora alınmaz. Aynı öğrenci için ayrı profiller ayrı sayılır.</p></details>
 <div id="deskFilters" aria-label="İşleri zamana göre süz"></div>
-<div class="deskFlex"><label>İş türü <select id="deskKind"><option value="">Tümü</option><option>Öncelikli</option><option>Görüşme</option><option>Profil izlemi</option><option>Akademik</option><option>Tedbir raporu</option><option>BEP</option></select></label>
+<div class="deskFlex"><label>İş türü <select id="deskKind"><option value="">Tümü</option><option>Öncelikli</option><option>Görüşme</option><option>Profil izlemi</option><option>Akademik</option><option>Müdahale</option><option>Tedbir raporu</option><option>BEP</option></select></label>
 <label><input type="checkbox" id="deskCodes"> Kayıt kodlarını göster</label></div>
 <p id="deskCount" role="status"></p><div id="deskList"></div>
 <button type="button" class="btn sm sec" id="deskMore" hidden>10 iş daha göster</button>
@@ -681,6 +682,7 @@
         <summary style="cursor:pointer;font-weight:750">Öğrenci 360° · Gelişim dosyası</summary>
         <div id="krOverview" style="display:grid;gap:7px;margin-top:12px;font-size:14px;overflow-wrap:anywhere"></div>
       </details>
+      <details id="krFollow" style="padding:12px;background:#f7f4fc;border-radius:12px;margin-bottom:12px;overflow-wrap:anywhere"><summary style="font-weight:bold;cursor:pointer">Görüşme ve müdahale takibi</summary><div id="krFollowBody">Takip aracı yüklenemedi. Sayfayı yenileyin.</div></details>
       <details id="krQuick" style="padding:12px;background:#f7f4fc;border-radius:12px;margin-bottom:12px">
         <summary style="cursor:pointer;font-weight:750;color:var(--plum)">Hızlı hazırlık · Görüşme, rapor ve ders planı</summary>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px">
@@ -1063,6 +1065,10 @@ function deskBuild(students,plans,today){
  jobs.push({who,kind,date,desc,group,...extra});
  }
  for(const st of students){
+ if(typeof KRFollow!=='undefined'){
+ const due=KRFollow.next(KRFollow.list(st).at(-1));
+ if(due)add(st,'Müdahale',due.date,due.label);
+ }
  if(st.urgent)add(st,'Öncelikli',today,'Acil işaretini ve izlem adımlarını kontrol edin.');
  add(st,'Profil izlemi',st.followUp,'Profildeki izlem kararını gözden geçirin.');
  add(st,'Tedbir raporu',st.reportReminder,'Belirlediğiniz rapor hatırlatması');
@@ -1193,9 +1199,11 @@ function deskRender(){
  if(show)title.textContent+=' · '+(bep?x.who.code:(x.who.className||'')+' '+x.who.name);
  meta.textContent=x.desc;box.append(title,meta);
  if(x.alerts){const detail=document.createElement('details'),cap=document.createElement('summary');cap.textContent=x.alerts.length+' karşılaştırmayı incele';detail.append(cap);for(const msg of x.alerts){const p=document.createElement('p');p.textContent=msg;detail.append(p)}box.append(detail)}
- btn.textContent=bep?'BEP hedefini aç':'Profili aç';
+ btn.textContent=bep?'BEP hedefini aç':['Akademik','Müdahale'].includes(x.kind)?'Görüşme ve takip':'Profili aç';
  btn.onclick=()=>{
- if(!bep){openProfile(x.who.id);return}
+ if(!bep){openProfile(x.who.id);if(['Akademik','Müdahale'].includes(x.kind)){
+ $('krFollow').open=true;$('krFollow').scrollIntoView({block:'nearest'});
+ }return}
  try{sessionStorage.setItem('kr.bep.desk',JSON.stringify({i:x.i,j:x.j,date:x.date,stamp:x.who.updated,at:Date.now()}));location.assign('bep-pro.html#is-merkezi')}
  catch{toast('BEP yönlendirmesi yapılamadı. BEP PRO takvimini açın.')}
  };
@@ -1840,6 +1848,22 @@ function inReview(s){return !!(s.urgent||['high','med'].includes(s.riskLevel)||(
       clearPreview();$('krQuick').open=false;$('krMonth').value=dayTR().slice(0,7);
       $('krProgress').open=false;$('krHistory').replaceChildren();
       activeStudentId = st.id;
+      $('krFollow').open=false;
+      if(window.KRFollow){
+        const showPlan=student=>{
+          const alerts=deskBuild([student],[],dayTR()).jobs.find(x=>x.kind==='Akademik')?.alerts||[];
+          KRFollow.mount($('krFollowBody'),student,dayTR(),async interventions=>{
+            const current=(await Store.load()).students.find(x=>x.id===student.id);
+            if(!current||JSON.stringify(current.interventions)!==JSON.stringify(student.interventions))throw Error();
+            const saved=await Store.updateStudent(student.id,{interventions});
+            if(!saved)throw Error();
+            appState=await Store.load();deskRender();
+            if(activeStudentId===student.id)showPlan(saved);
+            toast('Takip planı kaydedildi.');
+          },alerts);
+        };
+        showPlan(st);
+      }
       $('pTitle').textContent = st.name;
       $('pSub').textContent = st.className + (st.schoolNo ? ' · Örnek No: ' + st.schoolNo : '') + ' · ' + st.grade + '. Sınıf';
       $('pEditClass').value = st.className;
