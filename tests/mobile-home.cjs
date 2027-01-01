@@ -66,12 +66,17 @@ const server=http.createServer((req,res)=>{
    await visit('bep-pro.html#planCalendar');
    await page.evaluate(()=>add(true));
    await page.locator('#planCalendar details details').first().waitFor({state:'attached'});
+   await page.locator('#deoLog summary').evaluate(n=>n.click());
+   await page.locator('#deoLog select').last().selectOption('0');
+   await page.locator('#deoSave').evaluate(n=>n.click());
+   assert.match(await page.locator('#deoLog strong').innerText(),/Devam %100/);
    await visit('yonetici-paneli.html');
    await page.fill('#adminPass','fixture-test');
    await page.click('#adminLoginBtn');
    await page.click('#krCount');
    await page.waitForFunction(()=>document.querySelector('#krReport').textContent.includes('BEP PRO'));
    const report=await page.locator('#krReport').textContent();
+   assert.match(await page.locator('#deoSummary').textContent(),/Devam %100/);
    assert.match(report,/ZEP klasörü · 1 kayıt/);
    assert.match(report,/BEP klasörü · 1 kayıt/);
    assert(!report.includes('TEST-41'));

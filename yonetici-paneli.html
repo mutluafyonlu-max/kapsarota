@@ -121,13 +121,13 @@
 </script>
 <section class="card">
 <h2>Yerel faaliyet özeti</h2>
-<p><a href="bep-pro.html#planCalendar">BEP PRO takvimi</a> · <a href="otomatik-bep-olusturucu.html#planFollow">Hedef izleme</a> · <a href="otomatik-bep-olusturucu.html?type=zep">ZEP oluştur</a></p>
+<p><a href="bep-pro.html#planCalendar">BEP PRO takvimi</a> · <a href="bep-pro.html#deoLog">Ders ve yoklama kaydı</a> · <a href="bep-donem-sonu-paketi.html">Dönem sonu paketi</a> · <a href="otomatik-bep-olusturucu.html#planFollow">Hedef izleme</a> · <a href="otomatik-bep-olusturucu.html?type=zep">ZEP oluştur</a></p>
 <script src="kr-plan-follow.js?v=1"></script>
 <p>Yalnız bu tarayıcıdaki toplu sayılar. Farklı modüllerde aynı öğrenci bulunabilir.</p>
 <label>Görüşme ayı <input type="month" id="krMonth"></label>
 <button class="btn" id="krCount" type="button">Özeti güncelle</button>
-<p id="krReport" style="white-space:pre-line;line-height:1.7" role="status"></p>
-<button class="btn sec" id="krPrint" type="button" hidden>Özeti yazdır</button>
+<script src="kr-deo.js?v=1"></script><div id="deoSummary"></div><p id="krReport" style="white-space:pre-line;line-height:1.7" role="status"></p>
+<pre id="deoPrint" hidden></pre><button class="btn sec" id="krPrint" type="button" hidden>Özeti yazdır</button>
 </section>
 <style media="print">body.krPrint *{visibility:hidden}body.krPrint #krReport{visibility:visible;position:absolute;inset:30px auto auto 25px;white-space:pre-line}</style>
 <script src="kr-pdr-store.js"></script>
@@ -135,7 +135,7 @@
 (()=>{
  const get=id=>document.getElementById(id), m=get('krMonth'), report=get('krReport'), print=get('krPrint');
  m.value=new Date().toLocaleDateString('sv-SE').slice(0,7);
- m.onchange=()=>{report.textContent='';print.hidden=true};
+ m.onchange=()=>{get('deoSummary').replaceChildren();report.textContent='';print.hidden=true};
  get('krCount').onclick=async()=>{
   try{
    const month=m.value;if(!month)return;
@@ -146,10 +146,12 @@
    const list=JSON.parse(localStorage.getItem('kapsarota_bep_roster_v1')||'[]');
    const plans=JSON.parse(localStorage.getItem('kr.bep.pro.1')||'{"list":[]}').list;
    report.textContent+='\n\n'+KRPlanFollow.totals(list,plans,new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'}));
+   const trend=KRDeo.dashboard(get('deoSummary'),plans,month);
+   get('deoPrint').textContent=trend;
    print.hidden=false
   }catch{report.textContent='Yerel kayıtlar okunamadı.';print.hidden=true}
  };
- print.onclick=()=>{document.body.classList.add('krPrint');window.print()};
+ print.onclick=()=>{const old=report.textContent;report.textContent+='\n\n'+get('deoPrint').textContent;document.body.classList.add('krPrint');window.print();report.textContent=old};
  window.addEventListener('afterprint',()=>document.body.classList.remove('krPrint'))
 })();
 </script>

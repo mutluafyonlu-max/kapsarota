@@ -520,6 +520,37 @@ function teacherPortal(item,inv,key,code,cards){
  panel.append(portalNode('summary','Haftalık karne paylaş'));
  const preview=portalNode('p');preview.style.whiteSpace='pre-line';
  let draft='';
+ const extra=portalNode('div');panel.append(extra);
+ let linked='',options=[];
+ function localPlan(){
+   const data=JSON.parse(localStorage.getItem('kr.bep.pro.1')||'{"list":[]}');
+   const plans=data.list.filter(p=>p.code===code);
+   return plans.length===1?plans[0]:null;
+ }
+ function summary(){
+   const base=window.KRFamilyCard?.(code,inv.id)||'';
+   if(!base)return '';
+   const selected=options.filter(x=>x.box.checked);
+   if(!selected.length)return base;
+   if(JSON.stringify(localPlan())!==linked)error('BEP dosyası değişti. Hedefleri yeniden açın.');
+   const body=base+'\n\nBEP · Seçilen hedeflerde genel durum\n'+selected.map(x=>x.line).join('\n');
+   if(body.length>1600)error('Daha az hedef seçin.');
+   return body;
+ }
+ function clearDraft(){draft='';send.disabled=true;preview.textContent=''}
+ const choose=act('BEP hedeflerini seç',()=>{
+  clearDraft();extra.replaceChildren();options=[];
+  if(!window.KRFamilyCard?.(code,inv.id))error('Önce kişisel daveti ve haftalık koçluk planını eşleştirin.');
+  const p=localPlan();if(!p)error('Bu kodla tek bir yerel BEP PRO dosyası bulunmalı.');
+  linked=JSON.stringify(p);
+  extra.append(portalNode('p','Dosya ve veli eşleşmesini doğrulayın. Yalnız işaretli hedef başlığı, oturum sayısı ve öğretmen kararı paylaşılır. Başlıklarda özel bilgi bulunmamalı.'));
+  for(const g of p.goals){
+   const line=g.title+' · '+g.rows.length+' oturum · '+(['İzleme sürüyor','Yöntem değişikliği','Kalıcılık takibi','Tamamlandı'][Number(g.decision)]||'Karar bekliyor');
+   const label=portalNode('label',line),box=portalNode('input');box.type='checkbox';box.onchange=clearDraft;
+   label.prepend(box);extra.append(label);options.push({box,line});
+  }
+ });
+ panel.insertBefore(choose,extra);
  const send=act('Kontrol ettim, veliyle paylaş',async()=>{
   if(!draft||send.disabled||!confirm(code+' koduna bağlı veli hesabıyla bu karne paylaşılsın mı?'))return;
   send.disabled=true;
@@ -527,14 +558,14 @@ function teacherPortal(item,inv,key,code,cards){
    await auth();
    const active=await request(client.from(table).select('id').eq('id',inv.id).eq('owner',user.id).eq('recipient',inv.recipient).maybeSingle());
    if(!active||await fingerprint(key)!==inv.payload.hash)error('Davet doğrulanamadı.');
-   if(draft!==window.KRFamilyCard(code,inv.id))error('Plan değişti. Önizlemeyi yenileyin.');
+   if(!draft||draft!==summary())error('Plan değişti. Önizlemeyi yenileyin.');
    await portalSend(inv,key,{kind:'card',text:draft});
-   preview.textContent='Karne paylaşıldı.';draft='';await refresh();
+   preview.textContent='Karne paylaşıldı.';draft='';options=[];extra.replaceChildren();await refresh();
   }finally{send.disabled=!draft}
  });
  send.disabled=true;
- panel.append(portalNode('p','Önce veli kaydını Koçluk Pro’ya aktarın. Yalnız bu haftanın çalışma özeti paylaşılır.'),act('Karneyi önizle',()=>{
-  draft=window.KRFamilyCard?.(code,inv.id)||'';
+ panel.append(portalNode('p','Önce veli kaydını Koçluk Pro’ya aktarın. Haftalık özete isterseniz seçili BEP hedeflerini ekleyin.'),act('Karneyi önizle',()=>{
+  clearDraft();draft=summary();
   preview.textContent=draft||'Eşleşen öğrenci dosyası veya bu hafta için görev yok.';send.disabled=!draft;
  }),preview,send);
  for(const card of cards){
