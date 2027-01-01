@@ -631,9 +631,33 @@
       if(!s.assessments?.length)summary.append(html('p','İlk ölçümünüz burada görünecek.'));
     };
     trend();
-    s.findings.filter(f=>same(f,s)).forEach(f=>{
+    const entries=s.findings.filter(f=>same(f,s));
+    const entryText=f=>[f.examDate,f.subject+' · '+f.topic,f.kind,f.evidence,'Soru / kaynak  '+(f.question||'________'),'Doğru çözüm  '+(f.solution||'________________________'),'Bir sonraki adım  '+(f.strategy||'________________________'),'Tekrar  '+(f.retry||'____ / ____')+' · '+(f.closed?'Tekrar tamamlandı':'Yeniden deneyeceğim')].filter(Boolean).join('\n');
+    p.append(html('h3','Hata defterim · '+entries.filter(f=>!f.closed).length+' açık konu'));
+    if(entries.length)p.append(button('Hata defterini yazdır / PDF',()=>{
+      const sheet=html('div','KapsaRota   /   Hata defterim   ·   '+trackOf(s)+'\n\n'+entries.map(entryText).join('\n\n')+'\n\nDüzenleme Notu • Tekrar tarihini ve çözüm adımlarını güncelleyebilirsin.','kcw-print');
+      sheet.hidden=true;document.body.append(sheet);document.body.classList.add('kcw-printing');
+      try{window.print()}finally{sheet.remove();document.body.classList.remove('kcw-printing')}
+    }));
+    entries.forEach(f=>{
       const card=html('article','','kcw-card');
       card.append(html('strong',f.subject+' · '+f.topic),html('span',[f.examDate&&dateFmt(f.examDate),f.net!==undefined&&f.net!==''?f.net+' net':'',f.kind,f.evidence].filter(Boolean).join(' · ')));
+      const detail=html('details','');
+      detail.append(html('summary',(f.closed?'✓ Tekrar tamamlandı':f.retry&&f.retry<=today()?'Tekrar zamanı geldi':'Çözüm ve tekrar')+(f.retry?' · '+dateFmt(f.retry):'')));
+      const fields={};
+      for(const [k,title] of Object.entries({question:'Kaynak ve soru numarası',solution:'Doğru çözüm nasıl?',strategy:'Benzer soruda ne yapabilirim?',retry:'Tekrar tarihi'})){
+        const label=html('label',title),input=document.createElement(k==='solution'?'textarea':'input');
+        if(k==='retry')input.type='date';else input.maxLength=400;
+        input.value=f[k]||'';input.style.width='100%';label.append(input);detail.append(label);fields[k]=input;
+      }
+      const msg=html('p','');msg.setAttribute('role','status');
+      detail.append(button('Çözümü kaydet',()=>{
+        if(fields.retry.value&&f.examDate&&fields.retry.value<f.examDate){msg.textContent='Tekrar tarihi denemeden önce olamaz.';return}
+        const prev={...f};for(const [k,v] of Object.entries(fields))f[k]=v.value.trim();
+        if(save()){msg.textContent='Çözüm kaydedildi.';detail.querySelector('summary').textContent=(f.closed?'✓ Tekrar tamamlandı':'Çözüm ve tekrar')+(f.retry?' · '+dateFmt(f.retry):'')}
+        else{for(const k in fields)f[k]=prev[k];msg.textContent='Kaydedilemedi. Tekrar deneyin.'}
+      }),msg);
+      card.append(detail);
       card.append(button('Plana görev ekle',()=>{tab=0; edit='finding:'+f.id; render(); $('task-form')?.elements.topic.focus();}));
       p.append(card);
     });

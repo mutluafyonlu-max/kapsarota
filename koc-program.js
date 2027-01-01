@@ -659,7 +659,7 @@ function draw(a,p,tab){
  if(tab===1){
   const rows=a.scores.normalize(s.assessments);
   const x=box(p,`<h3>Ders gelişimi</h3>${rows.map(r=>`<div class="quota"><strong>${E(r.subject)}</strong><span>${r.grade??'—'}/100</span><meter max="100" value="${r.grade??0}"></meter><b>${r.net==null?'—':r.net+' net'}</b></div>`).join('')}<p>${s.findings.filter(t=>a.same(t,s)&&t.closed).length} / ${s.findings.filter(t=>a.same(t,s)).length} hata konusu tekrar edildi.</p>`);
-  for(let f of s.findings.filter(f=>a.same(f,s)))x.append(btn((f.closed?'✓ ':'○ ')+f.subject+' · '+f.topic,()=>{f.closed=!f.closed;a.update('Konu güncellendi.');}));
+  for(let f of s.findings.filter(f=>a.same(f,s)))x.append(btn((f.closed?'✓ Tekrar aç · ':'○ Tekrarı tamamla · ')+f.subject+' · '+f.topic,()=>{f.closed=!f.closed;a.update('Konu güncellendi.');}));
  }
  if(tab===3){
   const x=box(p,'<h3>Renkli haftalık çizelge</h3>');

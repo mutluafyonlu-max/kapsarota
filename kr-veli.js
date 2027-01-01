@@ -286,9 +286,9 @@ function groupPanel(){
  $('group').onclick=safe(async()=>{
   $('group').disabled=true;
   try{
-   await auth();const pair=getGroup()||await makePair();
+   await auth();const existing=getGroup();const pair=existing||await makePair();
    if(!getGroup())localStorage.setItem(groupStore(),JSON.stringify(pair));
-   display(getGroup());recovery.open=true;action.value='save';resetStep();say('✓ Anahtar bu cihazda oluşturuldu. E-postayla kurtarma için şimdi yedekleyin.',true);await refresh();
+   display(getGroup());recovery.open=true;action.value='save';resetStep();say(existing?'✓ Mevcut anahtarınız bu cihazda hazır. E-postayla kurtarma için yedekleyebilirsiniz.':'✓ Anahtarınız oluşturuldu ve bu cihaza kaydedildi. E-postayla kurtarma için şimdi yedekleyin.',true);await refresh();
   }finally{$('group').disabled=false}
  });
  $('copy').onclick=safe(async()=>{
