@@ -280,7 +280,7 @@ function render() {
     box.style.display = 'block';
     box.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">'
       + '<strong style="font-size:15.5px;color:#481332">👤 ' + r.kod + ' (' + r.sinif + ' · No: ' + r.no + ') — Durum &amp; Yapılması Gerekenler</strong>'
-      + '<div style="display:flex;gap:6px"><button type="button" id="btnStuSingleDoc" class="btn btn-p" style="padding:5px 11px;font-size:12px">📄 Bireysel Plan İndir (.doc)</button>'
+      + '<div style="display:flex;gap:6px"><button type="button" id="btnStuSingleDoc" class="btn btn-p" style="padding:5px 11px;font-size:12px">📄 Bireysel Plan İndir (Word uyumlu)</button>'
       + '<button type="button" onclick="document.getElementById(\'stuDetailCard\').style.display=\'none\'" class="btn btn-s" style="padding:5px 10px;font-size:12px">Kapat</button></div></div>'
       + '<div style="font-size:13px;margin-bottom:8px"><strong>Risk Düzeyi:</strong> ' + lvlLbl[r.lvl][0] + ' &nbsp;|&nbsp; <strong>Önerilen Görüşme Sıklığı:</strong> ' + r.freq + '</div>'
       + '<div style="font-size:13px"><strong>✅ Yapılması Gerekenler (Adım Adım PDR Eylem Planı):</strong><ul style="margin:5px 0 0;padding-left:18px;display:grid;gap:4px">' + codeDetails + '</ul></div>';
