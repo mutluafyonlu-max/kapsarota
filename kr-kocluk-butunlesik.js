@@ -73,7 +73,7 @@
             ['5/A','5/B','6/A','6/B','7/A','7/B','8/A','8/B','8/C','9/A','9/B','10/A','10/B','11/A','11/B','12/A','12/B'].map(function (c) { return '<option value="' + c + '"' + (c === '8/A' ? ' selected' : '') + '>Şube: ' + c + '</option>'; }).join('') +
           '</select>' +
           '<select id="kbTrack" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
-            ['LGS (8. Sınıf)','YKS (12. Sınıf)','5. Sınıf Ara Kademe','6. Sınıf Ara Kademe','7. Sınıf Ara Kademe','9. Sınıf Ara Kademe','10. Sınıf Ara Kademe','11. Sınıf Ara Kademe','KPSS'].map(function (t) { return '<option value="' + t + '">' + t + '</option>'; }).join('') +
+            ['LGS (8. Sınıf)','5–11. Sınıf · Okul Başarısı & Bursluluk (İOKBS)','YKS (12. Sınıf)','5. Sınıf Ara Kademe','6. Sınıf Ara Kademe','7. Sınıf Ara Kademe','9. Sınıf Ara Kademe','10. Sınıf Ara Kademe','11. Sınıf Ara Kademe','KPSS'].map(function (t) { return '<option value="' + t + '">' + t + '</option>'; }).join('') +
           '</select>' +
           '<label>Öğretmen önerisi (dk)<input type="number" id="kbMinutes" min="5" max="90" value="25"></label>'+
           '<label>Dikkat süresi (dk)<input type="number" id="kbFocus" min="5" max="90" placeholder="Gözlenen süre"></label>'+
@@ -676,6 +676,19 @@
         '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px;">' +
           '<strong>Haftalık Öncelikli Dağılım:</strong> Pazartesi–Cuma her gün okul dersleri aynı gün tekrar + <strong>' + focus.map(function (x) { return esc(x.subject); }).join(', ') + '</strong> ağırlıklı ' + blockMin + ' dk soru/telafi bloğu; Cumartesi genel deneme; Pazar hata defteri &amp; eksik konu telafisi.' +
         '</div>' +
+        (track.indexOf('LGS') !== -1
+          ? '<div style="background:#fdfaf6;border:1px solid #e2d5c3;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12px;line-height:1.5;">' +
+              '<strong style="color:#481332;display:block;margin-bottom:4px;">🏫 Afyonkarahisar &amp; Sandıklı Lise Hedef Bilgilendirmesi (LGS &amp; OBP)</strong>' +
+              '<div><strong>• Afyonkarahisar Merkez Nitelikli (LGS Sınavlı):</strong> Süleyman Demirel Fen Lisesi, Afyon Lisesi, Kocatepe Anadolu Lisesi, Kamil Miras Anadolu Lisesi, Afyonkarahisar Sosyal Bilimler Lisesi, Gazi MTAL (Proje).</div>' +
+              '<div><strong>• Sandıklı Nitelikli (LGS Sınavlı):</strong> Sandıklı Türk Telekom Fen Lisesi, Sandıklı Yunus Emre Anadolu Lisesi <em>(sınavlı kontenjanlar güncel MEB kılavuzundan teyit edilir)</em>.</div>' +
+              '<div><strong>• Sandıklı OBP (Sınavsız / Yerel Yerleştirme):</strong> Sandıklı Anadolu Lisesi, Sandıklı Barbaros Anadolu Lisesi, Sandıklı Zübeyde Hanım MTAL, Sandıklı Özçınar MTAL, Sandıklı Şehit Ahmet Yumak AİHL.</div>' +
+            '</div>'
+          : (track.indexOf('Bursluluk') !== -1 || track.indexOf('Ara Kademe') !== -1
+            ? '<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12px;line-height:1.5;color:#1e3a8a;">' +
+                '<strong style="display:block;margin-bottom:4px;">🏆 Ara Sınıflar · Okul Başarısı (OBP) &amp; Bursluluk (İOKBS) Hedef Notu</strong>' +
+                'Yazılı notlarını 85+ bandında tutarak OBP’ni güçlendir; hafta sonu 1 adet İOKBS (80 soru / 100 dk) tarzı deneme çözerek bursluluk sınavına düzenli hazırlan.' +
+              '</div>'
+            : '')) +
         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;font-size:12.5px;">' +
           '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;"><strong style="color:#481332;">🎓 ' + esc(code) + ' İçin Kişiye Özel Öğrenci Yol Göstericisi</strong><ul style="margin:6px 0 0;padding-left:18px;">' + stuTips + '</ul></div>' +
           '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;"><strong style="color:#481332;">👨‍👩‍👧 Veliye Özel Destek Rehberi</strong><ul style="margin:6px 0 0;padding-left:18px;">' + parTips + '</ul></div>' +
