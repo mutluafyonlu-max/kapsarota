@@ -259,12 +259,17 @@ with zipfile.ZipFile(sys.argv[1]) as z:
            return [document.documentElement.scrollWidth, outside.slice(0,5).map(x=>x.tagName+'#'+x.id+'.'+String(x.className).slice(0,30)),Array.from(document.querySelectorAll('button,select')).filter(x=>x.offsetHeight>0&&x.offsetHeight<32).length];
          });
          console.log('KR_VIEW',path,width,JSON.stringify(stats));
+         if(path==='profesyonel-egitim-koclugu.html'&&await p.locator('#kpSinavTur').isVisible()){
+           const rect=await p.locator('#kpSinavTur').boundingBox();
+           assert.ok(rect.x+rect.width<=width+2,'Sınav seçicisi ekrana sığmalı');
+         }
          if(stats[0]>width+2)failures.push([path,width,stats[0]]);
        }
        await p.close();
      }
      await audit.close();
      console.log('KR_OVERFLOW',JSON.stringify(failures));
+     assert.deepEqual(failures,[],'Mobile or tablet horizontal overflow');
    }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

@@ -35,12 +35,18 @@ if shelf.exists():
             clean=html.unescape(title[1]).replace('KapsaRota','').strip(' |–-·:')
             labels[name]=' '.join(clean.split())[:85]
         if 'kr-shelf.js?' not in content:
-            content=re.sub(r'</head>', '<script defer src="kr-shelf.js?v=2"></script></head>',content,count=1,flags=re.I)
+            content=re.sub(r'(<meta\b[^>]*charset[^>]*>)',r'\1<script defer src="kr-shelf.js?v=2"></script>',content,count=1,flags=re.I) if '</head>' not in content.lower() else re.sub(r'</head>', '<script defer src="kr-shelf.js?v=2"></script></head>',content,count=1,flags=re.I)
             dest.write_text(content,encoding='utf8')
     shelf.write_text(source.replace('/*KR_LABELS*/{}',json.dumps(labels,ensure_ascii=False)),encoding='utf8')
 
     for page in root.glob('*.html'):
         old=page.read_text(encoding='utf8')
         new=re.sub(r'kr-auto-sync\.js(?:\?v=\d+)?(?=["\x27])','kr-auto-sync.js?v=4',old).replace('kr-shelf.js?v=1','kr-shelf.js?v=2')
+        if (page.name in pages or page.name in {'index.html','panel.html','yonetici-paneli.html','veli-giris.html'}) and 'kr-layout.css' not in new:
+            css='<link rel="stylesheet" href="kr-layout.css?v=1">'
+            if '</head>' in new.lower():
+                new=re.sub(r'</head>',css+'</head>',new,count=1,flags=re.I)
+            else:
+                new=re.sub(r'(<meta\b[^>]*charset[^>]*>)',lambda m:m[1]+css,new,count=1,flags=re.I)
         if new!=old:
             page.write_text(new,encoding='utf8')

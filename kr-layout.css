@@ -1,0 +1,26 @@
+/* Shared screen controls. Preserve document print styles and exam diagrams. */
+@media screen {
+  :where(main,section,article,aside,fieldset,.card,.grid,.row,.fields,.form-grid,.actions,.toolbar)>:where(div,section,label,article,fieldset,details){min-inline-size:0}
+  :where(h1,h2,h3,summary,label,.btn){overflow-wrap:anywhere}
+  :where(input:not([type=checkbox],[type=radio]),textarea,select){max-inline-size:100%;box-sizing:border-box}
+  :where(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #08786e!important;outline-offset:3px;box-shadow:0 0 0 3px white}
+  :where(button,summary,select,.btn){touch-action:manipulation}
+  :where(section,h1,h2,h3,details)[id]{scroll-margin-top:88px}
+}
+@media screen and (max-width:1024px){
+  body :is(.actions,.toolbar,.mini-actions,.deskFlex,.form-grid,.fields,.ksRow) :is(button,.btn,select),body button:is(.btn,.mini-btn,.gbtn){min-height:44px;max-width:100%;white-space:normal;line-height:1.35}
+  body :is(.actions,.toolbar,.mini-actions){flex-wrap:wrap;row-gap:8px}
+  body :is(.fields,.form-grid,.field) :is(select,textarea,input:not([type=checkbox],[type=radio])){font-size:16px;min-height:44px}
+  body details>summary{cursor:pointer;line-height:1.5;padding-block:10px}
+  body #krShelf .ksGrid button{min-width:44px}
+}
+
+@media screen and (max-width:1024px){
+ body #kpSinavTur{width:100%;min-width:0;max-width:100%;min-height:44px;font-size:16px;box-sizing:border-box}
+ body #kpTab-puan,body #kpTab-puan>div{min-width:0;max-width:100%;box-sizing:border-box}
+ body .a4-preview{max-width:100%;overflow-x:auto;box-sizing:border-box}
+ body :is(button.subj-chip,button.kbtn,button.sc-btn,#topicContainer button,#krDaily a){min-height:44px;white-space:normal}
+ body button.sc-btn{min-width:38px}
+ body #roleButtons button{min-height:44px;white-space:normal}
+ body :is(#deskFilters,#krBepTracker,#krBepSchoolHub,.smart-panel) button{min-height:42px}
+}
