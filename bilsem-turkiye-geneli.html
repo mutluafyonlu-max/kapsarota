@@ -204,7 +204,12 @@
         <div>
           <span class="q-cat">KapsaRota Türkiye Geneli BİLSEM Karnesi</span>
           <h2 id="res-title" style="margin:6px 0 4px">Sonuç Karnesi</h2>
-          <p id="res-sub" style="margin:0;color:var(--muted)"></p>
+          <p id="res-sub" style="margin:0;color:var(--muted)"></p><details class="no-print" style="margin:12px 0;text-align:left"><summary style="cursor:pointer;padding:10px">Gelişimimi takip et</summary>
+<p>Bu tarayıcıyı kullananlar kayıtları görebilir. Kendine ayrı bir defter seç.</p>
+<label>Defter <select id="scoreSlot"><option value="">Seç</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<button type="button" class="btn btn-ghost" id="scoreStore">Sonucu kaydet</button>
+<button type="button" class="btn btn-ghost" id="scoreDelete">Bu grubu sil</button>
+<div id="scoreLog" role="status"></div></details>
         </div>
         <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-primary" type="button" onclick="window.print()">🖨️ A4 PDF / Yazdır</button>
@@ -828,6 +833,42 @@
     const clue=n=>qs[n-1].hint||clues[qs[n-1].cat]||'Önce değişen ve aynı kalan parçaları ayır.';
     return '1. gün · '+a.cat+' · '+first+'. soruyu süre tutmadan dene. '+clue(first)+'\n2. gün · '+(next===first?'Aynı soruyu bu kez ipucunu kapatarak çöz. Kuralı bir yakınına anlat.':b.cat+' · '+next+'. soruyu yeniden çöz. '+clue(next))+'\n3. gün · '+[...new Set([first,next])].join(' ve ')+'. '+(first===next?'soruyu':'soruları')+' yardım almadan çöz. Hangi adım kolaylaştı?\nVeliye öneri · Cevabı söylemeden önce “İlk hangi ayrıntıyı fark ettin?” diye sorun. Çocuğunuzun yöntemini dinleyin.';
   }
+  function showPersonal(g,n,d,practice,correct){
+    const slot=$('scoreSlot'),save=$('scoreStore'),del=$('scoreDelete'),box=$('scoreLog');
+    const at=Date.now(),prefix='kr.local.bilsem.results.'+[g,n,d,practice?'practice':'weekly'].join('.')+'.';
+    slot.value='';
+    let saved=false;
+    function draw(action){
+      save.disabled=saved||!slot.value;del.disabled=true;
+      box.replaceChildren();
+      if(!slot.value)return;
+      const key=prefix+slot.value;
+      try{
+        const rows=JSON.parse(localStorage.getItem(key)||'[]');
+        if(!Array.isArray(rows)||rows.some(x=>!Number.isInteger(x?.correct)||x.correct<0||x.correct>n||!Number.isFinite(x.at)))throw Error();
+        if(action==='save'&&!saved){
+          rows.unshift({at,correct});rows.splice(20);
+          localStorage.setItem(key,JSON.stringify(rows));
+          saved=save.disabled=true;
+        }
+        if(action==='delete'&&confirm('Seçili defterde bu sınıf, uzunluk, zorluk ve deneme türünün geçmişi silinsin mi?')){
+          localStorage.removeItem(key);rows.length=0;
+        }
+        del.disabled=!rows.length;
+        const label=document.createElement('p');
+        label.textContent=g+'. sınıf · '+n+' soru · '+({karma:'Dengeli',kolay:'Kolay',zor:'Zor'})[d]+' · '+(practice?'Alıştırma':'Haftalık')+' · '+rows.length+' kayıt';
+        box.append(label);
+        const prev=rows.find(x=>x.at!==at);
+        if(prev)box.append('Bu deneme · '+(correct===prev.correct?'Aynı doğru sayısı':Math.abs(correct-prev.correct)+' doğru '+(correct>prev.correct?'fazla':'az'))+' (önceki kayda göre)');
+        for(const x of rows.slice(0,5)){
+          const line=document.createElement('div'),bar=document.createElement('progress');
+          bar.max=n;bar.value=x.correct;bar.style.maxWidth='100%';bar.setAttribute('aria-label','Doğru sayısı');
+          line.append(new Date(x.at).toLocaleDateString('tr-TR')+' · '+x.correct+'/'+n+' ',bar);box.append(line);
+        }
+      }catch{box.textContent='Defter açılamadı veya değişiklik kaydedilemedi.'}
+    }
+    slot.onchange=()=>draw();save.onclick=()=>draw('save');del.onclick=()=>draw('delete');draw();
+  }
   async function finishExam(auto = false) {
     const emptyCnt = answers.filter(x => x === -1).length;
     if (!auto && emptyCnt > 0 && !confirm(`${emptyCnt} soru henüz boş. Sınavı bitirip karneni görmek istiyor musun?`)) return;
@@ -847,6 +888,7 @@
     $('res-title').textContent = `${activeNick} · ${activeGrade}. Sınıf Sonuç Karnesi`;
     $('res-sub').textContent = `${activeCity} · Türkiye Geneli Online BİLSEM Denemesi · ${practice?"Alıştırma":examCode.slice(0,10)+" haftası"}`;
     $('k-cor').textContent = `${correct}D · ${wrong}Y · ${blank}B`;
+    showPersonal(activeGrade,total,selectedDiff,practice,correct);
     $('k-score').textContent = `${score} / 100`;
     $('k-time').textContent = fmtTime(durSec);
     $('krRanks').textContent='Sıralama bilgileri bekleniyor…';

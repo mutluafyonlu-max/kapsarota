@@ -133,7 +133,11 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 
   <!-- OKUL BEP ÖĞRENCİ TAKİP & 6 AŞAMALI SÜREÇ MERKEZİ -->
   <p class="note">Örnek listelerde gerçek ad, kimlik, sağlık verisi veya gerçek sınıf listesi kullanmayın. Bir kişiye bağlanabilen kod anonim sayılmaz.</p>
-  <section class="no-print" id="krBepTracker" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px;margin-bottom:16px;">
+  <nav id="guidePlan" class="no-print" aria-label="Belge hazırlama adımları">
+<strong id="guideStatus" role="status">Plan hazırlama</strong>
+<div><a href="#bepBasla">1. Programı seç</a><a href="#step2Title">2. Ölçüm ve hedef</a><a href="#krQuality">3. Planı kontrol et</a><a href="#buildBepBtn" id="guideEnd">4. Belgeyi oluştur</a></div></nav>
+<style>#guidePlan{padding:16px;border:1px solid #e5d3de;border-radius:16px;margin-bottom:18px;color:#51213e;background:#fff;scroll-margin-top:100px}#guidePlan div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#guidePlan a{background:#f7f3f6;padding:12px;color:#542341;border-radius:10px;text-decoration:none;font-weight:600}#guidePlan a[aria-current]{background:#76204a;color:white}#step2Title,#krQuality,#buildBepBtn,#resultSec{scroll-margin-top:110px}</style>
+<section class="no-print" id="krBepTracker" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px;margin-bottom:16px;">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
       <div>
         <div class="eyebrow" style="color:#781c50;margin-bottom:2px;">Okul BEP Takip &amp; Hatırlatma Merkezi (KVKK · Yerel Kayıt)</div>
@@ -1032,5 +1036,21 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 <script defer src="kr-bep-tek-dosya.js"></script>
   <script defer src="kr-bep-kalite-ve-karne.js?v=20261230-quality"></script>
   <script defer src="kr-cro-kopru.js?v=20261228c"></script>
-</body>
+<script>
+(()=>{
+ const get=id=>document.getElementById(id), links=get('guidePlan').querySelectorAll('a');
+ function update(){
+   const [done,total,targets]=(get('bepProgress').textContent.match(/\d+/g)||[]).map(Number);
+   const ready=!get('resultSec').hidden;
+   get('guideStatus').textContent=get('bepType').value+' · '+(ready?'Taslak hazır. Belgeyi gözden geçirin.':total?done+'/'+total+' ölçüm · '+(targets||0)+' hedef':'Önce sınıfı ve ders alanını seçin.');
+   const step=ready?3:targets?2:total?1:0;
+   links.forEach((a,i)=>i===step?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));
+   links[3].href=ready?'#resultSec':'#buildBepBtn';links[3].textContent=ready?'4. Taslağı incele':'4. Belgeyi oluştur';
+ }
+ const watch=new MutationObserver(update);
+ watch.observe(get('bepProgress'),{childList:true,subtree:true,characterData:true});
+ watch.observe(get('resultSec'),{attributes:true,attributeFilter:['hidden']});
+ get('bepType').addEventListener('change',update);update();
+})();
+</script></body>
 </html>

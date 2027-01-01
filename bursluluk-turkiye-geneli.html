@@ -1157,6 +1157,17 @@
       try{list=records(g)}catch{node(host,'p','Bu tarayıcıda kayıtlar okunamadı.');return}
       node(host,'h3',g+'. sınıf · Haftalık gelişim');
       if(!list.length){node(host,'p','Henüz kayıt yok. Denemeden sonra “Defterime kaydet” seçeneğini kullanabilirsin.');return}
+      const last=list[0], form=last.form||'A';
+      const same=list.filter(x=>(x.form||'A')===form&&x.d===last.d&&x.p.length===last.p.length).slice(0,5);
+      const trend=node(host,'div','');
+      trend.style.cssText='background:#f4f8fa;color:#203745;border-radius:12px;padding:14px;margin:10px 0';
+      node(trend,'strong','Son kayıt · '+form+' kitapçığı · '+last.p.length+' soru · '+last.d);
+      const change=last.correct-(same[1]?.correct||0);
+      node(trend,'p',same.length===1?'Karşılaştırma için aynı türde bir deneme daha kaydet.':change===0?'Doğru sayın önceki denemeyle aynı.':'Önceki denemeye göre '+Math.abs(change)+' doğru '+(change>0?'fazla.':'az.'));
+      for(const x of same){
+        const line=node(trend,'div',new Date(x.at).toLocaleDateString('tr-TR')+' · '+x.correct+'/'+x.p.length+' ');
+        const bar=node(line,'progress','');bar.max=x.p.length;bar.value=x.correct;bar.style.maxWidth='100%';bar.setAttribute('aria-label','Doğru sayısı');
+      }
       const now=Date.now();
       for(const [label,offset] of [['Son 7 gün',0],['Önceki 7 gün',7]]){
         const items=list.filter(x=>now-x.at>=offset*86400000&&now-x.at<(offset+7)*86400000);

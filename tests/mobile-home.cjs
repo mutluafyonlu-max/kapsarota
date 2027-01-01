@@ -101,6 +101,17 @@ const server=http.createServer((req,res)=>{
    await page.locator('#planOptions summary').evaluate(n=>n.click());
    assert.ok(await page.locator('#cCoach').isVisible());
    console.log('KR_PLAN_MOBILE PASS');
+   await visit('bursluluk-turkiye-geneli.html');
+   await page.evaluate(()=>{
+     const g=document.getElementById('stGrade').value;
+     localStorage.setItem('kr.iokbs.v1.'+g,JSON.stringify([['A',14],['B',19],['A',11]].map(([form,correct],i)=>({at:Date.now()-i*60000,d:'orta',form,correct,p:Array(20).fill(0)}))));
+     document.getElementById('studyOpen').open=true;
+   });
+   await page.waitForFunction(()=>document.querySelector('#studyLog').textContent.includes('3 doğru fazla'),null,{timeout:6000});
+   await visit('otomatik-bep-olusturucu.html');
+   assert.equal(await page.locator('#guidePlan a').count(),4);
+   await visit('panel.html');
+   assert.equal(await page.locator('#resumeGrid a').count(),3);
    await context.close();
  }
  for(const old of [true,false]){

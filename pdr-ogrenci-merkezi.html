@@ -447,6 +447,7 @@
 <section id="krDesk" class="no-print" aria-labelledby="deskTitle">
 <div class="deskFlex"><div><h2 id="deskTitle">Günlük iş merkezim</h2><small id="deskDate"></small></div>
 <button type="button" class="btn sm sec" id="deskRefresh">Listeyi yenile</button></div>
+<div class="deskFlex" style="margin-top:14px;padding:14px;background:#eff8f6;border-radius:12px"><strong id="dailySummary"></strong><label><input type="checkbox" id="singleJob"> Yalnızca ilk işi göster</label></div>
 <p id="deskStats"></p>
 <details><summary>Sınıf ihtiyaçları ve dönem raporu</summary>
 <div class="deskFlex"><label>Başlangıç <input type="date" id="termFrom"></label><label>Bitiş <input type="date" id="termTo"></label></div>
@@ -1190,9 +1191,13 @@ function deskRender(){
  b.append(n,label);b.setAttribute('aria-pressed',String(deskGroup===id));b.onclick=()=>{deskGroup=id;deskLimit=10;deskRender()};$('deskFilters').append(b);
  }
  const rows=filtered.filter(x=>match(x,deskGroup));
+ const focus=$('singleJob').checked;
+ $('singleJob').onchange=()=>deskRender();
+ $('dailySummary').textContent='Seçili tür · '+filtered.filter(x=>x.group==='late').length+' gecikmiş · '+filtered.filter(x=>x.group==='now').length+' bugün · '+filtered.filter(x=>x.group==='soon').length+' yaklaşan';
+ if(focus&&rows.length>1)$('deskCount').setAttribute('aria-label','İlk iş gösteriliyor. Tümü için işareti kaldırın.');else $('deskCount').removeAttribute('aria-label');
  $('deskCount').textContent=groups.find(x=>x[0]===deskGroup)[1]+' · '+(rows.length?rows.length+' iş':'Bu seçimde kayıtlı iş yok.')+(deskGroup==='soon'?' · '+prettyDay(end)+' dahil':'');
  host.replaceChildren();
- for(const x of rows.slice(0,deskLimit)){
+ for(const x of rows.slice(0,focus?1:deskLimit)){
  const card=document.createElement('article'),box=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small'),btn=document.createElement('button');
  card.className='deskFlex';btn.type='button';btn.className='btn sm sec';
  const bep=x.kind==='BEP';
@@ -1212,7 +1217,8 @@ function deskRender(){
  if(x.kind==='Tedbir raporu'){const a=document.createElement('a');a.href='danismanlik-tedbiri-formlari.html';a.textContent='Formları aç';card.append(a)}
  host.append(card);
  }
- $('deskMore').hidden=rows.length<=deskLimit;$('deskMore').style.display=rows.length<=deskLimit?'none':'';
+ if(focus&&rows.length>1)$('deskCount').textContent+=' · İlk iş gösteriliyor.';
+ $('deskMore').hidden=focus||rows.length<=deskLimit;$('deskMore').style.display=focus||rows.length<=deskLimit?'none':'';
 }
 $('deskKind').onchange=()=>{deskLimit=10;deskRender()};
 $('deskCodes').onchange=deskRender;$('deskRefresh').onclick=async()=>{appState=await Store.load();renderAll()};

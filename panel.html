@@ -32,7 +32,9 @@ header .account-tools{gap:8px}.account-tools .pill{white-space:nowrap}.profile-b
 <strong id="krSyncStatus" role="status">Kapalı · Parolayı girerek başlatın.</strong>
 <div id="krSyncConflict" hidden><p>Farklı sürümler otomatik birleştirilmedi. Seçiminiz çakışan modüllerin tüm dosyası için geçerlidir. Önce yedek indirin.</p><button type="button" id="krSyncLocal">Cihazı kullan</button> <button type="button" id="krSyncRemote">Bulutu kullan</button></div>
 <details><summary>Şifreli yedek ve geri yükleme</summary><button type="button" id="krSyncBackup">Cihaz yedeğini indir</button><label>Aynı hesaba ait eşitleme yedeği<input id="krSyncImport" type="file" accept=".json"></label></details>
-</section><details class="section" id="memberDocs" hidden style="margin-bottom:18px"><summary style="cursor:pointer;font-weight:700">İçerik kütüphanesi</summary><p class="muted">Erişiminize açık son 100 yayını görmek için bölümü açın. Panel açılışları ve indirmeler günlük toplam olarak sayılır.</p><div id="docRows" aria-live="polite"></div></details><section class="section student-workspace" id="ogrenci-merkezi" aria-labelledby="studentWorkspaceTitle" tabindex="-1" style="margin:0 0 20px;scroll-margin-top:16px">
+</section><details class="section" id="memberDocs" hidden style="margin-bottom:18px"><summary style="cursor:pointer;font-weight:700">İçerik kütüphanesi</summary><p class="muted">Erişiminize açık son 100 yayını görmek için bölümü açın. Panel açılışları ve indirmeler günlük toplam olarak sayılır.</p><div id="docRows" aria-live="polite"></div></details><section class="section card" id="resumeWork" style="margin-bottom:18px">
+<h2>Çalışmalarıma dön</h2><p>Bu tarayıcıdaki taslaklar gösterilir. Diğer cihazdaki kayıtlar için önce eşitleyin.</p>
+<div class="grid" id="resumeGrid"></div></section><section class="section student-workspace" id="ogrenci-merkezi" aria-labelledby="studentWorkspaceTitle" tabindex="-1" style="margin:0 0 20px;scroll-margin-top:16px">
   <div class="row"><h2 id="studentWorkspaceTitle">Öğrenci Çalışma Merkezi</h2><span class="pill">Üye paneli · Hızlı geçiş</span></div>
   <p class="muted">Arşive, 360° öğrenci dosyalarına ve koçluğa buradan geçin. Her araç kendi kayıt alanını kullanır.</p>
   <div class="grid">
@@ -175,5 +177,31 @@ const NOTICE_VERSION='2026-11-30-v1';
 async function refreshNoticeLog(user,generation){if(generation!==authGeneration||verifiedUid!==user.id)return;const msg=$('noticeLogStatus');msg.textContent='Kayıt kontrol ediliyor…';$('noticeAck').disabled=true;try{const {data,error}=await client.from('kapsarota_notice_receipts_v1').select('seen_at').eq('user_id',user.id).eq('version',NOTICE_VERSION).maybeSingle();if(generation!==authGeneration)return;if(error)throw error;if(data){msg.textContent='Bilgilendirme kaydı: '+new Date(data.seen_at).toLocaleString('tr-TR');return;}if(user.user_metadata?.kr_notice_seen_v20261130===true){await recordNotice(user.id,generation);return;}msg.textContent='Bu sürüm için henüz bildirim kaydı yok.';}catch{if(generation===authGeneration)msg.textContent='Bilgilendirme kaydı kontrol edilemedi. Tekrar deneyin.';}finally{if(generation===authGeneration)$('noticeAck').disabled=false;}}
 async function recordNotice(uid,generation){if(!uid||uid!==verifiedUid||generation!==authGeneration)return;const msg=$('noticeLogStatus');$('noticeAck').disabled=true;try{const {data,error}=await client.rpc('kapsarota_notice_ack_v1');if(error)throw error;if(generation===authGeneration&&verifiedUid===uid)msg.textContent='Bilgilendirme kaydı: '+new Date(data).toLocaleString('tr-TR');}catch{if(generation===authGeneration)msg.textContent='Kayıt başarısız. Tekrar deneyin.';}finally{if(generation===authGeneration)$('noticeAck').disabled=false;}}
 $('noticeAck').onclick=()=>recordNotice(verifiedUid,authGeneration);
-</script><script src="kr-activity-log.js"></script><script>if(window.KRActivityLog)window.KRActivityLog.mountBar('main, body', 5);</script></body></html>
+</script><script src="kr-activity-log.js"></script><script>if(window.KRActivityLog)window.KRActivityLog.mountBar('main, body', 5);</script><script>
+(()=>{
+ const grid=document.getElementById('resumeGrid');
+ function refresh(){
+   grid.replaceChildren();
+   function item(title,href,desc){
+     const link=document.createElement('a'),name=document.createElement('strong'),note=document.createElement('p');
+     link.className='card';link.href=href;name.textContent=title;note.textContent=desc;
+     link.append(name,note);grid.append(link);return link;
+   }
+   item('Bugünkü işlerim','pdr-ogrenci-merkezi.html#krDesk','Geciken işleri ve yaklaşan görüşmeleri kontrol et.');
+   const bep=item('BEP ve ZEP','otomatik-bep-olusturucu.html#guidePlan','Belge hazırlama adımlarını aç.');
+   const plan=item('Haftalık plan','calisma-programi-olustur.html#plan-motoru','Öğrenci seç veya bağımsız taslağı aç.');
+   try{
+     const draft=JSON.parse(localStorage.getItem('kapsarota_bep_draft_v1')||'null');
+     if(draft?.fields&&Array.isArray(draft.scores)&&Array.isArray(draft.selectedTargets)){
+       const count=draft.scores.filter(Boolean).length;
+       bep.lastChild.textContent=(draft.fields.bepType==='ZEP'?'ZEP':'BEP')+' taslağı · '+count+' ölçüm · '+draft.selectedTargets.filter(Boolean).length+' hedef';
+     }
+     const scope=sessionStorage.getItem('kr.plan.code');
+     if(localStorage.getItem(scope?'kr_study_v2_plan:'+scope:'kapsarota_calisma_plani_v2'))plan.lastChild.textContent='Kayıtlı planı aç ve düzenle.';
+   }catch{}
+ }
+ refresh();window.addEventListener('pageshow',refresh);window.addEventListener('storage',refresh);
+ new MutationObserver(refresh).observe(document.getElementById('krSyncStatus'),{childList:true});
+})();
+</script></body></html>
 
