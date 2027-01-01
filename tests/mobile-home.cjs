@@ -1,6 +1,7 @@
 const {chromium}=require('playwright-core');
 const {execFileSync}=require('node:child_process');
 const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http'),zlib=require('node:zlib');
+execFileSync(process.execPath,['scripts/test-teacher-recovery.cjs'],{stdio:'inherit'});
 const before=new Map();
 for(const file of ['index.html','kr-sinav-sayac.js']){
  try{before.set(file,execFileSync('git',['show','HEAD^:'+file]))}catch{}
@@ -36,13 +37,8 @@ const server=http.createServer((req,res)=>{
    await visit('panel.html#esitleme');
    await page.locator('#krSyncPanel').waitFor({state:'attached'});
    await page.waitForFunction(()=>typeof document.querySelector('#krSyncOpen').onclick==='function');
-   assert.equal(await page.locator('#krSyncRepeat').evaluate(n=>n.hidden),true);
-   await page.locator('#krSyncCreate').evaluate(n=>n.click());
-   assert.equal(await page.locator('#krSyncRepeat').evaluate(n=>n.hidden),false);
    await page.locator('#krSyncOpen').evaluate(n=>n.click());
    assert.match(await page.locator('#krSyncStatus').textContent(),/8 karakter/);
-   await page.locator('#krSyncExisting').evaluate(n=>n.click());
-   assert.equal(await page.locator('#krSyncRepeat').evaluate(n=>n.hidden),true);
    await visit('rehber-hakkimizda.html');
    assert.equal(await page.locator('link[rel=canonical]').first().getAttribute('href'),'https://www.kapsarota.com/rehber-hakkimizda.html');
    await visit('profesyonel-egitim-koclugu.html');

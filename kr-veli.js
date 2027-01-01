@@ -177,7 +177,7 @@ async function derive(priv,pub){
 }
 function groupPanel(){
  const panel=document.createElement('section');
- panel.innerHTML='<h3>Sınıf için tek bağlantı</h3><p>Aynı bağlantıyı tüm velilere gönderin. Veli giriş yapmadan formu doldurur. Bağlantı iletilirse başka kişiler de kayıt gönderebilir. Planınıza aktarmadan önce öğrenciyi doğrulayın.</p><button id="v-group">Grup bağlantısı oluştur</button><input hidden readonly id="v-groupurl" aria-label="Grup bağlantısı"><button hidden id="v-copy">Grup bağlantısını kopyala</button><button hidden id="v-backup">Öğretmen anahtarını yedekle</button><details><summary>Başka cihazda kayıtları aç</summary><p>Özel anahtarınızı sadece kendi cihazınıza yükleyin. Yedek dosyasını velilere göndermeyin.</p><input type="file" id="v-restore" accept=".json"></details><p>Özel anahtar bu tarayıcıda saklanır. Tarayıcı verilerini silmeden önce yedekleyin. Anahtar olmadan sonuçları okuyamazsınız.</p>';
+ panel.innerHTML='<h3>Sınıf için tek bağlantı</h3><p>Aynı bağlantıyı tüm velilere gönderin. Veli giriş yapmadan formu doldurur. Bağlantı iletilirse başka kişiler de kayıt gönderebilir. Planınıza aktarmadan önce öğrenciyi doğrulayın.</p><button id="v-group">Grup bağlantısı oluştur</button><input hidden readonly id="v-groupurl" aria-label="Grup bağlantısı"><button hidden id="v-copy">Grup bağlantısını kopyala</button><button hidden id="v-backup">Öğretmen anahtarını yedekle</button><details><summary>Başka cihazda kayıtları aç</summary><p>Özel anahtarınızı sadece kendi cihazınıza yükleyin. Yedek dosyasını velilere göndermeyin.</p><input type="file" id="v-restore" accept=".json"></details><p>Öğretmen anahtarı bu tarayıcıda saklanır. Cihaz değiştirmeden önce yedekleyin.</p>';
  $('body').prepend(panel);
  const joint=document.createElement('section');
  joint.id='v-joint';joint.hidden=true;
@@ -204,29 +204,91 @@ function groupPanel(){
   });
   share.id='v-share';share.hidden=true;$('copy').after(share);
  }
- async function syncGroupKey(){
-  try{
-   const cur=getGroup();
-   const rows=await list('owner','kr-vgroup-key-1');
-   if(cur){
-    if(!rows.some(r=>r.payload?.pair?.pub===cur.pub)){
-     await add(sessionId,{type:'kr-vgroup-key-1',pair:cur});
-    }
-   }else if(rows.length&&rows[0]?.payload?.pair?.pub&&rows[0]?.payload?.pair?.priv){
-    localStorage.setItem(groupStore(),JSON.stringify(rows[0].payload.pair));
-    display(rows[0].payload.pair);
-    await refresh(true);
-   }
-  }catch(_){}
+ const recovery=document.createElement('details');
+ recovery.id='v-key-help';
+ recovery.innerHTML=`<summary style="padding:12px;cursor:pointer;font-weight:700">Anahtarımı unuttum · E-postayla kurtarma</summary>
+ <p>Bu işlem sınıf bağlantısıyla gelen deneme ve yazılı kayıtları içindir. Kişisel davetler ayrı anahtar kullanır.</p>
+ <p>İlk kez kullanıyorsanız anahtarın bulunduğu cihazda yedeklemeyi seçin. Özel anahtar sunucuda şifreli saklanır. Bu yöntemle sunucu yetkilileri yedeğe teknik olarak erişebilir.</p>
+ <p>Yedeğiniz yoksa eski cihazınızı veya indirdiğiniz öğretmen anahtarı dosyasını kullanın.</p>
+ <label>İşlem<select id="v-key-action" style="width:100%;min-height:44px"><option value="restore">Anahtarımı geri yükle</option><option value="save">Bu cihazın anahtarını yedekle</option><option value="remove">Buluttaki anahtar yedeğini sil</option></select></label>
+ <button type="button" id="v-key-send">E-postama kod gönder</button>
+ <div hidden id="v-key-step"><label>E-posta doğrulama kodu<input id="v-key-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" style="width:100%;min-height:44px"></label><button type="button" id="v-key-verify">Kodu doğrula ve uygula</button></div>
+ <p id="v-key-status" role="status" aria-live="polite" style="padding:12px;line-height:1.55;background:#f7f2f6;color:#502040;border-radius:10px">Kod yalnızca hesabınızın doğrulanmış adresine gönderilir. Kimseyle paylaşmayın.</p>`;
+ panel.prepend(recovery);
+ const action=$('key-action'),send=$('key-send'),verify=$('key-verify'),token=$('key-code'),step=$('key-step'),notice=$('key-status');
+ let pending=null,busy=false,nextSend=0;
+ const say=(message,ok=false)=>{notice.textContent=message;notice.style.background=ok?'#e2f6ed':'#f7f2f6';notice.style.color=ok?'#155438':'#502040'};
+ function resetStep(){pending=null;token.value='';step.hidden=true}
+ function lock(v){busy=v;send.disabled=verify.disabled=action.disabled=v}
+ action.onchange=()=>{resetStep();say('İşlemi doğrulamak için yeni bir kod isteyin.')};
+ async function validPair(pair){
+  if(!pair?.priv?.d||!pair.pub)throw Error();
+  const probe=await makePair();
+  if(await derive(probe.priv,pair.pub)!==await derive(pair.priv,probe.pub))throw Error();
  }
- if(getGroup())display(getGroup());
- syncGroupKey();
+ send.onclick=async()=>{
+  if(busy)return;
+  if(Date.now()<nextSend)return say('Yeni kod için '+Math.ceil((nextSend-Date.now())/1000)+' saniye bekleyin.');
+  lock(true);resetStep();
+  try{
+   await auth();const email=user.email,op=action.value;
+   if(!email||user.phone)return say('Bu işlem doğrulanmış, yalnız e-posta ile kullanılan hesaplarda açıktır.');
+   if(op==='save'){
+    if(!getGroup())return say('Anahtar bu cihazda yok. Sınıf bağlantısını oluşturduğunuz cihazdan yedekleyin.');
+    await validPair(getGroup());
+    if(!confirm('Öğretmen anahtarınız sunucuda şifreli saklansın mı?'))return;
+   }
+   say('Kod isteniyor…');
+   const result=await client.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
+   if(result.error)return say(result.error.status===429?'Çok fazla istek var. Bir süre sonra tekrar deneyin.':'Kod gönderilemedi. E-posta ayarlarını ve bağlantınızı kontrol edin.');
+   pending={email,op,id:sessionId,pub:op==='save'?getGroup().pub:null};nextSend=Date.now()+60000;
+   step.hidden=false;token.focus();say('Kod istendi. '+email[0]+'***@'+email.split('@')[1]+' adresinin gelen kutusunu ve spam klasörünü kontrol edin. Yalnız bağlantı geldiyse kod şablonu etkinleştirilmelidir.');
+  }catch{say('İstek tamamlanamadı. Hesabınızı ve yerel anahtarınızı kontrol edin.')}
+  finally{lock(false)}
+ };
+ verify.onclick=async()=>{
+  if(busy||!pending)return;
+  const value=token.value.trim(),req=pending;
+  if(!/^\d{6,10}$/.test(value))return say('E-postadaki sayısal kodu eksiksiz girin.');
+  if(req.op==='remove'&&!confirm('Bulut yedeği silinsin mi? Yerel anahtarınız kalır. Başka kopyanız yoksa eski kayıtlara erişiminizi kaybedebilirsiniz.'))return;
+  lock(true);token.value='';
+  try{
+   say('Kod doğrulanıyor…');
+   await auth();if(user.id!==req.id||user.email!==req.email)throw Error();
+   const result=await client.auth.verifyOtp({email:req.email,token:value,type:'email'});
+   if(result.error||result.data?.session?.user?.id!==req.id)return say('Kod doğrulanamadı. Son kodu kontrol edin veya yeni kod isteyin.');
+   resetStep();await auth();
+   if(user.id!==req.id||user.email!==req.email)throw Error();
+   const backup=req.op==='save'?getGroup():null;
+   if(backup&&backup.pub!==req.pub)throw Error();
+   if(req.op==='save')await validPair(backup);
+   const {data,error:err}=await client.rpc('kr_teacher_recovery_v1',{action_name:req.op,backup});
+   if(err)return say(err.message==='backup_exists'?'Farklı bir yedek var. Üzerine yazılmadı.':'İşlem doğrulanamadı. Yeni kodla tekrar deneyin.');
+   if(req.op==='restore'){
+    if(!data?.pair)return say('Bu hesapta yedek bulunamadı. Eski cihazdan yedekleyin veya dosyanızı yükleyin.');
+    await validPair(data.pair);
+    if(getGroup()&&getGroup().pub!==data.pair.pub)return say('Bu cihazda farklı anahtar var. Korundu. Yedeği ayrı bir tarayıcı profilinde açın.');
+    localStorage.setItem(groupStore(),JSON.stringify(data.pair));
+    if(getGroup()?.pub!==data.pair.pub)throw Error();
+    display(data.pair);
+    say('✓ Öğretmen anahtarı bu cihaza geri yüklendi. Kayıtlar yenileniyor.',true);
+    try{await refresh();say('✓ Anahtar geri yüklendi. Veli kayıtlarını aşağıda kontrol edin.',true)}catch{say('Anahtar geri yüklendi. Kayıtları görmek için Yenile’ye basın.')}
+   }else if(data?.ok)say(req.op==='save'?'✓ Öğretmen anahtarınız yedeklendi. Başka cihazda e-posta koduyla açabilirsiniz.':'✓ Bulut yedeği silindi. Yerel anahtar korundu.',true);
+   else throw Error();
+  }catch{say('İşlem doğrulanamadı. Oturumunuzu ve tarayıcı kayıt izinlerini kontrol edin.')}
+  finally{lock(false)}
+ };
+ if(getGroup())display(getGroup());else recovery.open=true;
+ const shortcut=act('Anahtarımı unuttum',()=>{
+   if(busy)return;recovery.open=true;if(action.value!=='restore'){action.value='restore';resetStep();}recovery.scrollIntoView({block:'center'});send.focus({preventScroll:true});
+ });
+ $('analysis')?.before(shortcut);
  $('group').onclick=safe(async()=>{
   $('group').disabled=true;
   try{
    await auth();const pair=getGroup()||await makePair();
    if(!getGroup())localStorage.setItem(groupStore(),JSON.stringify(pair));
-   display(getGroup());await syncGroupKey();await refresh();
+   display(getGroup());recovery.open=true;action.value='save';resetStep();say('✓ Anahtar bu cihazda oluşturuldu. E-postayla kurtarma için şimdi yedekleyin.',true);await refresh();
   }finally{$('group').disabled=false}
  });
  $('copy').onclick=safe(async()=>{
@@ -802,7 +864,7 @@ async function refresh(automatic=false){
   if(!feed.childElementCount)feed.append(portalNode('p','Görüntülenecek geri bildirim yok.'));
  }
  requestsOnly.onchange=drawInbox;drawInbox();box.prepend(responses);
- classView(entries);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);info((pair?'':'Bu tarayıcıda sınıf anahtarı yok. Sınıf bağlantısıyla gelen kayıtlar kontrol edilemedi. Bağlantıyı oluşturduğunuz cihazı kullanın veya anahtar yedeğinizi geri yükleyin. ')+(legacyError?'Eski davetler alınamadı. ':'')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' öğrenci / davet · '+new Date().toLocaleTimeString('tr-TR'));
+ classView(entries);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);info((pair?'':'Bu tarayıcıda sınıf anahtarı yok. Sınıf bağlantısıyla gelen kayıtlar kontrol edilemedi. Anahtarımı unuttum bölümünden yedeğinizi açın. ')+(legacyError?'Eski davetler alınamadı. ':'')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' öğrenci / davet · '+new Date().toLocaleTimeString('tr-TR'));
  }finally{refreshing=false}
 }
 function invitePanel(){
