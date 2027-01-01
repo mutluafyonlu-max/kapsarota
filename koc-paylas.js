@@ -215,30 +215,42 @@ window.KRShare=(()=>{
  }
  function holiday(panel){
   const base='https://www.kapsarota.com/profesyonel-egitim-koclugu.html?panel=';
-  const area=document.createElement('section');area.className='block';
-  area.innerHTML=`<h3>Ara tatil · Günlük soru takibi</h3>
-  <p>Giriş bağlantısını paylaşın. İlk eşleştirmeyi öğrencinin “Rapor ve karne” sekmesinden yapın.</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap"><a href="${base}ogrenci" target="_blank" rel="noopener">Öğrenci ekranını aç ↗</a><a href="${base}veli" target="_blank" rel="noopener">Veli ekranını aç ↗</a></div>
-  <p><button type="button" class="kcw-primary">Tüm kayıtları getir</button></p>
-  <p role="status"></p><div hidden><label>Öğrenci kodu ara<input type="search" maxlength="40"></label><label>Hafta<select></select></label><label>Bildiren<select><option value="">Öğrenci ve veli</option><option value="ogrenci">Öğrenci</option><option value="veli">Veli</option></select></label></div>
-  <div data-results style="overflow-wrap:anywhere"></div>`;
+  const area=document.createElement('section');area.className='rt';
+  area.innerHTML=`<div class="rline"><div><small>KOÇLUK PRO &nbsp; / &nbsp; ARA TATİL</small><h3>Günlük soru takibi</h3></div>
+  <div class="rtools"><button type="button" class="kcw-primary">Tüm kayıtları getir</button><button type="button" data-demo>Örnek görünüm</button></div></div>
+  <p role="status">Paylaşılan planları ve günlük soru sayılarını buradan takip edebilirsiniz.</p>
+  <div class="rtools"><a href="${base}ogrenci" target="_blank" rel="noopener">Öğrenci ekranını aç ↗</a><a href="${base}veli" target="_blank" rel="noopener">Veli ekranını aç ↗</a></div>
+  <details class="sharebox"><summary>Bağlantıları ve hazır mesajları kopyala</summary></details>
+  <div class="rfilters" hidden><label>Öğrenci kodu<input type="search" placeholder="Kod ara" maxlength="40"></label><label>Hafta<select></select></label><label>Bildiren<select><option value="">Öğrenci ve veli</option><option value="ogrenci">Öğrenci</option><option value="veli">Veli</option></select></label><label>Kayıt durumu<select><option value="">Tümü</option><option value="yes">Giriş var</option><option value="no">Giriş yok</option></select></label></div>
+  <div data-report hidden><div class="rstats"></div><div data-chart></div><div class="rline"><h4>Haftalık planlar</h4><button type="button" data-csv>CSV indir</button></div><div data-results style="overflow-wrap:anywhere"></div></div>`;
   panel.append(area);
-  const btn=area.querySelector('button'),status=area.querySelector('[role=status]'),filters=area.querySelector('[hidden]'),search=area.querySelector('input'),[week,who]=area.querySelectorAll('select'),out=area.querySelector('[data-results]');
-  let plans=[];
+  const el=k=>area.querySelector(k),btn=el('button'),status=el('[role=status]'),filters=el('.rfilters'),search=el('input'),[week,who,state]=area.querySelectorAll('select'),out=el('[data-results]'),report=el('[data-report]'),demo=el('[data-demo]');
+  let plans=[],sample=false,visible=[];
+  const fmt=d=>String(d).split('-').reverse().join('.');
+  const label=p=>p.role==='veli'?'Veli':'Öğrenci';
   function draw(){
-   const codes=new Set(),subsets=plans.filter(p=>(!week.value||week.value===p.payload.week)&&(!who.value||p.role===who.value)&&String(p.payload.code).toUpperCase().includes(search.value.trim().toUpperCase()));
-   const totals={ogrenci:0,veli:0};let entries=0;out.replaceChildren();
-   for(const plan of subsets){
+   const subset=plans.filter(p=>(!week.value||week.value===p.payload.week)&&(!who.value||p.role===who.value)&&String(p.payload.code).toUpperCase().includes(search.value.trim().toUpperCase()));
+   const codes=new Set(subset.map(p=>p.payload.code)),active=new Set(subset.filter(p=>p.rows.length).map(p=>p.payload.code));
+   const totals={ogrenci:0,veli:0},days=Array.from({length:7},()=>[0,0]);
+   for(const p of subset)for(const r of p.rows){
+    const n=r.correct+r.wrong;totals[p.role]+=n;
+    const day=(new Date(r.day+'T12:00:00Z').getUTCDay()+6)%7;if(days[day])days[day][Number(p.role==='veli')]+=n;
+   }
+   el('.rstats').innerHTML=[['Kayıt girilen öğrenci',active.size+' / '+codes.size],['Kayıt beklenen öğrenci',codes.size-active.size],['Öğrenci bildirimi (soru)',totals.ogrenci],['Veli bildirimi (soru)',totals.veli]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+   const peak=Math.max(1,...days.flat());
+   el('[data-chart]').innerHTML='<strong>Günlere göre çözülen sorular</strong><br><small><b style="color:#167866">● Öğrenci</b> &nbsp; <b style="color:#88375a">● Veli</b> · Boşlar hariç · '+(week.value?fmt(week.value)+' haftası':'Tüm haftaların toplamı')+'</small><div class="rbars">'+days.map(([n,m],i)=>'<div><span style="color:#167866">'+n+'</span> / <span style="color:#88375a">'+m+'</span><div style="display:flex;align-items:end;gap:3px"><i style="flex:1;height:'+Math.max(2,n*82/peak)+'px"></i><i style="flex:1;background:#88375a;height:'+Math.max(2,m*82/peak)+'px"></i></div>'+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'][i]+'</div>').join('')+'</div><small>Durum filtresi yalnızca aşağıdaki plan listesini değiştirir.</small>';
+   visible=subset.filter(p=>!state.value||Boolean(p.rows.length)===(state.value==='yes'));
+   out.replaceChildren();if(!visible.length)out.textContent='Bu seçimle eşleşen plan yok.';
+   el('[data-csv]').disabled=!visible.length;
+   for(const plan of visible){
     const {code,track,week:date}=plan.payload,rows=plan.rows;
-    codes.add(code);entries+=rows.length;
-    const n=rows.reduce((sum,r)=>sum+r.correct+r.wrong,0);totals[plan.role]+=n;
+    const n=rows.reduce((sum,r)=>sum+r.correct+r.wrong,0);
     const d=document.createElement('details'),summary=document.createElement('summary');
-    summary.style.cssText='cursor:pointer;padding:13px 0;border-top:1px solid #ddd;font-weight:600';
-    summary.textContent=[code,track,date,plan.role==='veli'?'Veli':'Öğrenci',rows.length?n+' soru':'Giriş yok'].join(' · ');
+    summary.textContent=[code,track,fmt(date),label(plan),rows.length?n+' soru':'Giriş yok'].join(' · ');
     d.append(summary);
     for(const r of rows){
      const line=document.createElement('p');
-     line.textContent=[r.day,r.subject,r.topic,r.correct+' doğru / '+r.wrong+' yanlış / '+r.skipped+' boş',r.note].filter(Boolean).join(' · ');d.append(line);
+     line.textContent=[fmt(r.day),r.subject,r.topic,r.correct+' doğru / '+r.wrong+' yanlış / '+r.skipped+' boş',r.note].filter(Boolean).join(' · ');d.append(line);
     }
     if(plan.role==='ogrenci'&&Array.isArray(plan.payload.tasks)){
      const tasks=plan.payload.tasks,done=tasks.filter(t=>t.done||plan.completed?.includes(t.id));
@@ -246,12 +258,28 @@ window.KRShare=(()=>{
     }
     out.append(d);
    }
-   status.textContent=codes.size+' öğrenci kodu · '+entries+' kayıt · Öğrenci bildirimi '+totals.ogrenci+' soru · Veli bildirimi '+totals.veli+' soru. Boşlar hariç.';
-   if(!plans.length)status.textContent='Henüz bu hesaptan paylaşılan haftalık plan yok.';
   }
+  function show(){
+   week.replaceChildren(new Option('Tüm haftalar',''));
+   for(const date of [...new Set(plans.map(p=>p.payload.week))].sort().reverse())week.add(new Option(fmt(date),date));
+   search.value=who.value=state.value='';report.hidden=filters.hidden=!plans.length;
+   status.textContent=sample?'ÖRNEK VERİ · Bu kayıtlar kurgusaldır ve kaydedilmez.':plans.length?'Kayıtlar yenilendi. Öğrenci ve veli bildirimleri ayrı gösterilir.':'Henüz paylaşım yok. Öğrenci seçip Rapor ve karne bölümünden hesap eşleştirin.';
+   demo.textContent=sample?'Örneği kapat':'Örnek görünüm';if(plans.length)draw();
+  }
+  demo.onclick=()=>{
+   if(sample){sample=false;plans=[];visible=[];show();status.textContent='Hesabınızdaki planlar için Tüm kayıtları getir düğmesini kullanın.';return}
+   sample=true;
+   plans=['A','B','C','D','E'].map((code,i)=>({role:i===3?'veli':'ogrenci',payload:{week:'2026-12-28',track:'LGS',code:'Örnek '+code},rows:i===4?[]:[0,1,2,3,4].map(j=>({day:['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01'][j],subject:j%2?'Matematik':'Türkçe',topic:j%2?'Üslü ifadeler':'Paragraf',correct:10+(j*7+i*3)%17,wrong:2+i,skipped:j%2}))}));show();
+  };
+  el('[data-csv]').onclick=()=>{
+   const lines=[['Kod','Hafta','Kaynak','Tarih','Ders','Konu','Doğru','Yanlış','Boş','Çözülen']];
+   for(const p of visible)for(const r of p.rows.length?p.rows:[null])lines.push([p.payload.code,p.payload.week,label(p),...(r?[r.day,r.subject,r.topic,r.correct,r.wrong,r.skipped,r.correct+r.wrong]:['Giriş yok','','','','','',''])]);
+   const cell=v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+lines.map(l=>l.map(cell).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=(sample?'Ornek-':'')+'Ara-Tatil.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  };
   async function refresh(){
    if(btn.disabled)return;
-   btn.disabled=true;filters.hidden=true;out.replaceChildren();plans=[];status.textContent='Haftalık planlar ve soru kayıtları alınıyor…';
+   demo.disabled=btn.disabled=true;sample=false;demo.textContent='Örnek görünüm';visible=[];report.hidden=filters.hidden=true;out.replaceChildren();plans=[];status.textContent='Haftalık planlar ve soru kayıtları alınıyor…';
    try{
     const owner=await auth(),map=new Map();
     for(let start=0;;start+=100){
@@ -271,13 +299,11 @@ window.KRShare=(()=>{
     }
     if((await auth())!==owner)throw Error('login');
     plans=[...map.values()].sort((a,b)=>Number(!!b.rows.length)-Number(!!a.rows.length));
-    week.replaceChildren(new Option('Tüm haftalar',''));
-    for(const date of [...new Set(plans.map(p=>p.payload.week))].sort().reverse())week.add(new Option(date,date));
-    search.value='';who.value='';filters.hidden=!plans.length;draw();
+    show();
    }catch(e){status.textContent=e.message==='login'?'Üye girişi yaptıktan sonra tekrar deneyin.':'Kayıtlar alınamadı. Bağlantınızı kontrol edip tekrar deneyin.'}
-   finally{btn.disabled=false}
+   finally{demo.disabled=btn.disabled=false}
   }
-  search.oninput=week.onchange=who.onchange=draw;
+  search.oninput=week.onchange=who.onchange=state.onchange=draw;
   btn.onclick=()=>{
    const v=$('v-connect');
    if(v){const parent=$('veli-kayitlari');if(parent)parent.open=true;if(!v.dataset.login&&!v.disabled)v.click()}
@@ -296,8 +322,8 @@ window.KRShare=(()=>{
   if(role==='koc'){
    const invite=document.createElement('details'),title=document.createElement('summary');
    title.textContent='Ara Tatil Öğrenci ve Veli Takibi';
-   invite.id='ara-tatil-takip';invite.className='kcw';title.style.cssText='cursor:pointer;font-weight:700;padding:16px;color:#721f49;background:#fbf3f7;border:1px solid #e3cad7;border-radius:12px';
-   invite.append(title);document.querySelector('.roles').after(invite);holiday(invite);studentLink(invite);invite.querySelector('[data-results]').before(invite.lastElementChild);return false;
+   invite.id='ara-tatil-takip';invite.className='kcw';
+   invite.append(title);document.querySelector('.roles').after(invite);holiday(invite);studentLink(invite);invite.querySelector('.sharebox').append(invite.lastElementChild);return false;
   }
   const area=$('portal');area.hidden=false;
   area.innerHTML=`<h2>${role==='ogrenci'?'Öğrenci':'Veli'} paneli</h2><section class="block"><p>Üye girişi yaptıktan sonra hesabınızı kontrol edin. İlk paylaşım için hesap kodunuzu yalnızca koçunuza iletin. Alternatif olarak koçunuzun ilettiği haftalık JSON dosyasını açabilirsiniz.</p><label>Akademik dosya<input id="open" type="file" accept=".json"></label><button id="connect">Üye hesabımdan kontrol et</button><div id="connection" role="status"></div><section id="view"></section></section>`;
