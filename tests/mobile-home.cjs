@@ -75,6 +75,13 @@ const server=http.createServer((req,res)=>{
    assert.match(report,/ZEP klasörü · 1 kayıt/);
    assert.match(report,/BEP klasörü · 1 kayıt/);
    assert(!report.includes('TEST-41'));
+   assert.equal(await page.locator('#krPublishUrls a').count(),8);
+   await page.locator('#yayin-takibi details summary').evaluate(n=>n.click());
+   await page.selectOption('#krPubTopic',{index:2});
+   assert.match(await page.inputValue('#krPubText'),/bilsem-200-calisma-seti\.html#bilsem-pdf-denemeler/);
+   await page.selectOption('#krPubChannel',{index:1});
+   assert.match(await page.inputValue('#krPubText'),/45 soruluk 10 PDF/);
+   console.log('KR_PUBLISH_PANEL PASS');
    console.log('KR_PLAN_MOBILE PASS');
    await context.close();
  }

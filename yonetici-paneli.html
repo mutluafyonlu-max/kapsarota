@@ -65,6 +65,60 @@
         <div id="cloudLatestList" style="margin-top:10px;"></div>
       </section>
 
+<section class="card" id="yayin-takibi">
+<h2>Arama görünürlüğü ve paylaşım</h2>
+<p>Search Console’da doğruladığınız mülkü seçin. Site haritası daha önce başarıyla işlendiyse durumunu kontrol edin. Sayfa adreslerini URL Denetimi alanına tek tek yapıştırın.</p>
+<p><a href="https://search.google.com/search-console" rel="noopener noreferrer" target="_blank">Search Console’u aç ↗</a> · <a href="sitemap.xml">Site haritasını görüntüle</a></p>
+<div id="krPublishUrls"></div>
+<p id="krPubStatus" role="status" aria-live="polite"></p>
+<details><summary style="cursor:pointer;font-weight:700">Instagram, YouTube ve eğitim grupları için metin hazırla</summary>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
+<label>Kaynak <select id="krPubTopic" class="inp"><option>Saha Uygulama Merkezi</option><option>5395 formları</option><option>BİLSEM denemeleri</option></select></label>
+<label>Kanal <select id="krPubChannel" class="inp"><option>Eğitim grubu</option><option>Instagram hikâyesi</option><option>YouTube açıklaması</option></select></label></div>
+<label>Paylaşım taslağı<textarea class="inp" id="krPubText" rows="6" style="width:100%;box-sizing:border-box"></textarea></label>
+<p id="krPubHint"></p>
+<button type="button" class="btn" id="krPubCopy">Metni kopyala</button>
+<button type="button" class="btn sec" id="krPubUrl">Bağlantıyı kopyala</button>
+<p role="status" id="krPubDone"></p>
+</details>
+<p style="font-size:13px">Kopyalama işlemi Google’a istek göndermez ve sosyal medya paylaşımı başlatmaz. Düzenlenen taslaklar bu sayfa kapanınca silinir.</p>
+</section>
+<script>
+(()=>{
+ const get=id=>document.getElementById('krPub'+id);
+ const base='https://www.kapsarota.com/';
+ const pages=["sitemap.xml","bep-dosyasi-ornekleri.html","bep-sinavi-hazirlama.html","danismanlik-tedbiri-formlari.html","ram-ogrenci-yonlendirme-sureci.html","standart-dosya-kodlari-160.html","yks-2027-konu-ve-kazanimlar.html","saha-uygulama-merkezi.html"];
+ const titles=['Site haritası','BEP dosyası örnekleri','BEP sınavı hazırlama','5395 formları','RAM öğrenci yönlendirme','160 dosya kodları','YKS konu takibi','Saha Uygulama Merkezi'];
+ async function copy(value,out){
+  try{await navigator.clipboard.writeText(value);out.textContent='Kopyalandı.'}
+  catch{const t=document.createElement('textarea');t.value=value;t.readOnly=true;t.style.width='100%';out.textContent='Seçili metni elle kopyalayın.';out.append(t);t.select()}
+ }
+ pages.forEach((p,i)=>{
+  const row=document.createElement('div'),link=document.createElement('a'),btn=document.createElement('button');
+  row.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:1px solid #eadfe6;padding:8px 0';
+  link.href=base+p;link.target='_blank';link.rel='noopener noreferrer';link.textContent=titles[i];
+  btn.type='button';btn.className='btn sec';btn.textContent='Adresi kopyala';btn.setAttribute('aria-label',titles[i]+' adresini kopyala');btn.onclick=()=>copy(link.href,get('Status'));
+  row.append(link,btn);document.getElementById('krPublishUrls').append(row);
+ });
+ const topics=[
+  ['saha-uygulama-merkezi.html','Okulda hangi belgeyle başlamalı?','BEP hazırlığı, öğrenci takibi ve koçluk için işlem sırasını ve ilgili araçları tek sayfada bulabilirsiniz.'],
+  ['danismanlik-tedbiri-formlari.html','Danışmanlık tedbirinde uygulama planından süreç raporuna','Düzenlenebilir çalışma taslakları ve MEB el kitabındaki karşılıkları bir arada. Göndermeden önce kurumunuzun formuyla karşılaştırın.'],
+  ['bilsem-200-calisma-seti.html#bilsem-pdf-denemeler','BİLSEM için 10 görsel deneme','Her denemede 45 soru, optik form ve cevap anahtarı var. Evde çalışırken bir soruyu seçip çocuğunuzdan çözüm yolunu anlatmasını isteyebilirsiniz.']
+ ];
+ const drafts=new Map(),field=get('Text');
+ let key='',url='';
+ function render(){
+  if(key)drafts.set(key,field.value);
+  const i=get('Topic').selectedIndex,j=get('Channel').selectedIndex,[path,title,body]=topics[i];
+  key=i+'-'+j;url=base+path;
+  field.value=drafts.get(key)??[body+'\n\n'+url,title+'\n'+['6 okul iş akışı','Plan ve rapor taslakları','45 soruluk 10 PDF'][i]+'\nKapsaRota',title+'\n'+url+'\n\n'+body][j];
+  get('Hint').textContent=j===1?'Adres için hikâyedeki bağlantı etiketini kullanın.':j===2?'Yayımlamadan önce bağlantıyı video açıklamasında kontrol edin.':'Yalnızca kaynak paylaşımına izin verilen gruplarda paylaşın.';
+  get('Done').textContent='';
+ }
+ get('Channel').onchange=get('Topic').onchange=render;
+ get('Copy').onclick=()=>copy(field.value,get('Done'));get('Url').onclick=()=>copy(url,get('Done'));render();
+})();
+</script>
 <section class="card">
 <h2>Yerel faaliyet özeti</h2>
 <p><a href="bep-pro.html#planCalendar">BEP PRO takvimi</a> · <a href="otomatik-bep-olusturucu.html#planFollow">Hedef izleme</a> · <a href="otomatik-bep-olusturucu.html?type=zep">ZEP oluştur</a></p>
@@ -178,6 +232,7 @@
       }
       document.getElementById('authCard').style.display = 'none';
       document.getElementById('adminWorkspace').style.display = '';
+      if(location.hash==='#yayin-takibi')document.getElementById('yayin-takibi').scrollIntoView();
       renderList();
     });
 
