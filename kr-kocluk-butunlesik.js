@@ -37,29 +37,13 @@
     writeChecked(PROF_KEY,obj);
   }
 
-  function extendExamSelects() {
-    const extras = ['5. Sınıf', '6. Sınıf', '7. Sınıf', '9. Sınıf', '10. Sınıf', '11. Sınıf', 'KPSS'];
-    document.querySelectorAll('select').forEach(function (sel) {
-      const hasLgs = Array.from(sel.options).some(function (o) { return /LGS/i.test(o.textContent || ''); });
-      if (!hasLgs) return;
-      extras.forEach(function (ex) {
-        if (!Array.from(sel.options).some(function (o) { return (o.value === ex || o.textContent === ex); })) {
-          const opt = document.createElement('option');
-          opt.value = ex;
-          opt.textContent = ex;
-          sel.appendChild(opt);
-        }
-      });
-    });
-  }
 
   const validCode=c=>window.KRStudentCode.valid(c);
   function mount() {
     const main = document.querySelector('main.shell');
     if (!main || document.getElementById('kcw')?.hidden || !document.getElementById('portal')?.hidden || document.getElementById('krButunlesikPanel')) return;
 
-    extendExamSelects();
-    setTimeout(extendExamSelects, 600);
+
 
     const sec = document.createElement('section');
     sec.id = 'krButunlesikPanel';
@@ -97,9 +81,9 @@
           '<label>Yaş ve göreve uygun üst sınır (dk)<input type="number" id="kbCap" min="5" max="90"></label>'+
 
           '<select id="kbCity" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;">' +
-            ['Afyonkarahisar','Ankara','İstanbul','İzmir','Bursa','Antalya','Konya','Eskişehir','Kütahya','Isparta','Diğer İl'].map(function (c) { return '<option value="' + c + '">İl: ' + c + '</option>'; }).join('') +
+            '<option value="">İl seçin (isteğe bağlı)</option>' + ['Afyonkarahisar','Ankara','İstanbul','İzmir','Bursa','Antalya','Konya','Eskişehir','Kütahya','Isparta','Diğer İl'].map(function (c) { return '<option value="' + c + '">İl: ' + c + '</option>'; }).join('') +
           '</select>' +
-          '<input id="kbDistrict" value="Merkez" placeholder="İlçe (ör. Merkez, Sandıklı, Bolvadin)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
+          '<input id="kbDistrict" value="" placeholder="İlçe (isteğe bağlı)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
           '<input id="kbObp" type="number" min="0" max="100" step="0.1" placeholder="OBP Puanı (0–100)" style="padding:7px 9px;border:1px solid #d9c3d1;border-radius:8px;font-size:13px;" />' +
           '<label style="display:flex;align-items:center;gap:6px;padding:7px 10px;border:1.5px solid #761c4c;border-radius:8px;background:#faeef4;color:#481332;font-size:12.5px;font-weight:700;cursor:pointer;"><input id="kbWantQual" type="checkbox" checked /> 🎯 Nitelikli (Sınavlı) Lise İstiyorum</label>' +
         '</div>' +
@@ -362,7 +346,7 @@
         const setVal = function (id, val) { const el = document.getElementById(id); if (el && val != null && val !== '') el.value = val; };
         setVal('kbCode', ls.code);
         setVal('kbClass', ls.cls);
-        setVal('kbTrack', ls.track);
+        setVal('kbTrack',String(ls.track||'').replace(/^(5|6|7|9|10|11)\. Sınıf$/,'$1. Sınıf Ara Kademe'));
         setVal('kbCity', ls.city);
         setVal('kbDistrict', ls.dist);
         setVal('kbObp', ls.obp);
@@ -595,8 +579,8 @@
         return '<li><strong>' + esc(r.subject) + ':</strong> ' + esc(g.par) + '</li>';
       }).join('');
 
-      const city = (document.getElementById('kbCity') && document.getElementById('kbCity').value) || 'Afyonkarahisar';
-      const dist = (document.getElementById('kbDistrict') && document.getElementById('kbDistrict').value.trim()) || 'Merkez';
+      const city = (document.getElementById('kbCity') && document.getElementById('kbCity').value) || 'İl seçilmedi';
+      const dist = (document.getElementById('kbDistrict') && document.getElementById('kbDistrict').value.trim()) || 'İlçe seçilmedi';
       const wVals = ev.rows.map(function (r) { return r.written; }).filter(function (v) { return v !== null; });
       const autoObp = wVals.length ? (wVals.reduce(function (a, b) { return a + b; }, 0) / wVals.length) : null;
       const obpRaw = document.getElementById('kbObp') && document.getElementById('kbObp').value;
@@ -610,15 +594,7 @@
 
       let qualHtml = '';
       if (wantQual) {
-        const afyonList = /sandıklı/i.test(dist) ? 'Sandıklı Fen Lisesi (%5–%8 · ~72 Net) · Afyonkarahisar Süleyman Demirel Fen Lisesi (%1–%3 · ~82 Net)'
-          : (/bolvadin/i.test(dist) ? 'Bolvadin Fen Lisesi (%6–%9 · ~70 Net) · Afyonkarahisar Kamil Miras AL (%3–%6 · ~75 Net)'
-          : (/dinar/i.test(dist) ? 'Dinar Fen Lisesi (%6–%10 · ~69 Net) · Afyonkarahisar Osman Gazi AL (%7–%11 · ~68 Net)'
-          : (/emirdağ/i.test(dist) ? 'Emirdağ Fen Lisesi (%7–%11 · ~68 Net) · Afyonkarahisar Kamil Miras AL (%3–%6 · ~75 Net)'
-          : 'Afyonkarahisar Süleyman Demirel Fen Lisesi (%1–%3 · ~82 Net) · Kamil Miras AL (%3–%6 · ~75 Net) · Osman Gazi AL (%7–%11 · ~68 Net) · Recep Tayyip Erdoğan AL (%11–%15 · ~63 Net) · TOBB Kız AİHL (%12–%17 · ~60 Net)')));
-        const schoolSuggest = city === 'Afyonkarahisar'
-          ? afyonList
-          : (city + ' / ' + dist + ' Fen Liseleri (%1–%5 · ~78–84 Net), Sınavlı Anadolu Liseleri (%5–%12 · ~65–76 Net) ve Proje AİHL (%10–%18 · ~58–65 Net)');
-        qualHtml = '<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #d9b6ca;"><strong>🎯 Nitelikli (Sınavlı) Lise Hedefi Aktif — Yakın Okullar ve Yüzdelik Dilimler (' + esc(city + ' / ' + dist) + '):</strong> ' + esc(schoolSuggest) + '</div>';
+        qualHtml='<p><a href="turkiye-lise-tercih-robotu-2026.html">İl ve programlara göre lise seçeneklerini inceleyin</a></p>';
       }
 
       /* Seçili / Çalışılıyor kazanımları programa dahil et */

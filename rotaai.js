@@ -222,7 +222,7 @@ select{width:100%;min-width:0;color:#2b2030;background:#fff;border:1px solid #d9
 .kvkk-box summary{cursor:pointer;font-weight:700;color:#781c50;list-style:none;display:flex;justify-content:space-between;align-items:center}
 .kvkk-box summary::-webkit-details-marker{display:none}
 .kvkk-box p{margin:6px 0 0;color:#4a3946;line-height:1.45}
-.limit-banner{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:8px;line-height:1.45}
+.limit-banner[hidden]{display:none!important}.limit-banner{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:8px;line-height:1.45}
 .limit-banner a{display:inline-block;margin-top:6px;background:#781c50;color:#fff;padding:5px 10px;border-radius:7px;text-decoration:none;font-weight:700;font-size:12.5px}
 .chat-wrap{border:1px solid #e5d8e2;border-radius:10px;background:#fffcfd;padding:8px;max-height:210px;overflow-y:auto;margin:8px 0;display:grid;gap:7px}
 .chat-msg{padding:8px 10px;border-radius:9px;font-size:13.2px;line-height:1.48;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -305,7 +305,7 @@ function mount() {
           <p>Gerçek öğrenci adı-soyadı, T.C. kimlik numarası, telefon veya sağlık raporu girmeyin; yalnızca anonim kod (ör. OGR-01) kullanın. Hazır şablonlar tarayıcınızda çalışır; serbest yapay zekâ soruları anonim olarak sunucu üzerinden yapay zekâ servisine iletilir. <a href="veri-guvenligi.html" target="_blank" rel="noopener">Ayrıntılı KVKK ve Veri Güvenliği →</a></p>
         </details>
         <div class="limit-banner" id="limitBanner" hidden>
-          <strong>Ücretsiz 2 deneme hakkınız doldu.</strong> Sorduğunuz sohbet kayıtlı kalır; <b>ücretsiz üyelikle sormaya devam edebilirsiniz</b>.<br>
+          <strong>Yeni soru için oturum açın.</strong><br>
           <a href="panel.html?v=53">Ücretsiz Üye Ol / Giriş Yap →</a>
         </div>
         <div id="chatArea" hidden>
@@ -433,10 +433,11 @@ function mount() {
     try { localStorage.setItem(CHAT_KEY, JSON.stringify(chatHistory.slice(-20))); } catch (_) {}
   }
 
+  let showLimit=false;
   function renderChat() {
     const isMember = !!getMemberToken();
     const used = getGuestUsed();
-    limitBanner.hidden = isMember || used < 2;
+    limitBanner.hidden = !showLimit || isMember || used < 2;
     if (chatHistory.length === 0) {
       chatArea.hidden = true;
       return;
@@ -525,9 +526,9 @@ function mount() {
     const isMember = !!token;
     const used = getGuestUsed();
     if (!isMember && used >= 2) {
-      limitBanner.hidden = false;
+      showLimit = true;
       renderChat();
-      status.textContent = 'Ücretsiz 2 deneme hakkınız doldu. Sohbetiniz saklandı; ücretsiz üyelikle devam edebilirsiniz.';
+      status.textContent = 'Yeni soru için oturum açabilirsiniz.';
       return;
     }
 

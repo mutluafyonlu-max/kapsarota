@@ -201,18 +201,16 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
   header nav.kr-nav-open>a:not(.brand){display:block!important}
 }
 </style>
-</head>
+<style>#bookEmpty[hidden]{display:none!important}</style><style>@media(min-width:901px){header nav[aria-label="Ana menü"]{flex-wrap:wrap;gap:clamp(8px,1.5vw,22px)}}@media(max-width:900px){header nav[aria-label="Ana menü"]{flex-wrap:wrap}}</style></head>
 <body>
 <header class="no-print">
   <nav class="top-nav" aria-label="Ana menü">
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
+    <a href="bep-ve-ozel-egitim.html">BEP &amp; Özel Eğitim</a>
     <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
-    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
-    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
-    <a href="pdr-toplanti-ve-mevzuat.html">RPD Tutanak</a>
-    <a href="rehber-pdr-dokumanlari.html">PDR Evrakları</a>
-    <a href="standart-dosya-kodlari-160.html">160 Kodları</a>
-    <a href="rehberlik-ve-tedbir.html">Rehberlik</a>
+    <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
+    <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
+    <a href="rehberler.html">Kaynak Merkezi</a>
   </nav>
 </header>
 
@@ -298,7 +296,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       <button type="button" class="btn primary sm" id="dlBulkBulletin">📦 Seçili Filtredeki Kitap Listesini A4 Öneri Bülteni (.docx) İndir</button>
     </div>
 
-    <div id="bookEmpty" class="empty-state" hidden hidden>Arama ve filtre ölçütlerinizle eşleşen eser bulunamadı. Filtreleri sıfırlamayı deneyin.</div>
+    <div id="bookEmpty" class="empty-state" hidden role="status"></div>
     <div class="book-grid" id="bookGrid"></div>
     <div id="libPagerBar" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid #e7dbe3">
       <span id="libPagerInfo" style="font-size:13.5px;font-weight:700;color:#481332"></span>
@@ -343,7 +341,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
   <div id="printSheet" aria-hidden="true"></div>
 </main>
 
-<footer class="no-print">KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik Merkezi</a> · <a href="rehberler.html">Kaynak Merkezi</a> · <a href="veri-guvenligi.html">Gizlilik ve kullanım</a></footer>
+<footer class="no-print">KapsaRota · <a href="/">Ana sayfa</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik Merkezi</a> · <a href="rehberler.html">Kaynak Merkezi</a> · <a href="veri-guvenligi.html">Gizlilik ve kullanım</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -497,6 +495,7 @@ function renderCards(){
   const list=getFilteredWorks();
   els.count.textContent=list.length+' / '+WORKS.length+' eser';
   els.empty.hidden=list.length>0;
+  els.empty.textContent=list.length?'':'Bu ölçütlere uyan eser yok. Filtreleri temizleyerek yeniden deneyin.';
   els.reset.hidden=(activeCat==='all'&&activeGrade==='all'&&!els.search.value.trim());
 
   const totalPages=Math.max(1,Math.ceil(list.length/LIB_PAGE_SIZE));
@@ -644,7 +643,7 @@ loadDraft();
 })();
 })();
 </script>
-<script src="rotaai.js" defer></script>
+<script src="rotaai.js?v=istek2" defer></script>
 <script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 <script src="kr-docx.js" defer></script>
 </body>

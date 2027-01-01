@@ -68,4 +68,6 @@ jobs:
 
       - name: Mobile Chrome performance and navigation
         if: ${{ !cancelled() }}
-        run: node tests/mobile-home.cjs
+        run: |
+          python3 scripts/embed-learning-data.py .
+          node tests/mobile-home.cjs

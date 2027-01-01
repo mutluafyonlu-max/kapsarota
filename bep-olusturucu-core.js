@@ -116,7 +116,7 @@ const DIAG_PRESETS={
 };
 
 const FALLBACK_ITEMS=[
-  ['Temel Beceri','Sınıf düzeyine uygun temel öğrenme çıktısı','Gözlem ve ölçütlere göre bağımsız uygulama düzeyine ulaşır.','Model olma, görsel ipucu ve kademeli azaltma','Çalışma kâğıdı, gözlem formu']
+  ['Genel gözlem','Verilen yönergeyi izleme','Gözlem ve ölçütlere göre bağımsız uygulama düzeyine ulaşır.','Model olma, görsel ipucu ve kademeli azaltma','Çalışma kâğıdı, gözlem formu']
 ];
 
 const dbCache={};
@@ -251,6 +251,12 @@ function krExtendBand(data){
 async function loadBand(band){
   if(dbCache[band]) return dbCache[band];
   try{
+    const embedded=document.getElementById('kr-pool-'+band);
+    if(embedded){
+      const data=JSON.parse(embedded.textContent);
+      krExtendBand(data);
+      return dbCache[band]=data;
+    }
     const res=await fetch('bep-data-'+band+'.json?v=7');
     if(!res.ok) throw new Error('HTTP '+res.status);
     const data=await res.json();
@@ -266,6 +272,8 @@ let profilesCache=null;
 async function loadProfiles(){
   if(profilesCache) return profilesCache;
   try{
+    const embedded=document.getElementById('kr-pool-profiller');
+    if(embedded)return profilesCache=JSON.parse(embedded.textContent);
     const res=await fetch('bep-data-profiller.json?v=4');
     if(!res.ok) throw new Error('HTTP '+res.status);
     profilesCache=await res.json();
@@ -310,9 +318,16 @@ function applyDiagPresets(diagVal){
   }
 }
 
-let currentItems=[];
+let currentItems=[],goalRules=[];
+function customGoal(item,i,rules){
+ const v=rules?.[i];
+ if(!v||v.title!==item[1])return item[2];
+ const criterion=String(v.criterion||'').trim().slice(0,150);
+ const tool=String(v.tool||'').trim().slice(0,110);
+ return [criterion?'Başarı ölçütü · '+criterion:item[2],tool?'Değerlendirme · '+tool:''].filter(Boolean).join(' · ');
+}
 let scores=[], selectedTargets=[],reviewWeeks=[];
-const evidenceFields=['bepCorrectCount','bepTrialCount','bepIndepLevel','bepPromptNeed','bepGeneralization','bepRetention','bepObsTool','bepObsDate','bepObsNote','bepVoice'];
+const evidenceFields=['bepCorrectCount','bepTrialCount','bepIndepLevel','bepPromptNeed','bepGeneralization','bepRetention','bepObsTool','bepObsDate','bepObsNote','bepVoice','bepFamilyVoice'];
 function setEvidence(data={}){
   window.dispatchEvent(new Event('kr:bepRecordChanged'));
   for(const id of evidenceFields)document.getElementById(id).value=data[id]||'';
@@ -403,7 +418,7 @@ async function syncGradeSubjects(preferZep, preferredArea, savedScores){
     return profModules.length;
   }else{
     const opt=document.createElement('option');
-    opt.value='Genel Alan';opt.textContent='Genel Gelişim Alanı (Çevrimdışı Yedek)';
+    opt.value='Genel Alan';opt.textContent='Ders havuzu açılamadı · Genel gözlem örneği';
     areaEl.appendChild(opt);
     updateTymmStrip(0, 0);
     loadSubjectItems(FALLBACK_ITEMS, savedScores);
@@ -412,7 +427,7 @@ async function syncGradeSubjects(preferZep, preferredArea, savedScores){
 }
 
 function loadSubjectItems(items, savedScores){
-  currentItems=items;reviewWeeks=[];
+  currentItems=items;reviewWeeks=[];goalRules=[];
   document.getElementById('bepEligible').checked=false;
   document.getElementById('bepHours').value='';
   if(Array.isArray(savedScores) && savedScores.length===items.length && savedScores.every(n=>Number.isInteger(n)&&n>=0&&n<=5)){
@@ -426,6 +441,7 @@ function loadSubjectItems(items, savedScores){
 }
 
 function makeTymmCode(g, areaName, idx, itemTag, itemTopic){
+  if(currentItems===FALLBACK_ITEMS)return 'KR-Genel-'+(idx+1);
   if(areaName?.startsWith('Kısa amaç · ')||areaName==='Yaşam ve öğrenme becerileri · Uygulama')return 'KR-Yerel-'+g+'-'+(idx+1);
   if(window.KR_TYMM && typeof window.KR_TYMM.code==='function'){
     return window.KR_TYMM.code(g, areaName, idx, itemTag, itemTopic, currentItems);
@@ -475,7 +491,7 @@ function krBatchTargets(rec,items){
    if(!Number.isInteger(score)||score<0||score>5||typeof rec.selectedTargets[i]!=='boolean')throw Error('Geçersiz puan veya seçim');
    if(!rec.selectedTargets[i])return;
    if(!score||rec.targetNames&&rec.targetNames[i]!==it[1])throw Error('Hedef veya puan değişmiş. Kaydı yenileyin');
-   targets.push({name:it[1],tag:it[0],desc:it[2],method:it[3],mat:it[4],score,steps:krPlanSteps(rec.grade,it,score,'BEP')});
+   targets.push({name:it[1],tag:it[0],desc:customGoal(it,i,rec.goalRules),method:it[3],mat:it[4],score,steps:krPlanSteps(rec.grade,it,score,'BEP')});
  });
  if(!targets.length)throw Error('Ölçülmüş ve seçilmiş hedef yok');
  return targets;
@@ -710,6 +726,7 @@ function renderRoster(){
     if(rec.behav && document.getElementById('bepBehav')) document.getElementById('bepBehav').value=rec.behav;
     typeEl.value=rec.type||'BEP'; gradeEl.value=rec.grade||'5'; diagEl.value=rec.diag||'disleksi';
     await syncGradeSubjects(rec.type==='ZEP', rec.area, rec.scores);
+    goalRules=Array.isArray(rec.goalRules)?rec.goalRules:[];
     if(Array.isArray(rec.selectedTargets)&&rec.selectedTargets.length===scores.length){selectedTargets=rec.selectedTargets.map((b,i)=>!!scores[i]&&b===true);renderSkills();}
     setEvidence(rec.evidence);reviewWeeks=rec.reviewWeeks||[];
     renderRoster();
@@ -730,7 +747,7 @@ function renderRoster(){
 const rSave=document.getElementById('rosterSaveBtn'), rNew=document.getElementById('rosterNewBtn'), rExp=document.getElementById('rosterExportBtn'), rImp=document.getElementById('rosterImportInput'), rSrch=document.getElementById('rosterSearch');
 if(rSrch) rSrch.addEventListener('input', renderRoster);
 if(rNew) rNew.addEventListener('click',()=>{
-  setEvidence();reviewWeeks=[];
+  setEvidence();reviewWeeks=[];goalRules=[];
   const nextNo=String(getRoster().length+1).padStart(2,'0');
   const codeEl=document.getElementById('bepCode');
   if(codeEl){ codeEl.value='OGR-1'+crypto.randomUUID().slice(0,8).toUpperCase(); codeEl.focus(); }
@@ -749,7 +766,7 @@ if(rSave) rSave.addEventListener('click',()=>{
     followLog:Array.isArray(prior?.followLog)?prior.followLog:[],
     batchYear:document.getElementById('bepYear').value.trim(),targetNames:currentItems.map(it=>it[1]),
     code, type:typeEl.value, grade:gradeEl.value, gradeLabel:getLevelLabel(gradeEl.value),
-    diag:diagEl.value, area:areaEl.value,evidence:readEvidence(),reviewWeeks, scores:scores.slice(),selectedTargets:selectedTargets.slice(),
+    diag:diagEl.value, area:areaEl.value,evidence:readEvidence(),goalRules,reviewWeeks, scores:scores.slice(),selectedTargets:selectedTargets.slice(),
     school:(document.getElementById('bepSchool')||{}).value||'',
     resp:(document.getElementById('bepResp')||{}).value||'',
     mat:(document.getElementById('bepMat')||{}).value||'',
@@ -9309,6 +9326,14 @@ function renderSkills(){
       details.append(title);
       for(const step of steps){const line=document.createElement('p');line.textContent=step;details.append(line);}
       text.append(details);
+      const rule=goalRules[i]?.title===item[1]?goalRules[i]:{title:item[1]};
+      for(const [key,label,hint] of [['criterion','Başarı ölçütü','Örn. Üç oturumda beş denemenin dördünde bağımsız'],['tool','Değerlendirme yöntemi','Örn. Doğrudan gözlem ve deneme çizelgesi']]){
+       const wrap=document.createElement('label'),input=document.createElement('input');
+       input.maxLength=key==='criterion'?150:110;input.placeholder=hint;input.value=String(rule[key]||'').slice(0,input.maxLength);
+       input.style.cssText='display:block;width:100%;box-sizing:border-box;margin:4px 0 8px';
+       wrap.textContent=label;wrap.append(input);text.append(wrap);
+       input.oninput=()=>{rule[key]=input.value;goalRules[i]=rule;krClearQuality();document.getElementById('resultSec').hidden=true;onDraftChange(false)};
+      }
     }
     skillList.appendChild(row);
   });
@@ -9412,7 +9437,7 @@ document.getElementById('allReset').addEventListener('click',()=>{scores=current
 
 let lastTitle='',lastHtml='',lastPlain='';
 window.addEventListener('kr-switch-bep',()=>{
-  setEvidence();reviewWeeks=[];scores=currentItems.map(()=>0);selectedTargets=scores.map(()=>false);
+  setEvidence();reviewWeeks=[];goalRules=[];scores=currentItems.map(()=>0);selectedTargets=scores.map(()=>false);
   ['bepBehav','bepMat','bepSupportSvc'].forEach(id=>{if(document.getElementById(id))document.getElementById(id).value=''});
   renderSkills();renderRoster();
 });
@@ -9451,7 +9476,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     if(!sc) return;
     measured.push({code:tCode,name:it[1],score:sc,weeks:Number(reviewWeeks[i])||0,selected:!!selectedTargets[i]});
     if(sc===5) strengths.push('['+tCode+'] '+it[1]+' (Puan: '+sc+'/5)');
-    if(selectedTargets[i]) targets.push({steps:krPlanSteps(g,it,sc,pType),code:tCode,tag:it[0],name:it[1],desc:it[2],method:it[3],mat:it[4],score:sc,support:sc>=4?'Genelleme ve bağımsız uygulamayı izleme':pType==='ZEP'?(sc<=2?'Rehberli derinleştirme ve mentor desteği':'Yönlendirici soru ve bağımsız proje üretimi'):(sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma')});
+    if(selectedTargets[i]) targets.push({steps:krPlanSteps(g,it,sc,pType),code:tCode,tag:it[0],name:it[1],desc:customGoal(it,i,goalRules),method:it[3],mat:it[4],score:sc,support:sc>=4?'Genelleme ve bağımsız uygulamayı izleme':pType==='ZEP'?(sc<=2?'Rehberli derinleştirme ve mentor desteği':'Yönlendirici soru ve bağımsız proje üretimi'):(sc===1?'Tam model ve fiziksel/görsel destek':sc===2?'Model olma ve yoğun ipucu':'Sözel/görsel ipucu ve ipucu azaltma')});
   });
   lastTitle=year+' '+pType+' Taslağı — '+gradeText+' / '+areaLabel+' ('+code+')';
   const v=id=>document.getElementById(id).value.trim();
@@ -9460,7 +9485,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
     notify('Doğru ve deneme sayısını kontrol edin. Doğru sayısı toplam denemeyi aşamaz.');return;
   }
   const evidence=[v('bepObsDate'),v('bepObsTool'),trials?'Doğru / deneme '+correct+'/'+trials:'',...['bepIndepLevel','bepPromptNeed','bepGeneralization','bepRetention'].map(id=>v(id)?document.getElementById(id).selectedOptions[0].text:''),v('bepObsNote')].filter(Boolean).join(' · ');
-  const perfText=measured.map(m=>'['+m.code+'] '+m.name+' ('+m.score+'/5, '+(m.selected?'hedef':'izlem')+(m.weeks?', gözden geçirme '+m.weeks+' hafta':'')+')').join(' · ')+'. '+(targets.length?'':'Hedef seçilmedi. ')+(evidence?'Gözlem kaydı — '+evidence+'. ':'')+'Öğrenci görüşü — '+(v('bepVoice')||'________');
+  const perfText=measured.map(m=>'['+m.code+'] '+m.name+' ('+m.score+'/5, '+(m.selected?'hedef':'izlem')+(m.weeks?', gözden geçirme '+m.weeks+' hafta':'')+')').join(' · ')+'. '+(targets.length?'':'Hedef seçilmedi. ')+(evidence?'Gözlem kaydı — '+evidence+'. ':'')+'Öğrenci görüşü — '+(v('bepVoice')||'________')+' · Veli görüşü — '+(v('bepFamilyVoice')||'________');
   const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
   const col2Title=isTymm?'Taslak Hedef / UDA (MEB çıktısını teyit edin)':'Uzun Dönemli Amaç (UDA)';
   const col4Title=isTymm?'Farklılaştırma ('+(pType==='ZEP'?'Zenginleştirme':'Destekleme')+') & Ölçme Aracı':'Öğretim Yöntemi, Ölçme ve Materyal';
@@ -9776,7 +9801,7 @@ document.getElementById('copyBep').addEventListener('click',()=>{
   let saveTimer=null;
 
   function snapshotDraft(){
-    const obj={version:2, savedAt:new Date().toISOString(), fields:{},reviewWeeks, scores:scores.slice(),selectedTargets:selectedTargets.slice()};
+    const obj={version:2, savedAt:new Date().toISOString(), fields:{},goalRules,reviewWeeks, scores:scores.slice(),selectedTargets:selectedTargets.slice()};
     fields.forEach(id=>{ const el=document.getElementById(id); if(el) obj.fields[id]=el.value; });
     return obj;
   }
@@ -9809,6 +9834,7 @@ document.getElementById('copyBep').addEventListener('click',()=>{
         }
       });
       await syncGradeSubjects(false, typeof obj.fields.bepArea==='string'?obj.fields.bepArea:undefined, obj.scores);
+      goalRules=Array.isArray(obj.goalRules)?obj.goalRules:[];
       reviewWeeks=Array.isArray(obj.reviewWeeks)?obj.reviewWeeks:[];
       if(obj.version===1&&obj.scores?.length)notify('Eski taslak yüklendi. Önceki sürüm puanlarını gözlemlerinizle doğrulayın.');
     if(Array.isArray(obj.selectedTargets)&&obj.selectedTargets.length===scores.length){selectedTargets=obj.selectedTargets.map((b,i)=>!!scores[i]&&b===true);renderSkills();}

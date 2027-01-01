@@ -279,18 +279,16 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 }
 </style>
 
-</head>
+<style>@media(min-width:901px){header nav[aria-label="Ana menü"]{flex-wrap:wrap;gap:clamp(8px,1.5vw,22px)}}@media(max-width:900px){header nav[aria-label="Ana menü"]{flex-wrap:wrap}}</style></head>
 <body>
 <header class="no-print">
   <nav class="top-nav" aria-label="Ana menü">
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
+    <a href="bep-ve-ozel-egitim.html">BEP &amp; Özel Eğitim</a>
     <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
-    <a href="kaba-degerlendirme-ve-bop.html">KDF &amp; BÖP</a>
-    <a href="veli-brosurleri-ve-sunumlar.html">Broşür &amp; Sunum</a>
-    <a href="pdr-toplanti-ve-mevzuat.html">RPD Tutanak</a>
-    <a href="rehber-pdr-dokumanlari.html">PDR Evrakları</a>
-    <a href="danismanlik-tedbiri-formlari.html">5395 Tedbir</a>
-    <a href="rehberlik-ve-tedbir.html">Rehberlik</a>
+    <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
+    <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
+    <a href="rehberler.html">Kaynak Merkezi</a>
   </nav>
 </header>
 
@@ -740,7 +738,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
       <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>160.02.01</strong></td><td style="border:1px solid #e4d8e0;padding:7px">Bireysel Psikolojik Danışma</td><td style="border:1px solid #e4d8e0;padding:7px">Bireysel Görüşme Kaydı (Öğrenci/Veli)</td><td style="border:1px solid #e4d8e0;padding:7px">Kilitli Dolap · Gizli</td></tr>
       <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>160.02.04</strong></td><td style="border:1px solid #e4d8e0;padding:7px">Özel Eğitim &amp; RAM İşlemleri</td><td style="border:1px solid #e4d8e0;padding:7px">BEP / RAM Eğitsel Değerlendirme Yönlendirme</td><td style="border:1px solid #e4d8e0;padding:7px">Kilitli Dolap · KVKK</td></tr>
       <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>160.02.08</strong></td><td style="border:1px solid #e4d8e0;padding:7px">Veli / Öğretmen Seminerleri</td><td style="border:1px solid #e4d8e0;padding:7px">Müşavirlik / Grup Bilgilendirme Faaliyeti</td><td style="border:1px solid #e4d8e0;padding:7px">Yoklama + Faaliyet Raporu</td></tr>
-      <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>160.02.11</strong></td><td style="border:1px solid #e4d8e0;padding:7px">5395 Tedbir &amp; Kriz Müdahale</td><td style="border:1px solid #e4d8e0;padding:7px">Danışmanlık/Eğitim Tedbiri &amp; Sevk İşlemleri</td><td style="border:1px solid #e4d8e0;padding:7px">Kapalı Zarf · Kilitli Dolap</td></tr>
+      <tr><td style="border:1px solid #e4d8e0;padding:7px"><strong>Kurumun güncel EBYS planından doğrulayın</strong></td><td style="border:1px solid #e4d8e0;padding:7px">5395 Tedbir &amp; Kriz Müdahale</td><td style="border:1px solid #e4d8e0;padding:7px">Danışmanlık/Eğitim Tedbiri &amp; Sevk İşlemleri</td><td style="border:1px solid #e4d8e0;padding:7px">Kapalı Zarf · Kilitli Dolap</td></tr>
     </tbody>
   </table>
   </div>
@@ -767,7 +765,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 <section style="max-width:850px;margin:24px auto;padding:20px;background:#f1f7fa;color:#19384b;border-radius:16px;line-height:1.65;overflow-wrap:anywhere"><h2 style="font-size:1.2rem">Dosya kodu ararken hangi kelimeyle başlamalı?</h2><p>Örneğin “veli toplantısı tutanağı” için önce “veli”, ardından “toplantı” sözcüğünü ayrı ayrı arayın. “Tutanak” tek başına birçok farklı konuyu getirebilir. Bulduğunuz başlığın kapsamını kurumunuzun kullandığı planla karşılaştırın.</p></section>
 </main>
 
-<footer class="no-print">KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik Merkezi</a> · <a href="yeni-calismalarimiz.html">Yeni Çalışmalarımız</a></footer>
+<footer class="no-print">KapsaRota · <a href="/">Ana sayfa</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik Merkezi</a> · <a href="yeni-calismalarimiz.html">Yeni Çalışmalarımız</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -1191,7 +1189,7 @@ fetch('ssdp-160-data.json?v=2').then(r=>r.json()).then(d=>{
 }).catch(()=>notify('160 SSDP verisi yüklenemedi, lütfen sayfayı yenileyin.'));
 })();
 </script>
-<script src="rotaai.js" defer></script>
+<script src="rotaai.js?v=istek2" defer></script>
 <script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 <script src="kr-docx.js" defer></script>
 </body>

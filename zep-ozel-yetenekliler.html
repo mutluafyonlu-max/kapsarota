@@ -225,17 +225,15 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
 }
 </style>
 
-</head>
+<style>@media(min-width:901px){header nav[aria-label="Ana menü"]{flex-wrap:wrap;gap:clamp(8px,1.5vw,22px)}}@media(max-width:900px){header nav[aria-label="Ana menü"]{flex-wrap:wrap}}</style></head>
 <body>
 <header>
   <nav aria-label="Ana menü">
     <a class="brand" href="index.html"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
     <a href="bep-ve-ozel-egitim.html">BEP &amp; Özel Eğitim</a>
-    <a href="otomatik-bep-olusturucu.html?type=zep">Otomatik ZEP</a>
-    <a href="otomatik-bep-olusturucu.html?type=zep#planFollow">ZEP ürün ve hedef izleme</a>
+    <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
     <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
     <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
-    <a href="veli-brosurleri-ve-sunumlar.html">Veli Broşürleri</a>
     <a href="rehberler.html">Kaynak Merkezi</a>
   </nav>
 </header>
@@ -277,7 +275,7 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
   <section id="bilsem-modulleri">
     <div class="eyebrow" style="color:#4e3ba8">Yeni Havuz · 5 Üst Düzey BİLSEM / ZEP Modülü (58 Amaç)</div>
     <h2>5 Yeni BİLSEM / ZEP Üst Düzey Zenginleştirme Modülü</h2>
-<div style="margin:10px 0 14px;padding:11px 14px;border-radius:10px;background:#f4f8ff;border:1px solid #c5daf8;color:#1b3358;font-size:13.5px;line-height:1.5"><strong>2026–2027 BİLSEM Kılavuz Notu:</strong> Total görme, total işitme veya OSB tanılı öğrenciler belgelenmiş veli dilekçesiyle tablet ön değerlendirmesinden muaf tutulabilir; ikinci yetenek alanından aday gösterme %20 sınıf kontenjanını etkilemez.</div>
+<div style="margin:10px 0 14px;padding:11px 14px;border-radius:10px;background:#f4f8ff;border:1px solid #c5daf8;color:#1b3358;font-size:13.5px;line-height:1.5"><strong>2026–2027 BİLSEM Kılavuz Notu:</strong> Total görme veya işitme yetersizliği ya da otizm spektrum bozukluğu için aday gösterme süresinde sağlık kurulu raporu veya ÇÖZGER ile veli dilekçesi okul yönlendirme komisyonuna sunulur. Ön değerlendirme muafiyetini il tanılama sınav komisyonu kararlaştırır. İkinci yetenek alanı %20 hesabına yeniden eklenmez. <a href="https://orgm.meb.gov.tr/meb_iys_dosyalar/2026_11/6afc28ac34ffa584278392_2026-2027_Bilim_ve_Sanat_Merkezleri_Ogrenci_Tanilama_ve_Yerlestirme_Kilavuzu.pdf">Kılavuz ve başvuru adımları</a></div>
     <p>Özel yetenekli ve BİLSEM öğrencileri için <strong>13 kademedeki 132 genel ZEP amacına</strong> ek olarak oluşturulan 5 üst düzey modül, <a href="otomatik-bep-olusturucu.html?type=zep">Otomatik ZEP Oluşturucu</a> içinde doğrudan seçilebilir:</p>
     <div class="zep-mod-grid">
       <article class="zep-mod-card">
@@ -582,7 +580,7 @@ footer{border-top:1px solid #e9dce6;padding:22px;text-align:center;background:#f
   </section>
 </main>
 
-<footer>KapsaRota · By MYS · <a href="yeni-calismalarimiz.html">Yeni Çalışmalarımız</a> · <a href="rehber-hakkimizda.html">Hakkımızda</a> · <a href="/">Ana sayfa</a></footer>
+<footer>KapsaRota · <a href="yeni-calismalarimiz.html">Yeni Çalışmalarımız</a> · <a href="rehber-hakkimizda.html">Hakkımızda</a> · <a href="/">Ana sayfa</a></footer>
 <div class="toast" id="zepToast" role="status" aria-live="polite" hidden></div>
 <script>
 (function(){'use strict';
@@ -679,7 +677,7 @@ window.addEventListener('hashchange',syncZHash);
 syncZHash();
 })();
 </script>
-<script src="rotaai.js" defer></script>
+<script src="rotaai.js?v=istek2" defer></script>
 <script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 <script src="kr-docx.js" defer></script>
 </body>

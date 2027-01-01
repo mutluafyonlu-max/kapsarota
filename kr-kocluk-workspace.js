@@ -322,6 +322,81 @@
       days?'Emek verdiğin her gün önemli. Bir sonraki adımını seç.':'En kısa görevle başla. İlk beş dakikada tek bir soruya odaklan.';
     return {results,target,aim,progress,days,encouragement};
   }
+  function netHistory(s,start,now){
+    const track=trackOf(s),db=s.studio?.[track]||{};
+    const modes=track.startsWith('YKS_')?['TYT',track.replace('YKS','AYT')]:[track];
+    const weeks=Array.from({length:6},(_,i)=>shifted(start,(i-5)*7));
+    return modes.map(mode=>({mode,points:weeks.map(date=>{
+      const end=shifted(date,6);
+      const sample=(db.exams||[]).filter(e=>e.mode===mode&&!e.partial&&Number.isFinite(e.net)&&e.date>=date&&e.date<=end&&e.date<=now);
+      const tasks=s.tasks.filter(t=>same(t,s)&&t.date>=date&&t.date<=end);
+      return {date,n:sample.length,mean:sample.length?sample.reduce((sum,e)=>sum+e.net,0)/sample.length:null,all:tasks.length,done:tasks.filter(t=>t.done).length};
+    })}));
+  }
+  function catchUpPlan(s,start,now){
+    if(start!==monday(now))return [];
+    const jobs=ordered(s.tasks.filter(t=>same(t,s)&&!t.done&&t.date<now&&t.date>=shifted(start,-7)&&!t.generated&&!t.time&&!t.supportId&&!t.roadDay&&!t.supportKey&&Number(t.minutes)>0));
+    const current=s.tasks.filter(t=>same(t,s)&&t.date>=start&&t.date<=shifted(start,6));
+    const days=weekBalance(current,start,now).days.filter(d=>d.date>=now);
+    const changes=[];
+    let count=current.filter(t=>!t.generated).length;
+    for(const task of jobs){
+      if(changes.length===3)break;
+      if(task.date<start&&count>=14)continue;
+      const slot=days.filter(d=>!d.used&&d.total+Number(task.minutes)<=90&&!current.some(t=>t.topic===task.topic&&t.date===d.date)).sort((a,b)=>a.total-b.total)[0];
+      if(!slot)continue;
+      if(task.date<start)count++;
+      slot.used=true;
+      changes.push({task,from:task.date,to:slot.date,total:slot.total+Number(task.minutes)});
+    }
+    return changes;
+  }
+  function weeklyReview(p,s){
+    const panel=html('details','','kcw-card');
+    panel.append(html('summary','6 haftalık net grafiği ve çalışma düzeni'));
+    for(const {mode,points} of netHistory(s,weekStart,today())){
+      panel.append(html('h4',mode.replace('_',' ')+' · Tam denemelerin haftalık ortalaması'));
+      const max=Math.max(1,...points.map(x=>Math.abs(x.mean||0)));
+      for(const x of points){
+        const row=html('div'),bar=html('div'),fill=html('div');
+        row.style.cssText='display:grid;grid-template-columns:3.5rem 1fr 6rem;align-items:center;gap:6px;margin:9px 0';
+        bar.style.cssText='background:#eae2eb;border-radius:6px;height:10px;position:relative';
+        const width=Math.abs(x.mean||0)/max*50;
+        fill.style.cssText='height:100%;position:absolute;width:'+width+'%;left:'+(x.mean<0?50-width:50)+'%;background:'+(x.mean<0?'#a43542':'#137566');
+        bar.append(fill);row.append(html('span',dateFmt(x.date).slice(0,5)),bar,html('span',x.n?x.mean.toLocaleString('tr-TR',{maximumFractionDigits:2})+' net ('+x.n+')':'Kayıt yok'));
+        panel.append(row);
+      }
+    }
+    panel.append(html('p','Çubuklar ortadaki sıfırdan başlar. Parantez içindeki sayı tam deneme adedidir. Her sınav kendi ölçeğinde gösterilir.'));
+    panel.append(button('Ders bazında deneme gir',()=>go(5)));
+    panel.append(html('h4','Haftalık görüşme · Yanıtlar kaydedilmez'));
+    const choices=[
+      ['Sınav öncesi kaygı çalışmayı zorlaştırdı mı?','Bir sonraki denemeyi kısa bölümlere ayırın. Gerekirse okul rehberlik servisiyle görüşün.'],
+      ['Uykudan veya molalardan ödün verdin mi?','Geç saatlerdeki bir görevi gündüze taşıyın ve mola süresini birlikte belirleyin.'],
+      ['Çalışmaya başlamakta zorlandın mı?','Öğrencinin seçtiği tek bir soruyla başlayın. Sonra hangi adımın işe yaradığını konuşun.']
+    ];
+    for(const [question,tip] of choices){
+      const label=html('label',question),sel=html('select'),hint=html('p');
+      for(const option of ['Seçiniz','Evet','Hayır','Konuşmak istemiyorum'])sel.add(new Option(option,option));
+      sel.onchange=()=>hint.textContent=sel.selectedIndex===1?tip:'';
+      label.append(sel);panel.append(label,hint);
+    }
+    p.append(panel);
+    const moves=catchUpPlan(s,weekStart,today());
+    if(!moves.length)return;
+    const box=html('details','','kcw-card');
+    box.append(html('summary','Telafi planı · '+moves.length+' görev önerisi'),html('p','Bu hafta ve geçen haftadan en fazla üç görev. Günlük toplam 90 dakikayı aşmaz. Onayladığınızda görevlerin eski tarihleri değişir.'));
+    for(const m of moves)box.append(html('p',m.task.topic+' · '+dateFmt(m.from)+' → '+dateFmt(m.to)+' · Gün toplamı '+m.total+' dk'));
+    box.append(button('Önerilen tarihleri uygula',()=>{
+      if(!confirm('Listelenen görevler yeni günlerine taşınsın mı?'))return;
+      const fresh=catchUpPlan(s,weekStart,today());
+      if(active()!==s||fresh.length!==moves.length||moves.some((m,i)=>fresh[i].task!==m.task||fresh[i].to!==m.to||fresh[i].from!==m.from)){render();return}
+      for(const m of moves)m.task.date=m.to;
+      if(!save()){for(const m of moves)m.task.date=m.from;say('Telafi değişiklikleri kaydedilemedi.');return}
+      edit='';render();say('Telafi görevleri taşındı.');
+    }));
+    p.append(box);
+  }
   function coachingCard(p,s){
     const track=trackOf(s),{results,target,aim,progress,days,encouragement}=coachingPulse(s);
     const card=html('section','','kcw-card');
@@ -431,6 +506,7 @@
     dailyFocus(p,s);
     balanceCard(p,s);
     coachingCard(p,s);
+    weeklyReview(p,s);
     const prev=s.tasks.filter(t=>same(t,s)&&t.date>=shifted(weekStart,-7)&&t.date<weekStart);
     if(prev.length){
       const sum=prev.reduce((n,t)=>n+(t.done?t.minutes:0),0);

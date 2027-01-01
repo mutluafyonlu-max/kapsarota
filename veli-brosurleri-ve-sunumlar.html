@@ -110,7 +110,7 @@
         {
           "@type": "ListItem",
           "position": 14,
-          "name": "Dikkat Eksikliği (DEHB) ve Evde Öğrenme Desteği · Veli Broşürü",
+          "name": "DEHB için evde dikkat ve çalışma ortamı · Veli Broşürü",
           "url": "https://www.kapsarota.com/veli-brosurleri-ve-sunumlar.html?konu=dehb_evde_destek"
         },
         {
@@ -376,7 +376,7 @@
 </style>
 
 <link rel="stylesheet" href="kr-kesfet.css">
-</head>
+<style>@media(min-width:901px){header nav[aria-label="Ana menü"]{flex-wrap:wrap;gap:clamp(8px,1.5vw,22px)}}@media(max-width:900px){header nav[aria-label="Ana menü"]{flex-wrap:wrap}}</style></head>
 <body>
 <header>
   <nav aria-label="Ana menü">
@@ -542,7 +542,7 @@
       </div>
       <div class="seo-card is-dehb" id="dehbBroCard">
         <span class="seo-badge">Özel Eğitim / ÖÖG &amp; DEHB · Veli Broşürü</span>
-        <h3>DEHB ve Disleksi (ÖÖG) Velileri İçin Rehber: Evde Destek, Ödev Rutini, Eğitim Uyarlamaları ve Özgüven</h3>
+        <h3>DEHB ve disleksi birlikte görüldüğünde okul uyarlamaları ve ödev rutini</h3>
         <p>Öğrenme ve dikkat farklılıkları, kısa ödev rutini, okul içi uyarlamalar ile merkezî sınav tedbirleri arasındaki fark ve özgüveni destekleme.</p>
         <a href="?konu=dehb_disleksi" data-jump="dehb_disleksi">DEHB &amp; Disleksi broşürünü aç →</a>
         <div class="seo-sublinks">
@@ -595,15 +595,15 @@
 </section>
 <script>
 (function(){
-  function dlDoc(fn, title, body){
-    const d='<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="tr"><head><meta charset="utf-8"><title>'+title+'</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5}h1{font-size:14pt;color:#481332;border-bottom:1.5pt solid #781c50;padding-bottom:4pt}table{width:100%;border-collapse:collapse;margin:10pt 0}th,td{border:1pt solid #666;padding:6pt;text-align:left}th{background:#f3e8ef}</style></head><body><h1>'+title+'</h1>'+body+'</body></html>';
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff',d],{type:'application/msword;charset=utf-8'})); a.download=fn; a.click();
+  function dlDoc(fn,title,body){
+    if(!window.KR_DOCX?.downloadHtmlAsDocx){alert('Word aracı yüklenemedi. Sayfayı yenileyin.');return}
+    window.KR_DOCX.downloadHtmlAsDocx(fn,title,body);
   }
   const b1=document.getElementById('btnSeminerNot');
   const b2=document.getElementById('btnSeminerYoklama');
   if(b1) b1.onclick=()=>{
     const h=document.querySelector('h2,h1'); const konu=h?h.textContent.trim():'Veli Bilgilendirme Semineri';
-    dlDoc('KapsaRota-Seminer-Konusmaci-Notlari.doc','VELİ SEMİNERİ KONUŞMACI NOTLARI VE 45 DK AKIŞ PLANI',
+    dlDoc('KapsaRota-Seminer-Konusmaci-Notlari.docx','VELİ SEMİNERİ KONUŞMACI NOTLARI VE 45 DK AKIŞ PLANI',
       '<p><strong>Konu:</strong> '+konu+' | <strong>Süre:</strong> 45 Dakika</p>'
       +'<table><tr><th>Bölüm</th><th>Süre</th><th>Konuşmacı Notları &amp; Uygulama</th></tr>'
       +'<tr><td>1. Karşılama &amp; Isınma</td><td>5 dk</td><td>Velilere katılım için teşekkür edilir; günlük hayattan kısa bir ortak soru sorulur.</td></tr>'
@@ -614,7 +614,7 @@
   if(b2) b2.onclick=()=>{
     const today=new Date().toLocaleDateString('tr-TR');
     let rows=''; for(let i=1;i<=15;i++) rows+='<tr><td>'+i+'</td><td></td><td></td><td></td></tr>';
-    dlDoc('KapsaRota-Seminer-Yoklama-ve-Degerlendirme.doc','VELİ SEMİNERİ KATILIM YOKLAMA VE DEĞERLENDİRME FORMU',
+    dlDoc('KapsaRota-Seminer-Yoklama-ve-Degerlendirme.docx','VELİ SEMİNERİ KATILIM YOKLAMA VE DEĞERLENDİRME FORMU',
       '<p><strong>Okul:</strong> ………………………… | <strong>Tarih:</strong> '+today+' | <strong>Konu:</strong> …………………………</p>'
       +'<table><tr><th style="width:8%">No</th><th style="width:36%">Veli Adı Soyadı</th><th style="width:26%">Öğrenci Sınıfı</th><th style="width:30%">İmza</th></tr>'+rows+'</table>'
       +'<h3>Kısa Veli Değerlendirme (1: Katılmıyorum – 5: Tamamen Katılıyorum)</h3>'
@@ -627,7 +627,7 @@
 </script>
 </main>
 
-<footer>KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a> · <a href="rehber-hakkimizda.html">Hakkımızda</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
+<footer>KapsaRota · <a href="/">Ana sayfa</a> · <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a> · <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a> · <a href="rehber-hakkimizda.html">Hakkımızda</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -910,7 +910,7 @@ fetch('veli-brosurleri-data.json?v=4').then(r=>{
 });
 })();
 </script>
-<script src="rotaai.js" defer></script>
+<script src="rotaai.js?v=istek2" defer></script>
 <script id="kr-unified-nav-js">(function(){var n=document.querySelector('header nav');if(!n||n.querySelector('.kr-mob-menu-btn'))return;var b=document.createElement('button');b.type='button';b.className='kr-mob-menu-btn';b.setAttribute('aria-expanded','false');b.textContent='☰ Menü';b.addEventListener('click',function(){var o=n.classList.toggle('kr-nav-open');b.setAttribute('aria-expanded',o?'true':'false');});var br=n.querySelector('.brand');if(br&&br.nextSibling)n.insertBefore(b,br.nextSibling);else n.appendChild(b);})();</script>
 <script src="kr-docx.js" defer></script>
 </body>

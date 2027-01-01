@@ -104,17 +104,16 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
 @page{size:A4 portrait;margin:12mm}
 @media print{header,footer,.toast,main>:not(#planSec),#planSec .no-print{display:none!important}body{background:#fff}main{max-width:none;padding:0}#planSec{border:0;padding:0;margin:0}.plan-sheet{border:0;padding:0}.table-scroll{overflow:visible}.plan-sheet table{min-width:0;width:100%;font-size:9pt}.plan-sheet th,.plan-sheet td{padding:5pt;overflow-wrap:anywhere}.plan-sheet tr{break-inside:avoid}}
 </style>
-</head>
+<style>@media(min-width:901px){header nav[aria-label="Ana menü"]{flex-wrap:wrap;gap:clamp(8px,1.5vw,22px)}}@media(max-width:900px){header nav[aria-label="Ana menü"]{flex-wrap:wrap}}</style></head>
 <body>
 <header class="no-print">
   <nav class="top-nav" aria-label="Ana menü">
     <a class="brand" href="/"><img src="logo.png" width="36" height="36" alt="" style="border-radius:8px" decoding="async">KapsaRota</a>
+    <a href="bep-ve-ozel-egitim.html">BEP &amp; Özel Eğitim</a>
+    <a href="otomatik-bep-olusturucu.html">Otomatik BEP</a>
+    <a href="rehberlik-ve-tedbir.html">Rehberlik &amp; 5395</a>
     <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a>
-    <a href="calisma-programi-olustur.html">Çalışma Programı</a>
-    <a href="deneme-analizi-araci.html">Deneme Analizi</a>
-    <a href="lgs-net-hesaplama.html">LGS / TYT Net</a>
-    <a href="lgs-yks-calisma-programi-pdf.html" style="text-decoration:underline">2026–2027 Program</a>
-    <a href="rehberlik-ve-tedbir.html">Rehberlik</a>
+    <a href="rehberler.html">Kaynak Merkezi</a>
   </nav>
 </header>
 
@@ -199,7 +198,7 @@ footer{border-top:1px solid #e7dbe3;padding:22px;text-align:center;background:#f
     </ul>
   </section>
 </main>
-<footer class="no-print">KapsaRota · By MYS · <a href="/">Ana sayfa</a> · <a href="sinav-ve-kocluk.html">Sınav ve Koçluk</a> · <a href="deneme-analizi-araci.html">Deneme Analizi</a></footer>
+<footer class="no-print">KapsaRota · <a href="/">Ana sayfa</a> · <a href="sinav-ve-kocluk.html">Sınav ve Koçluk</a> · <a href="deneme-analizi-araci.html">Deneme Analizi</a></footer>
 <div class="toast" id="krToast" role="status" aria-live="polite" hidden></div>
 <script>
 (function(){'use strict';
@@ -318,7 +317,7 @@ document.getElementById('dlVeliDoc').addEventListener('click',()=>{
 resetCourses();loadDraft();build();renderSlide();
 })();
 </script>
-<script src="rotaai.js" defer></script>
+<script src="rotaai.js?v=istek2" defer></script>
 <script src="kr-docx.js" defer></script>
 </body>
 </html>

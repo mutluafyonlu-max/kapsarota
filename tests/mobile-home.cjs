@@ -24,6 +24,24 @@ const server=http.createServer((req,res)=>{
    page.setDefaultTimeout(9000);
    await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
    const visit=path=>page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
+   await visit('yeni-calismalarimiz.html');
+   assert.equal(await page.locator('#vakaList .vaka-card').count(),30);
+   await visit('rehber-hakkimizda.html');
+   assert.equal(await page.locator('link[rel=canonical]').first().getAttribute('href'),'https://www.kapsarota.com/rehber-hakkimizda.html');
+   await visit('profesyonel-egitim-koclugu.html');
+   await page.locator('#kcw-demo').evaluate(n=>n.click());
+   await page.getByText('6 haftalık net grafiği ve çalışma düzeni',{exact:true}).first().waitFor({state:'attached'});
+   assert.equal(await page.locator('#kcw-track option').count(),6);
+   await page.route('**/bep-data-*.json*',route=>route.abort());
+   await visit('kaba-degerlendirme-ve-bop.html');
+   await page.waitForFunction(()=>Array.from(document.querySelectorAll('#kArea option')).some(o=>o.value==='Matematik'));
+   await visit('otomatik-bep-olusturucu.html');
+   await page.waitForFunction(()=>Array.from(document.querySelectorAll('#bepArea option')).some(o=>o.value==='Matematik'));
+   assert.equal(await page.locator('#bepGrade').inputValue(),'5');
+   await page.locator('#skillList button.sc-btn[data-v="2"]').first().evaluate(n=>n.click());
+   await page.locator('#skillList input[placeholder*="Doğrudan gözlem"]').first().waitFor({state:'attached'});
+   assert.equal(await page.locator('#bepFamilyVoice').count(),1);
+   console.log('KR_AUDIT_MOBILE PASS');
    await visit('pdr-kriz-gozlem-pano-merkezi.html#secPano');
    await page.locator('#secPano').waitFor({state:'visible'});
    await page.evaluate(()=>{
