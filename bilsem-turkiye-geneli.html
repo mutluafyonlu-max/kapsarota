@@ -899,19 +899,35 @@
   async function loadBoard(grade) {
     document.querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.lg) === grade));
     const request=++boardVersion;
-    $('groupName').textContent=weekKey().split('-').reverse().join('.')+' haftası · '+grade+'. sınıf · '+selectedQCount+' soru · '+({karma:'Dengeli',kolay:'Kolay',zor:'Zor'})[selectedDiff];
+    const diffLbl=({karma:'Dengeli',kolay:'Kolay',zor:'Zor'})[selectedDiff];
+    $('groupName').textContent=weekKey().split('-').reverse().join('.')+' haftası · '+grade+'. sınıf · '+selectedQCount+' soru · '+diffLbl;
     const tb = $('lb-body');
     tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Yükleniyor…</td></tr>';
     try {
       const cfg = window.KAPSA_AUTH;
-      const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_board', {
-        method: 'POST',
-        headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_exam_code: groupCode(), p_grade: grade })
-      });
-      if (!r.ok) throw new Error('err');
-      const rows = await r.json();
+      const fetchCode = async (code) => {
+        const r = await fetch(cfg.url + '/rest/v1/rpc/kr_bilsem_tg_board', {
+          method: 'POST',
+          headers: { apikey: cfg.publishableKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_exam_code: code, p_grade: grade })
+        });
+        if (!r.ok) throw new Error('err');
+        return r.json();
+      };
+      let rows = await fetchCode(groupCode());
+      let usedWeek = weekKey();
+      let isFallback = false;
+      if (!rows.length) {
+        for (const daysBack of [7, 14]) {
+          const wk = weekKey(Date.now() - daysBack * 86400000);
+          const prev = await fetchCode(wk + '-' + selectedQCount + '-' + selectedDiff);
+          if (prev && prev.length) { rows = prev; usedWeek = wk; isFallback = true; break; }
+        }
+      }
       if(request!==boardVersion)return;
+      if (isFallback) {
+        $('groupName').textContent = usedWeek.split('-').reverse().join('.') + ' haftası (Bu hafta henüz kayıt yok, önceki hafta) · ' + grade + '. sınıf · ' + selectedQCount + ' soru · ' + diffLbl;
+      }
       if (!rows.length) { tb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">Bu sınıfta henüz kayıt yok — ilk sırayı sen al!</td></tr>'; return; }
       tb.replaceChildren();
       rows.slice(0,20).forEach(x=>{
