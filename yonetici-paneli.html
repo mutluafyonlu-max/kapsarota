@@ -321,20 +321,24 @@
           return;
         }
         const { data: isAdm } = await sb.rpc('kapsarota_is_admin_v1');
-        const [exRes, ankRes, akaRes, skRes] = await Promise.all([
+        const grpPair = (() => { try { return JSON.parse(localStorage.getItem('kr-vgroup:' + u.user.id) || 'null'); } catch { return null; } })();
+        const [exRes, ankRes, akaRes, skRes, v8Res] = await Promise.all([
           sb.from('kr_coach_exchange_v1').select('id, created_at, role, payload').order('created_at', { ascending: false }).limit(200),
           sb.from('veli_akademi_anket').select('*').order('created_at', { ascending: false }).limit(50),
           sb.from('akademi_basvurular').select('*').order('created_at', { ascending: false }).limit(50),
-          sb.from('sinav_katilim').select('*').order('created_at', { ascending: false }).limit(100)
+          sb.from('sinav_katilim').select('*').order('created_at', { ascending: false }).limit(100),
+          grpPair?.pub ? sb.rpc('kr_v8_list', { t: grpPair.pub, skip_rows: 0 }) : Promise.resolve({ data: [], error: null })
         ]);
         const errs = [
           skRes.error && ('Sınav Katılım: ' + skRes.error.message),
           exRes.error && ('Veli Deneme: ' + exRes.error.message),
+          v8Res.error && ('Grup Veli Deneme: ' + v8Res.error.message),
           ankRes.error && ('Veli Anket: ' + ankRes.error.message),
           akaRes.error && ('Akademi: ' + akaRes.error.message)
         ].filter(Boolean);
         const exRows = exRes.data || [];
-        const veliDenemeRows = exRows.filter(r => r.payload?.type === 'kr-veli-result-1' || r.role === 'veli');
+        const v8Rows = Array.isArray(v8Res.data) ? v8Res.data : [];
+        const veliDenemeRows = [...exRows.filter(r => r.payload?.type === 'kr-veli-result-1' || r.role === 'veli'), ...v8Rows];
         const ankRows = ankRes.data || [];
         const akaRows = akaRes.data || [];
         const akaWait = akaRows.filter(x => x.durum === 'bekliyor').length;
