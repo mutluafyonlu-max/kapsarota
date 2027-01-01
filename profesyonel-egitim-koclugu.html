@@ -45,10 +45,95 @@
 <h1 id="headline">Eğitim koçluğu · Yazılı notlarına göre haftalık ders programı</h1>
 <div class="kr-paths no-print"><a href="yazili-notuna-gore-ders-programi.html">Yazılı notuna göre ders programı</a></div>
 
-<nav class="roles" aria-label="Çalışma alanları"><a href="?panel=koc">Koç</a><a href="?panel=ogrenci">Öğrenci</a><a href="somestr-ve-ara-tatil-programi.html#kisisel">Konu takibi ve sömestr</a><a href="?panel=veli">Veli planı</a><a href="profesyonel-egitim-koclugu.html#deneme-yazili">Deneme ve yazılı analizi</a><a href="yks-obp.html">YKS OBP hesapla</a></nav>
+<nav class="roles" aria-label="Çalışma alanları"><a href="?panel=koc">Koç</a><a href="?panel=ogrenci">Öğrenci</a><a href="somestr-ve-ara-tatil-programi.html#kisisel">Konu takibi ve sömestr</a><a href="?panel=veli">Veli planı</a><a href="profesyonel-egitim-koclugu.html#deneme-yazili">Deneme ve yazılı analizi</a><a href="yks-obp.html">YKS OBP hesapla</a><a href="#koclukHizliAraclar">🧮 Puan · Soru Takibi · Pomodoro</a></nav>
 <section id="kr-veli"></section><section id="portal" class="kcw" hidden></section>
 <section id="kcw" class="kcw"></section>
 <noscript>Program oluşturmak için JavaScript'i etkinleştirin.</noscript>
+
+<section id="koclukHizliAraclar" class="no-print" style="margin:22px 0;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#3b1230 100%);color:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 10px 26px rgba(15,23,42,.15)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <div>
+      <span style="display:inline-block;background:rgba(251,191,36,.2);border:1px solid rgba(251,191,36,.5);color:#fef08a;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:4px">BÜTÜNLEŞİK SINAV ARAÇLARI</span>
+      <h2 style="margin:0;font-size:17.5px;color:#fff">🚀 LGS / TYT Puan Hesaplayıcı, 7 Günlük Soru Takibi &amp; 25+5 Pomodoro</h2>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap" id="kpTabs">
+      <button type="button" data-tab="puan" style="padding:7px 11px;border-radius:9px;border:1.5px solid #fbbf24;background:#fbbf24;color:#111827;font-weight:800;font-size:12px;cursor:pointer">🧮 LGS / TYT Puan</button>
+      <button type="button" data-tab="takip" style="padding:7px 11px;border-radius:9px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;font-size:12px;cursor:pointer">📅 7 Günlük Soru Takibi</button>
+      <button type="button" data-tab="pomo" style="padding:7px 11px;border-radius:9px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;font-size:12px;cursor:pointer">⏱️ 25+5 Pomodoro</button>
+    </div>
+  </div>
+  <div id="kpTab-puan" style="background:#fff;color:#0f172a;border-radius:12px;padding:14px">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+      <strong style="font-size:13.5px;color:#1e3a8a">Sınav:</strong>
+      <select id="kpSinavTur" style="padding:5px 9px;border:1.5px solid #cbd5e1;border-radius:7px;font-weight:700">
+        <option value="lgs">LGS (90 Soru · 500 Tam Puan + Yüzdelik Dilim)</option>
+        <option value="tyt">TYT (120 Soru · 500 Ham Puan)</option>
+      </select>
+    </div>
+    <div id="kpDersInputs" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-bottom:10px"></div>
+    <div id="kpPuanOut" style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"></div>
+  </div>
+  <div id="kpTab-takip" style="display:none;background:#fff;color:#0f172a;border-radius:12px;padding:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <strong style="font-size:13.5px;color:#481332">📅 Haftalık Kişisel Soru Takibi (Otomatik Kaydedilir)</strong>
+      <label style="font-size:12px;font-weight:700">Hedef Soru: <input id="kpHaftaHedef" type="number" value="700" min="50" max="5000" style="width:74px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px"></label>
+    </div>
+    <div id="kpGunler" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:10px"></div>
+    <div id="kpTakipOzet" style="background:#fdf4f8;border:1.5px solid #f0abfc;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;color:#701a75"></div>
+  </div>
+  <div id="kpTab-pomo" style="display:none;background:#fff;color:#0f172a;border-radius:12px;padding:16px;text-align:center">
+    <div id="kpPomoMode" style="font-size:12px;font-weight:800;color:#781c50;margin-bottom:4px">📚 ODAK OTURUMU (25 DAKİKA)</div>
+    <div id="kpPomoClock" style="font-size:44px;font-weight:900;letter-spacing:2px;color:#0f172a;margin:4px 0 10px">25:00</div>
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+      <button type="button" id="kpPomoStart" style="padding:8px 16px;border-radius:9px;border:0;background:#16a34a;color:#fff;font-weight:800;cursor:pointer">▶ Başlat</button>
+      <button type="button" id="kpPomoPause" style="padding:8px 16px;border-radius:9px;border:0;background:#f59e0b;color:#111827;font-weight:800;cursor:pointer">⏸ Duraklat</button>
+      <button type="button" id="kpPomoReset" style="padding:8px 16px;border-radius:9px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-weight:800;cursor:pointer">↺ Sıfırla</button>
+      <button type="button" id="kpPomoBreak" style="padding:8px 16px;border-radius:9px;border:1.5px solid #781c50;background:#fdf4f8;color:#781c50;font-weight:800;cursor:pointer">☕ 5 Dk Mola</button>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  const tabs=document.querySelectorAll('#kpTabs button');
+  tabs.forEach(b=>b.onclick=()=>{
+    tabs.forEach(x=>{x.style.background='transparent';x.style.color='#fff';x.style.borderColor='rgba(255,255,255,.35)';});
+    b.style.background='#fbbf24';b.style.color='#111827';b.style.borderColor='#fbbf24';
+    ['puan','takip','pomo'].forEach(t=>document.getElementById('kpTab-'+t).style.display=(b.dataset.tab===t?'block':'none'));
+  });
+  const LGS=[{k:'tr',ad:'Türkçe (20)',max:20,w:4.348,d:16,y:2},{k:'mat',ad:'Matematik (20)',max:20,w:4.253,d:12,y:3},{k:'fen',ad:'Fen (20)',max:20,w:4.123,d:15,y:2},{k:'ink',ad:'İnkılap (10)',max:10,w:1.666,d:9,y:1},{k:'din',ad:'Din (10)',max:10,w:1.899,d:9,y:0},{k:'ing',ad:'İngilizce (10)',max:10,w:1.507,d:8,y:1}];
+  const TYT=[{k:'tr',ad:'Türkçe (40)',max:40,w:3.3,d:30,y:5},{k:'sos',ad:'Sosyal (20)',max:20,w:3.4,d:14,y:3},{k:'mat',ad:'Matematik (40)',max:40,w:3.3,d:22,y:4},{k:'fen',ad:'Fen (20)',max:20,w:3.4,d:12,y:3}];
+  function renderP(){
+    const tur=document.getElementById('kpSinavTur').value, list=tur==='lgs'?LGS:TYT;
+    document.getElementById('kpDersInputs').innerHTML=list.map(i=>`<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px;font-size:12px"><strong style="display:block;margin-bottom:4px">${i.ad}</strong><div style="display:flex;gap:5px"><label style="flex:1">D<input class="kp-in" data-k="${i.k}" data-t="d" type="number" min="0" max="${i.max}" value="${i.d}" style="width:100%;padding:4px;border:1px solid #cbd5e1;border-radius:5px"></label><label style="flex:1">Y<input class="kp-in" data-k="${i.k}" data-t="y" type="number" min="0" max="${i.max}" value="${i.y}" style="width:100%;padding:4px;border:1px solid #cbd5e1;border-radius:5px"></label></div></div>`).join('');
+    document.querySelectorAll('.kp-in').forEach(e=>e.oninput=calcP); calcP();
+  }
+  function calcP(){
+    const tur=document.getElementById('kpSinavTur').value, list=tur==='lgs'?LGS:TYT, div=tur==='lgs'?3:4;
+    let net=0, puan=tur==='lgs'?194.75:100;
+    list.forEach(i=>{const d=Number(document.querySelector('.kp-in[data-k="'+i.k+'"][data-t="d"]').value)||0, y=Number(document.querySelector('.kp-in[data-k="'+i.k+'"][data-t="y"]').value)||0, n=Math.max(0,d-y/div); net+=n; puan+=n*i.w;});
+    puan=Math.min(500,Math.max(100,puan));
+    const dilim=tur==='lgs'?(puan>=480?'%0,5–%1,5':puan>=450?'%2–%4,5':puan>=410?'%5–%10':puan>=360?'%11–%20':'%20+'):(puan>=430?'İlk 15.000':puan>=380?'İlk 60.000':puan>=330?'İlk 150.000':'Gelişim Bandı');
+    document.getElementById('kpPuanOut').innerHTML=`<div><span style="font-size:11.5px;color:#475569;display:block">Tahmini ${tur.toUpperCase()} Puanı</span><strong style="font-size:23px;color:#1e3a8a">${puan.toFixed(2)} / 500</strong></div><div><span style="font-size:11.5px;color:#475569;display:block">Toplam Net</span><strong style="font-size:18px;color:#0f766e">${net.toFixed(2)} Net</strong></div><div><span style="font-size:11.5px;color:#475569;display:block">Tahmini Dilim</span><strong style="font-size:17px;color:#781c50">${dilim}</strong></div>`;
+  }
+  document.getElementById('kpSinavTur').onchange=renderP; renderP();
+  const G=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'], K='kr_kocluk_7gun_v1';
+  let sv={}; try{sv=JSON.parse(localStorage.getItem(K)||'{}');}catch(e){}
+  document.getElementById('kpGunler').innerHTML=G.map((g,i)=>`<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:7px;text-align:center"><strong style="display:block;font-size:12.5px;color:#481332;margin-bottom:4px">${g}</strong><input class="kp-gun" data-i="${i}" type="number" min="0" max="1000" value="${sv[i]||0}" style="width:100%;padding:4px;border:1px solid #cbd5e1;border-radius:5px;text-align:center;font-weight:700"></div>`).join('');
+  function updT(){
+    let sum=0,act=0; document.querySelectorAll('.kp-gun').forEach(e=>{const v=Number(e.value)||0;sv[e.dataset.i]=v;sum+=v;if(v>0)act++;});
+    try{localStorage.setItem(K,JSON.stringify(sv));}catch(e){}
+    const h=Number(document.getElementById('kpHaftaHedef').value)||700, pct=Math.min(100,Math.round(sum/h*100));
+    document.getElementById('kpTakipOzet').textContent='Toplam: '+sum+' / '+h+' Soru (%'+pct+') · Aktif Gün: '+act+'/7 · '+(pct>=100?'🏆 Haftalık hedef tamamlandı!':'Kalan: '+(h-sum)+' soru');
+  }
+  document.querySelectorAll('.kp-gun').forEach(e=>e.oninput=updT); document.getElementById('kpHaftaHedef').oninput=updT; updT();
+  let sec=1500,tm=null; const draw=()=>{document.getElementById('kpPomoClock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');};
+  document.getElementById('kpPomoStart').onclick=()=>{if(tm)return;tm=setInterval(()=>{if(sec>0){sec--;draw();}else{clearInterval(tm);tm=null;alert('Oturum tamamlandı!');}},1000);};
+  document.getElementById('kpPomoPause').onclick=()=>{clearInterval(tm);tm=null;};
+  document.getElementById('kpPomoReset').onclick=()=>{clearInterval(tm);tm=null;sec=1500;document.getElementById('kpPomoMode').textContent='📚 ODAK OTURUMU (25 DAKİKA)';draw();};
+  document.getElementById('kpPomoBreak').onclick=()=>{clearInterval(tm);tm=null;sec=300;document.getElementById('kpPomoMode').textContent='☕ MOLA ZAMANI (5 DAKİKA)';draw();};
+})();
+</script>
+
 </main><footer class="shell">KapsaRota · Eğitim koçluğu <a href="veri-guvenligi.html">Veri güvenliği</a> <a href="rehberlik-ve-tedbir.html">Rehberlik merkezi</a></footer>
 </body></html>
 
