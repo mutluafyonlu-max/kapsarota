@@ -200,6 +200,53 @@ footer{max-width:1060px;margin:0 auto 32px;padding:16px;text-align:center;font-s
   </div>
 </section>
 
+
+<section id="kisiselTakipStudyo" style="background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#3b1230 100%);color:#fff;border-radius:18px;padding:20px 22px;margin:20px 0;box-shadow:0 12px 30px rgba(15,23,42,.18)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+    <div>
+      <span style="display:inline-block;background:rgba(251,191,36,.2);border:1px solid rgba(251,191,36,.5);color:#fef08a;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:6px">ÜCRETSİZ SINAV ARAÇLARI &amp; KİŞİSEL TAKİP</span>
+      <h2 style="margin:0;font-size:19px;color:#fff">🚀 Ders Bazlı Puan Hesaplayıcı, 7 Günlük Soru Takibi &amp; Pomodoro</h2>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap" id="rpTabs">
+      <button type="button" data-tab="puan" style="padding:7px 12px;border-radius:9px;border:1.5px solid #fbbf24;background:#fbbf24;color:#111827;font-weight:800;font-size:12.5px;cursor:pointer">🧮 LGS / TYT Puan</button>
+      <button type="button" data-tab="takip" style="padding:7px 12px;border-radius:9px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer">📅 7 Günlük Soru Takibi</button>
+      <button type="button" data-tab="pomo" style="padding:7px 12px;border-radius:9px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer">⏱️ 25+5 Pomodoro</button>
+    </div>
+  </div>
+
+  <div id="rpTab-puan" style="background:#fff;color:#0f172a;border-radius:14px;padding:16px">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+      <strong style="font-size:14px;color:#1e3a8a">Sınav Seç:</strong>
+      <select id="rpSinavTur" style="padding:6px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-weight:700">
+        <option value="lgs">LGS (90 Soru · 500 Tam Puan + Yüzdelik Dilim)</option>
+        <option value="tyt">TYT (120 Soru · 500 Ham Puan)</option>
+      </select>
+    </div>
+    <div id="rpDersInputs" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px"></div>
+    <div id="rpPuanOut" style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"></div>
+  </div>
+
+  <div id="rpTab-takip" style="display:none;background:#fff;color:#0f172a;border-radius:14px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <strong style="font-size:14px;color:#481332">📅 Haftalık Kişisel Soru &amp; Çalışma Takip Çizelgesi (Otomatik Kaydedilir)</strong>
+      <label style="font-size:12.5px;font-weight:700">Haftalık Hedef Soru: <input id="rpHaftaHedef" type="number" value="700" min="50" max="5000" style="width:80px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px"></label>
+    </div>
+    <div id="rpGunler" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px"></div>
+    <div id="rpTakipOzet" style="background:#fdf4f8;border:1.5px solid #f0abfc;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:700;color:#701a75"></div>
+  </div>
+
+  <div id="rpTab-pomo" style="display:none;background:#fff;color:#0f172a;border-radius:14px;padding:18px;text-align:center">
+    <div id="pomoMode" style="font-size:12.5px;font-weight:800;color:#781c50;margin-bottom:4px">📚 ODAK OTURUMU (25 DAKİKA)</div>
+    <div id="pomoClock" style="font-size:48px;font-weight:900;letter-spacing:2px;color:#0f172a;margin:4px 0 12px">25:00</div>
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+      <button type="button" id="pomoStart" style="padding:9px 18px;border-radius:10px;border:0;background:#16a34a;color:#fff;font-weight:800;cursor:pointer">▶ Başlat</button>
+      <button type="button" id="pomoPause" style="padding:9px 18px;border-radius:10px;border:0;background:#f59e0b;color:#111827;font-weight:800;cursor:pointer">⏸ Duraklat</button>
+      <button type="button" id="pomoReset" style="padding:9px 18px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-weight:800;cursor:pointer">↺ Sıfırla</button>
+      <button type="button" id="pomoBreak" style="padding:9px 18px;border-radius:10px;border:1.5px solid #781c50;background:#fdf4f8;color:#781c50;font-weight:800;cursor:pointer">☕ 5 Dk Mola</button>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>KapsaRota · <a href="/">Ana sayfa</a> · <a href="sinav-ve-kocluk.html">Sınav &amp; Koçluk</a> · <a href="kapsarota-pro-studyo.html">Pro Stüdyo</a> · <a href="veri-guvenligi.html">Veri Güvenliği</a></footer>
@@ -370,6 +417,106 @@ function hesaplaBuffer(){
 ['hnTur','hnD','hnY','hnHedef'].forEach(id=>document.getElementById(id).oninput=hesaplaHizliNet);
 ['bfAksayan','bfUyku','bfKaygi'].forEach(id=>document.getElementById(id).oninput=hesaplaBuffer);
 hesaplaHizliNet(); hesaplaBuffer();
+
+
+(function(){
+  const tabs = document.querySelectorAll('#rpTabs button');
+  tabs.forEach(b => b.onclick = () => {
+    tabs.forEach(x => { x.style.background='transparent'; x.style.color='#fff'; x.style.borderColor='rgba(255,255,255,.35)'; });
+    b.style.background='#fbbf24'; b.style.color='#111827'; b.style.borderColor='#fbbf24';
+    ['puan','takip','pomo'].forEach(t => document.getElementById('rpTab-'+t).style.display = (b.dataset.tab===t?'block':'none'));
+  });
+
+  const LGS_DERS = [
+    {k:'tr', ad:'Türkçe (20)', max:20, w:4.348, d:16, y:2},
+    {k:'mat', ad:'Matematik (20)', max:20, w:4.253, d:12, y:3},
+    {k:'fen', ad:'Fen Bilimleri (20)', max:20, w:4.123, d:15, y:2},
+    {k:'ink', ad:'İnkılap (10)', max:10, w:1.666, d:9, y:1},
+    {k:'din', ad:'Din Kültürü (10)', max:10, w:1.899, d:9, y:0},
+    {k:'ing', ad:'İngilizce (10)', max:10, w:1.507, d:8, y:1}
+  ];
+  const TYT_DERS = [
+    {k:'tr', ad:'Türkçe (40)', max:40, w:3.3, d:30, y:5},
+    {k:'sos', ad:'Sosyal (20)', max:20, w:3.4, d:14, y:3},
+    {k:'mat', ad:'Matematik (40)', max:40, w:3.3, d:22, y:4},
+    {k:'fen', ad:'Fen Bilimleri (20)', max:20, w:3.4, d:12, y:3}
+  ];
+
+  function renderPuanInputs(){
+    const tur = document.getElementById('rpSinavTur').value;
+    const list = tur === 'lgs' ? LGS_DERS : TYT_DERS;
+    document.getElementById('rpDersInputs').innerHTML = list.map(item => `
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;font-size:12px">
+        <strong style="display:block;margin-bottom:5px;color:#1e293b">${item.ad}</strong>
+        <div style="display:flex;gap:6px">
+          <label style="flex:1">D<input class="rp-in" data-k="${item.k}" data-t="d" type="number" min="0" max="${item.max}" value="${item.d}" style="width:100%;padding:4px;border:1px solid #cbd5e1;border-radius:5px"></label>
+          <label style="flex:1">Y<input class="rp-in" data-k="${item.k}" data-t="y" type="number" min="0" max="${item.max}" value="${item.y}" style="width:100%;padding:4px;border:1px solid #cbd5e1;border-radius:5px"></label>
+        </div>
+      </div>`).join('');
+    document.querySelectorAll('.rp-in').forEach(el => el.oninput = calcPuan);
+    calcPuan();
+  }
+
+  function calcPuan(){
+    const tur = document.getElementById('rpSinavTur').value;
+    const list = tur === 'lgs' ? LGS_DERS : TYT_DERS;
+    const div = tur === 'lgs' ? 3 : 4;
+    let totalNet = 0, puan = tur === 'lgs' ? 194.75 : 100;
+    list.forEach(item => {
+      const d = Number(document.querySelector('.rp-in[data-k="'+item.k+'"][data-t="d"]').value)||0;
+      const y = Number(document.querySelector('.rp-in[data-k="'+item.k+'"][data-t="y"]').value)||0;
+      const n = Math.max(0, d - y/div);
+      totalNet += n;
+      puan += n * item.w;
+    });
+    puan = Math.min(500, Math.max(100, puan));
+    const yuzdelik = tur === 'lgs'
+      ? (puan>=480?'%0,5 – %1,5':puan>=450?'%2 – %4,5':puan>=410?'%5 – %10':puan>=360?'%11 – %20':'%20+')
+      : (puan>=430?'İlk 15.000':puan>=380?'İlk 60.000':puan>=330?'İlk 150.000':'Gelişim Bandı');
+    document.getElementById('rpPuanOut').innerHTML = `
+      <div><span style="font-size:12px;color:#475569;display:block">Tahmini ${tur.toUpperCase()} Puanı</span><strong style="font-size:26px;color:#1e3a8a">${puan.toFixed(2)} / 500</strong></div>
+      <div><span style="font-size:12px;color:#475569;display:block">Toplam Net</span><strong style="font-size:20px;color:#0f766e">${totalNet.toFixed(2)} Net</strong></div>
+      <div><span style="font-size:12px;color:#475569;display:block">Tahmini Dilim / Band</span><strong style="font-size:18px;color:#781c50">${yuzdelik}</strong></div>`;
+  }
+  document.getElementById('rpSinavTur').onchange = renderPuanInputs;
+  renderPuanInputs();
+
+  const GUNLER = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+  const KEY = 'kr_kocluk_7gun_v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch(e){}
+  document.getElementById('rpGunler').innerHTML = GUNLER.map((g,i) => `
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px;text-align:center">
+      <strong style="display:block;font-size:13px;color:#481332;margin-bottom:4px">${g}</strong>
+      <input class="rp-gun" data-i="${i}" type="number" min="0" max="1000" value="${saved[i]||0}" placeholder="Soru" style="width:100%;padding:5px;border:1px solid #cbd5e1;border-radius:6px;text-align:center;font-weight:700">
+    </div>`).join('');
+  function updateTakip(){
+    let sum = 0, activeDays = 0;
+    document.querySelectorAll('.rp-gun').forEach(el => {
+      const v = Number(el.value)||0; saved[el.dataset.i] = v; sum += v; if(v>0) activeDays++;
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e){}
+    const hedef = Number(document.getElementById('rpHaftaHedef').value)||700;
+    const pct = Math.min(100, Math.round((sum/hedef)*100));
+    document.getElementById('rpTakipOzet').textContent = 'Toplam: ' + sum + ' / ' + hedef + ' Soru (%' + pct + ') · Aktif Gün: ' + activeDays + '/7 · ' + (pct>=100 ? '🏆 Haftalık hedef tamamlandı!' : 'Kalan: ' + (hedef-sum) + ' soru');
+  }
+  document.querySelectorAll('.rp-gun').forEach(el => el.oninput = updateTakip);
+  document.getElementById('rpHaftaHedef').oninput = updateTakip;
+  updateTakip();
+
+  let sec = 1500, timer = null;
+  function drawPomo(){
+    const m = String(Math.floor(sec/60)).padStart(2,'0'), s_ = String(sec%60).padStart(2,'0');
+    document.getElementById('pomoClock').textContent = m + ':' + s_;
+  }
+  document.getElementById('pomoStart').onclick = () => {
+    if(timer) return;
+    timer = setInterval(() => { if(sec>0){ sec--; drawPomo(); } else { clearInterval(timer); timer=null; alert('Oturum tamamlandı! 5 dakika mola verebilirsiniz.'); } }, 1000);
+  };
+  document.getElementById('pomoPause').onclick = () => { clearInterval(timer); timer=null; };
+  document.getElementById('pomoReset').onclick = () => { clearInterval(timer); timer=null; sec=1500; document.getElementById('pomoMode').textContent='📚 ODAK OTURUMU (25 DAKİKA)'; drawPomo(); };
+  document.getElementById('pomoBreak').onclick = () => { clearInterval(timer); timer=null; sec=300; document.getElementById('pomoMode').textContent='☕ MOLA ZAMANI (5 DAKİKA)'; drawPomo(); };
+})();
 
 </script>
 </body>
