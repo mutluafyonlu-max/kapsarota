@@ -1276,6 +1276,20 @@
     $('pick').onclick=()=>{const panel=document.getElementById('kcw-import-panel');panel.open=true;panel.scrollIntoView({block:'start'});};
   }
   // Names, school numbers and the private link stay outside academic storage.
+  window.KRFamilyCard=(code,invite)=>{
+    const matches=records.filter(s=>s.code===code&&s.parentInvite===invite);
+    if(!invite||matches.length!==1||host.inert)return '';
+    const s=matches[0],start=monday(today()),end=shifted(start,6);
+    const tasks=s.tasks.filter(t=>same(t,s)&&t.date>=start&&t.date<=end);
+    if(!tasks.length)return '';
+    const finished=tasks.filter(t=>t.done),days=new Set(finished.map(t=>t.date)).size;
+    const mins=items=>items.reduce((n,t)=>n+(Number(t.minutes)||0),0);
+    return [dateFmt(start)+' – '+dateFmt(end),'Tamamlanan görevler · '+finished.length+' / '+tasks.length,
+      'Tamamlanan görevlerin planlanan süresi · '+mins(finished)+' / '+mins(tasks)+' dk',
+      'Görev tamamlanan gün · '+days,
+      days?'Bu hafta hangi çalışma yönteminin işe yaradığını birlikte konuşabilirsiniz.':'İlk çalışma için birlikte kısa ve uygun bir zaman seçebilirsiniz.'
+    ].join('\n');
+  };
   function prepareVeli(code,v,invite){
     const index=records.findIndex(x=>x.code===code),existing=records[index];
     if(host.inert||!window.KRStudentCode.valid(code)||!invite)throw Error('Kod veya çalışma alanı geçersiz.');

@@ -429,6 +429,104 @@ function renderForm(v,grouped,inv){
  KRObp.attach($('form'),$('grades'),$('extra'),false,v);
  $('add').onclick=()=>addExam();$('extra').onclick=()=>addGrade({subject:''});
 }
+// Personal invitations only. Portal envelopes never enter the academic submission stream.
+const portalType='family-week-v1';
+const portalNode=(tag,value='')=>{const n=document.createElement(tag);n.textContent=value;return n};
+const portalDate=d=>new Date(d).toLocaleDateString('tr-TR',{timeZone:'Europe/Istanbul'});
+const homeOptions=['Henüz değerlendiremedik','Düzenli çalıştı','Başlamakta zorlandı','Konu desteği gerekiyor','Programı yeniden değerlendirelim'];
+async function portalSend(inv,key,data){
+ const enc=await crypt(inv,key,{...data,scope:portalType});
+ const recipient=data.kind==='card'?inv.recipient:inv.owner;
+ return insert(recipient,{type:RES,portal:portalType,portalId:inv.id,box:enc.box,iv:enc.iv});
+}
+async function portalRead(rows,inv,key,kind){
+ const from=kind==='card'?inv.owner:inv.recipient,to=kind==='card'?inv.recipient:inv.owner;
+ const out=[];
+ for(const r of rows){
+  if(r.owner!==from||r.recipient!==to||r.payload.portal!==portalType||r.payload.portalId!==inv.id)continue;
+  try{
+   const v=await crypt(inv,key,r.payload,true);
+   if(v.scope!==portalType||v.kind!==kind)continue;
+   if(kind==='card'&&(typeof v.text!=='string'||v.text.length>1600))continue;
+   if(kind==='reply'&&(!homeOptions.includes(v.home)||!Number.isInteger(v.days)||v.days<0||v.days>7||typeof v.note!=='string'||v.note.length>300||typeof v.slot!=='string'||v.slot.length>80))continue;
+   out.push({...v,id:r.id,at:r.created_at});
+  }catch{}
+ }
+ return out.sort((a,b)=>b.at.localeCompare(a.at));
+}
+function portalReply(v){
+ return [portalDate(v.at),v.home,'Evde çalışma · '+v.days+' gün',v.slot?'Görüşme talebi · '+v.slot:'',v.note].filter(Boolean).join(' · ');
+}
+async function parentPortal(inv,key,check){
+ const panel=portalNode('section');$('form').before(panel);
+ panel.append(portalNode('h2','Haftalık karne ve öğretmene dönüş'));
+ const [cards,answers]=await Promise.all([
+  query('recipient',RES,inv.owner).then(rows=>portalRead(rows,inv,key,'card')),
+  query('owner',RES,inv.owner).then(rows=>portalRead(rows,inv,key,'reply'))
+ ]);
+ const card=cards[0];
+ if(card){
+  const text=portalNode('p',card.text);text.style.whiteSpace='pre-line';
+  panel.append(portalNode('strong','Son paylaşım · '+portalDate(card.at)),text);
+ }else panel.append(portalNode('p','Henüz karne paylaşılmadı. Öğretmene geri bildirim gönderebilirsiniz.'));
+ const form=portalNode('form');panel.append(form);
+ function field(title,tag){
+  const l=portalNode('label',title),n=portalNode(tag);l.append(n);form.append(l);return n;
+ }
+ const home=field('Evde çalışma gözlemi','select');for(const label of homeOptions)home.add(new Option(label,label));
+ const days=field('Son 7 günde evde çalışılan gün sayısı','input');days.type='number';days.min=0;days.max=7;days.required=true;
+ const note=field('Öğretmene kısa not · Özel bilgi yazmayın','textarea');note.maxLength=300;
+ const slot=field('Görüşme istiyorsanız uygun gün ve saatler','input');slot.maxLength=80;
+ const send=portalNode('button','Öğretmene gönder'),status=portalNode('p');status.setAttribute('role','status');
+ form.append(portalNode('p','Görüşme talebi için öğretmenin onayını bekleyin. Yanıtınız öğretmen hesabıyla paylaşılır.'),send,status);
+ const log=portalNode('div');panel.append(log);
+ function show(v){
+  const item=portalNode('div');item.append(portalNode('p',portalReply(v)),act('Yanıtımı sil',async()=>{
+   if(confirm('Bu geri bildirim silinsin mi?')){await auth();await remove(v.id);item.remove()}
+  }));log.prepend(item);
+ }
+ answers.reverse().forEach(show);
+ form.onsubmit=async e=>{
+  e.preventDefault();if(send.disabled)return;
+  const data={kind:'reply',cardId:card?.id||'',home:home.value,days:days.valueAsNumber,note:note.value.trim(),slot:slot.value.trim()};
+  if(!confirm('Geri bildiriminiz öğretmene gönderilsin mi?'))return;
+  send.disabled=true;
+  try{
+   await auth();await check();
+   const r=await portalSend(inv,key,data);
+   show({...data,id:r.id,at:r.created_at});form.reset();status.textContent='Geri bildiriminiz gönderildi.';
+  }catch{status.textContent='Gönderim doğrulanamadı. Tekrar denemeden önce sayfayı yenileyip kayıtları kontrol edin.'}
+  finally{send.disabled=false}
+ };
+}
+function teacherPortal(item,inv,key,code,cards){
+ const panel=portalNode('details');item.append(panel);
+ panel.append(portalNode('summary','Haftalık karne paylaş'));
+ const preview=portalNode('p');preview.style.whiteSpace='pre-line';
+ let draft='';
+ const send=act('Kontrol ettim, veliyle paylaş',async()=>{
+  if(!draft||send.disabled||!confirm(code+' koduna bağlı veli hesabıyla bu karne paylaşılsın mı?'))return;
+  send.disabled=true;
+  try{
+   await auth();
+   const active=await request(client.from(table).select('id').eq('id',inv.id).eq('owner',user.id).eq('recipient',inv.recipient).maybeSingle());
+   if(!active||await fingerprint(key)!==inv.payload.hash)error('Davet doğrulanamadı.');
+   if(draft!==window.KRFamilyCard(code,inv.id))error('Plan değişti. Önizlemeyi yenileyin.');
+   await portalSend(inv,key,{kind:'card',text:draft});
+   preview.textContent='Karne paylaşıldı.';draft='';await refresh();
+  }finally{send.disabled=!draft}
+ });
+ send.disabled=true;
+ panel.append(portalNode('p','Önce veli kaydını Koçluk Pro’ya aktarın. Yalnız bu haftanın çalışma özeti paylaşılır.'),act('Karneyi önizle',()=>{
+  draft=window.KRFamilyCard?.(code,inv.id)||'';
+  preview.textContent=draft||'Eşleşen öğrenci dosyası veya bu hafta için görev yok.';send.disabled=!draft;
+ }),preview,send);
+ for(const card of cards){
+  const r=portalNode('details');r.append(portalNode('summary','Paylaşılan karne · '+portalDate(card.at)),portalNode('p',card.text),act('Karneyi kaldır',async()=>{
+   if(confirm('Karne veli portalından kaldırılsın mı?')){await auth();await remove(card.id);await refresh()}
+  }));panel.append(r);
+ }
+}
 async function openParent(create=false,chosen){
  await auth();
  const [a,b,c]=location.hash.slice(1).trim().split('.');
@@ -448,6 +546,7 @@ async function openParent(create=false,chosen){
  const v=latest?validate(await crypt(inv,key,rows[0].payload,true)):{};
  $('connect').hidden=true;
  renderForm(v,grouped,inv);
+ if(!grouped)parentPortal(inv,key,check).catch(()=>info('Karne ve geri dönüşler alınamadı. Sayfayı yenileyin.'));
  if(ctx?.preview){
   info('Öğretmen hesabınız açık. Aşağıda velilerin göreceği formu deneyebilirsiniz. Önizlemede bilgi gönderilmez.');
   const form=$('form');form.onsubmit=e=>e.preventDefault();
@@ -470,7 +569,9 @@ async function openParent(create=false,chosen){
  };
  $('body').append(act('Buluttaki gönderilerimi sil',async()=>{
   if(!confirm('Bu öğrenciye ait gönderileriniz silinsin mi? Öğretmenin daha önce aldığı yerel kopyaları ayrıca silmesi gerekir.'))return;
-  await auth();for(const r of await previous())await remove(r.id);location.reload()
+  await auth();for(const r of await previous())await remove(r.id);
+  if(!grouped)for(const r of await query('owner',RES,inv.owner))if(r.payload.portalId===id)await remove(r.id);
+  location.reload()
  }));
  if(grouped)$('body').append(act('Başka çocuk ekle',async()=>{
   if(!confirm('Kaydetmediğiniz değişiklikler kaybolur. Başka bir çocuk için boş form açılsın mı?'))return;
@@ -492,6 +593,10 @@ async function refresh(automatic=false){
  await auth();
  let invs=[],replies=[],legacyError=false;
  try{[invs,replies]=await Promise.all([query('owner',INV),query('recipient',RES)])}catch{legacyError=true}
+ const portalRows=replies.filter(r=>r.payload.portal===portalType);
+ replies=replies.filter(r=>!r.payload.portal);
+ const outgoing=invs.length?(await query('owner',RES)).filter(r=>r.payload.portal===portalType):[];
+ const inbox=[];
  const pair=getGroup(),seen=new Set();let locked=0;
  if(pair)replies.push(...await receiveGuests(pair));
  const entries=[];
@@ -503,7 +608,7 @@ async function refresh(automatic=false){
   if(!pair||group!==pair.pub){locked++;continue}
   invs.push({id:invite,owner:user.id,recipient:reply.owner,groupReply:reply,payload:{code:labelFor(invite)}});
  }
- const snapshot=JSON.stringify([pair?.pub,invs.map(x=>[x.id,!!localStorage.getItem(keyName(x.id))]),replies.map(x=>x.id)]);
+ const snapshot=JSON.stringify([portalRows.map(r=>r.id),outgoing.map(r=>r.id),pair?.pub,invs.map(x=>[x.id,!!localStorage.getItem(keyName(x.id))]),replies.map(x=>x.id)]);
  if(snapshot===lastSnapshot&&automatic===true)return;
  const box=document.createDocumentFragment(),open=new Set(Array.from($('list').querySelectorAll('details[open]'),e=>e.dataset.id));
  const openCls=new Set(Array.from($('list').querySelectorAll('details.v-cls-group[open]'),e=>e.dataset.cls));
@@ -537,6 +642,14 @@ async function refresh(automatic=false){
      }));
     }catch{sum.textContent=code+' · Yanıt açılamadı. Bağlantıyı doğrulayın.'}
    }
+   if(!inv.groupReply){
+    const cards=await portalRead(outgoing,inv,key,'card');
+    teacherPortal(item,inv,key,code,cards);
+    for(const answer of await portalRead(portalRows,inv,key,'reply')){
+     const card=cards.find(c=>c.id===answer.cardId);
+     inbox.push({code,answer,week:card?.text.split('\n')[0]||''});
+    }
+   }
    if(reply?.guest)item.append(act('Bu kaydı sil',async()=>{
     if(!confirm('Bu veli kaydı silinsin mi? Daha önce aktarılan çalışma planı ayrıca silinmelidir.'))return;
     await auth();
@@ -554,8 +667,10 @@ async function refresh(automatic=false){
    }));
   }
   if(!inv.groupReply)item.append(act('Daveti kapat',async()=>{
-   if(!confirm('Veli artık bu bağlantıyla gönderi yapamaz. Önce veliden gönderilerini silmesini isteyin. Buluttaki eski gönderiler ve yerel planlar ayrıca silinmelidir.'))return;
-   await auth();await remove(inv.id);localStorage.removeItem(keyName(inv.id));$('url').value='';$('url').hidden=true;await refresh()
+   if(!confirm('Paylaşılan karneler kaldırılacak. Veli artık bu bağlantıyla gönderi yapamaz. Önce veliden gönderilerini silmesini isteyin. Buluttaki eski gönderiler ve yerel planlar ayrıca silinmelidir.'))return;
+   await auth();
+   for(const r of await query('owner',RES,inv.recipient))if(r.payload.portalId===inv.id)await remove(r.id);
+   await remove(inv.id);localStorage.removeItem(keyName(inv.id));$('url').value='';$('url').hidden=true;await refresh()
   }));
   if(studentEntry){
    const clsKey=studentEntry.v.cls||'Diğer';
@@ -626,6 +741,20 @@ async function refresh(automatic=false){
   const psum=document.createElement('summary');psum.textContent='⏳ Yanıt Bekleyen / Kilitli Davetler ('+pendingItems.length+')';
   pgrp.append(psum,...pendingItems);box.append(pgrp);
  }
+ const responses=portalNode('details');responses.dataset.id='portal-responses';responses.open=open.has(responses.dataset.id);
+ responses.append(portalNode('summary','Veli geri dönüşleri · '+inbox.length+' kayıt · '+inbox.filter(x=>x.answer.slot).length+' görüşme talebi'));
+ const requestsOnly=portalNode('input');requestsOnly.type='checkbox';
+ const filter=portalNode('label','Yalnız görüşme talepleri');filter.prepend(requestsOnly);responses.append(filter);
+ const feed=portalNode('div');responses.append(feed);
+ function drawInbox(){
+  feed.replaceChildren();
+  for(const {code,answer,week} of inbox.sort((a,b)=>b.answer.at.localeCompare(a.answer.at))){
+   if(requestsOnly.checked&&!answer.slot)continue;
+   feed.append(portalNode('strong',[code,week].filter(Boolean).join(' · ')),portalNode('p',portalReply(answer)));
+  }
+  if(!feed.childElementCount)feed.append(portalNode('p','Görüntülenecek geri bildirim yok.'));
+ }
+ requestsOnly.onchange=drawInbox;drawInbox();box.prepend(responses);
  classView(entries);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);info((pair?'':'Bu tarayıcıda sınıf anahtarı yok. Sınıf bağlantısıyla gelen kayıtlar kontrol edilemedi. Bağlantıyı oluşturduğunuz cihazı kullanın veya anahtar yedeğinizi geri yükleyin. ')+(legacyError?'Eski davetler alınamadı. ':'')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' öğrenci / davet · '+new Date().toLocaleTimeString('tr-TR'));
  }finally{refreshing=false}
 }
@@ -675,8 +804,8 @@ async function connect(manual=false){
   info('Sınıf bağlantısını öğretmeninizden alıp açın. Sadece kişisel davet için hesap kodu gerekir.');
   $('body').replaceChildren(act('Hesap kodumu kopyala',()=>navigator.clipboard.writeText(user.id)));
   const replies=await query('owner',RES);
-  for(const id of new Set(replies.map(r=>r.payload.invite))){
-   const rows=replies.filter(r=>r.payload.invite===id),row=rows[0];
+  for(const id of new Set(replies.map(r=>r.payload.invite||r.payload.portalId))){
+   const rows=replies.filter(r=>(r.payload.invite||r.payload.portalId)===id),row=rows[0];
    const d=document.createElement('details'),summary=document.createElement('summary');
    summary.textContent='Gönderi · '+new Date(row.created_at).toLocaleString('tr-TR');d.append(summary);
    d.append(document.createTextNode('Alıcı: '+row.recipient+' / Davet: '+id));
