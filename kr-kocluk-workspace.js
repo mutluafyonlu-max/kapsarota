@@ -424,6 +424,10 @@
       html('strong',dateFmt(weekStart)+' – '+dateFmt(shifted(weekStart,6))),
       button('Sonraki hafta',()=>{weekStart=shifted(weekStart,7);edit='';render();}));
     p.append(dates,html('p',weekly(s).length? `Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`:'Henüz plan yok.'));
+    const waiting=familyDue(s);
+    p.append(button('Veli iletişimi'+(waiting.length?' · Bugün veya gecikmiş '+waiting.length+' takip':''),()=>{
+      go(2);const panel=$('family-contact');panel.open=true;panel.scrollIntoView({block:'start'});
+    }));
     dailyFocus(p,s);
     balanceCard(p,s);
     coachingCard(p,s);
@@ -562,7 +566,83 @@
     form.elements.examDate.value=today();
     p.append(form);
   }
+  function familyLog(s){
+    return (Array.isArray(s.familyContacts)?s.familyContacts:[]).filter(r=>r&&typeof r.date==='string'&&typeof r.next==='string');
+  }
+  function familyDue(s){
+    return familyLog(s).filter(r=>!r.closed&&r.next&&r.next<=today()).sort((a,b)=>a.next.localeCompare(b.next));
+  }
+  function familyContact(p,s){
+    const box=html('details','','kcw-card'),due=familyDue(s);
+    box.id='kcw-family-contact';
+    box.open=!!due.length;
+    box.append(html('summary','Veli iletişimi ve geri dönüş takibi'+(due.length?' · '+due.length+' takip zamanı geldi':'')));
+    p.append(box);
+    const options={
+      'Haftalık gelişim':()=>familyWeek(s)+'\n\nEvde işe yarayan bir yöntemi benimle paylaşabilir misiniz?',
+      'Çalışma düzeni':()=> 'Sayın Velimiz, bu hafta çocuğunuzla birlikte kısa bir çalışma için uygun bir zaman seçebilir misiniz? Hangi saatte başlamanın daha kolay olduğunu birlikte değerlendirelim.',
+      'Görüşme daveti':()=> 'Sayın Velimiz, çocuğunuzun çalışmalarını birlikte değerlendirmek ve önümüzdeki hafta için küçük bir hedef belirlemek istiyorum. Size uygun iki görüşme zamanı paylaşabilir misiniz?',
+      'Geri dönüş':()=> 'Sayın Velimiz, birlikte belirlediğimiz adım evde nasıl ilerledi? Kolay gelen bir noktayı ve desteğe ihtiyaç duyduğunuz bir konuyu paylaşabilir misiniz?'
+    };
+    function field(title,tag,items){
+      const label=html('label',title),node=html(tag,'');
+      if(items)for(const value of items)node.add(new Option(value,value));
+      label.append(node);box.append(label);return node;
+    }
+    const kind=field('İletişim konusu','select',Object.keys(options));
+    const draft=field('Düzenlenebilir mesaj · Konu değişince taslak yenilenir','textarea');
+    draft.rows=8;
+    const checked=field('Alıcıyı ve içeriği kontrol ettim','input');
+    checked.type='checkbox';checked.style.width='auto';
+    const status=html('p','');status.setAttribute('role','status');
+    const copy=button('Mesajı kopyala',async()=>{
+      if(!checked.checked||!draft.value.trim())return;
+      try{await navigator.clipboard.writeText(draft.value);status.textContent='Kopyalandı. Gönderim ve iletişim kaydı yapılmadı.'}
+      catch{draft.focus();draft.select();status.textContent='Seçili metni elle kopyalayabilirsiniz.'}
+    });
+    box.append(copy,status);
+    function reset(){checked.checked=false;copy.disabled=true;status.textContent=''}
+    kind.onchange=()=>{draft.value=(current==='demo'?'ÖRNEK VERİ\n':'')+options[kind.value]();reset()};
+    draft.oninput=reset;checked.onchange=()=>copy.disabled=!checked.checked||!draft.value.trim();
+    kind.onchange();
+    box.append(html('h4','Gerçekleşen iletişimi kaydet'),html('p','Mesaj metni kaydedilmez. Seçimler öğrenci dosyasında tutulur. Kaydetmeden önce konu ve tarihi kontrol edin.'));
+    const day=field('İletişim tarihi','input');day.type='date';day.required=true;day.max=day.value=today();
+    const channel=field('Kanal','select',['Mesaj','Telefon','Yüz yüze','Çevrim içi görüşme']);
+    const result=field('Sonuç','select',['Yanıt bekleniyor','Ulaşılamadı','Görüşüldü','Ortak hedef belirlendi']);
+    const next=field('Yeniden iletişim tarihi','input');next.type='date';
+    function limits(){
+      next.min=day.value;
+      next.required=result.selectedIndex<2;
+    }
+    day.oninput=result.onchange=limits;limits();
+    const history=html('div','');
+    function commit(rows){
+      const before=s.familyContacts;s.familyContacts=rows;
+      if(!save()){s.familyContacts=before;return}
+      render();const panel=$('family-contact');if(panel){panel.open=true;panel.scrollIntoView({block:'nearest'})}
+      say(current==='demo'?'Örnek kayıt güncellendi.':'Veli iletişim kaydı güncellendi.');
+    }
+    box.append(button('İletişimi kaydet',()=>{
+      if(!day.reportValidity()||!next.reportValidity())return;
+      const row={id:uid(),date:day.value,kind:kind.value,channel:channel.value,result:result.value,next:next.value};
+      commit([row,...familyLog(s)]);
+    },'kcw-primary'),history);
+    history.append(html('h4','İletişim geçmişi'));
+    if(!familyLog(s).length)history.append(html('p','Henüz kayıt yok.'));
+    for(const r of familyLog(s).sort((a,b)=>b.date.localeCompare(a.date))){
+      const item=html('article','','kcw-card');
+      item.append(html('strong',dateFmt(r.date)+' · '+r.kind+' · '+r.channel),html('p',r.result));
+      if(r.closed)item.append(html('p',r.closed+' · '+dateFmt(r.closedAt)));
+      else if(r.next){
+        item.append(html('p',(r.next<today()?'Geciken takip':r.next===today()?'Bugün takip':'Takip')+' · '+dateFmt(r.next)));
+        for(const label of ['Veli yanıtladı','Takip tamamlandı'])item.append(button(label,()=>commit(familyLog(s).map(x=>x===r?{...x,closed:label,closedAt:today()}:x))));
+      }
+      item.append(button('Kaydı kaldır',()=>{if(confirm('Bu iletişim kaydı kaldırılsın mı?'))commit(familyLog(s).filter(x=>x!==r))}));
+      history.append(item);
+    }
+  }
   function meeting(p,s) {
+    familyContact(p,s);
     p.append(html('h3','Görüşme ve karar'),html('p','20 dakikalık akış: gerçekleşmeyi gözden geçirin, engeli belirleyin ve gelecek haftayı öğrenciyle birlikte kararlaştırın.'));
     const form=document.createElement('form');
     form.innerHTML=`<label>① Ne planladık?<textarea name="planned" maxlength="240"></textarea></label>
