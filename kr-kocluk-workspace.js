@@ -214,6 +214,60 @@
     choice.onchange=()=>{const k=options[choice.selectedIndex].kind;kind.value=k<0?'':String(k);preview();};
     kind.onchange=start.onchange=preview;choice.onchange();
   }
+  function weekBalance(tasks,start,now){
+    const days=Array.from({length:7},(_,i)=>({date:shifted(start,i),total:0,finished:0}));
+    const late=[];
+    for(const t of tasks){
+      const d=days.find(x=>x.date===t.date);
+      if(!d)continue;
+      const mins=Number(t.minutes)||0;
+      d.total+=mins;
+      if(t.done)d.finished+=mins;
+      else if(t.date<now)late.push(t);
+    }
+    const light=days.filter(d=>d.date>=now).sort((a,b)=>a.total-b.total)[0];
+    return {days,late,light};
+  }
+  function balanceCard(p,s){
+    const tasks=ordered(weekly(s));
+    if(!tasks.length)return;
+    const {days,late,light}=weekBalance(tasks,weekStart,today());
+    const box=html('details','','kcw-card');
+    box.append(html('summary','Haftanın çalışma yükü · '+(late.length?late.length+' geciken görev':'Geciken görev yok')));
+    box.open=late.length>0;
+    box.append(html('p','Tamamlanan görev süresi / planlanan süre (dk)'));
+    const peak=Math.max(1,...days.map(d=>d.total));
+    days.forEach((d,i)=>{
+      const row=html('div','');
+      row.style.cssText='display:grid;grid-template-columns:3em 1fr 6em;gap:8px;align-items:center;margin:6px 0';
+      const bar=html('div',''),fill=html('div','');
+      bar.style.cssText='height:10px;border-radius:6px;background:#dacade;overflow:hidden;width:'+100*d.total/peak+'%';
+      fill.style.cssText='height:100%;background:#10776c;width:'+100*d.finished/(d.total||1)+'%';
+      bar.append(fill);
+      row.append(html('span',['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'][i]),bar,html('span',d.finished+' / '+d.total));
+      box.append(row);
+    });
+    if(light)box.append(html('p','Kalan günler içinde en hafif plan · '+dateFmt(light.date)+' · '+light.total+' dk'));
+    for(const t of late){
+      box.append(html('strong',dateFmt(t.date)+' · '+t.topic+' · '+t.minutes+' dk'));
+      if(t.generated||t.supportId||t.roadDay||t.time){
+        box.append(html('p','Bağlı veya saatli görev. İlgili programdaki sırayı kontrol edin.'));
+        continue;
+      }
+      if(!light){box.append(html('p','Bu hafta sona erdi. Yeni tarihi görev düzenleyicisinden seçebilirsiniz.'));continue;}
+      if(tasks.some(x=>x.date===light.date&&x.topic===t.topic)){
+        box.append(html('p','Önerilen günde aynı görev var. Haftalık planı kontrol edin.'));continue;
+      }
+      box.append(button(dateFmt(light.date)+' için önizle · toplam '+(light.total+Number(t.minutes))+' dk',()=>{
+        edit=t.id;render();
+        const form=$('task-form');
+        form.elements.day.value=light.date;
+        form.elements.day.dispatchEvent(new Event('input'));
+        form.elements.day.focus();
+      }));
+    }
+    p.append(box);
+  }
   function dailyFocus(p,s){
     if(weekStart!==monday(today()))return;
     const tasks=ordered(weekly(s).filter(t=>t.date===today()));
@@ -371,6 +425,7 @@
       button('Sonraki hafta',()=>{weekStart=shifted(weekStart,7);edit='';render();}));
     p.append(dates,html('p',weekly(s).length? `Planlanan: ${planned(s)} dk · Tamamlanan: ${done(s)} dk`:'Henüz plan yok.'));
     dailyFocus(p,s);
+    balanceCard(p,s);
     coachingCard(p,s);
     const prev=s.tasks.filter(t=>same(t,s)&&t.date>=shifted(weekStart,-7)&&t.date<weekStart);
     if(prev.length){
@@ -410,6 +465,19 @@
     form.elements.topic.value=existing?.topic || (source ? source.subject+' · '+source.topic:scoreAlert ? scoreAlert.subject+' · '+(scoreAlert.written?'Konu tekrarı ve açık uçlu soru':'Branş denemesi ve yanlış analizi'):'');
     form.elements.day.value=existing?.date || (monday(today())===weekStart ? today() : weekStart);
     form.elements.minutes.value=existing?.minutes || 20;
+    const preview=html('p','','kcw-note');
+    preview.setAttribute('aria-live','polite');
+    form.insertBefore(preview,form.querySelector('.kcw-actions'));
+    function showLoad(){
+      const day=form.elements.day.value,mins=form.elements.minutes.valueAsNumber;
+      if(!day||!form.elements.minutes.validity.valid){preview.textContent='';return;}
+      const others=s.tasks.filter(t=>same(t,s)&&t!==existing&&t.date===day);
+      const total=others.reduce((n,t)=>n+Number(t.minutes),0);
+      preview.textContent=dateFmt(day)+' · Diğer görevler '+total+' dk · Bu görevle '+(total+mins)+' dk.'+
+        (existing&&day!==existing.date?' Kaydettiğinizde görev '+dateFmt(existing.date)+' tarihinden taşınacak.':'');
+    }
+    form.addEventListener('input',showLoad);
+    showLoad();
     form.elements.check.value=existing?.check || (scoreAlert ? 'Hafta sonunda kısa yoklama ve yanlış analizi.' : '');
     form.addEventListener('submit', e=>{
       e.preventDefault();
