@@ -659,6 +659,20 @@
           qualHtml +
         '</div>' +
         kazHtml +
+        (function () {
+          try {
+            const prog = JSON.parse(localStorage.getItem('kr_okul_ders_prog_v1') || 'null');
+            if (!prog) return '';
+            const gunler = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma'];
+            const rows = gunler.map(function (g, gi) {
+              const arr = Array.isArray(prog[gi]) ? prog[gi] : [];
+              if (!arr.length) return '';
+              return '<tr><td style="padding:5px 7px;border:1px solid #e4c7d8;font-weight:700;">' + g + '</td><td style="padding:5px 7px;border:1px solid #e4c7d8;">' + esc(arr.join(', ')) + '</td><td style="padding:5px 7px;border:1px solid #e4c7d8;">' + esc(arr[0]) + ' (' + blockMin + ' dk Sıcak Tekrar)</td></tr>';
+            }).filter(Boolean).join('');
+            if (!rows) return '';
+            return '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12px;"><strong style="color:#481332;display:block;margin-bottom:6px;">🏫 Haftalık Okul Ders Programı &amp; Aynı Gün Tekrar Akışı</strong><table style="width:100%;border-collapse:collapse;font-size:11.8px;"><thead><tr style="background:#fdf4f8;"><th style="padding:5px 7px;border:1px solid #e4c7d8;text-align:left;">Gün</th><th style="padding:5px 7px;border:1px solid #e4c7d8;text-align:left;">Okul Dersleri</th><th style="padding:5px 7px;border:1px solid #e4c7d8;text-align:left;">Akşam 1. Blok Sıcak Tekrar</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+          } catch (_) { return ''; }
+        })() +
         '<div style="background:#fff;border:1px solid #e4c7d8;border-radius:10px;padding:10px;margin-bottom:8px;font-size:12.5px;">' +
           '<strong>Haftalık Öncelikli Dağılım:</strong> Pazartesi–Cuma her gün okul dersleri aynı gün tekrar + <strong>' + focus.map(function (x) { return esc(x.subject); }).join(', ') + '</strong> ağırlıklı ' + blockMin + ' dk soru/telafi bloğu; Cumartesi genel deneme; Pazar hata defteri &amp; eksik konu telafisi.' +
         '</div>' +
