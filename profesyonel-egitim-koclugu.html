@@ -86,7 +86,7 @@
       <label style="font-size:12px;font-weight:700">Hedef Soru: <input id="kpHaftaHedef" type="number" value="700" min="50" max="5000" style="width:74px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px"></label>
     </div>
     <div id="kpGunler" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-bottom:10px"></div>
-    <div id="kpTakipOzet" style="background:#fdf4f8;border:1.5px solid #f0abfc;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;color:#701a75"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div id="kpTakipOzet" style="flex:1;background:#fdf4f8;border:1.5px solid #f0abfc;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;color:#701a75"></div><button type="button" id="kpTakipYazdir" style="padding:8px 13px;border-radius:9px;border:0;background:#781c50;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap">🖨️ Programı Yazdır (A4)</button></div>
   </div>
   <div id="kpTab-pomo" style="display:none;background:#fff;color:#0f172a;border-radius:12px;padding:16px;text-align:center">
     <div id="kpPomoMode" style="font-size:12px;font-weight:800;color:#781c50;margin-bottom:4px">📚 ODAK OTURUMU (25 DAKİKA)</div>
@@ -133,6 +133,13 @@
     document.getElementById('kpTakipOzet').textContent='Toplam: '+sum+' / '+h+' Soru (%'+pct+') · Aktif Gün: '+act+'/7 · '+(pct>=100?'🏆 Haftalık hedef tamamlandı!':'Kalan: '+(h-sum)+' soru');
   }
   document.querySelectorAll('.kp-gun').forEach(e=>e.oninput=updT); document.getElementById('kpHaftaHedef').oninput=updT; updT();
+  document.getElementById('kpTakipYazdir').onclick=()=>{
+    const rows=G.map((g,i)=>`<tr><td style="padding:7px;border:1px solid #cbd5e1;font-weight:700">${g}</td><td style="padding:7px;border:1px solid #cbd5e1;text-align:center">${sv[i]||0} Soru</td></tr>`).join('');
+    const w=window.open('','_blank','width=780,height=600');
+    if(!w){window.print();return;}
+    w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>7 Günlük Kişisel Soru Takibi</title><style>body{font:13.5px/1.5 system-ui,sans-serif;padding:20px;color:#0f172a}h1{font-size:18px;color:#481332;margin:0 0 6px}table{width:100%;border-collapse:collapse;margin-top:12px}th{background:#fdf4f8;color:#481332;padding:8px;border:1px solid #cbd5e1;text-align:left}</style></head><body><h1>KapsaRota · 7 Günlük Kişisel Soru Takip Çizelgesi</h1><p style="margin:0;color:#475569">${document.getElementById('kpTakipOzet').textContent}</p><table><thead><tr><th>Gün</th><th style="text-align:center">Çözülen Soru</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+    w.document.close(); w.focus(); setTimeout(()=>w.print(),250);
+  };
   let sec=1500,tm=null; const draw=()=>{document.getElementById('kpPomoClock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');};
   document.getElementById('kpPomoStart').onclick=()=>{if(tm)return;tm=setInterval(()=>{if(sec>0){sec--;draw();}else{clearInterval(tm);tm=null;alert('Oturum tamamlandı!');}},1000);};
   document.getElementById('kpPomoPause').onclick=()=>{clearInterval(tm);tm=null;};
@@ -148,6 +155,7 @@
     <div style="display:flex;gap:6px;flex-wrap:wrap">
       <button type="button" id="kpMebOrnek" style="padding:6px 11px;border-radius:8px;border:1.5px solid #781c50;background:#fdf4f8;color:#781c50;font-weight:700;font-size:12px;cursor:pointer">MEB Örnek Okul Programı</button>
       <button type="button" id="kpOkulTemizle" style="padding:6px 11px;border-radius:8px;border:1.5px solid #cbd5e1;background:#fff;color:#475569;font-weight:700;font-size:12px;cursor:pointer">Seçimleri Temizle</button>
+      <button type="button" id="kpOkulYazdir" style="padding:6px 11px;border-radius:8px;border:1.5px solid #0f766e;background:#0f766e;color:#fff;font-weight:700;font-size:12px;cursor:pointer">🖨️ Programı Yazdır (A4)</button>
     </div>
   </div>
   <p style="margin:0 0 12px;font-size:12.8px;color:#475569">Öğrencinin okulda o gün gördüğü dersleri işaretleyin. Aynı gün tekrar motoru her akşam <strong>1. bloğu o gün okulda işlenen en öncelikli derse</strong> ayırır (48 saat unutmadan sıcak tekrar).</p>
@@ -190,6 +198,13 @@
   }
   document.getElementById('kpMebOrnek').onclick=()=>{state=JSON.parse(JSON.stringify(MEB_ORNEK));save();render();};
   document.getElementById('kpOkulTemizle').onclick=()=>{state={0:[],1:[],2:[],3:[],4:[]};save();render();};
+  document.getElementById('kpOkulYazdir').onclick=()=>{
+    const rows=GUNLER.map((g,gi)=>`<tr><td style="padding:8px;border:1px solid #cbd5e1;font-weight:700">${g}</td><td style="padding:8px;border:1px solid #cbd5e1">${(state[gi]||[]).join(', ')||'—'}</td><td style="padding:8px;border:1px solid #cbd5e1">${(state[gi]&&state[gi][0])?state[gi][0]+' (1. Blok · 25 dk Sıcak Tekrar)':'Serbest Tekrar'}</td></tr>`).join('');
+    const w=window.open('','_blank','width=820,height=640');
+    if(!w){window.print();return;}
+    w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Haftalık Okul Ders Programı &amp; Aynı Gün Tekrar Planı</title><style>body{font:13.5px/1.5 system-ui,sans-serif;padding:20px;color:#0f172a}h1{font-size:18px;color:#481332;margin:0 0 6px}table{width:100%;border-collapse:collapse;margin-top:12px}th{background:#fdf4f8;color:#481332;padding:8px;border:1px solid #cbd5e1;text-align:left}</style></head><body><h1>KapsaRota · Haftalık Okul Ders Programı &amp; Aynı Gün Tekrar Planı</h1><p style="margin:0;color:#475569;font-size:12.5px">Tarih: ${new Date().toLocaleDateString('tr-TR')} · 48 saat unutmadan sıcak tekrar planı</p><table><thead><tr><th>Gün</th><th>Okulda İşlenen Dersler</th><th>Akşam 1. Blok Sıcak Tekrar</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+    w.document.close(); w.focus(); setTimeout(()=>w.print(),250);
+  };
   render();
 })();
 </script>
