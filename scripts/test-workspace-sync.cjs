@@ -11,13 +11,30 @@ function device(){
  }}};
  const win={addEventListener(){},KAPSA_AUTH:{},krSyncClient:client,KapsaPdrStore:{syncRead:async()=>state,syncReplace:async v=>state=v}};
  new Function('window','top','document','sessionStorage','localStorage','setInterval','confirm',src)(win,win,doc,session,local,()=>{},()=>true);
- return {local,nodes,get state(){return state},set state(v){state=v},async open(pass='this is a test pass'){nodes.krSyncConsent.checked=true;nodes.krSyncPass.value=nodes.krSyncAgain.value=pass;await nodes.krSyncOpen.onclick();return nodes.krSyncStatus.textContent},now(){return nodes.krSyncNow.onclick()}}
+ return {session,local,nodes,get state(){return state},set state(v){state=v},async open(pass='Soru42!a'){nodes.krSyncConsent.checked=true;nodes.krSyncPass.value=nodes.krSyncAgain.value=pass;await nodes.krSyncOpen.onclick();return nodes.krSyncStatus.textContent},now(){return nodes.krSyncNow.onclick()}}
 }
 (async()=>{
 const a=device(),b=device();
+for(const bad of ['Abcd1!x','abcdefgh!','abcdefg1','1234567 ','uzunparoladaözelkarakteryok1','uzunparoladarakamyok!']){
+ assert.match(await device().open(bad),/8 karakter/);
+ assert.equal(cloud,null);
+}
 a.state={students:[{meetings:[{note:'example123'}]}]};a.local['kr.bep.pro.1']='A';a.local.kr_gemini_vision_key='key';a.local.kr_academic_coaching_v1='x'.repeat(210000);
 console.log(await a.open());assert(!cloud.envelope.includes('example123'));console.log(await b.open());assert.deepEqual(a.state,b.state);assert.equal(b.local['kr.bep.pro.1'],'A');assert.equal(b.local.kr_gemini_vision_key,undefined);assert.equal(b.local.kr_academic_coaching_v1.length,210000);
 b.local['kr.bep.pro.1']='B';await b.now();await a.now();assert.equal(a.local['kr.bep.pro.1'],'B');
 a.local['kr.bep.pro.1']='A2';b.local['kr.bep.pro.1']='B2';await a.now();await b.now();assert.match(b.nodes.krSyncStatus.textContent,/farklı sürüm/);
-assert.match(await device().open('wrong passphrase'),/Parola hatalı/);console.log('PASS')
+assert.match(await device().open('wrong passphrase'),/Parola hatalı/);const token=a.session['kr.sync.unlock.2'];
+async function reset(d,data){
+ d.nodes.krSyncPass.value=d.nodes.krSyncAgain.value='Yeni123!';
+ d.nodes.krSyncRescue={files:data?[{text:async()=>data}]:[]};
+ await d.nodes.krSyncReset.onclick();return d.nodes.krSyncStatus.textContent;
+}
+const old=cloud;
+assert.match(await reset(device(),'{}'),/doğrulanamadı/);assert.equal(old,cloud);
+assert.match(await reset(device(),token),/yenilendi/);
+assert.match(await device().open(),/Parola hatalı/);
+const c=device();assert.match(await c.open('Yeni123!'),/Eşitlendi/);assert.deepEqual(c.state,a.state);assert.equal(c.local['kr.bep.pro.1'],'A2');
+assert.match(await reset(device(),token),/doğrulanamadı/);
+assert.match(await reset(c),/yenilendi/);
+console.log('PASS')
 })()

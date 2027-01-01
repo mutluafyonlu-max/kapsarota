@@ -16,12 +16,14 @@ let db,user,key,salt,active=false,running=false,dirty=true,conflict=null,version
 function status(m){
  const box=$('Status');if(box)box.textContent=m;
 }
+const passHint='Yeni eşitleme parolası en az 8 karakter, bir rakam ve bir özel karakter (ör. !, #, %) içermeli.';
+const validNew=p=>Array.from(p).length>=8&&/[0-9]/.test(p)&&/[\p{P}\p{S}]/u.test(p);
 async function derive(pass,salt){
  const k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);
  return pack(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes(salt),iterations:600000},k,256));
 }
-async function cipher(data,decrypt=false){
- const k=await crypto.subtle.importKey('raw',bytes(key),'AES-GCM',false,['encrypt','decrypt']);
+async function cipher(data,decrypt=false,secret=key,nonceSalt=salt){
+ const k=await crypto.subtle.importKey('raw',bytes(secret),'AES-GCM',false,['encrypt','decrypt']);
  const iv=decrypt?bytes(data.iv):crypto.getRandomValues(new Uint8Array(12));
  const cfg={name:'AES-GCM',iv,additionalData:enc.encode('KapsaRota-workspace-v2:'+user)};
  if(decrypt){
@@ -29,7 +31,7 @@ async function cipher(data,decrypt=false){
   if(!result||Array.isArray(result)||Object.entries(result).some(([k,v])=>!(allowed(k)||k===pdr)||typeof v!=='string'))stop('Arşiv biçimi geçersiz.');
   return result;
  }
- return JSON.stringify({salt,iv:pack(iv),box:pack(await crypto.subtle.encrypt(cfg,k,enc.encode(JSON.stringify(data))))});
+ return JSON.stringify({salt:nonceSalt,iv:pack(iv),box:pack(await crypto.subtle.encrypt(cfg,k,enc.encode(JSON.stringify(data))))});
 }
 async function collect(){
  const out={};
@@ -83,17 +85,19 @@ async function restore(before,after){
 function locked(){
  return !active||JSON.parse(sessionStorage.getItem(session)||'{}').uid!==user;
 }
+async function connect(){
+ if(!db){
+   const lib=await import('./kr-uyelik-2.120.1.js');
+   if(!window.KAPSA_AUTH)await import('./auth-config.js');
+   db=window.krSyncClient||lib.createClient(KAPSA_AUTH.url,KAPSA_AUTH.publishableKey);
+ }
+}
 async function sync(pass,prefer){
  if(running)return;
  running=true;
  try{
   if(!pass&&locked())return status('Önce eşitleme parolanızı girin.');
-  if(!db){
-   const lib=await import('./kr-uyelik-2.120.1.js');
-   if(!window.KAPSA_AUTH)await import('./auth-config.js');
-   db=window.krSyncClient||lib.createClient(KAPSA_AUTH.url,KAPSA_AUTH.publishableKey);
-
-  }
+  await connect();
   if(!window.KapsaPdrStore)await import('./kr-pdr-store.js?v=sync3');
   if(pass){active=false;sessionStorage.removeItem(session)}
   if(pass||!user)user=(await db.auth.getUser()).data.user?.id;
@@ -101,6 +105,8 @@ async function sync(pass,prefer){
   const base=baseInfo(),row=await readCloud(),rev=row?.revision||'';
   const env=row?JSON.parse(row.envelope):null;
   if(pass){
+   // Existing encrypted archives must remain readable with their original passphrase.
+   if(!env&&!validNew(pass))return status(passHint);
    if(!env&&!confirm('Bu hesap için yeni bir şifreli bulut alanı oluşturulsun mu? Eşitleme parolasını kaybederseniz bulut kopyasını açamazsınız.'))return status('Eşitleme başlatılmadı.');
    salt=env?.salt||pack(crypto.getRandomValues(new Uint8Array(16)));
    key=await derive(pass,salt);
@@ -170,11 +176,54 @@ function start(){
  if(panel){
   $('Open').onclick=async()=>{
    const pass=$('Pass').value;
-   if(pass.length<12)return status('En az 12 karakterli eşitleme parolası girin.');
+   if(pass.length<12&&!validNew(pass))return status(passHint);
    if(!$('Consent').checked)return status('Önce bu cihazdaki kayıtların size ait olduğunu onaylayın.');
    if(pass!==$('Again').value)return status('Parola tekrarı eşleşmedi.');
    $('Pass').value=$('Again').value='';
    status('Hesap ve kayıtlar kontrol ediliyor…');await sync(pass)
+  };
+  $('SaveKey').onclick=async()=>{
+   if(running||locked())return status('Önce eşitlemeyi açın.');
+   running=true;
+   try{
+    await connect();await verify();
+    const row=await readCloud();
+    await cipher(JSON.parse(row.envelope),true);
+    if(locked())return;
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify({uid:user,key,salt})],{type:'application/json'}));
+    link.download='KapsaRota-kurtarma-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+   }catch{status('Anahtar doğrulanamadı. Eşitlemeyi yeniden açın.')}
+   finally{running=false}
+  };
+  $('Reset').onclick=async()=>{
+   if(running)return;
+   const pass=$('Pass').value,file=$('Rescue').files?.[0];
+   if(!validNew(pass))return status(passHint);
+   if(pass!==$('Again').value)return status('Parola tekrarı eşleşmedi.');
+   if(!file&&locked())return status('Kurtarma dosyasını seçin veya eşitlemenin açık olduğu sekmeyi kullanın.');
+   running=true;
+   try{
+    await connect();
+    if(!active)user=(await db.auth.getUser()).data.user?.id;
+    await verify();baseInfo();
+    if(file&&file.size>2048)stop('Dosya geçersiz.');
+    const token=file?JSON.parse(await file.text()):{uid:user,key,salt};
+    const row=await readCloud(),env=JSON.parse(row.envelope);
+    if(token.uid!==user||token.salt!==env.salt||!token.key)stop('Anahtar geçersiz.');
+    const remote=await cipher(env,true,token.key);
+    if(!confirm('Bulut kayıtları yeni parola ile şifrelenecek. Diğer cihazlarda yeni parolayı girmeniz gerekecek. Devam edilsin mi?'))return;
+    const s=pack(crypto.getRandomValues(new Uint8Array(16))),k=await derive(pass,s);
+    const envelope=await cipher(remote,false,k,s);
+    await verify();
+    if(!file&&locked())return status('Eşitleme kilitlendi.');
+    const r=await db.from(table).update({envelope}).eq('owner_id',user).eq('revision',row.revision).select('revision').single();
+    if(r.error||!r.data?.revision||r.data.revision===row.revision)return status('Değişiklik doğrulanamadı. Bulut sürümünü kontrol edin.');
+    $('Pass').value=$('Again').value=$('Rescue').value='';
+    pause();conflict=null;$('Conflict').hidden=true;
+    status('Parola yenilendi. Yeni parolayla eşitlemeyi açıp yeni kurtarma dosyasını indirin.');
+   }catch{status('Parola değişikliği doğrulanamadı. Hesabı, bağlantıyı ve kurtarma dosyasını kontrol edin.')}
+   finally{running=false}
   };
   $('Now').onclick=()=>sync();
   $('Stop').onclick=pause;
