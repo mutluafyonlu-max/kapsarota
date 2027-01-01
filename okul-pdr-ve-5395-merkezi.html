@@ -43,7 +43,13 @@
       <p style="margin:0;color:#e2e8f0">Psikolojik danışmanlar, sınıf/branş öğretmenleri ve okul yöneticileri için doldurulmuş Word uyumlu, Excel (.xls) ve PowerPoint (.pptx) otomasyon araçları.</p>
     </section>
     <section id="evrak-bankasi" style="background:white;border:1px solid #d5e3e6;border-radius:18px;padding:18px;margin-bottom:20px">
-<h2>Dijital Evrak Merkezi</h2>
+<h2>Dijital Evrak Merkezi</h2><details id="deCases" style="background:#e9f7f4;padding:14px;border-radius:14px;margin-bottom:16px"><summary>100 vaka · Görüşme, müdahale ve takip</summary>
+<p>Kurgusal eğitim örnekleri. İlk 30 vaka mevcut BEP ve tedbir bankasını tamamlar. 31–55 numaralı örnekler görüşme konularını işler.</p>
+<div class="deGrid"><label>Vaka ara<input type="search" id="deFind" placeholder="Konu veya vaka numarası"></label><label>Kademe<select id="deLevel"><option value="">Tümü</option><option>Okul öncesi</option><option>İlkokul</option><option>Ortaokul</option><option>Lise</option><option>Kademeler arası</option></select></label></div>
+<label>Vaka seç<select id="deCase" style="max-width:100%"></select></label><p id="deMatches" role="status"></p>
+<div id="dePreview" style="white-space:pre-line;overflow-wrap:anywhere"></div>
+<button type="button" id="deExample">Kurgusal örneği editöre aktar</button> <button type="button" id="deBlank">Boş takip formunu aç</button>
+<p>Word veya PDF için aşağıdaki editörü kullanın. Örnek konuşmaları gerçek görüşme kaydına eklemeyin.</p></details><h3>Görüşme ve rapor taslakları</h3>
 <p>25 konu · 100 öğrenci ve 50 veli görüşme taslağı. Aynı konunun farklı görüşme aşamaları için hazırlanmıştır.</p>
 <div class="deGrid"><label>Konu ara<input id="deSearch" type="search" placeholder="Örn. zorbalık, sınav, uyum"></label>
 <label>Belge türü<select id="deType"><option>Öğrenci görüşmesi</option><option>Veli görüşmesi</option><option>5395 rapor çalışma taslağı</option></select></label>
@@ -71,7 +77,7 @@
 #evrak-bankasi #deClear{background:#562041}
 #evrak-bankasi a{color:#075b75;text-decoration:underline}
 </style>
-<script defer src="kr-docx.js"></script><script defer src="kr-evrak-bankasi.js"></script>
+<script defer src="kr-docx.js"></script><script defer src="kr-evrak-bankasi.js?v=100"></script>
 <section class="grid">
       <a class="card" href="ogretmen-kurul-ve-plan-merkezi.html"><span class="tag">6 Resmî Evrak</span><strong>🏛️ Zümre, ŞÖK, Veli/Öğretmenler Kurulu &amp; Yıllık/Günlük Plan</strong><p>TYMM uyumlu 6 resmî kurul tutanağı, 36 haftalık yıllık plan ve 5E günlük ders planı Word uyumlu oluşturucu.</p></a>
       <a class="card" href="5395-danismanlik-tedbiri-rehberi.html"><span class="tag">5395 Uygulama Kılavuzu</span><strong>📘 5395 Danışmanlık &amp; Eğitim Tedbiri Rehberi (Plan-3 · UDR)</strong><p>5 adımda okul PDR uygulama süreci, danışmanlık vs. eğitim tedbiri farkları ve SSS.</p></a>

@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('fs');
 class Field{
+ focus(){} scrollIntoView(){}
  constructor(){this.options=[];this.selectedIndex=0}
  add(o){this.options.push(o)}
  replaceChildren(...a){this.options=a;this.selectedIndex=0}
@@ -13,6 +14,14 @@ const confirm=()=>false,window={KR_DOCX:{downloadHtmlAsDocx:(f,t,h)=>word=h,expo
 document.getElementById('deType').options=['Öğrenci','Veli','5395'].map(x=>new Option(x));
 eval(fs.readFileSync('kr-evrak-bankasi.js','utf8'));
 const {deType:t,deTopic:s,deStage:g,deMake:m,deText:a}=nodes;
+assert.equal(nodes.deCase.options.length,100);
+for(let i=0;i<100;i++){
+ nodes.deFind.value=String(i+1);nodes.deFind.oninput();assert.equal(nodes.deCase.options.length,1);
+ nodes.deExample.click();assert(nodes.deText.value.includes('Öğrenci —')&&!nodes.deText.value.includes('undefined'));
+ nodes.deBlank.click();assert(!nodes.deText.value.includes('Öğrenci —')&&nodes.deText.value.includes('İZLEM FORMU'));
+}
+nodes.deFind.value='olmayanörnek';nodes.deFind.oninput();assert(nodes.deBlank.disabled);
+console.log('100 OK');
 const set=new Set();
 for(let i=0;i<3;i++){
  t.selectedIndex=i;t.onchange();
