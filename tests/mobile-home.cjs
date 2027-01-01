@@ -240,5 +240,31 @@ with zipfile.ZipFile(sys.argv[1]) as z:
    }
    await context.close();
  }
+   {
+     const audit=await browser.newContext({viewport:{width:360,height:900},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+     await audit.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+     const pages=["index.html","panel.html","calisma-programi-olustur.html","profesyonel-egitim-koclugu.html","otomatik-bep-olusturucu.html","pdr-ogrenci-merkezi.html","bilsem-turkiye-geneli.html","bursluluk-turkiye-geneli.html","yonetici-paneli.html","kaba-degerlendirme-ve-bop.html","bep-pro.html","bilsem-atolyesi.html","veli-giris.html"];
+     const failures=[];
+     for(const path of pages){
+       const p=await audit.newPage();
+       p.on('pageerror',e=>console.log('KR_ERROR',path,e.message.slice(0,110)));
+       await p.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
+       if(!await p.locator('#krShelf').count())await p.addScriptTag({url:base+'/kr-shelf.js'});
+       if(fs.existsSync('kr-layout.css'))await p.addStyleTag({path:'kr-layout.css'});
+       for(const width of [360,768]){
+         await p.setViewportSize({width,height:900});
+         await p.waitForTimeout(220);
+         const stats=await p.evaluate(()=>{
+           const outside=Array.from(document.querySelectorAll('body *')).filter(x=>x.getBoundingClientRect().right>innerWidth+2&&x.getBoundingClientRect().width>0);
+           return [document.documentElement.scrollWidth, outside.slice(0,5).map(x=>x.tagName+'#'+x.id+'.'+String(x.className).slice(0,30)),Array.from(document.querySelectorAll('button,select')).filter(x=>x.offsetHeight>0&&x.offsetHeight<32).length];
+         });
+         console.log('KR_VIEW',path,width,JSON.stringify(stats));
+         if(stats[0]>width+2)failures.push([path,width,stats[0]]);
+       }
+       await p.close();
+     }
+     await audit.close();
+     console.log('KR_OVERFLOW',JSON.stringify(failures));
+   }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
