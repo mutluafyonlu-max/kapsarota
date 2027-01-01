@@ -112,6 +112,62 @@ window.KRShare=(()=>{
   };
   $('return').after(panel);
  }
+ function practice(host,row,edit){
+  const x=row.payload,box=document.createElement('section');
+  box.className='block';box.style.cssText='overflow-wrap:anywhere;border-left:4px solid #79224b;padding:14px';
+  box.innerHTML='<h3>Günlük soru takibi · '+(row.role==='veli'?'Veli':'Öğrenci')+'</h3><p>'+esc(x.code)+' · '+esc(x.track)+' · '+esc(x.week)+' haftası</p>';
+  if(edit)host.prepend(box);else host.append(box);
+  const info=document.createElement('p'),list=document.createElement('div');
+  info.setAttribute('role','status');box.append(info,list);
+  let records=[],form;
+  function show(){
+   list.replaceChildren();
+   const sum=records.reduce((n,r)=>n+r.correct+r.wrong,0),bad=records.reduce((n,r)=>n+r.wrong,0),blank=records.reduce((n,r)=>n+r.skipped,0);
+   const total=document.createElement('strong');total.textContent=records.length?sum+' çözülen · '+(sum-bad)+' doğru · '+bad+' yanlış · '+blank+' boş':'Bu hafta henüz giriş yok.';list.append(total);
+   const days=new Map();
+   for(const r of records)days.set(r.day,(days.get(r.day)||0)+r.correct+r.wrong);
+   if(days.size){const daily=document.createElement('p');daily.textContent=Array.from(days,([day,count])=>day+' · '+count+' soru').join(' / ');list.append(daily)}
+   for(const r of records){
+    const line=document.createElement('p');line.textContent=[r.day,r.subject,r.topic,r.correct+' D / '+r.wrong+' Y / '+r.skipped+' B',r.note].filter(Boolean).join(' · ');
+    if(form){const e=document.createElement('button');e.type='button';e.textContent='Düzelt';e.onclick=()=>{for(const k of ['day','subject','topic','correct','wrong','skipped','note'])form.elements[k].value=r[k];form.elements.correct.focus()};line.append(' ',e)}
+    list.append(line);
+   }
+  }
+  async function loadRows(){
+   info.textContent='Kayıtlar alınıyor…';
+   try{
+    const {data,error}=await client.from('kr_practice_v1').select('*').eq('plan_id',row.id).order('day',{ascending:false});
+    if(error)throw error;records=data;show();info.textContent='';if(form)form.querySelector('button').disabled=false;
+   }catch{info.textContent='Kayıtlar alınamadı. Lütfen haftayı yeniden açın.'}
+  }
+  if(edit){
+   const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+   const end=new Date(Date.parse(x.week+'T00:00:00Z')+6*86400000).toISOString().slice(0,10),max=today<end?today:end;
+   if(max>=x.week){
+    form=document.createElement('form');
+    form.style.cssText='display:grid;gap:10px;grid-template-columns:minmax(0,1fr)';
+    form.innerHTML='<label>Tarih<input type="date" required name="day" min="'+esc(x.week)+'" max="'+max+'" value="'+max+'"></label><label>Ders<select name="subject" required>'+subjectsFor(x.track,x.results).map(v=>'<option>'+esc(v)+'</option>').join('')+'</select></label><label>Konu veya test<input name="topic" required maxlength="120" placeholder="Örn. Üslü ifadeler · Test 2"></label><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">'+['Doğru','Yanlış','Boş'].map((l,i)=>'<label>'+l+'<input style="width:100%;min-width:0;box-sizing:border-box" type="number" inputmode="numeric" required min="0" max="500" value="0" name="'+['correct','wrong','skipped'][i]+'"></label>').join('')+'</div><label>Çözüm yolu veya zorlandığın adım (isteğe bağlı)<textarea name="note" maxlength="500" rows="3" placeholder="Kişisel bilgi yazmayın."></textarea></label><small>Koçunuz bu kaydı görebilir. Aynı gün, ders ve test için toplam sayıları girin.</small><button class="kcw-primary" disabled>Koçuma gönder</button>';
+    box.insertBefore(form,info);
+    form.onsubmit=async e=>{
+     e.preventDefault();const v=Object.fromEntries(new FormData(form));v.topic=v.topic.trim();v.note=v.note.trim();
+     for(const k of ['correct','wrong','skipped'])v[k]=Number(v[k]);
+     const n=v.correct+v.wrong+v.skipped;
+     if(!v.topic||n<1||n>500){info.textContent='Konu yazın ve toplam 1–500 soru girin.';return}
+     const match=r=>r.day===v.day&&r.subject===v.subject&&r.topic===v.topic;
+     const old=records.find(match);
+     if(old&&!confirm('Bu testin önceki sayıları ve notu güncellensin mi?'))return;
+     const submit=form.querySelector('button');submit.disabled=true;
+     try{
+      const db=client.from('kr_practice_v1');
+      const req=old?db.update({correct:v.correct,wrong:v.wrong,skipped:v.skipped,note:v.note}).match({plan_id:row.id,day:v.day,subject:v.subject,topic:v.topic}):db.insert({...v,plan_id:row.id});
+      const {data,error}=await req.select().single();if(error||!data)throw error;
+      records=[data,...records.filter(r=>!match(r))];form.reset();show();info.textContent='Kaydedildi. Koçunuz bu çalışmayı görebilir.';
+     }catch{info.textContent='Kayıt doğrulanamadı. Haftayı yeniden açıp kontrol edin.'}finally{submit.disabled=false}
+    };
+   }else box.append('Hafta başladığında giriş açılır.');
+  }
+  loadRows();
+ }
  function renderPortal(x,row){
   if(x?.type!=='kr-plan-v1'||x.role!==role||!Array.isArray(x.tasks)||!Array.isArray(x.results))throw Error();
   const view=$('view');
@@ -151,7 +207,7 @@ window.KRShare=(()=>{
    }
    let n=role==='veli'?x.progress:Array.from(view.querySelectorAll('.checktask input')).reduce((n,el,i)=>n+(el.checked?Number(x.tasks[i].minutes):0),0);
    $('stat').textContent=n+' / '+x.duration+' dk tamamlandı';$('progress').value=x.duration?n/x.duration*100:0;
-  }refresh();
+  }refresh();if(row)practice(view,row,true);
  }
  async function importFile(file){
   if(!file||file.size>800000)throw Error();
@@ -161,25 +217,27 @@ window.KRShare=(()=>{
   document.querySelector('.roles a[href="?panel='+role+'"]').setAttribute('aria-current','page');
   if(role==='koc'){
    const invite=document.createElement('details'),title=document.createElement('summary');
-   title.textContent='Öğrenciye bağlantı gönder';title.style.cssText='cursor:pointer;font-weight:700;padding:12px 0';
+   title.textContent='Öğrenci ve veliye bağlantı gönder';title.style.cssText='cursor:pointer;font-weight:700;padding:12px 0';
    invite.append(title);studentLink(invite);document.querySelector('.roles').after(invite);return false;
   }
   const area=$('portal');area.hidden=false;
   area.innerHTML=`<h2>${role==='ogrenci'?'Öğrenci':'Veli'} paneli</h2><section class="block"><p>Üye girişi yaptıktan sonra hesabınızı kontrol edin. İlk paylaşım için hesap kodunuzu yalnızca koçunuza iletin. Alternatif olarak koçunuzun ilettiği haftalık JSON dosyasını açabilirsiniz.</p><label>Akademik dosya<input id="open" type="file" accept=".json"></label><button id="connect">Üye hesabımdan kontrol et</button><div id="connection" role="status"></div><section id="view"></section></section>`;
   if(role==='ogrenci'){familyEntry(area);const survey=studyForm(area,null,null);area.prepend(survey);}
+  const entry=$('connect').parentElement;area.querySelector('h2').after(entry);
+  entry.insertAdjacentHTML('afterbegin','<h3>Günlük soru girişi</h3><a href="panel.html" target="_blank" rel="noopener">1. Üye girişi yap</a><p>2. Bu ekrana dönüp hesabını kontrol et. Paylaşılan haftayı seç.</p>');
   $('open').onchange=async e=>{try{renderPortal(await importFile(e.target.files[0]));}catch{$('view').textContent='Bu panel için geçerli bir paylaşım dosyası seçin.';}};
   $('connect').onclick=async()=>{
-   try{const id=await auth();$('connection').textContent='Koçunuza ileteceğiniz hesap kodu '+id;
+   try{$('view').replaceChildren();const id=await auth();$('connection').textContent='Koçunuza ileteceğiniz hesap kodu '+id;
     const items=await fetchItems('recipient',id);
     const received=items.filter(r=>r.role===role);
-    if(role==='ogrenci'){
+    {
      const copy=document.createElement('button');copy.type='button';copy.textContent='Hesap kodumu kopyala';
      copy.onclick=async()=>{try{await navigator.clipboard.writeText(id);copy.textContent='Kod kopyalandı · Yalnızca koçunla paylaş'}catch{copy.textContent='Yukarıdaki kodu seçip kopyala'}};
      $('connection').append(copy);
     }
     if(!received.length)$('connection').append(' · Bu panelde henüz paylaşım yok.');
     for(const row of received){
-     const b=document.createElement('button');b.textContent=row.payload.code+' · '+row.payload.week;b.onclick=()=>renderPortal(row.payload,row);$('connection').append(b);
+     const b=document.createElement('button');b.textContent=row.payload.code+' · '+row.payload.week;b.onclick=()=>{renderPortal(row.payload,row);$('view').scrollIntoView({block:'start'})};$('connection').append(b);
     }
    }catch(e){fail(e);}
   };return true;
@@ -191,7 +249,8 @@ window.KRShare=(()=>{
   block.innerHTML='<h3>Öğrenci giriş bağlantısı</h3><p>Ortak bağlantıyı sınıf grubuna gönderebilirsiniz. Kişisel görevler için öğrenciyle ayrıca hesap eşleştirin. 8. sınıf veli formunu da eklemek için aşağıdaki adımı kullanın.</p><a href="#veli-kayitlari">Veli kayıtları → Grup bağlantısı oluştur → Ortak bağlantıyı kopyala</a>';
   const field=document.createElement('textarea');field.readOnly=true;field.rows=2;field.style.width='100%';field.setAttribute('aria-label','Öğrenci bağlantısı veya hazır mesaj');field.value=link;
   const status=document.createElement('p');status.setAttribute('role','status');block.append(field);
-  for(const [title,value] of [['Öğrenci bağlantısını kopyala',link],['WhatsApp mesajını kopyala',message]]){
+  const parentLink=link.replace('panel=ogrenci','panel=veli');
+  for(const [title,value] of [['Öğrenci bağlantısını kopyala',link],['Veli bağlantısını kopyala',parentLink],['Veli mesajını kopyala','Değerli velimiz, günlük soru takibi için giriş yapıp “Üye hesabımdan kontrol et” seçeneğini açabilirsiniz. Hesap kodunuzu yalnızca bana özelden iletin. Paylaşım sonrası haftayı seçerek soru sayılarını girebilirsiniz. Öğrencinin girdiği çalışmayı tekrar göndermeniz gerekmez. '+parentLink],['WhatsApp mesajını kopyala',message]]){
    const b=document.createElement('button');b.type='button';b.textContent=title;
    b.onclick=async()=>{field.value=value;field.rows=value===link?2:7;try{await navigator.clipboard.writeText(value);status.textContent='Kopyalandı. Mesaj gönderilmedi.'}catch{field.focus();field.select();status.textContent='Seçili metni kopyalayabilirsiniz.'}};
    block.append(b);
@@ -333,10 +392,10 @@ window.KRShare=(()=>{
   if(!a.demo)studyReport(a,p);
   if(a.demo){p.insertAdjacentHTML('beforeend','<p>Örnek dosya paylaşılamaz. Paylaşım için bir öğrenci kodu oluşturun.</p>');return;}
   const panel=document.createElement('section');panel.className='block';p.append(panel);
-  panel.innerHTML=`<h3>Öğrenci ve veli panelleri</h3><p>Öğrenci görevleri işaretleyip ilerleme dosyasını geri verebilir. Veli yalnızca akademik özeti alır. Alıcı kendi cihazında bu sayfadaki ilgili paneli açmalıdır.</p>
+  panel.innerHTML=`<h3>Öğrenci ve veli panelleri</h3><p>Öğrenci görevleri işaretleyip ilerleme dosyasını geri verebilir. Veli akademik özeti alır. Her iki hesap da günlük soru kaydı gönderebilir. Alıcı kendi cihazında bu sayfadaki ilgili paneli açmalıdır.</p>
   <label>Alıcı<select id="recipient"><option value="ogrenci">Öğrenci</option><option value="veli">Veli</option></select></label><pre id="summary"></pre><button id="package">Kontrol ettim · JSON indir</button>
   <label>Öğrencinin deneme, yazılı ve ilerleme dosyasını al<input type="file" accept=".json" id="receive"></label>
-  <details><summary>Hesaplar arası paylaşım</summary><p>Üye girişi yapın. Alıcı kendi cihazında öğrenci veya veli panelinden “Üye hesabımdan kontrol et” düğmesine basarak hesap kodunu alabilir. Kodu ve alıcıyı paylaşmadan önce doğrulayın. Paylaşımlar anlık kopyadır. Yerel kayıt silinmeden önce paylaşımı kaldırın.</p><input placeholder="Alıcının hesap kodu" id="account"><button id="send">Kopyayı paylaş</button><button id="sync">Paylaşımları ve ilerlemeyi kontrol et</button></details><div id="connection" role="status"></div>`;
+  <details open><summary>Hesaplar arası paylaşım ve soru takibi</summary><p>Üye girişi yapın. Alıcı kendi cihazında öğrenci veya veli panelinden “Üye hesabımdan kontrol et” düğmesine basarak hesap kodunu alabilir. Kodu ve alıcıyı paylaşmadan önce doğrulayın. Soru kayıtları seçili öğrenci ve hafta için alınır. Veli ve öğrenci bildirimleri ayrı gösterilir. Paylaşımlar anlık kopyadır. Yerel kayıt silinmeden önce paylaşımı kaldırın.</p><input placeholder="Alıcının hesap kodu" id="account"><button id="send">Kopyayı paylaş</button><button id="sync">Soru kayıtlarını ve ilerlemeyi gör</button></details><div id="connection" role="status"></div>`;
   let x;
   function preview(){
    x=deliver(a,$('recipient').value);$('summary').textContent=[
@@ -388,8 +447,9 @@ window.KRShare=(()=>{
   $('sync').onclick=async()=>{
    try{const id=await auth();const items=await fetchItems('owner',id);$('connection').textContent='Paylaşım sayısı '+items.length;
     for(const r of items){
+     if(r.payload.code===a.s.code&&r.payload.week===a.weekStart&&r.payload.track===a.trackOf(a.s))practice($('connection'),r,false);
      const b=document.createElement('button');b.textContent=r.payload.code+' · '+r.payload.week+' · '+r.role+' · Kaldır';
-     b.onclick=async()=>{if(confirm('Bu paylaşım kaldırılsın mı?')){const {error}=await client.from(table).delete().eq('id',r.id);if(error)fail(error);else b.remove();}};$('connection').append(b);
+     b.onclick=async()=>{if(confirm('Paylaşım ve bağlı günlük soru kayıtları silinecek. Devam edilsin mi?')){const {error}=await client.from(table).delete().eq('id',r.id);if(error)fail(error);else $('sync').click();}};$('connection').append(b);
      if(r.role==='ogrenci'&&r.payload.code===a.s.code&&r.payload.week===a.weekStart&&r.payload.track===a.trackOf(a.s)){
       const get=document.createElement('button');get.textContent='İlerlemeyi al';get.onclick=()=>accept({code:r.payload.code,track:r.payload.track,week:r.payload.week,type:'kr-progress-v1',completed:r.completed});$('connection').append(get);
      }
