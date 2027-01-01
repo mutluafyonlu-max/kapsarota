@@ -50,4 +50,42 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
+      - name: Check public guidance and study pages
+        timeout-minutes: 3
+        run: |
+          python3 - <<'PY'
+          import time
+          from urllib.request import Request, urlopen
+          from urllib.parse import urlsplit
+          from xml.etree import ElementTree as ET
+          base = 'https://www.kapsarota.com/'
+          pages = ['lgs-yks-calisma-programi-pdf.html','rehber-hakkimizda.html','yeni-calismalarimiz.html','otomatik-bep-olusturucu.html','kaba-degerlendirme-ve-bop.html','robots.txt','sitemap.xml']
+          pending = set(pages)
+          for delay in [0, 8, 16, 24]:
+              if not pending:
+                  break
+              time.sleep(delay)
+              for path in sorted(pending):
+                  try:
+                      req = Request(base+path, headers={'User-Agent':'KapsaRota-Release-Check/1.0'})
+                      with urlopen(req, timeout=8) as reply:
+                          assert reply.status == 200 and urlsplit(reply.url).hostname in {'www.kapsarota.com','kapsarota.com'}
+                          body = reply.read().decode('utf-8')
+                      if path.endswith('.html'):
+                          assert base+path in body and '<h1' in body
+                      if path == 'sitemap.xml':
+                          ET.fromstring(body)
+                          assert all(base+p in body for p in pages[:5])
+                      if path == 'robots.txt':
+                          assert base+'sitemap.xml' in body
+                      if path in pages[3:5]:
+                          assert 'id="kr-pool-ortaokul"' in body
+                      if path == pages[2]:
+                          assert body.count('class="vaka-card"') == 30
+                      print('PUBLIC OK',path,flush=True)
+                      pending.remove(path)
+                  except Exception as exc:
+                      print('Retry',path,type(exc).__name__,str(exc)[:80],flush=True)
+          if pending:
+              raise SystemExit('Public checks failed: '+', '.join(sorted(pending)))
+          PY
