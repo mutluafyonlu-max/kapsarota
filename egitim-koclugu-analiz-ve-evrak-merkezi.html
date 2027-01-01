@@ -59,6 +59,7 @@ footer{max-width:1060px;margin:0 auto 32px;padding:16px;text-align:center;font-s
 <meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
 <script src="auth-config.js"></script>
 <script defer src="kr-auto-sync.js"></script>
+<link rel="stylesheet" href="kr-kurumsal-tema.css">
 </head>
 <body>
 <header>
@@ -255,6 +256,58 @@ footer{max-width:1060px;margin:0 auto 32px;padding:16px;text-align:center;font-s
     </div>
   </div>
 </section>
+
+
+<section id="krOtoTelafiMotoru" style="background:#fff;border:1.5px solid #0f766e;border-radius:18px;padding:18px 20px;margin:20px 0;box-shadow:0 6px 20px rgba(15,23,42,.05)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+    <div>
+      <span style="display:inline-block;background:#f0fdfa;border:1px solid #0f766e;color:#0f766e;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:4px">OTOMATİK TELAFİ &amp; AKSAMA TESPİTİ</span>
+      <h2 style="margin:0;font-size:18px;color:#0f766e">🛠️ Aksayan Görev Tespiti &amp; Hafta Sonu Otomatik Telafi Programı</h2>
+    </div>
+    <button type="button" id="btnTelafiPrint" style="padding:8px 13px;border-radius:9px;border:0;background:#0f766e;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer">🖨️ Telafi Planını Yazdır (A4)</button>
+  </div>
+  <div id="telafiDurum" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;font-size:13.2px;line-height:1.55;color:#1e293b"></div>
+</section>
+<script>
+(function(){
+  function buildTelafi(){
+    let sv={}; try{sv=JSON.parse(localStorage.getItem('kr_kocluk_7gun_v1')||'{}');}catch(_){}
+    const gunler=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];
+    const hedef = Number(document.getElementById('rpHaftaHedef')?.value)||700;
+    const gunlukHedef = Math.round(hedef/7);
+    const aksayan = [];
+    let top=0;
+    for(let i=0;i<7;i++){
+      const v=Number(sv[i]||0); top+=v;
+      if(v < gunlukHedef*0.6) aksayan.push(gunler[i]+' ('+v+' soru)');
+    }
+    const pct = Math.round((top/hedef)*100);
+    const uyku = Number(document.getElementById('bfUyku')?.value)||8;
+    const kaygi = Number(document.getElementById('bfKaygi')?.value)||4;
+    const durumEl = document.getElementById('telafiDurum');
+    if(!durumEl) return;
+    const riskBadge = pct < 60 ? '<span style="color:#be123c;font-weight:800">🔴 Aksama Tespit Edildi (%'+pct+')</span>' : (pct < 85 ? '<span style="color:#b45309;font-weight:800">🟠 Kısmi Telafi Önerilir (%'+pct+')</span>' : '<span style="color:#15803d;font-weight:800">🟢 Hedefle Uyumlu (%'+pct+')</span>');
+    durumEl.innerHTML = `
+      <div style="margin-bottom:8px"><strong>Haftalık Durum:</strong> ${riskBadge} · Toplam: <strong>${top} / ${hedef} soru</strong></div>
+      <div style="margin-bottom:8px"><strong>Aksayan Günler (&lt;%60):</strong> ${aksayan.length ? aksayan.join(', ') : 'Aksayan gün yok!'}</div>
+      <div style="background:#f0fdfa;border-left:4px solid #0f766e;padding:9px 12px;border-radius:8px">
+        <strong>📌 Otomatik Hafta Sonu 3-Blok Telafi Planı:</strong><br>
+        1) <strong>Blok 1 (30 dk):</strong> Hafta içi yanlış yapılan soruların hata defteri tekrarı.<br>
+        2) <strong>Blok 2 (40 dk):</strong> Eksik kalan <strong>${Math.max(0, hedef-top)}</strong> sorunun öncelikli 2 dersten çözümü.<br>
+        3) <strong>Blok 3 (20 dk):</strong> ${uyku<7.5?'Uyku düzeni (en az 7,5 saat) + ':''}${kaygi>=7?'4-4-6 nefes egzersizi ile kaygı yönetimi + ':''}Gelecek hafta hedef kontrolü.
+      </div>`;
+  }
+  ['rpHaftaHedef','bfUyku','bfKaygi'].forEach(id=>{const el=document.getElementById(id); if(el) el.addEventListener('input',buildTelafi);});
+  document.addEventListener('input', e=>{ if(e.target?.classList?.contains('rp-gun')) buildTelafi(); });
+  document.getElementById('btnTelafiPrint').onclick=()=>{
+    const w=window.open('','_blank','width=780,height=580');
+    if(!w){window.print();return;}
+    w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Otomatik Hafta Sonu Telafi Programı</title><style>body{font:13.5px/1.6 system-ui,sans-serif;padding:22px;color:#0f172a}h1{font-size:18px;color:#0f766e}</style></head><body><h1>KapsaRota · Otomatik Hafta Sonu Telafi Programı</h1><p style="color:#475569;font-size:12px">Tarih: ${new Date().toLocaleDateString('tr-TR')}</p>${document.getElementById('telafiDurum').innerHTML}</body></html>`);
+    w.document.close(); w.focus(); setTimeout(()=>w.print(),250);
+  };
+  buildTelafi();
+})();
+</script>
 
 </main>
 

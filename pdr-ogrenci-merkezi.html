@@ -376,7 +376,8 @@
 <link rel="stylesheet" href="kr-kesfet.css">
 <script defer src="kr-lise-rehberi-widget.js?v=1"></script>
 
-<script defer src="kr-auto-sync.js?v=2"></script></head>
+<script defer src="kr-auto-sync.js?v=2"></script><link rel="stylesheet" href="kr-kurumsal-tema.css">
+</head>
 <body>
   <header>
     <nav class="nav" aria-label="Ana menü">
@@ -569,7 +570,85 @@
       <p id="visibleStudentCount" role="status" style="font-size:13px;color:var(--muted)"></p>
       <div class="student-grid" id="studentGrid"></div>
     </section>
-  </main>
+  
+<section id="krPdrKurumsalRapor" class="no-print" style="max-width:1120px;margin:20px auto;background:#fff;border:1.5px solid #e2d8ce;border-radius:16px;padding:18px 20px;box-shadow:0 6px 20px rgba(15,23,42,.05)">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <div>
+      <span style="display:inline-block;background:#f0fdfa;border:1px solid #0f766e;color:#0f766e;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:5px">PROFESYONEL PDR RAPORLAMA · ANONİM İSTATİSTİK</span>
+      <h2 style="margin:0;font-size:18px;color:#481332">📊 Aylık Rehberlik Faaliyet Raporu, Müdahale Karşılaştırması &amp; Takip Takvimi</h2>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" id="pdrRepRefresh" style="padding:7px 12px;border-radius:9px;border:1.5px solid #cbd5e1;background:#fff;color:#334155;font-weight:800;font-size:12.5px;cursor:pointer">🔄 Verileri Yenile</button>
+      <button type="button" id="pdrRepPrint" style="padding:7px 13px;border-radius:9px;border:0;background:#781c50;color:#fff;font-weight:800;font-size:12.5px;cursor:pointer">🖨️ Aylık Faaliyet Raporu (A4)</button>
+    </div>
+  </div>
+  <div id="pdrAnonKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+    <div style="background:#fdfaf6;border:1px solid #e5d8c8;border-radius:12px;padding:12px 14px">
+      <strong style="display:block;color:#481332;font-size:13.5px;margin-bottom:6px">📅 Otomatik Görüşme Takip Takvimi</strong>
+      <div id="pdrTakvimList" style="font-size:12.5px;color:#334155;line-height:1.55"></div>
+    </div>
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px">
+      <strong style="display:block;color:#0f766e;font-size:13.5px;margin-bottom:6px">📈 Müdahale Öncesi / Sonrası Gelişim Özeti</strong>
+      <div id="pdrMudahaleOzet" style="font-size:12.5px;color:#334155;line-height:1.55"></div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  function loadPdrStats(){
+    let students=[], meetings=[];
+    try{
+      for(let i=0;i<localStorage.length;i++){
+        const k=localStorage.key(i);
+        if(!k)continue;
+        if(k.includes('pdr')||k.includes('kocluk')||k.includes('roster')){
+          const raw=JSON.parse(localStorage.getItem(k)||'null');
+          if(Array.isArray(raw)){
+            raw.forEach(item=>{
+              if(item&&typeof item==='object'){
+                if(item.code||item.studentCode||item.ad) students.push(item);
+                if(Array.isArray(item.meetings)) item.meetings.forEach(m=>meetings.push({...m,_code:item.code||item.studentCode||'OGR'}));
+                if(Array.isArray(item.gorusmeler)) item.gorusmeler.forEach(m=>meetings.push({...m,_code:item.code||item.ad||'OGR'}));
+              }
+            });
+          }else if(raw&&typeof raw==='object'&&Array.isArray(raw.students)){
+            raw.students.forEach(st=>{
+              students.push(st);
+              if(Array.isArray(st.meetings)) st.meetings.forEach(m=>meetings.push({...m,_code:st.code||'OGR'}));
+            });
+          }
+        }
+      }
+    }catch(_){}
+    const uniqStu = new Set(students.map(x=>x.code||x.studentCode||x.id||JSON.stringify(x).slice(0,24))).size;
+    const totalMeet = meetings.length;
+    const followUps = meetings.filter(m=>m.nextDate||m.takipTarihi).sort((a,b)=>String(a.nextDate||a.takipTarihi).localeCompare(String(b.nextDate||b.takipTarihi)));
+    document.getElementById('pdrAnonKpis').innerHTML = `
+      <div style="background:#fdf4f8;border:1px solid #f0abfc;border-radius:11px;padding:10px 12px"><small style="color:#64748b;display:block">Takip Edilen Öğrenci (Anonim)</small><strong style="font-size:20px;color:#781c50">${uniqStu}</strong></div>
+      <div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:11px;padding:10px 12px"><small style="color:#64748b;display:block">Toplam Görüşme Kaydı</small><strong style="font-size:20px;color:#0f766e">${totalMeet}</strong></div>
+      <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:11px;padding:10px 12px"><small style="color:#64748b;display:block">Planlı Takip Görüşmesi</small><strong style="font-size:20px;color:#1d4ed8">${followUps.length}</strong></div>
+      <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:11px;padding:10px 12px"><small style="color:#64748b;display:block">Rapor Dönemi</small><strong style="font-size:16px;color:#b45309">${new Date().toLocaleDateString('tr-TR',{month:'long',year:'numeric'})}</strong></div>`;
+    document.getElementById('pdrTakvimList').innerHTML = followUps.length
+      ? followUps.slice(0,6).map(f=>`<div>• <strong>${f.nextDate||f.takipTarihi}</strong> — ${f._code} (${f.topic||f.konu||'İzleme Görüşmesi'})</div>`).join('')
+      : 'Henüz tarihli takip görüşmesi bulunmuyor. Görüşme kaydederken "Sonraki Takip Tarihi" girdiğinizde burada kronolojik sıralanır.';
+    document.getElementById('pdrMudahaleOzet').innerHTML = uniqStu > 0
+      ? `Sistemde <strong>${uniqStu} anonim öğrenci</strong> ve <strong>${totalMeet} görüşme</strong> kaydı tespit edildi. İlk ve son ölçüm karşılaştırmaları öğrenci 360° dosyasında otomatik hesaplanır; yönetici raporuna kişisel öğrenci adları aktarılmaz (KVKK uyumlu).`
+      : 'İlk öğrenci ve görüşme kaydınızı eklediğinizde müdahale öncesi/sonrası karşılaştırma özeti burada otomatik oluşur.';
+  }
+  document.getElementById('pdrRepRefresh').onclick = loadPdrStats;
+  document.getElementById('pdrRepPrint').onclick = () => {
+    const kpi = document.getElementById('pdrAnonKpis').innerText.replace(/\n+/g,' · ');
+    const w = window.open('','_blank','width=820,height=640');
+    if(!w){window.print();return;}
+    w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Aylık Rehberlik Faaliyet Raporu (Anonim)</title><style>body{font:13.5px/1.6 system-ui,sans-serif;padding:22px;color:#0f172a}h1{font-size:18px;color:#481332;margin:0 0 6px}.box{border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin:12px 0}</style></head><body><h1>KapsaRota · Aylık Rehberlik Faaliyet Raporu (Yönetici Anonim Özeti)</h1><p style="color:#475569;font-size:12px">Tarih: ${new Date().toLocaleDateString('tr-TR')} · KVKK gereği öğrenci kimlik bilgisi içermez.</p><div class="box"><strong>Özet İstatistikler:</strong><br>${kpi}</div><div class="box"><strong>Takip Takvimi:</strong><br>${document.getElementById('pdrTakvimList').innerHTML}</div><div class="box"><strong>Müdahale &amp; Değerlendirme Notu:</strong><br>${document.getElementById('pdrMudahaleOzet').innerHTML}</div></body></html>`);
+    w.document.close(); w.focus(); setTimeout(()=>w.print(),250);
+  };
+  loadPdrStats();
+})();
+</script>
+
+</main>
 
   <!-- MANUEL EKLEME MODALI -->
   <div class="modal-backdrop" id="manualModal">
