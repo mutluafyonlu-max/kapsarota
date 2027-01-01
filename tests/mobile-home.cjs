@@ -36,8 +36,13 @@ const server=http.createServer((req,res)=>{
    await visit('panel.html#esitleme');
    await page.locator('#krSyncPanel').waitFor({state:'attached'});
    await page.waitForFunction(()=>typeof document.querySelector('#krSyncOpen').onclick==='function');
+   assert.equal(await page.locator('#krSyncRepeat').evaluate(n=>n.hidden),true);
+   await page.locator('#krSyncCreate').evaluate(n=>n.click());
+   assert.equal(await page.locator('#krSyncRepeat').evaluate(n=>n.hidden),false);
    await page.locator('#krSyncOpen').evaluate(n=>n.click());
    assert.match(await page.locator('#krSyncStatus').textContent(),/8 karakter/);
+   await page.locator('#krSyncExisting').evaluate(n=>n.click());
+   assert.equal(await page.locator('#krSyncRepeat').evaluate(n=>n.hidden),true);
    await visit('rehber-hakkimizda.html');
    assert.equal(await page.locator('link[rel=canonical]').first().getAttribute('href'),'https://www.kapsarota.com/rehber-hakkimizda.html');
    await visit('profesyonel-egitim-koclugu.html');

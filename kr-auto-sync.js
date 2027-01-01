@@ -19,8 +19,24 @@ const bytes=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 const hash=async v=>pack(await crypto.subtle.digest('SHA-256',enc.encode(v)));
 const stop=m=>{throw new Error(m)};
 let db,user,key,salt,active=false,running=false,dirty=true,conflict=null,version='',lastCheck=0;
-function status(m){
- const box=$('Status');if(box)box.textContent=m;
+let creating=false;
+function status(m,state='warn'){
+ const box=$('Status');if(box){box.textContent=m;box.setAttribute?.('data-state',state)}
+ if(panel&&$('Help')?.open)$('HelpStatus').textContent=m;
+}
+function mode(create){
+ creating=create;
+ $('Create').setAttribute?.('aria-pressed',String(create));
+ $('Existing').setAttribute?.('aria-pressed',String(!create));
+ $('Repeat').hidden=!create;
+ $('Label').textContent=create?'Yeni eşitleme parolası':'Eşitleme parolası';
+ $('Rule').textContent=create?passHint:'İlk cihazda belirlediğiniz parolayı girin. Kurtarma dosyası gerekmez.';
+ $('Pass').autocomplete=create?'new-password':'current-password';
+ $('Pass').value=$('Again').value='';
+ $('Reveal').checked=false;
+ $('Pass').type=$('Again').type='password';
+ $('Check').textContent='';
+ $('Open').textContent=create?'Parola oluştur ve eşitle':'Eşitlemeyi aç';
 }
 const passHint='Yeni eşitleme parolası en az 8 karakter, bir rakam ve bir özel karakter (ör. !, #, %) içermeli.';
 const validNew=p=>Array.from(p).length>=8&&/[0-9]/.test(p)&&/[\p{P}\p{S}]/u.test(p);
@@ -98,7 +114,7 @@ async function connect(){
    db=window.krSyncClient||lib.createClient(KAPSA_AUTH.url,KAPSA_AUTH.publishableKey);
  }
 }
-async function sync(pass,prefer){
+async function sync(pass,prefer,create=false){
  if(running)return;
  running=true;
  try{
@@ -112,8 +128,11 @@ async function sync(pass,prefer){
   const env=row?JSON.parse(row.envelope):null;
   if(pass){
    // Existing encrypted archives must remain readable with their original passphrase.
+   if(!env&&base.rev)stop('Önceki bulut kaydı bulunamadı. Yeni kayıt oluşturulmadı. Hesabınızı kontrol edin.');
+   if(env&&create){mode(false);return status('Bu hesapta eşitleme zaten kurulu. Önceki parolanızı girin.')}
+   if(!env&&!create){mode(true);return status('Bu hesapta henüz eşitleme kurulmamış. Yeni bir parola belirleyin.')}
    if(!env&&!validNew(pass))return status(passHint);
-   if(!env&&!confirm('Bu hesap için yeni bir şifreli bulut alanı oluşturulsun mu? Eşitleme parolasını kaybederseniz bulut kopyasını açamazsınız.'))return status('Eşitleme başlatılmadı.');
+   if(!env&&!confirm('Bu hesap için yeni bir şifreli bulut alanı oluşturulsun mu? İlk eşitlemeden sonra kurtarma dosyanızı indirin.'))return status('Eşitleme başlatılmadı.');
    salt=env?.salt||pack(crypto.getRandomValues(new Uint8Array(16)));
    key=await derive(pass,salt);
   }else{
@@ -180,12 +199,15 @@ async function sync(pass,prefer){
   localStorage.setItem(meta,JSON.stringify({uid:user,rev:next,hashes:result,favoriteList:decodeFavorites(merged[favorites])}));
   conflict=null;if(panel)$('Conflict').hidden=true;
   version=JSON.stringify(Object.fromEntries(Object.keys(merged).sort().map(k=>[k,merged[k]])));lastCheck=Date.now();dirty=false;
-  status('Eşitlendi · '+new Date().toLocaleTimeString('tr-TR')+(pull?' · Açık çalışma sekmelerini yenileyin.':''));
+  if(pass&&panel)mode(false);
+  const notice=create?'✓ Eşitleme parolanız oluşturuldu. Şifreli bulut kaydınız hazır. Kurtarma dosyanızı indirin. ':pass?'✓ Parolanız doğrulandı. Bu sekmede eşitleme açık. ':'';
+  status(notice+'Eşitlendi · '+new Date().toLocaleTimeString('tr-TR')+(pull?' · Açık çalışma sekmelerini yenileyin.':''),'ok');
  }catch(e){lastCheck=Date.now();status(e.message||'Eşitleme tamamlanamadı.');dirty=false}
  finally{running=false}
 }
 
 function pause(){
+ if(panel){$('Consent').checked=false;mode(false);for(const id of ['New','Confirm','Rescue'])if($(id))$(id).value='';}
  active=false;key=null;sessionStorage.removeItem(session);status('Eşitleme durduruldu. Yerel kayıtlar bu tarayıcıda kalır.');
 }
 async function tick(){
@@ -197,13 +219,24 @@ async function tick(){
 }
 function start(){
  if(panel){
+  $('Existing').onclick=()=>{if(!running){mode(false);status('Mevcut eşitleme parolanızı girin.','idle')}};
+  $('Create').onclick=()=>{if(!running){mode(true);status('Yeni parola belirleyin ve tekrar girin.','idle')}};
+  $('Reveal').onchange=()=>{$('Pass').type=$('Again').type=$('Reveal').checked?'text':'password'};
+  $('Pass').oninput=$('Again').oninput=()=>{
+   const p=$('Pass').value;
+   $('Check').textContent=!creating||!p?'':!validNew(p)?passHint:p!==$('Again').value?'İki kutuya aynı parolayı girin.':'✓ Parolalar eşleşiyor. Oluşturmak için aşağıdaki düğmeye basın.';
+  };
   $('Open').onclick=async()=>{
+   if(running)return;
    const pass=$('Pass').value;
-   if(pass.length<12&&!validNew(pass))return status(passHint);
+   if(creating&&!validNew(pass))return status(passHint);
+   if(!pass)return status('Eşitleme parolanızı girin.');
+   if(creating&&pass!==$('Again').value)return status('Parola tekrarı eşleşmedi.');
    if(!$('Consent').checked)return status('Önce bu cihazdaki kayıtların size ait olduğunu onaylayın.');
-   if(pass!==$('Again').value)return status('Parola tekrarı eşleşmedi.');
-   $('Pass').value=$('Again').value='';
-   status('Hesap ve kayıtlar kontrol ediliyor…');await sync(pass)
+   const create=creating;mode(create);
+   $('Open').disabled=true;
+   try{status('Hesap ve kayıtlar kontrol ediliyor…','idle');await sync(pass,null,create)}
+   finally{$('Open').disabled=false}
   };
   $('SaveKey').onclick=async()=>{
    if(running||locked())return status('Önce eşitlemeyi açın.');
@@ -216,14 +249,15 @@ function start(){
     const link=document.createElement('a');
     link.href=URL.createObjectURL(new Blob([JSON.stringify({uid:user,key,salt})],{type:'application/json'}));
     link.download='KapsaRota-kurtarma-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    status('Kurtarma dosyası için indirme başlatıldı. Dosyayı güvenli bir yerde saklayın.','ok');
    }catch{status('Anahtar doğrulanamadı. Eşitlemeyi yeniden açın.')}
    finally{running=false}
   };
   $('Reset').onclick=async()=>{
    if(running)return;
-   const pass=$('Pass').value,file=$('Rescue').files?.[0];
+   const pass=$('New').value,file=$('Rescue').files?.[0];
    if(!validNew(pass))return status(passHint);
-   if(pass!==$('Again').value)return status('Parola tekrarı eşleşmedi.');
+   if(pass!==$('Confirm').value)return status('Parola tekrarı eşleşmedi.');
    if(!file&&locked())return status('Kurtarma dosyasını seçin veya eşitlemenin açık olduğu sekmeyi kullanın.');
    running=true;
    try{
@@ -242,9 +276,9 @@ function start(){
     if(!file&&locked())return status('Eşitleme kilitlendi.');
     const r=await db.from(table).update({envelope}).eq('owner_id',user).eq('revision',row.revision).select('revision').single();
     if(r.error||!r.data?.revision||r.data.revision===row.revision)return status('Değişiklik doğrulanamadı. Bulut sürümünü kontrol edin.');
-    $('Pass').value=$('Again').value=$('Rescue').value='';
+    mode(false);
     pause();conflict=null;$('Conflict').hidden=true;
-    status('Parola yenilendi. Yeni parolayla eşitlemeyi açıp yeni kurtarma dosyasını indirin.');
+    status('Parola yenilendi. Yeni parolayla eşitlemeyi açıp yeni kurtarma dosyasını indirin.','ok');
    }catch{status('Parola değişikliği doğrulanamadı. Hesabı, bağlantıyı ve kurtarma dosyasını kontrol edin.')}
    finally{running=false}
   };

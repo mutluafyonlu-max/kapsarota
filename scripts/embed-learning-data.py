@@ -41,7 +41,7 @@ if shelf.exists():
 
     for page in root.glob('*.html'):
         old=page.read_text(encoding='utf8')
-        new=re.sub(r'kr-auto-sync\.js(?:\?v=\d+)?(?=["\x27])','kr-auto-sync.js?v=4',old).replace('kr-shelf.js?v=1','kr-shelf.js?v=2')
+        new=re.sub(r'kr-auto-sync\.js(?:\?v=\d+)?(?=["\x27])','kr-auto-sync.js?v=5',old).replace('kr-shelf.js?v=1','kr-shelf.js?v=2')
         if (page.name in pages or page.name in {'index.html','panel.html','yonetici-paneli.html','veli-giris.html'}) and 'kr-layout.css' not in new and 'id="kr-layout-inline"' not in new:
             css='<link rel="stylesheet" href="kr-layout.css?v=1">'
             if page.name=='index.html':

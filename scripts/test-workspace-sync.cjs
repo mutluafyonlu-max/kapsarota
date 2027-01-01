@@ -11,7 +11,7 @@ function device(){
  }}};
  const win={addEventListener(){},KAPSA_AUTH:{},krSyncClient:client,KapsaPdrStore:{syncRead:async()=>state,syncReplace:async v=>state=v}};
  new Function('window','top','document','sessionStorage','localStorage','setInterval','confirm',src)(win,win,doc,session,local,()=>{},()=>true);
- return {session,local,nodes,get state(){return state},set state(v){state=v},async open(pass='Soru42!a'){nodes.krSyncConsent.checked=true;nodes.krSyncPass.value=nodes.krSyncAgain.value=pass;await nodes.krSyncOpen.onclick();return nodes.krSyncStatus.textContent},now(){return nodes.krSyncNow.onclick()}}
+ return {session,local,nodes,get state(){return state},set state(v){state=v},async open(pass='Soru42!a'){nodes.krSyncConsent.checked=true;if(!cloud)nodes.krSyncCreate.onclick();nodes.krSyncPass.value=pass;if(!cloud)nodes.krSyncAgain.value=pass;await nodes.krSyncOpen.onclick();return nodes.krSyncStatus.textContent},now(){return nodes.krSyncNow.onclick()}}
 }
 (async()=>{
 const a=device(),b=device();
@@ -24,7 +24,7 @@ a.local[fav]='["bep-pro.html"]';b.local[fav]='["bilsem-atolyesi.html"]';
 a.local['kr.ui.recent.1']='["private.html"]';
 a.local[daily]='2027-01-01';
 a.state={students:[{meetings:[{note:'example123'}]}]};a.local['kr.bep.pro.1']='A';a.local.kr_gemini_vision_key='key';a.local.kr_academic_coaching_v1='x'.repeat(210000);
-console.log(await a.open());assert(!cloud.envelope.includes('example123'));console.log(await b.open());assert.deepEqual(a.state,b.state);assert.equal(b.local['kr.bep.pro.1'],'A');assert.equal(b.local.kr_gemini_vision_key,undefined);assert.equal(b.local.kr_academic_coaching_v1.length,210000);
+assert.match(await a.open(),/parolanız oluşturuldu/);assert(!cloud.envelope.includes('example123'));assert.match(await b.open(),/Parolanız doğrulandı/);assert.deepEqual(a.state,b.state);assert.equal(b.local['kr.bep.pro.1'],'A');assert.equal(b.local.kr_gemini_vision_key,undefined);assert.equal(b.local.kr_academic_coaching_v1.length,210000);
 assert.deepEqual(JSON.parse(b.local[fav]),['bep-pro.html','bilsem-atolyesi.html']);
 assert.equal(b.local[daily],'2027-01-01');assert.equal(b.local['kr.ui.recent.1'],undefined);
 await a.now();assert.equal(a.local[fav],b.local[fav]);
@@ -36,7 +36,7 @@ b.local['kr.bep.pro.1']='B';await b.now();await a.now();assert.equal(a.local['kr
 a.local['kr.bep.pro.1']='A2';b.local['kr.bep.pro.1']='B2';await a.now();await b.now();assert.match(b.nodes.krSyncStatus.textContent,/farklı sürüm/);
 assert.match(await device().open('wrong passphrase'),/Parola hatalı/);const token=a.session['kr.sync.unlock.2'];
 async function reset(d,data){
- d.nodes.krSyncPass.value=d.nodes.krSyncAgain.value='Yeni123!';
+ d.nodes.krSyncNew={value:'Yeni123!'};d.nodes.krSyncConfirm={value:'Yeni123!'};
  d.nodes.krSyncRescue={files:data?[{text:async()=>data}]:[]};
  await d.nodes.krSyncReset.onclick();return d.nodes.krSyncStatus.textContent;
 }
