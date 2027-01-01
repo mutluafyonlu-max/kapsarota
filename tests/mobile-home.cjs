@@ -110,8 +110,19 @@ const server=http.createServer((req,res)=>{
    await page.waitForFunction(()=>document.querySelector('#studyLog').textContent.includes('3 doğru fazla'),null,{timeout:6000});
    await visit('otomatik-bep-olusturucu.html');
    assert.equal(await page.locator('#guidePlan a').count(),4);
+   await page.locator('#krShelf button').first().evaluate(n=>n.click());
+   assert.equal(await page.locator('#krShelf button').first().getAttribute('aria-pressed'),'true');
    await visit('panel.html');
    assert.equal(await page.locator('#resumeGrid a').count(),3);
+   assert.equal(await page.locator('#krShelf .ksGrid a').first().getAttribute('href'),'otomatik-bep-olusturucu.html');
+   await page.locator('#krShelf .ksGrid button').first().evaluate(n=>n.click());
+   assert.equal(await page.locator('#krShelf .ksGrid a').count(),0);
+   await page.locator('#krShelf input').evaluate(n=>n.click());
+   await visit('otomatik-bep-olusturucu.html?code=TESTONLY');
+   assert.equal(await page.evaluate(()=>localStorage.getItem('kr.ui.recent.1')),'["otomatik-bep-olusturucu.html"]');
+   await visit('panel.html');
+   await page.locator('#krShelf .ksRow button').evaluate(n=>n.click());
+   assert.equal(await page.locator('#krShelf .ksGrid a').count(),0);
    await context.close();
  }
  for(const old of [true,false]){

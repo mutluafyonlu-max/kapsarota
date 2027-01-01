@@ -17,3 +17,24 @@ for page in ['otomatik-bep-olusturucu.html','kaba-degerlendirme-ve-bop.html']:
     marker='<!-- KR_STATIC_BANK -->'
     assert content.count(marker)==1
     dest.write_text(content.replace(marker,'\n'.join(chunks)),encoding='utf8')
+
+# Place the same shortcuts on catalog pages in the published bundle.
+import re
+shelf=root/'kr-shelf.js'
+if shelf.exists():
+    source=shelf.read_text(encoding='utf8')
+    pages=json.loads(re.search(r'const pages=new Set\((\[.*?\])\);',source).group(1))
+    labels={}
+    for name in pages:
+        dest=root/name
+        if not dest.is_file():
+            continue
+        content=dest.read_text(encoding='utf8')
+        title=re.search(r'<title[^>]*>(.*?)</title>',content,re.I|re.S)
+        if title:
+            clean=html.unescape(title[1]).replace('KapsaRota','').strip(' |–-·:')
+            labels[name]=' '.join(clean.split())[:85]
+        if 'kr-shelf.js?' not in content:
+            content=re.sub(r'</head>', '<script defer src="kr-shelf.js?v=1"></script></head>',content,count=1,flags=re.I)
+            dest.write_text(content,encoding='utf8')
+    shelf.write_text(source.replace('/*KR_LABELS*/{}',json.dumps(labels,ensure_ascii=False)),encoding='utf8')
