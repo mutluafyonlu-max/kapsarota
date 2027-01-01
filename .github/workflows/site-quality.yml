@@ -37,6 +37,9 @@ jobs:
       - name: BEP progress and student report
         run: node scripts/test-bep-progress.cjs
 
+      - name: Two-device encrypted workspace and conflict checks
+        run: node scripts/test-workspace-sync.cjs
+
       - name: CMS storage and upload tests
         run: node tests/cms-storage.mjs
 

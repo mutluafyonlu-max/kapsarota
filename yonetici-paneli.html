@@ -24,7 +24,7 @@
     .quick-grid a:hover{background:var(--rose);border-color:var(--wine);}
     @media(max-width:550px){.grid,.quick-grid,.toolbar,#docGrid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.toolbar input{min-width:0}}
   </style>
-</head>
+<script defer src="kr-auto-sync.js?v=2"></script></head>
 <body>
   <header>
     <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
@@ -130,7 +130,7 @@
 <pre id="deoPrint" hidden></pre><button class="btn sec" id="krPrint" type="button" hidden>Özeti yazdır</button>
 </section>
 <style media="print">body.krPrint *{visibility:hidden}body.krPrint #krReport{visibility:visible;position:absolute;inset:30px auto auto 25px;white-space:pre-line}</style>
-<script src="kr-pdr-store.js"></script>
+<script src="kr-pdr-store.js?v=sync3"></script>
 <script>
 (()=>{
  const get=id=>document.getElementById(id), m=get('krMonth'), report=get('krReport'), print=get('krPrint');

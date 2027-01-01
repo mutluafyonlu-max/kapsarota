@@ -1,153 +1,222 @@
-/* KapsaRota Otomatik Bulut Eşitleme (Tarayıcılar Arası Senkronizasyon) */
-(function () {
-  const SYNC_TYPE = 'kr-workspace-sync-1';
-  const TS_KEY = 'kr_cloud_sync_ts_v1';
-  const SKIP_PREFIXES = ['sb-', 'supabase', 'kapsarota_auth'];
-  const INCLUDE_PREFIXES = ['kr_', 'kr-', 'kapsarota_', 'pdr_', 'bep_', 'risk_'];
+/* Account-scoped encrypted workspace. Only explicit work records are portable. */
+(()=>{
+'use strict';
+if(window!==top||window.krSyncLoaded)return;
+window.krSyncLoaded=true;
+const session='kr.sync.unlock.2',meta='kr.sync.base.2',table='kr_workspaces_v2',pdr='pdr360';
+const panel=document.getElementById('krSyncPanel');
+const ids=new Set(('kr.bep.pro.1 kr_academic_coaching_v1 kr_kocluk_karne_v1 kr_kocluk_ogrenciler_v1 kr_kocluk_detay_profil_v1 kapsarota_kocluk_kazanim_v1 kr_akademik_gelisim_v1 kapsarota_kocluk_studyo_v1 kapsarota_bep_roster_v1 kapsarota_bep_draft_v1 kapsarota_kdf_draft_v1 kr_bep_veri_takibi_v1 kr_bep_alt_kazanim_v1 kr_bep_active_file_v1 kr_risk_haritasi_saved_v1 kr_bilsem_atolye_v2 kr_bilsem_sessions_v2 kr_bilsem_profile kapsarota_ai_chat_v1').split(' '));
+const allowed=k=>ids.has(k)||/^(kr\.mat\.v1\.\d+$|kr-bep-monitor-v1:|kr\.iokbs\.(mini\.)?v1\.|kr_study_v2_)/.test(k);
+const $=id=>document.getElementById('krSync'+id);
+const enc=new TextEncoder(),pack=x=>{let s='',b=new Uint8Array(x);for(let i=0;i<b.length;i+=16384)s+=String.fromCharCode(...b.subarray(i,i+16384));return btoa(s)};
+const bytes=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const hash=async v=>pack(await crypto.subtle.digest('SHA-256',enc.encode(v)));
+const stop=m=>{throw new Error(m)};
+let db,user,key,salt,active=false,running=false,dirty=true,conflict=null,version='',lastCheck=0;
+function status(m){
+ const box=$('Status');if(box)box.textContent=m;
+}
+async function derive(pass,salt){
+ const k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);
+ return pack(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes(salt),iterations:600000},k,256));
+}
+async function cipher(data,decrypt=false){
+ const k=await crypto.subtle.importKey('raw',bytes(key),'AES-GCM',false,['encrypt','decrypt']);
+ const iv=decrypt?bytes(data.iv):crypto.getRandomValues(new Uint8Array(12));
+ const cfg={name:'AES-GCM',iv,additionalData:enc.encode('KapsaRota-workspace-v2:'+user)};
+ if(decrypt){
+  const result=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt(cfg,k,bytes(data.box))));
+  if(!result||Array.isArray(result)||Object.entries(result).some(([k,v])=>!(allowed(k)||k===pdr)||typeof v!=='string'))stop('Arşiv biçimi geçersiz.');
+  return result;
+ }
+ return JSON.stringify({salt,iv:pack(iv),box:pack(await crypto.subtle.encrypt(cfg,k,enc.encode(JSON.stringify(data))))});
+}
+async function collect(){
+ const out={};
+ for(const k of Object.keys(localStorage).filter(allowed).sort())out[k]=localStorage.getItem(k);
+ const state=await window.KapsaPdrStore.syncRead();
+ if(state)out[pdr]=JSON.stringify(state);
+ return Object.fromEntries(Object.keys(out).sort().map(k=>[k,out[k]]));
+}
+async function fingerprints(data){
+ const result={};for(const [k,v] of Object.entries(data))result[k]=await hash(v);
+ return result;
+}
+function merge(local,remote,base){
+ const result={},conflicts=[];
+ for(const k of new Set([...Object.keys(local),...Object.keys(remote),...Object.keys(base)])){
+  const a=local[k],b=remote[k],c=base[k];
+  if(a!==b&&a!==c&&b!==c){conflicts.push(k);continue}
+  const chosen=a===undefined&&b!==undefined?b:a===c?b:a;if(chosen!==undefined)result[k]=chosen;
+ }
+ return {result,conflicts};
+}
+function baseInfo(){
+ const base=JSON.parse(localStorage.getItem(meta)||'{}');
+ if(base.uid&&base.uid!==user)stop('Bu tarayıcı başka bir hesaba bağlı. Ayrı bir tarayıcı profili kullanın.');
+ return base;
+}
+async function verify(){
+ const {data,error}=await db.auth.getUser();
+ if(error||!data.user||data.user.is_anonymous||data.user.id!==user)stop('Aynı üye hesabıyla tekrar giriş yapın.');
+}
+async function readCloud(){
+ const r=await db.from(table).select('revision,envelope').eq('owner_id',user).maybeSingle();
+ if(r.error)stop('Buluta erişilemedi. Kayıtlarınız cihazda kaldı.');
+ return r.data;
+}
+async function restore(before,after){
+ const state=after[pdr]?JSON.parse(after[pdr]):null;
+ if(state&&!Array.isArray(state.students))stop('PDR kaydı doğrulanamadı.');
+ if(JSON.stringify(await collect())!==JSON.stringify(before))stop('Cihazdaki kayıt değişti. Tekrar eşitleyin.');
+ const change=(a,b)=>{
+   for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
+    if(k===pdr||a[k]===b[k])continue;
+    if(b[k]===undefined)localStorage.removeItem(k);else localStorage.setItem(k,b[k]);
+   }
+ };
+ try{
+   change(before,after);
+   if(before[pdr]!==after[pdr])await window.KapsaPdrStore.syncReplace(state,before[pdr]);
+ }catch(e){change(after,before);throw e}
+}
+function locked(){
+ return !active||JSON.parse(sessionStorage.getItem(session)||'{}').uid!==user;
+}
+async function sync(pass,prefer){
+ if(running)return;
+ running=true;
+ try{
+  if(!pass&&locked())return status('Önce eşitleme parolanızı girin.');
+  if(!db){
+   const lib=await import('./kr-uyelik-2.120.1.js');
+   if(!window.KAPSA_AUTH)await import('./auth-config.js');
+   db=window.krSyncClient||lib.createClient(KAPSA_AUTH.url,KAPSA_AUTH.publishableKey);
 
-  function shouldSyncKey(k) {
-    if (!k || k === TS_KEY) return false;
-    const low = k.toLowerCase();
-    if (SKIP_PREFIXES.some(p => low.startsWith(p))) return false;
-    if (low.includes('token') || low.includes('password') || low.includes('secret')) return false;
-    return INCLUDE_PREFIXES.some(p => low.startsWith(p));
   }
-
-  function collectLocal() {
-    const out = {};
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (shouldSyncKey(k)) {
-        const v = localStorage.getItem(k);
-        if (v && v.length < 180000) out[k] = v;
-      }
-    }
-    return out;
+  if(!window.KapsaPdrStore)await import('./kr-pdr-store.js?v=sync3');
+  if(pass){active=false;sessionStorage.removeItem(session)}
+  if(pass||!user)user=(await db.auth.getUser()).data.user?.id;
+  await verify();
+  const base=baseInfo(),row=await readCloud(),rev=row?.revision||'';
+  const env=row?JSON.parse(row.envelope):null;
+  if(pass){
+   if(!env&&!confirm('Bu hesap için yeni bir şifreli bulut alanı oluşturulsun mu? Eşitleme parolasını kaybederseniz bulut kopyasını açamazsınız.'))return status('Eşitleme başlatılmadı.');
+   salt=env?.salt||pack(crypto.getRandomValues(new Uint8Array(16)));
+   key=await derive(pass,salt);
+  }else{
+   if(locked())stop('Eşitleme kilitli.');
+   if(!row&&base.rev)stop('Bulut kopyası bulunamadı. Üye panelinde yeniden kontrol edin.');
   }
-
-  function showToast(msg, ok = true) {
-    let el = document.getElementById('krSyncToast');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'krSyncToast';
-      el.className = 'no-print';
-      el.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:9990;padding:8px 13px;border-radius:999px;font:700 12px/1.3 system-ui,sans-serif;box-shadow:0 6px 18px rgba(15,23,42,.18);cursor:pointer;transition:opacity .25s';
-      document.body.appendChild(el);
-    }
-    el.style.background = ok ? '#0f766e' : '#b45309';
-    el.style.color = '#fff';
-    el.textContent = msg;
-    el.style.opacity = '1';
-    clearTimeout(el._t);
-    el._t = setTimeout(() => { el.style.opacity = '0.78'; }, 3500);
+  let remote={};
+  if(env)try{remote=await cipher(env,true)}catch{stop('Parola hatalı veya bulut kopyası açılamadı. Hiçbir kayıt değiştirilmedi.')}
+  if(pass){
+   sessionStorage.setItem(session,JSON.stringify({uid:user,key,salt}));active=true;
   }
-
-  async function init() {
-    if (!window.KAPSA_AUTH?.url || !window.KAPSA_AUTH?.publishableKey) return;
-    let sb;
-    try {
-      const lib = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-      sb = lib.createClient(window.KAPSA_AUTH.url, window.KAPSA_AUTH.publishableKey, {
-        auth: { persistSession: true, autoRefreshToken: true }
-      });
-    } catch (_) { return; }
-
-    const { data: u } = await sb.auth.getUser();
-    if (!u?.user) return;
-    const uid = u.user.id;
-    let rowId = null;
-    let syncing = false;
-
-    async function pullFromCloud() {
-      const { data, error } = await sb
-        .from('kr_coach_exchange_v1')
-        .select('id, payload, created_at')
-        .eq('owner', uid)
-        .eq('role', 'veli')
-        .eq('payload->>type', SYNC_TYPE)
-        .order('created_at', { ascending: false })
-        .limit(1);
-      if (error || !data || !data.length) return false;
-      rowId = data[0].id;
-      const cloud = data[0].payload || {};
-      const cloudTs = Number(cloud.ts || 0);
-      const localTs = Number(localStorage.getItem(TS_KEY) || 0);
-      const cloudData = cloud.data || {};
-      const cloudKeys = Object.keys(cloudData);
-      if (!cloudKeys.length) return false;
-
-      let restored = 0;
-      for (const k of cloudKeys) {
-        if (!shouldSyncKey(k)) continue;
-        const cur = localStorage.getItem(k);
-        if (!cur || cloudTs > localTs) {
-          if (cur !== cloudData[k]) {
-            Storage.prototype.setItem.call(localStorage, k, cloudData[k]);
-            restored++;
-          }
-        }
-      }
-      if (restored > 0) {
-        Storage.prototype.setItem.call(localStorage, TS_KEY, String(cloudTs));
-        showToast('☁️ ' + restored + ' çalışma buluttan bu cihaza eşitlendi');
-        if (typeof window.KRVeliRefresh === 'function') {
-          try { window.KRVeliRefresh(); } catch (_) {}
-        }
-      }
-      return true;
-    }
-
-    async function pushToCloud() {
-      if (syncing) return;
-      syncing = true;
-      try {
-        const data = collectLocal();
-        if (!Object.keys(data).length) return;
-        const ts = Date.now();
-        const payload = { type: SYNC_TYPE, ts, data };
-        if (rowId) {
-          const { error } = await sb
-            .from('kr_coach_exchange_v1')
-            .update({ payload })
-            .eq('id', rowId)
-            .eq('owner', uid);
-          if (error) {
-            const ins = await sb.from('kr_coach_exchange_v1').insert({ owner: uid, recipient: uid, role: 'veli', payload }).select('id').single();
-            if (ins.data?.id) rowId = ins.data.id;
-          }
-        } else {
-          const ins = await sb.from('kr_coach_exchange_v1').insert({ owner: uid, recipient: uid, role: 'veli', payload }).select('id').single();
-          if (ins.data?.id) rowId = ins.data.id;
-        }
-        Storage.prototype.setItem.call(localStorage, TS_KEY, String(ts));
-        showToast('☁️ Çalışmalarınız buluta eşitlendi');
-      } catch (_) {
-      } finally {
-        syncing = false;
-      }
-    }
-
-    await pullFromCloud();
-    // Hook localStorage.setItem to auto-sync changes after 2.5s debounce
-    const origSet = localStorage.setItem.bind(localStorage);
-    let timer = null;
-    localStorage.setItem = function (k, v) {
-      origSet(k, v);
-      if (shouldSyncKey(k)) {
-        clearTimeout(timer);
-        timer = setTimeout(pushToCloud, 2500);
-      }
-    };
-
-    // Initial backup if local data exists and cloud was empty
-    if (!rowId && Object.keys(collectLocal()).length) {
-      setTimeout(pushToCloud, 1500);
-    }
+  if(locked())return;
+  const local=await collect(),a=await fingerprints(local),b=await fingerprints(remote);
+  const {result,conflicts}=merge(a,b,base.hashes||{});
+  if(conflicts.length){
+   if(!prefer||!conflict||conflict.rev!==rev||conflict.local!==JSON.stringify(a)){
+    conflict={rev,local:JSON.stringify(a)};
+    if(panel)$('Conflict').hidden=false;
+    stop('İki farklı sürüm var. Otomatik yazma durdu. Üye panelinden sürümü seçin.');
+   }
+   if(!confirm('Çakışan kayıtlar için '+(prefer==='local'?'bu cihaz':'bulut')+' kullanılacak. Diğer sürüm şifreli dosya olarak indirilecek. Devam edilsin mi?'))return;
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(new Blob([prefer==='local'?row.envelope:await cipher(local)],{type:'application/json'}));
+   link.download='KapsaRota-onceki-surum-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+   for(const k of conflicts){const h=(prefer==='local'?a:b)[k];if(h!==undefined)result[k]=h}
   }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  const merged={};for(const k of Object.keys(result).sort())merged[k]=result[k]===a[k]?local[k]:remote[k];
+  const differs=h=>Object.keys({...result,...h}).some(k=>result[k]!==h[k]);
+  const pull=differs(a),push=!row||differs(b);
+  if(pull&&!panel)stop('Bulutta yeni kayıt var. Üye panelinde eşitleyin ve bu sayfayı yenileyin.');
+  if(pull||push){
+   await verify();if(locked())return;
+   if((baseInfo().rev||'')!==(base.rev||''))stop('Başka sekmede eşitleme yapıldı. Yeniden deneyin.');
   }
+  let next=rev;
+  if(push){
+   const envelope=await cipher(merged);
+   if(envelope.length>16000000)stop('Bulut sınırı aşıldı. Cihaz kayıtları korundu.');
+   const q=db.from(table);
+   const write=row?q.update({envelope}).eq('owner_id',user).eq('revision',rev):q.insert({owner_id:user,envelope});
+   const r=await write.select('revision').single();
+   if(r.error||!r.data?.revision||r.data.revision===rev)stop('Yazma doğrulanmadı. Başka cihazda değişiklik olabilir. Yeniden eşitleyin.');
+   next=r.data.revision;
+  }
+  if(locked())return;
+  if(pull)await restore(local,merged);
+  localStorage.setItem(meta,JSON.stringify({uid:user,rev:next,hashes:result}));
+  conflict=null;if(panel)$('Conflict').hidden=true;
+  version=JSON.stringify(Object.fromEntries(Object.keys(merged).sort().map(k=>[k,merged[k]])));lastCheck=Date.now();dirty=false;
+  status('Eşitlendi · '+new Date().toLocaleTimeString('tr-TR')+(pull?' · Açık çalışma sekmelerini yenileyin.':''));
+ }catch(e){lastCheck=Date.now();status(e.message||'Eşitleme tamamlanamadı.');dirty=false}
+ finally{running=false}
+}
+
+function pause(){
+ active=false;key=null;sessionStorage.removeItem(session);status('Eşitleme durduruldu. Yerel kayıtlar bu tarayıcıda kalır.');
+}
+async function tick(){
+ if(!active||running||conflict||document.hidden||Date.now()-lastCheck<1200)return;
+ try{
+  if(locked()){pause();return}
+  if(dirty||Date.now()-lastCheck>60000||JSON.stringify(await collect())!==version)await sync();
+ }catch{status('Yerel kayıt okunamadı. Üye panelini kontrol edin.')}
+}
+function start(){
+ if(panel){
+  $('Open').onclick=async()=>{
+   const pass=$('Pass').value;
+   if(pass.length<12)return status('En az 12 karakterli eşitleme parolası girin.');
+   if(!$('Consent').checked)return status('Önce bu cihazdaki kayıtların size ait olduğunu onaylayın.');
+   if(pass!==$('Again').value)return status('Parola tekrarı eşleşmedi.');
+   $('Pass').value=$('Again').value='';
+   status('Hesap ve kayıtlar kontrol ediliyor…');await sync(pass)
+  };
+  $('Now').onclick=()=>sync();
+  $('Stop').onclick=pause;
+  $('Local').onclick=()=>sync(null,'local');$('Remote').onclick=()=>sync(null,'remote');
+  $('Import').onchange=async e=>{
+   const file=e.target.files[0];e.target.value='';
+   if(!file||running||locked())return status('Önce eşitleme kilidini açın.');
+   running=true;
+   try{
+    await verify();
+    const data=await cipher(JSON.parse(await file.text()),true);
+    if(!confirm('Dosyadaki alanlar bu cihazda geri yüklensin mi? Mevcut kayıtların önce şifreli yedeğini indirin.'))return;
+    const before=await collect();
+    await restore(before,{...before,...data});pause();status('Yerel kopya geri yüklendi. Kontrol ettikten sonra yeniden eşitleyin.');
+   }catch{status('Dosya açılamadı. Hesabı ve eşitleme parolasını kontrol edin.')}
+   finally{running=false}
+  };
+  $('Backup').onclick=async()=>{
+   if(locked())return status('Önce eşitleme kilidini açın.');
+   try{
+    await verify();const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([await cipher(await collect())],{type:'application/json'}));
+    link.download='KapsaRota-esitleme-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+   }catch{status('Yedek oluşturulamadı.')}
+  };
+ }
+ const cache=JSON.parse(sessionStorage.getItem(session)||'null');
+ if(!cache?.key)return;
+ user=cache.uid;key=cache.key;salt=cache.salt;active=true;
+ if(!panel){
+  const link=document.createElement('a');link.href='panel.html#esitleme';link.id='krSyncStatus';link.className='no-print';
+  link.style.cssText='position:fixed;bottom:8px;left:8px;z-index:9900;background:#43203b;color:white;padding:7px 12px;max-width:70vw;border-radius:12px;font:13px system-ui';
+  link.textContent='Eşitleme kontrol ediliyor…';document.body.append(link);
+ }
+ tick();
+}
+window.addEventListener('online',tick);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick();else if(active&&!conflict&&!running)sync()});
+window.addEventListener('focus',tick);
+window.addEventListener('kr-sync-change',()=>{dirty=true;setTimeout(tick,450)});
+window.addEventListener('storage',e=>{if(e.key?.startsWith('sb-')&&!e.newValue)pause()});
+window.addEventListener('kr-signout',pause);
+setInterval(tick,4000);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

@@ -115,6 +115,7 @@
       global.alert('PDR kaydı doğrulanamadı. Sayfadan ayrılmadan depolamayı kontrol edip işlemi yeniden deneyin.');
       throw err;
     }
+    if(global.krSyncLoaded)global.dispatchEvent(new Event('kr-sync-change'));
     return clean;
   }
 
@@ -326,7 +327,29 @@
     return empty;
   }
 
+  async function syncRead(){
+    let state=global.indexedDB?await idbGet():null;
+    if(!state)state=JSON.parse(global.localStorage.getItem(LS_KEY)||'null');
+    if(state&&!Array.isArray(state.students))throw Error('PDR kayıt biçimi okunamadı.');
+    return state;
+  }
+  async function syncReplace(state,expected){
+    if(JSON.stringify(await syncRead()||undefined)!==expected)throw Error('PDR değişti. Tekrar deneyin.');
+    if(!state)throw Error('PDR dosyası boş. İşlem durduruldu.');
+    if(!global.indexedDB){global.localStorage.setItem(LS_KEY,JSON.stringify(state));return}
+    const database=await openDb();
+    await new Promise((resolve,reject)=>{
+      const tx=database.transaction(STORE_NAME,'readwrite'),store=tx.objectStore(STORE_NAME),req=store.get(RECORD_KEY);
+      req.onsuccess=()=>{
+        if(req.result&&JSON.stringify(req.result)!==expected){tx.abort();return}
+        store.put(state,RECORD_KEY);
+      };
+      tx.oncomplete=resolve;tx.onabort=()=>reject(Error('PDR değişti. Tekrar deneyin.'));
+    });
+    global.localStorage.removeItem(LS_KEY);
+  }
   global.KapsaPdrStore = {
+    syncRead,syncReplace,
     DB_NAME,
     load,
     save,
