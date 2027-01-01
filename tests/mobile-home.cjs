@@ -18,6 +18,41 @@ const server=http.createServer((req,res)=>{
  const base='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
+ {
+   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+   const page=await context.newPage();
+   page.setDefaultTimeout(9000);
+   await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+   const visit=path=>page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});
+   await visit('pdr-kriz-gozlem-pano-merkezi.html#secPano');
+   await page.locator('#secPano').waitFor({state:'visible'});
+   await page.evaluate(()=>{
+     const rec={code:'TEST-41',grade:'5',gradeLabel:'5',area:'Test',scores:[2],targetNames:['Örnek ürün'],selectedTargets:[true]};
+     localStorage.setItem('kapsarota_bep_roster_v1',JSON.stringify([{...rec,type:'ZEP'},{...rec,type:'BEP'}]));
+   });
+   await visit('otomatik-bep-olusturucu.html?type=zep#planFollow');
+   const goal=page.locator('#planFollow details details').first();
+   await goal.locator('summary').evaluate(n=>n.click());
+   await goal.locator('input[type=text]').evaluate(n=>n.value='Deneme ürünü');
+   await goal.locator('select').last().evaluate(n=>{n.selectedIndex=2;n.dispatchEvent(new Event('change'))});
+   page.once('dialog',d=>d.accept());
+   await goal.locator('button').evaluate(n=>n.click());
+   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('kapsarota_bep_roster_v1')).map(r=>r.followLog?.length||0)),[1,0]);
+   await visit('bep-pro.html#planCalendar');
+   await page.evaluate(()=>add(true));
+   await page.locator('#planCalendar details details').first().waitFor({state:'attached'});
+   await visit('yonetici-paneli.html');
+   await page.fill('#adminPass','fixture-test');
+   await page.click('#adminLoginBtn');
+   await page.click('#krCount');
+   await page.waitForFunction(()=>document.querySelector('#krReport').textContent.includes('BEP PRO'));
+   const report=await page.locator('#krReport').textContent();
+   assert.match(report,/ZEP klasörü · 1 kayıt/);
+   assert.match(report,/BEP klasörü · 1 kayıt/);
+   assert(!report.includes('TEST-41'));
+   console.log('KR_PLAN_MOBILE PASS');
+   await context.close();
+ }
  for(const old of [true,false]){
    if(old&&!before.has('index.html'))continue;
    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});

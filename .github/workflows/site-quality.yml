@@ -31,6 +31,12 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install browser test runtime
+        run: npm install --no-save --no-package-lock jsdom@26.1.0 playwright-core@1.52.0
+
+      - name: BEP progress and student report
+        run: node scripts/test-bep-progress.cjs
+
       - name: CMS storage and upload tests
         run: node tests/cms-storage.mjs
 
@@ -52,9 +58,6 @@ jobs:
 
       - name: Run BİLSEM question engine regression tests
         run: node scripts/test-bilsem.cjs
-
-      - name: Install browser test runtime
-        run: npm install --no-save --no-package-lock jsdom@26.1.0 playwright-core@1.52.0
 
       - name: Run coaching browser regression tests
         run: |
