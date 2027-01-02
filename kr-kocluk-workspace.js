@@ -121,10 +121,14 @@
     if(!demo||current!=='demo'){
       const queue=html('details','','kcw-card');queue.id='krLateList';
       const now=today(),from=shifted(now,-14);
-      const late=records.map(r=>({r,n:(r.tasks||[]).filter(t=>same(t,r)&&!t.done&&t.date>=from&&t.date<now).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+      const late=window.krWeeklyQueue?window.krWeeklyQueue(records,now):records.map(r=>({r,n:(r.tasks||[]).filter(t=>same(t,r)&&!t.done&&t.date>=from&&t.date<now).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
       queue.append(html('summary','Son 14 gün · Gecikmiş görevi olan '+late.length+' öğrenci'),html('p','Yalnızca tamamlandı işareti eksik görevler listelenir. Durumu öğrenciyle kontrol edin.'));
-      for(const {r,n} of late)queue.append(button(r.code+' · '+n+' görev',()=>select(r.id)));
+      for(const {r,n} of late)queue.append(button(r.code+' · '+n+' görev',()=>{select(r.id);const pane=$('pane'),plan=Array.from(pane.querySelectorAll('details')).find(d=>d.querySelector('summary')?.textContent.startsWith('Telafi planı'));if(plan)plan.open=true;(plan||pane).scrollIntoView({block:'start'})}));
       const anchor=$('pane');anchor.before(queue);
+      if(location.hash==='#krLateList'&&!host.dataset.queueVisited){
+        host.dataset.queueVisited='1';queue.open=true;
+        requestAnimationFrame(()=>queue.scrollIntoView({block:'start'}));
+      }
     }
     $('group').value=s.className||'Genel';
     $('track').value=s.track||'LGS';$('track').disabled=false;$('plan').disabled=false;document.getElementById('stName').value=s.code;

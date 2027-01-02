@@ -349,6 +349,20 @@ with zipfile.ZipFile(sys.argv[1]) as z:
            assert.equal(await p.locator('#deskKind').inputValue(),'Akademik');
            await quick.nth(2).evaluate(b=>b.click());
            assert.equal(await p.locator('#deskKind').inputValue(),'');
+           const result=await p.evaluate(()=>{
+             const key='kr_academic_coaching_v1',old=localStorage.getItem(key);
+             const now=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
+             const day=n=>new Date(Date.parse(now)-n*86400000).toISOString().slice(0,10);
+             try{
+               localStorage.setItem(key,JSON.stringify([{code:'PRIVATE',tasks:[{date:day(1)},{date:day(14)},{date:day(15)},{date:now},{date:day(2),done:true},{date:day(3),track:'TYT'}]}]));
+               window.dispatchEvent(new StorageEvent('storage',{key}));
+               return document.querySelector('#deskCoach').textContent;
+             }finally{
+               if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old);
+               window.dispatchEvent(new StorageEvent('storage',{key}));
+             }
+           });
+           assert.equal(result,'Koçluk · 1 öğrenci · 2 gecikmiş görev →');
            console.log('KR_REPORT_OK',width);
          }
          if(path==='profesyonel-egitim-koclugu.html'&&await p.locator('#kpSinavTur').isVisible()){

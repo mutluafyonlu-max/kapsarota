@@ -33,7 +33,7 @@
   }
   </script>
   <script src="kr-student-code.js"></script>
-<script src="kr-pdr-follow.js?v=1"></script>
+<script src="kr-weekly-queue.js?v=1"></script><script src="kr-pdr-follow.js?v=1"></script>
 <script src="kr-pdr-store.js?v=sync3"></script>
   <script src="kr-pdr-cloud.js?v=code32a"></script>
   <script src="kr-calisma-uyarilari.js?v=1"></script>
@@ -440,7 +440,7 @@
 <div class="deskFlex"><div><h2 id="deskTitle">Günlük iş merkezim</h2><small id="deskDate"></small></div>
 <button type="button" class="btn sm sec" id="deskRefresh">Listeyi yenile</button></div>
 <div class="deskFlex" style="margin-top:14px;padding:14px;background:#eff8f6;border-radius:12px"><strong id="dailySummary"></strong><label><input type="checkbox" id="singleJob"> Yalnızca ilk işi göster</label></div>
-<div id="morningTasks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:8px;margin:12px 0"></div><p id="deskStats"></p>
+<div id="morningTasks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:8px;margin:12px 0"></div><a id="deskCoach" href="profesyonel-egitim-koclugu.html#krLateList" style="display:block;background:#eff8f6;border-radius:12px;padding:12px;color:#155a55;font-weight:650">Koçluk takibini aç</a><small>Bu cihazdaki etkin çalışma programları · Son 14 gün · PDR iş sayısına dahil edilmez.</small><p id="deskStats"></p>
 <details><summary>Sınıf ihtiyaçları ve dönem raporu</summary>
 <div class="deskFlex"><label>Başlangıç <input type="date" id="termFrom"></label><label>Bitiş <input type="date" id="termTo"></label></div>
 <p>Görüşmeler seçili tarihlerden, izlem ve akademik uyarılar bugünkü iş listesinden alınır. Sayılar öğrenci profillerini temel alır. Görüşme sayısı tek başına ihtiyaç düzeyini göstermez.</p>
@@ -1175,7 +1175,17 @@ function monthSummary(students,month,today){
  return ['PDR · Aylık görüşme özeti · '+month,'Veri kesim tarihi · '+today,'Görüşme kaydı · '+total,'Görüşme yapılan gün · '+days.size,'Görüşülen öğrenci profili · '+profiles,'Birden fazla görüşme kaydı olan profil · '+repeated].join('\n');
 }
 let deskGroup='due',deskLimit=10;
+function updateCoachSummary(){
+ const link=$('deskCoach');
+ try{
+ const rows=window.krWeeklyQueue(JSON.parse(localStorage.getItem('kr_academic_coaching_v1')||'[]'),dayTR());
+ link.textContent=rows.length?'Koçluk · '+rows.length+' öğrenci · '+rows.reduce((n,row)=>n+row.n,0)+' gecikmiş görev →':'Koçluk · Gecikmiş görev görünmüyor →';
+ }catch{link.textContent='Koçluk listesi okunamadı · Dosyaları kontrol et →'}
+}
+window.addEventListener('pageshow',updateCoachSummary);
+window.addEventListener('storage',e=>{if(!e.key||e.key==='kr_academic_coaching_v1')updateCoachSummary()});
 function deskRender(){
+ updateCoachSummary();
  const today=dayTR(),host=$('deskList'),show=$('deskCodes').checked,kind=$('deskKind').value;
  let plans=[],issue='';
  try{const local=JSON.parse(localStorage.getItem('kr.bep.pro.1')||'{"list":[]}');if(!Array.isArray(local.list))throw Error();plans=local.list}
