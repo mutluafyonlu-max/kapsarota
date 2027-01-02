@@ -50,6 +50,12 @@ const server=http.createServer((req,res)=>{
    await page.locator('#kcw-demo').evaluate(n=>n.click());
    await page.getByText('6 haftalık net grafiği ve çalışma düzeni',{exact:true}).first().waitFor({state:'attached'});
    assert.equal(await page.locator('#kcw-track option').count(),6);
+   const pulse=page.locator('#kcw label').filter({hasText:'Çalışmaya başlamakta zorlandın mı?'}).locator('select').first();
+   await pulse.evaluate(el=>{el.selectedIndex=1;el.dispatchEvent(new Event('change',{bubbles:true}))});
+   assert.ok(await page.getByText('Motivasyon zorlandım',{exact:false}).count());
+   await page.getByText('Bu öğrencinin oturum yanıtlarını temizle',{exact:true}).first().evaluate(el=>el.click());
+   assert.equal(await pulse.evaluate(el=>el.selectedIndex),0);
+   console.log('KR_PULSE_OK');
    await page.route('**/bep-data-*.json*',route=>route.abort());
    await visit('kaba-degerlendirme-ve-bop.html');
    await page.waitForFunction(()=>Array.from(document.querySelectorAll('#kArea option')).some(o=>o.value==='Matematik'));
