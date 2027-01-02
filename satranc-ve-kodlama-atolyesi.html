@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satranç ve Kodlama Atölyesi — İlkokul &amp; Ortaokul İnteraktif Oyunlar | KapsaRota</title>
+<meta name="description" content="İlkokul ve ortaokul öğrencileri için ücretsiz interaktif Satranç Atölyesi (8×8 tahta, taş hareketleri, 5 mat bulmacası) ve Görsel Blok Kodlama Atölyesi (5 seviye algoritma oyunu).">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.kapsarota.com/satranc-ve-kodlama-atolyesi.html">
+<link rel="stylesheet" href="kr-kurumsal-tema.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3ef;color:#1e293b;font:14.5px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#111827;color:#fff;border-bottom:3px solid #781c50;position:sticky;top:0;z-index:30}
+nav{max-width:1100px;margin:auto;padding:11px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:#fff;font-size:16.5px;margin-right:auto;text-decoration:none}
+.nav-a{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none}
+main{max-width:1100px;margin:20px auto 54px;padding:0 16px}
+.hero{background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 55%,#781c50 100%);color:#fff;border-radius:20px;padding:24px 26px;margin-bottom:18px;box-shadow:0 12px 32px rgba(15,23,42,.18)}
+.hero-tag{display:inline-block;background:#fbbf24;color:#111827;font-size:11.5px;font-weight:900;padding:3px 11px;border-radius:999px;margin-bottom:8px}
+.hero h1{margin:0 0 6px;font-size:clamp(22px,3vw,30px)}
+.hero p{margin:0;color:#e2e8f0;max-width:740px}
+.tabs{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.tab-btn{flex:1;min-width:210px;padding:12px 16px;border-radius:14px;border:2px solid #cbd5e1;background:#fff;color:#1e293b;font-weight:800;font-size:14.5px;cursor:pointer;text-align:center}
+.tab-btn.active{border-color:#781c50;background:#781c50;color:#fff;box-shadow:0 6px 16px rgba(120,28,80,.2)}
+.panel{background:#fff;border:1.5px solid #e2d8ce;border-radius:18px;padding:20px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+.hidden{display:none!important}
+.split{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+/* Chessboard */
+.board{display:grid;grid-template-columns:repeat(8,1fr);border:3px solid #481332;border-radius:10px;overflow:hidden;aspect-ratio:1/1;max-width:360px;width:100%;margin:auto;user-select:none}
+.sq{display:grid;place-items:center;font-size:clamp(20px,4vw,30px);cursor:pointer;position:relative;transition:background .12s}
+.sq.light{background:#fef3c7}
+.sq.dark{background:#b45309;color:#fff}
+.sq.sel{outline:3px solid #2563eb;outline-offset:-3px;background:#bfdbfe!important}
+.sq.legal::after{content:"";width:12px;height:12px;border-radius:50%;background:rgba(22,163,74,.75);position:absolute}
+.sq.ok{background:#86efac!important}
+/* Coding grid */
+.cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:340px;width:100%;margin:auto;background:#0f172a;padding:10px;border-radius:14px}
+.ccell{aspect-ratio:1/1;border-radius:9px;background:#1e293b;display:grid;place-items:center;font-size:26px;color:#fff}
+.ccell.wall{background:#475569}
+.ccell.goal{background:#fef08a}
+.btn{padding:8px 14px;border-radius:10px;border:1.5px solid #781c50;background:#781c50;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+.btn-sec{background:#fff;color:#781c50}
+.btn-ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:8px;background:#fdf4f8;border:1px solid #d8b4fe;font-size:12.5px;font-weight:800;color:#481332;margin:3px}
+.msg{padding:10px 13px;border-radius:10px;background:#f8fafc;border:1px solid #cbd5e1;font-size:13.5px;font-weight:700;margin-top:10px}
+.msg.win{background:#dcfce7;border-color:#22c55e;color:#166534}
+.msg.err{background:#fee2e2;border-color:#ef4444;color:#991b1b}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"KapsaRota Satranç ve Kodlama Atölyesi","url":"https://www.kapsarota.com/satranc-ve-kodlama-atolyesi.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr-TR","isAccessibleForFree":true}
+</script>
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="index.html"><img src="logo.png" width="32" height="32" alt="" style="border-radius:8px">KapsaRota · Satranç &amp; Kodlama</a>
+    <a class="nav-a" href="bilsem-yeni-nesil-studyo.html">🦉 BİLSEM Stüdyo</a>
+    <a class="nav-a" href="kapsarota-pro-studyo.html">👑 Pro Stüdyo</a>
+    <a class="nav-a" href="index.html">Ana Sayfa</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="hero-tag">İLKOKUL &amp; ORTAOKUL · ÜCRETSİZ İNTERAKTİF ATÖLYE</span>
+    <h1>♟️ Satranç ve 💻 Kodlama Atölyesi</h1>
+    <p>Stratejik düşünme, dikkat ve algoritmik problem çözme becerilerini geliştiren interaktif 8×8 satranç tahtası (taş hareketleri + 5 bulmaca) ve 5 seviyeli görsel blok kodlama oyunu.</p>
+  </section>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tabChess">♟️ Satranç Atölyesi (Taşlar &amp; 5 Bulmaca)</button>
+    <button type="button" class="tab-btn" id="tabCode">💻 Görsel Blok Kodlama (5 Seviye Robot)</button>
+  </div>
+
+  <!-- SATRANÇ -->
+  <section id="secChess" class="panel">
+    <div class="split">
+      <div>
+        <div id="chessBoard" class="board" aria-label="8x8 Satranç Tahtası"></div>
+      </div>
+      <div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="modeLearn">🎓 Taş Hareketlerini Öğren</button>
+          <button type="button" class="btn btn-sec" id="modePuzzle">🏆 5 Satranç Bulmacası</button>
+        </div>
+        <div id="learnControls">
+          <p style="margin:6px 0;font-size:13.5px;color:#475569">Bir taş seçin; tahtada gidebileceği tüm kareler yeşil noktayla gösterilsin:</p>
+          <div class="btn-row" id="pieceBtns"></div>
+          <div id="pieceInfo" class="msg">Bir taş seçip hareket kuralını inceleyin.</div>
+        </div>
+        <div id="puzzleControls" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong id="pzTitle" style="font-size:15px;color:#481332">Bulmaca 1 / 5</strong>
+            <span id="pzScore" style="font-weight:800;color:#0f766e">Puan: 0 / 5</span>
+          </div>
+          <p id="pzDesc" style="margin:6px 0;font-size:13.5px;color:#334155"></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sec" id="pzHint">💡 İpucu</button>
+            <button type="button" class="btn" id="pzNext">Sonraki Bulmaca →</button>
+          </div>
+          <div id="pzMsg" class="msg">Beyaz taşı tıklayıp hedef kareye bırakın.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KODLAMA -->
+  <section id="secCode" class="panel hidden">
+    <div class="split">
+      <div>
+        <div id="codeGrid" class="cgrid" aria-label="5x5 Kodlama Izgarası"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <strong id="cdLevelTitle" style="font-size:16px;color:#481332">Seviye 1 / 5 · İlk Algoritma</strong>
+          <button type="button" class="btn btn-sec" id="cdNextLvl" style="padding:5px 11px;font-size:12px">Sonraki Seviye →</button>
+        </div>
+        <p style="margin:0 0 10px;font-size:13px;color:#475569">Robotu (🤖) duvarlara (🧱) çarpmadan yıldıza (⭐) ulaştırmak için aşağıdaki kod bloklarını sırayla ekleyin ve <strong>Çalıştır</strong>’a basın:</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sec" data-cmd="F">⬆️ İleri Git</button>
+          <button type="button" class="btn btn-sec" data-cmd="L">↩️ Sola Dön</button>
+          <button type="button" class="btn btn-sec" data-cmd="R">↪️ Sağa Dön</button>
+        </div>
+        <div style="background:#f8fafc;border:1.5px dashed #cbd5e1;border-radius:12px;padding:10px;min-height:60px;margin:10px 0">
+          <div style="font-size:11.5px;font-weight:800;color:#64748b;margin-bottom:4px">KOD DİZİNİN:</div>
+          <div id="cmdList">Henüz blok eklenmedi.</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ok" id="cdRun">▶ Kodu Çalıştır</button>
+          <button type="button" class="btn btn-sec" id="cdClear">↺ Temizle</button>
+        </div>
+        <div id="cdMsg" class="msg">Blokları ekleyip ▶ Kodu Çalıştır butonuna basın.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// Tabs
+document.getElementById('tabChess').onclick = () => {
+  document.getElementById('tabChess').classList.add('active');
+  document.getElementById('tabCode').classList.remove('active');
+  document.getElementById('secChess').classList.remove('hidden');
+  document.getElementById('secCode').classList.add('hidden');
+};
+document.getElementById('tabCode').onclick = () => {
+  document.getElementById('tabCode').classList.add('active');
+  document.getElementById('tabChess').classList.remove('active');
+  document.getElementById('secCode').classList.remove('hidden');
+  document.getElementById('secChess').classList.add('hidden');
+};
+
+// --- CHESS ENGINE ---
+const PIECES = {
+  K: { sym:'♔', ad:'Şah', desc:'Şah her yöne (yatay, dikey, çapraz) yalnızca 1 kare gider. Oyunun en değerli taşıdır.' },
+  Q: { sym:'♕', ad:'Vezir', desc:'Vezir yatay, dikey ve çapraz istediği kadar kare gidebilir. Tahtanın en güçlü taşıdır.' },
+  R: { sym:'♖', ad:'Kale', desc:'Kale yatay ve dikey düz hatlarda istediği kadar kare hareket eder.' },
+  B: { sym:'♗', ad:'Fil', desc:'Fil yalnızca çapraz yönlerde istediği kadar kare gider.' },
+  N: { sym:'♘', ad:'At', desc:'At "L" şeklinde (2+1 kare) hareket eder ve diğer taşların üzerinden atlayabilen tek taştır.' },
+  P: { sym:'♙', ad:'Piyon', desc:'Piyon ileriye doğru 1 kare (başlangıçta 2 kare) gider, çapraz 1 kare taş yer.' }
+};
+
+function getMoves(type, r, c) {
+  const m = [];
+  const add = (rr, cc) => { if (rr>=0 && rr<8 && cc>=0 && cc<8) m.push(rr+','+cc); };
+  if (type === 'K') { for(let dr=-1;dr<=1;dr++) for(let dc=-1;dc<=1;dc++) if(dr||dc) add(r+dr,c+dc); }
+  if (type === 'R' || type === 'Q') { for(let i=1;i<8;i++){ add(r+i,c); add(r-i,c); add(r,c+i); add(r,c-i); } }
+  if (type === 'B' || type === 'Q') { for(let i=1;i<8;i++){ add(r+i,c+i); add(r+i,c-i); add(r-i,c+i); add(r-i,c-i); } }
+  if (type === 'N') { [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc])=>add(r+dr,c+dc)); }
+  if (type === 'P') { add(r-1,c); if(r===6) add(r-2,c); }
+  return m;
+}
+
+const PUZZLES = [
+  { title:'Bulmaca 1 / 5 · Koridor Matı', desc:'Beyaz Kale (♖) ile 1 hamlede mat yapın!', pieces:{'0,6':'♚','1,5':'♟','1,6':'♟','1,7':'♟','7,0':'♖'}, from:'7,0', to:'0,0', hint:'Kaleyi en üst sıraya (8. yatay) çıkarın!' },
+  { title:'Bulmaca 2 / 5 · Vezir Matı', desc:'Beyaz Vezir (♕) ile Şah’ın önünden 1 hamlede mat yapın!', pieces:{'0,4':'♚','2,4':'♔','4,4':'♕'}, from:'4,4', to:'1,4', hint:'Veziri siyah Şah’ın hemen önüne (e7) getirin; beyaz Şah onu koruyor!' },
+  { title:'Bulmaca 3 / 5 · At Çatalı', desc:'Beyaz At (♘) ile hem Siyah Şah’a hem Siyah Kaleye aynı anda saldırın!', pieces:{'0,4':'♚','0,0':'♜','3,3':'♘'}, from:'3,3', to:'1,2', hint:'Atı "L" hamlesiyle c7 karesine zıplatın!' },
+  { title:'Bulmaca 4 / 5 · Fil Çaprazı', desc:'Beyaz Fil (♗) ile siyah Kaleyi kazanın!', pieces:{'0,7':'♜','5,2':'♗','7,4':'♔'}, from:'5,2', to:'0,7', hint:'Uzun çaprazdan h8 karesine gidin!' },
+  { title:'Bulmaca 5 / 5 · Çift Kale Matı', desc:'Beyaz Kale (♖) ile siyah Şah’ı son sırada mat edin!', pieces:{'0,3':'♚','1,0':'♖','2,7':'♖'}, from:'2,7', to:'0,7', hint:'h6’daki Kaleyi en üst sıraya (h8) çıkarın!' }
+];
+
+let chessMode = 'learn', learnPiece = 'Q', pzIdx = 0, pzSolved = new Set(), pzSel = null;
+
+function renderChess() {
+  const host = document.getElementById('chessBoard');
+  host.innerHTML = '';
+  const legal = chessMode === 'learn' ? new Set(getMoves(learnPiece, 4, 3)) : new Set();
+  const pz = PUZZLES[pzIdx];
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const k = r + ',' + c;
+      const div = document.createElement('div');
+      div.className = 'sq ' + ((r + c) % 2 === 0 ? 'light' : 'dark');
+      if (chessMode === 'learn') {
+        if (r === 4 && c === 3) { div.textContent = PIECES[learnPiece].sym; div.classList.add('sel'); }
+        else if (legal.has(k)) div.classList.add('legal');
+      } else {
+        if (pz.pieces[k]) div.textContent = pz.pieces[k];
+        if (pzSel === k) div.classList.add('sel');
+        div.onclick = () => handlePuzzleClick(k);
+      }
+      host.appendChild(div);
+    }
+  }
+}
+
+function handlePuzzleClick(k) {
+  const pz = PUZZLES[pzIdx];
+  const msg = document.getElementById('pzMsg');
+  if (!pzSel) {
+    if (k === pz.from) { pzSel = k; msg.className = 'msg'; msg.textContent = 'Taş seçildi! Şimdi hedef kareye tıklayın.'; renderChess(); }
+    else { msg.className = 'msg err'; msg.textContent = 'Önce hareket ettireceğiniz beyaz taşı seçin.'; }
+  } else {
+    if (k === pz.to) {
+      pzSolved.add(pzIdx);
+      document.getElementById('pzScore').textContent = 'Puan: ' + pzSolved.size + ' / 5';
+      msg.className = 'msg win'; msg.textContent = '🎉 Harika hamle! Bulmacayı doğru çözdünüz!';
+      pzSel = null;
+      const copy = {...pz.pieces}; copy[pz.to] = copy[pz.from]; delete copy[pz.from];
+      pz.pieces = copy;
+      renderChess();
+    } else {
+      pzSel = null; msg.className = 'msg err'; msg.textContent = 'Tekrar deneyin veya 💡 İpucu butonuna basın.'; renderChess();
+    }
+  }
+}
+
+document.getElementById('pieceBtns').innerHTML = Object.entries(PIECES).map(([k,v]) =>
+  `<button type="button" class="btn btn-sec" data-p="${k}">${v.sym} ${v.ad}</button>`
+).join('');
+document.querySelectorAll('#pieceBtns button').forEach(b => b.onclick = () => {
+  learnPiece = b.dataset.p;
+  document.getElementById('pieceInfo').textContent = PIECES[learnPiece].sym + ' ' + PIECES[learnPiece].desc;
+  renderChess();
+});
+document.getElementById('modeLearn').onclick = () => {
+  chessMode = 'learn';
+  document.getElementById('learnControls').classList.remove('hidden');
+  document.getElementById('puzzleControls').classList.add('hidden');
+  renderChess();
+};
+document.getElementById('modePuzzle').onclick = () => {
+  chessMode = 'puzzle'; pzSel = null;
+  document.getElementById('learnControls').classList.add('hidden');
+  document.getElementById('puzzleControls').classList.remove('hidden');
+  loadPuzzle();
+};
+function loadPuzzle() {
+  const pz = PUZZLES[pzIdx];
+  document.getElementById('pzTitle').textContent = pz.title;
+  document.getElementById('pzDesc').textContent = pz.desc;
+  document.getElementById('pzMsg').className = 'msg';
+  document.getElementById('pzMsg').textContent = 'Beyaz taşı tıklayıp hedef kareye bırakın.';
+  renderChess();
+}
+document.getElementById('pzHint').onclick = () => {
+  document.getElementById('pzMsg').className = 'msg';
+  document.getElementById('pzMsg').textContent = '💡 İpucu: ' + PUZZLES[pzIdx].hint;
+};
+document.getElementById('pzNext').onclick = () => { pzIdx = (pzIdx + 1) % PUZZLES.length; pzSel = null; loadPuzzle(); };
+document.getElementById('pieceInfo').textContent = PIECES.Q.sym + ' ' + PIECES.Q.desc;
+renderChess();
+
+// --- CODING STUDIO ---
+const LEVELS = [
+  { title:'Seviye 1 / 5 · Düz İlerleme', start:[4,0,0], goal:[1,0], walls:[[2,1],[3,1],[2,2]] },
+  { title:'Seviye 2 / 5 · İlk Dönüş', start:[4,0,0], goal:[2,2], walls:[[2,0],[3,1],[3,2]] },
+  { title:'Seviye 3 / 5 · L Engeli', start:[4,0,1], goal:[1,3], walls:[[4,2],[3,2],[2,2],[1,2]] },
+  { title:'Seviye 4 / 5 · Labirent Köşesi', start:[4,4,0], goal:[0,1], walls:[[3,3],[2,3],[1,3],[2,1],[3,1]] },
+  { title:'Seviye 5 / 5 · Usta Algoritma', start:[4,0,0], goal:[0,4], walls:[[3,0],[3,1],[1,2],[2,2],[3,3],[1,4]] }
+];
+// dir: 0=up, 1=right, 2=down, 3=left
+const ARROWS = ['⬆️','➡️','⬇️','⬅️'];
+const CMD_LBL = { F:'⬆️ İleri', L:'↩️ Sola Dön', R:'↪️ Sağa Dön' };
+let cdLvl = 0, cmds = [], bot = [4,0,0], running = false;
+
+function renderCodeGrid() {
+  const lv = LEVELS[cdLvl];
+  const host = document.getElementById('codeGrid');
+  host.innerHTML = '';
+  const wSet = new Set(lv.walls.map(x => x[0]+','+x[1]));
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 5; c++) {
+      const div = document.createElement('div');
+      div.className = 'ccell';
+      if (wSet.has(r+','+c)) { div.classList.add('wall'); div.textContent = '🧱'; }
+      else if (r === bot[0] && c === bot[1]) { div.textContent = '🤖'; div.title = ARROWS[bot[2]]; }
+      else if (r === lv.goal[0] && c === lv.goal[1]) { div.classList.add('goal'); div.textContent = '⭐'; }
+      host.appendChild(div);
+    }
+  }
+}
+function renderCmds() {
+  const el = document.getElementById('cmdList');
+  el.innerHTML = cmds.length ? cmds.map((c,i) => `<span class="chip">${i+1}. ${CMD_LBL[c]}</span>`).join('') : 'Henüz blok eklenmedi.';
+}
+function resetCode() {
+  running = false;
+  const lv = LEVELS[cdLvl];
+  bot = [...lv.start];
+  document.getElementById('cdLevelTitle').textContent = lv.title;
+  renderCodeGrid();
+  renderCmds();
+}
+document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => {
+  if (running || cmds.length >= 20) return;
+  cmds.push(b.dataset.cmd); renderCmds();
+});
+document.getElementById('cdClear').onclick = () => { cmds = []; resetCode(); document.getElementById('cdMsg').className='msg'; document.getElementById('cdMsg').textContent='Kod temizlendi.'; };
+document.getElementById('cdNextLvl').onclick = () => { cdLvl = (cdLvl + 1) % LEVELS.length; cmds = []; resetCode(); };
+document.getElementById('cdRun').onclick = async () => {
+  if (running || !cmds.length) return;
+  running = true;
+  const lv = LEVELS[cdLvl];
+  const wSet = new Set(lv.walls.map(x => x[0]+','+x[1]));
+  bot = [...lv.start]; renderCodeGrid();
+  const msg = document.getElementById('cdMsg');
+  msg.className = 'msg'; msg.textContent = '🤖 Robot çalışıyor...';
+  const drc = [[-1,0],[0,1],[1,0],[0,-1]];
+  for (const c of cmds) {
+    await new Promise(r => setTimeout(r, 320));
+    if (c === 'L') bot[2] = (bot[2] + 3) % 4;
+    else if (c === 'R') bot[2] = (bot[2] + 1) % 4;
+    else {
+      const nr = bot[0] + drc[bot[2]][0], nc = bot[1] + drc[bot[2]][1];
+      if (nr<0 || nr>=5 || nc<0 || nc>=5 || wSet.has(nr+','+nc)) {
+        msg.className = 'msg err'; msg.textContent = '💥 Robot duvara çarptı! Kodu düzenleyip tekrar dene.'; running = false; return;
+      }
+      bot[0] = nr; bot[1] = nc;
+    }
+    renderCodeGrid();
+    if (bot[0] === lv.goal[0] && bot[1] === lv.goal[1]) {
+      msg.className = 'msg win'; msg.textContent = '🎉 Tebrikler! Robot yıldıza ulaştı! Sonraki seviyeye geçebilirsin.'; running = false; return;
+    }
+  }
+  msg.className = 'msg err'; msg.textContent = 'Robot henüz yıldıza ulaşamadı. Birkaç blok daha ekle!'; running = false;
+};
+resetCode();
+</script>
+</body>
+</html>
