@@ -91,10 +91,25 @@
 .krCompact>summary{cursor:pointer;font:600 15px/1.4 system-ui;min-height:44px;padding:11px 0;box-sizing:border-box;overflow-wrap:anywhere}
 .krCompact[open]{padding-bottom:10px}.krCompact>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media print{.krCompact.no-print{display:none!important}}
-</style></head>
+</style><style>@media screen and (max-width:800px){
+body main.wrap{padding:8px 10px 32px}body main.wrap section.hero{padding:10px 12px;margin:0 0 8px;border-radius:14px}
+body main.wrap section.hero h1{font-size:21px;line-height:1.2;margin:0 0 5px}
+body main.wrap section.hero p{font-size:14px;line-height:1.4;margin:3px 0}
+body main.wrap section.hero .badge{display:none}
+body main.wrap :is(#setupCard,#setup-card){padding:12px;border-radius:14px}
+body main.wrap :is(#setupCard,#setup-card) h2{font-size:18px;margin:0 0 8px}
+body main.wrap :is(#setupCard,#setup-card) label{margin:0 0 4px;font-size:14px;line-height:1.4}
+#setupCard .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#setupCard .grid>div:nth-child(n+3){grid-column:1/-1}
+#setupCard .grid select,#setup-card .grid2 :is(input,select){min-height:44px;padding:7px;font-size:16px;width:100%;box-sizing:border-box}
+#setup-card .grade-row{gap:5px}#setup-card .gbtn{font-size:14px;line-height:1.3}
+#setup-card .kvkk{padding:7px 9px;margin:8px 0;line-height:1.45}
+#setup-card .grid2{margin:0 0 10px}
+#setup-card .grid2>div{min-width:0}
+}</style></head>
 <body>
   <header>
-    <a href="index.html">🏆 KapsaRota · Bursluluk (İOKBS) Hazırlık Denemesi</a>
+    <a href="index.html">KapsaRota · İOKBS</a>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <a class="hbtn" href="bilsem-turkiye-geneli.html">BİLSEM Türkiye Geneli</a>
       <a class="hbtn" href="somestr-ve-ara-tatil-programi.html">Sömestr Kampı</a>
@@ -106,7 +121,7 @@
     <section class="hero">
       <span class="badge">İOKBS HAZIRLIK · BİREYSEL ÇALIŞMA</span>
       <h1>Bursluluk (İOKBS) Hazırlık Denemesi</h1>
-      <p>Takıldığın soruyu “Tekrar bak” ile işaretle. Süre dolunca karnen otomatik hazırlanır. Bu çalışma resmî sınav değildir.</p>
+      <p>Süre dolunca karnen hazır olur. Bu çalışma resmî sınav değildir.</p>
     </section>
 
     <section class="card" id="setupCard">

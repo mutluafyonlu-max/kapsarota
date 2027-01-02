@@ -105,7 +105,22 @@
 .krCompact>summary{cursor:pointer;font:600 15px/1.4 system-ui;min-height:44px;padding:11px 0;box-sizing:border-box;overflow-wrap:anywhere}
 .krCompact[open]{padding-bottom:10px}.krCompact>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 @media print{.krCompact.no-print{display:none!important}}
-</style></head>
+</style><style>@media screen and (max-width:800px){
+body main.wrap{padding:8px 10px 32px}body main.wrap section.hero{padding:10px 12px;margin:0 0 8px;border-radius:14px}
+body main.wrap section.hero h1{font-size:21px;line-height:1.2;margin:0 0 5px}
+body main.wrap section.hero p{font-size:14px;line-height:1.4;margin:3px 0}
+body main.wrap section.hero .badge{display:none}
+body main.wrap :is(#setupCard,#setup-card){padding:12px;border-radius:14px}
+body main.wrap :is(#setupCard,#setup-card) h2{font-size:18px;margin:0 0 8px}
+body main.wrap :is(#setupCard,#setup-card) label{margin:0 0 4px;font-size:14px;line-height:1.4}
+#setupCard .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#setupCard .grid>div:nth-child(n+3){grid-column:1/-1}
+#setupCard .grid select,#setup-card .grid2 :is(input,select){min-height:44px;padding:7px;font-size:16px;width:100%;box-sizing:border-box}
+#setup-card .grade-row{gap:5px}#setup-card .gbtn{font-size:14px;line-height:1.3}
+#setup-card .kvkk{padding:7px 9px;margin:8px 0;line-height:1.45}
+#setup-card .grid2{margin:0 0 10px}
+#setup-card .grid2>div{min-width:0}
+}</style></head>
 <body>
   <header class="topbar no-print">
     <a class="brand" href="index.html">🚀 KapsaRota <span style="color:#38bdf8;font-weight:600;font-size:.88rem">BİLSEM Türkiye Geneli</span></a>
@@ -119,7 +134,7 @@
   <main class="wrap">
     <section class="hero no-print">
       <div class="badge"><span class="dot"></span> KAPSAROTA · BAĞIMSIZ ALIŞTIRMA</div>
-      <h1>BİLSEM denemesi</h1><p class="sub">1–3. sınıflar · Sesli sorular ve PDF karne</p><p class="sub">Bu alıştırma MEB sınavı değildir. Sıralama yalnızca katılanları kapsar.</p><details class="krCompact no-print"><summary>Soru türleri ve yayın bilgileri</summary><p class="sub">Küp açınımlarını katla, şekil şifrelerini çöz. Denemeden sonra yanlış ve boş soruları görselleriyle yeniden çözebilir, her soru türü için ipucu alabilirsin.</p>
+      <h1>BİLSEM denemesi</h1><p class="sub">1–3. sınıflar · Sesli sorular · PDF karne</p><p class="sub">Bağımsız alıştırmadır. Sıralama yalnızca katılanları kapsar.</p><details class="krCompact no-print"><summary>Soru türleri ve yayın bilgileri</summary><p class="sub">Küp açınımlarını katla, şekil şifrelerini çöz. Denemeden sonra yanlış ve boş soruları görselleriyle yeniden çözebilir, her soru türü için ipucu alabilirsin.</p>
       <p class="sub">1., 2. ve 3. sınıflar için çok katmanlı <strong>Raven Matrisleri, Parça-Bütün, 3D Küp Yığınları, Izgara Hafıza, Kod Çözme ve Analoji</strong> sorularından oluşan 25, 40 veya 60 soruluk pratik deneme! Sesli soru okuma, soru haritası, sınav sonu <strong>soru-soru çözüm inceleme</strong>, anlık Türkiye sıralaması ve A4 PDF karne.</p>
       <div class="meta-row">
         <div class="meta-box"><small>📅 İlk yayın</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
@@ -134,11 +149,11 @@
       <h2 style="margin-top:0">Denemeni seç</h2>
       <div class="grid2">
         <div>
-          <label for="tg-nick">Otomatik rumuzun</label>
+          <label for="tg-nick">Rumuzun</label>
           <input id="tg-nick" readonly autocomplete="off">
         </div>
         <div>
-          <label for="tg-city">İl Seçimi (İl Sıralaması İçin)</label>
+          <label for="tg-city">İlin</label>
           <select id="tg-city"><option value="">İlini seç</option></select>
         </div>
       </div>
@@ -168,7 +183,7 @@
           </div>
         </div>
       </div>
-      <label><input type="checkbox" id="practiceOnly" style="width:auto"> Yeni sorularla alıştırma yap (sıralamaya gönderme)</label>
+      <label><input type="checkbox" id="practiceOnly" style="width:auto"> Yeni sorularla çalış, sıralamaya katılma</label>
 <div class="kvkk">Sıralamaya katılırsan rumuzun, ilin ve sonucun görünebilir. Her gönderim ayrı sayılır.</div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <button id="btn-start" class="btn btn-gold" type="button">🚀 Denemeyi Başlat</button>
