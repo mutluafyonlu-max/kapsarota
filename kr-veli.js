@@ -350,6 +350,7 @@ async function family(teacher,pub,create=false,chosen){
 async function guestForm(teacher,pub,choose){
  root.innerHTML='<h2>Hoş geldiniz</h2><p id="v-info" role="status"></p><div id="v-body"></div>';
  if(!uuid.test(teacher)||!/^[A-Za-z0-9_-]{87}$/.test(pub))return info('Bağlantı eksik. Öğretmeninizin paylaştığı sınıf bağlantısını yeniden açın.');
+ $('body').before(portalNode('p','Sınıf bağlantısı bilgi göndermek içindir. Haftalık karne ve öğretmene yanıt için öğretmeninizden kişisel davet isteyin.'));
  const prefix='kr-v8:'+teacher+':'+pub+':';
  let records=[];try{records=Object.keys(localStorage).filter(k=>k.startsWith(prefix))}catch{}
  if(choose===undefined&&records.length>1){
@@ -536,7 +537,7 @@ function portalReply(v){
  return [portalDate(v.at),v.home,'Evde çalışma · '+v.days+' gün',v.slot?'Görüşme talebi · '+v.slot:'',v.note].filter(Boolean).join(' · ');
 }
 async function parentPortal(inv,key,check){
- const panel=portalNode('section');$('form').before(panel);
+ const panel=portalNode('section');if($('form'))$('form').before(panel);else $('body').append(panel);
  panel.append(portalNode('h2','Haftalık karne ve öğretmene dönüş'));
  const [cards,answers]=await Promise.all([
   query('recipient',RES,inv.owner).then(rows=>portalRead(rows,inv,key,'card')),
@@ -587,6 +588,9 @@ async function parentPortal(inv,key,check){
  };
 }
 function teacherPortal(item,inv,key,code,cards){
+ const source=inv.payload.sourceInvite;
+ const linkedGroup=uuid.test(source||'')&&labelFor(source)===code;
+ const planId=linkedGroup?source:inv.id;
  const panel=portalNode('details');item.append(panel);
  panel.append(portalNode('summary','Haftalık karne paylaş'));
  const preview=portalNode('p');preview.style.whiteSpace='pre-line';
@@ -599,7 +603,7 @@ function teacherPortal(item,inv,key,code,cards){
    return plans.length===1?plans[0]:null;
  }
  function summary(){
-   const base=window.KRFamilyCard?.(code,inv.id)||'';
+   const base=window.KRFamilyCard?.(code,planId)||'';
    if(!base)return '';
    const selected=options.filter(x=>x.box.checked);
    if(!selected.length)return base;
@@ -611,7 +615,7 @@ function teacherPortal(item,inv,key,code,cards){
  function clearDraft(){draft='';send.disabled=true;preview.textContent=''}
  const choose=act('BEP hedeflerini seç',()=>{
   clearDraft();extra.replaceChildren();options=[];
-  if(!window.KRFamilyCard?.(code,inv.id))error('Önce kişisel daveti ve haftalık koçluk planını eşleştirin.');
+  if(!window.KRFamilyCard?.(code,planId))error('Önce kişisel daveti ve haftalık koçluk planını eşleştirin.');
   const p=localPlan();if(!p)error('Bu kodla tek bir yerel BEP PRO dosyası bulunmalı.');
   linked=JSON.stringify(p);
   extra.append(portalNode('p','Dosya ve veli eşleşmesini doğrulayın. Yalnız işaretli hedef başlığı, oturum sayısı ve öğretmen kararı paylaşılır. Başlıklarda özel bilgi bulunmamalı.'));
@@ -635,7 +639,7 @@ function teacherPortal(item,inv,key,code,cards){
   }finally{send.disabled=!draft}
  });
  send.disabled=true;
- panel.append(portalNode('p','Önce veli kaydını Koçluk Pro’ya aktarın. Haftalık özete isterseniz seçili BEP hedeflerini ekleyin.'),act('Karneyi önizle',()=>{
+ panel.append(portalNode('p',linkedGroup?'Sınıf kaydına bağlı karne. Öğrenci ve veli hesabını kontrol edin.':'Önce veli kaydını Koçluk Pro’ya aktarın. Haftalık özete isterseniz seçili BEP hedeflerini ekleyin.'),act('Karneyi önizle',()=>{
   clearDraft();draft=summary();
   preview.textContent=draft||'Eşleşen öğrenci dosyası veya bu hafta için görev yok.';send.disabled=!draft;
  }),preview,send);
@@ -659,6 +663,11 @@ async function openParent(create=false,chosen){
   return inv;
  }
  const inv=await check();
+ if(!grouped&&uuid.test(inv.payload.sourceInvite||'')&&labelFor(inv.payload.sourceInvite)===inv.payload.code){
+  $('connect').hidden=true;
+  $('body').replaceChildren(portalNode('p','Bu özel bağlantı yalnızca karne ve geri bildirim içindir. Deneme bilgilerini sınıf bağlantısından güncelleyebilirsiniz.'));
+  await parentPortal(inv,key,check);return;
+ }
  async function previous(){return (await query('owner',RES,inv.owner)).filter(r=>r.payload.invite===id)}
  const rows=ctx?.preview?[]:await previous();latest=rows[0]?.id;
  const v=latest?validate(await crypt(inv,key,rows[0].payload,true)):{};
@@ -709,11 +718,18 @@ async function refresh(automatic=false){
  if(refreshing)return;refreshing=true;
  try{
  await auth();
- let invs=[],replies=[],legacyError=false;
- try{[invs,replies]=await Promise.all([query('owner',INV),query('recipient',RES)])}catch{legacyError=true}
+ let invs=[],replies=[];
+ try{[invs,replies]=await Promise.all([query('owner',INV),query('recipient',RES)])}catch{
+ lastSnapshot=null;
+ info($('list').childElementCount?'Veli kayıtları yenilenemedi. Önceki liste ekranda kaldı. Bağlantıyı kontrol edip Yenile’ye basın.':'Veli kayıtlarına ulaşılamadı. Kayıt sayısı bilinmiyor. Bağlantıyı kontrol edip Yenile’ye basın.');
+ return;
+ }
  const portalRows=replies.filter(r=>r.payload.portal===portalType);
  replies=replies.filter(r=>!r.payload.portal);
- const outgoing=invs.length?(await query('owner',RES)).filter(r=>r.payload.portal===portalType):[];
+ let outgoing=[];
+ if(invs.length)try{outgoing=(await query('owner',RES)).filter(r=>r.payload.portal===portalType)}catch{
+ lastSnapshot=null;info('Karne geçmişi alınamadı. Liste güncellenmedi. Yeniden paylaşmadan önce Yenile’ye basın.');return;
+ }
  const inbox=[];
  const pair=getGroup(),seen=new Set();let locked=0;
  if(pair)replies.push(...await receiveGuests(pair));
@@ -749,18 +765,29 @@ async function refresh(automatic=false){
      const last=v.exams.at(-1),prior=v.exams.at(-2);
      sum.textContent=[v.name+' '+v.surname,v.no,v.cls,code,v.exams.length+' deneme',last?last.net+' net':'Yazılı',prior?'Değişim '+round(last.net-prior.net):''].filter(Boolean).join(' · ');
      const inner=document.createElement('div');inner.innerHTML=detail(v);item.append(inner);
-     studentEntry={v,code,item,id:inv.recipient+':'+inv.id,invId:inv.id,sortKey:(v.name+' '+v.surname).trim()};
+     studentEntry={v,code,item,id:inv.recipient+':'+inv.id,invId:!inv.groupReply&&uuid.test(inv.payload.sourceInvite||'')&&labelFor(inv.payload.sourceInvite)===code?inv.payload.sourceInvite:inv.id,sortKey:(v.name+' '+v.surname).trim()};
      entries.push(studentEntry);
      const identity=v.cls+'/'+Number(v.no);
      if(identities.has(identity)){sum.textContent+=' · Aynı şube ve numara başka davette de var. Önce eşleşmeyi kontrol edin.'}
      identities.add(identity);
      item.append(act('Kodla Koçluk Pro’ya aktar ve aç',async()=>{
       await auth();
-      if(!window.KRVeliImport(code,v,inv.id))info('Dosyada değişiklik yapılmadı.');
+      if(!window.KRVeliImport(code,v,studentEntry.invId))info('Dosyada değişiklik yapılmadı.');
      }));
     }catch{sum.textContent=code+' · Yanıt açılamadı. Bağlantıyı doğrulayın.'}
    }
+   if(inv.groupReply&&studentEntry){
+    item.append(act('Haftalık karne için kişisel davet hazırla',()=>{
+     if(invs.some(r=>!r.groupReply&&r.payload.code===code))return info('Bu kod için kişisel davet var. Mevcut davetten özel bağlantıyı kopyalayın.');
+     const form=$('one');form.open=true;$('code').value=code;$('account').value='';
+     $('code').dataset.source=inv.id;
+     $('url').value='';$('url').hidden=true;
+     form.scrollIntoView({block:'center'});$('account').focus();
+     info('Öğrenci kodu hazır. Veli hesap kodunu ayrıca doğrulayın. Henüz davet veya karne gönderilmedi.');
+    }));
+   }
    if(!inv.groupReply){
+    if(inv.payload.sourceInvite)sum.textContent=code+' · Kişisel karne ve veli yanıtları';
     const cards=await portalRead(outgoing,inv,key,'card');
     teacherPortal(item,inv,key,code,cards);
     for(const answer of await portalRead(portalRows,inv,key,'reply')){
@@ -856,12 +883,13 @@ async function refresh(automatic=false){
  if(pendingItems.length){
   const pgrp=document.createElement('details');pgrp.className='v-cls-group';pgrp.dataset.cls='__pending';
   if(openCls.has('__pending'))pgrp.open=true;
-  const psum=document.createElement('summary');psum.textContent='⏳ Yanıt Bekleyen / Kilitli Davetler ('+pendingItems.length+')';
+  const psum=document.createElement('summary');psum.textContent='Kişisel karneler ve bekleyen davetler ('+pendingItems.length+')';
   pgrp.append(psum,...pendingItems);box.append(pgrp);
  }
  const responses=portalNode('details');responses.dataset.id='portal-responses';responses.open=open.has(responses.dataset.id);
  responses.append(portalNode('summary','Veli geri dönüşleri · '+inbox.length+' kayıt · '+inbox.filter(x=>x.answer.slot).length+' görüşme talebi'));
  const requestsOnly=portalNode('input');requestsOnly.type='checkbox';
+ requestsOnly.checked=!!$('list').querySelector('[data-id="portal-responses"] input[type="checkbox"]:checked');
  const filter=portalNode('label','Yalnız görüşme talepleri');filter.prepend(requestsOnly);responses.append(filter);
  const feed=portalNode('div');responses.append(feed);
  function drawInbox(){
@@ -873,12 +901,13 @@ async function refresh(automatic=false){
   if(!feed.childElementCount)feed.append(portalNode('p','Görüntülenecek geri bildirim yok.'));
  }
  requestsOnly.onchange=drawInbox;drawInbox();box.prepend(responses);
- classView(entries);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);info((pair?'':'Bu tarayıcıda sınıf anahtarı yok. Sınıf bağlantısıyla gelen kayıtlar kontrol edilemedi. Anahtarımı unuttum bölümünden yedeğinizi açın. ')+(legacyError?'Eski davetler alınamadı. ':'')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' öğrenci / davet · '+new Date().toLocaleTimeString('tr-TR'));
+ classView(entries);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);info((pair?'':'Bu tarayıcıda sınıf anahtarı yok. Sınıf bağlantısıyla gelen kayıtlar kontrol edilemedi. Anahtarımı unuttum bölümünden yedeğinizi açın. ')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' kayıt / davet · '+new Date().toLocaleTimeString('tr-TR'));
  }finally{refreshing=false}
 }
 function invitePanel(){
  $('body').innerHTML='<details id="v-one"><summary>İsteğe bağlı kişisel davet</summary><p>Veliden doğrulanmış hesap kodunu alın. Her çocuk için ayrı bir öğrenci kodu kullanın. Bağlantıyı sadece ilgili veliye özelden gönderin. Başka cihazda kayıtları açabilmek için bağlantıyı güvenli saklayın.</p><div class="vf">'+text('Veli hesap kodu','account','',36)+text('Öğrenci kodu','code','V8-'+crypto.randomUUID().slice(0,8))+'</div><button id="v-invite">Kişisel bağlantı oluştur</button><input id="v-url" readonly hidden aria-label="Özel bağlantı"></details><p id="v-gateway"></p><details><summary>Şifreli veli dosyası yükle</summary><input id="v-import" type="file" multiple accept=".json"></details><section id="v-analysis"></section><h3>Gönderiler ve davetler</h3><div id="v-list"></div>';
  groupPanel();
+ $('code').oninput=()=>{delete $('code').dataset.source};
  $('invite').onclick=safe(async()=>{
  $('invite').disabled=true;
  try{
@@ -888,7 +917,11 @@ function invitePanel(){
   if(invs.some(x=>x.payload.code===code))error('Bu kod zaten davetli. Mevcut bağlantıyı kopyalayın.');
   if(!confirm(code+' kodu için '+id+' hesabını doğruladınız mı? Bu bağlantıyı sadece bu veli kullanabilir.'))return;
   const key=pack(crypto.getRandomValues(new Uint8Array(32)));
-  const inv=await insert(id,{type:INV,code,hash:await fingerprint(key)});
+  const source=$('code').dataset.source;
+  const extra=uuid.test(source||'')&&labelFor(source)===code?{sourceInvite:source}:{};
+  if(extra.sourceInvite&&!confirm('Bu özel davet '+code+' kodlu sınıf kaydının haftalık karnesine bağlanacak. Veli ve öğrenci eşleşmesini kontrol ettiniz mi?'))return;
+  const inv=await insert(id,{type:INV,code,hash:await fingerprint(key),...extra});
+  delete $('code').dataset.source;
   $('url').hidden=false;$('url').value=url(inv.id,key);$('url').select();
   localStorage.setItem(keyName(inv.id),key);
   $('code').value='V8-'+crypto.randomUUID().slice(0,8);$('account').value='';await refresh()

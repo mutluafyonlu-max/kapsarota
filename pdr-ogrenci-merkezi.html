@@ -1103,16 +1103,17 @@ function deskBuild(students,plans,today){
  if(!deskDateValid(d?.date)||d.date>today||!Array.isArray(d.rows))continue;
  for(const r of d.rows)for(const k of ['grade','net']){
  if(!r?.subject||!Number.isFinite(r[k]))continue;
- const key=JSON.stringify([r.subject,k]);
+ if(k==='net'&&!(Number.isInteger(Number(r.total))&&Number(r.total)>0))continue;
+ const key=JSON.stringify([r.subject,k,k==='net'?Number(r.total):null]);
  if(!series.has(key))series.set(key,new Map());
  series.get(key).set(d.date,{...r,date:d.date,k});
  }}
  const alerts=[];
  for(const values of series.values()){
- const [b,a]=Array.from(values.values()).sort((x,y)=>y.date.localeCompare(x.date));
- if(!a||b.date<last||b[b.k]>=a[b.k]||(b.k==='net'&&(!(b.total>0)||a.total!==b.total)))continue;
+ const [b,a,c]=Array.from(values.values()).sort((x,y)=>y.date.localeCompare(x.date));
+ if(!a||b.date<last||b[b.k]>=a[b.k])continue;
  const subject=String(b.subject).toLocaleLowerCase('tr'),practice=/matematik|geometri|fizik/.test(subject)?'Bir soruyu yeniden çözüp ilk farklı işlemi işaretleyebilirsin.':/türkçe|edebiyat|paragraf/.test(subject)?'İki soruda cevabı destekleyen cümleyi bulabilirsin.':'Bir kavramı kendi sözlerinle anlatıp iki örnek verebilirsin.';
- alerts.push(b.subject+' · '+(b.k==='grade'?'Yazılı':'Net ('+b.total+' soru)')+' · '+prettyDay(a.date)+' '+a[b.k]+' → '+prettyDay(b.date)+' '+b[b.k]+' · '+(b.k==='grade'&&b.grade<60?'Önce temel örnekler. ':'')+practice+' 25 dakika sonra mola verip sonraki benzer ölçümde sonucu karşılaştırabilirsin.');
+ alerts.push(b.subject+' · '+(b.k==='grade'?'Yazılı':'Net ('+b.total+' soru)')+' · '+prettyDay(a.date)+' '+a[b.k]+' → '+prettyDay(b.date)+' '+b[b.k]+' · '+(c&&c[b.k]>a[b.k]?'İki ölçüm üst üste düşüş var. Soru güçlüğünü ve konu kapsamını öğrenciyle karşılaştırın. ':'')+(b.k==='grade'&&b.grade<60?'Önce temel örnekler. ':'')+practice+' 25 dakika sonra mola verip sonraki benzer ölçümde sonucu karşılaştırabilirsin.');
  }
  if(alerts.length)add(st,'Akademik',today,'Sonuçları öğrenciyle değerlendirin.',{alerts});
  }

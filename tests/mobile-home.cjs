@@ -13,7 +13,28 @@ execFileSync(process.execPath,['scripts/test-teacher-recovery.cjs'],{stdio:'inhe
  assert.ok(jobs.some(j=>j.kind==='Tedbir raporu'&&j.group==='soon'));
  const dips=jobs.find(j=>j.kind==='Akademik').alerts;
  assert.equal(dips.length,1);assert.ok(dips[0].includes('ilk farklı işlemi'));
+ const history=[[12,20],[6,10],[8,20],[5,20]].map(([net,total],i)=>({date:'2027-01-0'+(i+1),rows:[{subject:'Matematik',total,net}]}));
+ const check=d=>build([{scoreDays:history}],[],d).jobs.filter(x=>x.kind==='Akademik');
+ assert.equal(check('2027-01-02').length,0);
+ assert.equal(check('2027-01-03').length,1);
+ assert.ok(check('2027-01-04')[0].alerts[0].includes('İki ölçüm'));
  console.log('KR_DAILY_OK');
+}
+async function verifyFamilyFlow(){
+ const src=fs.readFileSync('kr-veli.js','utf8');
+ const refreshBody=src.slice(src.indexOf('async function refresh(automatic'),src.indexOf('function invitePanel()'));
+ const list={childElementCount:1};let status='';
+ const refresh=new Function('auth','query','$','info','INV','RES','let refreshing=false,lastSnapshot;'+refreshBody+';return refresh')(async()=>{},async()=>{throw Error('offline')},()=>list,msg=>status=msg,'invite','result');
+ await refresh(true);assert.match(status,/Önceki liste/);
+ list.childElementCount=0;await refresh(false);assert.match(status,/bilinmiyor/);
+ const sample='12345678-abcd-4234-abcd-123456789abc';
+ const branch=src.slice(src.indexOf('if(!grouped&&uuid.test(inv.payload.sourceInvite'),src.indexOf('async function previous(){return (await query'));
+ assert.ok(branch.length);
+ const check=new Function('inv','grouped','uuid','labelFor','$','portalNode','parentPortal','return (async()=>{const key="sample",check=()=>{};'+branch+'return false})()');
+ for(const [grouped,code,expected] of [[false,'V8-12345678ABCD',1],[true,'V8-12345678ABCD',0],[false,'V8-OTHER',0]]){
+  let called=0;await check({payload:{sourceInvite:sample,code}},grouped,/^[a-f0-9-]{36}$/,id=>'V8-'+id.replaceAll('-','').slice(0,12).toUpperCase(),()=>({replaceChildren(){}}),()=>{},()=>{called++});assert.equal(called,expected);
+ }
+ console.log('KR_FAMILY_FLOW_MOCK_OK');
 }
 const before=new Map();
 for(const file of ['index.html','kr-sinav-sayac.js']){
@@ -30,6 +51,7 @@ const server=http.createServer((req,res)=>{
 (async()=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
+ await verifyFamilyFlow();
  const browser=await chromium.launch({channel:'chrome',headless:true});
  {
   const src=fs.readFileSync('koc-paylas.js','utf8');
