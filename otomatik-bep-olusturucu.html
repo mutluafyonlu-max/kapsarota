@@ -143,7 +143,24 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 #guidePlan :focus-visible,#gpFoot :focus-visible{outline:3px solid #08776e;outline-offset:2px}
 .gpOff,#gpFoot[hidden],#gpFoot button[hidden]{display:none!important}
 #gpFoot{margin-bottom:20px}#gpHeading{font-size:20px;line-height:1.35}
-@media(max-width:750px){#guidePlan .gpTabs{grid-template-columns:repeat(2,minmax(0,1fr))}#guidePlan a:last-child{grid-column:1/-1}#guidePlan a{font-size:13px;padding:7px}#guidePlan,#gpFoot{padding:10px}}
+#gpHint{margin:12px 0 0;color:#40545a;font:500 14px/1.55 system-ui}
+#guidePlan .gpTabs a{border-top:4px solid #e6dce3}
+#guidePlan .gpTabs a[aria-current]{border-color:#36b6a6}
+#gpReview:not(.gpOff){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:14px 0}
+#gpReview button{display:grid;align-content:start;gap:5px;text-align:left;padding:14px;border-radius:12px;border:1px solid #caddda;background:#f5faf9;color:#23434a;font:14px/1.45 system-ui;overflow-wrap:anywhere;cursor:pointer}
+#gpReview strong{color:#08675e}
+#gpReview button:is(:hover,:focus-visible){outline:2px solid #08776e}
+#gpFoot #gpNext{margin-left:auto}
+@media(max-width:750px){
+ #guidePlan .gpTabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #guidePlan .gpTabs a{grid-column:span 2;font-size:12px;padding:5px 2px;line-height:1.3}
+ #guidePlan .gpTabs a:nth-child(n+4){grid-column:span 3}
+ #guidePlan,#gpFoot{padding:10px}
+ #guideStatus{flex:1 1 140px;font-size:13px}
+ #gpFoot button{font-size:13px;padding:8px}
+ #gpFoot #gpNext{flex:1 1 150px}
+ #gpForm .form-grid>*{min-width:0}
+}
 </style>
 <section class="no-print" id="krBepTracker" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px;margin-bottom:16px;">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
@@ -1022,7 +1039,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 
 <script src="kr-tymm-codes.js?v=20261230-local"></script>
 <script src="bep-dosya-ekleri.js?v=3"></script>
-<script src="kr-plan-follow.js?v=1"></script><script src="bep-olusturucu-core.js?v=olcut12"></script>
+<script src="kr-plan-follow.js?v=1"></script><script src="bep-olusturucu-core.js?v=plan13"></script>
 <script id="kr-assistant-loader">
 (()=>{
  const start=()=>{
@@ -1044,5 +1061,5 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 <script defer src="kr-bep-tek-dosya.js?v=compact1"></script>
   <script defer src="kr-bep-kalite-ve-karne.js?v=20261230-quality"></script>
   <script defer src="kr-cro-kopru.js?v=20261228c"></script>
-<script src="kr-bep-steps.js"></script></body>
+<script src="kr-bep-steps.js?v=plan13"></script></body>
 </html>
