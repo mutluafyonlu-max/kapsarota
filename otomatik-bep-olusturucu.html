@@ -130,10 +130,21 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
 
   <!-- OKUL BEP ÖĞRENCİ TAKİP & 6 AŞAMALI SÜREÇ MERKEZİ -->
   <p class="note">Örnek listelerde gerçek ad, kimlik, sağlık verisi veya gerçek sınıf listesi kullanmayın. Bir kişiye bağlanabilen kod anonim sayılmaz.</p>
-  <nav id="guidePlan" class="no-print" aria-label="Belge hazırlama adımları">
-<strong id="guideStatus" role="status">Plan hazırlama</strong>
-<div><a href="#bepBasla">1. Programı seç</a><a href="#step2Title">2. Ölçüm ve hedef</a><a href="#krQuality">3. Planı kontrol et</a><a href="#buildBepBtn" id="guideEnd">4. Belgeyi oluştur</a></div></nav>
-<style>#guidePlan{padding:16px;border:1px solid #e5d3de;border-radius:16px;margin-bottom:18px;color:#51213e;background:#fff;scroll-margin-top:100px}#guidePlan div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#guidePlan a{background:#f7f3f6;padding:12px;color:#542341;border-radius:10px;text-decoration:none;font-weight:600}#guidePlan a[aria-current]{background:#76204a;color:white}#step2Title,#krQuality,#buildBepBtn,#resultSec{scroll-margin-top:110px}</style>
+  <nav id="guidePlan" class="no-print" aria-label="Belge hazırlama adımları" tabindex="-1">
+<div class="gpHead"><strong id="guideStatus" role="status"></strong><button type="button" id="gpAll" aria-pressed="false">Tümünü göster</button></div>
+<div class="gpTabs"><a href="#bepBasla">1. Öğrenci ve program</a><a href="#bepVoice">2. Gözlem ve görüşler</a><a href="#step2Title">3. Beceri ve hedefler</a><a href="#bepStart">4. Öğretim ve destek</a><a href="#krQuality">5. Kontrol ve belge</a></div>
+</nav>
+<style>
+#guidePlan,#gpFoot{background:white;color:#52223f;border:1px solid #dfcfda;border-radius:16px;padding:14px;margin:12px 0;scroll-margin-top:90px}
+#guidePlan .gpHead,#gpFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#guidePlan .gpTabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+#guidePlan :is(a,button),#gpFoot button{font:600 14px/1.4 system-ui;padding:10px;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:#562040;background:#f6f1f5;border-radius:10px;border:1px solid transparent;text-decoration:none;overflow-wrap:anywhere}
+#guidePlan a[aria-current],#gpFoot #gpNext{color:white;background:#77204a}
+#guidePlan :focus-visible,#gpFoot :focus-visible{outline:3px solid #08776e;outline-offset:2px}
+.gpOff,#gpFoot[hidden],#gpFoot button[hidden]{display:none!important}
+#gpFoot{margin-bottom:20px}#gpHeading{font-size:20px;line-height:1.35}
+@media(max-width:750px){#guidePlan .gpTabs{grid-template-columns:repeat(2,minmax(0,1fr))}#guidePlan a:last-child{grid-column:1/-1}#guidePlan a{font-size:13px;padding:7px}#guidePlan,#gpFoot{padding:10px}}
+</style>
 <section class="no-print" id="krBepTracker" style="background:#fffcfd;border:1.5px solid #e4c7d8;border-radius:16px;padding:16px;margin-bottom:16px;">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
       <div>
@@ -589,8 +600,8 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
   })();
   </script>
 
-  <section class="no-print">
-    <div class="eyebrow" style="color:#781c50">1. Adım · Sınıf Düzeyi, Müfredat ve Profil Seçimi</div>
+  <section class="no-print" id="gpForm">
+    <div class="eyebrow" style="color:#781c50">Program ve profil</div>
     <h2 id="bepBasla" style="scroll-margin-top:90px">Sınıfı, programı ve ders alanını seçin</h2>
 <details class="note"><summary><strong>Örnek BEP ve öğretmen kontrol listesi · 5. sınıf Matematik</strong></summary>
 <p>Kurgusal örnek · Altıdan fazla basamaklı sayıları okumada başlangıç 2/5 bağımsız doğru. Hedef, iki ayrı oturumda beş yeni sayının en az dördünü yardım almadan okumak. Öğretmen bölük kartlarıyla model olur ve ipuçlarını azaltır. Bir hafta sonra farklı materyalle kontrol eder. <a href="https://tymm.meb.gov.tr/ortaokul-matematik-dersi/unite/447?kod=D3.3">MEB · MAT.5.1.1</a></p>
@@ -903,7 +914,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
     <p class="note">Yalnızca kurgusal, hiçbir kişiyle eşleşmeyen kod ve ölçümler kullanın. Kimlik ve RAM karar bilgilerini kurumun yetkili ortamında ekleyin. Yerel klasör bu tarayıcı profilini kullananlara açıktır.</p>
     <label class="field">Öğrencinin görüşü ve katılımı<input id="bepVoice" maxlength="220" placeholder="Hangi çalışma yolunu seçiyor? Ne tür destek istiyor?"></label>
       <label class="field">Veli görüşü ve evde destek<input id="bepFamilyVoice" maxlength="220" placeholder="Evde hangi yöntem işe yarıyor? Kişisel bilgi yazmayın."></label>
-    <h3 style="margin-top:20px" id="step2Title">2. Adım · Beceri Örneklerini 1–5 Arası Puanlayın</h3>
+    <h3 style="margin-top:20px" id="step2Title">Becerileri 1–5 arasında puanlayın ve hedefleri seçin</h3>
     <details class="note" style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">10.074 kısa dönemli amaç · Nasıl seçerim?</summary><p>Sınıfı seçin. Ders listesinin sonundaki “Kısa amaç” bölümünden dersi açın. Ölçtüğünüz basamağı puanlayın ve hedef olarak seçin. Ölçütü öğrencinin başlangıç performansına göre düzenleyin.</p><p>Toplam, tüm kademelerdeki farklı kısa amaç metinlerini kapsar. Yeni uygulama havuzunda 18 beceri alanı için 270 konu ve konu başına 10 gözlenebilir davranış bulunur. Aramada “iş emri”, “grafik” veya “öykü” deneyin. Yerel öğretim önerileridir. Aynı metin birden fazla sınıfta kullanılabilir.</p></details>
     <div class="note" style="margin:10px 0"><label for="krTerm"><strong>Amacı dersler arasında ara</strong></label><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="krTerm" type="search" placeholder="Örn. para üstü, yardım isteme" style="min-width:0;flex:1 1 190px"><button type="button" id="krFind">Amaç bul</button></div><label><input id="krEveryGrade" type="checkbox" style="width:auto"> Tüm kademelerde ara</label><p role="status" id="krSearchStatus"></p><div style="max-height:310px;overflow:auto" id="krMatches"></div></div>
     <div class="note" style="margin:8px 0 12px"><strong>BEP hazırlama ve hedef seçimi</strong><p>Yalnız ölçtüğünüz becerileri puanlayın. 1 yoğun destek, 3 ipucuyla, 5 bağımsız performansı gösterir. 1–3 puanda hedef kutusu öneri olarak işaretlenir. Her satırda kararı değiştirin. Boşlar ölçüm sayılmaz. Son kararı BEP geliştirme birimi verir.</p><p>KR ile başlayan kodlar yerel beceri kimliğidir. MEB bağlantılı maddeler ilgili öğrenme çıktısıyla ilişkilendirilmiş örnek uyarlamalardır. Örneğin 5. sınıf Matematik dersinde çok basamaklı sayıları okuma becerisini seçin. Diğer eşleştirmeler için <a href="https://tymm.meb.gov.tr/">MEB öğretim programını</a> kontrol edin.</p><strong id="bepProgress" role="status"></strong></div>
@@ -1033,21 +1044,5 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 <script defer src="kr-bep-tek-dosya.js?v=compact1"></script>
   <script defer src="kr-bep-kalite-ve-karne.js?v=20261230-quality"></script>
   <script defer src="kr-cro-kopru.js?v=20261228c"></script>
-<script>
-(()=>{
- const get=id=>document.getElementById(id), links=get('guidePlan').querySelectorAll('a');
- function update(){
-   const [done,total,targets]=(get('bepProgress').textContent.match(/\d+/g)||[]).map(Number);
-   const ready=!get('resultSec').hidden;
-   get('guideStatus').textContent=get('bepType').value+' · '+(ready?'Taslak hazır. Belgeyi gözden geçirin.':total?done+'/'+total+' ölçüm · '+(targets||0)+' hedef':'Önce sınıfı ve ders alanını seçin.');
-   const step=ready?3:targets?2:total?1:0;
-   links.forEach((a,i)=>i===step?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));
-   links[3].href=ready?'#resultSec':'#buildBepBtn';links[3].textContent=ready?'4. Taslağı incele':'4. Belgeyi oluştur';
- }
- const watch=new MutationObserver(update);
- watch.observe(get('bepProgress'),{childList:true,subtree:true,characterData:true});
- watch.observe(get('resultSec'),{attributes:true,attributeFilter:['hidden']});
- get('bepType').addEventListener('change',update);update();
-})();
-</script></body>
+<script src="kr-bep-steps.js"></script></body>
 </html>
