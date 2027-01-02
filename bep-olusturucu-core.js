@@ -9144,6 +9144,39 @@ function krSupportLine(score){
     'Kalıcılık · Bir hafta sonra farklı bir doğal ortamda yeniden gözleyin. Bağımsız uygulama sürüyorsa rutin izlemeye alın.'
   ][score];
 }
+function krMeasureOptions(score){
+ const options=[
+  ['Modelle katılım','2 ayrı oturumun her birinde 5 fırsatın en az 3’ünde modellenen adımı tamamlar.','Adım analizi ve model desteği kayıt çizelgesi'],
+  ['İpucunu azaltma','2 ayrı oturumun her birinde 5 fırsatın en az 4’ünde en fazla bir sözel ipucuyla doğru yanıt verir.','Deneme çizelgesi ve ipucu kaydı'],
+  ['Bağımsız uygulama','3 ardışık oturumun her birinde 5 fırsatın en az 4’ünde bağımsız olarak doğru uygular.','Bağımsız doğru yanıt çizelgesi'],
+  ['Genelleme','2 farklı ortamın her birinde 5 fırsatın en az 4’ünde bağımsız olarak doğru uygular.','Ortam bazında doğrudan gözlem formu'],
+  ['Kalıcılık','Öğretimden 7 ve 14 gün sonra yapılan iki yoklamanın her birinde 5 fırsatın en az 4’ünde bağımsız olarak doğru uygular.','Gecikmeli yoklama çizelgesi']
+ ];
+ return [options[score-1],...options.filter((_,i)=>i!==score-1)];
+}
+function krMeasurePicker(score,name,fields){
+ const panel=document.createElement('details'),title=document.createElement('summary');
+ const select=document.createElement('select'),preview=document.createElement('p'),apply=document.createElement('button');
+ const options=krMeasureOptions(score);
+ panel.style.cssText='background:#f1f8f7;color:#174843;padding:10px;border-radius:10px;margin:8px 0';
+ title.textContent=score+'/5 için öneri · '+options[0][0];title.style.cursor='pointer';
+ select.setAttribute('aria-label',name+' için ölçüt örneği');
+ select.style.cssText='max-width:100%;width:100%;margin-top:10px;min-height:42px';
+ options.forEach(([label],i)=>select.add(new Option(label,String(i))));
+ preview.setAttribute('aria-live','polite');
+ select.onchange=()=>{const [,criterion,tool]=options[select.selectedIndex];preview.textContent=criterion+' '+tool+'.'};
+ select.onchange();
+ apply.type='button';apply.className='btn';apply.textContent='Ölçütü ve yöntemi uygula';
+ apply.onclick=()=>{
+   const [,criterion,tool]=options[select.selectedIndex];
+   if([['criterion',criterion],['tool',tool]].some(([k,v])=>fields[k].value.trim()&&fields[k].value!==v)&&!confirm('Mevcut ölçüt ve değerlendirme yöntemi değiştirilsin mi?'))return;
+   fields.criterion.value=criterion;fields.tool.value=tool;
+   for(const input of Object.values(fields))input.dispatchEvent(new Event('input',{bubbles:true}));
+   panel.open=false;fields.criterion.focus();
+ };
+ panel.append(title,select,preview,apply);
+ return panel;
+}
 function krRank(rows,points,focus){
   const result=[],used=new Set(),order=focus==='independent'?[3,2,1]:[1,2,3];
   const pool=rows.flatMap((item,i)=>{
@@ -9190,7 +9223,7 @@ function krQuality(targets,evidence,from,to,year,today){
  const seen=new Set();
  for(const [i,t] of targets.entries()){
    const name=String(t.name||'').trim(),key=name.toLocaleLowerCase('tr').replace(/\s+/g,' ');
-   const text=String(t.desc||'').split('Örnek ölçüt · ').at(-1).toLocaleLowerCase('tr');
+   const text=String(t.desc||'').split(' · Değerlendirme · ')[0].replace(/^Başarı ölçütü · /,'').split('Örnek ölçüt · ').at(-1).toLocaleLowerCase('tr');
    const title=(i+1)+'. hedef · '+name.slice(0,95);
    if(!name||!text.trim())add('skillList',title,'Hedef ve açıklamasını tamamlayın.');
    else if(!/(%\s*\d+|\d+\s*%|\d+\s*\/\s*\d+|(?:\d+|iki|üç|dört|beş)\s*(?:ayrı |farklı |ardışık )?(?:oturum|deneme|fırsat|uygulama|ürün|çalışma|dakika|saniye|gün|kez|örnek)|rubrik|başarı ölçütü|en az \d+)/u.test(text))add('skillList',title,'Açık bir başarı ölçütü saptanamadı. Süreyi, başarı oranını veya ürün değerlendirme ölçütünü kontrol edin.');
@@ -9204,7 +9237,7 @@ function krCheckQuality(){
  if(!box||typeEl.value!=='BEP')return true;
  box.replaceChildren();
  const get=id=>document.getElementById(id).value.trim();
- const targets=currentItems.flatMap((r,i)=>selectedTargets[i]&&scores[i]?[{name:r[1],desc:r[2]}]:[]);
+ const targets=currentItems.flatMap((r,i)=>selectedTargets[i]&&scores[i]?[{name:r[1],desc:customGoal(r,i,goalRules)}]:[]);
  const checks=krQuality(targets,readEvidence(),get('bepStart'),get('bepEnd'),get('bepYear'),new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date()));
  const errors=checks.filter(v=>v.stop).length;
  const title=document.createElement('strong');
@@ -9253,6 +9286,16 @@ function krAdvice(){
  const note=make('p',measured?'Ölçülen '+measured+' beceri · '+maintenance+' genelleme veya kalıcılık adayı · '+selectedTargets.filter(Boolean).length+' seçili hedef':'Beceri puanlarını girdikçe burada gerekçeli öneriler görünür.');
  note.setAttribute('role','status');out.append(note);
  if(!measured)return;
+ if(maintenance){
+   const follow=make('details','');
+   follow.append(make('summary','Genelleme ve kalıcılık önerileri ('+maintenance+')'));
+   scores.forEach((score,i)=>{
+     if(score!==4&&score!==5)return;
+     const [label,example]=krMeasureOptions(score)[0];
+     follow.append(make('p',currentItems[i][1]+' · '+score+'/5 · '+label+' — '+example));
+   });
+   out.append(follow);
+ }
  if(!picks.length){
    out.append(make('p','Ölçülen beceriler 4–5 puanda. Yeni edinim hedefi önermiyoruz. Farklı araç veya ortamda kullanımı ve bir hafta sonra kalıcılığı kontrol edin.'));return;
  }
@@ -9264,6 +9307,7 @@ function krAdvice(){
    const label=make('label',''),check=document.createElement('input');check.type='checkbox';check.checked=true;check.style.width='auto';
    label.append(check,document.createTextNode(' '+pick.name));checks.push(check);
    card.append(label,make('p',pick.score+'/5 · '+['','Yoğun destekle başlama','Model desteğini azaltma','İpucundan bağımsızlığa geçiş'][pick.score]),make('p',krSupportLine(pick.score)));
+   card.append(make('p','Ölçüt örneği · '+krMeasureOptions(pick.score)[0][1]));
    list.append(card);
  }
  out.append(list);
@@ -9333,8 +9377,11 @@ function renderSkills(){
       for(const step of steps){const line=document.createElement('p');line.textContent=step;details.append(line);}
       text.append(details);
       const rule=goalRules[i]?.title===item[1]?goalRules[i]:{title:item[1]};
+      const fields={};
+      if(typeEl.value==='BEP')text.append(krMeasurePicker(sc,item[1],fields));
       for(const [key,label,hint] of [['criterion','Başarı ölçütü','Örn. Üç oturumda beş denemenin dördünde bağımsız'],['tool','Değerlendirme yöntemi','Örn. Doğrudan gözlem ve deneme çizelgesi']]){
        const wrap=document.createElement('label'),input=document.createElement('input');
+       fields[key]=input;
        input.maxLength=key==='criterion'?150:110;input.placeholder=hint;input.value=String(rule[key]||'').slice(0,input.maxLength);
        input.style.cssText='display:block;width:100%;box-sizing:border-box;margin:4px 0 8px';
        wrap.textContent=label;wrap.append(input);text.append(wrap);
