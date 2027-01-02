@@ -250,6 +250,12 @@ const server=http.createServer((req,res)=>{
        assert.equal(new URL(await page.locator('#kr-hits a').first().evaluate(a=>a.href)).pathname,'/'+path);
      }
      await page.locator('#kr-find').press('Escape');
+     assert.equal(await page.locator('#krStart > *').count(),4);
+     assert.equal(await page.locator('#krStart a:visible').count(),5);
+     await page.locator('#krMore > summary').click();
+     assert.ok(await page.locator('#neler-var a').first().isVisible());
+     await page.locator('#krMore > summary').click();
+     await page.locator('#kr-roles-title summary').click();
      await page.locator('#roleButtons button[value="0"]').evaluate(n=>n.click());
      assert.equal(await page.locator('#kr-personal > .homeTools > a').count(),3);
      assert.equal(await page.locator('#krDaily input').count(),3);
