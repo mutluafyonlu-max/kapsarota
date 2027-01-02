@@ -58,6 +58,145 @@ main{max-width:1100px;margin:20px auto 54px;padding:0 16px}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"KapsaRota Satranç ve Kodlama Atölyesi","url":"https://www.kapsarota.com/satranc-ve-kodlama-atolyesi.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr-TR","isAccessibleForFree":true}
 
+
+// 4. Sekme (Resfebe, Sudoku, Kelime Avı)
+(function(){
+  const allTabs = ['tabChess','tabCode','tabDikkat','tabBulmaca'];
+  const allSecs = ['secChess','secCode','secDikkat','secBulmaca'];
+  allTabs.forEach((tid, idx) => {
+    const el = document.getElementById(tid);
+    if(!el) return;
+    el.onclick = () => {
+      allTabs.forEach((t,i)=>document.getElementById(t).classList.toggle('active', i===idx));
+      allSecs.forEach((s,i)=>document.getElementById(s).classList.toggle('hidden', i!==idx));
+    };
+  });
+
+  // Sub-tabs
+  document.querySelectorAll('#bmSubTabs button').forEach(b => b.onclick = () => {
+    document.querySelectorAll('#bmSubTabs button').forEach(x => { x.classList.add('btn-sec'); });
+    b.classList.remove('btn-sec');
+    ['resfebe','sudoku','kelime'].forEach(k => document.getElementById('bm-'+k).classList.toggle('hidden', b.dataset.sub !== k));
+  });
+
+  // 16 Özgün Türkçe Resfebe Kartı
+  const RESFEBE = [
+    { clue:'100 + 🏊', ans:'YÜZME', hint:'Sayı + spor' },
+    { clue:'3 + 📐', ans:'ÜÇGEN', hint:'Geometrik şekil' },
+    { clue:'KAR + 🏀', ans:'KARTOPU', hint:'Kış oyunu' },
+    { clue:'AY + 🌻', ans:'AYÇİÇEĞİ', hint:'Sarı bitki' },
+    { clue:'EL + 🍎', ans:'ELMA', hint:'Meyve' },
+    { clue:'GÜL + 💧', ans:'GÜLSUYU', hint:'Güzel kokulu sıvı' },
+    { clue:'AT + 👑', ans:'ATATÜRK', hint:'Büyük önder' },
+    { clue:'DENİZ + 🐴', ans:'DENİZATI', hint:'Deniz canlısı' },
+    { clue:'GÖK + 🌈', ans:'GÖKKUŞAĞI', hint:'Yağmur sonrası' },
+    { clue:'SÜT + 🍚', ans:'SÜTLAÇ', hint:'Geleneksel tatlı' },
+    { clue:'B + 1000', ans:'BİN', hint:'Harf + sayı (büyük sayı)' },
+    { clue:'K + 1000', ans:'KİLOMETRE', hint:'K + bin = KİLO...' },
+    { clue:'ÇAY + 🏠', ans:'ÇAYHANE', hint:'İçecek + yer' },
+    { clue:'KARA + 🚂', ans:'KARATREN', hint:'Renk + ulaşım' },
+    { clue:'GÖZ + 👓', ans:'GÖZLÜK', hint:'Görmeye yardımcı' },
+    { clue:'KİTAP + 🪱', ans:'KİTAPKURDU', hint:'Çok okuyan kişi' }
+  ];
+  document.getElementById('resfebeGrid').innerHTML = RESFEBE.map((r,i)=>`
+    <div style="background:#fdfaf6;border:1.5px solid #e5d8c8;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;color:#781c50"><span>RESFEBE #${i+1}</span><span>${r.hint}</span></div>
+      <div style="font-size:24px;font-weight:900;text-align:center;padding:8px 0;color:#0f172a">${r.clue}</div>
+      <div style="display:flex;gap:5px">
+        <input class="rf-in" data-i="${i}" placeholder="Cevabın..." style="flex:1;padding:5px 7px;border:1px solid #cbd5e1;border-radius:7px;font-size:12.5px">
+        <button type="button" class="rf-show" data-i="${i}" style="padding:5px 8px;border-radius:7px;border:1px solid #781c50;background:#fff;color:#781c50;font-weight:800;font-size:11.5px;cursor:pointer">👁️</button>
+      </div>
+      <div class="rf-res" id="rfRes-${i}" style="font-size:11.5px;font-weight:800;min-height:16px"></div>
+    </div>`).join('');
+  document.querySelectorAll('.rf-in').forEach(inp => inp.oninput = () => {
+    const i = Number(inp.dataset.i), v = inp.value.trim().toLocaleUpperCase('tr');
+    const out = document.getElementById('rfRes-'+i);
+    if(!v){ out.textContent=''; return; }
+    if(v === RESFEBE[i].ans){ out.style.color='#16a34a'; out.textContent='✅ Doğru: ' + RESFEBE[i].ans; }
+    else { out.style.color='#64748b'; out.textContent='Devam et...'; }
+  });
+  document.querySelectorAll('.rf-show').forEach(btn => btn.onclick = () => {
+    const i = Number(btn.dataset.i), out = document.getElementById('rfRes-'+i);
+    out.style.color='#781c50'; out.textContent='Cevap: ' + RESFEBE[i].ans;
+  });
+
+  // Sudoku (4x4 & 6x6)
+  const SDK4 = { size:4, sol:[[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]], mask:[[1,0,1,0],[0,1,0,1],[1,0,0,1],[0,1,1,0]] };
+  const SDK6 = { size:6, sol:[[1,2,3,4,5,6],[4,5,6,1,2,3],[2,3,1,6,4,5],[5,6,4,3,1,2],[3,1,2,5,6,4],[6,4,5,2,3,1]], mask:[[1,0,1,0,1,0],[0,1,0,1,0,1],[1,0,0,1,1,0],[0,1,1,0,0,1],[1,0,1,0,0,1],[0,1,0,1,1,0]] };
+  let curSdk = SDK4;
+  function renderSdk(){
+    const host = document.getElementById('sdkBoard'), n = curSdk.size;
+    host.style.gridTemplateColumns = `repeat(${n},1fr)`;
+    host.innerHTML = '';
+    for(let r=0;r<n;r++) for(let c=0;c<n;c++){
+      if(curSdk.mask[r][c]){
+        const d = document.createElement('div');
+        d.textContent = curSdk.sol[r][c];
+        d.style.cssText = 'aspect-ratio:1/1;border-radius:7px;background:#fef3c7;color:#1e293b;display:grid;place-items:center;font-weight:900;font-size:18px';
+        host.appendChild(d);
+      } else {
+        const inp = document.createElement('input');
+        inp.type = 'number'; inp.min = 1; inp.max = n; inp.dataset.r = r; inp.dataset.c = c;
+        inp.style.cssText = 'width:100%;aspect-ratio:1/1;border-radius:7px;border:2px solid #94a3b8;background:#fff;text-align:center;font-weight:900;font-size:18px;color:#781c50';
+        host.appendChild(inp);
+      }
+    }
+    document.getElementById('sdkMsg').className='msg';
+    document.getElementById('sdkMsg').textContent= n+'×'+n+' Sudoku hazır! Boş kutuları 1–'+n+' arası doldurun.';
+  }
+  document.getElementById('sdk4Btn').onclick = () => { curSdk=SDK4; renderSdk(); };
+  document.getElementById('sdk6Btn').onclick = () => { curSdk=SDK6; renderSdk(); };
+  document.getElementById('sdkCheck').onclick = () => {
+    let ok=true, filled=0;
+    document.querySelectorAll('#sdkBoard input').forEach(inp => {
+      const r=Number(inp.dataset.r), c=Number(inp.dataset.c), v=Number(inp.value);
+      if(v) filled++;
+      if(v === curSdk.sol[r][c]) inp.style.borderColor='#16a34a';
+      else { inp.style.borderColor='#ef4444'; ok=false; }
+    });
+    const m = document.getElementById('sdkMsg');
+    m.className = ok ? 'msg win' : 'msg err';
+    m.textContent = ok ? '🎉 Harika! Sudoku’yu hatasız çözdünüz!' : 'Kırmızı çerçeveli kutuları tekrar kontrol edin.';
+  };
+  document.getElementById('sdkSolve').onclick = () => {
+    document.querySelectorAll('#sdkBoard input').forEach(inp => {
+      inp.value = curSdk.sol[Number(inp.dataset.r)][Number(inp.dataset.c)];
+      inp.style.borderColor='#16a34a';
+    });
+    document.getElementById('sdkMsg').className='msg win';
+    document.getElementById('sdkMsg').textContent='✅ Tüm cevaplar gösterildi!';
+  };
+  renderSdk();
+
+  // Kelime Avı (8x8)
+  const KA_ROWS = ['MATEMATK','BİLİMXYZ','UZAYKODL','KİTAPLAR','ZEKAATÖL','SATRANÇM','OKUMAVİR','DENEMELR'];
+  const KA_LIST = ['BİLİM','UZAY','KİTAP','ZEKA','SATRANÇ','OKUMA'];
+  document.getElementById('kaWords').innerHTML = KA_LIST.map(w=>`<span class="chip">🔎 ${w}</span>`).join('');
+  function buildKa(){
+    const host = document.getElementById('kaGrid'); host.innerHTML = '';
+    KA_ROWS.forEach(row => {
+      for(const ch of row){
+        const b = document.createElement('button');
+        b.type='button'; b.textContent=ch;
+        b.style.cssText='aspect-ratio:1/1;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;font-weight:900;font-size:14px;cursor:pointer';
+        b.onclick=()=>{ const on=b.dataset.on==='1'; b.dataset.on=on?'0':'1'; b.style.background=on?'#1e293b':'#fbbf24'; b.style.color=on?'#fff':'#111827'; };
+        host.appendChild(b);
+      }
+    });
+  }
+  document.getElementById('kaReset').onclick = buildKa;
+  buildKa();
+
+  // A4 Print for Bulmaca
+  document.getElementById('bmPrintA4').onclick = () => {
+    const rfRows = RESFEBE.slice(0,8).map((r,i)=>`<div style="border:1px solid #cbd5e1;border-radius:8px;padding:8px;text-align:center"><div style="font-size:10px;color:#64748b">Resfebe #${i+1}</div><div style="font-size:18px;font-weight:900;margin:4px 0">${r.clue}</div><div style="font-size:11px;color:#475569">Cevap: ____________</div></div>`).join('');
+    const ansLine = RESFEBE.slice(0,8).map((r,i)=>`${i+1}:${r.ans}`).join(' · ');
+    const w = window.open('','_blank','width=820,height=700');
+    if(!w){ window.print(); return; }
+    w.document.write(`<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>KapsaRota Resfebe &amp; Bulmaca Çalışma Kâğıdı (A4)</title><style>body{font:13px/1.5 system-ui,sans-serif;padding:20px;color:#0f172a}h1{font-size:18px;color:#481332;margin:0 0 6px}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}</style></head><body><h1>KapsaRota · Akıl &amp; Zekâ Bulmaca Kâğıdı (Resfebe + Kelime Avı)</h1><p style="margin:0;color:#475569;font-size:12px">Ad Soyad: _______________________ &nbsp;|&nbsp; Sınıf: ______ &nbsp;|&nbsp; Tarih: ${new Date().toLocaleDateString('tr-TR')}</p><div class="g">${rfRows}</div><p style="margin-top:18px;font-size:11px;color:#64748b;border-top:1px dashed #94a3b8;padding-top:8px"><strong>Cevap Anahtarı:</strong> ${ansLine}</p></body></html>`);
+    w.document.close(); w.focus(); setTimeout(()=>w.print(),250);
+  };
+})();
 </script>
 </head>
 <body>
@@ -80,7 +219,8 @@ main{max-width:1100px;margin:20px auto 54px;padding:0 16px}
   <div class="tabs">
     <button type="button" class="tab-btn active" id="tabChess">♟️ Satranç Atölyesi (Taşlar &amp; 5 Bulmaca)</button>
     <button type="button" class="tab-btn" id="tabCode">💻 Görsel Blok Kodlama (5 Seviye Robot)</button>
-    <button type="button" class="tab-btn" id="tabDikkat">🧠 Akıl &amp; Dikkat Oyunları (Schulte 4×4)</button>
+    <button type="button" class="tab-btn" id="tabDikkat">🧠 Akıl &amp; Dikkat (Schulte 4×4)</button>
+    <button type="button" class="tab-btn" id="tabBulmaca">🧩 Resfebe, Sudoku &amp; Kelime Avı (A4)</button>
   </div>
 
   <!-- SATRANÇ -->
@@ -160,6 +300,62 @@ main{max-width:1100px;margin:20px auto 54px;padding:0 16px}
           <span id="schTime" class="chip">Süre: 0.0 sn</span>
         </div>
         <div id="schMsg" class="msg">1 sayısına tıklayarak başlayın!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESFEBE, SUDOKU & KELİME AVI -->
+  <section id="secBulmaca" class="panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <div class="btn-row" style="margin:0" id="bmSubTabs">
+        <button type="button" class="btn" data-sub="resfebe">🎨 Resfebe Kartları (16 Özgün)</button>
+        <button type="button" class="btn btn-sec" data-sub="sudoku">🔢 Cevaplı Sudoku (4×4 &amp; 6×6)</button>
+        <button type="button" class="btn btn-sec" data-sub="kelime">🔍 Kelime Avı &amp; İşlem</button>
+      </div>
+      <button type="button" class="btn btn-ok" id="bmPrintA4">🖨️ A4 Çalışma Kâğıdı Yazdır</button>
+    </div>
+
+    <!-- SUB 1: RESFEBE -->
+    <div id="bm-resfebe">
+      <p style="margin:0 0 10px;font-size:13px;color:#475569">Görsel, harf ve sayı ipuçlarını birleştirip gizli kelimeyi bulun! Cevabınızı yazıp kontrol edin veya <strong>Cevabı Göster</strong>’e basın.</p>
+      <div id="resfebeGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px"></div>
+    </div>
+
+    <!-- SUB 2: SUDOKU -->
+    <div id="bm-sudoku" class="hidden">
+      <div class="split">
+        <div>
+          <div id="sdkBoard" style="display:grid;gap:4px;max-width:340px;margin:auto;background:#1e293b;padding:8px;border-radius:12px"></div>
+        </div>
+        <div>
+          <strong style="font-size:16px;color:#481332;display:block;margin-bottom:6px">🔢 İnteraktif &amp; Cevaplı Sudoku</strong>
+          <p style="margin:0 0 10px;font-size:13px;color:#475569">Her satır ve sütunda sayılar yalnızca bir kez yer almalıdır. Boş kutulara rakam yazıp kontrol edin:</p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="sdk4Btn">4×4 Sudoku</button>
+            <button type="button" class="btn btn-sec" id="sdk6Btn">6×6 Sudoku</button>
+            <button type="button" class="btn btn-ok" id="sdkCheck">✅ Kontrol Et</button>
+            <button type="button" class="btn btn-sec" id="sdkSolve">👁️ Cevabı Göster</button>
+          </div>
+          <div id="sdkMsg" class="msg">Boş kutuları doldurup Kontrol Et butonuna basın.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB 3: KELİME AVI -->
+    <div id="bm-kelime" class="hidden">
+      <div class="split">
+        <div>
+          <div id="kaGrid" style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;max-width:340px;margin:auto;background:#0f172a;padding:8px;border-radius:12px;user-select:none"></div>
+        </div>
+        <div>
+          <strong style="font-size:16px;color:#481332;display:block;margin-bottom:6px">🔍 8×8 Kelime Avı (Bilim &amp; Okul Teması)</strong>
+          <p style="margin:0 0 8px;font-size:13px;color:#475569">Soldaki tabloda gizlenen <strong>6 kelimeyi</strong> bulup harflerin üzerine tıklayarak işaretleyin (yatay veya dikey):</p>
+          <div id="kaWords" style="margin-bottom:10px"></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sec" id="kaReset">↺ İşaretleri Temizle</button>
+          </div>
+          <div id="kaMsg" class="msg">Harflere tıklayarak kelimeleri boyayın!</div>
+        </div>
       </div>
     </div>
   </section>
