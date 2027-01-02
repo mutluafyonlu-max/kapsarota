@@ -39,6 +39,15 @@ async function verifyFamilyFlow(){
 {
  const src=fs.readFileSync('kr-kocluk-workspace.js','utf8');
  const part=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
+ const priority=new Function('trackOf','same','shifted','dateFmt',part('function familyLog','function familyDue')+part('function dailyPriorities','function drawPriorities')+';return dailyPriorities')(r=>r.track||'LGS',(x,r)=>x.track===r.track,(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10),String);
+ const day='2027-01-04',r1={code:'A',track:'LGS',meetings:[{nextDate:day}],findings:[{track:'LGS',retry:day},{track:'TYT',retry:day}]},r2={code:'B',familyContacts:[{date:'2026-12-29',next:'2027-01-03'}]},r3={code:'C',studio:{LGS:{exams:[{date:day,mode:'LGS',net:40},{date:'2027-01-01',mode:'LGS',net:50},{date:day,mode:'LGS',partial:true,net:70}]}}};
+ const picks=priority([r1,r2,r3],day,[{r:r1,n:2}]);
+ assert.deepEqual(picks.map(x=>x.r.code),['B','A','C']);
+ assert.deepEqual(picks[1].actions.map(x=>x.target),['meeting','late','recall']);
+ assert.equal(picks[1].reviews,1);assert.equal(picks[2].actions[0].index,5);
+ r2.familyContacts[0].closed=true;r1.findings[0].closed=true;r1.meetings[0].nextDate='2027-01-05';r3.studio.LGS.exams[0].net=55;
+ assert.equal(priority([r1,r2,r3],day,[]).length,0);
+ console.log('KR_PRIORITY_OK');
  const {mistakeSlots,impactLines}=new Function('same','str','trackOf','dateFmt','impactEvidence',
  part('const shifted =','let weekStart=')+part('function weekBalance','function balanceCard')+
  part('function mistakeSlots','function mistakeCard')+part('function impactLines','function impactPanel')+';return {mistakeSlots,impactLines}')(
@@ -119,6 +128,18 @@ const server=http.createServer((req,res)=>{
    await visit('rehber-hakkimizda.html');
    assert.equal(await page.locator('link[rel=canonical]').first().getAttribute('href'),'https://www.kapsarota.com/rehber-hakkimizda.html');
    await visit('profesyonel-egitim-koclugu.html');
+   const oldPriority=await page.evaluate(()=>{
+     const key='kr_academic_coaching_v1',old=localStorage.getItem(key);
+     localStorage.setItem(key,JSON.stringify([{id:'test-a',code:'TEST-01',tasks:[],findings:[],meetings:[]},{id:'test-b',code:'TEST-02',track:'LGS',tasks:[],findings:[],meetings:[{date:'2025-01-01',nextDate:'2025-01-02'}]}]));
+     return old;
+   });
+   await visit('profesyonel-egitim-koclugu.html?panel=koc');
+   await page.locator('#kcw-priorities .priorityLine button').click({timeout:5000});
+   assert.equal(await page.locator('#kcw-roster').inputValue(),'test-b');
+   assert.ok(await page.locator('#kcw-meeting').isVisible());
+   await page.evaluate(old=>{const key='kr_academic_coaching_v1';if(old===null)localStorage.removeItem(key);else localStorage.setItem(key,old)},oldPriority);
+   await visit('profesyonel-egitim-koclugu.html');
+   console.log('KR_PRIORITY_UI_OK');
    await page.locator('#kcw-demo').evaluate(n=>n.click());
    await page.getByText('6 haftalık net grafiği ve çalışma düzeni',{exact:true}).first().waitFor({state:'attached'});
    assert.equal(await page.locator('#kcw-track option').count(),6);

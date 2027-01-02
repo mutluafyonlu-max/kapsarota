@@ -31,7 +31,7 @@
       <div class="kcw-actions"><button type="submit" class="kcw-primary">Kodu kaydet</button><button type="button" id="kcw-cancel-student">Vazgeç</button></div>
     </form>
     <p id="kcw-status" role="status"></p>
-    <div id="dash"></div><div id="kcw-empty"><div class="intro"><div><small>YAZILIYA GÖRE PLANLAMA</small><h2>Hangi derse kaç dakika?</h2><p>Notları girin, çalışma saatlerini seçin. Ders sürelerini ve molaları birlikte düzenleyin.</p><button id="tryplan" class="kcw-primary">Örnek haftayı incele →</button></div><section><strong>Örnek · 18 × 10 dk</strong><p>Matematik · 40 <b>110 dk</b></p><meter min="0" max="180" value="110"></meter><p>Türkçe · 80 <b>70 dk</b></p><meter min="0" max="180" value="70"></meter></section></div></div>
+    <section id="kcw-priorities" aria-label="Bugünkü takip" class="kcw-card no-print" hidden></section><div id="dash"></div><div id="kcw-empty"><div class="intro"><div><small>YAZILIYA GÖRE PLANLAMA</small><h2>Hangi derse kaç dakika?</h2><p>Notları girin, çalışma saatlerini seçin. Ders sürelerini ve molaları birlikte düzenleyin.</p><button id="tryplan" class="kcw-primary">Örnek haftayı incele →</button></div><section><strong>Örnek · 18 × 10 dk</strong><p>Matematik · 40 <b>110 dk</b></p><meter min="0" max="180" value="110"></meter><p>Türkçe · 80 <b>70 dk</b></p><meter min="0" max="180" value="70"></meter></section></div></div>
     <div class="kcw-grid" id="kcw-grid" hidden>
       <aside class="kcw-side" id="profile">
         <label>Öğrenci dosyası <select id="kcw-roster"></select></label><details><summary>Sınıf / şube düzenle</summary>
@@ -73,6 +73,7 @@
       localStorage.setItem(KEY, JSON.stringify(records));
       if(localStorage.getItem(KEY)!==JSON.stringify(records))throw Error();
       window.krWritePending=false;
+      queueMicrotask(drawPriorities);
       if(active())window.krPlanSync?.(active().code,active().track||'LGS',false);
       return true;
     }
@@ -102,7 +103,65 @@
   const trackOf=s=>s.track||'LGS';
   const same=(t,s)=>(t.track||s.firstTrack||'LGS')===trackOf(s);
   const sessionPulse=new WeakMap();
+  function dailyPriorities(list,now,late){
+    const pending=new Map(late.map(x=>[x.r,x.n])),rows=[];
+    const valid=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d&&d<=now;
+    for(const r of list){
+      const actions=[],track=trackOf(r),next=r.meetings?.[0]?.nextDate;
+      const add=(reason,tip,label,index,target='')=>actions.push({reason,tip,label,index,target});
+      if(valid(next))add(next===now?'Bugün görüşme':'Görüşme · '+dateFmt(next),'Son hedefi birlikte değerlendirin ve yeni bir tarih seçin.','Görüşmeyi aç',2,'meeting');
+      const contact=familyLog(r).filter(x=>!x.closed&&valid(x.next)).sort((a,b)=>a.next.localeCompare(b.next))[0];
+      if(contact)add('Veli takibi · '+dateFmt(contact.next),'Son iletişim kaydını kontrol edip dönüşü kaydedin.','Veli takibini aç',2,'family-contact');
+      if(pending.has(r))add(pending.get(r)+' görev işaretlenmemiş · 14 gün','Önce öğrenciyle doğrulayın. Gerekirse bir telafi zamanı seçin.','Haftayı aç',0,'late');
+      const reviews=(r.findings||[]).filter(x=>x&&same(x,r)&&!x.closed&&valid(x.retry)).sort((a,b)=>a.retry.localeCompare(b.retry));
+      if(reviews.length)add(reviews.length+' tekrar bekliyor','Önce '+(reviews[0].subject||'ilgili ders')+' için benzer bir soru çözmeyi önerin.','Tekrarı aç',0,'recall');
+      const exams=(r.studio?.[track]?.exams||[]).filter(x=>x&&x.mode&&!x.partial&&Number.isFinite(x.net)&&valid(x.date)&&x.date>=shifted(now,-42)).sort((a,b)=>b.date.localeCompare(a.date));
+      for(const mode of new Set(exams.map(x=>x.mode))){
+        const [last,prev]=exams.filter(x=>x.mode===mode);
+        if(prev&&last.date!==prev.date&&last.date>=shifted(now,-7)&&last.net<prev.net)
+          add(mode.replace('_',' ')+' · '+prev.net.toLocaleString('tr-TR')+' → '+last.net.toLocaleString('tr-TR')+' net','Son iki tam denemede yanlış yapılan konuları karşılaştırın.','Denemeleri aç',5);
+      }
+      if(actions.length)rows.push({r,actions,when:[next,contact?.next].filter(valid).sort()[0]||'9999',n:pending.get(r)||0,reviews:reviews.length});
+    }
+    return rows.sort((a,b)=>a.when.localeCompare(b.when)||b.n-a.n||b.reviews-a.reviews||String(a.r.code).localeCompare(String(b.r.code),'tr',{numeric:true}));
+  }
+  function drawPriorities(){
+    const box=$('priorities');if(!box)return;
+    const role=new URLSearchParams(location.search).get('panel');
+    box.hidden=true;box.replaceChildren();
+    if(current==='demo'||!records.length||(role&&role!=='koc'))return;
+    const now=today(),rows=dailyPriorities(records,now,window.krWeeklyQueue?.(records,now)||[]);
+    box.hidden=false;
+    const head=html('div','','priorityHead');
+    head.append(html('strong','Bugünkü takip · '+rows.length+' öğrenci'),button('Yenile',drawPriorities));
+    box.append(head);
+    if(!rows.length){box.append(html('p','Bugün için takip önerisi yok.'));return}
+    box.append(html('small',dateFmt(now)+' · Önce görüşme ve veli takip tarihleri, sonra eksik görevler, tekrarlar ve net düşüşleri.'));
+    const line=(item,act)=>{
+      const row=html('div','','priorityLine'),info=html('div');
+      info.append(html('strong',[item.r.code,item.r.className].filter(Boolean).join(' · ')),html('b',act.reason),html('span',act.tip));
+      row.append(info,button(act.label,()=>{
+        select(item.r.id);if(act.index)go(act.index);
+        let dest=act.target&&$(act.target);
+        if(act.target==='late')dest=Array.from($('pane').querySelectorAll('details')).find(d=>d.querySelector('summary')?.textContent.startsWith('Telafi planı'));
+        if(dest?.tagName==='DETAILS')dest.open=true;
+        dest=dest||$('pane');dest.tabIndex=-1;dest.focus({preventScroll:true});dest.scrollIntoView({block:'start'});
+      }));return row;
+    };
+    const more=html('details');more.append(html('summary','Diğer öğrenciler ('+(rows.length-3)+')'));
+    rows.forEach((item,i)=>{
+      const parent=i<3?box:more;
+      parent.append(line(item,item.actions[0]));
+      if(item.actions.length>1){
+        const rest=html('details');rest.append(html('summary',item.r.code+' · Diğer nedenler ('+(item.actions.length-1)+')'));
+        for(const act of item.actions.slice(1))rest.append(line(item,act));
+        parent.append(rest);
+      }
+    });
+    if(rows.length>3)box.append(more);
+  }
   function render() {
+    drawPriorities();
     window.KRPro.dashboard(api());
     const s=active(); $('grid').hidden=!s; $('empty').hidden=!!s;
     if(!s) return;
@@ -907,7 +966,7 @@
   function meeting(p,s) {
     familyContact(p,s);
     p.append(html('h3','Görüşme ve karar'),html('p','20 dakikalık akış: gerçekleşmeyi gözden geçirin, engeli belirleyin ve gelecek haftayı öğrenciyle birlikte kararlaştırın.'));
-    const form=document.createElement('form');
+    const form=document.createElement('form');form.id='kcw-meeting';
     form.innerHTML=`<label>① Ne planladık?<textarea name="planned" maxlength="240"></textarea></label>
       <label>② Ne gerçekleşti?<textarea name="realized" maxlength="240"></textarea></label>
       <label>③ Çalışma engeli neydi? (Yalnız akademik gözlem)<textarea name="barrier" maxlength="240"></textarea></label>
@@ -1653,6 +1712,9 @@
     return true;
   };
   window.KRVeliRefresh=()=>{if(!active()&&records.length)select(records[0].id);else render()};
+  window.addEventListener('pageshow',drawPriorities);
+  let priorityDay=today();
+  setInterval(()=>{if(today()!==priorityDay){priorityDay=today();drawPriorities()}},60000);
   if(records.length) select(records[0].id);
   else render();
 })();
