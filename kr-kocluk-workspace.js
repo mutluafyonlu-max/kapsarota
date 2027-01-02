@@ -101,6 +101,7 @@
   }
   const trackOf=s=>s.track||'LGS';
   const same=(t,s)=>(t.track||s.firstTrack||'LGS')===trackOf(s);
+  const sessionPulse=new WeakMap();
   function render() {
     window.KRPro.dashboard(api());
     const s=active(); $('grid').hidden=!s; $('empty').hidden=!!s;
@@ -116,6 +117,15 @@
     roster.append(...[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'tr',{numeric:true})).map(x=>x[1]));
     if (demo) roster.append(new Option('Örnek öğrenci', 'demo'));
     roster.value=current;
+    host.querySelector('#krLateList')?.remove();
+    if(!demo||current!=='demo'){
+      const queue=html('details','','kcw-card');queue.id='krLateList';
+      const now=today(),from=shifted(now,-14);
+      const late=records.map(r=>({r,n:(r.tasks||[]).filter(t=>same(t,r)&&!t.done&&t.date>=from&&t.date<now).length})).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+      queue.append(html('summary','Son 14 gün · Gecikmiş görevi olan '+late.length+' öğrenci'),html('p','Yalnızca tamamlandı işareti eksik görevler listelenir. Durumu öğrenciyle kontrol edin.'));
+      for(const {r,n} of late)queue.append(button(r.code+' · '+n+' görev',()=>select(r.id)));
+      const anchor=$('pane');anchor.before(queue);
+    }
     $('group').value=s.className||'Genel';
     $('track').value=s.track||'LGS';$('track').disabled=false;$('plan').disabled=false;document.getElementById('stName').value=s.code;
     $('demo-label').hidden=current!=='demo';
@@ -427,7 +437,17 @@
     }
     panel.append(html('p','Çubuklar ortadaki sıfırdan başlar. Parantez içindeki sayı tam deneme adedidir. Her sınav kendi ölçeğinde gösterilir.'));
     panel.append(button('Ders bazında deneme gir',()=>go(5)));
-    panel.append(html('h4','Haftalık görüşme · Yanıtlar kaydedilmez'));
+    panel.append(html('h4','Haftalık görüşme · Yanıtlar yalnızca sayfa yenilenene kadar bu oturumda kalır'));
+    const check= sessionPulse.get(s)||new Map();sessionPulse.set(s,check);
+    const key=trackOf(s)+'/'+weekStart;
+    const values=check.get(key)||[0,0,0];
+    const history=html('p');
+    function showPulse(){
+      history.textContent=Array.from({length:6},(_,i)=>{
+        const d=shifted(weekStart,-7*i),v=check.get(trackOf(s)+'/'+d);
+        return v?dateFmt(d)+' · '+['Kaygı','Uyku / mola','Motivasyon'].map((label,j)=>label+' '+(['—','zorlandım','rahat','—'][v[j]])).join(' / '):'';
+      }).filter(Boolean).join(' • ');
+    }
     const choices=[
       ['Sınav öncesi kaygı çalışmayı zorlaştırdı mı?','Bir sonraki denemeyi kısa bölümlere ayırın. Gerekirse okul rehberlik servisiyle görüşün.'],
       ['Uykudan veya molalardan ödün verdin mi?','Geç saatlerdeki bir görevi gündüze taşıyın ve mola süresini birlikte belirleyin.'],
@@ -436,12 +456,25 @@
     for(const [question,tip] of choices){
       const label=html('label',question),sel=html('select'),hint=html('p');
       for(const option of ['Seçiniz','Evet','Hayır','Konuşmak istemiyorum'])sel.add(new Option(option,option));
-      sel.onchange=()=>hint.textContent=sel.selectedIndex===1?tip:'';
+      const j=choices.findIndex(x=>x[0]===question);
+      sel.selectedIndex=values[j];hint.textContent=values[j]===1?tip:'';
+      sel.onchange=()=>{values[j]=sel.selectedIndex;check.set(key,values);showPulse();hint.textContent=sel.selectedIndex===1?tip:''};
       label.append(sel);panel.append(label,hint);
     }
+    showPulse();panel.append(history,button('Bu öğrencinin oturum yanıtlarını temizle',()=>{check.clear();render()}));
     p.append(panel);
     const subjects=s.topicCycles?.[trackOf(s)]?.items;
     if(Array.isArray(subjects)&&subjects.length){
+      const targets=subjects.map(item=>{
+        const rows=(Array.isArray(item.history)?item.history:[]).filter(x=>x?.date>=shifted(weekStart,-35)&&x.date<=shifted(weekStart,6)&&x.date<=today()&&Number.isFinite(x.ok)&&x.ok>=0&&x.ok<=x.total&&x.total>0);
+        const n=rows.reduce((a,b)=>a+Number(b.total),0),ok=rows.reduce((a,b)=>a+b.ok,0);
+        return {name:item.name,n,ok,rate:n?ok/n:1};
+      }).filter(x=>x.n>=5&&x.rate<0.8).sort((a,b)=>a.rate-b.rate).slice(0,2);
+      if(targets.length){
+        const plan=html('section','','kcw-card');plan.append(html('h4','Öncelikli tekrar · Son 6 hafta'),html('p','En az 5 soru ve %80 altında doğruluk. Her çalışma için ayrı bir gün seçebilirsin.'));
+        for(const x of targets)plan.append(html('strong',x.name+' · '+x.ok+'/'+x.n+' doğru'),html('p','25 dakika · 5 dakika örnek inceleyip 15 dakika benzer sorular çözebilirsin. Son 5 dakikada hatanın nedenini yazabilirsin.'));
+        p.append(plan)
+      }
       const group=html('details','','kcw-card');
       group.append(html('summary','Konu bazında ilerleme · 6 hafta'),html('p','Kayıtlı ölçümlerden haftalık doğru yanıt oranı hesaplanır. Soru sayısı ve zorluk değişebilir.'));
       for(const item of subjects){

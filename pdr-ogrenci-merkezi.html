@@ -580,7 +580,8 @@
 <article id="pdrAnonKpis"></article><article id="pdrMudahaleOzet"></article><article id="pdrTakvimList"></article></div>
 <h3 style="margin-top:22px">Şubelere göre güncel risk dağılımı</h3>
 <p>Ay seçiminden bağımsızdır. Beşten az profili olan gruplar gizlenir. Grafik yalnızca ekranda gösterilir.</p>
-<div id="repBars"></div></section>
+<div id="repBars"></div>
+<details style="padding:16px;background:#f3f7fa;border-radius:14px"><summary>Okul ve şube ihtiyaç haritası</summary><p>Her öğrenci bir alanda bir kez sayılır. Alanlar örtüşebilir. Beşten küçük sayılar gösterilmez.</p><div id="needsMap"></div><button id="briefOpen">Yönetici özetini aç</button></details></section>
 
 </main>
 
@@ -1272,6 +1273,7 @@ function periodStats(rows,month,today){
 }
 function renderPdrReport(){
  const status=$('repStatus'),printBtn=$('pdrRepPrint'),bars=$('repBars'),scope=$('pdrScope'),period=$('pdrPeriod');
+ $('needsMap').replaceChildren();$('briefOpen').disabled=true;$('briefOpen').onclick=null;
  printBtn.disabled=true;printBtn.onclick=null;
  for(const id of ['pdrAnonKpis','pdrMudahaleOzet','pdrTakvimList','repBars'])$(id).replaceChildren();
  try{
@@ -1309,6 +1311,28 @@ function renderPdrReport(){
  row.append(bar);bars.append(row);
  }
  if(!bars.childElementCount)bars.textContent='Gösterime uygun şube yok.';
+ const summary=[];
+ function needs(name,list){
+ if(list.length<5)return;
+ const line=document.createElement('p');
+ const counts=[['Devam',/devamsız|okula devam/i],['Akademik destek',/akademik|başarısız|ders başar/i],['Akran ilişkileri',/akran|zorbal|arkadaş/i],['Ekonomik destek',/maddi|ekonomik/i]].map(([label,rx])=>[label,list.filter(st=>Array.isArray(st.riskFactors)&&st.riskFactors.some(x=>rx.test(String(x).toLocaleLowerCase('tr')))).length]).filter(x=>x[1]>=5);
+ line.textContent=name+' · '+(counts.map(([k,v])=>k+' '+v).join(' / ')||'Gösterim eşiğini geçen alan yok.');
+ $('needsMap').append(line);return line.textContent;
+ }
+ if(!scope.value)for(const n of names)needs(n,rows.filter(x=>(x.className||'Şubesiz')===n));
+ if(rows.length>=5){
+ summary.push(needs(scope.value?'Seçili şube':'Açık listenin tamamı',rows));
+ const mask=n=>n>=5?n:'—';
+ summary.push('Görüşülen öğrenci · '+mask(people),'Görüşme · '+(people>=5?visits:'—'),'Başlayan plan · '+mask(plans));
+ $('briefOpen').disabled=false;
+ $('briefOpen').onclick=()=>{
+ const w=window.open('','_blank');if(!w){status.textContent='Özeti açmak için açılır pencereye izin verin.';return}
+ w.opener=null;const d=w.document;d.title='KapsaRota · Yönetici özeti';
+ d.body.style.cssText='max-width:680px;margin:6vh auto;padding:18px;color:#16344a;font:18px/1.6 system-ui';
+ for(const [i,t] of ['Rehberlik faaliyetleri · '+month,...summary,'İhtiyaç alanları güncel işaretlerden hesaplanır. Çizgi, gösterim eşiğinin altındaki değerleri belirtir.'].entries()){
+ const el=d.createElement(i?'p':'h2');el.textContent=t;d.body.append(el)}
+ };
+ }else $('needsMap').textContent='Özet için en az beş profil gerekir.';
  printBtn.disabled=!rows.length;
  printBtn.onclick=()=>{
  const w=window.open('','_blank');if(!w){status.textContent='Yazdırmak için açılır pencereye izin verin.';return}

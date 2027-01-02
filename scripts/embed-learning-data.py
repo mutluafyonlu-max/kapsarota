@@ -52,3 +52,26 @@ if shelf.exists():
                 new=re.sub(r'(<meta\b[^>]*charset[^>]*>)',lambda m:m[1]+css,new,count=1,flags=re.I)
         if new!=old:
             page.write_text(new,encoding='utf8')
+
+# Public catalogue navigation, generated from the maintained PDR template.
+if shelf.exists():
+    template=(root/'pdr-ogrenci-merkezi.html').read_text(encoding='utf8')
+    shared=re.search(r'<header id="kr-mainbar".*?</header>',template,re.S).group()
+    shared=shared.replace(' aria-current="location"','').replace('<header ','<div ',1).replace('</header>','</div>')
+    published={name for name in pages if (root/name).is_file()}
+    print('KR_CATALOG',len(published))
+    added=0
+    for name in sorted(published):
+        page=root/name
+        html=page.read_text(encoding='utf8')
+        if 'id="kr-mainbar"' in html or 'http-equiv="refresh"' in html.lower():
+            continue
+        body=re.search(r'<body\b[^>]*>',html,re.I)
+        if not body: continue
+        assets='<link rel="stylesheet" href="kr-mainbar.css?v=3"><script defer src="kr-mainbar.js?v=1"></script>'
+        html=html[:body.end()]+assets+shared+html[body.end():]
+        page.write_text(html,encoding='utf8')
+        added+=1
+    print('KR_NAV_ADDED',added)
+    home=root/'index.html'
+    home.write_text(home.read_text(encoding='utf8').replace('Tüm 170+ aracı gör','Kataloğu aç · '+str(len(published))+' sayfa'),encoding='utf8')

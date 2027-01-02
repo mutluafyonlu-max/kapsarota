@@ -32,3 +32,7 @@ body nav.roles.kr-roles a{display:flex;justify-content:center;align-items:center
 }
 @media(max-width:420px){#kr-mainbar .kr-mark{font-size:16px;gap:5px}#kr-mainbar .kr-mark img{width:28px;height:28px}#kr-mainbar .kr-inner{padding:8px}#kr-mainbar summary,#kr-mainbar .kr-access{padding:7px;font-size:12px}body nav.roles.kr-roles a{padding:8px 11px}}
 @media print{#kr-mainbar,.kr-extras,.kr-roles{display:none!important}}
+#kr-mainbar{font: 500 15px/1.45 system-ui,sans-serif;isolation:isolate}
+#kr-mainbar :is(summary,.kr-access,.kr-pop a){box-sizing:border-box;min-height:44px;align-content:center}
+#kr-mainbar :focus-visible{outline:3px solid #16766a;outline-offset:2px}
+@media(max-width:680px){body:has(#kr-mainbar) :is(.kcw-card,.guide-tools>article,#krPdrKurumsalRapor article){border-radius:14px;padding:14px;min-width:0;overflow-wrap:anywhere;line-height:1.55}#kr-mainbar .kr-pop{overflow-y:auto}}
