@@ -100,7 +100,12 @@
       th,td{color:#000!important;border-color:#cbd5e1!important}
     }
   #krAgain{margin:16px 0;padding:14px;border:1px solid #94a3b8;border-radius:16px;background:#f8fafc;color:#172554;text-align:left;overflow-wrap:anywhere}#krAgain p{color:#334155}#krAgain button{background:white;color:#1e3a8a;border:1px solid #94a3b8;border-radius:10px;padding:10px;margin:3px;min-height:44px;cursor:pointer;font:inherit;max-width:100%}#krAgain button:disabled{opacity:1}#krAgain .kr-good{background:#dcfce7;border-color:#15803d}#krAgain .kr-miss{background:#ffe4e6;border-color:#be123c}#krAgain .kr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr));gap:6px}#krAgain summary{cursor:pointer;padding:12px 0}#krAgain .kr-stage{overflow:auto;text-align:center;background:white;padding:6px}#krAgain svg{max-width:100%;height:auto}#krAgain .kr-grid span{display:block}#krAgain .kr-nav{max-height:145px;overflow:auto}@media print{#krAgain{display:none!important}}</style>
-</head>
+<style>.wrap .hero.no-print{padding:14px 18px;margin-bottom:12px}.wrap .hero.no-print h1{font-size:clamp(23px,4vw,32px);margin:6px 0}.wrap .hero.no-print .sub{margin:4px 0;line-height:1.4}#setup-card .gbtn{min-height:44px;padding:9px 4px;overflow-wrap:anywhere}#setup-card .grid2{gap:10px}#setup-card #btn-start{min-height:48px}@media(max-width:640px){#setup-card .grid2{grid-template-columns:1fr}#setup-card .grid2:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}#setup-card :is(input,select){min-width:0;max-width:100%}#btn-start{width:100%}}</style><style>
+.krCompact{box-sizing:border-box;min-width:0;margin:8px 0;background:transparent;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;padding:0 12px;color:inherit;text-align:left}
+.krCompact>summary{cursor:pointer;font:600 15px/1.4 system-ui;min-height:44px;padding:11px 0;box-sizing:border-box;overflow-wrap:anywhere}
+.krCompact[open]{padding-bottom:10px}.krCompact>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{.krCompact.no-print{display:none!important}}
+</style></head>
 <body>
   <header class="topbar no-print">
     <a class="brand" href="index.html">🚀 KapsaRota <span style="color:#38bdf8;font-weight:600;font-size:.88rem">BİLSEM Türkiye Geneli</span></a>
@@ -114,7 +119,7 @@
   <main class="wrap">
     <section class="hero no-print">
       <div class="badge"><span class="dot"></span> KAPSAROTA · BAĞIMSIZ ALIŞTIRMA</div>
-      <h1>🏆 Türkiye Geneli Online BİLSEM Denemesi</h1><p class="sub">Küp açınımlarını katla, şekil şifrelerini çöz. Denemeden sonra yanlış ve boş soruları görselleriyle yeniden çözebilir, her soru türü için ipucu alabilirsin.</p><p class="sub">KapsaRota’nın hazırladığı bir alıştırmadır. Sonuçlar MEB değerlendirmesi veya Türkiye genelindeki tüm öğrencilerin sıralaması olarak yorumlanamaz.</p>
+      <h1>BİLSEM denemesi</h1><p class="sub">1–3. sınıflar · Sesli sorular ve PDF karne</p><p class="sub">Bu alıştırma MEB sınavı değildir. Sıralama yalnızca katılanları kapsar.</p><details class="krCompact no-print"><summary>Soru türleri ve yayın bilgileri</summary><p class="sub">Küp açınımlarını katla, şekil şifrelerini çöz. Denemeden sonra yanlış ve boş soruları görselleriyle yeniden çözebilir, her soru türü için ipucu alabilirsin.</p>
       <p class="sub">1., 2. ve 3. sınıflar için çok katmanlı <strong>Raven Matrisleri, Parça-Bütün, 3D Küp Yığınları, Izgara Hafıza, Kod Çözme ve Analoji</strong> sorularından oluşan 25, 40 veya 60 soruluk pratik deneme! Sesli soru okuma, soru haritası, sınav sonu <strong>soru-soru çözüm inceleme</strong>, anlık Türkiye sıralaması ve A4 PDF karne.</p>
       <div class="meta-row">
         <div class="meta-box"><small>📅 İlk yayın</small><strong>20 Aralık 2026 Pazar · 19:30</strong></div>
@@ -122,11 +127,11 @@
         <div class="meta-box"><small>🧩 Geniş Soru Havuzu</small><strong>22 Beceri · 25 / 40 / 60 Soru (KapsaRota Pratiği)</strong></div>
         <div class="meta-box"><small>📄 Çıktı &amp; Ücret</small><strong>%100 Ücretsiz · PDF Karne</strong></div>
       </div>
-    </section>
+    </details></section>
 
     <!-- SETUP -->
     <section id="setup-card" class="card">
-      <h2 style="margin-top:0">1. Katılım Bilgileri (Üyeliksiz)</h2>
+      <h2 style="margin-top:0">Denemeni seç</h2>
       <div class="grid2">
         <div>
           <label for="tg-nick">Otomatik rumuzun</label>
@@ -139,7 +144,7 @@
       </div>
       <div class="grid2" style="margin-top:14px">
         <div>
-          <label>Sınıf Düzeyi (Zorluk ve Türkiye sıralaması sınıfa göre ayrılır)</label>
+          <label>Sınıfın</label>
           <div class="grade-row">
             <button type="button" class="gbtn active" data-g="1">1. Sınıf</button>
             <button type="button" class="gbtn" data-g="2">2. Sınıf</button>
@@ -147,30 +152,28 @@
           </div>
         </div>
         <div>
-          <label>Sınav Uzunluğu (KapsaRota Pratiği · 22 Beceri)</label>
+          <label>Soru sayısı ve süre</label>
           <div class="grade-row" style="grid-template-columns:repeat(3,1fr)">
             <button type="button" class="gbtn" data-qcnt="25">25 Soru · 25 Dk</button>
             <button type="button" class="gbtn" data-qcnt="40">40 Soru · 40 Dk</button>
-            <button type="button" class="gbtn active" data-qcnt="60">60 Soru · 60 Dk (KapsaRota Pratiği)</button>
+            <button type="button" class="gbtn active" data-qcnt="60">60 Soru · 60 Dk</button>
           </div>
         </div>
         <div>
           <label>Zorluk Düzeyi</label>
           <div class="grade-row" style="grid-template-columns:repeat(3,1fr)">
             <button type="button" class="gbtn" data-diff="kolay">🟢 Kolay</button>
-            <button type="button" class="gbtn active" data-diff="karma">🟡 KapsaRota Pratiği (Dengeli)</button>
+            <button type="button" class="gbtn active" data-diff="karma">🟡 Dengeli</button>
             <button type="button" class="gbtn" data-diff="zor">🔴 Zor</button>
           </div>
         </div>
       </div>
       <label><input type="checkbox" id="practiceOnly" style="width:auto"> Yeni sorularla alıştırma yap (sıralamaya gönderme)</label>
-<div class="kvkk">Haftalık denemede aynı sınıf, soru sayısı ve zorluk için sorular pazartesi yenilenir. Her gönderim ayrı sayılır. Rumuzun, ilin ve sonucun listede görünebilir.<br>
-        <strong>KapsaRota Pratiği Kuralları:</strong> Seçtiğiniz uzunluğa göre <strong>25, 40 veya 60 soru (pratik uzunluğu)</strong> sunulur. Şıkkı işaretledikten sonra <strong>Sonraki Soru</strong> ile ilerleyin; klavyede <strong>A/B/C/D</strong> ve <strong>← / →</strong> tuşlarını da kullanabilirsiniz. 1. sınıflar için her soruda <strong>🔊 Soruyu Dinle</strong> desteği vardır.
-      </div>
+<div class="kvkk">Sıralamaya katılırsan rumuzun, ilin ve sonucun görünebilir. Her gönderim ayrı sayılır.</div>
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
         <button id="btn-start" class="btn btn-gold" type="button">🚀 Denemeyi Başlat</button>
         <button id="btn-board-open" class="btn btn-ghost" type="button">📊 Canlı Türkiye Sıralamasını Gör</button>
-      </div>
+      </div><details class="krCompact no-print"><summary>Nasıl çözülür?</summary><p>Haftalık sorular pazartesi yenilenir. Cevabını seçip “Sonraki Soru”ya dokun. Klavyede A/B/C/D ve ok tuşlarını kullanabilirsin. 1. sınıfta “Soruyu Dinle” ile soruyu dinleyebilirsin.</p></details>
     </section>
 
     <!-- REAL TABLET EXAM -->

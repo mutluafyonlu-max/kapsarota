@@ -368,6 +368,23 @@ with zipfile.ZipFile(sys.argv[1]) as z:
            return [document.documentElement.scrollWidth, outside.slice(0,5).map(x=>x.tagName+'#'+x.id+'.'+String(x.className).slice(0,30)),Array.from(document.querySelectorAll('button,select')).filter(x=>x.offsetHeight>0&&x.offsetHeight<32).length];
          });
          console.log('KR_VIEW',path,width,JSON.stringify(stats));
+         const start={'bilsem-turkiye-geneli.html':'#btn-start','bursluluk-turkiye-geneli.html':'#btnStart'}[path];
+         if(start){
+           const btn=p.locator(start);
+           assert.ok(await btn.isVisible());
+           console.log('KR_START_TOP',path,width,await btn.evaluate(el=>el.getBoundingClientRect().top+scrollY));
+         }
+         if(['bilsem-turkiye-geneli.html','bursluluk-turkiye-geneli.html','pdr-ogrenci-merkezi.html','otomatik-bep-olusturucu.html'].includes(path)){
+           const folds=p.locator('details.krCompact');
+           assert.ok(await folds.count()>0);
+           for(const fold of await folds.all()){
+             const toggle=fold.locator(':scope > summary');
+             await toggle.evaluate(el=>el.click());
+             assert.ok(await fold.evaluate(el=>el.open));
+             await toggle.evaluate(el=>el.click());
+             assert.ok(!await fold.evaluate(el=>el.open));
+           }
+         }
          if(path==='pdr-ogrenci-merkezi.html'){
            await p.waitForFunction(()=>document.querySelector('#pdrAnonKpis h3')?.textContent==='Görüşmeler',null,{timeout:6000});
            assert.ok(await p.locator('#pdrPeriod').inputValue());

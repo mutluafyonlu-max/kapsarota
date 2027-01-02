@@ -378,12 +378,17 @@
 
 <script defer src="kr-auto-sync.js?v=2"></script><link rel="stylesheet" href="kr-kurumsal-tema.css">
 <link rel="stylesheet" href="kr-mainbar.css?v=1"><script defer src="kr-mainbar.js?v=1"></script>
-</head>
+<style>
+.krCompact{box-sizing:border-box;min-width:0;margin:8px 0;background:transparent;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;padding:0 12px;color:inherit;text-align:left}
+.krCompact>summary{cursor:pointer;font:600 15px/1.4 system-ui;min-height:44px;padding:11px 0;box-sizing:border-box;overflow-wrap:anywhere}
+.krCompact[open]{padding-bottom:10px}.krCompact>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{.krCompact.no-print{display:none!important}}
+</style></head>
 <body>
   <header id="kr-mainbar" class="no-print"><div class="kr-inner" role="navigation" aria-label="Ana menü"><a class="kr-mark" href="/"><img src="logo.png" width="36" height="36" alt="">KapsaRota</a><div class="kr-sections"><a href="bep-ve-ozel-egitim.html">Özel Eğitim</a><a href="rehberlik-ve-tedbir.html" aria-current="location">Rehberlik</a><a href="sinav-ve-kocluk.html">Sınav ve Koçluk</a><a href="rehberler.html">Kaynaklar</a></div><details><summary>Menü</summary><div class="kr-pop"><div class="kr-mobile"><a href="bep-ve-ozel-egitim.html">Özel Eğitim</a><a href="rehberlik-ve-tedbir.html" aria-current="location">Rehberlik</a><a href="sinav-ve-kocluk.html">Sınav ve Koçluk</a><a href="rehberler.html">Kaynaklar</a></div><a href="panel.html#ogrenci-merkezi">Üye Paneli · Öğrenci Merkezi</a><a href="ogrenci-arsivi.html">Şifreli Arşiv</a><a href="risk-haritasi.html">Risk Haritası</a><a href="otomatik-bep-olusturucu.html">BEP &amp; ZEP</a><a href="profesyonel-egitim-koclugu.html">Koçluk</a><a href="site-haritasi.html">Site Haritası</a><a href="rehber-hakkimizda.html">Hakkımızda ve iletişim</a></div></details><a class="kr-access" href="panel.html">Üye girişi</a></div></header>
-<section id="kr360HizliKopru" style="max-width:1200px;margin:12px auto 16px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#fdf4f8,#fff);border:1.5px solid #e4c5d7;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="max-width:1200px;margin:auto;padding:0 12px;color:#562041"><details class="krCompact no-print"><summary>ORGM formları, görüşme çizelgesi ve saha araçları</summary><section id="kr360HizliKopru" style="max-width:1200px;margin:12px auto 16px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,#fdf4f8,#fff);border:1.5px solid #e4c5d7;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
   <div style="font-size:13.2px;color:#481332">
-    <strong>⚡ 360° PDR Hızlı Evrak &amp; Saha Köprüsü:</strong> Tek tıkla resmî ORGM ek formlarını (Word uyumlu) indirin veya ilgili PDR/Koçluk araçlarına geçin.
+    Word uyumlu formlar
   </div>
   <div style="display:flex;gap:7px;flex-wrap:wrap">
     <button type="button" id="btnOrgmVeli" style="padding:7px 11px;border-radius:9px;border:1px solid #781c50;background:#781c50;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer">📄 ORGM Veli Formu (Word uyumlu)</button>
@@ -392,17 +397,17 @@
     <a href="pdr-kriz-gozlem-pano-merkezi.html" style="padding:7px 11px;border-radius:9px;background:#be123c;color:#fff;font-weight:700;font-size:12.5px;text-decoration:none">🚨 Kriz, Gözlem &amp; Pano →</a>
     <a href="egitim-koclugu-analiz-ve-evrak-merkezi.html" style="padding:7px 11px;border-radius:9px;background:#1d4ed8;color:#fff;font-weight:700;font-size:12.5px;text-decoration:none">📊 4’lü Hata Analizi →</a>
   </div>
-</section>
+</section></details></div>
 
 
 
   <main class="wrap">
     <section class="hero">
       <div style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.9;">KapsaRota · 360° Okul PDR &amp; Koçluk Yönetim Merkezi</div>
-      <h1>360° öğrenci takibi</h1><p>Öğrenci dosyasını açın, gözlem ve takip kararlarını kaydedin. Akademik sonuçlarla haftalık çalışma planı hazırlayın.</p>
+      <h1>360° öğrenci takibi</h1><p>Öğrenci dosyasını açın, görüşmeleri ve takip kararlarını kaydedin.</p>
 <div class="kr-paths no-print"><a href="rehberlik-ogrenci-takip-programi.html">Öğrenci takibi nasıl yapılır?</a></div>
 
-      <nav style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn sm" href="#ogrenci-listesi">Öğrenci listesi</a><a class="btn sm" href="#risk-izleme">İzlem listesi</a><a class="btn sm" href="rehber-pdr-dokumanlari.html#kriz-akisi">Acil durum adımları</a></nav>
+      <nav style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn sm" href="#krDesk">Bugünkü işlerim</a><a class="btn sm" href="#ogrenci-listesi">Öğrenci listesi</a><a class="btn sm" href="#risk-izleme">İzlem listesi</a><a class="btn sm" href="rehber-pdr-dokumanlari.html#kriz-akisi">Acil durum adımları</a></nav>
     </section>
 
     <div class="kvkk-bar">

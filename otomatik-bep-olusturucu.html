@@ -93,7 +93,12 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
  .score-btns { flex-wrap:wrap }
 }
 </style><style>@media(min-width:901px){header nav[aria-label="Ana menü"]{flex-wrap:wrap;gap:clamp(8px,1.5vw,22px)}}@media(max-width:900px){header nav[aria-label="Ana menü"]{flex-wrap:wrap}}</style><script defer src="kr-auto-sync.js?v=2"></script><script defer src="kr-shelf.js?v=1"></script><link rel="stylesheet" href="kr-mainbar.css?v=1"><script defer src="kr-mainbar.js?v=1"></script>
-</head>
+<style>
+.krCompact{box-sizing:border-box;min-width:0;margin:8px 0;background:transparent;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;padding:0 12px;color:inherit;text-align:left}
+.krCompact>summary{cursor:pointer;font:600 15px/1.4 system-ui;min-height:44px;padding:11px 0;box-sizing:border-box;overflow-wrap:anywhere}
+.krCompact[open]{padding-bottom:10px}.krCompact>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{.krCompact.no-print{display:none!important}}
+</style></head>
 <body>
 <!-- KR_STATIC_BANK -->
 <noscript><section style="max-width:65rem;margin:auto;padding:16px"><h2>5. sınıf dersleri ve örnek hedefler</h2><p>Diğer sınıfları seçmek, ölçüm girmek ve belge hazırlamak için JavaScript’i açın.</p><ul><li><strong>Türkçe</strong> · 120–140 kelimelik metni noktalama vurgusuyla akıcı okuma</li><li><strong>Matematik</strong> · Çok basamaklı doğal sayılar ve dört işlem</li><li><strong>Fen Bilimleri</strong> · Güneş, Dünya ve Ay'ın temel özellikleri ve Ay'ın evreleri</li><li><strong>Sosyal Bilgiler</strong> · Gruplar, roller ve hak-sorumluluk dengesi</li><li><strong>İngilizce</strong> · Kısa diyalogda zaman, yer ve kişi bilgisini yakalama</li><li><strong>Din Kültürü ve Ahlak Bilgisi</strong> · Ünitedeki temel dinî ve ahlaki kavramları tanıma</li><li><strong>Bağımsız Çalışma ve Görev Takibi</strong> · Ortaokul haftalık branş ders programını okuyup 6 farklı dersin aracını hazırlama</li><li><strong>Sosyal-Duygusal Öğrenme (SDB)</strong> · Yeni öğretmen ve sınıf ortamına uyum için 3 destek kaynağını belirleme</li><li><strong>ZEP · Zenginleştirme ve Proje</strong> · Test edilebilir bilimsel soru ve hipotez kurma</li><li><strong>Görsel Sanatlar</strong> · Oran, perspektif veya renk uyumunu çalışmada uygulama</li><li><strong>Müzik</strong> · Temel ölçü ve ritim kalıplarını seslendirme</li><li><strong>Beden Eğitimi ve Spor</strong> · Kendi düzeyine uygun ısınma ve esnetme rutini</li><li><strong>Bilişim Teknolojileri ve Yazılım</strong> · Temel donanım/yazılım ve dosya klasör düzeni</li><li><strong>Seçmeli · Zekâ Oyunları</strong> · Sudoku (4×4 / 6×6) ve basit mantık bulmacası çözme</li><li><strong>Seçmeli · Medya Okuryazarlığı</strong> · Geleneksel ve dijital medya araçlarını sınıflandırma</li></ul></section></noscript>
@@ -113,8 +118,8 @@ label.field select,label.field input{width:100%;min-width:0;max-width:100%;paddi
   <div class="hero no-print">
     <div class="eyebrow">KapsaRota · 2026–2027 · Özel eğitim</div>
     <h1>Ücretsiz BEP ve ZEP hazırlama programı</h1>
-    <p>Sınıfı, dersi ve destek ihtiyacını seçin. Gözlemlediğiniz becerileri puanlayın, hedefleri belirleyin ve planı Word ya da PDF olarak alın. TYMM kapsamı sınıf düzeyini gösterir. Hazırlık sınıfı için ayrı beceri havuzu bulunmuyor.</p>
-<div class="kr-paths no-print"><a href="bep-performans-degerlendirme.html">Başlangıç performansını belirle</a> <a href="bep-dosyasi-ornekleri.html#uygulama-ornekleri">Ölçülebilir BEP hedef örnekleri</a> <a href="bep-hazirlama-programi.html">Uzun ve kısa dönemli amaç yaz</a></div>
+    <p>Becerileri puanlayın, hedefleri seçin ve planı Word veya PDF olarak alın. TYMM kapsamı sınıf düzeyini gösterir. Hazırlık sınıfı için ayrı beceri havuzu bulunmuyor.</p>
+<details class="krCompact no-print"><summary>BEP rehberleri ve hedef örnekleri</summary><div class="kr-paths no-print"><a href="bep-performans-degerlendirme.html">Başlangıç performansını belirle</a> <a href="bep-dosyasi-ornekleri.html#uygulama-ornekleri">Ölçülebilir BEP hedef örnekleri</a> <a href="bep-hazirlama-programi.html">Uzun ve kısa dönemli amaç yaz</a></div></details>
 
     <div class="actions"><a class="btn" href="#bepBasla">Plan hazırlamaya başla</a><a class="btn" href="kaba-degerlendirme-ve-bop.html">Önce kaba değerlendirme yap</a></div>
     <div class="hero-badges">
@@ -1025,7 +1030,7 @@ const examples=[["BEP","Okul öncesi","Renk ve biçim","Nesneleri değişen kura
 <script src="kr-docx.js" defer></script>
 <script src="kr-xlsx.js" defer></script>
 <script defer src="kr-pwa.js"></script><script defer src="kr-bep-pro-ekler.js?v=20261230-privacy"></script>
-<script defer src="kr-bep-tek-dosya.js"></script>
+<script defer src="kr-bep-tek-dosya.js?v=compact1"></script>
   <script defer src="kr-bep-kalite-ve-karne.js?v=20261230-quality"></script>
   <script defer src="kr-cro-kopru.js?v=20261228c"></script>
 <script>

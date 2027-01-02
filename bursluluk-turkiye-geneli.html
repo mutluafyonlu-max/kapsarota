@@ -86,7 +86,12 @@
  #resultCard table{font-size:12px}#resultCard td,#resultCard th{padding:4px}
  .q-card svg{max-width:100%;height:auto}
 }
-</style><script defer src="kr-auto-sync.js?v=2"></script></head>
+</style><script defer src="kr-auto-sync.js?v=2"></script><style>#setupCard .btn-row button{min-height:46px;white-space:normal}#setupCard h2{margin-top:0}#setupCard .grid select{max-width:100%;min-width:0}@media(max-width:560px){#setupCard .grid>div{min-width:0}#setupCard .btn-row button{width:100%}}</style><style>
+.krCompact{box-sizing:border-box;min-width:0;margin:8px 0;background:transparent;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;padding:0 12px;color:inherit;text-align:left}
+.krCompact>summary{cursor:pointer;font:600 15px/1.4 system-ui;min-height:44px;padding:11px 0;box-sizing:border-box;overflow-wrap:anywhere}
+.krCompact[open]{padding-bottom:10px}.krCompact>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{.krCompact.no-print{display:none!important}}
+</style></head>
 <body>
   <header>
     <a href="index.html">🏆 KapsaRota · Bursluluk (İOKBS) Hazırlık Denemesi</a>
@@ -101,10 +106,10 @@
     <section class="hero">
       <span class="badge">İOKBS HAZIRLIK · BİREYSEL ÇALIŞMA</span>
       <h1>Bursluluk (İOKBS) Hazırlık Denemesi</h1>
-      <p>20 soru için 25, 80 soru için 100 dakikan var. Takıldığın soruyu “Tekrar bak” ile işaretle. Süre dolunca karnen otomatik hazırlanır. Bu çalışma resmî sınav değildir.</p>
+      <p>Takıldığın soruyu “Tekrar bak” ile işaretle. Süre dolunca karnen otomatik hazırlanır. Bu çalışma resmî sınav değildir.</p>
     </section>
 
-    <section class="card" id="setupCard"><p>Günlük yaşamdan çok aşamalı problemleri çöz, fen deneylerini yorumla. Denemeden sonra yanlış ve boş sorularına tekrar dönebilirsin. Matematikte ikinci yanıtının ardından çözüm adımlarını görebilirsin.</p>
+    <section class="card" id="setupCard">
       <h2>Denemeni seç</h2>
       <div class="grid">
         <div>
@@ -139,8 +144,8 @@
       </div>
       <div class="btn-row">
         <button type="button" class="btn primary" id="btnStart">🚀 Denemeyi Başlat</button>
-        <button type="button" class="btn" id="btnPreviewWord">📥 Seçili Sınıfın 80 Soruluk Word Uyumlu Kitapçığını İndir</button>
-      </div>
+        <button type="button" class="btn" id="btnPreviewWord">80 soruluk kitapçığı indir (Word)</button>
+      </div><details class="krCompact no-print"><summary>Soru türleri ve çözüm desteği</summary><p>Günlük yaşamdan çok aşamalı problemleri çöz, fen deneylerini yorumla. Denemeden sonra yanlış ve boş sorularına tekrar dönebilirsin. Matematikte ikinci yanıtının ardından çözüm adımlarını görebilirsin.</p></details>
       <section id="dailyPlan" class="krStudy"></section>
       <section class="krStudy" aria-labelledby="miniTitle">
         <h2 id="miniTitle">Eksik konulardan mini deneme</h2>

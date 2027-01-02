@@ -167,6 +167,7 @@
         '<div id="krTekDosyaMsg" style="font-size:12px;color:#166534;margin-bottom:6px;"></div>';
     }
 
+    if (isBepMain) bridgeHtml = '<details class="krCompact no-print"><summary>Öğrenci dosyası · Hedefleri aktar ve belgelere geç</summary>' + bridgeHtml + '</details>';
     bar.innerHTML = bridgeHtml +
       '<div id="krLintBox" style="padding:8px 10px;border-radius:9px;background:#fcfafc;border:1px solid #ece3ea;font-size:12.5px;color:#3d2b3f;"></div>';
 
