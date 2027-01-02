@@ -39,6 +39,22 @@ async function verifyFamilyFlow(){
 {
  const src=fs.readFileSync('kr-kocluk-workspace.js','utf8');
  const part=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
+ {
+ const map=new Map(),win={},store={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+ const source=fs.readFileSync('kr-follow-counts.js','utf8');
+ const loadCounts=()=>{new Function('window','localStorage',source)(win,store);return win.krFollowCounts};
+ let cache=loadCounts();
+ cache.write('teacherA','family',3,1,true);cache.write('teacherA','practice',5,8);
+ cache=loadCounts();
+ assert.equal(cache.read('teacherB','family'),null);
+ assert.equal(cache.read('teacherA','practice').extra,8);
+ assert.equal(cache.read('teacherA','family').partial,true);
+ assert.deepEqual(Object.keys(cache.read('teacherA','family')),['time','total','extra','partial']);
+ for(const [key,val] of map)if(key.endsWith('.family'))map.set(key,JSON.stringify({...JSON.parse(val),time:Date.now()-604800001}));
+ assert.equal(cache.read('teacherA','family'),null);
+ cache.clear('teacherA');assert.equal(map.size,0);
+ console.log('KR_FOLLOW_COUNTS_OK');
+ }
  const priority=new Function('trackOf','same','shifted','dateFmt',part('function familyLog','function familyDue')+part('function dailyPriorities','function drawPriorities')+';return dailyPriorities')(r=>r.track||'LGS',(x,r)=>x.track===r.track,(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10),String);
  const day='2027-01-04',r1={code:'A',track:'LGS',meetings:[{nextDate:day}],findings:[{track:'LGS',retry:day},{track:'TYT',retry:day}]},r2={code:'B',familyContacts:[{date:'2026-12-29',next:'2027-01-03'}]},r3={code:'C',studio:{LGS:{exams:[{date:day,mode:'LGS',net:40},{date:'2027-01-01',mode:'LGS',net:50},{date:day,mode:'LGS',partial:true,net:70}]}}};
  const picks=priority([r1,r2,r3],day,[{r:r1,n:2}]);

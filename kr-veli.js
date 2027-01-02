@@ -35,7 +35,7 @@ async function auth(){
  if(!client){
   const c=window.KAPSA_AUTH;
   client=(await import('./kr-uyelik-2.120.1.js')).createClient(c.url,c.publishableKey);
-  client.auth.onAuthStateChange((event,s)=>{if(sessionId&&(event==='SIGNED_OUT'||(s&&s.user.id!==sessionId))){familySummary(null);location.reload()}});
+  client.auth.onAuthStateChange((event,s)=>{if(sessionId&&(event==='SIGNED_OUT'||(s&&s.user.id!==sessionId))){window.krFollowCounts?.clear(sessionId);familySummary(null);location.reload()}});
  }
  const {data,error:failure}=await client.auth.getUser();
  if(failure&&failure.name!=='AuthSessionMissingError'&&failure.status!==401&&failure.status!==403)error('Oturum kontrolü yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.');
@@ -714,11 +714,9 @@ function detail(v){
  return '<p><strong>'+esc(note)+'</strong></p><p>Hedef lise: '+esc(v.target||'—')+' · Hedef puan: '+esc(v.goal??'—')+' · Çalışma: '+esc(v.minutes??'—')+' dk</p><div class="scroll"><table><thead>'+headers+'</thead><tbody>'+v.grades.map(g=>row([g.subject,...g.values])).join('')+'</tbody></table></div>'+v.exams.slice().reverse().map(x=>'<details><summary>'+esc(x.date)+' · '+esc(x.name)+' · '+x.net+' net</summary><p>Puan '+(x.score??'—')+' · Okul sırası '+(x.school??'—')+' · Sınıf sırası '+(x.rank??'—')+'</p><table><thead><tr><th>Ders</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody>'+x.parts.map(p=>row([p.subject,p.d,p.y,p.b,p.net])).join('')+'</tbody></table></details>').join('')
 }
 function url(id,key){return new URL('veli-giris.html#'+id+'.'+key,location.href).href}
-function familySummary(inbox){
- try{
-  if(!inbox){sessionStorage.removeItem('kr.family.counts');return}
-  sessionStorage.setItem('kr.family.counts',JSON.stringify({time:Date.now(),total:inbox.length,requests:inbox.filter(x=>x.answer.slot).length}));
- }catch{}
+function familySummary(inbox,partial){
+ try{sessionStorage.removeItem('kr.family.counts')}catch{}
+ if(inbox&&sessionId)window.krFollowCounts?.write(sessionId,'family',inbox.length,inbox.filter(x=>x.answer.slot).length,partial);
 }
 async function refresh(automatic=false){
  if(refreshing)return;refreshing=true;
@@ -736,7 +734,7 @@ async function refresh(automatic=false){
  if(invs.length)try{outgoing=(await query('owner',RES)).filter(r=>r.payload.portal===portalType)}catch{
  lastSnapshot=null;info('Karne geçmişi alınamadı. Liste güncellenmedi. Yeniden paylaşmadan önce Yenile’ye basın.');return;
  }
- const inbox=[];
+ const inbox=[];let incomplete=false;
  const pair=getGroup(),seen=new Set();let locked=0;
  if(pair)replies.push(...await receiveGuests(pair));
  const entries=[];
@@ -780,7 +778,7 @@ async function refresh(automatic=false){
       await auth();
       if(!window.KRVeliImport(code,v,studentEntry.invId))info('Dosyada değişiklik yapılmadı.');
      }));
-    }catch{sum.textContent=code+' · Yanıt açılamadı. Bağlantıyı doğrulayın.'}
+    }catch{incomplete=true;sum.textContent=code+' · Yanıt açılamadı. Bağlantıyı doğrulayın.'}
    }
    if(inv.groupReply&&studentEntry){
     item.append(act('Haftalık karne için kişisel davet hazırla',()=>{
@@ -809,7 +807,7 @@ async function refresh(automatic=false){
    }));
    if(!inv.groupReply)item.append(act('Özel bağlantıyı kopyala',async()=>{await navigator.clipboard.writeText(url(inv.id,key));info('Kopyalandı. Yalnız bu veliye gönderin.')}));
   }else{
-   sum.textContent=code+' · Bu cihazda anahtar yok';
+   incomplete=true;sum.textContent=code+' · Bu cihazda anahtar yok';
    item.append(act('Bağlantıdan geri yükle',async()=>{
     const input=prompt('Bu veliye verdiğiniz özel bağlantıyı yapıştırın.');if(!input)return;
     const [id,k]=input.split('#').pop().split('.');
@@ -908,7 +906,7 @@ async function refresh(automatic=false){
   if(!feed.childElementCount)feed.append(portalNode('p','Görüntülenecek geri bildirim yok.'));
  }
  requestsOnly.onchange=drawInbox;drawInbox();box.prepend(responses);
- classView(entries);familySummary(inbox);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);if(location.hash==='#veli-donusleri'&&!automatic)responses.scrollIntoView({block:'start'});info((pair?'':'Bu tarayıcıda sınıf anahtarı yok. Sınıf bağlantısıyla gelen kayıtlar kontrol edilemedi. Anahtarımı unuttum bölümünden yedeğinizi açın. ')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' kayıt / davet · '+new Date().toLocaleTimeString('tr-TR'));
+ classView(entries);familySummary(inbox,!pair||locked>0||incomplete);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);if(location.hash==='#veli-donusleri'&&!automatic)responses.scrollIntoView({block:'start'});info((pair?'':'Bu tarayıcıda sınıf anahtarı yok. Sınıf bağlantısıyla gelen kayıtlar kontrol edilemedi. Anahtarımı unuttum bölümünden yedeğinizi açın. ')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' kayıt / davet · '+new Date().toLocaleTimeString('tr-TR'));
  }finally{refreshing=false}
 }
 function invitePanel(){
@@ -952,7 +950,7 @@ async function connect(manual=false){
    if(!confirm('Bu cihazda oturumu kapatıp farklı bir hesapla giriş yapmak istiyor musunuz? Kaydedilmemiş değişiklikler kaybolur.'))return;
    const previous=sessionId;sessionId=null;
    const result=await client.auth.signOut({scope:'local'});
-   if(result.error){sessionId=previous;error('Oturum kapatılamadı. Tekrar deneyin.')}
+   if(result.error){sessionId=previous;error('Oturum kapatılamadı. Tekrar deneyin.')}window.krFollowCounts?.clear(previous);
    login()
   }));$('info').after(bar);
  }

@@ -35,7 +35,7 @@
   <script src="kr-student-code.js"></script>
 <script src="kr-weekly-queue.js?v=1"></script><script src="kr-pdr-follow.js?v=1"></script>
 <script src="kr-pdr-store.js?v=sync3"></script>
-  <script src="kr-pdr-cloud.js?v=code32a"></script>
+  <script src="kr-follow-counts.js"></script><script src="kr-pdr-cloud.js?v=code32a"></script>
   <script src="kr-calisma-uyarilari.js?v=1"></script>
   <style>
     :root {
@@ -445,7 +445,9 @@
 <div class="deskFlex"><div><h2 id="deskTitle">Günlük iş merkezim</h2><small id="deskDate"></small></div>
 <button type="button" class="btn sm sec" id="deskRefresh">Listeyi yenile</button></div>
 <div class="deskFlex" style="margin-top:14px;padding:14px;background:#eff8f6;border-radius:12px"><strong id="dailySummary"></strong><label><input type="checkbox" id="singleJob"> Yalnızca ilk işi göster</label></div>
-<div id="morningTasks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:8px;margin:12px 0"></div><a id="deskCoach" href="profesyonel-egitim-koclugu.html#krLateStart" style="display:block;background:#eff8f6;border-radius:12px;padding:12px;color:#155a55;font-weight:650">Koçluk takibini aç</a><small>Bu cihazdaki etkin çalışma programları · Son 14 gün · PDR iş sayısına dahil edilmez.</small><a id="deskFamilies" href="profesyonel-egitim-koclugu.html#veli-donusleri" style="display:block;padding:12px;background:#f5f1f7;border-radius:12px;margin-top:10px;color:#552950;font-weight:650">Veli geri bildirimlerini aç →</a><small id="familyStamp"></small><p id="deskStats"></p>
+<div id="morningTasks" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));gap:8px;margin:12px 0"></div><a id="deskCoach" href="profesyonel-egitim-koclugu.html#krLateStart" style="display:block;background:#eff8f6;border-radius:12px;padding:12px;color:#155a55;font-weight:650">Koçluk takibini aç</a><small>Bu cihazdaki etkin çalışma programları · Son 14 gün · PDR iş sayısına dahil edilmez.</small><a id="deskFamilies" href="profesyonel-egitim-koclugu.html#veli-donusleri" style="display:block;padding:12px;background:#f5f1f7;border-radius:12px;margin-top:10px;color:#552950;font-weight:650">Veli geri bildirimlerini aç →</a><a href="profesyonel-egitim-koclugu.html#ara-tatil-takip" style="display:block;padding:12px;color:#552950">Öğrenci ve veli soru kayıtlarını getir →</a>
+<button type="button" id="deskReadCounts" class="btn sm">Son takip özetini göster</button>
+<div id="familyStamp" role="status" style="line-height:1.55;font-size:14px;margin:8px 0;overflow-wrap:anywhere"></div><p id="deskStats"></p>
 <details><summary>Sınıf ihtiyaçları ve dönem raporu</summary>
 <div class="deskFlex"><label>Başlangıç <input type="date" id="termFrom"></label><label>Bitiş <input type="date" id="termTo"></label></div>
 <p>Görüşmeler seçili tarihlerden, izlem ve akademik uyarılar bugünkü iş listesinden alınır. Sayılar öğrenci profillerini temel alır. Görüşme sayısı tek başına ihtiyaç düzeyini göstermez.</p>
@@ -1180,17 +1182,47 @@ function monthSummary(students,month,today){
  return ['PDR · Aylık görüşme özeti · '+month,'Veri kesim tarihi · '+today,'Görüşme kaydı · '+total,'Görüşme yapılan gün · '+days.size,'Görüşülen öğrenci profili · '+profiles,'Birden fazla görüşme kaydı olan profil · '+repeated].join('\n');
 }
 let deskGroup='due',deskLimit=10;
-function showFamilyCounts(){
- const link=$('deskFamilies'),stamp=$('familyStamp');
- link.textContent='Veli geri bildirimlerini aç →';
- stamp.textContent='Güncel liste için koçluk ekranında öğretmen hesabını açın.';
- try{
-  const x=JSON.parse(sessionStorage.getItem('kr.family.counts')||'null');
-  if(!x||![x.time,x.total,x.requests].every(Number.isSafeInteger)||x.requests<0||x.requests>x.total||Date.now()-x.time<0||Date.now()-x.time>=900000)return;
-  link.textContent='Veli dönüşleri · '+x.total+' yanıt · '+x.requests+' görüşme talebi →';
-  stamp.textContent='Bu sekmede son alınan liste · '+new Date(x.time).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul'})+' · Sayılar geçmiş talepleri de içerir.';
- }catch{}
+let followOwner='',followGeneration=0,followListening=false;
+function resetFollow(message){
+ followOwner='';followGeneration++;
+ $('familyStamp').textContent=message||'Son alınan toplamlar bu tarayıcıda 7 gün gösterilir. Görmek için öğretmen oturumunuzu doğrulayın.';
 }
+function showFamilyCounts(){
+ if(!followOwner)return;
+ const out=$('familyStamp'),cache=window.krFollowCounts;
+ try{
+  const family=cache.read(followOwner,'family'),practice=cache.read(followOwner,'practice');
+  const when=x=>new Date(x.time).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Istanbul'});
+  out.replaceChildren();
+  for(const line of [
+   family?when(family)+' · '+family.total+' veli yanıtı, '+family.extra+' görüşme talebi (geçmiş dahil).'+(family.partial?' Bazı yanıtlar eksik olabilir. Sınıf anahtarını kontrol edin.':''):'Veli özeti yok. Veli kayıtlarını yenileyin.',
+   practice?when(practice)+' · Soru çalışma kayıtları · Öğrenci '+practice.total+' · Veli '+practice.extra+' (tüm haftalar, kayıt adedi).':'Soru özeti yok. Takip ekranında Getir düğmesine basın.',
+   'Son alınan liste gösteriliyor. Güncel veriler için ilgili bağlantıyı açın.'
+  ]){const el=document.createElement('div');el.textContent=line;out.append(el)}
+ }catch{resetFollow('Özete erişilemedi. Tarayıcı depolamasını kontrol edin.')}
+}
+$('deskReadCounts').onclick=async()=>{
+ resetFollow('Öğretmen oturumu kontrol ediliyor…');
+ const generation=followGeneration;
+ try{
+  const sb=await getPdrSupabase();
+  if(!sb)throw Error();
+  if(!followListening){
+   sb.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT'||(followOwner&&session?.user?.id!==followOwner)){
+     window.krFollowCounts?.clear(followOwner);resetFollow();
+    }
+   });followListening=true;
+  }
+  const {data,error}=await sb.auth.getUser();
+  if(generation!==followGeneration)return;
+  if(error||!data?.user?.email_confirmed_at)return resetFollow('Öğretmen oturumu doğrulanamadı. Koçluk ekranından giriş yapın.');
+  followOwner=data.user.id;showFamilyCounts();
+ }catch{if(generation===followGeneration)resetFollow('Oturum kontrol edilemedi. Bağlantınızı kontrol edip yeniden deneyin.')}
+};
+resetFollow();
+window.addEventListener('pagehide',()=>resetFollow());
+window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('kr.follow.v1.'))showFamilyCounts()});
 setInterval(showFamilyCounts,60000);
 function updateCoachSummary(){
  showFamilyCounts();

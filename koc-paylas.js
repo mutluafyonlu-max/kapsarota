@@ -312,6 +312,8 @@ window.KRShare=(()=>{
     if((await auth())!==owner)throw Error('login');
     plans=[...map.values()].sort((a,b)=>Number(!!b.rows.length)-Number(!!a.rows.length));
     show();
+    const count=role=>plans.filter(p=>p.role===role).reduce((n,p)=>n+p.rows.length,0);
+    window.krFollowCounts?.write(owner,'practice',count('ogrenci'),count('veli'));
    }catch(e){status.textContent=e.message==='login'?'Üye girişi yaptıktan sonra tekrar deneyin.':'Kayıtlar alınamadı. Bağlantınızı kontrol edip tekrar deneyin.'}
    finally{demo.disabled=btn.disabled=false}
   }
