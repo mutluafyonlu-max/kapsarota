@@ -334,7 +334,7 @@ window.KRShare=(()=>{
  function start(){
   document.querySelector('.roles a[href="?panel='+role+'"]').setAttribute('aria-current','page');
   if(role==='koc'){
-   const invite=document.createElement('details'),title=document.createElement('summary');
+   const invite=$('ara-tatil-takip')||document.createElement('details'),title=document.createElement('summary');invite.hidden=false;
    title.textContent='Ara Tatil Öğrenci ve Veli Takibi';
    invite.id='ara-tatil-takip';invite.className='kcw';
    invite.append(title);document.querySelector('.roles').after(invite);holiday(invite);studentLink(invite);invite.querySelector('.sharebox').append(invite.lastElementChild);return false;
