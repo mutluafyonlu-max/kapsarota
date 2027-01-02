@@ -1,0 +1,34 @@
+/* KapsaRota shared navigation */
+#kr-mainbar{display:block;position:relative;inset:auto;z-index:40;width:100%;max-width:none;box-sizing:border-box;padding:0;margin:0;background:white;color:#222536;border:0;border-bottom:1px solid #e5dfe4;box-shadow:0 3px 15px #37213506;overflow:visible;text-align:left}
+#kr-mainbar *,.kr-extras *{box-sizing:border-box}
+#kr-mainbar .kr-inner{display:flex;align-items:center;gap:12px;padding:10px clamp(12px,3vw,32px);max-width:1260px;margin:auto;font:600 14px/1.4 system-ui,sans-serif}
+#kr-mainbar a,#kr-mainbar summary,.kr-extras summary,.kr-extras a{display:flex;align-items:center;min-height:44px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#373947;cursor:pointer;text-decoration:none;letter-spacing:normal;font:600 14px/1.4 system-ui,sans-serif;white-space:normal}
+#kr-mainbar .kr-mark{font-size:20px;font-weight:800;letter-spacing:-.6px;color:#632043;gap:9px;padding:0;margin-right:auto}
+#kr-mainbar .kr-mark img{width:36px;height:36px;border-radius:10px}
+#kr-mainbar .kr-sections{display:flex;align-items:center;gap:4px}
+#kr-mainbar a:is(:hover,[aria-current]),#kr-mainbar summary:hover,.kr-extras a:hover{background:#f9eff4;color:#721947}
+#kr-mainbar .kr-access{background:#731d49;color:white;justify-content:center}
+#kr-mainbar .kr-access:hover{background:#591437;color:white}
+#kr-mainbar details,.kr-extras{position:relative;margin:0;padding:0;border:none;background:none;box-shadow:none}
+#kr-mainbar summary,.kr-extras summary{list-style:none;gap:9px;border:1px solid #e1d6dd;color:#722048}
+#kr-mainbar summary::-webkit-details-marker,.kr-extras summary::-webkit-details-marker{display:none}
+#kr-mainbar summary:after,.kr-extras summary:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-3px 2px 0 auto}
+#kr-mainbar details[open] summary:after,.kr-extras[open] summary:after{transform:rotate(225deg);margin-top:4px}
+#kr-mainbar .kr-pop{position:absolute;right:0;top:calc(100% + 8px);background:white;width:min(345px,92vw);border:1px solid #e1d6dd;border-radius:14px;padding:10px;box-shadow:0 12px 38px #29102a20;max-height:70vh;overflow:auto}
+#kr-mainbar .kr-mobile{display:none}
+#kr-mainbar :focus-visible,.kr-extras :focus-visible{outline:3px solid #148276;outline-offset:2px}
+.kr-extras{margin:10px 0}
+.kr-extras summary{background:white}
+.kr-extras div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:6px;padding:8px;background:white;border-radius:12px}
+body nav.roles.kr-roles{display:flex;flex-wrap:wrap;gap:5px;width:fit-content;max-width:100%;padding:5px;margin:12px 0}
+body nav.roles.kr-roles a{display:flex;justify-content:center;align-items:center;min-height:44px;padding:8px 16px;font-size:14px}
+@media(max-width:950px){
+#kr-mainbar .kr-inner{flex-wrap:wrap;gap:6px}
+#kr-mainbar .kr-sections{display:none}
+#kr-mainbar .kr-mobile{display:block;border-bottom:1px solid #eee;padding-bottom:6px;margin-bottom:6px}
+#kr-mainbar details{position:static}
+#kr-mainbar .kr-pop{left:10px;right:10px;width:auto;top:100%;max-height:75dvh}
+#kr-mainbar summary,#kr-mainbar .kr-access{padding:8px 10px;font-size:13px}
+}
+@media(max-width:420px){#kr-mainbar .kr-mark{font-size:16px;gap:5px}#kr-mainbar .kr-mark img{width:28px;height:28px}#kr-mainbar .kr-inner{padding:8px}#kr-mainbar summary,#kr-mainbar .kr-access{padding:7px;font-size:12px}body nav.roles.kr-roles a{padding:8px 11px}}
+@media print{#kr-mainbar,.kr-extras,.kr-roles{display:none!important}}

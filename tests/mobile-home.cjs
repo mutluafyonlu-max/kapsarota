@@ -260,6 +260,19 @@ with zipfile.ZipFile(sys.argv[1]) as z:
        for(const width of [360,768]){
          await p.setViewportSize({width,height:900});
          await p.waitForTimeout(220);
+         const toggle=p.locator('#kr-mainbar summary');
+         if(await toggle.count()){
+           await toggle.focus();
+           await p.keyboard.press('Enter');
+           const menu=p.locator('#kr-mainbar .kr-pop');
+           assert.ok(await menu.isVisible(),path+' menu '+width);
+           const bounds=await menu.boundingBox();
+           assert.ok(bounds.x>=-1&&bounds.x+bounds.width<=width+1,path+' menu width '+width);
+           assert.equal(await menu.locator('.kr-mobile a:visible').count(),4);
+           await p.keyboard.press('Escape');
+           assert.ok(!await menu.isVisible());
+           console.log('KR_MENU_OK',path,width);
+         }
          const stats=await p.evaluate(()=>{
            const outside=Array.from(document.querySelectorAll('body *')).filter(x=>x.getBoundingClientRect().right>innerWidth+2&&x.getBoundingClientRect().width>0);
            return [document.documentElement.scrollWidth, outside.slice(0,5).map(x=>x.tagName+'#'+x.id+'.'+String(x.className).slice(0,30)),Array.from(document.querySelectorAll('button,select')).filter(x=>x.offsetHeight>0&&x.offsetHeight<32).length];
