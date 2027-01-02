@@ -9161,6 +9161,10 @@ function krRank(rows,points,focus){
   }
   return result;
 }
+function focusPlanField(field){
+ field.dispatchEvent(new CustomEvent('kr:reveal-field',{bubbles:true}));
+ field.focus();
+}
 function krQuality(targets,evidence,from,to,year,today){
  const e=evidence||{},out=[];
  const add=(field,issue,fix,stop=false)=>out.push({field,issue,fix,stop});
@@ -9213,6 +9217,8 @@ function krCheckQuality(){
   btn.type='button';btn.className='btn';btn.textContent='Alana git';
   btn.onclick=()=>{
     const node=document.getElementById(v.field);
+    if(!node)return;
+    node.dispatchEvent(new CustomEvent('kr:reveal-field',{bubbles:true}));
     for(let a=node;a;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;
     if(v.field==='skillList')node.tabIndex=-1;
     node.focus();node.scrollIntoView({block:'center'});
@@ -9524,7 +9530,7 @@ document.getElementById('buildBepBtn').addEventListener('click',()=>{
   const weeklyHours=Number(v('bepHours'));
   const deoConfirmed=document.getElementById('bepEligible').checked;
   if((v('bepHours')||deoConfirmed)&&(!Number.isInteger(weeklyHours)||weeklyHours<10||weeklyHours>45)){
-    notify('Destek odası için toplam ders saatini kontrol edin.');document.getElementById('bepHours').focus();return;
+    notify('Destek odası için toplam ders saatini kontrol edin.');focusPlanField(document.getElementById('bepHours'));return;
   }
   lastCtx={
     pType, diffLabel, curLabel, code: ramId.name ? (ramId.name + (ramId.id ? ' ('+ramId.id+')' : '')) : code,
@@ -9772,19 +9778,19 @@ document.getElementById('copyBep').addEventListener('click',()=>{
     if(!s.value || !e.value){
       ev.stopImmediatePropagation();
       if(typeof notify==='function') notify('MEB 2018 formu için başlangıç ve bitiş tarihlerini eksiksiz girin.');
-      (!s.value ? s : e).focus();
+      focusPlanField(!s.value ? s : e);
       return;
     }
     if(e.value < s.value){
       ev.stopImmediatePropagation();
       if(typeof notify==='function') notify('Bitiş/değerlendirme tarihi başlangıç tarihinden önce olamaz.');
-      e.focus();
+      focusPlanField(e);
       return;
     }
     if(!r.value.trim()){
       ev.stopImmediatePropagation();
       if(typeof notify==='function') notify('MEB 2018 formu için sorumlu kişi/birim alanını doldurun.');
-      r.focus();
+      focusPlanField(r);
       return;
     }
   }, true);
