@@ -2,6 +2,19 @@ const {chromium}=require('playwright-core');
 const {execFileSync}=require('node:child_process');
 const fs=require('node:fs'),assert=require('node:assert/strict'),http=require('node:http'),zlib=require('node:zlib');
 execFileSync(process.execPath,['scripts/test-teacher-recovery.cjs'],{stdio:'inherit'});
+{
+ const src=fs.readFileSync('pdr-ogrenci-merkezi.html','utf8');
+ const build=new Function('prettyDay',src.slice(src.indexOf('function deskDateValid'),src.indexOf('function termCounts'))+';return deskBuild')(d=>d);
+ const day='2027-01-02';
+ const sample={meetings:[{date:'2027-01-01',type:'Test',nextDate:day}],reportReminder:'2027-01-08',
+ scoreDays:[80,55].map((grade,i)=>({date:'2027-01-0'+(i+1),rows:[{subject:'Matematik',grade},{subject:'Test',net:10-i,total:20+i}]}))};
+ const jobs=build([sample],[],day).jobs;
+ assert.ok(jobs.some(j=>j.kind==='Görüşme'&&j.group==='now'));
+ assert.ok(jobs.some(j=>j.kind==='Tedbir raporu'&&j.group==='soon'));
+ const dips=jobs.find(j=>j.kind==='Akademik').alerts;
+ assert.equal(dips.length,1);assert.ok(dips[0].includes('ilk farklı işlemi'));
+ console.log('KR_DAILY_OK');
+}
 const before=new Map();
 for(const file of ['index.html','kr-sinav-sayac.js']){
  try{before.set(file,execFileSync('git',['show','HEAD^:'+file]))}catch{}
@@ -288,6 +301,12 @@ with zipfile.ZipFile(sys.argv[1]) as z:
            await p.waitForFunction(()=>document.querySelector('#pdrAnonKpis h3')?.textContent==='Görüşmeler',null,{timeout:6000});
            assert.ok(await p.locator('#pdrPeriod').inputValue());
            assert.ok(await p.locator('#pdrScope option').count());
+           const quick=p.locator('#morningTasks button');
+           assert.equal(await quick.count(),4);
+           await quick.nth(2).evaluate(b=>b.click());
+           assert.equal(await p.locator('#deskKind').inputValue(),'Akademik');
+           await quick.nth(2).evaluate(b=>b.click());
+           assert.equal(await p.locator('#deskKind').inputValue(),'');
            console.log('KR_REPORT_OK',width);
          }
          if(path==='profesyonel-egitim-koclugu.html'&&await p.locator('#kpSinavTur').isVisible()){

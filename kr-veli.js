@@ -557,10 +557,18 @@ async function parentPortal(inv,key,check){
  const slot=field('Görüşme istiyorsanız uygun gün ve saatler','input');slot.maxLength=80;
  const send=portalNode('button','Öğretmene gönder'),status=portalNode('p');status.setAttribute('role','status');
  form.append(portalNode('p','Görüşme talebi için öğretmenin onayını bekleyin. Yanıtınız öğretmen hesabıyla paylaşılır.'),send,status);
- const log=portalNode('div');panel.append(log);
+ const log=portalNode('div'),receipt=portalNode('p');
+ receipt.setAttribute('role','status');panel.insertBefore(receipt,form);panel.append(log);
+ const matched=new Set();
+ function receiptText(){
+ receipt.textContent=!card?'Yanıtınız genel geri bildirim olarak iletilir.':matched.size?'Son karne için '+matched.size+' yanıt kaydedildi. Öğretmenin okuma durumu bilinmiyor.':'Son karneye henüz yanıt göndermediniz.';
+ }
+ receiptText();
  function show(v){
-  const item=portalNode('div');item.append(portalNode('p',portalReply(v)),act('Yanıtımı sil',async()=>{
-   if(confirm('Bu geri bildirim silinsin mi?')){await auth();await remove(v.id);item.remove()}
+  if(card&&card.id===v.cardId){matched.add(v.id);receiptText()}
+  const related=cards.find(c=>c.id===v.cardId);
+  const item=portalNode('div');item.append(portalNode('strong',related?'Karne · '+portalDate(related.at):v.cardId?'Eski karne · bağlantı bulunamadı':'Genel geri bildirim'),portalNode('p',portalReply(v)),act('Yanıtımı sil',async()=>{
+   if(confirm('Bu geri bildirim silinsin mi?')){await auth();await remove(v.id);item.remove();matched.delete(v.id);receiptText()}
   }));log.prepend(item);
  }
  answers.reverse().forEach(show);
@@ -572,7 +580,8 @@ async function parentPortal(inv,key,check){
   try{
    await auth();await check();
    const r=await portalSend(inv,key,data);
-   show({...data,id:r.id,at:r.created_at});form.reset();status.textContent='Geri bildiriminiz gönderildi.';
+   if(!r?.id||!r.created_at)throw Error('missing receipt');
+   show({...data,id:r.id,at:r.created_at});form.reset();status.textContent='Gönderim kaydedildi · '+portalDate(r.created_at)+(data.slot?' · Görüşme talebiniz için öğretmenin onayını bekleyin.':'');
   }catch{status.textContent='Gönderim doğrulanamadı. Tekrar denemeden önce sayfayı yenileyip kayıtları kontrol edin.'}
   finally{send.disabled=false}
  };
@@ -756,7 +765,7 @@ async function refresh(automatic=false){
     teacherPortal(item,inv,key,code,cards);
     for(const answer of await portalRead(portalRows,inv,key,'reply')){
      const card=cards.find(c=>c.id===answer.cardId);
-     inbox.push({code,answer,week:card?.text.split('\n')[0]||''});
+     inbox.push({code,answer,week:card?'Karne · '+portalDate(card.at):answer.cardId?'Eski karne · bağlantı bulunamadı':'Genel geri bildirim'});
     }
    }
    if(reply?.guest)item.append(act('Bu kaydı sil',async()=>{
