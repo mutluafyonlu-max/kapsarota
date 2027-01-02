@@ -278,6 +278,12 @@ with zipfile.ZipFile(sys.argv[1]) as z:
            return [document.documentElement.scrollWidth, outside.slice(0,5).map(x=>x.tagName+'#'+x.id+'.'+String(x.className).slice(0,30)),Array.from(document.querySelectorAll('button,select')).filter(x=>x.offsetHeight>0&&x.offsetHeight<32).length];
          });
          console.log('KR_VIEW',path,width,JSON.stringify(stats));
+         if(path==='pdr-ogrenci-merkezi.html'){
+           await p.waitForFunction(()=>document.querySelector('#pdrAnonKpis h3')?.textContent==='Görüşmeler',null,{timeout:6000});
+           assert.ok(await p.locator('#pdrPeriod').inputValue());
+           assert.ok(await p.locator('#pdrScope option').count());
+           console.log('KR_REPORT_OK',width);
+         }
          if(path==='profesyonel-egitim-koclugu.html'&&await p.locator('#kpSinavTur').isVisible()){
            const rect=await p.locator('#kpSinavTur').boundingBox();
            assert.ok(rect.x+rect.width<=width+2,'Sınav seçicisi ekrana sığmalı');
