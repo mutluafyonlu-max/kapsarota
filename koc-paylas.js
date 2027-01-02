@@ -124,6 +124,13 @@ window.KRShare=(()=>{
    list.replaceChildren();
    const sum=records.reduce((n,r)=>n+r.correct+r.wrong,0),bad=records.reduce((n,r)=>n+r.wrong,0),blank=records.reduce((n,r)=>n+r.skipped,0);
    const total=document.createElement('strong');total.textContent=records.length?sum+' çözülen · '+(sum-bad)+' doğru · '+bad+' yanlış · '+blank+' boş':'Bu hafta henüz giriş yok.';list.append(total);
+   const priority=records.filter(r=>r.correct+r.wrong+r.skipped>=5&&r.wrong+r.skipped>0)
+    .sort((a,b)=>(b.wrong+b.skipped)/(b.correct+b.wrong+b.skipped)-(a.wrong+a.skipped)/(a.correct+a.wrong+a.skipped))[0];
+   if(priority){
+    const plan=document.createElement('p');
+    plan.textContent='Birlikte gözden geçirin · '+priority.subject+' / '+priority.topic+' · '+priority.day+' · '+priority.wrong+' yanlış, '+priority.skipped+' boş. '+(priority.skipped>priority.wrong?'Boş bıraktığın bir soruyu süre tutmadan yeniden deneyebilirsin.':'Yanlış yaptığın bir sorunun çözümünde ilk farklı adımı işaretleyebilirsin.')+' Sonra iki benzer soru deneyebilirsin.';
+    list.append(plan);
+   }
    const days=new Map();
    for(const r of records)days.set(r.day,(days.get(r.day)||0)+r.correct+r.wrong);
    if(days.size){const daily=document.createElement('p');daily.textContent=Array.from(days,([day,count])=>day+' · '+count+' soru').join(' / ');list.append(daily)}
@@ -137,8 +144,8 @@ window.KRShare=(()=>{
    info.textContent='Kayıtlar alınıyor…';
    try{
     const {data,error}=await client.from('kr_practice_v1').select('*').eq('plan_id',row.id).order('day',{ascending:false});
-    if(error)throw error;records=data;show();info.textContent='';if(form)form.querySelector('button').disabled=false;
-   }catch{info.textContent='Kayıtlar alınamadı. Lütfen haftayı yeniden açın.'}
+    if(error||!Array.isArray(data))throw Error();records=data;show();info.textContent='Son kontrol · '+new Date().toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul'})+' (Türkiye)';if(form)form.querySelector('button').disabled=false;
+   }catch{info.textContent=edit?'Kayıtlar alınamadı. Lütfen haftayı yeniden açın.':'Yenileme başarısız. Görünen kayıtlar eski olabilir.'}
   }
   if(edit){
    const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Istanbul'}).format(new Date());
@@ -161,10 +168,15 @@ window.KRShare=(()=>{
       const db=client.from('kr_practice_v1');
       const req=old?db.update({correct:v.correct,wrong:v.wrong,skipped:v.skipped,note:v.note}).match({plan_id:row.id,day:v.day,subject:v.subject,topic:v.topic}):db.insert({...v,plan_id:row.id});
       const {data,error}=await req.select().single();if(error||!data)throw error;
-      records=[data,...records.filter(r=>!match(r))];form.reset();show();info.textContent='Kaydedildi. Koçunuz bu çalışmayı görebilir.';
+      records=[data,...records.filter(r=>!match(r))];form.reset();show();info.textContent=(old?'Güncellendi':'Kaydedildi')+' · '+data.day+' · '+data.subject+' · '+data.topic+' · '+n+' soru. Koçunuzun erişimine açıldı.';
      }catch{info.textContent='Kayıt doğrulanamadı. Haftayı yeniden açıp kontrol edin.'}finally{submit.disabled=false}
     };
    }else box.append('Hafta başladığında giriş açılır.');
+  }
+  if(!edit){
+   const reload=document.createElement('button');reload.type='button';reload.textContent='Soru kayıtlarını yenile';
+   reload.onclick=async()=>{reload.disabled=true;try{await loadRows()}finally{reload.disabled=false}};
+   box.insertBefore(reload,info);
   }
   loadRows();
  }

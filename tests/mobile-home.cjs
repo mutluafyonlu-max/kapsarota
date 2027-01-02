@@ -31,6 +31,26 @@ const server=http.createServer((req,res)=>{
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const base='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({channel:'chrome',headless:true});
+ {
+  const src=fs.readFileSync('koc-paylas.js','utf8');
+  const testPage=await browser.newPage({viewport:{width:360,height:800},hasTouch:true,isMobile:true});
+  await testPage.setContent('<div id="learner"></div><div id="coach"></div>');
+  await testPage.evaluate(async code=>{
+    const rows=[];
+    const db={select(){return this},eq(){return this},order(){return {data:rows.slice()}},insert(r){rows.push(r);return this},single(){return {data:rows.at(-1)}}};
+    const run=new Function('client','subjectsFor','esc',code+';return practice')({from:()=>db},()=>['Matematik'],String);
+    const sample={id:'sample',role:'ogrenci',payload:{week:'2025-01-06',track:'LGS',code:'Test'}};
+    run(document.querySelector('#learner'),sample,true);
+    run(document.querySelector('#coach'),sample,false);
+  },src.slice(src.indexOf('function practice('),src.indexOf('function renderPortal(')));
+  await testPage.locator('[name=topic]').fill('Kesirler');
+  await testPage.locator('[name=correct]').fill('5');
+  await testPage.locator('[name=skipped]').fill('2');
+  await testPage.locator('#learner form button').click({timeout:3000});
+  await testPage.locator('#coach button').click({timeout:3000});
+  assert.ok((await testPage.locator('#coach').innerText()).includes('Kesirler · 2025-01-12 · 0 yanlış, 2 boş'));
+  await testPage.close();console.log('KR_MOBILE_PRACTICE_MOCK_OK');
+ }
  try{
  {
    const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
