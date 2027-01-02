@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Satranç ve Kodlama Atölyesi — İlkokul &amp; Ortaokul İnteraktif Oyunlar | KapsaRota</title>
+<meta property="og:title" content="Satranç ve Kodlama Atölyesi — İlkokul &amp; Ortaokul İnteraktif Oyunlar | KapsaRota">
+<meta property="og:description" content="İlkokul ve ortaokul öğrencileri için ücretsiz interaktif Satranç Atölyesi (8×8 tahta, taş hareketleri, 5 mat bulmacası) ve Görsel Blok Kodlama Atölyesi (5 seviye algoritma oyunu).">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
+<meta name="twitter:image" content="https://www.kapsarota.com/assets/paylasim/kapsarota.png">
+<meta property="og:url" content="https://www.kapsarota.com/satranc-ve-kodlama-atolyesi.html">
 <meta name="description" content="İlkokul ve ortaokul öğrencileri için ücretsiz interaktif Satranç Atölyesi (8×8 tahta, taş hareketleri, 5 mat bulmacası) ve Görsel Blok Kodlama Atölyesi (5 seviye algoritma oyunu).">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.kapsarota.com/satranc-ve-kodlama-atolyesi.html">
@@ -52,52 +58,6 @@ main{max-width:1100px;margin:20px auto 54px;padding:0 16px}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"KapsaRota Satranç ve Kodlama Atölyesi","url":"https://www.kapsarota.com/satranc-ve-kodlama-atolyesi.html","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr-TR","isAccessibleForFree":true}
 
-document.getElementById('tabDikkat').onclick = () => {
-  ['tabChess','tabCode','tabDikkat'].forEach(id => document.getElementById(id).classList.toggle('active', id==='tabDikkat'));
-  ['secChess','secCode','secDikkat'].forEach(id => document.getElementById(id).classList.toggle('hidden', id!=='secDikkat'));
-};
-const origChessClick = document.getElementById('tabChess').onclick;
-document.getElementById('tabChess').onclick = () => { origChessClick(); document.getElementById('tabDikkat').classList.remove('active'); document.getElementById('secDikkat').classList.add('hidden'); };
-const origCodeClick = document.getElementById('tabCode').onclick;
-document.getElementById('tabCode').onclick = () => { origCodeClick(); document.getElementById('tabDikkat').classList.remove('active'); document.getElementById('secDikkat').classList.add('hidden'); };
-
-(function(){
-  let nextNum = 1, t0 = 0, tm = null;
-  function buildSchulte(){
-    clearInterval(tm); tm = null; nextNum = 1; t0 = 0;
-    document.getElementById('schNext').textContent = 'Sıradaki: 1';
-    document.getElementById('schTime').textContent = 'Süre: 0.0 sn';
-    document.getElementById('schMsg').className = 'msg';
-    document.getElementById('schMsg').textContent = '1 sayısına tıklayarak başlayın!';
-    const nums = Array.from({length:16}, (_,i)=>i+1).sort(()=>Math.random()-0.5);
-    const host = document.getElementById('schulteGrid');
-    host.innerHTML = '';
-    nums.forEach(n => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = n;
-      b.style.cssText = 'aspect-ratio:1/1;border-radius:12px;border:2px solid #cbd5e1;background:#fdfaf6;color:#1e293b;font-size:22px;font-weight:900;cursor:pointer;transition:.12s';
-      b.onclick = () => {
-        if (n !== nextNum) { b.style.borderColor='#ef4444'; setTimeout(()=>b.style.borderColor='#cbd5e1',250); return; }
-        if (n === 1) { t0 = Date.now(); tm = setInterval(()=>{ document.getElementById('schTime').textContent = 'Süre: ' + ((Date.now()-t0)/1000).toFixed(1) + ' sn'; }, 100); }
-        b.style.background = '#dcfce7'; b.style.borderColor = '#16a34a'; b.style.color = '#166534'; b.disabled = true;
-        nextNum++;
-        if (nextNum > 16) {
-          clearInterval(tm);
-          const tot = ((Date.now()-t0)/1000).toFixed(1);
-          document.getElementById('schNext').textContent = '✅ Bitti!';
-          document.getElementById('schMsg').className = 'msg win';
-          document.getElementById('schMsg').textContent = '🎉 Harika odaklanma! 16 sayıyı ' + tot + ' saniyede tamamladın!';
-        } else {
-          document.getElementById('schNext').textContent = 'Sıradaki: ' + nextNum;
-        }
-      };
-      host.appendChild(b);
-    });
-  }
-  document.getElementById('schStart').onclick = buildSchulte;
-  buildSchulte();
-})();
 </script>
 </head>
 <body>
@@ -208,12 +168,16 @@ document.getElementById('tabCode').onclick = () => { origCodeClick(); document.g
 <script>
 // Tabs
 document.getElementById('tabChess').onclick = () => {
+ document.getElementById('tabDikkat').classList.remove('active');
+ document.getElementById('secDikkat').classList.add('hidden');
   document.getElementById('tabChess').classList.add('active');
   document.getElementById('tabCode').classList.remove('active');
   document.getElementById('secChess').classList.remove('hidden');
   document.getElementById('secCode').classList.add('hidden');
 };
 document.getElementById('tabCode').onclick = () => {
+ document.getElementById('tabDikkat').classList.remove('active');
+ document.getElementById('secDikkat').classList.add('hidden');
   document.getElementById('tabCode').classList.add('active');
   document.getElementById('tabChess').classList.remove('active');
   document.getElementById('secCode').classList.remove('hidden');
@@ -407,5 +371,56 @@ document.getElementById('cdRun').onclick = async () => {
 };
 resetCode();
 </script>
-</body>
+<script>
+document.getElementById('tabDikkat').onclick = () => {
+  ['tabChess','tabCode','tabDikkat'].forEach(id => document.getElementById(id).classList.toggle('active', id==='tabDikkat'));
+  ['secChess','secCode','secDikkat'].forEach(id => document.getElementById(id).classList.toggle('hidden', id!=='secDikkat'));
+};
+const origChessClick = document.getElementById('tabChess').onclick;
+document.getElementById('tabChess').onclick = () => {
+ document.getElementById('tabDikkat').classList.remove('active');
+ document.getElementById('secDikkat').classList.add('hidden'); origChessClick(); document.getElementById('tabDikkat').classList.remove('active'); document.getElementById('secDikkat').classList.add('hidden'); };
+const origCodeClick = document.getElementById('tabCode').onclick;
+document.getElementById('tabCode').onclick = () => {
+ document.getElementById('tabDikkat').classList.remove('active');
+ document.getElementById('secDikkat').classList.add('hidden'); origCodeClick(); document.getElementById('tabDikkat').classList.remove('active'); document.getElementById('secDikkat').classList.add('hidden'); };
+
+(function(){
+  let nextNum = 1, t0 = 0, tm = null;
+  function buildSchulte(){
+    clearInterval(tm); tm = null; nextNum = 1; t0 = 0;
+    document.getElementById('schNext').textContent = 'Sıradaki: 1';
+    document.getElementById('schTime').textContent = 'Süre: 0.0 sn';
+    document.getElementById('schMsg').className = 'msg';
+    document.getElementById('schMsg').textContent = '1 sayısına tıklayarak başlayın!';
+    const nums = Array.from({length:16}, (_,i)=>i+1).sort(()=>Math.random()-0.5);
+    const host = document.getElementById('schulteGrid');
+    host.innerHTML = '';
+    nums.forEach(n => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = n;
+      b.style.cssText = 'aspect-ratio:1/1;border-radius:12px;border:2px solid #cbd5e1;background:#fdfaf6;color:#1e293b;font-size:22px;font-weight:900;cursor:pointer;transition:.12s';
+      b.onclick = () => {
+        if (n !== nextNum) { b.style.borderColor='#ef4444'; setTimeout(()=>b.style.borderColor='#cbd5e1',250); return; }
+        if (n === 1) { t0 = Date.now(); tm = setInterval(()=>{ document.getElementById('schTime').textContent = 'Süre: ' + ((Date.now()-t0)/1000).toFixed(1) + ' sn'; }, 100); }
+        b.style.background = '#dcfce7'; b.style.borderColor = '#16a34a'; b.style.color = '#166534'; b.disabled = true;
+        nextNum++;
+        if (nextNum > 16) {
+          clearInterval(tm);
+          const tot = ((Date.now()-t0)/1000).toFixed(1);
+          document.getElementById('schNext').textContent = '✅ Bitti!';
+          document.getElementById('schMsg').className = 'msg win';
+          document.getElementById('schMsg').textContent = '🎉 Harika odaklanma! 16 sayıyı ' + tot + ' saniyede tamamladın!';
+        } else {
+          document.getElementById('schNext').textContent = 'Sıradaki: ' + nextNum;
+        }
+      };
+      host.appendChild(b);
+    });
+  }
+  document.getElementById('schStart').onclick = buildSchulte;
+  buildSchulte();
+})();
+</script></body>
 </html>

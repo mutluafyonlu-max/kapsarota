@@ -125,7 +125,7 @@
       queue.append(html('summary','Son 14 gün · Gecikmiş görevi olan '+late.length+' öğrenci'),html('p','Yalnızca tamamlandı işareti eksik görevler listelenir. Durumu öğrenciyle kontrol edin.'));
       for(const {r,n} of late)queue.append(button(r.code+' · '+n+' görev',()=>{select(r.id);const pane=$('pane'),plan=Array.from(pane.querySelectorAll('details')).find(d=>d.querySelector('summary')?.textContent.startsWith('Telafi planı'));if(plan)plan.open=true;(plan||pane).scrollIntoView({block:'start'})}));
       const anchor=$('pane');anchor.before(queue);
-      if(location.hash==='#krLateList'&&!host.dataset.queueVisited){
+      if(['#krLateStart','#krLateList'].includes(location.hash)&&!host.dataset.queueVisited){
         host.dataset.queueVisited='1';queue.open=true;
         requestAnimationFrame(()=>queue.scrollIntoView({block:'start'}));
       }

@@ -120,6 +120,12 @@ const server=http.createServer((req,res)=>{
    await page.locator('#skillList button.sc-btn[data-v="2"]').first().evaluate(n=>n.click());
    await page.locator('#skillList input[placeholder*="Doğrudan gözlem"]').first().waitFor({state:'attached'});
    assert.equal(await page.locator('#bepFamilyVoice').count(),1);
+   await visit('satranc-ve-kodlama-atolyesi.html');
+   await page.locator('#tabDikkat').evaluate(n=>n.click());
+   assert.equal(await page.locator('#schulteGrid > *').count(),16);
+   assert.ok(await page.locator('#secDikkat').isVisible());
+   await page.locator('#tabChess').evaluate(n=>n.click());
+   assert.equal(await page.locator('#secDikkat').isVisible(),false);
    console.log('KR_AUDIT_MOBILE PASS');
    await visit('pdr-kriz-gozlem-pano-merkezi.html#secPano');
    await page.locator('#secPano').waitFor({state:'visible'});
