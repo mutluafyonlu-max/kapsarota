@@ -337,7 +337,50 @@
     });
     reveal.append(row);area.append(reveal);
   }
+  function mistakeSlots(s,now){
+    const start=monday(now),end=shifted(start,6);
+    const tasks=s.tasks.filter(t=>same(t,s)&&t.date>=start&&t.date<=end);
+    const capacity=Math.max(0,Math.min(3-tasks.filter(t=>t.reviewId).length,14-tasks.filter(t=>!t.generated).length));
+    const days=weekBalance(tasks,start,now).days.filter(d=>d.date>=now);
+    const rest=days.filter(d=>!d.total).at(-1);
+    const plans=[];
+    const all=s.findings.filter(f=>same(f,s)&&f.id&&!f.closed&&f.retry&&f.retry<=end)
+      .sort((a,b)=>a.retry.localeCompare(b.retry));
+    for(const f of all){
+      if(plans.length>=Math.min(3,capacity))break;
+      if(s.tasks.some(t=>same(t,s)&&t.reviewId===f.id&&(!t.done||t.reviewDue===f.retry)))continue;
+      const d=days.filter(d=>d!==rest&&!d.used&&d.date>=f.retry&&d.total<=65&&!tasks.some(t=>t.reviewId&&t.date===d.date))
+        .sort((a,b)=>a.total-b.total||a.date.localeCompare(b.date))[0];
+      if(!d)continue;
+      d.used=true;
+      plans.push({reviewId:f.id,reviewDue:f.retry,date:d.date,minutes:25,track:trackOf(s),done:false,
+        topic:str(f.subject+' · '+f.topic+' · Tekrar',120),
+        check:({'İşlem hatası':'İlk farklı işlemi bulup iki benzer soruyla kontrol edebilirsin.',
+        'Soru okuma':'Soruda isteneni kendi sözlerinle yazıp tekrar çözebilirsin.',
+        'Süre yönetimi':'Önce süresiz çözebilir, sonra benzer bir soruda süre tutabilirsin.'})[f.kind]||'Bir örneği inceleyip ardından iki benzer soru çözebilirsin.'});
+    }
+    return plans;
+  }
+  function mistakeCard(p,s){
+    const now=today();
+    if(weekStart!==monday(now)||!s.findings.some(f=>same(f,s)&&!f.closed))return;
+    const list=mistakeSlots(s,now),box=html('details','','kcw-card');
+    box.append(html('summary','Hata defterinden haftalık tekrar · '+list.length+' öneri'));
+    if(!list.length)box.append(html('p','Bu hafta için uygun yeni tekrar yok. Mevcut görevleri ve tekrar tarihlerini kontrol edebilirsin.'));
+    else{
+      box.append(html('p','Günde en fazla bir ek çalışma. Son boş gün dinlenmeye ayrılır. Hata kaydını tekrar sonrasında ayrıca değerlendirebilirsin.'));
+      for(const t of list)box.append(html('strong',dateFmt(t.date)+' · '+t.topic+' · 25 dk'),html('p',t.check));
+      box.append(button('Gösterilen tekrarları haftama ekle',()=>{
+        if(active()!==s||today()!==now||JSON.stringify(list)!==JSON.stringify(mistakeSlots(s,now))){render();return}
+        const old=s.tasks;s.tasks=[...old,...list.map(t=>({...t,id:uid()}))];
+        if(!save()){s.tasks=old;return}
+        reportText='';render();say(list.length+' tekrar haftana eklendi.');
+      },'kcw-primary'));
+    }
+    p.append(box);
+  }
   function dailyFocus(p,s){
+    mistakeCard(p,s);
     if(weekStart!==monday(today()))return;
     const tasks=ordered(weekly(s).filter(t=>t.date===today()));
     if(!tasks.length){recallPanel(p,s,true);return}
@@ -1221,9 +1264,16 @@
     if(!valid(a))lines.push('Başlangıç kaydı yok. İlerleme miktarı hesaplanamaz.');
     if(!valid(b))lines.push((now<end?'Planlanan kontrol · ':'Kontrol sonucu bekleniyor · ')+dateFmt(end));
     else if(!valid(c))lines.push((now<follow?'Kalıcılık kontrolü · ':'Kalıcılık kontrolü bekleniyor · ')+dateFmt(follow));
-    const result=valid(c)?c:b;
+    let result=valid(c)?c:b;
+    for(const w of [2,4,6]){
+      const due=shifted(end,7*w),v=t['supportWeek'+w];
+      const measured=valid(v)&&now>=due;
+      const delta=measured&&valid(a)?v-a:null;
+      lines.push(w+'. hafta · '+dateFmt(due)+' · '+(measured?fmt(v)+(delta===null?'':' · Başlangıca göre '+(delta>0?'+':'')+delta+' doğru'):now<due?'Planlandı':'Ölçüm bekleniyor'));
+      if(measured)result=v;
+    }
     if(finished<3)lines.push('Öğrenciyle tamamlanmayan görevi seçin. Süreyi veya günü birlikte değiştirin.');
-    if(valid(result))lines.push(valid(c)&&c<b?'Kontrole göre daha az doğru var. Unutulan adımı bulup iki benzer soruyla yeniden deneyin.':result>=4?'Bir yeni örnekte öğrenciden çözüm yolunu açıklamasını isteyin.':result>=2?'Öğrencinin takıldığı adımı modelleyin. Ardından ipucunu azaltarak yeniden deneyin.':'Hedefi tek beceriye indirin. Birlikte bir örnek çözün, sonra bağımsız deneme yapın.');
+    if(valid(result))lines.push(valid(result)&&valid(b)&&result<b?'Kontrole göre daha az doğru var. Unutulan adımı bulup iki benzer soruyla yeniden deneyin.':result>=4?'Bir yeni örnekte öğrenciden çözüm yolunu açıklamasını isteyin.':result>=2?'Öğrencinin takıldığı adımı modelleyin. Ardından ipucunu azaltarak yeniden deneyin.':'Hedefi tek beceriye indirin. Birlikte bir örnek çözün, sonra bağımsız deneme yapın.');
     const evidence=impactEvidence(s,plan,now);
     if(evidence.length)lines.push(...evidence);
     else lines.push('Karşılaştırılabilir yazılı veya deneme çifti yok.');
@@ -1232,17 +1282,17 @@
   }
   function impactPanel(card,s){
     const plans=impactPlans(s);
-    if(!plans.length){card.append(html('p','İlk destek planını eklediğinizde üç ölçümü burada izleyebilirsiniz.','kcw-note'));return}
+    if(!plans.length){card.append(html('p','Destek planını eklediğinizde altı haftalık izlemi burada görebilirsiniz.','kcw-note'));return}
     const history=html('details');history.open=true;history.dataset.impact='yes';
     history.append(html('summary','Başarı ve müdahale analizi · '+plans.length+' plan'),
-      html('p','Başlamadan önce, kontrol gününde ve 7 gün sonra aynı beceriden benzer güçlükte beş farklı soru sorun. Yardım almadan çözülenleri sayın. Ölçülmeyen alanı boş bırakın.'),
+      html('p','Başlamadan önce, kontrol gününde ve kontrolden 1, 2, 4, 6 hafta sonra aynı beceriden benzer güçlükte beş farklı soru sorun. Yardım almadan çözülenleri sayın. Ölçülmeyen alanı boş bırakın.'),
       html('p','Aynı ders ve sınav grubunda, başlangıçtan önceki 28 günün son kaydı ile kontrolden itibaren 28 gün içindeki ilk kayıt karşılaştırılır. Denemelerde tür ve soru sayısı eşleşir. Yazılılarda notun kayıt tarihi kullanılır. Değişim tek başına yöntemin etkisini kanıtlamaz.','kcw-note'));
     for(const plan of plans){
       const t=plan.control,row=html('details','','kcw-card');
       const title=html('summary'),result=html('div');
       const paint=()=>{
         const lines=impactLines(s,plan);
-        title.textContent=lines[0]+' · '+(!plan.complete?'Planı incele':t.supportScore==null?'Kontrol '+dateFmt(plan.end):t.supportRecall==null?'Tekrar '+dateFmt(plan.follow):'Ölçümler kaydedildi');
+        title.textContent=lines[0]+' · '+(!plan.complete?'Planı incele':t.supportScore==null?'Kontrol '+dateFmt(plan.end):t.supportRecall==null?'Tekrar '+dateFmt(plan.follow):t.supportWeek6==null?'6. hafta takibi · '+dateFmt(shifted(plan.end,42)):'6. hafta kaydedildi');
         result.replaceChildren(...lines.slice(1).map(x=>html('p',x)));
       };
       paint();row.append(title,result);
@@ -1257,6 +1307,12 @@
       const base=selectField('Başlangıç · '+dateFmt(plan.begin),range,t.supportBase);
       const end=selectField('Kontrol · '+dateFmt(plan.end),range,t.supportScore);
       const recall=selectField('Tekrar · '+dateFmt(plan.follow),range,t.supportRecall);
+      const followups=[2,4,6].map(w=>{
+        const key='supportWeek'+w,due=shifted(plan.end,w*7);
+        const field=selectField(w+'. hafta · '+dateFmt(due),range,t[key]);
+        field.disabled=today()<due;
+        return {key,field};
+      });
       const choice=selectField('Koç kararı',['','Sürdür','Süreyi düzenle','Yöntemi değiştir','Hedefi küçült','Yeni örneğe geç'].map(v=>[v,v||'Karar bekleniyor']),t.supportChoice);
       base.disabled=today()<plan.begin;end.disabled=today()<plan.end;
       const sync=()=>{recall.disabled=today()<plan.follow||end.value===''};
@@ -1266,8 +1322,9 @@
         if(active()!==s||!same(t,s))return;
         if(end.value===''&&recall.value!==''){status.textContent='Önce tekrar sonucunu temizleyin veya kontrol sonucunu seçin.';recall.disabled=false;return}
         const old={...t},read=el=>el.value===''?null:Number(el.value);
+        for(const {key,field} of followups)if(!field.disabled)t[key]=read(field);
         Object.assign(t,{supportBase:read(base),supportScore:read(end),supportRecall:read(recall),supportChoice:choice.value});
-        if(!save()){for(const key of ['supportBase','supportScore','supportRecall','supportChoice'])if(!(key in old))delete t[key];Object.assign(t,old);status.textContent='Kaydedilemedi.';return}
+        if(!save()){for(const key of ['supportBase','supportScore','supportRecall','supportChoice',...followups.map(x=>x.key)])if(!(key in old))delete t[key];Object.assign(t,old);status.textContent='Kaydedilemedi.';return}
         reportText='';const preview=$('pane').querySelector('[data-impact-preview]');if(preview){preview.hidden=true;preview.replaceChildren()}
         paint();status.textContent=current==='demo'?'Örnek değerlendirme geçici olarak işlendi.':'Değerlendirme kaydedildi.';
       },'kcw-primary'),status);

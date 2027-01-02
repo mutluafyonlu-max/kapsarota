@@ -35,7 +35,7 @@ async function auth(){
  if(!client){
   const c=window.KAPSA_AUTH;
   client=(await import('./kr-uyelik-2.120.1.js')).createClient(c.url,c.publishableKey);
-  client.auth.onAuthStateChange((event,s)=>{if(sessionId&&(event==='SIGNED_OUT'||(s&&s.user.id!==sessionId)))location.reload()});
+  client.auth.onAuthStateChange((event,s)=>{if(sessionId&&(event==='SIGNED_OUT'||(s&&s.user.id!==sessionId))){familySummary(null);location.reload()}});
  }
  const {data,error:failure}=await client.auth.getUser();
  if(failure&&failure.name!=='AuthSessionMissingError'&&failure.status!==401&&failure.status!==403)error('Oturum kontrolü yapılamadı. Bağlantınızı kontrol edip tekrar deneyin.');
@@ -714,6 +714,12 @@ function detail(v){
  return '<p><strong>'+esc(note)+'</strong></p><p>Hedef lise: '+esc(v.target||'—')+' · Hedef puan: '+esc(v.goal??'—')+' · Çalışma: '+esc(v.minutes??'—')+' dk</p><div class="scroll"><table><thead>'+headers+'</thead><tbody>'+v.grades.map(g=>row([g.subject,...g.values])).join('')+'</tbody></table></div>'+v.exams.slice().reverse().map(x=>'<details><summary>'+esc(x.date)+' · '+esc(x.name)+' · '+x.net+' net</summary><p>Puan '+(x.score??'—')+' · Okul sırası '+(x.school??'—')+' · Sınıf sırası '+(x.rank??'—')+'</p><table><thead><tr><th>Ders</th><th>D</th><th>Y</th><th>B</th><th>Net</th></tr></thead><tbody>'+x.parts.map(p=>row([p.subject,p.d,p.y,p.b,p.net])).join('')+'</tbody></table></details>').join('')
 }
 function url(id,key){return new URL('veli-giris.html#'+id+'.'+key,location.href).href}
+function familySummary(inbox){
+ try{
+  if(!inbox){sessionStorage.removeItem('kr.family.counts');return}
+  sessionStorage.setItem('kr.family.counts',JSON.stringify({time:Date.now(),total:inbox.length,requests:inbox.filter(x=>x.answer.slot).length}));
+ }catch{}
+}
 async function refresh(automatic=false){
  if(refreshing)return;refreshing=true;
  try{
@@ -886,11 +892,12 @@ async function refresh(automatic=false){
   const psum=document.createElement('summary');psum.textContent='Kişisel karneler ve bekleyen davetler ('+pendingItems.length+')';
   pgrp.append(psum,...pendingItems);box.append(pgrp);
  }
- const responses=portalNode('details');responses.dataset.id='portal-responses';responses.open=open.has(responses.dataset.id);
+ const responses=portalNode('details');responses.dataset.id='portal-responses';responses.open=open.has(responses.dataset.id)||location.hash==='#veli-donusleri';
  responses.append(portalNode('summary','Veli geri dönüşleri · '+inbox.length+' kayıt · '+inbox.filter(x=>x.answer.slot).length+' görüşme talebi'));
  const requestsOnly=portalNode('input');requestsOnly.type='checkbox';
  requestsOnly.checked=!!$('list').querySelector('[data-id="portal-responses"] input[type="checkbox"]:checked');
  const filter=portalNode('label','Yalnız görüşme talepleri');filter.prepend(requestsOnly);responses.append(filter);
+ const back=portalNode('a','Günlük iş merkezime dön');back.href='pdr-ogrenci-merkezi.html#krDesk';back.style.display='block';responses.append(back);
  const feed=portalNode('div');responses.append(feed);
  function drawInbox(){
   feed.replaceChildren();
@@ -901,7 +908,7 @@ async function refresh(automatic=false){
   if(!feed.childElementCount)feed.append(portalNode('p','Görüntülenecek geri bildirim yok.'));
  }
  requestsOnly.onchange=drawInbox;drawInbox();box.prepend(responses);
- classView(entries);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);info((pair?'':'Bu tarayıcıda sınıf anahtarı yok. Sınıf bağlantısıyla gelen kayıtlar kontrol edilemedi. Anahtarımı unuttum bölümünden yedeğinizi açın. ')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' kayıt / davet · '+new Date().toLocaleTimeString('tr-TR'));
+ classView(entries);familySummary(inbox);lastSnapshot=snapshot;document.querySelector('#veli-kayitlari > summary').textContent='Veli kayıtları ('+count+'/'+invs.length+') · Deneme ve yazılı analizi';$('list').replaceChildren(box);if(location.hash==='#veli-donusleri'&&!automatic)responses.scrollIntoView({block:'start'});info((pair?'':'Bu tarayıcıda sınıf anahtarı yok. Sınıf bağlantısıyla gelen kayıtlar kontrol edilemedi. Anahtarımı unuttum bölümünden yedeğinizi açın. ')+(locked?locked+' gönderi için öğretmen anahtarını geri yükleyin. ':'')+count+' kayıt açıldı · '+sortedClasses.length+' şube · '+invs.length+' kayıt / davet · '+new Date().toLocaleTimeString('tr-TR'));
  }finally{refreshing=false}
 }
 function invitePanel(){
@@ -975,9 +982,10 @@ async function connect(manual=false){
 }
 $('connect').onclick=()=>$('connect').dataset.login?login():connect(true);
 if(!parent){
+ familySummary(null);
  const toggle=document.createElement('details');toggle.id='veli-kayitlari';
  const title=document.createElement('summary');title.textContent='Veli kayıtları · Deneme ve yazılı analizi';
- toggle.append(title);root.before(toggle);toggle.append(root);function reveal(){if(['#veli-kayitlari','#deneme-yazili'].includes(location.hash)){
+ toggle.append(title);root.before(toggle);toggle.append(root);function reveal(){if(['#veli-kayitlari','#deneme-yazili','#veli-donusleri'].includes(location.hash)){
  toggle.open=true;requestAnimationFrame(()=>($('analysis')||toggle).scrollIntoView({block:'start'}))
  }}
  reveal();window.addEventListener('hashchange',reveal);

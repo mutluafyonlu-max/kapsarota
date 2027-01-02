@@ -36,6 +36,23 @@ async function verifyFamilyFlow(){
  }
  console.log('KR_FAMILY_FLOW_MOCK_OK');
 }
+{
+ const src=fs.readFileSync('kr-kocluk-workspace.js','utf8');
+ const part=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a)));
+ const {mistakeSlots,impactLines}=new Function('same','str','trackOf','dateFmt','impactEvidence',
+ part('const shifted =','let weekStart=')+part('function weekBalance','function balanceCard')+
+ part('function mistakeSlots','function mistakeCard')+part('function impactLines','function impactPanel')+';return {mistakeSlots,impactLines}')(
+ (r,s)=>r.track===s.track,String,s=>s.track,String,()=>[]);
+ const s={track:'LGS',tasks:[{track:'LGS',date:'2027-01-04',minutes:75}],findings:[1,2,3,4].map(id=>({id,track:'LGS',retry:'2027-01-03',subject:'Matematik',topic:'Kesirler'}))};
+ const plans=mistakeSlots(s,'2027-01-04');
+ assert.equal(plans.length,3);assert.equal(new Set(plans.map(x=>x.date)).size,3);
+ assert.ok(plans.every(x=>x.date>'2027-01-04'&&x.date<'2027-01-10'));
+ s.tasks.push(...plans);assert.equal(mistakeSlots(s,'2027-01-04').length,0);
+ const plan={begin:'2027-01-01',end:'2027-01-04',follow:'2027-01-11',tasks:[],control:{supportBase:0,supportWeek2:2,supportWeek6:4},complete:true};
+ const report=impactLines(s,plan,'2027-02-15').join(' ');
+ assert.ok(report.includes('Başlangıca göre +4 doğru')&&report.includes('4. hafta · 2027-02-01 · Ölçüm bekleniyor'));
+ console.log('KR_REVIEW_WEEK_OK');
+}
 const before=new Map();
 for(const file of ['index.html','kr-sinav-sayac.js']){
  try{before.set(file,execFileSync('git',['show','HEAD^:'+file]))}catch{}
